@@ -161,6 +161,30 @@ def warrior(name,palette):
         b('right','light',-.55,7,-18,1,1,13)
     f.export()
 
+def mimic():
+    f=Figure('mimic','624038 991653 e8a742 ffea67',
+             dict(body=(0,0,0),head=(0,6,5),step_l=(5,15,0),step_r=(-5,15,0)))
+    b=f.box
+    b('body','wood',-8,8,-5,16,8,10)
+    b('body','void',-7,1,-4,14,9,8)
+    b('body','cloth',-3,6,-9,6,2,7)
+    b('body','gold',-8,14,-5.5,16,2,11)
+    b('head','metal',-8,-8,-10,16,5,10)
+    b('head','gold',-8,-4,-10.5,16,2,11)
+    b('head','gold',-2,-5,-11,4,5,2)
+    b('head','void',-.5,-4,-11.2,1,2,1)
+    for sign,leg in [(1,'step_l'),(-1,'step_r')]:
+        b('body','gold',sign*6-1,8,-5.5,2,6,11)
+        b('head','gold',sign*6-1,-8.4,-10.4,2,5,11)
+        b('head','light',sign*4-1.5,-6,-10.1,3,1,1)
+        b(leg,'metal',-2,0,-2,4,8,4)
+        b(leg,'gold',-2.5,6,-4,5,3,6)
+    for x in [-7,-4,3,6]:
+        b('head','bone',x,-2,-10,2,3,2)
+        b('body','bone',x,6,-5,2,3,1)
+    f.export()
+
 if __name__=='__main__':
+    mimic()
     for name,palette in colours.items():
         warrior(name,palette)

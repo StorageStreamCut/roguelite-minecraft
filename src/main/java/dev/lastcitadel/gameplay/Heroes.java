@@ -32,6 +32,7 @@ public final class Heroes implements ClassService, CombatService {
         Arena(RunContext node) { this(node.runId(), node.nodeId()); }
     }
     private static final class Combat {
+        boolean eventBattle;
         final Fields fields = new Fields();
         final Map<UUID,Swing> swings = new HashMap<>();
         final Set<UUID> kills = new HashSet<>();
@@ -61,8 +62,26 @@ public final class Heroes implements ClassService, CombatService {
                 && node.members().contains(player) && node.alive(player) ? f : null;
     }
 
+    Fighter participant(RunContext node, UUID player) {
+        if (!node.active() || node.type() != NodeType.EVENT) return null;
+        var f = live(node,player);
+        var p = node.player(player).orElse(null);
+        return f != null && p != null && p.isAlive() && p.level()==node.level().orElse(null)
+                && f.kit.intact(p) ? f : null;
+    }
+
+    void beginEventBattle(RunContext node) {
+        if (node.type()==NodeType.EVENT && node.active()) combat(node).eventBattle = true;
+    }
+
+    private boolean fighting(RunContext node) {
+        if (node.type().combat()) return true;
+        var arena = encounters.get(new Arena(node));
+        return node.type()==NodeType.EVENT && arena!=null && arena.eventBattle;
+    }
+
     private Fighter ready(RunContext node, ServerPlayer p) {
-        if (!node.active() || !node.type().combat() || !p.isAlive() || p.level() != node.level().orElse(null)
+        if (!node.active() || !fighting(node) || !p.isAlive() || p.level() != node.level().orElse(null)
                 || node.player(p.getUUID()).orElse(null) != p) return null;
         var f = live(node, p.getUUID());
         return f != null && f.kit.intact(p) && p.getMainHandItem().is(f.kit.weapon()) ? f : null;
@@ -149,12 +168,18 @@ public final class Heroes implements ClassService, CombatService {
         // A ranger always retains the dagger. Everyone else keeps their starter in slot I.
         var next = f.hero == RANGER ? new Loadout(g.item(), f.kit.secondary(), null, 0)
                 : new Loadout(f.kit.primary(), g.item(), f.kit.shield(), 1);
+        replace(actor,f,next);
+        return true;
+    }
+
+    static void replace(ServerPlayer actor, Fighter f, Loadout next) {
         actor.stopUsingItem();
+        var previous = next.selected() == 0 ? f.kit.primary() : f.kit.secondary();
+        if (previous != null) f.build.tempered.remove(Gear.of(previous));
         actor.getInventory().setItem(next.selected(), new ItemStack(next.weapon()));
         f.kit = next;
         f.mark = null;
         next.sync(actor);
-        return true;
     }
 
     boolean canLearn(RunContext node, UUID player, Talent talent) {
@@ -302,7 +327,7 @@ public final class Heroes implements ClassService, CombatService {
         var f = p == null ? null : ready(node, p);
         if (f == null) return false;
         long tick = p.level().getGameTime();
-        Skills next = f.skills.cast(slot, tick, f.build.cooldown());
+        Skills next = f.skills.cast(slot, tick, f.build.cooldown(slot));
         if (next == f.skills) return false;
         Vec3 forward = p.getLookAngle().multiply(1, 0, 1).normalize();
         if ((f.hero == WARRIOR && slot == 0 || f.hero == RANGER && slot == 1
@@ -421,7 +446,7 @@ public final class Heroes implements ClassService, CombatService {
         if (!hits.isEmpty()) {
             var hit = hits.getFirst();
             point = hit.point();
-            if (strike(node, p, hit.mob(), spec.damage(), true) && node.active()) {
+            if (strike(node, p, hit.mob(), f.build.weapon(Gear.of(weapon),spec.damage()), true) && node.active()) {
                 WeaponEffects.ranged(this, node, p, f, hit.mob(), combat(node).fields);
                 float bounce = f.build.amount(Talent.RICOCHET);
                 if (bounce > 0) WeaponEffects.chain(this, node, p, hit.mob(), 2, bounce);
@@ -533,7 +558,12 @@ public final class Heroes implements ClassService, CombatService {
                 var f = ready(run, actor);
                 if (f != null && run.owns(event.getEntity().getUUID())) {
                     var target = event.getEntity();
-                    event.setNewDamage(f.build.outgoing(f.skills.outgoing(event.getNewDamage()),
+                    var arena = encounters.get(new Arena(run));
+                    var swing = arena == null ? null : arena.swings.get(actor.getUUID());
+                    float base = event.getNewDamage();
+                    if (swing != null && swing.tick==actor.level().getGameTime() && swing.target.equals(target.getUUID()))
+                        base = f.build.weapon(Gear.of(f.kit.weapon()),base);
+                    event.setNewDamage(f.build.outgoing(f.skills.outgoing(base),
                             target.getHealth() < target.getMaxHealth() / 2));
                     f.skills = f.skills.hit();
                 }

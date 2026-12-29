@@ -45,7 +45,7 @@ public final class FigureProbe {
                     Lighting.setupForEntityInInventory();
                     int i = 0;
                     for (var entry : models.entrySet()) {
-                        int cx = width/6 + i%3 * width/3, cy = 51 + i/3*height/3;
+                        int cx = width/10 + i%5 * width/5, cy = 84 + i/5*height/2;
                         var stack = g.pose();
                         stack.pushPose();
                         stack.translate(cx,cy,150);

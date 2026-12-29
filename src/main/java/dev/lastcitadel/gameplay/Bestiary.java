@@ -11,7 +11,8 @@ public final class Bestiary {
     public enum Kind {
         SOLDIER("Проклятый солдат"), ARCHER("Павший лучник"), SHIELD("Щитоносец"),
         MAGUS("Осквернённый маг"), EXECUTOR("Палач"), PLAGUE("Чумной жрец"),
-        SOUL("Носитель души"), KNIGHT("Рыцарь Чёрной Стражи"), KING("Проклятый король");
+        SOUL("Носитель души"), KNIGHT("Рыцарь Чёрной Стражи"), KING("Проклятый король"),
+        MIMIC("Алчный мимик");
 
         final String title;
         Kind(String title) { this.title = title; }

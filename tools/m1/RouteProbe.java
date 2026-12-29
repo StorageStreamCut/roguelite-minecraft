@@ -50,6 +50,20 @@ public final class RouteProbe {
         h.succeed();
     }
 
+    @GameTest(template="kingdom/throne", timeoutTicks=500)
+    public static void omens(GameTestHelper h) throws IOException {
+        var seen = EnumSet.noneOf(Omens.class);
+        long from = 0;
+        while (seen.size()<Omens.values().length && from<1000) {
+            var host = new Host(h,NodeType.EVENT,from);
+            from = host.seed+1;
+            try { host.story(seen); }
+            finally { host.engine.stop(); }
+        }
+        h.assertTrue(seen.equals(EnumSet.allOf(Omens.class)),"Missed event " + seen);
+        h.succeed();
+    }
+
     private static void play(GameTestHelper helper,int count) {
         try {
             var host = new Host(helper);
@@ -75,11 +89,12 @@ public final class RouteProbe {
 
         long seed = 539;
         Host(GameTestHelper helper) throws IOException { this(helper,null); }
-        Host(GameTestHelper helper, NodeType wanted) throws IOException {
+        Host(GameTestHelper helper, NodeType wanted) throws IOException { this(helper,wanted,0); }
+        Host(GameTestHelper helper, NodeType wanted, long from) throws IOException {
             this.helper = helper;
             rules = Rules.load(helper.getLevel().getServer().getResourceManager());
             if (wanted != null) {
-                for (seed = 0; seed < 1000; seed++) {
+                for (seed = from; seed < 1000; seed++) {
                     var route = dev.lastcitadel.core.route.RouteGraph.generate(seed,rules);
                     if (route.node(0).edges().stream().anyMatch(i -> route.node(i).kind() == wanted)) break;
                 }
@@ -116,13 +131,15 @@ public final class RouteProbe {
                 for (var room : plan.rooms()) {
                     int x = 4 + 5 * rooms.size();
                     var points = new ArrayList<Marker>();
+                    int enemyX = 5;
                     for (var m : room.markers()) {
                         int z = switch (m.type()) {
                             case SOUL -> 5;
                             case OBJECTIVE -> switch (m.tag()) { case "west" -> 7; case "east" -> 13; default -> 8; };
                             default -> 10;
                         };
-                        var p = helper.absolutePos(new BlockPos(x, 2, z));
+                        int px = kind==NodeType.EVENT && m.type()==MarkerType.ENEMY ? enemyX+=2 : x;
+                        var p = helper.absolutePos(new BlockPos(px, 2, z));
                         points.add(new Marker(m.type(),new Point(p.getX(),p.getY(),p.getZ()),m.tag()));
                     }
                     rooms.add(new PlacedRoom(room.template(),room.min(),room.rotation(),points));
@@ -171,6 +188,52 @@ public final class RouteProbe {
             engine.death(stageView.runId(),stageView.current(),enemy,leader);
             engine.death(stageView.runId(),stageView.current(),enemy,leader);
             helper.getLevel().getEntity(enemy).discard();
+        }
+
+        void story(Set<Omens> seen) {
+            start(2,true);
+            List.copyOf(stage.bound).forEach(this::defeat);
+            engine.tick();
+            int coins = view().run().wallet();
+            next(NodeType.EVENT);
+            var event = Arrays.stream(Omens.values()).filter(e -> e.key().equals(view().run().objective().id()))
+                    .findFirst().orElseThrow();
+            if (!seen.add(event)) return;
+            System.out.println("B NODE " + event + " seed " + seed);
+            var ally = new ArrayList<>(players.keySet()).getLast();
+            if (event==Omens.FEAST) players.get(leader).setHealth(4);
+            action(Verb.OPEN,Panel.EVENT.ordinal());
+            var choice = view().options().stream().filter(o -> !o.id().equals(event.decline)).findFirst().orElseThrow();
+            helper.assertTrue(choice.enabled() && choice.price()==(event==Omens.FORGE?Omens.RULES.forgePrice():0),
+                    "Server choice " + event);
+            if (event.group()) {
+                helper.assertTrue(engine.request(ally,views.get(ally).intent(Verb.EVENT,NONE,choice.id(),0))
+                        ==Result.FORBIDDEN,"Nonleader decision");
+            }
+            var intent = view().intent(Verb.EVENT,NONE,choice.id(),0);
+            helper.assertTrue(engine.request(leader,intent)==Result.OK,"Rejected choice "+event);
+            helper.assertTrue(engine.request(leader,intent)!=Result.OK,"Replay "+event);
+            coins-=choice.price();
+            helper.assertTrue(view().run().wallet()==coins,"Incorrect charge "+event);
+            if (!event.group()) {
+                if (event==Omens.FORGE) {
+                    request(ally,Verb.OPEN,NONE,EMPTY,Panel.EVENT.ordinal());
+                    var other = views.get(ally).options().stream().filter(o->o.price()>0).findFirst().orElseThrow();
+                    helper.assertTrue(!other.enabled() && engine.request(ally,views.get(ally).intent(Verb.EVENT,NONE,
+                            other.id(),0))==Result.NO_FUNDS,"Overspending");
+                }
+                request(ally,Verb.EVENT,NONE,event.decline,0);
+            } else {
+                action(Verb.CLOSE,0);
+                engine.tick();
+                helper.assertTrue(stage.bound.size()==(event==Omens.TRIAL?Omens.RULES.trialSize():1),"Wave size");
+                action(Verb.ABILITY,1);
+                List.copyOf(stage.bound).forEach(this::defeat);
+                coins+= event==Omens.TRIAL ? Omens.RULES.trialCoins() : Omens.RULES.mimicCoins();
+            }
+            engine.tick();
+            helper.assertTrue(view().run().phase()==Phase.ROUTE_SELECTION && view().run().wallet()==coins,
+                    "Event settlement "+event+" "+view().run());
         }
 
         void chest(NodeType kind) {

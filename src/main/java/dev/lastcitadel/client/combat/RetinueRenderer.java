@@ -77,6 +77,13 @@ public final class RetinueRenderer extends MobRenderer<Revenant,RetinueRenderer.
 
         @Override public void setupAnim(Revenant entity,float swing,float amount,float age,float yaw,float pitch) {
             var head = root.getChild("head");
+            if (entity.kind()==Kind.MIMIC) {
+                head.xRot = entity.windingUp() ? -.86f : -.06f + Mth.sin(age*.24f)*.05f;
+                float step = Mth.cos(swing * .85f)*amount*.9f;
+                root.getChild("step_l").xRot = step;
+                root.getChild("step_r").xRot = -step;
+                return;
+            }
             head.yRot = yaw * Mth.DEG_TO_RAD;
             head.xRot = pitch * Mth.DEG_TO_RAD;
             float walk = Mth.cos(swing * .6662f)*amount;

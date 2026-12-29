@@ -1,0 +1,10 @@
+{
+  "weights": {
+    "evt_01": 10, "evt_02": 10, "evt_03": 10, "evt_04": 10, "evt_05": 10,
+    "evt_08": 10, "evt_10": 10, "evt_11": 10, "evt_12": 10
+  },
+  "decisionTicks": 900, "forgePrice": 15, "forgeDamage": 0.25,
+  "sacrifice": 3, "altarPower": 0.20, "curse": 0.15, "reflection": 0.25,
+  "heal": 0.50, "poisonChance": 0.30, "weakness": 0.10,
+  "trialSize": 3, "trialCoins": 24, "mimicCoins": 40, "fightTicks": 3600
+}

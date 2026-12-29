@@ -48,6 +48,15 @@ public final class Revenant extends PathfinderMob {
         data.define(READY,false);
     }
 
+    @Override protected EntityDimensions getDefaultDimensions(Pose pose) {
+        return entityData != null && kind()==Kind.MIMIC ? EntityDimensions.scalable(1.05f,1.67f) : super.getDefaultDimensions(pose);
+    }
+
+    @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (key==FORM) refreshDimensions();
+    }
+
     public Kind kind() { return Kind.values()[entityData.get(FORM)]; }
     public boolean windingUp() { return entityData.get(READY); }
     void windup(boolean ready) { entityData.set(READY,ready); }
@@ -57,6 +66,7 @@ public final class Revenant extends PathfinderMob {
         if (!node.active() || node.level().isEmpty()) return null;
         var level = node.level().orElseThrow();
         var body = new Revenant(TYPE.get(),level);
+        body.entityData.set(FORM,kind.ordinal());
         body.moveTo(point.x,point.y,point.z,90,0);
         var floor = body.blockPosition().below();
         if (!level.hasChunkAt(floor) || !level.getBlockState(floor).isSolidRender(level, floor)
@@ -64,7 +74,6 @@ public final class Revenant extends PathfinderMob {
                 || !level.getEntities(body,body.getBoundingBox(),e -> e instanceof LivingEntity && e.isAlive()).isEmpty())
             return null;
         body.arena = node;
-        body.entityData.set(FORM,kind.ordinal());
         body.affix = affix;
         body.ai = new Skirmish(body,node);
         body.setPersistenceRequired();

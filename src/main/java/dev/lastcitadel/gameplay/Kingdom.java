@@ -41,6 +41,10 @@ final class Kingdom {
                 default -> MarkerType.OBJECTIVE;
             };
             marks.add(new Marker(action,new Point(r,1,r),""));
+            if (role == Role.EVENT) {
+                for (int x : new int[]{r+3,r-3}) for (int z : new int[]{r-3,r+3})
+                    marks.add(new Marker(MarkerType.ENEMY,new Point(x,1,z),"trial"));
+            }
             if (role == Role.OBJECTIVE) {
                 marks.add(new Marker(MarkerType.OBJECTIVE,new Point(r-3,1,r+3),"west"));
                 marks.add(new Marker(MarkerType.OBJECTIVE,new Point(r+3,1,r-3),"east"));

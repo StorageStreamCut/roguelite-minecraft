@@ -8,6 +8,7 @@
     "PLAGUE":    { "health": 13, "damage": 2, "speed": 0.20,  "range": 2.3, "radius": 1.5, "windup": 18, "recovery": 38 },
     "SOUL":      { "health": 12, "damage": 2, "speed": 0.21,  "range": 2.4, "radius": 1.4, "windup": 16, "recovery": 36 },
     "KNIGHT":    { "health": 76, "damage": 6, "speed": 0.23,  "range": 9,   "radius": 3.6, "windup": 28, "recovery": 48 },
+    "MIMIC":     { "health": 48, "damage": 6, "speed": 0.30,  "range": 2.8, "radius": 2.2, "windup": 21, "recovery": 30 },
     "KING":      { "health": 145,"damage": 5, "speed": 0.23,  "range": 3.6, "radius": 2.6, "windup": 20, "recovery": 32 }
   },
   "elitePool": ["HASTE", "SIPHON", "REPULSE"],
