@@ -37,9 +37,10 @@ public final class WarriorService implements ClassService, CombatService {
     public boolean start(RunContext node, UUID player) {
         if (!valid(node, player)) return false;
         ServerPlayer actor = node.player(player).orElse(null);
-        if (actor == null || actor.getInventory().selected != 0 || !actor.getMainHandItem().isEmpty() || !actor.getOffhandItem().isEmpty()) return false;
+        if (actor == null || !actor.getInventory().getItem(0).isEmpty() || !actor.getOffhandItem().isEmpty()) return false;
         if (states.putIfAbsent(new Key(node.runId(), player), Warrior.START) != null) return false;
-        actor.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Armory.SWORD.get()));
+        actor.getInventory().setItem(0, new ItemStack(Armory.SWORD.get()));
+        switchWeapon(node,player,0);
         actor.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Armory.SHIELD.get()));
         return true;
     }
