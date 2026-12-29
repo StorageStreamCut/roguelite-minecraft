@@ -178,6 +178,21 @@ public final class RouteProbe {
             var result = engine.request(id,intent);
             helper.assertTrue(result == Result.OK, action + " failed: " + result);
         }
+        void station(UUID actor, MarkerType type, Panel expected) {
+            var marker = Kingdom.manifest().lobby().markers().stream()
+                    .filter(m -> m.type() == type).findFirst().orElseThrow();
+            engine.interact(actor, NONE, 0, marker);
+            var menu = views.get(actor);
+            helper.assertTrue(menu.result() == Result.OK && menu.panel() == expected,
+                    type + " opened " + menu.panel() + " with " + menu.result());
+        }
+
+        void checkOption(UUID actor, ResourceLocation key, boolean enabled) {
+            var menu = views.get(actor);
+            helper.assertTrue(menu.options().stream().anyMatch(o -> o.id().equals(key) && o.enabled() == enabled),
+                    menu.panel() + " missing " + key + " enabled=" + enabled);
+        }
+
         void action(Verb verb, int value) { request(leader,verb,NONE,EMPTY,value); }
         View view() { return views.get(leader); }
 
@@ -312,7 +327,16 @@ public final class RouteProbe {
                         Set.of(),Set.of(),EMPTY));
                 if (!mixed) {
                     var goal = id.equals(leader) ? "no_deaths" : "no_merchants";
+                    station(id, MarkerType.BARRACKS, Panel.CLASS);
+                    station(id, MarkerType.ARMORY, Panel.ARMORY);
+                    station(id, MarkerType.TRAINING, Panel.TRAINING);
+                    station(id, MarkerType.TAVERN, Panel.TAVERN);
+                    station(id, MarkerType.RELICS, Panel.RELICS);
+                    station(id, MarkerType.PORTAL, Panel.PORTAL);
+                    station(id, MarkerType.CHALLENGES, Panel.CHALLENGES);
+                    checkOption(id, id(goal), true);
                     request(id,Verb.CHALLENGE,NONE,id(goal),0);
+                    checkOption(id, id(goal), false);
                 }
                 request(id,Verb.SELECT_CLASS,NONE,hero.key,0);
                 request(id,Verb.READY,NONE,EMPTY,1);
@@ -423,6 +447,26 @@ public final class RouteProbe {
                 helper.assertTrue(read(id).cosmetics().equals(earned ? Set.of(Regalia.DAWN.id()) : Set.of()),
                         "Wrong cosmetic " + read(id).cosmetics());
                 helper.assertTrue(read(id).worn().equals(EMPTY),"Cosmetic auto-equipped");
+                station(id, MarkerType.TAILOR, Panel.TAILOR);
+                checkOption(id, EMPTY, false);
+                var crown = Regalia.DAWN.id();
+                if (earned) {
+                    checkOption(id, crown, true);
+                    var original = read(id);
+                    request(id, Verb.COSMETIC, NONE, crown, 0);
+                    helper.assertTrue(Regalia.selection(read(id)).equals(crown), "Crown not worn");
+                    station(id, MarkerType.TAILOR, Panel.TAILOR);
+                    checkOption(id, crown, false);
+                    checkOption(id, EMPTY, true);
+                    request(id, Verb.COSMETIC, NONE, EMPTY, 0);
+                    helper.assertTrue(read(id).equals(original), "Removal changed unlocks");
+                    checkOption(id, crown, true);
+                } else {
+                    var menu = views.get(id);
+                    helper.assertTrue(menu.options().stream().noneMatch(o -> o.id().equals(crown)), "Locked crown listed");
+                    var denied = engine.request(id, menu.intent(Verb.COSMETIC, NONE, crown, 0));
+                    helper.assertTrue(denied == Result.FORBIDDEN && read(id).worn().equals(EMPTY), "Locked crown worn");
+                }
             }
         }
     }
