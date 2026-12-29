@@ -75,6 +75,7 @@ public final class ArenaObjectGameTests {
                 if (tested || lease.status() != Status.READY) return;
                 tested = true;
                 var p = helper.makeMockServerPlayerInLevel();
+                var ally = helper.makeMockServerPlayerInLevel();
                 try {
                     var spawn = Vec3.atBottomCenterOf(pos(plan.spawn()));
                     p.teleportTo(spawn.x, spawn.y, spawn.z);
@@ -103,18 +104,45 @@ public final class ArenaObjectGameTests {
                     helper.assertTrue(gates.size() == 1 && objects.near(p, MarkerType.PORTAL), "Duplicate/missing portal");
                     var gate = gates.getFirst();
                     helper.assertTrue(objects.clicked(p, gate).orElseThrow().type() == MarkerType.PORTAL, "Portal click");
+                    // The last enemy can die while knockback still holds the player in the air.
+                    objects.clearStations();
+                    p.teleportTo(spawn.x, spawn.y + 2.25, spawn.z);
+                    objects.portal(p);
+                    var airborneGate = level.getEntitiesOfClass(Interaction.class, box).getFirst();
+                    helper.assertTrue(lease.safe(airborneGate.blockPosition()) && objects.near(p, MarkerType.PORTAL),
+                            "No visible gate under airborne player");
+                    p.teleportTo(spawn.x, spawn.y, spawn.z);
+                    helper.assertTrue(objects.clicked(p, airborneGate).isPresent(), "Gate unusable after landing");
+                    ally.teleportTo(spawn.x, spawn.y, spawn.z);
+                    helper.assertTrue(objects.portal(ally) && objects.clicked(ally, airborneGate).isPresent(),
+                            "Nearby players could not share a gate");
+                    var origin = pos(plan.spawn());
+                    var far = BlockPos.betweenClosedStream(origin.offset(-8, 0, -8), origin.offset(8, 0, 8))
+                            .filter(lease::safe).filter(b -> airborneGate.distanceToSqr(Vec3.atBottomCenterOf(b)) > 21)
+                            .map(BlockPos::immutable).findFirst().orElseThrow();
+                    p.teleportTo(far.getX() + .5, far.getY(), far.getZ() + .5);
+                    helper.assertTrue(objects.portal(p) && objects.near(p, MarkerType.PORTAL), "No gate after rejoin");
+                    helper.assertTrue(objects.clicked(ally, airborneGate).isPresent()
+                            && level.getEntitiesOfClass(Interaction.class, box).size() == 2, "Lost the partner's gate");
+                    ally.teleportTo(p.getX(), p.getY(), p.getZ());
+                    helper.assertTrue(objects.portal(ally), "Could not regroup");
+                    helper.assertTrue(airborneGate.isRemoved() && level.getEntitiesOfClass(Interaction.class, box).size() == 1,
+                            "Old gate accumulated after rejoin");
+                    var current = level.getEntitiesOfClass(Interaction.class, box).getFirst();
                     p.teleportTo(spawn.x + 15, spawn.y, spawn.z);
-                    helper.assertTrue(objects.clicked(p, gate).isEmpty(), "Remote click");
+                    helper.assertTrue(objects.clicked(p, current).isEmpty(), "Remote click");
                     next.open(plan.markers());
                     objects.close();
                     objects.close();
-                    helper.assertTrue(gate.isRemoved() && pig.isRemoved() && !objects.owns(gate), "Stale portal or mob");
+                    helper.assertTrue(gate.isRemoved() && current.isRemoved() && pig.isRemoved() && !objects.owns(current),
+                            "Stale portal or mob");
                     helper.assertTrue(level.getEntitiesOfClass(Interaction.class, box).size() == 1,
                             "Cleanup removed another generation");
                 } finally {
                     next.close();
                     objects.close();
                     p.server.getPlayerList().remove(p);
+                    ally.server.getPlayerList().remove(ally);
                     lease.release();
                 }
             }

@@ -33,6 +33,7 @@ final class ArenaObjects implements AutoCloseable {
     private final Address address;
     private final Map<UUID, Entity> bound = new HashMap<>();
     private final Map<UUID, Station> stations = new HashMap<>();
+    private final Map<UUID, Station> routes = new HashMap<>();
     private boolean closed;
 
     ArenaObjects(ServerLevel level, RoomLease lease, Address address) {
@@ -132,22 +133,36 @@ final class ArenaObjects implements AutoCloseable {
         return stations.values().stream().anyMatch(s -> s.marker().type() == type && reachable(p, s));
     }
 
-    void portal(ServerPlayer player) {
-        if (closed || player.level() != level || near(player, MarkerType.PORTAL)) return;
+    boolean portal(ServerPlayer player) {
+        if (closed || player.level() != level || !player.isAlive() || player.isSpectator()) return false;
+        var old = routes.get(player.getUUID());
+        if (old != null && reachable(player, old)) return true;
+        var gate = stations.values().stream()
+                .filter(s -> s.marker().type() == MarkerType.PORTAL && reachable(player, s))
+                .findFirst().orElseGet(() -> placePortal(player));
+        if (gate == null) return false;
+        routes.put(player.getUUID(), gate);
+        // A rejoin can put the player back at the start, far from the original gate.
+        if (old != null && !routes.containsValue(old)) remove(old);
+        return true;
+    }
+
+    private Station placePortal(ServerPlayer player) {
         var here = player.blockPosition();
-        // Prefer a free square in view, with a fallback underfoot on a narrow bridge.
         var facing = player.getDirection();
         var candidates = List.of(here.relative(facing, 2), here.relative(facing),
                 here.relative(facing.getClockWise()), here.relative(facing.getCounterClockWise()),
-                here.relative(facing.getOpposite()), here, here.below());
-        for (BlockPos spot : candidates) {
-            if (!lease.safe(spot)) continue;
+                here.relative(facing.getOpposite()), here);
+        // Prefer the current floor. A kill may arrive in mid-jump, on steps or during knockback.
+        for (int dy : new int[]{0, -1, -2, -3, -4, 1}) for (BlockPos column : candidates) {
+            var spot = column.above(dy);
+            if (player.distanceToSqr(Vec3.atBottomCenterOf(spot)) > REACH_SQR || !lease.safe(spot)) continue;
             Point point = new Point(spot.getX(), spot.getY(), spot.getZ());
             var gate = station(new Marker(MarkerType.PORTAL, point, ""), "Выбор маршрута");
-            if (near(player, MarkerType.PORTAL)) return;
+            if (reachable(player, gate)) return gate;
             remove(gate);
         }
-        throw new IllegalStateException("No accessible route portal near " + here);
+        return null;
     }
 
     void effects() {
@@ -169,7 +184,10 @@ final class ArenaObjects implements AutoCloseable {
         remove(s.label());
     }
 
-    void clearStations() { List.copyOf(stations.values()).forEach(this::remove); }
+    void clearStations() {
+        routes.clear();
+        List.copyOf(stations.values()).forEach(this::remove);
+    }
 
     void tick() {
         // Keep ownership through LivingDeathEvent, then retire disappeared or escaped entities.
