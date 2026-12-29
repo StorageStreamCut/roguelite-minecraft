@@ -40,6 +40,14 @@ public final class RouteProbe {
     @GameTest(template = "kingdom/throne")
     public static void fourWarriors(GameTestHelper helper) { play(helper,4); }
 
+    @GameTest(template = "kingdom/throne")
+    public static void lastSurvivor(GameTestHelper h) throws IOException {
+        var host = new Host(h);
+        try { host.rescueParty(); }
+        finally { host.engine.stop(); }
+        h.succeed();
+    }
+
     @GameTest(template = "kingdom/throne", timeoutTicks = 400)
     public static void chests(GameTestHelper h) throws IOException {
         for (var kind : List.of(NodeType.CHEST_BRONZE, NodeType.CHEST_SILVER, NodeType.CHEST_GOLD, NodeType.MINIBOSS)) {
@@ -131,10 +139,10 @@ public final class RouteProbe {
                 for (var room : plan.rooms()) {
                     int x = 4 + 5 * rooms.size();
                     var points = new ArrayList<Marker>();
-                    int enemyX = 5;
+                    int enemyX = 5, soulZ = 3;
                     for (var m : room.markers()) {
                         int z = switch (m.type()) {
-                            case SOUL -> 5;
+                            case SOUL -> soulZ += 2;
                             case OBJECTIVE -> switch (m.tag()) { case "west" -> 7; case "east" -> 13; default -> 8; };
                             default -> 10;
                         };
@@ -309,6 +317,44 @@ public final class RouteProbe {
             engine.tick();
             helper.assertTrue(view().run().phase() == Phase.ACTIVE_NODE,"Failed start");
         }
+        void rescueParty() {
+            start(4,true);
+            var souls = players.keySet().stream().filter(id -> !id.equals(leader)).toList();
+            var kits = new HashMap<UUID,net.minecraft.world.item.Item>();
+            for (var id : souls) {
+                kits.put(id,players.get(id).getMainHandItem().getItem());
+                helper.assertTrue(engine.lethal(id),"Soul not pending");
+                players.get(id).getInventory().clearContent();
+            }
+            List.copyOf(stage.bound).forEach(this::defeat);
+            engine.tick();
+            next(NodeType.MERCHANT);
+            action(Verb.OPEN,Panel.SHOP.ordinal());
+            request(leader,Verb.EVENT,NONE,Market.LEAVE,0);
+            engine.tick();
+            next(NodeType.FINAL_BOSS);
+            engine.tick();
+            var carriers = stage.bound.stream().filter(id -> helper.getLevel().getEntity(id).isCurrentlyGlowing()).toList();
+            helper.assertTrue(carriers.size()==3,"Missing simultaneous carriers: "+carriers.size());
+            int expected = 0;
+            for (var carrier : carriers) {
+                defeat(carrier);
+                long restored = souls.stream().filter(id -> engine.current(leader).orElseThrow().alive(id)).count();
+                helper.assertTrue(restored==++expected,"Duplicate or missing resurrection");
+            }
+            for (var id : souls) {
+                var player = players.get(id);
+                helper.assertTrue(player.getMainHandItem().is(kits.get(id))
+                        && player.getHealth()==player.getMaxHealth()*rules.reviveFraction(),"Wrong owner or health");
+            }
+            engine.tick();
+            helper.assertTrue(stage.bound.size()==4 && view().run().wallet()==2*Balance.ECONOMY.killCredit(),
+                    "Duplicate spawn or credit");
+            defeat(stage.bound.iterator().next());
+            engine.tick();
+            helper.assertTrue(view().result()==Result.VICTORY && releases==3 && home.size()==4,"Incomplete return");
+        }
+
         void play(int count) {
             start(count, false);
             for (var member : players.keySet()) {

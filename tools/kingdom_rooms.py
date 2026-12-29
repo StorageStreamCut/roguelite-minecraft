@@ -348,6 +348,10 @@ class Room:
         if self.role in ("BATTLE","MINIBOSS","FINAL_BOSS","OBJECTIVE"):
             self.mark("ENEMY",2,2)
             self.mark("SOUL",0,-3)
+            # One survivor can bring three souls into a single boss room.
+            if self.role in ("OBJECTIVE","MINIBOSS","FINAL_BOSS"):
+                for x in (-3,3):
+                    self.mark("SOUL",x,0)
             self.mark("OBJECTIVE",0,0,"centre",GOLD)
             if self.role=="OBJECTIVE":
                 self.mark("OBJECTIVE",-3,3,"west",GOLD)

@@ -7,6 +7,15 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class KingdomTest {
+    @Test void finalRoomAloneHasSpaceForAllThreeSouls() {
+        for (var room : Kingdom.manifest().rooms()) {
+            if (room.role()!=Role.OBJECTIVE && room.role()!=Role.MINIBOSS && room.role()!=Role.FINAL_BOSS) continue;
+            var souls = room.markers().stream().filter(m -> m.type()==MarkerType.SOUL)
+                    .map(Marker::at).distinct().count();
+            assertTrue(souls >= 3, room.structure().toString());
+        }
+    }
+
     @Test void allMarkersFitAndDoorsAreClear() throws Exception {
         var manifest = Kingdom.manifest();
         var rooms = new ArrayList<>(manifest.rooms());
