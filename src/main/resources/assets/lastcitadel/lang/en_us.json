@@ -3,5 +3,7 @@
   "key.lastcitadel.bastion": "Bastion",
   "item.lastcitadel.sword_shield": "Guard sword",
   "item.lastcitadel.battle_axe": "Battle axe",
-  "item.lastcitadel.citadel_shield": "Citadel shield"
+  "item.lastcitadel.citadel_shield": "Citadel shield",
+  "key.lastcitadel.sword": "Sword",
+  "key.lastcitadel.axe": "Axe"
 }
