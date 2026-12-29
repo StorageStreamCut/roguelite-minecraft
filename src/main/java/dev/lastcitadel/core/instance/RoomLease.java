@@ -32,6 +32,8 @@ public final class RoomLease {
     private boolean touched;
     private boolean releasing;
     private boolean closed;
+    private boolean quarantined;
+    private long loadingSince;
     private Status status = Status.PREPARING;
     private int clearing;
     private Iterator<BlockPos> blocks = java.util.Collections.emptyIterator();
@@ -62,6 +64,13 @@ public final class RoomLease {
     }
 
     public Status status() { return status; }
+    boolean working() { return !closed && (releasing || status == Status.PREPARING); }
+    boolean quarantined() { return quarantined; }
+    void quarantine() {
+        quarantined = true;
+        status = Status.FAILED;
+        closeTickets();
+    }
     public boolean closed() { return closed; }
     public int tickets() { return requested; }
     public boolean safe(BlockPos p) { return !releasing && status == Status.READY && placement.safe(p); }
@@ -69,6 +78,11 @@ public final class RoomLease {
 
     private boolean ready() {
         if (loaded) return true;
+        // Chunk generation is asynchronous. Multiple slices can run within one tick and
+        // GameTestServer advances without a 50 ms tick delay. Never count polls as time.
+        if (requested == 0) loadingSince = System.nanoTime();
+        if (System.nanoTime() - loadingSince > java.util.concurrent.TimeUnit.MINUTES.toNanos(2))
+            throw new IllegalStateException("Timed out loading room chunks " + chunks);
         var source = level.getChunkSource();
         if (requested < chunks.size()) {
             source.addRegionTicket(TICKET, chunks.get(requested), ENTITY_TICKING, ticket);

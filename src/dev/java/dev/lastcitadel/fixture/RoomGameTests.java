@@ -31,7 +31,7 @@ public final class RoomGameTests {
         catch (IOException e) { throw new IllegalStateException(e); }
     }
 
-    @GameTest(template = "fixture/empty", timeoutTicks = 4000)
+    @GameTest(template = "fixture/empty", timeoutTicks = 12000)
     public static void hundredPhysicalDungeons(GameTestHelper helper) {
         var level = helper.getLevel();
         var config = rules(level);
@@ -92,7 +92,7 @@ public final class RoomGameTests {
         });
     }
 
-    @GameTest(template = "fixture/empty", timeoutTicks = 4000)
+    @GameTest(template = "fixture/empty", timeoutTicks = 12000)
     public static void rejectEmbeddedSpawnAndReleasePartialPlacement(GameTestHelper helper) {
         var level = helper.getLevel();
         var config = rules(level);
