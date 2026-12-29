@@ -26,25 +26,58 @@ import static dev.lastcitadel.api.Contract.*;
 /** Dev copy only. Exercise the installed screens, vanilla movement, attacks and server-owned run. */
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class CrownProbe {
+    private static final String MODE=System.getProperty("lastcitadel.probe","");
+    private static final Hero HERO=switch (MODE) {
+        case "crown" -> Hero.WARRIOR;
+        case "crown-ranger" -> Hero.RANGER;
+        case "crown-mage" -> Hero.MAGE;
+        case "crown-priest" -> Hero.PRIEST;
+        default -> null;
+    };
+    private static Gear purchase;
     private static int step, tick, after, diamonds, level, phases, skills, lastCast, lastAttack;
+    private static int kingShot, resultAt, switchAt, pauseAt, homeAt;
+    private static boolean failed;
     private static UUID party, run;
     private static final Set<String> captures = new HashSet<>();
     private static final Minecraft mc = Minecraft.getInstance();
 
     @SubscribeEvent public static void onTick(ClientTickEvent.Post event) {
-        if (!"crown".equals(System.getProperty("lastcitadel.probe")) || step < 0
+        if (HERO==null || step < 0
                 || mc.getCurrentServer() == null || !"127.0.0.1:25641".equals(mc.getCurrentServer().ip)
                 || mc.level == null || mc.gameMode == null || mc.player == null) return;
         var p = mc.player;
         var v = ClientBridge.current().orElse(null);
-        if (++tick < after) return;
-        if (tick > 4800 || v != null && v.result() == Result.DEFEAT) {
+        if (++tick==1) {
+            purchase=switch (HERO) {
+                case WARRIOR -> Gear.AXE;
+                case RANGER -> Gear.SWIFT;
+                case MAGE -> Gear.FROST;
+                case PRIEST -> Gear.HOLY;
+            };
+            after=135;
+        }
+        if (tick < after) return;
+        if (tick > 4800) {
             LastCitadel.LOG.error("LC_CROWN FAIL step={} pos={} screen={} view={}", step, p.position(), mc.screen, v);
             capture("fail");
             finish();
             return;
         }
         if (v == null) return;
+        if (v.panel()==Panel.RESULT && (v.result()==Result.DEFEAT || v.result()==Result.VICTORY)) {
+            release();
+            if (resultAt==0) resultAt=tick;
+            if (tick-resultAt<10) return;
+            if (v.result()==Result.DEFEAT && step<19) {
+                if (!click("К группе")) return;
+                LastCitadel.LOG.error("LC_CROWN FAIL defeated role={} step={} phases={} skills={}",HERO,step,phases,skills);
+                failed=true;
+                step=19;
+                after=tick+10;
+                return;
+            }
+        }
         var r = v.run();
         var me = v.party().players().stream().filter(m -> m.id().equals(p.getUUID())).findFirst().orElse(null);
         boolean home = mc.level.dimension().equals(Level.OVERWORLD) && mc.gameMode.getPlayerMode() == GameType.SURVIVAL;
@@ -64,23 +97,56 @@ public final class CrownProbe {
                         || !click("Выбрать класс")) return;
                 party = v.party().partyId();
             }
-            case 3 -> { if (v.panel()!=Panel.CLASS || v.options().size()!=4 || !click("Воин")) return; }
+            case 3 -> { if (v.panel()!=Panel.CLASS || v.options().size()!=4 || !click(HERO.title)) return; }
             case 4 -> { if (!click("Подтвердить")) return; }
-            case 5 -> { if (v.panel()!=Panel.PARTY || me==null || !me.classId().equals(Hero.WARRIOR.key) || !click("Я готов")) return; }
+            case 5 -> { if (v.panel()!=Panel.PARTY || me==null || !me.classId().equals(HERO.key) || !click("Я готов")) return; }
             case 6 -> { if (r.phase()!=Phase.READY || !click("В лобби")) return; }
             case 7 -> { if (!station(true)) return; }
             case 8 -> { if (v.panel()!=Panel.PORTAL || !click("Начать")) return; }
             case 9 -> {
                 if (r.phase()!=Phase.ACTIVE_NODE || r.current()!=0 || r.wallet()!=0 || NONE.equals(r.runId())
                         || !r.objective().id().equals(id("clearance")) || r.objective().goal()!=2
-                        || me==null || !me.combat().weaponId().equals(id("sword_shield"))) return;
+                        || me==null) return;
+                if (pauseAt==0) {
+                    if (mc.screen!=null) return;
+                    mc.setScreen(new net.minecraft.client.gui.screens.PauseScreen(true));
+                    press(GLFW.GLFW_KEY_Z);
+                    press(GLFW.GLFW_KEY_X);
+                    pauseAt=tick;
+                    return;
+                }
+                if (pauseAt>0) {
+                    if (tick-pauseAt<8) return;
+                    if (!(mc.screen instanceof net.minecraft.client.gui.screens.PauseScreen)) return;
+                    mc.screen.onClose();
+                    pauseAt=-1;
+                    press(GLFW.GLFW_KEY_E);
+                    press(GLFW.GLFW_KEY_7);
+                    after=tick+8;
+                    return;
+                }
+                if (mc.screen!=null || me.combat().firstCooldown()!=0 || me.combat().secondCooldown()!=0
+                        || switchAt==0 && p.getInventory().selected!=0) return;
+                if (HERO==Hero.RANGER && switchAt==0 && me.combat().weaponId().equals(id("short_bow"))) {
+                    press(GLFW.GLFW_KEY_V);
+                    switchAt=tick;
+                    return;
+                }
+                if (HERO==Hero.RANGER && switchAt>0) {
+                    if (tick-switchAt<7 || !me.combat().weaponId().equals(id("dagger"))) return;
+                    capture("dagger");
+                    press(GLFW.GLFW_KEY_R);
+                    switchAt=-1;
+                    return;
+                }
+                if (!me.combat().weaponId().equals(HERO.definition.starter().getFirst())) return;
                 run = r.runId();
             }
             case 10, 16 -> {
                 if (!r.runId().equals(run)) return;
                 if (step==10 && r.phase()==Phase.ACTIVE_NODE) { fight(r,me); return; }
                 release();
-                if (r.phase()!=Phase.ROUTE_SELECTION || r.wallet()!=(step==10 ? 20 : 10)
+                if (r.phase()!=Phase.ROUTE_SELECTION || r.wallet()!=(step==10 ? 20 : 20-purchase.offer().cost())
                         || !r.route().isEmpty() || !station(false)) return;
             }
             case 11, 17 -> {
@@ -88,8 +154,8 @@ public final class CrownProbe {
                         || !click(step==11 ? "Торговец" : "Финальный босс")) return;
             }
             case 12 -> { if (r.phase()!=Phase.ACTIVE_NODE || r.current()!=1 || !station(false)) return; }
-            case 13 -> { if (v.panel()!=Panel.SHOP || r.wallet()!=20 || !click("Боевой топор")) return; }
-            case 14 -> { if (r.wallet()!=10 || !me.combat().weaponId().equals(id("battle_axe"))) return; }
+            case 13 -> { if (v.panel()!=Panel.SHOP || r.wallet()!=20 || !click(purchase.display.name())) return; }
+            case 14 -> { if (r.wallet()!=20-purchase.offer().cost() || !me.combat().weaponId().equals(purchase.display.id())) return; }
             case 15 -> { if (!click("Завершить покупки")) return; }
             case 18 -> {
                 if (r.phase()==Phase.ACTIVE_NODE && r.current()==2 && r.runId().equals(run)) {
@@ -106,7 +172,11 @@ public final class CrownProbe {
             case 20 -> {
                 if (!home || !NONE.equals(v.party().partyId()) || mc.screen!=null
                         || p.getInventory().countItem(Items.DIAMOND)!=diamonds || p.experienceLevel!=level) return;
-                LastCitadel.LOG.info("LC_CROWN PASS party={} run={} diamonds={} xp={} ticks={}",party,run,diamonds,level,tick);
+                if (homeAt==0) homeAt=tick;
+                if (tick-homeAt<24) return;
+                capture("home");
+                LastCitadel.LOG.info("LC_CROWN {} role={} party={} run={} diamonds={} xp={} ticks={} skills={} phases={}",
+                        failed ? "restored" : "PASS",HERO,party,run,diamonds,level,tick,skills,phases);
                 finish();
                 return;
             }
@@ -191,7 +261,7 @@ public final class CrownProbe {
         if (phase>0 && (phases & (1<<(phase-1)))==0) {
             LastCitadel.LOG.info("LC_CROWN king phase={} tick={} hp={}",phase,tick,p.getHealth());
             phases|=1<<(phase-1);
-            capture("king-"+phase);
+            kingShot=tick+6;
         }
         var mob=mc.level.getEntitiesOfClass(Revenant.class,p.getBoundingBox().inflate(75)).stream()
                 .filter(Revenant::isAlive).min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
@@ -199,6 +269,30 @@ public final class CrownProbe {
         double dist=p.distanceTo(mob);
         boolean visible=p.hasLineOfSight(mob);
         aim(visible ? mob.position().add(0,1.35,0) : waypoint(mob.blockPosition()).add(0,1.5,0));
+        if (kingShot!=0 && tick>=kingShot && phase>0 && visible && dist<14) {
+            capture("king-"+phase);
+            kingShot=0;
+        }
+        if (HERO!=Hero.WARRIOR) {
+            boolean firing=visible && dist<15;
+            mc.options.keyUp.setDown(!visible || dist>8);
+            mc.options.keyDown.setDown(visible && dist<4 && !p.horizontalCollision);
+            mc.options.keyLeft.setDown(firing && (dist<7 || mob.windingUp() || phase==3));
+            mc.options.keyUse.setDown(firing);
+            if (firing && tick-lastCast>14) {
+                if (stat.firstCooldown()==0 && (HERO!=Hero.PRIEST || dist<7.8)) {
+                    press(GLFW.GLFW_KEY_Z);
+                    lastCast=tick;
+                } else if (stat.secondCooldown()==0 && (dist<5 || (skills&2)==0 || HERO==Hero.PRIEST)) {
+                    press(GLFW.GLFW_KEY_X);
+                    lastCast=tick;
+                }
+            }
+            if (firing && skills==3) capture("combat-"+step);
+            if (tick%80==0) LastCitadel.LOG.info("LC_CROWN target={} hp={} visible={} firing={} use={} cd={}/{}",
+                    mob.kind(),mob.getHealth(),visible,firing,p.isUsingItem(),stat.firstCooldown(),stat.secondCooldown());
+            return;
+        }
         mc.options.keyUp.setDown(!visible || dist>2.25);
         boolean block=visible && mob.windingUp() && (phase!=3 || mob.kind()!=Bestiary.Kind.KING);
         mc.options.keyUse.setDown(block);
@@ -221,6 +315,7 @@ public final class CrownProbe {
     private static void release() {
         mc.options.keyUp.setDown(false);
         mc.options.keyUse.setDown(false);
+        mc.options.keyDown.setDown(false);
         mc.options.keyLeft.setDown(false);
     }
     private static void finish() {
