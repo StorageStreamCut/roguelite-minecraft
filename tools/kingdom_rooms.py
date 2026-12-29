@@ -327,7 +327,7 @@ class Room:
                     self.put(16*s,1,z+d,OAK)
                     if abs(d)==2:
                         self.put(16*s,2,z+d,WARM)
-        for tag,x,z in (("smith",-15,-6),("keeper",15,-15),("tailor",15,-5),("innkeeper",-15,15),
+        for tag,x,z in (("smith",-17,-5),("keeper",14,-13),("tailor",14,-3),("innkeeper",-14,13),
                         ("guard_w",-8,0),("guard_e",8,0)):
             self.mark("NPC",x,z,tag)
 

@@ -111,36 +111,36 @@
       {
         "type": "NPC",
         "at": {
-          "x": 5,
+          "x": 3,
           "y": 1,
-          "z": 14
+          "z": 15
         },
         "tag": "smith"
       },
       {
         "type": "NPC",
         "at": {
-          "x": 35,
+          "x": 34,
           "y": 1,
-          "z": 5
+          "z": 7
         },
         "tag": "keeper"
       },
       {
         "type": "NPC",
         "at": {
-          "x": 35,
+          "x": 34,
           "y": 1,
-          "z": 15
+          "z": 17
         },
         "tag": "tailor"
       },
       {
         "type": "NPC",
         "at": {
-          "x": 5,
+          "x": 6,
           "y": 1,
-          "z": 35
+          "z": 33
         },
         "tag": "innkeeper"
       },

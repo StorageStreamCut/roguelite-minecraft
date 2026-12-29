@@ -2,6 +2,8 @@ package dev.lastcitadel.client;
 
 import dev.lastcitadel.LastCitadel;
 import dev.lastcitadel.api.ClientBridge;
+import dev.lastcitadel.gameplay.Court;
+import net.minecraft.world.entity.Interaction;
 import dev.lastcitadel.client.classselect.ClassScreen;
 import java.util.Set;
 import net.minecraft.client.KeyMapping;
@@ -33,11 +35,17 @@ public final class StationsProbe {
             new Stop("Доска испытаний", Panel.CHALLENGES), new Stop("Начать забег", Panel.PORTAL)
     };
     private enum Step {
-        HOME, ENTER, GROUP, FRONT, PHOTO, WALK, INSPECT, REMOVE, EQUIP, CHECK, CLOSE, APPROACH, AIM, FIRE, SCORE, EXIT, RETURN, DONE
+        HOME, ENTER, GROUP, PATROL, FRONT, PHOTO, WALK, INSPECT, REMOVE, EQUIP, CHECK, CLOSE, FACE, TALK, PORTRAIT, CIRCLET, APPROACH, AIM, FIRE, SCORE, EXIT, RETURN, DONE
     }
     private static final String MODE = System.getProperty("lastcitadel.probe", "");
     private static final boolean REWEAR = MODE.equals("stations-worn");
-    private static final boolean YARD = MODE.equals("stations-yard");
+    private static final boolean PATROL = MODE.equals("stations-patrol");
+    private static final boolean PEOPLE = MODE.equals("stations-court") || PATROL;
+    private static final String[] GUIDES = {"guard_e", "guard_w", "herald"};
+    private BlockPos court;
+    private int guide, lineAt;
+    private static final boolean YARD = MODE.equals("stations-yard") || PEOPLE;
+    private String resident;
     private static StationsProbe probe;
     private BlockPos middle;
     private int shot, answers;
@@ -92,7 +100,38 @@ public final class StationsProbe {
                 if (input.click("Войти в цитадель")) go(Step.GROUP);
             }
             case GROUP -> {
-                if (view.panel() == Panel.PARTY && input.click("В лобби")) go(REWEAR ? Step.FRONT : Step.WALK);
+                if (view.panel() == Panel.PARTY && input.click("В лобби")) go(REWEAR ? Step.FRONT : PATROL ? Step.PATROL : Step.WALK);
+            }
+            case PATROL -> {
+                if (mc.screen != null || view.panel() != Panel.NONE) return;
+                if (court == null) court = origin();
+                if (court == null) return;
+                var m = Court.PEOPLE.stream().filter(a -> a.tag().equals(GUIDES[guide])).findFirst().orElseThrow();
+                var point = Court.feet(m, mc.level.getGameTime(), 0).add(Vec3.atLowerCornerOf(court)).add(0, 1.48, 0);
+                var eye = mc.player.getEyePosition();
+                // Stay in the open aisle, away from the lamps separating the central nave.
+                double aisle = court.getX() + (guide == 1 ? 10.75 : 30.25);
+                double clear = court.getZ() + 23.5;
+                if (Math.abs(eye.x - aisle) > .52) {
+                    var path = Math.abs(eye.z - clear) > .55 && guide < 2
+                            ? new Vec3(eye.x, eye.y, clear) : new Vec3(aisle, eye.y, eye.z);
+                    aim(path);
+                    mc.options.keyUp.setDown(true);
+                    return;
+                }
+                if (eye.distanceTo(point) > (guide == 2 ? 3.9 : 2.8) && lineAt == 0) {
+                    aim(new Vec3(aisle, eye.y, point.z));
+                    mc.options.keyUp.setDown(true);
+                    return;
+                }
+                input.stop();
+                aim(point);
+                if (lineAt == 0) lineAt = ticks + 7;
+                if (ticks == lineAt) input.key(GLFW.GLFW_KEY_J);
+                if (ticks < lineAt + 10) return;
+                capture("npc-" + GUIDES[guide]);
+                lineAt = 0;
+                go(++guide == 1 ? Step.PATROL : Step.WALK);
             }
             case FRONT -> {
                 if (mc.screen != null || view.panel() != Panel.NONE
@@ -136,8 +175,48 @@ public final class StationsProbe {
                 if (!shown(view)) return;
                 mc.screen.onClose();
                 index++;
-                go(YARD && view.panel() == Panel.TRAINING ? Step.APPROACH
+                resident = switch (view.panel()) {
+                    case ARMORY -> "smith";
+                    case TAVERN -> "innkeeper";
+                    case RELICS -> "keeper";
+                    case TAILOR -> "tailor";
+                    default -> null;
+                };
+                go(PATROL && view.panel() == Panel.CHALLENGES ? Step.PATROL
+                        : PEOPLE && resident != null ? Step.FACE : YARD && view.panel() == Panel.TRAINING ? Step.APPROACH
                         : index < ROUTE.length ? Step.WALK : Step.EXIT);
+            }
+            case FACE -> {
+                if (mc.screen != null || view.panel() != Panel.NONE) return;
+                var origin = origin();
+                if (origin == null) return;
+                var m = Court.PEOPLE.stream().filter(a -> a.tag().equals(resident)).findFirst().orElseThrow();
+                var point = Vec3.atBottomCenterOf(origin.offset(Court.pos(m.at()))).add(0, 1.48, 0);
+                var spot = point.add(m.at().x() < 20 ? 2.85 : -2.85, 0, resident.equals("smith") ? -1.5 : 0);
+                if (mc.player.getEyePosition().distanceTo(spot) > .53) {
+                    aim(spot);
+                    mc.options.keyUp.setDown(true);
+                    return;
+                }
+                input.stop();
+                aim(point);
+                go(Step.TALK);
+            }
+            case TALK -> {
+                input.key(GLFW.GLFW_KEY_J);
+                go(Step.PORTRAIT);
+            }
+            case PORTRAIT -> {
+                capture("npc-" + resident);
+                if (resident.equals("keeper")) {
+                    var eye = mc.player.getEyePosition();
+                    aim(eye.add(4.5, 1.8, 0));
+                    go(Step.CIRCLET);
+                } else go(Step.WALK);
+            }
+            case CIRCLET -> {
+                capture("circlet");
+                go(Step.WALK);
             }
             case APPROACH -> {
                 if (mc.screen != null || view.panel() != Panel.NONE) return;
@@ -199,6 +278,12 @@ public final class StationsProbe {
             }
             case DONE -> {}
         }
+    }
+
+    private BlockPos origin() {
+        var seen = mc.level.getEntitiesOfClass(Interaction.class, mc.player.getBoundingBox().inflate(52))
+                .stream().map(Interaction::blockPosition).collect(Collectors.toSet());
+        return Court.locate(seen).orElse(null);
     }
 
     private void aim(Vec3 target) {

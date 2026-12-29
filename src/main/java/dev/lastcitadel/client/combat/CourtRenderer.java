@@ -6,7 +6,11 @@ import dev.lastcitadel.gameplay.Court;
 import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.FogRenderer.FogMode;
 import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.world.level.material.FogType;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
@@ -29,7 +33,17 @@ import static dev.lastcitadel.api.Contract.*;
 /** Cosmetic only. Nothing here participates in targeting, collisions or station ownership. */
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class CourtRenderer {
+    private static final Residents RESIDENTS = new Residents();
     private static BlockPos origin;
+    private static boolean trophy;
+
+    @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
+    public static final class Bindings {
+        @SubscribeEvent public static void register(RegisterKeyMappingsEvent event) {
+            event.register(Residents.TALK);
+        }
+    }
+
     private static final Map<String, ModelPart> MODELS = new HashMap<>();
 
     private static boolean lobby(Minecraft mc) {
@@ -43,19 +57,41 @@ public final class CourtRenderer {
         var mc = Minecraft.getInstance();
         if (!lobby(mc)) {
             origin = null;
-            return;
+            trophy = false;
+        } else {
+            var view = ClientBridge.current().orElseThrow();
+            if (view.panel() == Panel.RELICS && view.result() == Result.OK) trophy = Court.trophy(view.options());
+            if (mc.player.tickCount % (origin == null ? 5 : 40) == 0) {
+                var seen = new HashSet<BlockPos>();
+                for (var hit : mc.level.getEntitiesOfClass(Interaction.class, mc.player.getBoundingBox().inflate(52)))
+                    seen.add(hit.blockPosition());
+                origin = Court.locate(seen).orElse(null);
+            }
         }
-        if (mc.player.tickCount % (origin == null ? 5 : 40) != 0) return;
-        var seen = new HashSet<BlockPos>();
-        for (var hit : mc.level.getEntitiesOfClass(Interaction.class, mc.player.getBoundingBox().inflate(52)))
-            seen.add(hit.blockPosition());
-        origin = Court.locate(seen).orElse(null);
+        RESIDENTS.tick(mc, origin);
+    }
+
+    @SubscribeEvent public static void mist(ViewportEvent.RenderFog event) {
+        if (origin == null || !lobby(Minecraft.getInstance()) || event.getType() != FogType.NONE
+                || event.getMode() != FogMode.FOG_TERRAIN || event.getFarPlaneDistance() < 30) return;
+        event.setNearPlaneDistance(Math.min(event.getNearPlaneDistance(), 14));
+        event.setFarPlaneDistance(Math.min(event.getFarPlaneDistance(), 56));
+        event.setCanceled(true);
+    }
+
+    @SubscribeEvent public static void twilight(ViewportEvent.ComputeFogColor event) {
+        if (origin == null || !lobby(Minecraft.getInstance())
+                || event.getCamera().getFluidInCamera() != FogType.NONE) return;
+        event.setRed(.12f + event.getRed() * .42f);
+        event.setGreen(.10f + event.getGreen() * .42f);
+        event.setBlue(.22f + event.getBlue() * .42f);
     }
 
     @SubscribeEvent public static void hint(RenderGuiEvent.Post event) {
         var mc = Minecraft.getInstance();
-        if (origin == null || !lobby(mc) || mc.screen != null || mc.options.hideGui
-                || !(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK
+        if (origin == null || !lobby(mc) || mc.screen != null || mc.options.hideGui) return;
+        RESIDENTS.dialogue(mc, event.getGuiGraphics(), trophy);
+        if (!(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK
                 || mc.player.isSpectator() || !mc.player.getMainHandItem().isEmpty()
                 || hit.getDirection() != Direction.EAST
                 || !Court.TARGETS.contains(hit.getBlockPos().subtract(origin))
@@ -74,6 +110,24 @@ public final class CourtRenderer {
         if (origin == null || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;
         var mc = Minecraft.getInstance();
         if (!lobby(mc)) return;
+        long tick = mc.level.getGameTime();
+        float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
+        for (var m : Court.PEOPLE) {
+            Vec3 feet = Court.feet(m, tick, partial).add(Vec3.atLowerCornerOf(origin));
+            if (!mc.level.isLoaded(BlockPos.containing(feet))
+                    || !event.getFrustum().isVisible(new AABB(feet, feet.add(0, 2.4, 0)).inflate(.95))) continue;
+            String name = m.tag().startsWith("guard_") ? "guard" : m.tag();
+            var model = MODELS.computeIfAbsent(name, n -> RetinueRenderer.mesh(n).bakeRoot());
+            float yaw = Residents.pose(model, m.tag(), tick, partial);
+            draw(event, name, feet.add(0, 1.5, 0), yaw, LevelRenderer.getLightColor(mc.level, BlockPos.containing(feet).above()));
+        }
+        if (trophy) {
+            var pos = origin.offset(Court.TROPHY);
+            if (mc.level.isLoaded(pos) && mc.level.getBlockState(pos.below()).is(Blocks.RAW_GOLD_BLOCK)
+                    && mc.level.isEmptyBlock(pos) && event.getFrustum().isVisible(new AABB(pos).inflate(.5))) {
+                draw(event, "circlet", Vec3.atCenterOf(pos), ((tick % 180) + partial) * 2, 0xf000f0);
+            }
+        }
         for (var target : Court.TARGETS) {
             var pos = origin.offset(target);
             if (!mc.level.isLoaded(pos) || !mc.level.getBlockState(pos).is(Blocks.TARGET)
