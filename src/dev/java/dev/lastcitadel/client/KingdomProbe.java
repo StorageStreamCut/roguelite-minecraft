@@ -9,6 +9,7 @@ import java.util.Set;
 import java.util.UUID;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.Items;
@@ -18,6 +19,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
+import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import org.lwjgl.glfw.GLFW;
 import static dev.lastcitadel.api.Contract.*;
 
@@ -25,6 +27,7 @@ import static dev.lastcitadel.api.Contract.*;
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class KingdomProbe {
     private static final String MODE = System.getProperty("lastcitadel.probe", "");
+    private static final int GROUP = MODE.matches("coop[2-4]") ? MODE.charAt(4) - '0' : 1;
     private static final Set<String> RELICS = Set.of("fallen_crown", "last_order", "rift", "redemption");
     private static KingdomProbe probe;
 
@@ -35,27 +38,39 @@ public final class KingdomProbe {
 
     private final Minecraft mc;
     private final ProbeControls input;
+    private final CoopProbe coop;
     private Step step = Step.HOME;
     private UUID party, run;
     private final Set<Integer> phases = new LinkedHashSet<>();
     private final Set<Integer> rendered = new LinkedHashSet<>();
-    private int ticks, next, coins, price, phaseAt;
+    private int ticks, next, coins, price, phaseAt, homeTicks, shownPhase;
+    private Screen shown;
     private boolean done, cast;
     private String reward;
 
     private KingdomProbe(Minecraft mc) {
         this.mc = mc;
         input = new ProbeControls(mc);
+        coop = GROUP == 1 ? null : new CoopProbe(GROUP, input);
+    }
+
+    // At low frame rates several ticks can run before one frame. Do not click a new
+    // screen or label a phase screenshot while the framebuffer still shows the old one.
+    @SubscribeEvent public static void frame(RenderFrameEvent.Post event) {
+        if (probe == null || probe.done) return;
+        probe.shown = probe.mc.screen;
+        probe.shownPhase = ClientBridge.current().map(v -> v.run().objective().bossPhase()).orElse(0);
     }
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
-        if (!MODE.equals("kingdom") && !MODE.equals("collection")) return;
+        if (!MODE.equals("kingdom") && !MODE.equals("collection") && GROUP == 1) return;
         var mc = Minecraft.getInstance();
         if (mc.getCurrentServer() == null || !"127.0.0.1:25641".equals(mc.getCurrentServer().ip)) return;
         if (probe == null) probe = new KingdomProbe(mc);
         if (probe.done || mc.player == null || mc.level == null || mc.gameMode == null) return;
         var view = ClientBridge.current().orElse(null);
-        if (++probe.ticks > 3600) probe.finish(false, "timeout", view);
+        if (mc.player.isDeadOrDying()) probe.finish(false, "vanilla death", view);
+        else if (++probe.ticks > (GROUP == 1 ? 3600 : 9600)) probe.finish(false, "timeout", view);
         else if (view != null) {
             if (view.run().phase() == Phase.ACTIVE_NODE && mc.screen == null
                     && probe.rendered.add(view.run().current())) {
@@ -66,7 +81,7 @@ public final class KingdomProbe {
                 }
                 LastCitadel.LOG.info("LC_TEST arena rendered node={} tick={} pos={}", view.run().current(), probe.ticks, at);
             }
-            if (probe.ticks >= probe.next) probe.advance(view);
+            if (probe.ticks >= probe.next && (mc.screen == null || mc.screen == probe.shown)) probe.advance(view);
         }
     }
 
@@ -92,9 +107,11 @@ public final class KingdomProbe {
             }
             case ENTER -> { if (!input.click("Войти в цитадель")) return; }
             case PARTY -> {
-                if (!mc.level.dimension().equals(MinecraftPlatform.DIMENSION) || v.panel() != Panel.PARTY
+                if (!mc.level.dimension().equals(MinecraftPlatform.DIMENSION)
                         || v.party().partyId().equals(NONE) || mc.gameMode.getPlayerMode() != GameType.ADVENTURE
                         || !p.getInventory().isEmpty() || p.experienceLevel != 0 || r.wallet() != 0) return;
+                if (coop != null && !coop.assembled(v, me, ticks)) return;
+                if (v.panel() != Panel.PARTY) return;
                 party = v.party().partyId();
                 if (MODE.equals("collection")) {
                     if (input.click("В лобби")) go(Step.KEEPER, v);
@@ -108,7 +125,10 @@ public final class KingdomProbe {
                 if (v.panel() != Panel.PARTY || !me.classId().equals(id("warrior")) || !input.click("Я готов")) return;
             }
             case CLOSE -> { if (r.phase() != Phase.READY || !input.click("В лобби")) return; }
-            case GATE -> { if (!input.interact("Начать забег")) return; }
+            case GATE -> {
+                if (coop != null && !coop.captain()) { go(Step.BATTLE, v); return; }
+                if (!input.interact("Начать забег")) return;
+            }
             case START -> { if (v.panel() != Panel.PORTAL || !input.click("Начать")) return; }
             case BATTLE -> {
                 if (!active(r, 0, "clearance") || r.wallet() != 0 || r.objective().goal() <= 0
@@ -127,8 +147,9 @@ public final class KingdomProbe {
             }
             case MARKET, FINAL -> {
                 if (v.panel() != Panel.ROUTE || r.route().size() != 3
-                        || r.route().stream().filter(RouteNode::available).count() != 1
-                        || !input.click(step == Step.MARKET ? "Торговец" : "Финальный босс")) return;
+                        || r.route().stream().filter(RouteNode::available).count() != 1) return;
+                String name = step == Step.MARKET ? "Торговец" : "Финальный босс";
+                if (coop == null ? !input.click(name) : !coop.route(v, name, ticks)) return;
             }
             case SHOP -> {
                 if (!active(r, 1, "market") || r.wallet() != coins || !input.interact("Торговец")) return;
@@ -138,16 +159,17 @@ public final class KingdomProbe {
                 var axe = v.options().stream().filter(o -> o.id().equals(id("battle_axe"))).findFirst().orElse(null);
                 if (axe == null) { finish(false, "missing axe offer", v); return; }
                 price = axe.price();
-                if (price <= 0 || !input.click(axe.name())) return;
+                if (price <= 0 || (coop == null || coop.buyer()) && !input.click(axe.name())) return;
             }
             case LEAVE -> {
-                if (r.wallet() != coins - price || !me.combat().weaponId().equals(id("battle_axe"))
-                        || v.options().stream().anyMatch(o -> o.id().equals(id("battle_axe")))
-                        || !input.click("Завершить покупки")) return;
+                if (r.wallet() != coins - price || !equipment(v)) return;
+                boolean offered = v.options().stream().anyMatch(o -> o.id().equals(id("battle_axe")));
+                if (offered == (coop == null || coop.buyer())) return;
+                if (coop == null ? !input.click("Завершить покупки") : !coop.closeMarket(v, ticks)) return;
             }
             case BOSS -> {
                 if (!active(r, 2, "king") || r.wallet() != coins - price
-                        || !me.combat().weaponId().equals(id("battle_axe"))) return;
+                        || !equipment(v)) return;
             }
             case KING -> {
                 if (v.panel() != Panel.RESULT) { fight(v, me); return; }
@@ -177,14 +199,27 @@ public final class KingdomProbe {
                 if (mc.screen != null || v.panel() != Panel.NONE) return;
                 input.key(GLFW.GLFW_KEY_G);
             }
-            case EXIT -> { if (v.panel() != Panel.PARTY || !input.click("В свой мир")) return; }
+            case EXIT -> {
+                if (v.panel() != Panel.PARTY || coop != null && !coop.canExit(v) || !input.click("В свой мир")) return;
+            }
             case CHECK -> {
-                if (!home || !v.party().partyId().equals(NONE)) return;
+                // A death in the overworld can arrive a few packets after the inventory.
+                homeTicks = home && v.party().partyId().equals(NONE) ? homeTicks + 1 : 0;
+                if (homeTicks < 40) return;
                 finish(true, "returned", v);
                 return;
             }
         }
         go(Step.values()[step.ordinal() + 1], v);
+    }
+
+    private boolean equipment(View view) {
+        if (view.party().players().size() != GROUP) return false;
+        for (var member : view.party().players()) {
+            boolean buyer = coop == null || member.name().equals("Citadel2");
+            if (!member.combat().weaponId().equals(id(buyer ? "battle_axe" : "sword_shield"))) return false;
+        }
+        return true;
     }
 
     private static boolean active(RunSnapshot run, int node, String objective) {
@@ -206,7 +241,7 @@ public final class KingdomProbe {
                         .thenComparingDouble(p::distanceToSqr)).orElse(null);
         if (target == null) { input.stop(); return; }
         input.melee(target);
-        if (phase > 0 && phaseAt > 0 && ticks - phaseAt >= 4 && p.distanceToSqr(target) < 36) {
+        if (phase > 0 && shownPhase == phase && phaseAt > 0 && ticks - phaseAt >= 4 && p.distanceToSqr(target) < 36) {
             shot("phase-" + phase);
             phaseAt = 0;
         }

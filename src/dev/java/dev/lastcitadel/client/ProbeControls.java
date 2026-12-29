@@ -28,6 +28,12 @@ final class ProbeControls {
         KeyMapping.click(InputConstants.Type.KEYSYM.getOrCreate(code));
     }
 
+    boolean disabled(String name) {
+        return mc.screen != null && mc.screen.children().stream().anyMatch(widget ->
+                widget instanceof AbstractButton button && !button.active && button.visible
+                        && button.getMessage().getString().equals(name));
+    }
+
     boolean click(String name) {
         if (mc.screen == null) return false;
         for (var widget : mc.screen.children()) {
