@@ -269,9 +269,7 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
             for (var member : members) {
                 if (occupied.get(member) != this) continue;
                 player(member).ifPresent(p -> {
-                    if (objects.portal(p)) return;
-                    // Above a gap with no visible landing in reach, use the validated entry point.
-                    if (!move(member, Life.ALIVE) || !objects.portal(p))
+                    if (!objects.ensurePortal(p, () -> move(member, Life.ALIVE)))
                         throw new IllegalStateException("No accessible route portal in " + address);
                 });
             }

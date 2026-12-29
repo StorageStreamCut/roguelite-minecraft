@@ -133,8 +133,18 @@ final class ArenaObjects implements AutoCloseable {
         return stations.values().stream().anyMatch(s -> s.marker().type() == type && reachable(p, s));
     }
 
+    private boolean eligibleForPortal(ServerPlayer player) {
+        return !closed && player.level() == level && player.isAlive() && !player.isSpectator();
+    }
+
+    boolean ensurePortal(ServerPlayer player, java.util.function.BooleanSupplier returnToEntry) {
+        if (!eligibleForPortal(player)) return false;
+        // Only a missing landing may trigger relocation. Never promote a spectator to adventure mode.
+        return portal(player) || (returnToEntry.getAsBoolean() && portal(player));
+    }
+
     boolean portal(ServerPlayer player) {
-        if (closed || player.level() != level || !player.isAlive() || player.isSpectator()) return false;
+        if (!eligibleForPortal(player)) return false;
         var old = routes.get(player.getUUID());
         if (old != null && reachable(player, old)) return true;
         var gate = stations.values().stream()

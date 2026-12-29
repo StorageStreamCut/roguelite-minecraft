@@ -116,6 +116,19 @@ public final class ArenaObjectGameTests {
                     ally.teleportTo(spawn.x, spawn.y, spawn.z);
                     helper.assertTrue(objects.portal(ally) && objects.clicked(ally, airborneGate).isPresent(),
                             "Nearby players could not share a gate");
+                    // No floor within reach. Reuse the partner's gate after returning to the entry.
+                    p.teleportTo(spawn.x, spawn.y + 16, spawn.z);
+                    p.setDeltaMovement(0, -1, 0);
+                    p.fallDistance = 14;
+                    helper.assertFalse(objects.portal(p), "Unexpected landing far above the room");
+                    helper.assertFalse(objects.ensurePortal(p, () -> false), "Ignored failed transfer");
+                    helper.assertTrue(objects.ensurePortal(p, () -> MinecraftPlatform.teleport(p, level, spawn, 0)),
+                            "No gate after emergency return");
+                    helper.assertTrue(p.position().distanceToSqr(spawn) < .01 && p.fallDistance == 0
+                            && p.getDeltaMovement().equals(Vec3.ZERO), "Unsafe landing at entry");
+                    helper.assertTrue(objects.clicked(p, airborneGate).isPresent()
+                            && objects.clicked(ally, airborneGate).isPresent()
+                            && level.getEntitiesOfClass(Interaction.class, box).size() == 1, "Lost shared entry gate");
                     var origin = pos(plan.spawn());
                     var far = BlockPos.betweenClosedStream(origin.offset(-8, 0, -8), origin.offset(8, 0, 8))
                             .filter(lease::safe).filter(b -> airborneGate.distanceToSqr(Vec3.atBottomCenterOf(b)) > 21)
