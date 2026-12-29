@@ -16,6 +16,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.BiConsumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -39,16 +40,25 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
     private final AreaPool pool;
     private final WorldContentManifest world;
     private final boolean shortRun;
+    private final BiConsumer<ServerPlayer, Marker> onLobbySpawn;
     private final Map<Address, Space> spaces = new HashMap<>();
     private final Map<UUID, Space> occupied = new HashMap<>();
     private Space lobby;
 
-    public MinecraftPlatform(MinecraftServer server, Rules rules, WorldContentManifest world, boolean shortRun) {
-        this.level = java.util.Objects.requireNonNull(server.getLevel(DIMENSION), "Missing lastcitadel:arena");
+    public MinecraftPlatform(MinecraftServer server, Rules rules, WorldContentManifest world, boolean shortRun,
+                             BiConsumer<ServerPlayer, Marker> onLobbySpawn) {
+        this(java.util.Objects.requireNonNull(server.getLevel(DIMENSION), "Missing lastcitadel:arena"),
+                rules, AreaLedger.open(server), world, shortRun, onLobbySpawn);
+    }
+
+    MinecraftPlatform(ServerLevel level, Rules rules, AreaLedger ledger, WorldContentManifest world,
+                      boolean shortRun, BiConsumer<ServerPlayer, Marker> onLobbySpawn) {
+        this.level = level;
         Plans.validate(world);
         this.world = world;
         this.shortRun = shortRun;
-        pool = new AreaPool(level, rules, AreaLedger.open(server));
+        this.onLobbySpawn = onLobbySpawn;
+        pool = new AreaPool(level, rules, ledger);
     }
 
     @Override public Optional<ServerLevel> level() { return Optional.of(level); }
@@ -98,6 +108,14 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
         var p = player(id).orElseThrow();
         PlayerReturn.resetForLobby(p);
         if (!ready() || !lobby.move(id, Life.ALIVE)) throw new IllegalStateException("Cannot enter lobby");
+        // The placed marker includes the world coordinates and content tag. Re-read the
+        // profile after every arrival, including reconnects and the end of a run.
+        try {
+            onLobbySpawn.accept(p, lobby.area.plan().spawnMarker());
+        } catch (RuntimeException error) {
+            // A decoration failure must not undo the transfer or strand a returning player.
+            LogUtils.getLogger().error("Last Citadel lobby appearance failed for {}", id, error);
+        }
     }
 
     @Override public void exit(UUID id) {

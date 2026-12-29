@@ -43,7 +43,8 @@ public final class ServerSession implements AutoCloseable {
         var profiles = ProfileData.open(server);
         var worlds = game.content().worlds();
         var key = worlds.containsKey(KINGDOM) ? KINGDOM : worlds.keySet().stream().sorted().findFirst().orElseThrow();
-        platform = new MinecraftPlatform(server, rules, worlds.get(key), shortRun);
+        platform = new MinecraftPlatform(server, rules, worlds.get(key), shortRun,
+                (player, spawn) -> game.lobby(player, spawn, profiles.read(player.getUUID())));
         engine = new RunEngine(platform, rules, profiles, game, shortRun);
         NeoForge.EVENT_BUS.register(this);
         ServerBridge.install(server, engine::current);

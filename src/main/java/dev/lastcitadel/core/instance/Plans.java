@@ -31,10 +31,11 @@ public final class Plans {
             if (rooms.isEmpty()) throw new IllegalArgumentException("Empty plan");
         }
         public List<Marker> markers() { return rooms.stream().flatMap(r -> r.markers().stream()).toList(); }
-        public Point spawn() {
+        public Marker spawnMarker() {
             return rooms.getFirst().markers().stream().filter(m -> m.type() == MarkerType.SPAWN)
-                    .findFirst().orElseThrow().at();
+                    .findFirst().orElseThrow();
         }
+        public Point spawn() { return spawnMarker().at(); }
         public boolean contains(Point p) { return rooms.stream().anyMatch(r -> bounds(r).contains(p)); }
     }
 
