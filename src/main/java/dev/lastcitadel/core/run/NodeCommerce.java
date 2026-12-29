@@ -82,7 +82,7 @@ final class NodeCommerce {
         int chest = run.type().chest() ? run.game.content().chestCredit(run.context) : 0;
         if (chest < 0 || chest > run.rules.maxBalance()) throw new IllegalArgumentException("Bad chest income");
         for (Seat seat : run.party.seats.values()) {
-            if (!seat.alive()) continue;
+            if (!seat.alive() || !seat.started) continue;
             var choices = new ArrayList<RewardDef>();
             var pool = new ArrayList<RewardDef>();
             var distinct = new HashSet<ResourceLocation>();

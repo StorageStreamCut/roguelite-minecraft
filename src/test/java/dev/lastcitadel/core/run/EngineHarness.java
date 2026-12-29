@@ -35,6 +35,7 @@ final class EngineHarness implements Platform, ProfileStore {
     final Map<UUID, Profile> profiles = new HashMap<>();
     final List<Space> arenas = new ArrayList<>();
     final Map<UUID, Integer> starts = new HashMap<>();
+    final Map<UUID, Integer> reconnects = new HashMap<>();
     final Map<UUID, UUID> carriers = new HashMap<>();
     final Set<UUID> inLobby = new HashSet<>();
     final Set<UUID> spectators = new HashSet<>();
@@ -48,7 +49,10 @@ final class EngineHarness implements Platform, ProfileStore {
     final FixtureGameplay game = new FixtureGameplay() {
         public boolean start(RunContext r, UUID player) {
             starts.merge(player, 1, Integer::sum);
-            return super.start(r, player);
+            return r.active() && r.alive(player) && super.start(r, player);
+        }
+        public void reconnected(RunContext r, UUID player) {
+            reconnects.merge(player, 1, Integer::sum);
         }
         public boolean restore(RunContext r, UUID player, Memento state, double fraction) {
             if (failRestore) return false;

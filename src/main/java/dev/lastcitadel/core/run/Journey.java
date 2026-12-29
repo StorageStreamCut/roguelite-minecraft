@@ -110,7 +110,9 @@ final class Journey {
 
     private boolean arrive(Seat s) {
         if (!arena.move(s.id, s.life)) return false;
-        if (!s.started && s.life == Life.ALIVE) {
+        // A first login may land between objective completion and the next arena.
+        // The class service needs an active generation to issue the starter kit.
+        if (!s.started && s.alive() && context.active()) {
             s.started = true;
             if (!game.classes().start(context, s.id)) return false;
         }
@@ -119,15 +121,19 @@ final class Journey {
 
     void rejoin(Seat s) {
         if (terminal()) return;
-        if (phase == Phase.STARTING || phase == Phase.TRANSITION) {
+        if (phase == Phase.STARTING) {
             s.panel = Panel.TRAVEL;
-            if (arena == null) host.lobby(s.id);
-            else if (!arena.move(s.id, s.life)) end(false, Result.INVALID_ROOM);
+            host.lobby(s.id);
             return;
         }
+        boolean resume = s.started && !s.expired;
         if (!arrive(s)) { end(false, Result.INVALID_ROOM); return; }
-        game.combat().reconnected(context, s.id);
-        if (s.pendingRestore && phase == Phase.ACTIVE_NODE) souls.restore(s);
+        if (resume) game.combat().reconnected(context, s.id);
+        if (phase == Phase.TRANSITION) {
+            s.panel = Panel.TRAVEL;
+            return;
+        }
+        if (s.pendingRestore && context.active()) souls.restore(s);
         s.panel = commerce.pending(s.id) && s.alive() ? Panel.REWARD : Panel.NONE;
         if (phase == Phase.ROUTE_SELECTION) arena.portals(party.liveOnline());
         changed();

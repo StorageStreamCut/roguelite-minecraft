@@ -107,14 +107,22 @@ class CommerceTest {
             if (RouteGraph.generate(f.seed, f.rules).visible(List.of(0)).stream()
                     .anyMatch(n -> n.type() == target && n.available())) break;
         }
-        f.start(2);
+        // A third member misses the initial kit and only returns as this node resolves.
+        f.group(List.of(a, b, f.c));
+        f.ok(a, Verb.START);
+        f.engine.disconnect(f.c);
+        f.engine.tick();
         f.clear(a);
         f.open(a, Panel.ROUTE);
         var node = f.v(a).run().route().stream().filter(n -> n.type() == target).findFirst().orElseThrow();
         f.choose(a, node.id());
         assertTrue(f.ctx(a).complete());
+        f.login(f.c);
         f.engine.tick();
         assertEquals(Phase.NODE_CLEARED, f.v(a).run().phase());
+        assertEquals(Panel.NONE, f.v(f.c).panel());
+        assertTrue(f.v(f.c).options().isEmpty());
+        assertFalse(f.starts.containsKey(f.c));
         assertEquals(3, f.v(a).options().size());
         assertEquals(3, f.v(b).options().size());
         assertEquals(target.chest() ? 12 : 0, f.v(b).run().wallet());

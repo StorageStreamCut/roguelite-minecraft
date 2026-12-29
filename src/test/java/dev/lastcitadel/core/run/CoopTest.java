@@ -168,6 +168,60 @@ class CoopTest {
         assertEquals(h.ctx(a).nodeId(), h.ctx(b).nodeId());
     }
 
+    @Test void firstArrivalInActiveNodeStartsOnceWithoutResumingAnAbsentFighter() {
+        h.group(List.of(a, b));
+        h.ok(a, Verb.START);
+        h.engine.disconnect(b);
+        h.engine.tick();
+        h.login(b);
+        assertEquals(1, h.starts.get(b));
+        assertFalse(h.reconnects.containsKey(b));
+        h.engine.disconnect(b);
+        h.login(b);
+        assertEquals(1, h.starts.get(b));
+        assertEquals(1, h.reconnects.get(b));
+    }
+
+    @ParameterizedTest @ValueSource(booleans = {true, false})
+    void firstArrivalAfterObjectiveWaitsForActiveNode(boolean resolving) {
+        h.group(List.of(a,b));
+        h.ok(a, Verb.START);
+        h.engine.disconnect(b);
+        h.engine.tick();
+        var id = h.ctx(a).runId();
+        assertTrue(h.ctx(a).complete());
+        if (resolving) h.login(b);
+        h.engine.tick();
+        if (!resolving) h.login(b);
+        assertEquals(Phase.ROUTE_SELECTION, h.v(b).run().phase());
+        assertEquals(id, h.v(b).run().runId());
+        assertFalse(h.starts.containsKey(b));
+        assertFalse(h.reconnects.containsKey(b));
+        h.open(b, Panel.ROUTE);
+        h.choose(a, h.next(a));
+        assertEquals(id, h.ctx(b).runId());
+        assertEquals(1, h.starts.get(b));
+        assertEquals(STARTER, h.game.snapshot(h.ctx(b), b).weaponId());
+    }
+
+    @Test void reconnectDuringTransitionRebindsExistingFighterOnce() {
+        h.start(2);
+        var id = h.ctx(b).runId();
+        h.clear(a);
+        h.nextStatus = Platform.Status.PREPARING;
+        assertEquals(Result.OK, h.act(a, Verb.SELECT_NODE, h.next(a)));
+        h.engine.disconnect(a);
+        h.login(a);
+        assertEquals(Panel.TRAVEL, h.v(a).panel());
+        assertEquals(b, h.v(a).party().leaderId());
+        h.arenas.getLast().status = Platform.Status.READY;
+        h.engine.tick();
+        assertEquals(id, h.ctx(a).runId());
+        assertEquals(1, h.starts.get(a));
+        assertEquals(1, h.reconnects.get(a));
+        assertFalse(h.reconnects.containsKey(b));
+    }
+
     @Test void reconnectTransfersLeaderWithoutAFreshStarter() {
         h.start(3);
         UUID id = h.ctx(a).runId();

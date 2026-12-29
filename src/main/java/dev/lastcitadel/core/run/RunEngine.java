@@ -96,7 +96,8 @@ public final class RunEngine {
         s.panel = Panel.NONE;
         party.elect();
         if (party.run == null) party.reset();
-        else if (party.run.context != null) guard(party, () -> game.combat().disconnected(party.run.context, id));
+        else if (s.started && party.run.context != null)
+            guard(party, () -> game.combat().disconnected(party.run.context, id));
         publishChange(party, NONE, NONE);
     }
 
