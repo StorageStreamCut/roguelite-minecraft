@@ -1,0 +1,48 @@
+package dev.lastcitadel.gameplay;
+
+import java.util.UUID;
+import static dev.lastcitadel.gameplay.Hero.*;
+
+/** Run-scoped mutable state, copied on death. No world or entity references. */
+final class Fighter {
+    final Hero hero;
+    Skills skills;
+    Loadout kit;
+    long nextShot;
+    int magicHits;
+    private UUID prey;
+    private int chain;
+    private long expires;
+
+    Fighter(Hero hero, Loadout kit) {
+        this.hero = hero;
+        this.kit = kit;
+        skills = Skills.start(hero);
+    }
+
+    Fighter copy() {
+        var copy = new Fighter(hero, kit);
+        copy.skills = skills;
+        copy.magicHits = magicHits;
+        copy.nextShot = nextShot;
+        copy.prey = prey;
+        copy.chain = chain;
+        copy.expires = expires;
+        return copy;
+    }
+
+    float hunt(UUID target, long tick) {
+        return hero == RANGER && target.equals(prey) && tick < expires ? 1 + chain * RANGER.value("bonus") : 1;
+    }
+
+    boolean hit(UUID target, long tick) {
+        if (hero == RANGER) {
+            chain = tick < expires && target.equals(prey) ? Math.min(chain + 1, RANGER.ticks("cap")) : 1;
+            prey = target;
+            expires = tick + RANGER.ticks("combo");
+        }
+        if (hero != MAGE) return false;
+        magicHits = (magicHits + 1) % 3;
+        return magicHits == 0;
+    }
+}

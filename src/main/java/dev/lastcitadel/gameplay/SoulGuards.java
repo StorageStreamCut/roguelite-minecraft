@@ -56,7 +56,7 @@ final class SoulGuards {
         return Optional.empty();
     }
 
-    Gameplay.EncounterHandler track(RunContext node, Gameplay.EncounterHandler task) {
+    Gameplay.EncounterHandler track(RunContext node, Gameplay.EncounterHandler task, Heroes heroes) {
         return new Gameplay.EncounterHandler() {
             private final Map<UUID,Husk> guards = new LinkedHashMap<>();
             private boolean started, closed;
@@ -84,11 +84,13 @@ final class SoulGuards {
                                 mob.getX(),mob.getY()+1.8,mob.getZ(),4,.3,.2,.3,.01);
                     }
                 }
-                task.tick();
+                heroes.tick(node);
+                if (node.active()) task.tick();
             }
 
             public void onDeath(UUID entity,UUID killer) {
                 if (closed || !started || !node.active() || !node.owns(entity)) return;
+                heroes.kill(node,entity,killer);
                 if (guards.values().removeIf(m -> m.getUUID().equals(entity))) {
                     // RunEngine.death may already have consumed this UUID. A rejects a second notification.
                     node.revivals().carrierKilled(entity);
@@ -105,6 +107,7 @@ final class SoulGuards {
                 arenas.remove(arena(node),guards);
                 guards.values().forEach(Entity::discard);
                 guards.clear();
+                heroes.leave(node);
                 task.cleanup();
             }
         };

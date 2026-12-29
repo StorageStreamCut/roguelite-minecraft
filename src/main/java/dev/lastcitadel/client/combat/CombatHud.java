@@ -1,6 +1,7 @@
 package dev.lastcitadel.client.combat;
 
 import dev.lastcitadel.api.ClientBridge;
+import dev.lastcitadel.gameplay.Hero;
 import java.util.Set;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -29,7 +30,7 @@ public final class CombatHud {
     @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
     public static final class Bindings {
         @SubscribeEvent public static void register(RegisterKeyMappingsEvent event) {
-            ClientBridge.onSnapshot(dev.lastcitadel.client.classselect.WarriorScreen::receive);
+            ClientBridge.onSnapshot(dev.lastcitadel.client.classselect.ClassScreen::receive);
             for (var key : KEYS) event.register(key);
         }
     }
@@ -77,6 +78,8 @@ public final class CombatHud {
         var mc = Minecraft.getInstance();
         var font = mc.font;
         var stats = member.combat();
+        var hero = Hero.find(member.classId());
+        if (hero == null) return;
         var objective = view.run().objective();
         int w = g.guiWidth(), y = g.guiHeight()-40;
         int gold = 0xfff1cb8e;
@@ -88,12 +91,12 @@ public final class CombatHud {
         String status = switch (member.life()) {
             case SPECTATING_DEAD -> "Наблюдение";
             case REVIVING -> "Возрождение";
-            case ALIVE -> stats.weaponId().equals(id("sword_shield")) ? "Меч и щит" : stats.weaponId().equals(id("battle_axe")) ? "Боевой топор" : stats.weaponId().getPath();
+            case ALIVE -> stats.weaponId().equals(id("sword_shield")) ? "Меч и щит" : stats.weaponId().equals(id("battle_axe")) ? "Боевой топор" : net.minecraft.network.chat.Component.translatable("item.lastcitadel." + stats.weaponId().getPath()).getString();
         };
         g.drawString(font, font.plainSubstrByWidth(status,width),6,y+26,gold);
         for (int i=0; i<2; i++) {
             int ticks = i == 0 ? stats.firstCooldown() : stats.secondCooldown();
-            String label = KEYS[i].getTranslatedKeyMessage().getString() + (i==0 ? "  Таран" : "  Бастион");
+            String label = KEYS[i].getTranslatedKeyMessage().getString() + "  " + (i==0 ? hero.first : hero.second);
             if (ticks > 0) label += "  " + ((ticks+19)/20) + " с";
             g.drawString(font, label,width+16,y+5+i*11,ticks > 0 ? 0xffafa5b6 : gold);
         }
@@ -101,8 +104,8 @@ public final class CombatHud {
                 + (stats.effects().contains(id("bastion")) ? "Бастион" : "");
         g.drawString(font, buffs,width+16,y+27,0xff94ebd6);
         if (w >= 350) {
-            g.drawString(font,KEYS[2].getTranslatedKeyMessage().getString()+"  Меч",w-72,y+7,gold);
-            g.drawString(font,KEYS[3].getTranslatedKeyMessage().getString()+"  Топор",w-72,y+21,gold);
+            g.drawString(font,KEYS[2].getTranslatedKeyMessage().getString()+"  I",w-72,y+7,gold);
+            g.drawString(font,KEYS[3].getTranslatedKeyMessage().getString()+"  II",w-72,y+21,gold);
         }
         String coins = "◆ " + view.run().wallet();
         g.drawString(font, coins,w-font.width(coins)-6,6,gold);

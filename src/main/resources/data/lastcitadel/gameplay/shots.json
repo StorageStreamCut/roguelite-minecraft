@@ -1,0 +1,5 @@
+{
+  "short_bow": { "interval": 6, "damage": 4, "range": 26 },
+  "staff": { "interval": 14, "damage": 7, "range": 22 },
+  "wand": { "interval": 11, "damage": 5, "range": 19 }
+}

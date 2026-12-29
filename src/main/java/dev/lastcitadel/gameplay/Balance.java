@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Objects;
+import java.util.Map;
+import com.google.gson.reflect.TypeToken;
 
 /** Server defaults in the mod resources. Fail at startup instead of starting a broken run. */
 final class Balance {
@@ -12,7 +14,19 @@ final class Balance {
 
     static final Economy ECONOMY = load("economy", Economy.class);
 
-    static <T> T load(String name, Class<T> type) {
+    static final Map<String,Shot> SHOTS = load("shots", new TypeToken<Map<String,Shot>>() {});
+
+    record Shot(int interval, float damage, int range) {
+        Shot {
+            Balance.range("interval", interval, 2, 200);
+            Balance.range("damage", damage, .1, 100);
+            Balance.range("range", range, 2, 48);
+        }
+    }
+
+    static <T> T load(String name, Class<T> type) { return load(name, TypeToken.get(type)); }
+
+    static <T> T load(String name, TypeToken<T> type) {
         String path = "/data/lastcitadel/gameplay/" + name + ".json";
         try (var in = new InputStreamReader(Objects.requireNonNull(Balance.class.getResourceAsStream(path)),
                 StandardCharsets.UTF_8)) {

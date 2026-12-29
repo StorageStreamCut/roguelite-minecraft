@@ -4,17 +4,18 @@ import dev.lastcitadel.api.*;
 import java.util.*;
 import net.minecraft.resources.ResourceLocation;
 import static dev.lastcitadel.api.Contract.*;
-import static dev.lastcitadel.gameplay.WarriorService.*;
+
 
 final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
-    private final WarriorService warriors;
+    private static final ResourceLocation CLASS = Hero.WARRIOR.key;
+    private final Heroes heroes;
     KingdomGameplay() { this(ServerBridge::current); }
     KingdomGameplay(java.util.function.Function<net.minecraft.server.level.ServerPlayer, Optional<RunContext>> current) {
-        warriors = new WarriorService(current);
+        heroes = new Heroes(current);
     }
     private final Map<ResourceLocation, WorldContentManifest> worlds = Map.of(KINGDOM, Kingdom.manifest());
-    public ClassService classes() { return warriors; }
-    public CombatService combat() { return warriors; }
+    public ClassService classes() { return heroes; }
+    public CombatService combat() { return heroes; }
     public ContentRegistry content() { return this; }
     public Map<ResourceLocation, WorldContentManifest> worlds() { return worlds; }
 
@@ -47,9 +48,9 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
     }
     public EncounterHandler encounter(RunContext node) {
         return switch (node.type()) {
-            case BATTLE -> warriors.souls.track(node,new Clearance());
+            case BATTLE -> heroes.track(node,new Clearance());
             case MERCHANT -> new Market();
-            case FINAL_BOSS -> warriors.souls.track(node,new KingFight());
+            case FINAL_BOSS -> heroes.track(node,new KingFight());
             default -> new EncounterHandler() {
                 public void init(RunContext run) {
                     if (run.type() == NodeType.REST) {
@@ -66,5 +67,5 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
             };
         };
     }
-    public void stop() { warriors.stop(); }
+    public void stop() { heroes.stop(); }
 }

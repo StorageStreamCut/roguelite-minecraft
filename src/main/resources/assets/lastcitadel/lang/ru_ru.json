@@ -5,5 +5,9 @@
   "item.lastcitadel.battle_axe": "Боевой топор",
   "item.lastcitadel.citadel_shield": "Щит цитадели",
   "key.lastcitadel.sword": "Меч",
-  "key.lastcitadel.axe": "Топор"
+  "key.lastcitadel.axe": "Топор",
+  "item.lastcitadel.short_bow": "Короткий лук",
+  "item.lastcitadel.dagger": "Кинжал дозора",
+  "item.lastcitadel.staff": "Посох мага",
+  "item.lastcitadel.wand": "Боевой жезл"
 }

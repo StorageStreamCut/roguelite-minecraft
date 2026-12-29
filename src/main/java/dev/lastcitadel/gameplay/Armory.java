@@ -22,6 +22,27 @@ final class Armory {
     static final DeferredItem<AxeItem> AXE = ITEMS.register("battle_axe",
             () -> new AxeItem(Tiers.IRON, weapon()
                     .attributes(AxeItem.createAttributes(Tiers.IRON, 7, -3.1f))));
+    static final DeferredItem<SwordItem> DAGGER = ITEMS.register("dagger",
+            () -> new SwordItem(Tiers.IRON, weapon()
+                    .attributes(SwordItem.createAttributes(Tiers.IRON, 1, -1.3f))));
+    static final DeferredItem<VolleyItem> BOW = ranged("short_bow", UseAnim.BOW);
+    static final DeferredItem<VolleyItem> STAFF = ranged("staff", UseAnim.SPEAR);
+    static final DeferredItem<VolleyItem> WAND = ranged("wand", UseAnim.SPEAR);
+
+    private static DeferredItem<VolleyItem> ranged(String key, UseAnim pose) {
+        if (!Balance.SHOTS.containsKey(key)) throw new IllegalStateException("Missing shot: " + key);
+        return ITEMS.register(key, () -> new VolleyItem(key, pose));
+    }
+
+    static Loadout starter(Hero hero) {
+        return switch (hero) {
+            case WARRIOR -> new Loadout(SWORD.get(), null, SHIELD.get(), 0);
+            case RANGER -> new Loadout(BOW.get(), DAGGER.get(), null, 0);
+            case MAGE -> new Loadout(STAFF.get(), null, null, 0);
+            case PRIEST -> new Loadout(WAND.get(), null, null, 0);
+        };
+    }
+
     static final DeferredItem<ShieldItem> SHIELD = ITEMS.register("citadel_shield",
             () -> new ShieldItem(weapon().durability(480)));
 }

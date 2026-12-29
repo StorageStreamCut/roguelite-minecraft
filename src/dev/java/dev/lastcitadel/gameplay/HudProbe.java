@@ -2,7 +2,7 @@ package dev.lastcitadel.gameplay;
 
 import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.client.combat.CombatHud;
-import dev.lastcitadel.client.classselect.WarriorScreen;
+import dev.lastcitadel.client.classselect.ClassScreen;
 import java.util.List;
 import java.util.UUID;
 import net.minecraft.client.*;
@@ -35,8 +35,8 @@ public final class HudProbe {
             var self = new Member(id,"CitadelB",id("warrior"),true,true,Life.ALIVE,
                     new CombatSnapshot(14,20,id("sword_shield"),143,0,List.of(id("hardened"))));
             var party = new PartySnapshot(id,id,KINGDOM,Difficulty.NORMAL,List.of(self),List.of());
-            ClientBridge.receive(new View(NONE,1,party,RunSnapshot.LOBBY,Panel.CLASS,Result.OK,"",List.of()));
-            if (!(mc.screen instanceof WarriorScreen)) throw new IllegalStateException("Class screen missing");
+            ClientBridge.receive(new View(NONE,1,party,RunSnapshot.LOBBY,Panel.CLASS,Result.OK,"", Hero.CATALOG.stream().map(c -> new Option(c.display().id(),c.display().name(),"",c.display().icon(),0,true,NONE)).toList()));
+            if (!(mc.screen instanceof ClassScreen)) throw new IllegalStateException("Class screen missing");
             return;
         }
         if (frame==40 || frame==70) {
