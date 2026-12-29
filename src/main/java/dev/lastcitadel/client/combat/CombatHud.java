@@ -118,6 +118,7 @@ public final class CombatHud {
         }
         String title = objective.title();
         if (objective.goal()>0) title += "  "+objective.progress()+"/"+objective.goal();
+        if (objective.ticksLeft()>0) title += "  ·  " + (objective.ticksLeft()+19)/20 + " с";
         if (objective.bossPhase()>0) {
             title += " · Фаза "+objective.bossPhase();
             bar(g,w/3,53,w/3,objective.bossFraction());

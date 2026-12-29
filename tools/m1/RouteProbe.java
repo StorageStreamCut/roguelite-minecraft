@@ -117,7 +117,12 @@ public final class RouteProbe {
                     int x = 4 + 5 * rooms.size();
                     var points = new ArrayList<Marker>();
                     for (var m : room.markers()) {
-                        var p = helper.absolutePos(new BlockPos(x, 2, m.type() == MarkerType.SOUL ? 5 : 10));
+                        int z = switch (m.type()) {
+                            case SOUL -> 5;
+                            case OBJECTIVE -> switch (m.tag()) { case "west" -> 7; case "east" -> 13; default -> 8; };
+                            default -> 10;
+                        };
+                        var p = helper.absolutePos(new BlockPos(x, 2, z));
                         points.add(new Marker(m.type(),new Point(p.getX(),p.getY(),p.getZ()),m.tag()));
                     }
                     rooms.add(new PlacedRoom(room.template(),room.min(),room.rotation(),points));

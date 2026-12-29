@@ -1,0 +1,4 @@
+{
+  "maxAlive": 16, "waves": 3, "waveDelay": 80, "altarHealth": 100, "altarDamage": 8,
+  "attackInterval": 40, "riftInterval": 130, "riftLimit": 6, "reach": 4.0, "timeLimit": 9000
+}

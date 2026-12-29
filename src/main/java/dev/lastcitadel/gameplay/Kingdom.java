@@ -41,6 +41,10 @@ final class Kingdom {
                 default -> MarkerType.OBJECTIVE;
             };
             marks.add(new Marker(action,new Point(r,1,r),""));
+            if (role == Role.OBJECTIVE) {
+                marks.add(new Marker(MarkerType.OBJECTIVE,new Point(r-3,1,r+3),"west"));
+                marks.add(new Marker(MarkerType.OBJECTIVE,new Point(r+3,1,r-3),"east"));
+            }
             marks.add(new Marker(MarkerType.SOUL,new Point(r,1,r-3),""));
             if (Set.of(Role.BATTLE, Role.OBJECTIVE, Role.MINIBOSS, Role.FINAL_BOSS).contains(role))
                 marks.add(new Marker(MarkerType.ENEMY,new Point(r+2,1,r+2),""));

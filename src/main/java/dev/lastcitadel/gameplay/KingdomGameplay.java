@@ -61,7 +61,7 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
 
     public EncounterHandler encounter(RunContext node) {
         return switch (node.type()) {
-            case BATTLE -> heroes.track(node,new Clearance());
+            case BATTLE -> heroes.track(node,Dungeon.select(node));
             case MERCHANT -> new Market();
             case FINAL_BOSS -> heroes.track(node,new KingFight());
             default -> new EncounterHandler() {
