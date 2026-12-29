@@ -138,7 +138,8 @@ public final class KingdomProbe {
             }
             case CLEAR -> {
                 if (r.phase() != Phase.ROUTE_SELECTION) { fight(v, me); return; }
-                if (!cast || r.wallet() <= 0) { finish(false, "missing ability or income", v); return; }
+                if (!cast) { finish(false, "missing warrior cooldown", v); return; }
+                if (r.wallet() <= 0) { finish(false, "missing income", v); return; }
                 coins = r.wallet();
             }
             case PORTAL, SECOND_PORTAL -> {
@@ -152,7 +153,10 @@ public final class KingdomProbe {
                 if (coop == null ? !input.click(name) : !coop.route(v, name, ticks)) return;
             }
             case SHOP -> {
-                if (!active(r, 1, "market") || r.wallet() != coins || !input.interact("Торговец")) return;
+                // A faster buyer can spend while another client is still rendering the room.
+                // All clients independently verify the exact debit and both loadouts in LEAVE.
+                if (!active(r, 1, "market") || (coop == null || coop.buyer()) && r.wallet() != coins
+                        || !input.interact("Торговец")) return;
             }
             case BUY -> {
                 if (v.panel() != Panel.SHOP) return;
@@ -233,7 +237,14 @@ public final class KingdomProbe {
             phaseAt = ticks;
             log(v);
         }
-        if (me.combat().secondCooldown() > 0) cast = true;
+        if (!cast && me.combat().secondCooldown() > 0) {
+            cast = true;
+            LastCitadel.LOG.info("LC_TEST ability confirmed player={} cooldown={}", me.name(), me.combat().secondCooldown());
+        }
+        // Bastion is self-targeted. Teammates may kill the last enemy before a slower
+        // client reaches melee range, so confirm the cast as soon as the arena is visible.
+        if (coop != null && !cast && phase == 0 && mc.screen == null && ticks % 10 == 0)
+            input.key(GLFW.GLFW_KEY_X);
         var p = mc.player;
         var target = mc.level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(64),
                         m -> m.isAlive() && BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).equals(id("revenant")))
@@ -245,7 +256,8 @@ public final class KingdomProbe {
             shot("phase-" + phase);
             phaseAt = 0;
         }
-        if (target.distanceToSqr(p) < 25 && me.combat().secondCooldown() == 0 && ticks % 5 == 0)
+        if ((coop == null || cast || phase > 0) && target.distanceToSqr(p) < 25
+                && me.combat().secondCooldown() == 0 && ticks % 5 == 0)
             input.key(GLFW.GLFW_KEY_X);
     }
 
