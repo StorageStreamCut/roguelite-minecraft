@@ -5,12 +5,17 @@ import dev.lastcitadel.api.WorldContentManifest.MarkerType;
 import dev.lastcitadel.core.Rules;
 import dev.lastcitadel.core.run.Platform.Status;
 import dev.lastcitadel.fixture.Fixtures;
+import io.netty.channel.embedded.EmbeddedChannel;
 import java.io.IOException;
 import java.util.UUID;
+import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.gametest.framework.GameTestServer;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket;
+import net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket;
+import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Interaction;
 import net.minecraft.world.phys.AABB;
@@ -23,6 +28,31 @@ import static dev.lastcitadel.core.instance.RoomPlacement.pos;
 @PrefixGameTestTemplate(false)
 public final class ArenaObjectGameTests {
     private ArenaObjectGameTests() {}
+
+    @GameTest(template = "fixture/empty")
+    @SuppressWarnings("removal")
+    public static void firstStepInNewArenaBeforeNextTick(GameTestHelper helper) {
+        var p = helper.makeMockServerPlayerInLevel();
+        try {
+            var listener = p.connection;
+            listener.tick(); // Establish the movement baseline at the old location.
+            var point = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(1, 32, 1)));
+            helper.assertTrue(p.distanceToSqr(point) > 100, "Need a long transfer");
+            helper.assertTrue(MinecraftPlatform.teleport(p, helper.getLevel(), point, 0), "Transfer failed");
+            var channel = (EmbeddedChannel) listener.getConnection().channel();
+            channel.runPendingTasks();
+            var teleport = channel.outboundMessages().stream().filter(ClientboundPlayerPositionPacket.class::isInstance)
+                    .map(ClientboundPlayerPositionPacket.class::cast).reduce((a, b) -> b).orElseThrow();
+            listener.handleAcceptTeleportPacket(new ServerboundAcceptTeleportationPacket(teleport.getId()));
+            // The acknowledgement and a normal first step may arrive before the next connection tick.
+            var step = point.add(.08, 0, 0);
+            listener.handleMovePlayer(new ServerboundMovePlayerPacket.Pos(step.x, step.y, step.z, false));
+            helper.assertTrue(p.position().distanceToSqr(step) < .000001, "First step was rubber-banded");
+        } finally {
+            p.server.getPlayerList().remove(p);
+        }
+        helper.succeed();
+    }
 
     @GameTest(template = "fixture/empty", timeoutTicks = 4000)
     @SuppressWarnings("removal")

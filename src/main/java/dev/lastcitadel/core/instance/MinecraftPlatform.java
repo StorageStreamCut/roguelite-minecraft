@@ -160,6 +160,17 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
         pool.stop();
     }
 
+    static boolean teleport(ServerPlayer p, ServerLevel level, Vec3 feet, float yaw) {
+        p.teleportTo(level, feet.x, feet.y, feet.z, yaw, 0);
+        if (p.level() != level || p.position().distanceToSqr(feet) > .01) return false;
+        // Same-dimension teleports don't reset the connection's movement baseline.
+        // The client may acknowledge and step before the next connection tick.
+        p.connection.resetPosition();
+        p.setDeltaMovement(Vec3.ZERO);
+        p.resetFallDistance();
+        return true;
+    }
+
     private final class Space implements Arena {
         private final Address address;
         private final AreaPool.Area area;
@@ -230,10 +241,7 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
             var mode = life == Life.SPECTATING_DEAD ? GameType.SPECTATOR : GameType.ADVENTURE;
             p.setGameMode(mode);
             if (p.gameMode.getGameModeForPlayer() != mode) return false;
-            p.teleportTo(level, feet.x, feet.y, feet.z, facing(start), 0);
-            if (p.level() != level || p.position().distanceToSqr(feet) > .01) return false;
-            p.setDeltaMovement(Vec3.ZERO);
-            p.resetFallDistance();
+            if (!teleport(p, level, feet, facing(start))) return false;
             occupied.put(p.getUUID(), this);
             return true;
         }
