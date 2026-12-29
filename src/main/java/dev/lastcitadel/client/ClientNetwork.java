@@ -12,6 +12,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 import static dev.lastcitadel.api.Contract.*;
@@ -61,16 +62,27 @@ public final class ClientNetwork {
         if (player != null) player.displayClientMessage(Component.literal(text).withColor(0xF6D595), true);
     }
 
+    // The vanilla action bar lasts 60 ticks, often well into the next fight.
+    @SubscribeEvent public static void routeHint(RenderGuiEvent.Post event) {
+        var mc = Minecraft.getInstance();
+        if (mc.player == null || mc.screen != null || mc.options.hideGui) return;
+        var view = ClientBridge.current().orElse(null);
+        if (view == null || view.panel() != Panel.NONE || view.run().phase() != Phase.ROUTE_SELECTION) return;
+        var g = event.getGuiGraphics();
+        String controls = mc.player.isSpectator() ? MENU.getTranslatedKeyMessage().getString() : "ПКМ по порталу";
+        g.drawCenteredString(mc.font, "Выбор маршрута  ·  " + controls, g.guiWidth() / 2, g.guiHeight() - 78, CitadelStyle.GOLD);
+    }
+
     static void receive(View view) {
         var mc = Minecraft.getInstance();
         if (mc.player == null) return;
         var current = mc.screen instanceof CitadelScreen screen ? screen : null;
         if (view.panel() == Panel.NONE) {
+            if (current instanceof OutcomeScreen travel && travel.awaitTerrain(view)) return;
             if (current != null && current.panel() == Panel.NONE && view.result() != Result.OK) current.update(view);
             else {
                 if (current != null) mc.setScreen(null);
                 if (view.result() != Result.OK) hint(Words.result(view.result()));
-                else if (view.run().phase() == Phase.ROUTE_SELECTION) hint("Выбор маршрута  ·  ПКМ по порталу");
                 else if (view.party().contacts().stream().anyMatch(Contact::invitedMe))
                     hint("Вас пригласили в группу  ·  " + MENU.getTranslatedKeyMessage().getString());
             }

@@ -5,7 +5,28 @@ import static dev.lastcitadel.api.Contract.*;
 import static dev.lastcitadel.client.CitadelStyle.*;
 
 final class OutcomeScreen extends CitadelScreen {
+    private int arrivedAt = -1;
+
     OutcomeScreen(View view) { super(view); }
+
+    /** A same-dimension move can arrive several frames before the new section is rendered. */
+    boolean awaitTerrain(View next) {
+        if (panel() != Panel.TRAVEL || next.result() != Result.OK || next.run().phase() != Phase.ACTIVE_NODE
+                || !view.run().runId().equals(next.run().runId()) || next.run().current() == view.run().current())
+            return false;
+        if (arrivedAt < 0) arrivedAt = ticks;
+        return true;
+    }
+
+    @Override public void tick() {
+        super.tick();
+        if (arrivedAt < 0 || minecraft.screen != this) return;
+        var p = minecraft.player;
+        var level = minecraft.level;
+        if (p == null || level == null || p.isSpectator() || !p.isAlive() || ticks - arrivedAt >= 60
+                || level.isLoaded(p.blockPosition()) && minecraft.levelRenderer.isSectionCompiled(p.blockPosition()))
+            minecraft.setScreen(null);
+    }
 
     @Override protected void build() {
         if (panel() == Panel.TRAVEL) return;
@@ -18,7 +39,8 @@ final class OutcomeScreen extends CitadelScreen {
         if (panel() == Panel.TRAVEL) {
             for (int i = 0; i < 5; i++)
                 diamond(g, width / 2 + (i - 2) * 21, mid - 24, 4, (ticks / 4) % 5 == i ? GOLD : LINE);
-            center(g, view.run().phase() == Phase.RETURNING ? "Возвращение в цитадель" : "Готовим следующий зал", mid, TEXT);
+            center(g, arrivedAt >= 0 ? "Загружаем местность" : view.run().phase() == Phase.RETURNING
+                    ? "Возвращение в цитадель" : "Готовим следующий зал", mid, TEXT);
             status(g, mid + 24, "Ожидаем группу");
             return;
         }

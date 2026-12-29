@@ -43,6 +43,14 @@ neoForge {
             client()
             gameDirectory = file(providers.gradleProperty('clientDir').getOrElse('run-client'))
             programArguments.addAll '--username', providers.gradleProperty('player').getOrElse('CitadelA')
+            def size = providers.gradleProperty('clientSize').orNull
+            if (size != null) {
+                if (!(size ==~ /[1-9][0-9]{2,3}x[1-9][0-9]{2,3}/)) {
+                    throw new GradleException('Expected -PclientSize=1280x720 or another WIDTHxHEIGHT in pixels')
+                }
+                def (width, height) = size.split('x')
+                programArguments.addAll '--width', width, '--height', height
+            }
             if (providers.gradleProperty('joinLocal').isPresent()) {
                 programArguments.addAll '--quickPlayMultiplayer', '127.0.0.1:25641'
             }

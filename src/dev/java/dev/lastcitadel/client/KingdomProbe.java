@@ -38,6 +38,7 @@ public final class KingdomProbe {
     private Step step = Step.HOME;
     private UUID party, run;
     private final Set<Integer> phases = new LinkedHashSet<>();
+    private final Set<Integer> rendered = new LinkedHashSet<>();
     private int ticks, next, coins, price, phaseAt;
     private boolean done, cast;
     private String reward;
@@ -55,7 +56,18 @@ public final class KingdomProbe {
         if (probe.done || mc.player == null || mc.level == null || mc.gameMode == null) return;
         var view = ClientBridge.current().orElse(null);
         if (++probe.ticks > 3600) probe.finish(false, "timeout", view);
-        else if (view != null && probe.ticks >= probe.next) probe.advance(view);
+        else if (view != null) {
+            if (view.run().phase() == Phase.ACTIVE_NODE && mc.screen == null
+                    && probe.rendered.add(view.run().current())) {
+                var at = mc.player.blockPosition();
+                if (!mc.level.isLoaded(at) || !mc.levelRenderer.isSectionCompiled(at)) {
+                    probe.finish(false, "terrain still loading", view);
+                    return;
+                }
+                LastCitadel.LOG.info("LC_TEST arena rendered node={} tick={} pos={}", view.run().current(), probe.ticks, at);
+            }
+            if (probe.ticks >= probe.next) probe.advance(view);
+        }
     }
 
     private void advance(View v) {
@@ -140,6 +152,7 @@ public final class KingdomProbe {
             case KING -> {
                 if (v.panel() != Panel.RESULT) { fight(v, me); return; }
                 if (!phases.equals(Set.of(1, 2, 3))) { finish(false, "missed king phase", v); return; }
+                if (!rendered.equals(Set.of(0, 1, 2))) { finish(false, "missed arena", v); return; }
             }
             case RESULT -> {
                 if (v.result() != Result.VICTORY || v.message().isBlank() || !v.party().partyId().equals(party)
