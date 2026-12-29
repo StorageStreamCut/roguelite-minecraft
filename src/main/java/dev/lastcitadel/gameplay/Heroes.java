@@ -540,4 +540,10 @@ public final class Heroes implements ClassService, CombatService {
             });
         }
     }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void phaseBoundary(LivingDamageEvent.Pre event) {
+        if (event.getEntity() instanceof Revenant mob && mob.healthFloor > 0)
+            event.setNewDamage(Math.min(event.getNewDamage(), Math.max(0, mob.getHealth()-mob.healthFloor)));
+    }
 }

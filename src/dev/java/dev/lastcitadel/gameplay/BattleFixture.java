@@ -82,7 +82,7 @@ final class BattleFixture implements RunContext, RunContext.RevivalService, Auto
     public long seed() { return seed; }
     public ResourceLocation worldId() { return KINGDOM; }
     public Difficulty difficulty() { return Difficulty.NORMAL; }
-    public int stage() { return 1; }
+    public int stage() { return type==NodeType.FINAL_BOSS ? 9 : 1; }
     public int nodeId() { return 0; }
     public NodeType type() { return type; }
     public Set<UUID> members() { return players.keySet(); }

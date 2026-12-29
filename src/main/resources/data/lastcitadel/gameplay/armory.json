@@ -2,7 +2,7 @@
   "prices": { "greatsword": 20, "arbalest": 18, "swift_bow": 20, "flame_staff": 18,
     "frost_staff": 16, "holy_sceptre": 16, "light_chain": 20 },
   "melee": {
-    "sword_shield": { "attack": 3, "speed": -2.4 },
+    "sword_shield": { "attack": 4, "speed": -2.4 },
     "dagger": { "attack": 1, "speed": -1.3 },
     "battle_axe": { "attack": 7, "speed": -3.1 },
     "greatsword": { "attack": 10, "speed": -3.25 },

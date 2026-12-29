@@ -6,55 +6,57 @@ import dev.lastcitadel.api.WorldContentManifest.MarkerType;
 import dev.lastcitadel.api.WorldContentManifest.Role;
 import java.util.*;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.Husk;
-import net.minecraft.world.item.*;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.*;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import static dev.lastcitadel.api.Contract.*;
+import static dev.lastcitadel.gameplay.Balance.range;
+import static dev.lastcitadel.gameplay.Bestiary.*;
+import static dev.lastcitadel.gameplay.Targeting.*;
 
+/** One boss per FINAL_BOSS room. Only its death completes the node, A handles the single unlock. */
 final class KingFight implements Gameplay.EncounterHandler {
+    record Rules(float guardPhase, float cursePhase, int combo, int followup, double sweepCos,
+                 int guardLimit, int guardInterval, double curseRadius, int curseTell,
+                 float curseDamage, int curseRecovery, int zoneLimit) {
+        Rules {
+            range("guardPhase",guardPhase,.45,.85);
+            range("cursePhase",cursePhase,.15,guardPhase-.10);
+            range("combo",combo,2,5);
+            range("followup",followup,10,40);
+            range("sweepCos",sweepCos,0,.8);
+            range("guardLimit",guardLimit,1,4);
+            range("guardInterval",guardInterval,40,400);
+            range("curseRadius",curseRadius,1,4);
+            range("curseTell",curseTell,20,80);
+            range("curseDamage",curseDamage,1,15);
+            range("curseRecovery",curseRecovery,20,160);
+            range("zoneLimit",zoneLimit,1,4);
+        }
+    }
+
+    static final Rules SETTINGS = Balance.load("king",Rules.class);
+    private static final Stats SWORD = Kind.KING.stats();
     private RunContext run;
-    private Husk king;
-    private final List<Husk> guards = new ArrayList<>();
-    private int phase, time;
-    private Vec3 target;
+    private Revenant king;
+    private final Map<UUID,Revenant> guards = new LinkedHashMap<>();
+    private final List<Vec3> zones = new ArrayList<>();
+    private int phase, time, summonAt, windup, recovery, combo;
+    private Vec3 origin, direction;
     private boolean ended;
 
     public void init(RunContext node) {
         if (ended || run != null || !node.active()) return;
         run = node;
-        var marker = node.rooms().stream().filter(room -> room.template().role() == Role.FINAL_BOSS)
-                .flatMap(room -> room.markers().stream())
-                .filter(m -> m.type() == MarkerType.ENEMY).findFirst();
-        if (node.type() != NodeType.FINAL_BOSS || marker.isEmpty() || node.level().isEmpty()) {
-            fail("Нет арены короля");
-            return;
-        }
-        var p = marker.get().at();
-        king = spawn(new Vec3(p.x()+.5,p.y(),p.z()+.5),true);
-        if (king == null) fail("Не удалось разместить короля");
-        else phase = 1;
-    }
-
-    private Husk spawn(Vec3 point, boolean boss) {
-        var level = run.level().orElseThrow();
-        var mob = new Husk(EntityType.HUSK,level);
-        mob.setPos(point.x,point.y,point.z);
-        mob.setPersistenceRequired();
-        mob.setCustomName(Component.literal(boss ? "Проклятый король" : "Королевский страж"));
-        mob.setItemSlot(EquipmentSlot.MAINHAND,new ItemStack(boss ? Items.IRON_SWORD : Items.STONE_SWORD));
-        mob.setDropChance(EquipmentSlot.MAINHAND,0);
-        if (boss) {
-            mob.setItemSlot(EquipmentSlot.HEAD,new ItemStack(Items.GOLDEN_HELMET));
-            mob.setDropChance(EquipmentSlot.HEAD,0);
-            mob.getAttribute(Attributes.MAX_HEALTH).setBaseValue(100 + 50 * (run.partySize()-1));
-            mob.setHealth(mob.getMaxHealth());
-        }
-        if (level.noCollision(mob) && run.bind(mob) && level.addFreshEntity(mob)) return mob;
-        mob.discard();
-        return null;
+        if (node.type() == NodeType.FINAL_BOSS)
+            king = node.rooms().stream().filter(room -> room.template().role()==Role.FINAL_BOSS)
+                    .flatMap(room -> room.markers().stream()).filter(m -> m.type()==MarkerType.ENEMY)
+                    .findFirst().map(m -> Revenant.spawn(node,Dungeon.feet(m),Kind.KING,Affix.NONE)).orElse(null);
+        if (king == null) fail("Нет безопасной точки для короля");
+        else advance(1);
     }
 
     private void fail(String reason) {
@@ -62,62 +64,168 @@ final class KingFight implements Gameplay.EncounterHandler {
         run.fail(reason);
     }
 
+    private void advance(int next) {
+        phase = next;
+        // A single burst cannot jump past a phase boundary before the server has run its first tick.
+        king.healthFloor = king.getMaxHealth() * (phase==1 ? SETTINGS.guardPhase : phase==2 ? SETTINGS.cursePhase : 0);
+        windup = recovery = combo = 0;
+        zones.clear();
+        king.windup(false);
+        king.getNavigation().stop();
+        if (phase == 2) summonAt = time;
+        var level = run.level().orElseThrow();
+        level.playSound(null,king.blockPosition(),SoundEvents.WITHER_AMBIENT,SoundSource.HOSTILE,.75f,1.3f-.18f*phase);
+        circle(level,king.position(),1.5,ParticleTypes.SOUL_FIRE_FLAME);
+    }
+
     public void tick() {
         if (ended || king == null || !run.active()) return;
         if (run.members().stream().noneMatch(run::alive)) { fail("Группа погибла"); return; }
-        if (king.isRemoved()) { fail("Король исчез"); return; }
-        float hp = king.getHealth()/king.getMaxHealth();
-        phase = Math.max(phase, hp > .67f ? 1 : hp > .33f ? 2 : 3);
-        if (phase == 2 && time % 80 == 0) {
-            guards.removeIf(g -> !g.isAlive());
-            if (guards.size() < 2) {
-                var guard = spawn(king.position().add(guards.isEmpty() ? 2 : -2,0,0),false);
-                if (guard != null) guards.add(guard);
+        if (++time > Dungeon.RULES.timeLimit()) { fail("Время битвы истекло"); return; }
+        if (!king.present()) { fail("Король исчез"); return; }
+        if (phase < 3 && king.getHealth() <= king.healthFloor + .001f) advance(phase+1);
+        guards.values().removeIf(g -> !g.present() || !g.isAlive());
+        if (phase == 2 && time >= summonAt && guards.size() < SETTINGS.guardLimit) summon();
+        for (var guard : List.copyOf(guards.values())) {
+            guard.ai.tick();
+            if (!run.active()) return;
+        }
+        var slow = king.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
+        if (slow != null && slow.getAmplifier() >= 9) {
+            king.getNavigation().stop();
+            if (windup > 0) {
+                king.windup(false);
+                windup = combo = 0;
+                zones.clear();
             }
+            return;
         }
-        var level = run.level().orElseThrow();
-        if (time % 60 == 0) {
-            target = king.position();
-            if (phase == 3 && king.getTarget() != null && run.alive(king.getTarget().getUUID()))
-                target = king.getTarget().position();
+        if (recovery > 0) { recovery--; return; }
+        if (windup > 0) {
+            if (--windup == 0) impact();
+            else if (windup % 4 == 0) telegraph();
+            return;
         }
-        if (target != null) {
-            double radius = phase == 3 ? 4 : 2.5;
-            if (time % 60 < 20 && time % 3 == 0) {
-                for (int i=0; i<32; i++) {
-                    double angle = i*Math.PI/16;
-                    level.sendParticles(ParticleTypes.FLAME,target.x+radius*Math.cos(angle),target.y+.2,
-                            target.z+radius*Math.sin(angle),1,0,0,0,0);
-                }
-            } else if (time % 60 == 20) {
-                for (var id : run.members()) {
-                    if (!run.active()) return;
-                    if (run.alive(id)) run.player(id).filter(p -> p.level() == level
-                            && p.position().distanceToSqr(target) <= radius*radius)
-                            .ifPresent(p -> p.hurt(king.damageSources().mobAttack(king), phase == 3 ? 8 : 5));
-                }
-                target = null;
+        var targets = players();
+        if (targets.isEmpty() || king.distanceToSqr(targets.getFirst()) > DATA.aggro()*DATA.aggro()) {
+            king.getNavigation().stop();
+            return;
+        }
+        king.setTarget(targets.getFirst());
+        if (!(king.getTarget() instanceof ServerPlayer p) || !targets.contains(p)) return;
+        if (!king.hasLineOfSight(p) || phase != 3 && king.distanceToSqr(p) > SWORD.range()*SWORD.range()) {
+            if (time % 8 == 1 || king.getNavigation().isDone()) king.getNavigation().moveTo(p,1.12);
+            return;
+        }
+        king.getNavigation().stop();
+        origin = king.position();
+        direction = p.position().subtract(origin).multiply(1,0,1).normalize();
+        if (direction.lengthSqr()<.9) direction = king.getLookAngle().multiply(1,0,1).normalize();
+        float yaw = (float)Math.toDegrees(Math.atan2(-direction.x,direction.z));
+        king.setYRot(yaw);
+        king.setYHeadRot(yaw);
+        king.setYBodyRot(yaw);
+        king.windup(true);
+        if (phase==3) {
+            zones.add(p.position());
+            for (var target : targets) {
+                if (zones.size()>=SETTINGS.zoneLimit) break;
+                if (king.hasLineOfSight(target) && zones.stream().noneMatch(z ->
+                        z.distanceToSqr(target.position()) < SETTINGS.curseRadius*SETTINGS.curseRadius))
+                    zones.add(target.position());
             }
-        }
-        time++;
+            windup = SETTINGS.curseTell;
+        } else windup = combo==0 ? SWORD.windup() : SETTINGS.followup;
+        run.level().orElseThrow().playSound(null,king.blockPosition(),phase==3 ?
+                SoundEvents.EVOKER_PREPARE_ATTACK : SoundEvents.IRON_GOLEM_ATTACK,SoundSource.HOSTILE,.85f,.85f);
+        telegraph();
     }
 
-    public void onDeath(UUID entity, UUID killer) {
-        if (ended || king == null || !run.active() || !king.getUUID().equals(entity) || !run.owns(entity)) return;
+    private List<ServerPlayer> players() {
+        return run.members().stream().filter(run::alive).map(run::player).flatMap(Optional::stream)
+                .filter(p -> p.isAlive() && !p.isSpectator() && p.level()==king.level())
+                .sorted(Comparator.comparingDouble((ServerPlayer p) -> king.distanceToSqr(p))
+                        .thenComparing(ServerPlayer::getUUID)).toList();
+    }
+
+    private void summon() {
+        for (int i=0; i<8; i++) {
+            double angle = (i+4*guards.size())*Math.PI/4;
+            var at = king.position().add(2.5*Math.cos(angle),0,2.5*Math.sin(angle));
+            var guard = Revenant.spawn(run,at,Kind.SOLDIER,Affix.NONE);
+            if (guard != null) {
+                guards.put(guard.getUUID(),guard);
+                circle(run.level().orElseThrow(),at,.9,ParticleTypes.SOUL);
+                summonAt = time+SETTINGS.guardInterval;
+                return;
+            }
+        }
+        summonAt = time + 20;
+    }
+
+    private void telegraph() {
+        var level = run.level().orElseThrow();
+        if (phase==3) {
+            for (var point : zones) circle(level,point,SETTINGS.curseRadius,ParticleTypes.WITCH);
+            return;
+        }
+        float arc = (float)Math.acos(SETTINGS.sweepCos);
+        for (int i=-8; i<=8; i++) {
+            var edge = origin.add(direction.yRot(i*arc/8).scale(SWORD.range()));
+            level.sendParticles(ParticleTypes.FLAME,edge.x,edge.y+.2,edge.z,1,0,0,0,0);
+            if (Math.abs(i)==8) trail(level,origin.add(0,.15,0),edge.add(0,.15,0),ParticleTypes.FLAME);
+        }
+    }
+
+    private void impact() {
+        king.windup(false);
+        king.swing(InteractionHand.MAIN_HAND,true);
+        var level = run.level().orElseThrow();
+        level.playSound(null,king.blockPosition(),phase==3 ? SoundEvents.GENERIC_EXPLODE.value() :
+                SoundEvents.PLAYER_ATTACK_SWEEP,SoundSource.HOSTILE,.7f,1);
+        for (var at : zones) level.sendParticles(ParticleTypes.DRAGON_BREATH,at.x,at.y+.6,at.z,48,1,.4,1,.025);
+        for (var p : players()) {
+            if (!run.active()) return;
+            Vec3 delta = p.position().subtract(origin);
+            boolean hit = phase==3 ? zones.stream().anyMatch(pt -> p.distanceToSqr(pt)<=SETTINGS.curseRadius*SETTINGS.curseRadius)
+                    : delta.lengthSqr() <= SWORD.range()*SWORD.range()
+                    && (delta.lengthSqr()<.2 || delta.multiply(1,0,1).normalize().dot(direction) >= SETTINGS.sweepCos);
+            if (hit && king.hasLineOfSight(p)) {
+                float base = phase==3 ? SETTINGS.curseDamage : SWORD.damage();
+                p.hurt(king.damageSources().mobAttack(king),(float)(base*(1+DATA.difficultyDamage()*run.difficulty().ordinal())));
+            }
+        }
+        zones.clear();
+        if (phase!=1 || ++combo>=SETTINGS.combo) {
+            combo = 0;
+            recovery = phase==3 ? SETTINGS.curseRecovery : SWORD.recovery();
+        }
+    }
+
+    public void onDeath(UUID entity,UUID killer) {
+        if (ended || king==null || !run.active() || !run.owns(entity)) return;
+        if (guards.remove(entity)!=null || !king.getUUID().equals(entity)) return;
         ended = true;
         if (run.members().stream().anyMatch(run::alive)) run.complete();
         else run.fail("Группа погибла");
     }
 
     public ObjectiveSnapshot snapshot() {
-        return king == null ? ObjectiveSnapshot.IDLE : new ObjectiveSnapshot(id("king"),"Проклятый король",
-                0,0,0,king.getHealth()/king.getMaxHealth(),phase);
+        if (king == null) return ObjectiveSnapshot.IDLE;
+        String cue = switch (phase) {
+            case 1 -> "Клинок";
+            case 2 -> "Стража";
+            default -> "Проклятие";
+        };
+        return new ObjectiveSnapshot(id("king"),Kind.KING.title+" · "+cue,0,0,windup,
+                king.getHealth()/king.getMaxHealth(),phase);
     }
 
     public void cleanup() {
         ended = true;
-        guards.forEach(Entity::discard);
+        guards.values().forEach(Entity::discard);
         guards.clear();
+        zones.clear();
         if (king != null) king.discard();
         king = null;
         run = null;

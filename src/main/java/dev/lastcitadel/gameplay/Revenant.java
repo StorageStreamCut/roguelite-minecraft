@@ -31,6 +31,7 @@ public final class Revenant extends PathfinderMob {
     private RunContext arena;
     private Affix affix = Affix.NONE;
     Skirmish ai;
+    float healthFloor;
 
     static void register(IEventBus bus) {
         TYPES.register(bus);

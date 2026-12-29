@@ -12,7 +12,7 @@
   },
   "elitePool": ["HASTE", "SIPHON", "REPULSE"],
   "eliteChance": 0.10, "eliteHealth": 1.32, "haste": 0.70, "siphon": 2, "repulse": 0.8,
-  "stageHealth": 0.035, "allyHealth": 0.32, "difficultyHealth": 0.12, "difficultyDamage": 0.15,
+  "stageHealth": 0.035, "allyHealth": 0.40, "difficultyHealth": 0.12, "difficultyDamage": 0.15,
   "heal": 4, "healRange": 8, "healInterval": 96, "retreat": 5, "aggro": 20,
   "blockFraction": 0.8, "chargeSpeed": 0.68, "vulnerability": 1.25
 }
