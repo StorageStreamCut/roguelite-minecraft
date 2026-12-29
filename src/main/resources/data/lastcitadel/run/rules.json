@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "stages": 9,
+  "minWidth": 3,
+  "maxWidth": 5,
+  "minRooms": 4,
+  "maxRooms": 7,
+  "placementAttempts": 256,
+  "activeRuns": 6,
+  "prepareTimeout": 1200,
+  "inviteTimeout": 1200,
+  "reconnectTimeout": 2400,
+  "choiceTimeout": 600,
+  "objectiveTimeout": 24000,
+  "revivePrice": 15,
+  "reviveFraction": 0.5,
+  "carrierAttempts": 3,
+  "carrierRetryTicks": 40,
+  "broadcastTicks": 5,
+  "maxBalance": 1000000,
+  "weights": {
+    "BATTLE": 50, "CHEST_BRONZE": 20, "CHEST_SILVER": 12, "CHEST_GOLD": 4,
+    "MERCHANT": 14, "REST": 13, "EVENT": 12, "MINIBOSS": 9
+  }
+}
