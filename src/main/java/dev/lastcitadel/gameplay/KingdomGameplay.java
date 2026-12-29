@@ -3,10 +3,12 @@ package dev.lastcitadel.gameplay;
 import dev.lastcitadel.api.*;
 import java.util.*;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import static dev.lastcitadel.api.Contract.*;
 
 final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
     private final Heroes heroes;
+    private final Regalia regalia = new Regalia();
     KingdomGameplay() { this(ServerBridge::current); }
     KingdomGameplay(java.util.function.Function<net.minecraft.server.level.ServerPlayer, Optional<RunContext>> current) {
         heroes = new Heroes(current);
@@ -16,6 +18,13 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
     public CombatService combat() { return heroes; }
     public ContentRegistry content() { return this; }
     public Map<ResourceLocation, WorldContentManifest> worlds() { return worlds; }
+
+    @Override public List<ChallengeDef> challenges() { return Regalia.CHALLENGES; }
+    @Override public List<Display> cosmetics() { return Regalia.COSMETICS; }
+    @Override public void wear(ServerPlayer player, ResourceLocation cosmetic) { regalia.wear(player, cosmetic); }
+    @Override public void lobby(ServerPlayer player, WorldContentManifest.Marker marker, ProfileStore.Profile profile) {
+        regalia.visit(player, marker, profile);
+    }
 
     public List<WeaponDef> weapons() {
         return Arrays.stream(Gear.values()).map(g -> new WeaponDef(g.display, g.hero.key)).toList();
@@ -86,5 +95,8 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
             };
         };
     }
-    public void stop() { heroes.stop(); }
+    public void stop() {
+        regalia.stop();
+        heroes.stop();
+    }
 }

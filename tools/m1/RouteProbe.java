@@ -310,6 +310,10 @@ public final class RouteProbe {
                 Hero hero = mixed ? Hero.values()[index++] : Hero.WARRIOR;
                 if (mixed && index % 2 == 0) profiles.put(id,new Profile(Set.of(Gear.relics().get(hero.key).display().id()),
                         Set.of(),Set.of(),EMPTY));
+                if (!mixed) {
+                    var goal = id.equals(leader) ? "no_deaths" : "no_merchants";
+                    request(id,Verb.CHALLENGE,NONE,id(goal),0);
+                }
                 request(id,Verb.SELECT_CLASS,NONE,hero.key,0);
                 request(id,Verb.READY,NONE,EMPTY,1);
             }
@@ -412,6 +416,13 @@ public final class RouteProbe {
             for (var id : players.keySet()) {
                 helper.assertTrue(read(id).relics().equals(read(leader).relics()),"Different unlock");
                 helper.assertTrue(engine.current(id).isEmpty(),"Active after return");
+                // The short route always visits the merchant. Any death breaks the whole party's vow.
+                var earned = (count==1 || count==4) && id.equals(leader);
+                helper.assertTrue(read(id).challenges().equals(earned ? Set.of(id("no_deaths")) : Set.of()),
+                        "Wrong challenge " + read(id).challenges());
+                helper.assertTrue(read(id).cosmetics().equals(earned ? Set.of(Regalia.DAWN.id()) : Set.of()),
+                        "Wrong cosmetic " + read(id).cosmetics());
+                helper.assertTrue(read(id).worn().equals(EMPTY),"Cosmetic auto-equipped");
             }
         }
     }
