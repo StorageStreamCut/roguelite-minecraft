@@ -1,0 +1,18 @@
+{
+  "units": {
+    "SOLDIER":   { "health": 16, "damage": 3, "speed": 0.235, "range": 2.4, "radius": 1.4, "windup": 13, "recovery": 30 },
+    "ARCHER":    { "health": 12, "damage": 3, "speed": 0.235, "range": 17,  "radius": 0.7, "windup": 19, "recovery": 38 },
+    "SHIELD":    { "health": 19, "damage": 3, "speed": 0.19,  "range": 2.5, "radius": 1.5, "windup": 17, "recovery": 35 },
+    "MAGUS":     { "health": 12, "damage": 5, "speed": 0.19,  "range": 14,  "radius": 2.4, "windup": 30, "recovery": 54 },
+    "EXECUTOR":  { "health": 25, "damage": 8, "speed": 0.18,  "range": 3.2, "radius": 2.8, "windup": 33, "recovery": 48 },
+    "PLAGUE":    { "health": 13, "damage": 2, "speed": 0.20,  "range": 2.3, "radius": 1.5, "windup": 18, "recovery": 38 },
+    "SOUL":      { "health": 12, "damage": 2, "speed": 0.21,  "range": 2.4, "radius": 1.4, "windup": 16, "recovery": 36 },
+    "KNIGHT":    { "health": 76, "damage": 6, "speed": 0.23,  "range": 9,   "radius": 3.6, "windup": 28, "recovery": 48 },
+    "KING":      { "health": 145,"damage": 5, "speed": 0.23,  "range": 3.6, "radius": 2.6, "windup": 20, "recovery": 32 }
+  },
+  "elitePool": ["HASTE", "SIPHON", "REPULSE"],
+  "eliteChance": 0.10, "eliteHealth": 1.32, "haste": 0.70, "siphon": 2, "repulse": 0.8,
+  "stageHealth": 0.035, "allyHealth": 0.32, "difficultyHealth": 0.12, "difficultyDamage": 0.15,
+  "heal": 4, "healRange": 8, "healInterval": 96, "retreat": 5, "aggro": 20,
+  "blockFraction": 0.8, "chargeSpeed": 0.68, "vulnerability": 1.25
+}

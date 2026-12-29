@@ -6,18 +6,15 @@ import dev.lastcitadel.api.WorldContentManifest.Marker;
 import dev.lastcitadel.api.WorldContentManifest.MarkerType;
 import java.util.*;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.monster.Husk;
 import static dev.lastcitadel.api.Contract.*;
 
 /** Physical carriers only. A owns eligibility, retry deadlines, revival and payment. */
 final class SoulGuards {
     private record Arena(UUID run, int node) {}
-    private final Map<Arena, Map<UUID, Husk>> arenas = new HashMap<>();
+    private final Map<Arena, Map<UUID, Revenant>> arenas = new HashMap<>();
 
     private Arena arena(RunContext node) { return new Arena(node.runId(),node.nodeId()); }
 
@@ -35,30 +32,21 @@ final class SoulGuards {
         }
         for (var room : node.rooms()) for (var marker : room.markers()) {
             if (marker.type() != MarkerType.SOUL) continue;
-            var at = marker.at();
-            var pos = new BlockPos(at.x(),at.y(),at.z());
-            var mob = new Husk(EntityType.HUSK,level);
-            mob.moveTo(at.x()+.5,at.y(),at.z()+.5,0,0);
-            if (!level.getBlockState(pos.below()).isSolidRender(level,pos.below())
-                    || !level.noCollision(mob) || !level.getEntities(mob,mob.getBoundingBox()).isEmpty()) continue;
-            mob.setPersistenceRequired();
+            var mob = Revenant.spawn(node,Dungeon.feet(marker),Bestiary.Kind.SOUL,Bestiary.Affix.NONE);
+            if (mob == null) continue;
             mob.setGlowingTag(true);
             var name = node.player(soul).map(p -> p.getGameProfile().getName()).orElse(soul.toString().substring(0,8));
             mob.setCustomName(Component.literal("Душа · " + name).withStyle(ChatFormatting.AQUA));
             mob.setCustomNameVisible(true);
-            if (node.bind(mob) && level.addFreshEntity(mob)) {
-                guards.put(soul,mob);
-                return Optional.of(mob.getUUID());
-            }
-            mob.discard();
-            return Optional.empty();
+            guards.put(soul,mob);
+            return Optional.of(mob.getUUID());
         }
         return Optional.empty();
     }
 
     Gameplay.EncounterHandler track(RunContext node, Gameplay.EncounterHandler task, Heroes heroes) {
         return new Gameplay.EncounterHandler() {
-            private final Map<UUID,Husk> guards = new LinkedHashMap<>();
+            private final Map<UUID,Revenant> guards = new LinkedHashMap<>();
             private boolean started, closed;
 
             public void init(RunContext context) {
@@ -73,7 +61,7 @@ final class SoulGuards {
                 for (var it = guards.entrySet().iterator(); it.hasNext();) {
                     var entry = it.next();
                     var mob = entry.getValue();
-                    if (mob.isRemoved() || !node.owns(mob.getUUID())) {
+                    if (!mob.present()) {
                         it.remove();
                         node.revivals().carrierMissing(mob.getUUID());
                     } else if (node.alive(entry.getKey())) {
@@ -84,7 +72,8 @@ final class SoulGuards {
                                 mob.getX(),mob.getY()+1.8,mob.getZ(),4,.3,.2,.3,.01);
                     }
                 }
-                heroes.tick(node);
+                for (var guard : List.copyOf(guards.values())) guard.ai.tick();
+                if (node.active()) heroes.tick(node);
                 if (node.active()) task.tick();
             }
 

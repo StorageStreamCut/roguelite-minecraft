@@ -4,13 +4,8 @@ import dev.lastcitadel.api.Gameplay;
 import dev.lastcitadel.api.RunContext;
 import java.util.*;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Husk;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.*;
 import static dev.lastcitadel.api.Contract.*;
@@ -34,12 +29,13 @@ abstract class Dungeon implements Gameplay.ObjectiveHandler {
         }
     }
     static final Rules RULES = Balance.load("objectives",Rules.class);
-    final Map<UUID,Mob> enemies = new LinkedHashMap<>();
+    final Map<UUID,Revenant> enemies = new LinkedHashMap<>();
     final List<Marker> spawns = new ArrayList<>();
     final List<Marker> objectives = new ArrayList<>();
     RunContext node;
     private boolean ended;
     int time, kills;
+    private int sequence;
 
     static Dungeon select(RunContext node) {
         return select(node.seed(),node.rooms().size());
@@ -79,6 +75,7 @@ abstract class Dungeon implements Gameplay.ObjectiveHandler {
 
     abstract void begin();
     abstract void update();
+    boolean huntsPlayers(Revenant enemy) { return true; }
 
     final void spawnInitial() {
         for (var marker : spawns) if (!spawn(marker)) {
@@ -94,18 +91,11 @@ abstract class Dungeon implements Gameplay.ObjectiveHandler {
 
     boolean spawn(Marker marker) {
         if (!active() || enemies.size() >= RULES.maxAlive) return false;
-        var level = node.level().orElseThrow();
-        var mob = new Husk(EntityType.HUSK,level);
-        mob.setPos(feet(marker));
-        mob.setPersistenceRequired();
-        mob.setCustomName(Component.literal("Страж руин"));
-        var floor = mob.blockPosition().below();
-        if (!level.getBlockState(floor).isSolidRender(level, floor) || !level.noCollision(mob)
-                || !level.getEntities(mob, mob.getBoundingBox(), e -> e.isAlive() && e instanceof LivingEntity).isEmpty()
-                || !node.bind(mob) || !level.addFreshEntity(mob)) {
-            mob.discard();
-            return false;
-        }
+        int threat = Bestiary.threat(node.stage(), node.difficulty(), node.partySize());
+        var spawn = Bestiary.roll(node.seed(),sequence,threat);
+        var mob = Revenant.spawn(node,feet(marker),spawn.kind(),spawn.affix());
+        if (mob == null) return false;
+        sequence++;
         enemies.put(mob.getUUID(),mob);
         return true;
     }
@@ -117,7 +107,13 @@ abstract class Dungeon implements Gameplay.ObjectiveHandler {
         else if (enemies.values().stream().anyMatch(m -> m.isRemoved() || !node.owns(m.getUUID())
                 || m.level() != node.level().orElse(null) || node.level().orElseThrow().getEntity(m.getUUID()) != m))
             fail("Обязательный противник исчез");
-        else update();
+        else {
+            for (var enemy : List.copyOf(enemies.values())) {
+                if (!active()) return;
+                if (huntsPlayers(enemy)) enemy.ai.tick();
+            }
+            if (active()) update();
+        }
     }
 
     @Override public void onDeath(UUID entity, UUID killer) {

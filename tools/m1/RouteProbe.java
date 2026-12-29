@@ -42,7 +42,7 @@ public final class RouteProbe {
 
     @GameTest(template = "kingdom/throne", timeoutTicks = 400)
     public static void chests(GameTestHelper h) throws IOException {
-        for (var kind : List.of(NodeType.CHEST_BRONZE, NodeType.CHEST_SILVER, NodeType.CHEST_GOLD)) {
+        for (var kind : List.of(NodeType.CHEST_BRONZE, NodeType.CHEST_SILVER, NodeType.CHEST_GOLD, NodeType.MINIBOSS)) {
             var host = new Host(h,kind);
             try { host.chest(kind); }
             finally { host.engine.stop(); }
@@ -179,8 +179,14 @@ public final class RouteProbe {
             engine.tick();
             int balance = view().run().wallet();
             next(kind);
+            if (kind == NodeType.MINIBOSS) {
+                helper.assertTrue(stage.bound.size()==1 && helper.getLevel().getEntity(stage.bound.iterator().next())
+                        instanceof Revenant r && r.kind()==Bestiary.Kind.KNIGHT,"No Black Guard");
+                defeat(stage.bound.iterator().next());
+            }
             engine.tick();
             int amount = switch (kind) {
+                case MINIBOSS -> 0;
                 case CHEST_BRONZE -> Balance.ECONOMY.bronze();
                 case CHEST_SILVER -> Balance.ECONOMY.silver();
                 case CHEST_GOLD -> Balance.ECONOMY.gold();
@@ -198,6 +204,9 @@ public final class RouteProbe {
                     Gear gear = Gear.find(option.id());
                     var talent = Talent.find(option.id());
                     helper.assertTrue(gear != null ? gear.hero == role : talent.matches(role), "Foreign class");
+                    if (kind == NodeType.MINIBOSS)
+                        helper.assertTrue((gear != null ? gear.tier : talent.reward().tier()) == Gameplay.Tier.RARE,
+                                "Not rare " + option.id());
                     if (gear != null && gear.tier == Gameplay.Tier.UNIQUE)
                         helper.assertTrue(kind == NodeType.CHEST_GOLD && read(id).relics().contains(option.id()), "Locked relic");
                 }

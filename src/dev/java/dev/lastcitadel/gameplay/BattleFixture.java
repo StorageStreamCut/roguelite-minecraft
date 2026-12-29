@@ -47,6 +47,19 @@ final class BattleFixture implements RunContext, RunContext.RevivalService, Auto
 
     static final class TestPlayer extends FakePlayer {
         TestPlayer(ServerLevel level, GameProfile profile) { super(level, profile); }
+        // FakePlayer never ticks and is permanently invulnerable. Simulate a participant past spawn protection.
+        void vulnerable() {
+            try {
+                var spawn = ServerPlayer.class.getDeclaredField("spawnInvulnerableTime");
+                spawn.setAccessible(true);
+                spawn.setInt(this,0);
+            } catch (ReflectiveOperationException e) {
+                throw new AssertionError("Check dev 1.21.1 player mappings",e);
+            }
+        }
+        @Override public boolean isInvulnerableTo(net.minecraft.world.damagesource.DamageSource source) {
+            return getAbilities().invulnerable;
+        }
         void charge() { attackStrengthTicker = 100; }
     }
 
@@ -56,6 +69,7 @@ final class BattleFixture implements RunContext, RunContext.RevivalService, Auto
         var p = helper.absolutePos(new BlockPos(10 + players.size(),2,8));
         actor.moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,0,0);
         actor.setYHeadRot(0);
+        actor.vulnerable();
         players.put(id,actor);
         roles.put(id,id(role));
         helper.assertTrue(game.classes().start(this,id),"Could not start " + role);
@@ -75,7 +89,13 @@ final class BattleFixture implements RunContext, RunContext.RevivalService, Auto
     public boolean alive(UUID player) { return members().contains(player) && !dead.contains(player); }
     public ResourceLocation classId(UUID player) { return roles.getOrDefault(player,EMPTY); }
     public List<PlacedRoom> rooms() {
-        var template = Kingdom.manifest().rooms().stream().filter(r -> r.role()==Role.OBJECTIVE).findFirst().orElseThrow();
+        var role = switch (type) {
+            case MINIBOSS -> Role.MINIBOSS;
+            case FINAL_BOSS -> Role.FINAL_BOSS;
+            case EVENT -> Role.EVENT;
+            default -> Role.OBJECTIVE;
+        };
+        var template = Kingdom.manifest().rooms().stream().filter(r -> r.role()==role).findFirst().orElseThrow();
         return List.of(new PlacedRoom(template,new Point(0,0,0),0,List.copyOf(marks)));
     }
     public Optional<ServerLevel> level() { return Optional.of(helper.getLevel()); }

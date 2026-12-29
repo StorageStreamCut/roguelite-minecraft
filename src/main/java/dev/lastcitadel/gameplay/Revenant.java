@@ -1,0 +1,102 @@
+package dev.lastcitadel.gameplay;
+
+import dev.lastcitadel.api.RunContext;
+import java.util.function.Supplier;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.syncher.*;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.*;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import static dev.lastcitadel.api.Contract.MOD_ID;
+import static dev.lastcitadel.gameplay.Bestiary.*;
+
+/** An arena-owned body. Vanilla navigation and collisions, no ambient AI, drops, XP or saved spawns. */
+public final class Revenant extends PathfinderMob {
+    private static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, MOD_ID);
+    public static final Supplier<EntityType<Revenant>> TYPE = TYPES.register("revenant", () ->
+            EntityType.Builder.<Revenant>of(Revenant::new, MobCategory.MISC).sized(.65f,1.95f)
+                    .clientTrackingRange(9).noSummon().noSave().build(MOD_ID + ":revenant"));
+    private static final EntityDataAccessor<Integer> FORM = SynchedEntityData.defineId(Revenant.class,EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Boolean> READY = SynchedEntityData.defineId(Revenant.class,EntityDataSerializers.BOOLEAN);
+    private RunContext arena;
+    private Affix affix = Affix.NONE;
+    Skirmish ai;
+
+    static void register(IEventBus bus) {
+        TYPES.register(bus);
+        bus.addListener((EntityAttributeCreationEvent e) -> e.put(TYPE.get(),
+                Mob.createMobAttributes().add(Attributes.ATTACK_DAMAGE,1).add(Attributes.FOLLOW_RANGE,DATA.aggro())
+                        .add(Attributes.KNOCKBACK_RESISTANCE,.4).build()));
+    }
+
+    private Revenant(EntityType<? extends Revenant> type, Level level) { super(type,level); }
+
+    @Override protected void defineSynchedData(SynchedEntityData.Builder data) {
+        super.defineSynchedData(data);
+        data.define(FORM,0);
+        data.define(READY,false);
+    }
+
+    public Kind kind() { return Kind.values()[entityData.get(FORM)]; }
+    public boolean windingUp() { return entityData.get(READY); }
+    void windup(boolean ready) { entityData.set(READY,ready); }
+    Affix affix() { return affix; }
+
+    static Revenant spawn(RunContext node, Vec3 point, Kind kind, Affix affix) {
+        if (!node.active() || node.level().isEmpty()) return null;
+        var level = node.level().orElseThrow();
+        var body = new Revenant(TYPE.get(),level);
+        body.moveTo(point.x,point.y,point.z,90,0);
+        var floor = body.blockPosition().below();
+        if (!level.hasChunkAt(floor) || !level.getBlockState(floor).isSolidRender(level, floor)
+                || !level.noCollision(body) || level.containsAnyLiquid(body.getBoundingBox())
+                || !level.getEntities(body,body.getBoundingBox(),e -> e instanceof LivingEntity && e.isAlive()).isEmpty())
+            return null;
+        body.arena = node;
+        body.entityData.set(FORM,kind.ordinal());
+        body.affix = affix;
+        body.ai = new Skirmish(body,node);
+        body.setPersistenceRequired();
+        body.setCustomName(affix == Affix.NONE ? Component.literal(kind.title) :
+                Component.literal("✦ " + affix.title + " · " + kind.title).withStyle(ChatFormatting.GOLD));
+        body.setCustomNameVisible(affix != Affix.NONE);
+        body.getAttribute(Attributes.MAX_HEALTH).setBaseValue(health(kind,affix,node.stage(),node.difficulty(),node.partySize()));
+        body.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(kind.stats().speed());
+        if (kind == Kind.KNIGHT || kind == Kind.KING)
+            body.getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(.95);
+        body.setHealth(body.getMaxHealth());
+        if (node.bind(body) && level.addFreshEntity(body)) return body;
+        body.discard();
+        return null;
+    }
+
+    boolean present() {
+        return !isRemoved() && arena != null && arena.owns(getUUID())
+                && arena.level().filter(level -> level == level() && level.getEntity(getUUID()) == this).isPresent();
+    }
+
+    @Override public boolean hurt(DamageSource source, float amount) {
+        if (arena == null || !arena.active() || !present() || !(source.getEntity() instanceof ServerPlayer p)
+                || !arena.alive(p.getUUID()) || p.level() != level() || arena.player(p.getUUID()).orElse(null) != p)
+            return false;
+        if (ai.blocks(p)) {
+            level().playSound(null,blockPosition(),SoundEvents.SHIELD_BLOCK,SoundSource.HOSTILE,.75f,.85f);
+            arena.level().orElseThrow().sendParticles(ParticleTypes.CRIT,getX(),getY()+1,getZ(),5,.25,.4,.25,.05);
+            amount *= 1 - DATA.blockFraction();
+        } else if (kind() == Kind.KNIGHT && ai.recovering()) amount *= DATA.vulnerability();
+        return amount > 0 && super.hurt(source,amount);
+    }
+
+    @Override protected boolean shouldDropLoot() { return false; }
+    @Override public boolean removeWhenFarAway(double distance) { return false; }
+}

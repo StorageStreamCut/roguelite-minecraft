@@ -25,6 +25,8 @@ final class Siege extends Dungeon {
         }
     }
 
+    @Override boolean huntsPlayers(Revenant enemy) { return !defending; }
+
     @Override void update() {
         indicate(altar, ParticleTypes.TOTEM_OF_UNDYING);
         if (!defending) {
