@@ -1,0 +1,41 @@
+package dev.lastcitadel.gameplay;
+
+import com.google.gson.Gson;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.Objects;
+
+/** Server defaults in the mod resources. Fail at startup instead of starting a broken run. */
+final class Balance {
+    private Balance() {}
+
+    static final Economy ECONOMY = load("economy", Economy.class);
+
+    static <T> T load(String name, Class<T> type) {
+        String path = "/data/lastcitadel/gameplay/" + name + ".json";
+        try (var in = new InputStreamReader(Objects.requireNonNull(Balance.class.getResourceAsStream(path)),
+                StandardCharsets.UTF_8)) {
+            return Objects.requireNonNull(new Gson().fromJson(in, type));
+        } catch (IOException | RuntimeException e) {
+            throw new IllegalStateException("Invalid Last Citadel balance: " + path, e);
+        }
+    }
+
+    static void range(String field, double value, double min, double max) {
+        if (!Double.isFinite(value) || value < min || value > max)
+            throw new IllegalArgumentException(field + " must be in [" + min + ", " + max + "]");
+    }
+
+    record Economy(int killCredit, int offerTicks, int axeCost, int bronze, int silver, int gold, float rest) {
+        Economy {
+            range("killCredit", killCredit, 1, 1000);
+            range("offerTicks", offerTicks, 20, 72000);
+            range("axeCost", axeCost, 1, 10000);
+            range("bronze", bronze, 1, 10000);
+            range("silver", silver, bronze, 10000);
+            range("gold", gold, silver, 10000);
+            range("rest", rest, .01, 1);
+        }
+    }
+}

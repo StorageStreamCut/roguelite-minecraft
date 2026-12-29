@@ -79,6 +79,7 @@ public class ClearanceTests {
             task.tick();
         }
         helper.assertTrue(!fixture.active() && task.snapshot().progress() == 2, "All guards required");
+        helper.assertTrue(fixture.balance() == 2 * Balance.ECONOMY.killCredit(), "One credit per bound enemy");
         task.cleanup();
         task.tick();
         helper.succeed();

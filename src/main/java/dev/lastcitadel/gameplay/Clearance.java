@@ -52,6 +52,7 @@ final class Clearance implements Gameplay.ObjectiveHandler {
     @Override public void onDeath(UUID entity, UUID killer) {
         if (ended || node == null || !node.active() || !remaining.contains(entity) || !node.owns(entity)) return;
         remaining.remove(entity);
+        node.wallet().credit(entity, Balance.ECONOMY.killCredit());
         // Resolve on the next tick so a simultaneous party wipe takes priority.
     }
 

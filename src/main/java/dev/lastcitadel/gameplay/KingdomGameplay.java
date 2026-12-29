@@ -24,7 +24,7 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
     }
     public List<OfferDef> offers(RunContext node, UUID player) {
         if (!CLASS.equals(node.classId(player)) || !node.alive(player) || !node.active()) return List.of();
-        return List.of(new OfferDef(AXE, CLASS, 10, AXE.id(), 1200));
+        return List.of(new OfferDef(AXE, CLASS, Balance.ECONOMY.axeCost(), AXE.id(), Balance.ECONOMY.offerTicks()));
     }
     public List<RewardDef> rewards(RunContext node, UUID player) {
         return CLASS.equals(node.classId(player))
@@ -44,14 +44,15 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
     public EncounterHandler encounter(RunContext node) {
         return switch (node.type()) {
             case BATTLE -> new Clearance();
+            case MERCHANT -> new Market();
             case FINAL_BOSS -> new KingFight();
             default -> new EncounterHandler() {
                 public void init(RunContext run) {
                     if (run.type() == NodeType.REST) {
                         for (UUID member : run.members()) if (run.alive(member))
-                            run.player(member).ifPresent(p -> p.heal(p.getMaxHealth() * .3f));
+                            run.player(member).ifPresent(p -> p.heal(p.getMaxHealth() * Balance.ECONOMY.rest()));
                         run.complete();
-                    } else if (run.type() != NodeType.MERCHANT && !run.type().chest()) {
+                    } else if (!run.type().chest()) {
                         run.fail("Сцена не входит в M1");
                     }
                 }
