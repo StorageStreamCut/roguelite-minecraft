@@ -1,0 +1,187 @@
+package dev.lastcitadel.core.instance;
+
+import dev.lastcitadel.api.WorldContentManifest.Marker;
+import dev.lastcitadel.api.WorldContentManifest.MarkerType;
+import dev.lastcitadel.api.WorldContentManifest.Point;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
+import static dev.lastcitadel.api.Contract.NONE;
+import static dev.lastcitadel.core.instance.RoomPlacement.pos;
+
+/** Transient objects of one generation. Serialized tags identify orphans, never grant ownership. */
+final class ArenaObjects implements AutoCloseable {
+    private static final String OWNER = "lastcitadel:arena_object";
+    private static final double REACH_SQR = 4.5 * 4.5;
+    record Address(UUID runId, int node) {}
+    private record Station(Marker marker, Entity hit, Entity label) {}
+
+    private final ServerLevel level;
+    private final RoomLease lease;
+    private final Address address;
+    private final Map<UUID, Entity> bound = new HashMap<>();
+    private final Map<UUID, Station> stations = new HashMap<>();
+    private boolean closed;
+
+    ArenaObjects(ServerLevel level, RoomLease lease, Address address) {
+        this.level = level;
+        this.lease = lease;
+        this.address = address;
+    }
+
+    static boolean tagged(Entity entity) {
+        return !(entity instanceof Player) && entity.getPersistentData().contains(OWNER);
+    }
+
+    boolean bind(Entity entity) {
+        if (closed || entity == null || entity instanceof Player || entity.isRemoved() || entity.level() != level
+                || entity.isAddedToLevel() || !lease.contains(entity.blockPosition()) || tagged(entity)
+                || level.getEntity(entity.getUUID()) != null || bound.containsKey(entity.getUUID())) return false;
+        var tag = new CompoundTag();
+        tag.putUUID("run", address.runId());
+        tag.putInt("node", address.node());
+        entity.getPersistentData().put(OWNER, tag);
+        bound.put(entity.getUUID(), entity);
+        return true;
+    }
+
+    boolean owns(UUID id) { return bound.containsKey(id); }
+    boolean owns(Entity entity) { return bound.get(entity.getUUID()) == entity; }
+    boolean present(UUID id) {
+        Entity entity = bound.get(id);
+        return entity != null && entity.isAlive() && level.getEntity(id) == entity;
+    }
+
+    void open(List<Marker> markers) {
+        for (Marker m : markers) {
+            String title = switch (m.type()) {
+                case PORTAL -> address.runId().equals(NONE) ? "Начать забег" : null;
+                case BARRACKS -> "Казармы · класс";
+                case ARMORY -> "Оружейная";
+                case TRAINING -> "Тренировочный двор";
+                case TAVERN -> "Таверна";
+                case RELICS -> "Хранитель реликвий";
+                case TAILOR -> "Портной";
+                case CHALLENGES -> "Доска испытаний";
+                case EXIT -> "Вернуться в мир";
+                case MERCHANT -> "Торговец";
+                case EVENT -> "Событие";
+                case CHEST -> "Сундук";
+                case REST -> "Отдых";
+                case OBJECTIVE -> "Цель";
+                default -> null;
+            };
+            if (title != null) station(m, title);
+        }
+    }
+
+    // Interaction is a non-living, non-colliding vanilla hit target. The label has no hitbox.
+    private Station station(Marker marker, String title) {
+        var feet = Vec3.atBottomCenterOf(pos(marker.at()));
+        var hit = EntityType.INTERACTION.create(level);
+        var label = EntityType.TEXT_DISPLAY.create(level);
+        if (hit == null || label == null || !lease.safe(pos(marker.at())))
+            throw new IllegalStateException("Unavailable station at " + marker);
+        var box = hit.saveWithoutId(new CompoundTag());
+        box.putFloat("height", 1.65f);
+        box.putFloat("width", 1.0f);
+        hit.load(box);
+        hit.setPos(feet);
+        var text = label.saveWithoutId(new CompoundTag());
+        text.putString("billboard", "center");
+        var caption = Component.literal("[" + title + "]").withColor(0xFFDC94);
+        text.putString("text", Component.Serializer.toJson(caption, level.registryAccess()));
+        text.putInt("background", 0xD91B142E);
+        label.load(text);
+        label.setPos(feet.add(0, 1.35, 0));
+        if (!bind(hit) || !bind(label) || !level.addFreshEntity(hit) || !level.addFreshEntity(label)) {
+            remove(hit);
+            remove(label);
+            throw new IllegalStateException("Cannot create station at " + marker);
+        }
+        var station = new Station(marker, hit, label);
+        stations.put(hit.getUUID(), station);
+        return station;
+    }
+
+    private boolean reachable(ServerPlayer p, Station station) {
+        var hit = station.hit();
+        return p.level() == level && p.isAlive() && !p.isSpectator() && present(hit.getUUID())
+                && p.distanceToSqr(hit) <= REACH_SQR && p.hasLineOfSight(hit);
+    }
+
+    Optional<Marker> clicked(ServerPlayer p, Entity target) {
+        var station = stations.get(target.getUUID());
+        return station != null && station.hit() == target && reachable(p, station)
+                ? Optional.of(station.marker()) : Optional.empty();
+    }
+
+    boolean near(ServerPlayer p, MarkerType type) {
+        return stations.values().stream().anyMatch(s -> s.marker().type() == type && reachable(p, s));
+    }
+
+    void portal(ServerPlayer player) {
+        if (closed || player.level() != level || near(player, MarkerType.PORTAL)) return;
+        var here = player.blockPosition();
+        // Prefer a free square in view, with a fallback underfoot on a narrow bridge.
+        var facing = player.getDirection();
+        var candidates = List.of(here.relative(facing, 2), here.relative(facing),
+                here.relative(facing.getClockWise()), here.relative(facing.getCounterClockWise()),
+                here.relative(facing.getOpposite()), here, here.below());
+        for (BlockPos spot : candidates) {
+            if (!lease.safe(spot)) continue;
+            Point point = new Point(spot.getX(), spot.getY(), spot.getZ());
+            var gate = station(new Marker(MarkerType.PORTAL, point, ""), "Выбор маршрута");
+            if (near(player, MarkerType.PORTAL)) return;
+            remove(gate);
+        }
+        throw new IllegalStateException("No accessible route portal near " + here);
+    }
+
+    void effects() {
+        for (var s : stations.values()) {
+            var hit = s.hit();
+            boolean gate = s.marker().type() == MarkerType.PORTAL;
+            level.sendParticles(gate ? ParticleTypes.PORTAL : ParticleTypes.END_ROD, hit.getX(),
+                    hit.getY() + .6, hit.getZ(), gate ? 12 : 1, .2, .4, .2, gate ? .25 : .008);
+        }
+    }
+
+    private void remove(Entity entity) {
+        if (bound.remove(entity.getUUID(), entity) && !entity.isRemoved()) entity.discard();
+    }
+
+    private void remove(Station s) {
+        stations.remove(s.hit().getUUID());
+        remove(s.hit());
+        remove(s.label());
+    }
+
+    void clearStations() { List.copyOf(stations.values()).forEach(this::remove); }
+
+    void tick() {
+        // Keep ownership through LivingDeathEvent, then retire disappeared or escaped entities.
+        for (var e : List.copyOf(bound.values())) {
+            if (e.isRemoved() || e.level() != level || !lease.contains(e.blockPosition())) remove(e);
+        }
+        if (level.getGameTime() % 10 == 0) effects();
+    }
+
+    @Override public void close() {
+        closed = true;
+        clearStations();
+        List.copyOf(bound.values()).forEach(this::remove);
+    }
+}
