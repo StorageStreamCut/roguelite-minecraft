@@ -5,6 +5,7 @@ import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.client.classselect.ClassScreen;
 import java.util.Set;
 import java.util.stream.Collectors;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.world.level.Level;
@@ -25,15 +26,20 @@ public final class StationsProbe {
             new Stop("Хранитель реликвий", Panel.RELICS), new Stop("Портной", Panel.TAILOR),
             new Stop("Доска испытаний", Panel.CHALLENGES), new Stop("Начать забег", Panel.PORTAL)
     };
-    private enum Step { HOME, ENTER, GROUP, WALK, INSPECT, CLOSE, EXIT, RETURN, DONE }
+    private enum Step {
+        HOME, ENTER, GROUP, FRONT, PHOTO, WALK, INSPECT, REMOVE, EQUIP, CHECK, CLOSE, EXIT, RETURN, DONE
+    }
+    private static final String MODE = System.getProperty("lastcitadel.probe", "");
+    private static final boolean REWEAR = MODE.equals("stations-worn");
     private static StationsProbe probe;
     private final Minecraft mc = Minecraft.getInstance();
     private final ProbeControls input = new ProbeControls(mc);
+    private final CameraType camera = mc.options.getCameraType();
     private Step step = Step.HOME;
     private int index, ticks, started, next = 100;
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
-        if (!"stations".equals(System.getProperty("lastcitadel.probe"))) return;
+        if (!MODE.equals("stations") && !REWEAR) return;
         var mc = Minecraft.getInstance();
         if (mc.getCurrentServer() == null || !"127.0.0.1:25641".equals(mc.getCurrentServer().ip)) return;
         if (mc.player == null || mc.level == null || mc.gameMode == null) return;
@@ -67,9 +73,22 @@ public final class StationsProbe {
                 if (input.click("Войти в цитадель")) go(Step.GROUP);
             }
             case GROUP -> {
-                if (view.panel() == Panel.PARTY && input.click("В лобби")) go(Step.WALK);
+                if (view.panel() == Panel.PARTY && input.click("В лобби")) go(REWEAR ? Step.FRONT : Step.WALK);
+            }
+            case FRONT -> {
+                if (mc.screen != null || view.panel() != Panel.NONE
+                        || !mc.levelRenderer.isSectionCompiled(mc.player.blockPosition())) return;
+                mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+                mc.player.setXRot(0);
+                go(Step.PHOTO);
+            }
+            case PHOTO -> {
+                if (ticks - started < 45) return;
+                capture("arrival");
+                go(Step.WALK);
             }
             case WALK -> {
+                if (REWEAR && index == 0) mc.options.setCameraType(camera);
                 if (view.panel() != Panel.NONE || !input.interact(ROUTE[index].label())) return;
                 LastCitadel.LOG.info("LC_STATIONS walk={} ticks={}", ROUTE[index].panel(), ticks - next);
                 go(Step.INSPECT);
@@ -77,8 +96,21 @@ public final class StationsProbe {
             case INSPECT -> {
                 if (!shown(view) || !validOptions(view)) return;
                 LastCitadel.LOG.info("LC_STATIONS {} options={}", view.panel(), view.options().size());
-                Screenshot.grab(mc.gameDirectory, "station-" + view.panel() + ".png", mc.getMainRenderTarget(),
-                        message -> LastCitadel.LOG.info("LC_STATIONS {}", message.getString()));
+                capture(view.panel().name());
+                go(REWEAR && view.panel() == Panel.TAILOR ? Step.REMOVE : Step.CLOSE);
+            }
+            case REMOVE -> {
+                if (wears(view, true) && input.click("Снять украшение")) go(Step.EQUIP);
+            }
+            case EQUIP -> {
+                if (!wears(view, false)) return;
+                capture("removed");
+                if (input.click("Венец рассвета")) go(Step.CHECK);
+            }
+            case CHECK -> {
+                if (!wears(view, true)) return;
+                capture("reequipped");
+                LastCitadel.LOG.info("LC_STATIONS restored, removed and reequipped dawn_wreath");
                 go(Step.CLOSE);
             }
             case CLOSE -> {
@@ -118,7 +150,19 @@ public final class StationsProbe {
         };
     }
 
+    private boolean wears(View view, boolean equipped) {
+        return shown(view) && view.panel() == Panel.TAILOR
+                && view.options().stream().anyMatch(o -> o.id().equals(id("dawn_wreath")) && o.enabled() != equipped)
+                && view.options().stream().anyMatch(o -> o.id().equals(EMPTY) && o.enabled() == equipped);
+    }
+
+    private void capture(String label) {
+        Screenshot.grab(mc.gameDirectory, "station-" + label + ".png", mc.getMainRenderTarget(),
+                message -> LastCitadel.LOG.info("LC_STATIONS {}", message.getString()));
+    }
+
     private void finish() {
+        mc.options.setCameraType(camera);
         step = Step.DONE;
         input.stop();
         mc.stop();
