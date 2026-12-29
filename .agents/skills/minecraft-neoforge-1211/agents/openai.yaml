@@ -1,0 +1,3 @@
+interface:
+  display_name: "NeoForge 1.21.1"
+  short_description: "Проверка API NeoForge, загрузки, событий и регистрации мода"

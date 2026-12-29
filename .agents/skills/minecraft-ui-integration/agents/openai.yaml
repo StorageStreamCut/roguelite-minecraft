@@ -1,0 +1,3 @@
+interface:
+  display_name: "Native screens"
+  short_description: "Связь нативных экранов с серверными снимками и GUI scale"

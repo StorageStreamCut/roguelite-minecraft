@@ -1,0 +1,3 @@
+interface:
+  display_name: "Run test suite"
+  short_description: "Запуск JUnit и GameTest с фиксацией результата для A и B"

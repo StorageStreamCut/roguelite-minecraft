@@ -1,0 +1,3 @@
+interface:
+  display_name: "Multiplayer checks"
+  short_description: "Проверка групп 1–4, двух сессий, перезахода и повторов"

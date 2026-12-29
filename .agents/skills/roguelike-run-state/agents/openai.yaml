@@ -1,0 +1,3 @@
+interface:
+  display_name: "Run invariants"
+  short_description: "Проверка переходов, ревизий, графа и изоляции забегов"
