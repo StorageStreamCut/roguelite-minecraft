@@ -16,6 +16,16 @@ public final class ClassScreen extends Screen {
     private Hero preview = Hero.WARRIOR;
     private int top, left, span, step;
     private boolean sent;
+    private Button confirm;
+    private final java.util.EnumMap<Hero,Button> cards = new java.util.EnumMap<>(Hero.class);
+    private static String style(Hero h) {
+        return switch (h) {
+            case WARRIOR -> "Ближний бой · контроль и защита";
+            case RANGER -> "Дальний бой · подвижность и серии";
+            case MAGE -> "Магия · взрывной урон по области";
+            case PRIEST -> "Поддержка · свет и лечение";
+        };
+    }
 
     private ClassScreen(View view) {
         super(Component.literal("Выбор класса"));
@@ -30,8 +40,9 @@ public final class ClassScreen extends Screen {
         if (view.panel() == Panel.CLASS && view.run().phase().lobby()) {
             if (mc.screen instanceof ClassScreen screen) {
                 screen.view = view;
-                screen.sent = false;
-                screen.rebuildWidgets();
+                // A party broadcast has no request ID and is not an acknowledgement.
+                if (!NONE.equals(view.requestId())) screen.sent = false;
+                screen.updateButtons();
             } else mc.setScreen(new ClassScreen(view));
         } else if (mc.screen instanceof ClassScreen) mc.setScreen(null);
     }
@@ -40,24 +51,31 @@ public final class ClassScreen extends Screen {
         return view.options().stream().anyMatch(o -> o.enabled() && o.id().equals(hero.key));
     }
 
+    private void updateButtons() {
+        cards.forEach((hero,button) -> button.active = !sent && enabled(hero));
+        confirm.active = !sent && enabled(preview);
+    }
+
     @Override protected void init() {
         span = Math.min(484, width - 16) / 4 * 4;
         step = span / 4;
         left = (width - span) / 2;
         top = (height - 208) / 2;
         for (Hero h : Hero.values()) {
-            var button = Button.builder(Component.literal(h.title), b -> preview = h)
+            var button = Button.builder(Component.literal(h.title), b -> { preview = h; updateButtons(); })
                     .bounds(left + step * h.ordinal() + 3, top + 64, step - 6, 18).build();
-            button.active = enabled(h);
+            cards.put(h,button);
             addRenderableWidget(button);
         }
-        addRenderableWidget(Button.builder(Component.literal("Подтвердить"), button -> {
+        confirm = addRenderableWidget(Button.builder(Component.literal("Подтвердить"), button -> {
             if (sent || !enabled(preview)) return;
             sent = true;
+            updateButtons();
             ClientBridge.send(Verb.SELECT_CLASS, NONE, preview.key, 0);
         }).bounds(width/2 - 106, top + 181, 120, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Назад"), b -> onClose())
                 .bounds(width/2 + 20, top + 181, 86, 20).build());
+        updateButtons();
     }
 
     @Override public void render(GuiGraphics g, int x, int y, float delta) {
@@ -73,12 +91,17 @@ public final class ClassScreen extends Screen {
             g.blit(id("textures/gui/" + h.key.getPath() + ".png"), dx + step/2 - 16, top+27,
                     32, 32, 0, 0, 32, 32, 32, 32);
         }
-        line(g, preview.title + "  ·  " + preview.gear, 92, GOLD);
-        line(g, preview.first + "  ·  " + preview.attack, 109, TEXT);
-        line(g, preview.second + "  ·  " + preview.support, 123, TEXT);
-        line(g, preview.passive + "  ·  " + preview.trait, 137, 0xff93dfcc);
-        String status = sent ? "Ожидаем ответ…" : !enabled(preview) ? "Класс недоступен" : view.message();
-        line(g, status, 157, 0xfff2af83);
+        line(g, preview.title + "  ·  " + preview.gear, 89, GOLD);
+        line(g, style(preview), 101, 0xffc7b9dd);
+        line(g, preview.first + "  ·  " + preview.attack, 117, TEXT);
+        line(g, preview.second + "  ·  " + preview.support, 130, TEXT);
+        line(g, preview.passive + "  ·  " + preview.trait, 143, 0xff93dfcc);
+        String status = sent ? "Ожидаем ответ…" : !enabled(preview) ? "Класс недоступен" : switch (view.result()) {
+            case STALE -> "Состав группы изменился. Подтвердите ещё раз.";
+            case OK -> view.message();
+            default -> view.message().isBlank() ? "Выбор отклонён. Повторите попытку." : view.message();
+        };
+        line(g, status, 161, 0xfff2af83);
         for (var widget : renderables) widget.render(g, x, y, delta);
     }
 

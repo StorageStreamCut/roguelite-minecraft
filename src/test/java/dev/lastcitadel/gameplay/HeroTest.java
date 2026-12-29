@@ -6,6 +6,30 @@ import static dev.lastcitadel.gameplay.Hero.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 class HeroTest {
+    @Test void allAbilityIconsAndEffectLabelsArePresent() throws Exception {
+        String assets = "/assets/lastcitadel/";
+        for (Hero h : values()) for (int slot=1;slot<=2;slot++) {
+            var key = assets+"textures/gui/"+h.key.getPath()+"_"+slot+".png";
+            try (var stream=getClass().getResourceAsStream(key)) {
+                assertNotNull(stream,key);
+                var icon=javax.imageio.ImageIO.read(stream);
+                assertEquals(16,icon.getWidth());
+                assertEquals(16,icon.getHeight());
+            }
+        }
+        for (String lang : java.util.List.of("ru_ru","en_us")) {
+            try (var stream=getClass().getResourceAsStream(assets+"lang/"+lang+".json")) {
+                assertNotNull(stream);
+                var labels=com.google.gson.JsonParser.parseString(new String(stream.readAllBytes(),
+                        java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+                for (var t : Talent.values()) assertTrue(labels.has("effect.lastcitadel."+t.key.getPath()),t.name());
+                for (var id : java.util.List.of("hardened","bastion","marked","overload_1","overload_2","dodge",
+                        "weakness","curse","sacrifice","mirror_first","mirror_second","tempered"))
+                    assertTrue(labels.has("effect.lastcitadel."+id),id);
+            }
+        }
+    }
+
     @Test void allRolesHaveIndependentDeadlines() {
         int[][] expected = {{240,500},{200,160},{300,360},{200,600}};
         assertEquals(4, CATALOG.size());
