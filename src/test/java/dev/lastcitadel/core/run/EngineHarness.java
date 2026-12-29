@@ -10,7 +10,10 @@ import dev.lastcitadel.api.WorldContentManifest.Point;
 import dev.lastcitadel.core.Rules;
 import dev.lastcitadel.core.RulesFixture;
 import dev.lastcitadel.core.instance.Plans;
+import dev.lastcitadel.core.net.Payloads.Command;
+import dev.lastcitadel.core.net.Payloads.Snapshot;
 import dev.lastcitadel.fixture.FixtureGameplay;
+import io.netty.buffer.Unpooled;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -19,6 +22,8 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -93,15 +98,32 @@ final class EngineHarness implements Platform, ProfileStore {
         this.shortRun = shortRun;
         engine = new RunEngine(this, rules, this, game, shortRun);
     }
+    private static <T> T roundTrip(StreamCodec<FriendlyByteBuf, T> codec, T packet) {
+        var buffer = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            codec.encode(buffer, packet);
+            var decoded = codec.decode(buffer);
+            assertEquals(0, buffer.readableBytes());
+            assertEquals(packet, decoded);
+            return decoded;
+        } finally {
+            buffer.release();
+        }
+    }
+
+    Result send(UUID player, Intent intent) {
+        return engine.request(player, roundTrip(Command.CODEC, new Command(intent)).intent());
+    }
+
     void login(UUID id) {
         engine.connect(id, "Player" + id.getLeastSignificantBits());
-        assertEquals(Result.OK, engine.request(id, Intent.sync()));
+        assertEquals(Result.OK, send(id, Intent.sync()));
     }
     void arrive(UUID id) { login(id); ok(id, Verb.ENTER); }
     View v(UUID id) { return views.get(id); }
     RunContext ctx(UUID id) { return engine.current(id).orElseThrow(); }
     Result act(UUID player, Verb verb, UUID target, ResourceLocation key, int value) {
-        return engine.request(player, v(player).intent(verb, target, key, value));
+        return send(player, v(player).intent(verb, target, key, value));
     }
     Result act(UUID player, Verb verb, int value) { return act(player, verb, NONE, EMPTY, value); }
     void ok(UUID player, Verb verb) { assertEquals(Result.OK, act(player, verb, 0), verb.name()); }
@@ -146,7 +168,7 @@ final class EngineHarness implements Platform, ProfileStore {
     }
     public Optional<ServerLevel> level() { return Optional.empty(); }
     public Optional<ServerPlayer> player(UUID id) { return Optional.empty(); }
-    public void publish(UUID id, View view) { views.put(id, view); }
+    public void publish(UUID id, View view) { views.put(id, roundTrip(Snapshot.CODEC, new Snapshot(view)).view()); }
     public boolean enter(UUID id) { return inLobby.add(id); }
     public void exit(UUID id) { inLobby.remove(id); spectators.remove(id); }
     public void lobby(UUID id) { inLobby.add(id); spectators.remove(id); }

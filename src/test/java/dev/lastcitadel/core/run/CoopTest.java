@@ -142,6 +142,39 @@ class CoopTest {
         assertFalse(h.engine.joined(a));
     }
 
+    @Test void merchantRaceAfterSharedRouteKeepsTwoViewsConsistent() {
+        h.start(2);
+        assertTrue(h.ctx(a).wallet().credit(UUID.randomUUID(), 5));
+        h.clear(a);
+        h.open(b, Panel.ROUTE);
+        assertTrue(h.v(a).run().route().isEmpty());
+        int merchant = h.next(a);
+        assertEquals(h.v(a).run().route(), h.v(b).run().route());
+        assertEquals(Result.FORBIDDEN, h.act(b, Verb.SELECT_NODE, merchant));
+        h.choose(a, merchant);
+        h.open(a, Panel.SHOP);
+        h.open(b, Panel.SHOP);
+        var offer = id("test_offer");
+        var first = h.v(b).intent(Verb.BUY, NONE, offer, 0);
+        var late = h.v(a).intent(Verb.BUY, NONE, offer, 0);
+        assertEquals(Result.OK, h.send(b, first));
+        assertEquals(Result.STALE, h.send(a, late));
+        assertEquals(Result.DUPLICATE, h.send(b, first));
+        assertEquals(1, h.grants);
+        for (var player : List.of(a, b)) {
+            assertEquals(0, h.v(player).run().wallet());
+            assertTrue(h.v(player).run().route().isEmpty());
+        }
+        h.progress(a);
+        assertEquals(NodeType.FINAL_BOSS, h.ctx(b).type());
+        assertTrue(h.ctx(b).complete());
+        h.engine.tick();
+        for (var player : List.of(a, b)) {
+            assertEquals(Result.VICTORY, h.v(player).result());
+            assertTrue(h.inLobby.contains(player));
+        }
+    }
+
     @Test void forgedRouteAndSecondPortalCannotStartTwoTransitions() {
         h.start(2);
         var room = h.arenas.getFirst();
