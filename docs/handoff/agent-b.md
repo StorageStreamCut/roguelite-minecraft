@@ -9,3 +9,8 @@ JUnit Console 1.11.4, ECJ 3.39, Java 21, WarriorTest 2/2. Для Gradle нуже
 
 Установлены Temurin 21 и nbtlib 2.0.4 в облачной среде. В tools/kingdom_rooms.py исходники шести NBT. Манифест Kingdom, socket hall, вход WEST и выход EAST, высота 7. START gate, BATTLE hall, OBJECTIVE altar, MERCHANT market, FINAL_BOSS throne, LOBBY court. Остальные роли временно используют общий зал или тронную. Установка через общую фабрику следующим коммитом.
 Gradle build прошёл с рабочей копией M1, JUnit 8/8, включая проверку размеров, пола и свободного места у маркеров и дверей. verify_jar.py прошёл. Git push недоступен из этого окружения.
+
+## M1 · подключение после 38a1366
+
+GameplayBootstrap создаёт KingdomGameplay, схема 1. Воин warrior, оружие sword_shield + citadel_shield, battle_axe за 10 на 1200 тиков. На входе нужны пустые слоты 0, 1 и вторая рука. КД от gameTime, защита и блок слушают события NeoForge. Clearance регистрирует врагов на ENEMY, KingFight ведёт три фазы, временные модели Husk, нет финального баланса. Рассчитываем на передачу onDeath до потери owns, выдачу и открытие магазина A. Требуется совместная проверка.
+Offline build, 8/8 JUnit и verify_jar.py (78 классов в рабочей копии с HUD). GameTestServer 2/2 после исправления смещения пола относительно structure block в тесте. Не проверены с игроком смерть, провокация, восстановление вещей, магазин и босс. Носители душ, улучшения и M2 ещё не реализованы.

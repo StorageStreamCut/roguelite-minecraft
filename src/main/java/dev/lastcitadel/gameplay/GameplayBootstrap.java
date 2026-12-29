@@ -10,6 +10,7 @@ import net.neoforged.fml.ModContainer;
 public final class GameplayBootstrap {
     private GameplayBootstrap() {}
     public static Optional<Supplier<Gameplay>> register(IEventBus modBus, ModContainer container) {
-        return Optional.empty();
+        Armory.ITEMS.register(modBus);
+        return Optional.of(KingdomGameplay::new);
     }
 }

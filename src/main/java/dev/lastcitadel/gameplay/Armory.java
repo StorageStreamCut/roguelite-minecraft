@@ -1,0 +1,18 @@
+package dev.lastcitadel.gameplay;
+
+import net.minecraft.world.item.*;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import static dev.lastcitadel.api.Contract.MOD_ID;
+
+final class Armory {
+    static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
+    static final DeferredItem<SwordItem> SWORD = ITEMS.register("sword_shield",
+            () -> new SwordItem(Tiers.IRON, new Item.Properties()
+                    .attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4f))));
+    static final DeferredItem<AxeItem> AXE = ITEMS.register("battle_axe",
+            () -> new AxeItem(Tiers.IRON, new Item.Properties()
+                    .attributes(AxeItem.createAttributes(Tiers.IRON, 7, -3.1f))));
+    static final DeferredItem<ShieldItem> SHIELD = ITEMS.register("citadel_shield",
+            () -> new ShieldItem(new Item.Properties().durability(480)));
+}
