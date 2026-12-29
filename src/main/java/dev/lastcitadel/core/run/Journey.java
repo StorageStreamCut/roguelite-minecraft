@@ -190,12 +190,17 @@ final class Journey {
             }
         }
         if (!souls.anyAlive()) { end(false, Result.DEFEAT); return; }
-        if (party.liveOnline().isEmpty()) return;
+        boolean present = !party.liveOnline().isEmpty();
+        if (!present && phase != Phase.STARTING && phase != Phase.TRANSITION) return;
         switch (phase) {
             case STARTING, TRANSITION -> {
-                if (now >= deadline) end(false, Result.TIMEOUT);
-                else if (preparing.status() == Platform.Status.FAILED) end(false, Result.INVALID_ROOM);
-                else if (preparing.status() == Platform.Status.READY) activate();
+                // Preparation keeps running without players. Once the arena is ready, only
+                // the reconnect window limits the wait for a living participant to return.
+                switch (preparing.status()) {
+                    case FAILED -> end(false, Result.INVALID_ROOM);
+                    case PREPARING -> { if (now >= deadline) end(false, Result.TIMEOUT); }
+                    case READY -> { if (present) activate(); }
+                }
             }
             case ACTIVE_NODE -> {
                 if (!resolving) souls.tick();

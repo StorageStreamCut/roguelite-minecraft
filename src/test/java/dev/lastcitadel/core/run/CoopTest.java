@@ -289,6 +289,62 @@ class CoopTest {
         assertFalse(h.reconnects.containsKey(b));
     }
 
+    @ParameterizedTest @ValueSource(booleans = {false, true})
+    void completedPreparationWaitsForReconnectWithoutTimingOut(boolean nextNode) {
+        h.group(List.of(a));
+        h.ok(a, Verb.START);
+        if (nextNode) {
+            h.engine.tick();
+            h.clear(a);
+            assertEquals(Result.OK, h.act(a, Verb.SELECT_NODE, h.next(a)));
+        }
+        var run = h.v(a).run().runId();
+        var target = h.arenas.getLast();
+        target.status = Platform.Status.PREPARING;
+        h.engine.disconnect(a);
+        h.tick(5);
+        target.status = Platform.Status.READY;
+        h.tick(h.rules.reconnectTimeout() - 6);
+        assertFalse(target.closed);
+        assertEquals(nextNode ? 1 : 0, h.starts.getOrDefault(a, 0));
+        h.login(a);
+        assertEquals(Panel.TRAVEL, h.v(a).panel());
+        h.engine.tick();
+        assertEquals(Phase.ACTIVE_NODE, h.v(a).run().phase());
+        assertEquals(run, h.v(a).run().runId());
+        assertEquals(nextNode ? 1 : 0, h.ctx(a).nodeId());
+        assertEquals(1, h.starts.get(a));
+        assertEquals(nextNode ? 1 : 0, h.reconnects.getOrDefault(a, 0));
+        if (nextNode) assertTrue(h.arenas.getFirst().closed);
+    }
+
+    @Test void stalledPreparationStillTimesOutWhileEveryoneIsOffline() {
+        h.group(List.of(a));
+        h.nextStatus = Platform.Status.PREPARING;
+        h.ok(a, Verb.START);
+        h.engine.disconnect(a);
+        h.tick(h.rules.prepareTimeout());
+        assertTrue(h.arenas.getFirst().closed);
+        h.login(a);
+        assertEquals(Result.TIMEOUT, h.v(a).result());
+        assertEquals(Panel.RESULT, h.v(a).panel());
+        assertTrue(h.starts.isEmpty());
+    }
+
+    @Test void preparedArenaNeverStartsAfterTheLastSeatExpires() {
+        h.group(List.of(a));
+        h.ok(a, Verb.START);
+        h.engine.disconnect(a);
+        h.tick(h.rules.reconnectTimeout() - 1);
+        assertFalse(h.arenas.getFirst().closed);
+        h.engine.tick();
+        assertTrue(h.arenas.getFirst().closed);
+        h.login(a);
+        assertEquals(Result.DEFEAT, h.v(a).result());
+        assertTrue(h.starts.isEmpty());
+        assertTrue(h.engine.current(a).isEmpty());
+    }
+
     @Test void reconnectTransfersLeaderWithoutAFreshStarter() {
         h.start(3);
         UUID id = h.ctx(a).runId();
