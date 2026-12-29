@@ -29,11 +29,14 @@ public final class CrownProbe {
     private static final String MODE=System.getProperty("lastcitadel.probe","");
     private static final Hero HERO=switch (MODE) {
         case "crown" -> Hero.WARRIOR;
-        case "crown-ranger" -> Hero.RANGER;
+        case "crown-ranger", "crown-vow" -> Hero.RANGER;
         case "crown-mage" -> Hero.MAGE;
         case "crown-priest" -> Hero.PRIEST;
         default -> null;
     };
+    private static final boolean VOW = MODE.equals("crown-vow");
+    private enum Visit { LEAVE, WALK, SELECT, VERIFY, RETURN, DONE }
+    private static Visit board = Visit.LEAVE, tailor = Visit.LEAVE;
     private static Gear purchase;
     private static int step, tick, after, diamonds, level, phases, skills, lastCast, lastAttack;
     private static int kingShot, resultAt, switchAt, pauseAt, homeAt;
@@ -83,6 +86,14 @@ public final class CrownProbe {
         boolean home = mc.level.dimension().equals(Level.OVERWORLD) && mc.gameMode.getPlayerMode() == GameType.SURVIVAL;
         if (tick % 120 == 0) LastCitadel.LOG.info("LC_CROWN wait={} pos={} panel={} phase={} hp={} result={} goal={}",
                 step,p.blockPosition(),v.panel(),r.phase(),p.getHealth(),v.result(),r.objective());
+        if (VOW && step == 2 && board != Visit.DONE) {
+            board = visit(board, v, true);
+            return;
+        }
+        if (VOW && step == 19 && !failed && tailor != Visit.DONE) {
+            tailor = visit(tailor, v, false);
+            return;
+        }
         switch (step) {
             case 0 -> {
                 if (!home || !NONE.equals(v.party().partyId()) || mc.screen != null || !mc.isWindowActive()) return;
@@ -203,6 +214,54 @@ public final class CrownProbe {
         return false;
     }
 
+    /** Optional fresh-profile check. Read the actual server choices, then click their rendered buttons. */
+    private static Visit visit(Visit state, View view, boolean beforeRun) {
+        Panel panel = beforeRun ? Panel.CHALLENGES : Panel.TAILOR;
+        var key = beforeRun ? id("no_deaths") : Regalia.DAWN.id();
+        var option = view.options().stream().filter(o -> o.id().equals(key)).findFirst().orElse(null);
+        var clear = view.options().stream().filter(o -> o.id().equals(EMPTY)).findFirst().orElse(null);
+        switch (state) {
+            case LEAVE -> {
+                if (view.panel() != Panel.PARTY || !click("В лобби")) return state;
+            }
+            case WALK -> {
+                if (mc.screen != null || view.panel() != Panel.NONE) return state;
+                String label = beforeRun ? "[Доска испытаний]" : "[Портной]";
+                var p = mc.player;
+                var text = mc.level.getEntitiesOfClass(net.minecraft.world.entity.Display.TextDisplay.class,
+                        p.getBoundingBox().inflate(48)).stream().filter(t -> t.textRenderState() != null
+                        && label.equals(t.textRenderState().text().getString())).findFirst().orElse(null);
+                if (text == null) return state;
+                var hit = mc.level.getEntitiesOfClass(Interaction.class, text.getBoundingBox().inflate(.4,2,.4))
+                        .stream().min(Comparator.comparingDouble(text::distanceToSqr)).orElse(null);
+                if (hit == null) return state;
+                boolean walk = p.distanceToSqr(hit) > 5.76 || !p.hasLineOfSight(hit);
+                aim((walk ? waypoint(hit.blockPosition()) : hit.position()).add(0,1.25,0));
+                mc.options.keyUp.setDown(walk);
+                if (walk) return state;
+                mc.gameMode.interact(p, hit, InteractionHand.MAIN_HAND);
+            }
+            case SELECT -> {
+                if (view.panel() != panel || option == null || !option.enabled() || clear == null
+                        || clear.enabled() || !click(option.name())) return state;
+            }
+            case VERIFY -> {
+                if (view.panel() != panel || view.result() != Result.OK || option == null || option.enabled()
+                        || clear == null || !clear.enabled()) return state;
+                capture("selected-" + panel);
+                if (!click("Закрыть")) return state;
+            }
+            case RETURN -> {
+                if (view.panel() != Panel.NONE || mc.screen != null) return state;
+                press(GLFW.GLFW_KEY_G);
+            }
+            case DONE -> { return state; }
+        }
+        LastCitadel.LOG.info("LC_CROWN station={} action={} option={}", panel, state, key);
+        after = tick + 15;
+        return Visit.values()[state.ordinal() + 1];
+    }
+
     private static boolean station(boolean lobby) {
         if (mc.screen!=null) return false;
         var p=mc.player;
@@ -210,8 +269,8 @@ public final class CrownProbe {
                 .filter(e -> !lobby || e.distanceToSqr(20.5,81,4.5)<.1)
                 .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
         if (hit==null) return false;
-        aim(hit.position().add(0,1,0));
         boolean walk=p.distanceToSqr(hit)>6.25;
+        aim((lobby && walk ? waypoint(hit.blockPosition()) : hit.position()).add(0,1,0));
         mc.options.keyUp.setDown(walk);
         if (walk || !p.hasLineOfSight(hit)) return false;
         capture("station-"+step);
