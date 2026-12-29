@@ -9,6 +9,7 @@ import static dev.lastcitadel.api.Contract.*;
 final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
     private final Heroes heroes;
     private final Regalia regalia = new Regalia();
+    private final Training training = new Training();
     KingdomGameplay() { this(ServerBridge::current); }
     KingdomGameplay(java.util.function.Function<net.minecraft.server.level.ServerPlayer, Optional<RunContext>> current) {
         heroes = new Heroes(current);
@@ -24,6 +25,7 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
     @Override public void wear(ServerPlayer player, ResourceLocation cosmetic) { regalia.wear(player, cosmetic); }
     @Override public void lobby(ServerPlayer player, WorldContentManifest.Marker marker, ProfileStore.Profile profile) {
         regalia.visit(player, marker, profile);
+        training.arrive(player, marker);
     }
 
     public List<WeaponDef> weapons() {
@@ -97,6 +99,7 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
     }
     public void stop() {
         regalia.stop();
+        training.stop();
         heroes.stop();
     }
 }

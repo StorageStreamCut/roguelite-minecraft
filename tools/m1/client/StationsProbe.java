@@ -4,6 +4,12 @@ import dev.lastcitadel.LastCitadel;
 import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.client.classselect.ClassScreen;
 import java.util.Set;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 import java.util.stream.Collectors;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
@@ -27,11 +33,15 @@ public final class StationsProbe {
             new Stop("Доска испытаний", Panel.CHALLENGES), new Stop("Начать забег", Panel.PORTAL)
     };
     private enum Step {
-        HOME, ENTER, GROUP, FRONT, PHOTO, WALK, INSPECT, REMOVE, EQUIP, CHECK, CLOSE, EXIT, RETURN, DONE
+        HOME, ENTER, GROUP, FRONT, PHOTO, WALK, INSPECT, REMOVE, EQUIP, CHECK, CLOSE, APPROACH, AIM, FIRE, SCORE, EXIT, RETURN, DONE
     }
     private static final String MODE = System.getProperty("lastcitadel.probe", "");
     private static final boolean REWEAR = MODE.equals("stations-worn");
+    private static final boolean YARD = MODE.equals("stations-yard");
     private static StationsProbe probe;
+    private BlockPos middle;
+    private int shot, answers;
+    private String score;
     private final Minecraft mc = Minecraft.getInstance();
     private final ProbeControls input = new ProbeControls(mc);
     private final CameraType camera = mc.options.getCameraType();
@@ -39,12 +49,21 @@ public final class StationsProbe {
     private int index, ticks, started, next = 100;
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
-        if (!MODE.equals("stations") && !REWEAR) return;
+        if (!MODE.equals("stations") && !REWEAR && !YARD) return;
         var mc = Minecraft.getInstance();
         if (mc.getCurrentServer() == null || !"127.0.0.1:25641".equals(mc.getCurrentServer().ip)) return;
         if (mc.player == null || mc.level == null || mc.gameMode == null) return;
         if (probe == null) probe = new StationsProbe();
         probe.advance(ClientBridge.current().orElse(null));
+    }
+
+    @SubscribeEvent public static void onMessage(ClientChatReceivedEvent.System event) {
+        if (probe == null || probe.step != Step.SCORE || !event.isOverlay()) return;
+        String text = event.getMessage().getString();
+        if (text.endsWith("/3")) {
+            probe.answers++;
+            probe.score = text;
+        }
     }
 
     private void go(Step to) {
@@ -116,7 +135,58 @@ public final class StationsProbe {
             case CLOSE -> {
                 if (!shown(view)) return;
                 mc.screen.onClose();
-                go(++index < ROUTE.length ? Step.WALK : Step.EXIT);
+                index++;
+                go(YARD && view.panel() == Panel.TRAINING ? Step.APPROACH
+                        : index < ROUTE.length ? Step.WALK : Step.EXIT);
+            }
+            case APPROACH -> {
+                if (mc.screen != null || view.panel() != Panel.NONE) return;
+                if (middle == null) {
+                    var p = mc.player.blockPosition().above();
+                    middle = BlockPos.betweenClosedStream(p.offset(-8,0,-6), p.offset(8,0,6))
+                            .filter(b -> mc.level.getBlockState(b).is(Blocks.TARGET)
+                                    && mc.level.getBlockState(b.north(2)).is(Blocks.TARGET)
+                                    && mc.level.getBlockState(b.south(2)).is(Blocks.TARGET))
+                            .map(BlockPos::immutable).findFirst().orElse(null);
+                    if (middle == null) return;
+                }
+                aim(Vec3.atCenterOf(middle));
+                if (mc.player.getEyePosition().distanceTo(Vec3.atCenterOf(middle)) > 3.3) {
+                    mc.options.keyUp.setDown(true);
+                    return;
+                }
+                input.stop();
+                go(Step.AIM);
+            }
+            case AIM -> {
+                if (shot == 0) capture("yard");
+                var target = middle.offset(0,0,(shot - 1) * 2);
+                aim(Vec3.atCenterOf(target).add(.5, shot == 0 ? 0 : shot == 1 ? .21 : -.40, 0));
+                go(Step.FIRE);
+            }
+            case FIRE -> {
+                if (!(mc.hitResult instanceof BlockHitResult hit)
+                        || !hit.getBlockPos().equals(middle.offset(0,0,(shot - 1) * 2))) return;
+                answers = 0;
+                score = null;
+                // Queue two use inputs on the same client tick. The drill must score at most once.
+                KeyMapping.click(mc.options.keyUse.getKey());
+                KeyMapping.click(mc.options.keyUse.getKey());
+                go(Step.SCORE);
+            }
+            case SCORE -> {
+                if (answers == 0) return;
+                if (answers != 1 || !score.endsWith((3-shot) + "/3")
+                        || !mc.player.getInventory().isEmpty() || mc.player.experienceLevel != 0
+                        || !view.run().runId().equals(NONE) || view.run().wallet() != 0) {
+                    LastCitadel.LOG.error("LC_STATIONS FAIL shot={} answers={} score={} run={}",
+                            shot, answers, score, view.run());
+                    finish();
+                    return;
+                }
+                capture("score-" + (3-shot));
+                LastCitadel.LOG.info("LC_STATIONS dummy={} score={}", shot, score);
+                go(++shot < 3 ? Step.AIM : Step.WALK);
             }
             case EXIT -> {
                 if (view.panel() == Panel.NONE && input.interact("Вернуться в мир")) go(Step.RETURN);
@@ -129,6 +199,12 @@ public final class StationsProbe {
             }
             case DONE -> {}
         }
+    }
+
+    private void aim(Vec3 target) {
+        var direction = target.subtract(mc.player.getEyePosition());
+        mc.player.setYRot((float) Math.toDegrees(Math.atan2(-direction.x, direction.z)));
+        mc.player.setXRot((float) -Math.toDegrees(Math.atan2(direction.y, direction.horizontalDistance())));
     }
 
     private boolean shown(View view) {
