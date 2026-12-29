@@ -29,7 +29,7 @@ final class BattleFixture implements RunContext, RunContext.RevivalService, Auto
     NodeType type = NodeType.BATTLE;
     boolean active = true;
     String failure;
-    int ends;
+    int ends, killed, missing;
     long seed = 539;
 
     BattleFixture(GameTestHelper helper) {
@@ -84,8 +84,8 @@ final class BattleFixture implements RunContext, RunContext.RevivalService, Auto
     public boolean complete() { ends++; boolean ok = active; active = false; return ok; }
     public boolean fail(String reason) { failure = reason; return complete(); }
     public boolean lethal(UUID player) { return alive(player) && dead.add(player); }
-    public boolean carrierKilled(UUID entity) { return false; }
-    public boolean carrierMissing(UUID entity) { return false; }
+    public boolean carrierKilled(UUID entity) { killed++; return true; }
+    public boolean carrierMissing(UUID entity) { missing++; return true; }
     public void close() {
         for (var player : members()) game.combat().cleanup(run,player);
         game.stop();

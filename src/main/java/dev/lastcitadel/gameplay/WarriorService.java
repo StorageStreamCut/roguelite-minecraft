@@ -126,7 +126,11 @@ public final class WarriorService implements ClassService, CombatService {
         this.current = current;
         NeoForge.EVENT_BUS.register(this);
     }
-    void stop() { NeoForge.EVENT_BUS.unregister(this); }
+    final SoulGuards souls = new SoulGuards();
+    void stop() {
+        souls.stop();
+        NeoForge.EVENT_BUS.unregister(this);
+    }
 
     public Memento capture(RunContext node, UUID player) {
         Key key = new Key(node.runId(), player);
@@ -206,7 +210,10 @@ public final class WarriorService implements ClassService, CombatService {
     }
 
     public boolean upgrade(RunContext node, UUID player, ResourceLocation upgrade) { return false; }
-    public Optional<UUID> spawnCarrier(RunContext node, UUID soul) { return Optional.empty(); }
+    public Optional<UUID> spawnCarrier(RunContext node, UUID soul) {
+        if (!pending.containsKey(new Key(node.runId(),soul))) return Optional.empty();
+        return souls.spawn(node,soul);
+    }
 
     @SubscribeEvent public void blocked(LivingShieldBlockEvent event) {
         if (!event.getBlocked() || event.getBlockedDamage() <= 0

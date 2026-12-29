@@ -32,6 +32,12 @@ public final class RouteProbe {
     public static void oneWarrior(GameTestHelper helper) { play(helper,1); }
 
     @GameTest(template = "kingdom/throne")
+    public static void merchantRevival(GameTestHelper helper) { play(helper,2); }
+
+    @GameTest(template = "kingdom/throne")
+    public static void carrierRevival(GameTestHelper helper) { play(helper,3); }
+
+    @GameTest(template = "kingdom/throne")
     public static void fourWarriors(GameTestHelper helper) { play(helper,4); }
 
     private static void play(GameTestHelper helper,int count) {
@@ -170,20 +176,46 @@ public final class RouteProbe {
             }
             var enemies = List.copyOf(stage.bound);
             helper.assertTrue(enemies.size() >= 2,"Missing enemy");
+            var fallen = new ArrayList<>(players.keySet()).getLast();
+            if (count == 2 || count == 3) {
+                helper.assertTrue(engine.lethal(fallen),"Lethal failed");
+                players.get(fallen).getInventory().clearContent();
+            }
             enemies.forEach(this::defeat);
             engine.tick();
             int coins = enemies.size()*Balance.ECONOMY.killCredit();
             helper.assertTrue(view().run().wallet()==coins,"Credit count");
             next(NodeType.MERCHANT);
             action(Verb.OPEN,Panel.SHOP.ordinal());
-            var offer = view().options().stream().filter(o -> o.id().equals(id("battle_axe"))).findFirst().orElseThrow();
-            request(leader,Verb.BUY,NONE,offer.id(),0);
-            helper.assertTrue(view().run().wallet() == coins-offer.price(),"Wallet mismatch");
-            helper.assertTrue(players.get(leader).getMainHandItem().is(Armory.AXE.get()),"No axe");
+            if (count == 2) {
+                request(leader,Verb.REVIVE,fallen,id("revive"),0);
+                helper.assertTrue(view().run().wallet()==coins-rules.revivePrice(),"Revival price");
+                helper.assertTrue(players.get(fallen).getOffhandItem().is(Armory.SHIELD.get()),"Paid revive kit");
+                helper.assertTrue(engine.request(leader,view().intent(Verb.REVIVE,fallen,id("revive"),0))
+                        !=Result.OK && view().run().wallet()==coins-rules.revivePrice(),"Repeat paid revival");
+            } else {
+                var offer = view().options().stream().filter(o -> o.id().equals(id("battle_axe"))).findFirst().orElseThrow();
+                request(leader,Verb.BUY,NONE,offer.id(),0);
+                helper.assertTrue(view().run().wallet() == coins-offer.price(),"Wallet mismatch");
+                helper.assertTrue(players.get(leader).getMainHandItem().is(Armory.AXE.get()),"No axe");
+            }
             request(leader,Verb.EVENT,NONE,Market.LEAVE,0);
             engine.tick();
             next(NodeType.FINAL_BOSS);
             helper.assertTrue(view().run().objective().bossPhase()==1,"King missing");
+            if (count == 3) {
+                engine.tick();
+                helper.assertTrue(stage.bound.size()==2,"Expected king and one carrier");
+                var carrier = new ArrayList<>(stage.bound).getLast();
+                helper.assertTrue(helper.getLevel().getEntity(carrier).isCurrentlyGlowing(),"Carrier aura");
+                defeat(carrier);
+                var p = players.get(fallen);
+                helper.assertTrue(p.getMainHandItem().is(Armory.SWORD.get())
+                        && p.getHealth()==p.getMaxHealth()*rules.reviveFraction(),"Carrier restore");
+                helper.assertTrue(engine.current(fallen).orElseThrow().alive(fallen),"Still dead");
+                engine.tick();
+                helper.assertTrue(stage.bound.size()==2,"Second carrier after revive");
+            }
             defeat(stage.bound.stream().findFirst().orElseThrow());
             engine.tick();
             helper.assertTrue(view().result()==Result.VICTORY && view().panel()==Panel.RESULT,"Missing victory");
