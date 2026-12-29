@@ -92,7 +92,16 @@ public class FixtureGameplay implements Gameplay, Gameplay.ClassService, Gamepla
     public EncounterHandler encounter(RunContext node) {
         return new EncounterHandler() {
             public void init(RunContext context) {}
-            public void tick() {}
+            private boolean clear;
+            public void tick() {
+                if (!clear) return;
+                clear = false;
+                // Settle after the choice transaction has exited, as a separate simulated encounter drop.
+                var source = UUID.nameUUIDFromBytes((node.runId() + "/test/" + node.nodeId())
+                        .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+                if (node.wallet().credit(source, 10)) node.complete();
+                else node.fail("fixture credit");
+            }
             public ObjectiveSnapshot snapshot() {
                 return new ObjectiveSnapshot(id("fixture"), "Тестовая задача", 0, 1, 0, 0, 0);
             }
@@ -106,6 +115,10 @@ public class FixtureGameplay implements Gameplay, Gameplay.ClassService, Gamepla
             }
             public boolean choose(UUID player, ResourceLocation choice) {
                 if (!choice.equals(id("test_complete")) || !node.leaderId().equals(player)) return false;
+                if (node.type() == NodeType.BATTLE) {
+                    clear = true;
+                    return true;
+                }
                 return node.complete();
             }
             public void cleanup() {}
