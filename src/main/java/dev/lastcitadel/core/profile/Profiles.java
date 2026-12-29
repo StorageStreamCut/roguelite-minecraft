@@ -1,0 +1,106 @@
+package dev.lastcitadel.core.profile;
+
+import dev.lastcitadel.api.Gameplay;
+import dev.lastcitadel.api.Gameplay.ChallengeDef;
+import dev.lastcitadel.api.Gameplay.Display;
+import dev.lastcitadel.api.Gameplay.RewardDef;
+import dev.lastcitadel.api.Gameplay.Tier;
+import dev.lastcitadel.api.ProfileStore;
+import dev.lastcitadel.api.ProfileStore.Profile;
+import dev.lastcitadel.api.RunContext;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.SplittableRandom;
+import java.util.UUID;
+import net.minecraft.resources.ResourceLocation;
+import static dev.lastcitadel.api.Contract.*;
+
+public final class Profiles {
+    public static final ResourceLocation SURVIVOR = id("no_deaths");
+    public static final ResourceLocation ASCETIC = id("no_merchants");
+    private final ProfileStore store;
+    private final Gameplay game;
+    public Profiles(ProfileStore store, Gameplay game) { this.store = store; this.game = game; }
+    public Profile read(UUID id) { return store.read(id); }
+    public void wear(UUID player, ResourceLocation item) {
+        Profile p = read(player);
+        if (!item.equals(EMPTY) && !p.cosmetics().contains(item)) throw new IllegalArgumentException("Locked cosmetic");
+        store.write(player, new Profile(p.relics(), p.cosmetics(), p.challenges(), item));
+    }
+    public boolean challenge(ResourceLocation id) {
+        return (id.equals(SURVIVOR) || id.equals(ASCETIC)) && game.content().challenges().stream()
+                .anyMatch(c -> c.display().id().equals(id));
+    }
+
+    /** One draw for the whole party, including classes absent from this run. */
+    public RewardDef victory(RunContext node, long seed) {
+        var pool = game.content().uniques(node.worldId());
+        var keys = pool.keySet().stream().sorted().toList();
+        var ids = new HashSet<ResourceLocation>();
+        if (keys.size() != 4) throw new IllegalArgumentException("Expected four unique class drops");
+        for (var key : keys) {
+            var def = pool.get(key);
+            if (!key.equals(def.classId()) || def.tier() != Tier.UNIQUE || !ids.add(def.display().id()))
+                throw new IllegalArgumentException("Invalid unique class drop " + key);
+        }
+        return pool.get(keys.get(new SplittableRandom(seed).nextInt(keys.size())));
+    }
+    public void unlock(UUID player, ResourceLocation relic, ResourceLocation challenge) {
+        Profile old = read(player);
+        Set<ResourceLocation> items = new HashSet<>(old.relics());
+        Set<ResourceLocation> cosmetics = new HashSet<>(old.cosmetics());
+        Set<ResourceLocation> completed = new HashSet<>(old.challenges());
+        items.add(relic);
+        if (challenge(challenge)) {
+            for (ChallengeDef c : game.content().challenges()) {
+                if (c.display().id().equals(challenge)) {
+                    completed.add(challenge);
+                    cosmetics.add(c.cosmetic());
+                }
+            }
+        }
+        store.write(player, new Profile(items, cosmetics, completed, old.worn()));
+    }
+    public List<Option> options(UUID player, ResourceLocation world, Panel panel, ResourceLocation challenge) {
+        var p = read(player);
+        var list = new ArrayList<Option>();
+        switch (panel) {
+            case RELICS -> {
+                for (var r : game.content().uniques(world).values())
+                    if (p.relics().contains(r.display().id())) list.add(option(r.display(), false));
+                for (var w : game.content().weapons()) list.add(option(w.display(), false));
+            }
+            case ARMORY -> {
+                for (var c : game.classes().catalog()) {
+                    for (var item : c.starter()) {
+                        var display = game.content().weapons().stream().filter(w -> w.display().id().equals(item))
+                                .map(Gameplay.WeaponDef::display).findFirst()
+                                .orElse(new Display(item, item.getPath(), c.display().name(), c.display().icon()));
+                        list.add(option(display, false));
+                    }
+                }
+            }
+            case TAILOR -> {
+                list.add(new Option(EMPTY, "Снять украшение", "", EMPTY, 0, !p.worn().equals(EMPTY), NONE));
+                for (var c : game.content().cosmetics()) if (p.cosmetics().contains(c.id()))
+                    list.add(option(c, !p.worn().equals(c.id())));
+            }
+            case CHALLENGES -> {
+                list.add(new Option(EMPTY, "Без испытания", "", EMPTY, 0, !challenge.equals(EMPTY), NONE));
+                for (var c : game.content().challenges()) {
+                    var d = c.display();
+                    if (!challenge(d.id())) continue;
+                    String label = (p.challenges().contains(d.id()) ? "✓ " : "") + d.name();
+                    list.add(new Option(d.id(), label, d.description(), d.icon(), 0, !d.id().equals(challenge), NONE));
+                }
+            }
+            default -> {}
+        }
+        return List.copyOf(list);
+    }
+    public static Option option(Display d, boolean enabled) {
+        return new Option(d.id(), d.name(), d.description(), d.icon(), 0, enabled, NONE);
+    }
+}

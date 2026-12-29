@@ -1,0 +1,199 @@
+package dev.lastcitadel.core.run;
+
+import dev.lastcitadel.api.Gameplay;
+import dev.lastcitadel.api.ProfileStore;
+import dev.lastcitadel.api.RunContext;
+import dev.lastcitadel.api.WorldContentManifest;
+import dev.lastcitadel.api.WorldContentManifest.MarkerType;
+import dev.lastcitadel.api.WorldContentManifest.PlacedRoom;
+import dev.lastcitadel.api.WorldContentManifest.Point;
+import dev.lastcitadel.core.Rules;
+import dev.lastcitadel.core.RulesFixture;
+import dev.lastcitadel.core.instance.Plans;
+import dev.lastcitadel.fixture.FixtureGameplay;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import static dev.lastcitadel.api.Contract.*;
+import static dev.lastcitadel.fixture.FixtureGameplay.TEST_CLASS;
+import static org.junit.jupiter.api.Assertions.*;
+
+final class EngineHarness implements Platform, ProfileStore {
+    final UUID a = uuid(1), b = uuid(2), c = uuid(3), d = uuid(4), e = uuid(5);
+    final List<UUID> users = List.of(a,b,c,d,e);
+    final Rules rules = RulesFixture.defaults();
+    final Map<UUID, View> views = new HashMap<>();
+    final Map<UUID, Profile> profiles = new HashMap<>();
+    final List<Space> arenas = new ArrayList<>();
+    final Map<UUID, Integer> starts = new HashMap<>();
+    final Map<UUID, UUID> carriers = new HashMap<>();
+    final Set<UUID> inLobby = new HashSet<>();
+    final Set<UUID> spectators = new HashSet<>();
+    final Set<UUID> tooFar = new HashSet<>();
+    final RunEngine engine;
+    final boolean shortRun;
+    int grants, restores, cleanups, handlerCleanup;
+    boolean rejectGrant, failRestore, throwingTick, rejectReserve;
+    Status nextStatus = Status.READY;
+    long seed = 539;
+    final FixtureGameplay game = new FixtureGameplay() {
+        public boolean start(RunContext r, UUID player) {
+            starts.merge(player, 1, Integer::sum);
+            return super.start(r, player);
+        }
+        public boolean restore(RunContext r, UUID player, Memento state, double fraction) {
+            if (failRestore) return false;
+            restores++;
+            return super.restore(r, player, state, fraction);
+        }
+        public Optional<UUID> spawnCarrier(RunContext r, UUID soul) {
+            var id = UUID.randomUUID();
+            carriers.put(soul, id);
+            space(r.runId(), r.nodeId()).entities.add(id);
+            return Optional.of(id);
+        }
+        public boolean equip(RunContext r, UUID player, ResourceLocation item) {
+            if (rejectGrant) return false;
+            grants++;
+            return super.equip(r, player, item);
+        }
+        public boolean upgrade(RunContext r, UUID player, ResourceLocation item) {
+            if (rejectGrant) return false;
+            grants++;
+            return super.upgrade(r, player, item);
+        }
+        public void cleanup(UUID id, UUID player) {
+            cleanups++;
+            super.cleanup(id, player);
+        }
+        public EncounterHandler encounter(RunContext r) {
+            return new EncounterHandler() {
+                public void init(RunContext ctx) {}
+                public void tick() { if (throwingTick) throw new IllegalStateException("Test content failure"); }
+                public ObjectiveSnapshot snapshot() { return ObjectiveSnapshot.IDLE; }
+                public void cleanup() { handlerCleanup++; }
+            };
+        }
+    };
+    static UUID uuid(long n) { return new UUID(3,n); }
+    EngineHarness(boolean shortRun) {
+        this.shortRun = shortRun;
+        engine = new RunEngine(this, rules, this, game, shortRun);
+    }
+    void login(UUID id) {
+        engine.connect(id, "Player" + id.getLeastSignificantBits());
+        assertEquals(Result.OK, engine.request(id, Intent.sync()));
+    }
+    void arrive(UUID id) { login(id); ok(id, Verb.ENTER); }
+    View v(UUID id) { return views.get(id); }
+    RunContext ctx(UUID id) { return engine.current(id).orElseThrow(); }
+    Result act(UUID player, Verb verb, UUID target, ResourceLocation key, int value) {
+        return engine.request(player, v(player).intent(verb, target, key, value));
+    }
+    Result act(UUID player, Verb verb, int value) { return act(player, verb, NONE, EMPTY, value); }
+    void ok(UUID player, Verb verb) { assertEquals(Result.OK, act(player, verb, 0), verb.name()); }
+    void open(UUID player, Panel panel) { assertEquals(Result.OK, act(player, Verb.OPEN, panel.ordinal())); }
+    void join(UUID leader, UUID player) {
+        assertEquals(Result.OK, act(leader, Verb.INVITE, player, EMPTY, 0));
+        assertEquals(Result.OK, act(player, Verb.JOIN, leader, EMPTY, 0));
+    }
+    void group(List<UUID> members) {
+        members.forEach(this::arrive);
+        for (int i = 1; i < members.size(); i++) join(members.getFirst(), members.get(i));
+        for (var player : members) {
+            assertEquals(Result.OK, act(player, Verb.SELECT_CLASS, NONE, TEST_CLASS, 0));
+            assertEquals(Result.OK, act(player, Verb.READY, 1));
+        }
+    }
+    void start(int count) {
+        group(users.subList(0, count));
+        ok(a, Verb.START);
+        engine.tick();
+        assertEquals(Phase.ACTIVE_NODE, v(a).run().phase());
+    }
+    void tick(int n) { for (int i = 0; i < n; i++) engine.tick(); }
+    void clear(UUID leader) {
+        assertTrue(ctx(leader).complete());
+        assertFalse(ctx(leader).complete());
+        engine.tick();
+        assertEquals(Phase.ROUTE_SELECTION, v(leader).run().phase());
+    }
+    int next(UUID leader) {
+        open(leader, Panel.ROUTE);
+        return v(leader).run().route().stream().filter(RouteNode::available).findFirst().orElseThrow().id();
+    }
+    void choose(UUID leader, int node) {
+        assertEquals(Result.OK, act(leader, Verb.SELECT_NODE, node));
+        engine.tick();
+        assertEquals(Phase.ACTIVE_NODE, v(leader).run().phase());
+    }
+    void progress(UUID leader) { clear(leader); choose(leader, next(leader)); }
+    Space space(UUID run, int node) {
+        return arenas.stream().filter(s -> !s.closed && s.run.equals(run) && s.node == node).findFirst().orElseThrow();
+    }
+    public Optional<ServerLevel> level() { return Optional.empty(); }
+    public Optional<ServerPlayer> player(UUID id) { return Optional.empty(); }
+    public void publish(UUID id, View view) { views.put(id, view); }
+    public boolean enter(UUID id) { return inLobby.add(id); }
+    public void exit(UUID id) { inLobby.remove(id); spectators.remove(id); }
+    public void lobby(UUID id) { inLobby.add(id); spectators.remove(id); }
+    public void spectator(UUID id) { spectators.add(id); }
+    public boolean nearLobby(UUID id, MarkerType marker) { return inLobby.contains(id) && !tooFar.contains(id); }
+    public long nextSeed() { return seed++; }
+    public Optional<Arena> reserve(UUID run, int node, long seed, NodeType kind, WorldContentManifest manifest) {
+        if (rejectReserve) return Optional.empty();
+        var origin = new Point(1024 * (arenas.size() + 1), 80, 0);
+        Space s = new Space(run, node, Plans.dungeon(manifest, origin, kind, seed, rules, shortRun).rooms());
+        arenas.add(s);
+        return Optional.of(s);
+    }
+    public Profile read(UUID id) { return profiles.getOrDefault(id, Profile.NEW); }
+    public void write(UUID id, Profile profile) { profiles.put(id, profile); }
+
+    final class Space implements Arena {
+        final UUID run;
+        final int node;
+        final List<PlacedRoom> rooms;
+        final Set<UUID> entities = new HashSet<>();
+        final Set<UUID> portals = new HashSet<>();
+        final Set<UUID> occupants = new HashSet<>();
+        Status status = nextStatus;
+        boolean closed;
+        Space(UUID run, int node, List<PlacedRoom> rooms) { this.run = run; this.node = node; this.rooms = rooms; }
+        public Status status() { return status; }
+        public List<PlacedRoom> rooms() { return rooms; }
+        public boolean move(UUID member, Life life) {
+            if (closed) return false;
+            inLobby.remove(member);
+            if (life == Life.SPECTATING_DEAD) spectators.add(member);
+            else spectators.remove(member);
+            occupants.add(member);
+            return true;
+        }
+        public boolean near(UUID member, MarkerType type) {
+            return !closed && occupants.contains(member) && !tooFar.contains(member)
+                    && (type != MarkerType.PORTAL || portals.contains(member));
+        }
+        public boolean bind(Entity entity) { return false; }
+        public boolean owns(UUID id) { return entities.contains(id); }
+        public boolean present(UUID id) { return entities.contains(id); }
+        public void portals(Set<UUID> members) { portals.clear(); portals.addAll(members); }
+        public void closePortals() { portals.clear(); }
+        public void release() {
+            assertFalse(closed);
+            closed = true;
+            portals.clear();
+            entities.clear();
+            occupants.clear();
+        }
+    }
+}

@@ -1,0 +1,217 @@
+package dev.lastcitadel.core.run;
+
+import dev.lastcitadel.api.Contract.*;
+import dev.lastcitadel.core.profile.Profiles;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.CompletableFuture;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import static dev.lastcitadel.api.Contract.*;
+import static dev.lastcitadel.fixture.FixtureGameplay.*;
+import static org.junit.jupiter.api.Assertions.*;
+
+class CoopTest {
+    private final EngineHarness h = new EngineHarness(true);
+    private final UUID a = h.a, b = h.b, c = h.c;
+
+    @ParameterizedTest @ValueSource(ints = {1,2,3,4})
+    void verticalSliceFromLobbyToVictoryAndCleanRetry(int size) {
+        var group = h.users.subList(0, size);
+        h.group(group);
+        assertEquals(Result.OK, h.act(a, Verb.CHALLENGE, NONE, Profiles.SURVIVOR, 0));
+        assertEquals(Result.OK, h.act(a, Verb.READY, 1));
+        var start = h.v(a).intent(Verb.START, NONE, EMPTY, 0);
+        assertEquals(Result.OK, h.engine.request(a, start));
+        assertEquals(Result.DUPLICATE, h.engine.request(a, start));
+        assertEquals(1, h.arenas.size());
+        h.engine.tick();
+        var run = h.ctx(a);
+        assertEquals(3, run.rooms().size());
+        assertEquals(size, run.partySize());
+        assertEquals(1, run.stage());
+        for (var id : group) assertEquals(1, h.starts.get(id));
+        assertTrue(run.wallet().credit(UUID.randomUUID(), 5));
+        assertFalse(CompletableFuture.supplyAsync(() -> run.wallet().credit(UUID.randomUUID(), 50)).join());
+        assertEquals(Result.WRONG_PHASE, h.act(a, Verb.SELECT_CLASS, NONE, TEST_CLASS, 0));
+        h.progress(a);
+        assertEquals(NodeType.MERCHANT, h.ctx(a).type());
+        assertFalse(run.complete());
+        assertFalse(run.wallet().credit(UUID.randomUUID(), 99));
+        assertEquals(5, h.v(a).run().wallet());
+        h.open(a, Panel.SHOP);
+        var buy = h.v(a).intent(Verb.BUY, NONE, id("test_offer"), 9999);
+        assertEquals(Result.OK, h.engine.request(a, buy));
+        assertEquals(Result.DUPLICATE, h.engine.request(a, buy));
+        assertEquals(1, h.grants);
+        for (var id : group) assertEquals(0, h.v(id).run().wallet());
+        h.progress(a);
+        assertEquals(NodeType.FINAL_BOSS, h.ctx(a).type());
+        assertTrue(h.ctx(a).complete());
+        assertFalse(h.ctx(a).complete());
+        h.engine.tick();
+        assertEquals(Result.VICTORY, h.v(a).result());
+        assertEquals(Panel.RESULT, h.v(a).panel());
+        for (var id : group) {
+            assertEquals(1, h.read(id).relics().size());
+            assertEquals(h.read(a).relics(), h.read(id).relics());
+            assertTrue(h.inLobby.contains(id));
+            assertEquals(NONE, h.v(id).run().runId());
+            assertEquals(Result.OK, h.act(id, Verb.READY, 1));
+        }
+        assertEquals(Set.of(id("test_cape")), h.read(a).cosmetics());
+        assertEquals(3, h.handlerCleanup);
+        assertEquals(size, h.cleanups);
+        assertTrue(h.arenas.stream().allMatch(s -> s.closed && s.portals.isEmpty()));
+        h.ok(a, Verb.START);
+        h.engine.tick();
+        assertNotEquals(run.runId(), h.ctx(a).runId());
+        assertEquals(0, h.ctx(a).wallet().balance());
+        assertEquals(STARTER, h.game.snapshot(h.ctx(a), a).weaponId());
+        assertEquals(2, h.starts.get(a));
+    }
+
+    @Test void invitationCapacityAuthorityAndInvalidation() {
+        h.group(List.of(a,b));
+        h.arrive(c);
+        assertEquals(Result.NO_INVITE, h.act(c, Verb.JOIN, a, EMPTY, 0));
+        assertEquals(Result.FORBIDDEN, h.act(b, Verb.START, 0));
+        assertEquals(Result.FORBIDDEN, h.act(b, Verb.DIFFICULTY, 2));
+        var delayed = h.v(b).intent(Verb.READY, NONE, EMPTY, 1);
+        assertEquals(Result.OK, h.act(a, Verb.DIFFICULTY, 1));
+        assertEquals(Result.STALE, h.engine.request(b, delayed));
+        assertEquals(Result.NOT_READY, h.act(a, Verb.START, 0));
+        assertTrue(h.v(a).party().players().stream().noneMatch(Member::ready));
+        assertEquals(Result.OK, h.act(a, Verb.INVITE, c, EMPTY, 0));
+        h.tick(h.rules.inviteTimeout());
+        assertEquals(Result.NO_INVITE, h.act(c, Verb.JOIN, a, EMPTY, 0));
+        h.join(a, c);
+        h.arrive(h.d);
+        h.arrive(h.e);
+        assertEquals(Result.OK, h.act(a, Verb.INVITE, h.e, EMPTY, 0));
+        h.join(a, h.d);
+        assertEquals(Result.FULL, h.act(h.e, Verb.JOIN, a, EMPTY, 0));
+        assertEquals(Result.FULL, h.act(a, Verb.INVITE, h.e, EMPTY, 0));
+        assertEquals(4, h.v(a).party().players().size());
+        assertNotEquals(h.v(h.e).party().partyId(), h.v(a).party().partyId());
+        h.ok(a, Verb.LEAVE);
+        assertEquals(b, h.v(b).party().leaderId());
+        assertEquals(1, h.v(a).party().players().size());
+        h.ok(a, Verb.EXIT);
+        assertFalse(h.engine.joined(a));
+    }
+
+    @Test void forgedRouteAndSecondPortalCannotStartTwoTransitions() {
+        h.start(2);
+        var room = h.arenas.getFirst();
+        assertEquals(Result.WRONG_PHASE, h.act(a, Verb.SELECT_NODE, 1));
+        h.clear(a);
+        assertEquals(Set.of(a,b), room.portals);
+        h.open(b, Panel.ROUTE);
+        h.open(a, Panel.ROUTE);
+        assertEquals(h.v(a).run().route(), h.v(b).run().route());
+        assertEquals(Result.FORBIDDEN, h.act(b, Verb.SELECT_NODE, 1));
+        assertEquals(Result.INVALID, h.act(a, Verb.SELECT_NODE, 2));
+        h.tooFar.add(a);
+        assertEquals(Result.TOO_FAR, h.act(a, Verb.SELECT_NODE, 1));
+        h.tooFar.clear();
+        var cmd = h.v(a).intent(Verb.SELECT_NODE, NONE, EMPTY, 1);
+        var racing = h.v(a).intent(Verb.SELECT_NODE, NONE, EMPTY, 1);
+        assertEquals(Result.OK, h.engine.request(a, cmd));
+        assertEquals(Result.STALE, h.engine.request(a, racing));
+        assertEquals(Result.DUPLICATE, h.engine.request(a, cmd));
+        assertTrue(room.portals.isEmpty());
+        assertEquals(2, h.arenas.size());
+        h.engine.tick();
+        assertTrue(room.closed);
+        assertEquals(h.ctx(a).nodeId(), h.ctx(b).nodeId());
+    }
+
+    @Test void reconnectTransfersLeaderWithoutAFreshStarter() {
+        h.start(3);
+        UUID id = h.ctx(a).runId();
+        assertTrue(h.ctx(a).wallet().credit(UUID.randomUUID(), 18));
+        h.engine.disconnect(a);
+        assertEquals(b, h.v(b).party().leaderId());
+        h.progress(b);
+        h.login(a);
+        assertEquals(id, h.ctx(a).runId());
+        assertEquals(18, h.v(a).run().wallet());
+        assertEquals(1, h.starts.get(a));
+        assertEquals(b, h.v(a).party().leaderId());
+        for (var player : List.of(a,b,c)) h.engine.disconnect(player);
+        h.tick(h.rules.reconnectTimeout() + 1);
+        h.login(a);
+        assertTrue(h.engine.current(a).isEmpty());
+        assertTrue(h.arenas.stream().allMatch(s -> s.closed));
+    }
+
+    @Test void twoRunsNeverShareMembershipMoneyOrEntities() {
+        h.start(2);
+        h.group(List.of(c,h.d));
+        h.ok(c, Verb.START);
+        h.engine.tick();
+        assertNotEquals(h.ctx(a).runId(), h.ctx(c).runId());
+        assertFalse(h.ctx(a).alive(c));
+        assertFalse(h.ctx(c).revivals().lethal(a));
+        var id = UUID.randomUUID();
+        assertTrue(h.ctx(a).wallet().credit(id, 12));
+        assertTrue(h.ctx(c).wallet().credit(id, 6));
+        assertEquals(12, h.ctx(a).wallet().balance());
+        assertEquals(6, h.ctx(c).wallet().balance());
+        assertEquals(Result.FORBIDDEN, h.engine.request(a, h.v(c).intent(Verb.BUY, NONE, EMPTY, 0)));
+        var fakeRun = new Intent(Verb.BUY, UUID.randomUUID(), h.v(a).party().partyId(), h.ctx(c).runId(), 0,
+                h.v(a).revision(), NONE, EMPTY, 0);
+        assertEquals(Result.STALE, h.engine.request(a, fakeRun));
+        h.engine.lethal(a);
+        h.engine.lethal(b);
+        h.engine.tick();
+        assertEquals(Result.DEFEAT, h.v(a).result());
+        assertTrue(h.arenas.getFirst().closed);
+        assertFalse(h.arenas.getLast().closed);
+        assertEquals(6, h.ctx(c).wallet().balance());
+    }
+
+    @Test void rejectedArenaAndTimeoutNeverStrandPlayers() {
+        h.group(List.of(a));
+        h.rejectReserve = true;
+        assertEquals(Result.NO_SPACE, h.act(a, Verb.START, 0));
+        h.rejectReserve = false;
+        h.nextStatus = Platform.Status.PREPARING;
+        h.ok(a, Verb.START);
+        h.tick(h.rules.prepareTimeout());
+        assertEquals(Result.TIMEOUT, h.v(a).result());
+        assertTrue(h.arenas.getFirst().closed);
+        assertTrue(h.inLobby.contains(a));
+        assertTrue(h.starts.isEmpty());
+    }
+
+    @Test void failureAndWipeHavePriorityOverLaterActions() {
+        h.start(1);
+        var ctx = h.ctx(a);
+        assertTrue(ctx.complete());
+        assertTrue(ctx.revivals().lethal(a));
+        assertFalse(ctx.wallet().credit(UUID.randomUUID(), 100));
+        assertFalse(ctx.revivals().carrierKilled(UUID.randomUUID()));
+        h.engine.tick();
+        assertEquals(Result.DEFEAT, h.v(a).result());
+        assertTrue(h.read(a).relics().isEmpty());
+        assertTrue(h.spectators.isEmpty());
+        assertTrue(h.inLobby.contains(a));
+    }
+
+    @Test void deathDuringTravelCleansBothReservations() {
+        h.start(1);
+        h.clear(a);
+        int target = h.next(a);
+        h.nextStatus = Platform.Status.PREPARING;
+        assertEquals(Result.OK, h.act(a, Verb.SELECT_NODE, target));
+        assertEquals(2, h.arenas.size());
+        h.engine.lethal(a);
+        h.engine.tick();
+        assertTrue(h.arenas.stream().allMatch(s -> s.closed));
+        assertEquals(Result.DEFEAT, h.v(a).result());
+    }
+}
