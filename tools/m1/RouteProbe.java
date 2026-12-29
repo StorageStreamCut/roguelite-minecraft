@@ -1,0 +1,198 @@
+package dev.lastcitadel.gameplay;
+
+import com.mojang.authlib.GameProfile;
+import dev.lastcitadel.api.*;
+import dev.lastcitadel.core.Rules;
+import dev.lastcitadel.core.instance.Plans;
+import dev.lastcitadel.core.run.Platform;
+import dev.lastcitadel.core.run.RunEngine;
+import java.io.IOException;
+import java.util.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import static dev.lastcitadel.api.Contract.*;
+import static dev.lastcitadel.api.WorldContentManifest.*;
+
+/**
+ * Joint dev-only probe. Uses A's engine, economy and plans, B's live content and a real ServerLevel.
+ * Only the platform, persistence and input are simulated. No live players or shared server bridges.
+ */
+@GameTestHolder(MOD_ID)
+@PrefixGameTestTemplate(false)
+public final class RouteProbe {
+    @GameTest(template = "kingdom/throne")
+    public static void oneWarrior(GameTestHelper helper) { play(helper,1); }
+
+    @GameTest(template = "kingdom/throne")
+    public static void fourWarriors(GameTestHelper helper) { play(helper,4); }
+
+    private static void play(GameTestHelper helper,int count) {
+        try {
+            var host = new Host(helper);
+            try { host.play(count); }
+            finally { host.engine.stop(); }
+            helper.succeed();
+        } catch (IOException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    private static final class Host implements Platform, ProfileStore {
+        final GameTestHelper helper;
+        final Rules rules;
+        final Map<UUID,ServerPlayer> players = new LinkedHashMap<>();
+        final Map<UUID,View> views = new HashMap<>();
+        final Map<UUID,Profile> profiles = new HashMap<>();
+        final Set<UUID> home = new HashSet<>();
+        final RunEngine engine;
+        UUID leader;
+        Stage stage;
+        int releases;
+
+        Host(GameTestHelper helper) throws IOException {
+            this.helper = helper;
+            rules = Rules.load(helper.getLevel().getServer().getResourceManager());
+            engine = new RunEngine(this,rules,this,new KingdomGameplay(),true);
+        }
+
+        public Optional<ServerLevel> level() { return Optional.of(helper.getLevel()); }
+        public Optional<ServerPlayer> player(UUID id) { return Optional.ofNullable(players.get(id)); }
+        public void publish(UUID id,View v) { views.put(id,v); }
+        public boolean enter(UUID id) { return home.add(id); }
+        public void lobby(UUID id) { home.add(id); }
+        public void exit(UUID id) { home.remove(id); }
+        public void spectator(UUID id) {}
+        public boolean nearLobby(UUID id, MarkerType marker) { return home.contains(id); }
+        public long nextSeed() { return 539L; }
+        public Profile read(UUID id) { return profiles.getOrDefault(id, Profile.NEW); }
+        public void write(UUID id, Profile profile) { profiles.put(id,profile); }
+        public Optional<Arena> reserve(UUID run, int node, long seed, NodeType kind, WorldContentManifest world) {
+            var plan = Plans.dungeon(world, new Point(0,80,0), kind, seed, rules, true);
+            helper.assertTrue(plan.rooms().size() == (kind.combat() ? 3 : 1), "M1 room count");
+            stage = new Stage(plan,kind);
+            return Optional.of(stage);
+        }
+
+        final class Stage implements Arena {
+            final Set<UUID> bound = new LinkedHashSet<>();
+            final List<PlacedRoom> rooms = new ArrayList<>();
+            boolean portals;
+            Stage(Plans.Plan plan, NodeType kind) {
+                // Project markers onto one test floor, keeping roles and marker types from the real plan.
+                for (var room : plan.rooms()) {
+                    int x = 4 + 5 * rooms.size();
+                    var points = new ArrayList<Marker>();
+                    for (var m : room.markers()) {
+                        var p = helper.absolutePos(new BlockPos(x, 2, m.type() == MarkerType.SOUL ? 5 : 10));
+                        points.add(new Marker(m.type(),new Point(p.getX(),p.getY(),p.getZ()),m.tag()));
+                    }
+                    rooms.add(new PlacedRoom(room.template(),room.min(),room.rotation(),points));
+                }
+            }
+            public Status status() { return Status.READY; }
+            public List<PlacedRoom> rooms() { return List.copyOf(rooms); }
+            public boolean move(UUID member, Life life) {
+                home.remove(member);
+                var p = helper.absolutePos(new BlockPos(2,2,9));
+                players.get(member).moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,0,0);
+                return true;
+            }
+            public boolean near(UUID member, MarkerType marker) { return marker!=MarkerType.PORTAL || portals; }
+            public boolean bind(Entity e) { return bound.add(e.getUUID()); }
+            public boolean owns(UUID id) { return bound.contains(id); }
+            public boolean present(UUID id) { return helper.getLevel().getEntity(id) != null; }
+            public void portals(Set<UUID> members) { portals = true; }
+            public void closePortals() { portals = false; }
+            public void release() {
+                for (var id : bound) if (present(id)) helper.getLevel().getEntity(id).discard();
+                releases++;
+            }
+        }
+
+        void request(UUID id, Verb action, UUID target, ResourceLocation key, int index) {
+            var intent = views.get(id).intent(action,target,key,index);
+            var result = engine.request(id,intent);
+            helper.assertTrue(result == Result.OK, action + " failed: " + result);
+        }
+        void action(Verb verb, int value) { request(leader,verb,NONE,EMPTY,value); }
+        View view() { return views.get(leader); }
+
+        void next(NodeType expected) {
+            helper.assertTrue(view().run().phase() == Phase.ROUTE_SELECTION, "Portal unavailable "+view().run());
+            action(Verb.OPEN,Panel.ROUTE.ordinal());
+            var target = view().run().route().stream().filter(RouteNode::available).findFirst().orElseThrow();
+            helper.assertTrue(target.type() == expected, "Wrong route");
+            action(Verb.SELECT_NODE,target.id());
+            engine.tick();
+            helper.assertTrue(view().run().phase() == Phase.ACTIVE_NODE, "Next node unavailable");
+        }
+        void defeat(UUID enemy) {
+            var stageView = view().run();
+            helper.assertTrue(stage.present(enemy),"Enemy not in server level");
+            engine.death(stageView.runId(),stageView.current(),enemy,leader);
+            engine.death(stageView.runId(),stageView.current(),enemy,leader);
+            helper.getLevel().getEntity(enemy).discard();
+        }
+
+        void play(int count) {
+            for (int i=0;i<count;i++) {
+                UUID member=UUID.randomUUID();
+                var name="Tester"+i;
+                players.put(member,new FakePlayer(helper.getLevel(),new GameProfile(member,name)));
+                engine.connect(member,name);
+                engine.request(member,Intent.sync());
+                request(member,Verb.ENTER,NONE,EMPTY,0);
+                if (leader == null) leader = member;
+                else {
+                    request(leader,Verb.INVITE,member,EMPTY,0);
+                    request(member,Verb.JOIN,leader,EMPTY,0);
+                }
+            }
+            for (var id : players.keySet()) {
+                request(id,Verb.SELECT_CLASS,NONE,id("warrior"),0);
+                request(id,Verb.READY,NONE,EMPTY,1);
+            }
+            action(Verb.START,0);
+            engine.tick();
+            helper.assertTrue(view().run().phase() == Phase.ACTIVE_NODE,"Failed start");
+            for (var member : players.keySet()) {
+                request(member,Verb.ABILITY,NONE,EMPTY,1);
+                helper.assertTrue(views.get(member).party().players().stream().filter(m -> m.id().equals(member))
+                        .findFirst().orElseThrow().combat().secondCooldown() > 0,"No shield cooldown");
+            }
+            var enemies = List.copyOf(stage.bound);
+            helper.assertTrue(enemies.size() >= 2,"Missing enemy");
+            enemies.forEach(this::defeat);
+            engine.tick();
+            int coins = enemies.size()*Balance.ECONOMY.killCredit();
+            helper.assertTrue(view().run().wallet()==coins,"Credit count");
+            next(NodeType.MERCHANT);
+            action(Verb.OPEN,Panel.SHOP.ordinal());
+            var offer = view().options().stream().filter(o -> o.id().equals(id("battle_axe"))).findFirst().orElseThrow();
+            request(leader,Verb.BUY,NONE,offer.id(),0);
+            helper.assertTrue(view().run().wallet() == coins-offer.price(),"Wallet mismatch");
+            helper.assertTrue(players.get(leader).getMainHandItem().is(Armory.AXE.get()),"No axe");
+            request(leader,Verb.EVENT,NONE,Market.LEAVE,0);
+            engine.tick();
+            next(NodeType.FINAL_BOSS);
+            helper.assertTrue(view().run().objective().bossPhase()==1,"King missing");
+            defeat(stage.bound.stream().findFirst().orElseThrow());
+            engine.tick();
+            helper.assertTrue(view().result()==Result.VICTORY && view().panel()==Panel.RESULT,"Missing victory");
+            helper.assertTrue(releases==3 && home.size()==count,"Incomplete cleanup");
+            helper.assertTrue(profiles.size()==count && read(leader).relics().size()==1,"Wrong unlock count");
+            for (var id : players.keySet()) {
+                helper.assertTrue(read(id).relics().equals(read(leader).relics()),"Different unlock");
+                helper.assertTrue(engine.current(id).isEmpty(),"Active after return");
+            }
+        }
+    }
+}
