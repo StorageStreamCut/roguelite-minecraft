@@ -3,6 +3,7 @@ package dev.lastcitadel.gameplay;
 import dev.lastcitadel.api.Gameplay;
 import dev.lastcitadel.api.RunContext;
 import dev.lastcitadel.api.WorldContentManifest.MarkerType;
+import dev.lastcitadel.api.WorldContentManifest.Role;
 import java.util.*;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -24,7 +25,8 @@ final class KingFight implements Gameplay.EncounterHandler {
     public void init(RunContext node) {
         if (ended || run != null || !node.active()) return;
         run = node;
-        var marker = node.rooms().stream().flatMap(room -> room.markers().stream())
+        var marker = node.rooms().stream().filter(room -> room.template().role() == Role.FINAL_BOSS)
+                .flatMap(room -> room.markers().stream())
                 .filter(m -> m.type() == MarkerType.ENEMY).findFirst();
         if (node.type() != NodeType.FINAL_BOSS || marker.isEmpty() || node.level().isEmpty()) {
             fail("Нет арены короля");

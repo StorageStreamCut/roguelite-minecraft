@@ -1,6 +1,5 @@
 package dev.lastcitadel.gameplay;
 
-import dev.lastcitadel.api.ServerBridge;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.*;
@@ -9,7 +8,7 @@ import dev.lastcitadel.api.RunContext;
 import java.util.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.InteractionHand;
+import net.neoforged.bus.api.EventPriority;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 import static dev.lastcitadel.api.Contract.*;
@@ -17,6 +16,7 @@ import static dev.lastcitadel.api.Contract.*;
 public final class WarriorService implements ClassService, CombatService {
     static final ResourceLocation CLASS = id("warrior"), SWORD = id("sword_shield");
     private record Key(UUID run, UUID player) {}
+    private final Map<Key, Loadout> kits = new HashMap<>();
     private final Map<Key, Warrior> states = new HashMap<>();
 
     public List<ClassDef> catalog() {
@@ -37,11 +37,14 @@ public final class WarriorService implements ClassService, CombatService {
     public boolean start(RunContext node, UUID player) {
         if (!valid(node, player)) return false;
         ServerPlayer actor = node.player(player).orElse(null);
-        if (actor == null || !actor.getInventory().getItem(0).isEmpty() || !actor.getOffhandItem().isEmpty()) return false;
-        if (states.putIfAbsent(new Key(node.runId(), player), Warrior.START) != null) return false;
-        actor.getInventory().setItem(0, new ItemStack(Armory.SWORD.get()));
-        switchWeapon(node,player,0);
-        actor.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Armory.SHIELD.get()));
+        Key key = new Key(node.runId(), player);
+        if (actor == null || actor.level() != node.level().orElse(null) || states.containsKey(key)
+                || !actor.getInventory().getItem(0).isEmpty() || !actor.getInventory().getItem(1).isEmpty()
+                || !actor.getOffhandItem().isEmpty()) return false;
+        var kit = new Loadout(Armory.SWORD.get(), null, Armory.SHIELD.get(), 0);
+        if (!kit.restore(actor)) return false;
+        kits.put(key, kit);
+        states.put(key, Warrior.START);
         return true;
     }
 
@@ -50,7 +53,7 @@ public final class WarriorService implements ClassService, CombatService {
         Key key = new Key(node.runId(), player);
         Warrior state = states.get(key);
         ServerPlayer actor = node.player(player).orElse(null);
-        if (state == null || actor == null || actor.level() != node.level().orElse(null)) return false;
+        if (state == null || actor == null || !kits.get(key).intact(actor) || actor.level() != node.level().orElse(null)) return false;
         long tick = actor.level().getGameTime();
         Warrior next = state.cast(slot, tick);
         if (next == state) return false;
@@ -89,13 +92,12 @@ public final class WarriorService implements ClassService, CombatService {
         if (state.guarding(tick)) effects.add(id("bastion"));
         if (state.hardened()) effects.add(id("hardened"));
         return new CombatSnapshot(Math.min(actor.getHealth(), actor.getMaxHealth()), actor.getMaxHealth(),
-                actor.getMainHandItem().is(Armory.AXE.get()) ? AXE : SWORD, state.ramLeft(tick), state.bastionLeft(tick), effects);
+                kits.get(new Key(node.runId(), player)).weapon() == Armory.AXE.get() ? AXE : SWORD, state.ramLeft(tick), state.bastionLeft(tick), effects);
     }
 
     private static final ResourceLocation AXE = id("battle_axe");
-    private final Set<Key> axes = new HashSet<>();
     private final Map<Key, Copy> pending = new HashMap<>();
-    private record Copy(Key owner, Warrior state, boolean axe) implements Memento {}
+    private record Copy(Key owner, Warrior state, Loadout kit) implements Memento {}
 
     private record Taunt(ServerPlayer actor, long until) {}
     private final Map<Mob,Taunt> taunts = new WeakHashMap<>();
@@ -111,7 +113,7 @@ public final class WarriorService implements ClassService, CombatService {
         Taunt taunt = taunts.get(enemy);
         if (taunt == null) return;
         if (tick >= taunt.until || !taunt.actor.isAlive() ||
-                ServerBridge.current(taunt.actor).filter(node -> node.active() && node.owns(enemy.getUUID())
+                current.apply(taunt.actor).filter(node -> node.active() && node.owns(enemy.getUUID())
                         && node.alive(taunt.actor.getUUID())).isEmpty()) {
             taunts.remove(enemy);
             return;
@@ -119,12 +121,18 @@ public final class WarriorService implements ClassService, CombatService {
         event.setNewAboutToBeSetTarget(taunt.actor);
     }
 
-    WarriorService() { NeoForge.EVENT_BUS.register(this); }
+    private final java.util.function.Function<ServerPlayer, Optional<RunContext>> current;
+    WarriorService(java.util.function.Function<ServerPlayer, Optional<RunContext>> current) {
+        this.current = current;
+        NeoForge.EVENT_BUS.register(this);
+    }
     void stop() { NeoForge.EVENT_BUS.unregister(this); }
 
     public Memento capture(RunContext node, UUID player) {
         Key key = new Key(node.runId(), player);
-        return pending.computeIfAbsent(key, k -> new Copy(k, states.get(k), axes.contains(k)));
+        if (!states.containsKey(key)) throw new IllegalStateException("No active combat state");
+        node.player(player).ifPresent(ServerPlayer::stopUsingItem);
+        return pending.computeIfAbsent(key, k -> new Copy(k, states.get(k), kits.get(k)));
     }
 
     public boolean restore(RunContext node, UUID player, Memento saved, double hp) {
@@ -132,10 +140,11 @@ public final class WarriorService implements ClassService, CombatService {
         if (!(saved instanceof Copy copy) || pending.get(key) != copy || copy.state == null
                 || !node.active() || !(hp > 0 && hp <= 1) || !node.members().contains(player)) return false;
         var actor = node.player(player).orElse(null);
-        if (actor == null) return false;
+        if (actor == null || actor.level() != node.level().orElse(null) || !CLASS.equals(node.classId(player))
+                || !copy.kit.restore(actor)) return false;
         pending.remove(key);
         states.put(key, copy.state);
-        if (copy.axe) axes.add(key); else axes.remove(key);
+        kits.put(key, copy.kit);
         actor.setHealth((float)(hp * actor.getMaxHealth()));
         return true;
     }
@@ -143,23 +152,57 @@ public final class WarriorService implements ClassService, CombatService {
     public boolean switchWeapon(RunContext node, UUID player, int slot) {
         if (slot != 0 && slot != 1 || !valid(node,player)) return false;
         var actor = node.player(player).orElse(null);
-        if (actor == null || !states.containsKey(new Key(node.runId(),player))) return false;
-        if (slot == 1 && !axes.contains(new Key(node.runId(),player))) return false;
-        var inventory = actor.getInventory();
-        if (!inventory.getItem(slot).is(slot == 0 ? Armory.SWORD.get() : Armory.AXE.get())) return false;
-        inventory.selected = slot;
-        actor.connection.send(new net.minecraft.network.protocol.game.ClientboundSetCarriedItemPacket(slot));
+        var key = new Key(node.runId(),player);
+        var kit = kits.get(key);
+        if (actor == null || actor.level() != node.level().orElse(null) || kit == null
+                || slot == 1 && kit.secondary() == null || !kit.intact(actor)) return false;
+        var next = kit.select(slot);
+        next.sync(actor);
+        kits.put(key, next);
         return true;
     }
 
     public boolean equip(RunContext node, UUID player, ResourceLocation weapon) {
         var key = new Key(node.runId(),player);
-        if (!AXE.equals(weapon) || !valid(node,player) || !states.containsKey(key) || axes.contains(key)) return false;
+        var kit = kits.get(key);
+        if (!AXE.equals(weapon) || !valid(node,player) || kit == null || kit.secondary() != null) return false;
         var actor = node.player(player).orElse(null);
-        if (actor == null || !actor.getInventory().getItem(1).isEmpty()) return false;
-        actor.getInventory().setItem(1,new ItemStack(Armory.AXE.get()));
-        axes.add(key);
-        return switchWeapon(node,player,1);
+        if (actor == null || actor.level() != node.level().orElse(null) || !kit.intact(actor)) return false;
+        var next = new Loadout(kit.primary(), Armory.AXE.get(), kit.shield(), 1);
+        actor.getInventory().setItem(1,new ItemStack(next.secondary()));
+        next.sync(actor);
+        kits.put(key, next);
+        return true;
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void lethal(LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer actor)) return;
+        current.apply(actor).ifPresent(run -> {
+            var id = actor.getUUID();
+            if (states.containsKey(new Key(run.runId(), id)) && run.alive(id) && run.revivals().lethal(id)) {
+                event.setCanceled(true);
+                // A may already have returned the player to the lobby on a wipe.
+                if (actor.getHealth() <= 0) actor.setHealth(1);
+            }
+        });
+    }
+
+    @SubscribeEvent public void protect(LivingIncomingDamageEvent event) {
+        if (event.getEntity() instanceof ServerPlayer victim) {
+            current.apply(victim).ifPresent(run -> {
+                if (!states.containsKey(new Key(run.runId(),victim.getUUID()))) return;
+                var source = event.getSource().getEntity();
+                if (!run.alive(victim.getUUID()) || source instanceof ServerPlayer
+                        || source instanceof Mob && !run.owns(source.getUUID())) event.setCanceled(true);
+            });
+        } else if (event.getSource().getEntity() instanceof ServerPlayer actor) {
+            current.apply(actor).ifPresent(run -> {
+                var kit = kits.get(new Key(run.runId(), actor.getUUID()));
+                if (kit != null && (!valid(run,actor.getUUID()) || !run.owns(event.getEntity().getUUID())
+                        || !actor.getMainHandItem().is(kit.weapon()))) event.setCanceled(true);
+            });
+        }
     }
 
     public boolean upgrade(RunContext node, UUID player, ResourceLocation upgrade) { return false; }
@@ -169,7 +212,7 @@ public final class WarriorService implements ClassService, CombatService {
         if (!event.getBlocked() || event.getBlockedDamage() <= 0
                 || !(event.getEntity() instanceof ServerPlayer actor)) return;
         var source = event.getDamageSource().getEntity();
-        ServerBridge.current(actor).ifPresent(run -> {
+        current.apply(actor).ifPresent(run -> {
             if (source != null && run.owns(source.getUUID()) && valid(run,actor.getUUID()))
                 states.computeIfPresent(new Key(run.runId(),actor.getUUID()), (k,w) -> w.block());
         });
@@ -177,7 +220,7 @@ public final class WarriorService implements ClassService, CombatService {
 
     @SubscribeEvent public void damage(LivingDamageEvent.Pre event) {
         if (event.getEntity() instanceof ServerPlayer actor) {
-            ServerBridge.current(actor).ifPresent(run -> {
+            current.apply(actor).ifPresent(run -> {
                 if (!valid(run,actor.getUUID())) return;
                 Warrior state = states.get(new Key(run.runId(),actor.getUUID()));
                 if (state == null) return;
@@ -186,7 +229,7 @@ public final class WarriorService implements ClassService, CombatService {
                 else event.setNewDamage(state.incoming(event.getNewDamage(),actor.level().getGameTime()));
             });
         } else if (event.getSource().getDirectEntity() instanceof ServerPlayer actor && event.getNewDamage()>0) {
-            ServerBridge.current(actor).ifPresent(run -> {
+            current.apply(actor).ifPresent(run -> {
                 if (valid(run,actor.getUUID()) && run.owns(event.getEntity().getUUID()))
                     states.computeIfPresent(new Key(run.runId(),actor.getUUID()), (k,w) -> {
                         event.setNewDamage(w.outgoing(event.getNewDamage()));
@@ -200,7 +243,7 @@ public final class WarriorService implements ClassService, CombatService {
         var key = new Key(run,player);
         states.remove(key);
         pending.remove(key);
-        axes.remove(key);
+        kits.remove(key);
         taunts.values().removeIf(t -> t.actor.getUUID().equals(player));
     }
 }

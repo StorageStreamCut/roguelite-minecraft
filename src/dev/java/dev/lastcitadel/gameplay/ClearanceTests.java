@@ -28,7 +28,8 @@ public class ClearanceTests {
 
     private static void exercise(GameTestHelper helper, boolean throne) {
         var fixture = new FixtureContext();
-        var template = fixture.rooms().getFirst().template();
+        var template = Kingdom.manifest().rooms().stream()
+                .filter(t -> t.role() == (throne ? Role.FINAL_BOSS : Role.BATTLE)).findFirst().orElseThrow();
         var bound = new ArrayList<UUID>();
         var markers = new ArrayList<Marker>();
         for (int x : throne ? List.of(10) : List.of(2, 6)) {
@@ -36,11 +37,16 @@ public class ClearanceTests {
             markers.add(new Marker(MarkerType.ENEMY, new Point(p.getX(), p.getY(), p.getZ()), ""));
         }
         var room = new PlacedRoom(template, new Point(0,0,0), 0, markers);
+        // A's combat plans include a BATTLE marker before the boss room.
+        var earlier = helper.absolutePos(new BlockPos(4,2,4));
+        var approach = new PlacedRoom(Kingdom.manifest().rooms().stream()
+                .filter(t -> t.role()==Role.BATTLE).findFirst().orElseThrow(),room.min(),0,
+                List.of(new Marker(MarkerType.ENEMY,new Point(earlier.getX(),earlier.getY(),earlier.getZ()),"")));
         var context = (RunContext) Proxy.newProxyInstance(RunContext.class.getClassLoader(),
                 new Class<?>[]{RunContext.class}, (proxy, method, args) -> switch (method.getName()) {
                     case "type" -> throne ? Contract.NodeType.FINAL_BOSS : fixture.type();
                     case "level" -> Optional.of(helper.getLevel());
-                    case "rooms" -> List.of(room);
+                    case "rooms" -> throne ? List.of(approach, room) : List.of(room);
                     case "bind" -> bound.add(((Entity) args[0]).getUUID());
                     case "owns" -> bound.contains(args[0]);
                     case "fail" -> throw new AssertionError(args[0]);
@@ -50,6 +56,8 @@ public class ClearanceTests {
             var fight = new KingFight();
             fight.init(context);
             var king = (net.minecraft.world.entity.LivingEntity) helper.getLevel().getEntity(bound.getFirst());
+            helper.assertTrue(king.blockPosition().equals(helper.absolutePos(new BlockPos(10,2,10))),
+                    "Boss spawned in the approach");
             helper.assertTrue(fight.snapshot().bossPhase() == 1,"Start phase");
             king.setHealth(king.getMaxHealth() * .5f);
             for (int i=0; i<170; i++) fight.tick();

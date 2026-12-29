@@ -7,7 +7,11 @@ import static dev.lastcitadel.api.Contract.*;
 import static dev.lastcitadel.gameplay.WarriorService.*;
 
 final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
-    private final WarriorService warriors = new WarriorService();
+    private final WarriorService warriors;
+    KingdomGameplay() { this(ServerBridge::current); }
+    KingdomGameplay(java.util.function.Function<net.minecraft.server.level.ServerPlayer, Optional<RunContext>> current) {
+        warriors = new WarriorService(current);
+    }
     private final Map<ResourceLocation, WorldContentManifest> worlds = Map.of(KINGDOM, Kingdom.manifest());
     public ClassService classes() { return warriors; }
     public CombatService combat() { return warriors; }
