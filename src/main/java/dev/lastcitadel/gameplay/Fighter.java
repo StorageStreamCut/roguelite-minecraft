@@ -6,6 +6,7 @@ import static dev.lastcitadel.gameplay.Hero.*;
 /** Run-scoped mutable state, copied on death. No world or entity references. */
 final class Fighter {
     final Hero hero;
+    Build build = new Build();
     Skills skills;
     Loadout kit;
     long nextShot;
@@ -25,6 +26,7 @@ final class Fighter {
     Fighter copy() {
         var copy = new Fighter(hero, kit);
         copy.skills = skills;
+        copy.build = build.copy();
         copy.magicHits = magicHits;
         copy.nextShot = nextShot;
         copy.nextRelic = nextRelic;

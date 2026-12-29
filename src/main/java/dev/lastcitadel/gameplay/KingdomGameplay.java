@@ -28,10 +28,19 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
     }
 
     public List<RewardDef> rewards(RunContext node, UUID player) {
-        return Gear.shop(node.classId(player)).stream().map(Gear::reward).toList();
+        var pool = new ArrayList<RewardDef>();
+        var hero = Hero.find(node.classId(player));
+        if (hero == null) return List.of();
+        for (var talent : Talent.values()) if (talent.matches(hero)) pool.add(talent.reward());
+        for (var gear : Gear.shop(hero.key)) pool.add(gear.reward());
+        return List.copyOf(pool);
     }
 
     public boolean eligible(RunContext node, UUID player, RewardDef reward) {
+        if (reward.kind() == Kind.UPGRADE) {
+            var talent = Talent.find(reward.display().id());
+            return talent != null && reward.equals(talent.reward()) && heroes.canLearn(node,player,talent);
+        }
         var gear = Gear.find(reward.display().id());
         return gear != null && reward.equals(gear.reward()) && gear.hero.key.equals(node.classId(player))
                 && !heroes.has(node, player, gear);
@@ -41,6 +50,15 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
         return KINGDOM.equals(world) ? Gear.relics() : Map.of();
     }
 
+    public int chestCredit(RunContext node) {
+        return switch (node.type()) {
+            case CHEST_BRONZE -> Balance.ECONOMY.bronze();
+            case CHEST_SILVER -> Balance.ECONOMY.silver();
+            case CHEST_GOLD -> Balance.ECONOMY.gold();
+            default -> 0;
+        };
+    }
+
     public EncounterHandler encounter(RunContext node) {
         return switch (node.type()) {
             case BATTLE -> heroes.track(node,new Clearance());
@@ -48,11 +66,15 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
             case FINAL_BOSS -> heroes.track(node,new KingFight());
             default -> new EncounterHandler() {
                 public void init(RunContext run) {
+                    if (run != node || !run.active()) return;
                     if (run.type() == NodeType.REST) {
                         for (UUID member : run.members()) if (run.alive(member))
                             run.player(member).ifPresent(p -> p.heal(p.getMaxHealth() * Balance.ECONOMY.rest()));
                         run.complete();
-                    } else if (!run.type().chest()) {
+                    } else if (run.type().chest()) {
+                        // NodeCommerce resolves the shared credit and individual choices on NODE_CLEARED.
+                        if (run.active()) run.complete();
+                    } else {
                         run.fail("Сцена не входит в M1");
                     }
                 }

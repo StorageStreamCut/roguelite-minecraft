@@ -40,6 +40,16 @@ public final class RouteProbe {
     @GameTest(template = "kingdom/throne")
     public static void fourWarriors(GameTestHelper helper) { play(helper,4); }
 
+    @GameTest(template = "kingdom/throne", timeoutTicks = 400)
+    public static void chests(GameTestHelper h) throws IOException {
+        for (var kind : List.of(NodeType.CHEST_BRONZE, NodeType.CHEST_SILVER, NodeType.CHEST_GOLD)) {
+            var host = new Host(h,kind);
+            try { host.chest(kind); }
+            finally { host.engine.stop(); }
+        }
+        h.succeed();
+    }
+
     private static void play(GameTestHelper helper,int count) {
         try {
             var host = new Host(helper);
@@ -63,10 +73,20 @@ public final class RouteProbe {
         Stage stage;
         int releases;
 
-        Host(GameTestHelper helper) throws IOException {
+        long seed = 539;
+        Host(GameTestHelper helper) throws IOException { this(helper,null); }
+        Host(GameTestHelper helper, NodeType wanted) throws IOException {
             this.helper = helper;
             rules = Rules.load(helper.getLevel().getServer().getResourceManager());
-            engine = new RunEngine(this,rules,this,new KingdomGameplay(),true);
+            if (wanted != null) {
+                for (seed = 0; seed < 1000; seed++) {
+                    var route = dev.lastcitadel.core.route.RouteGraph.generate(seed,rules);
+                    if (route.node(0).edges().stream().anyMatch(i -> route.node(i).kind() == wanted)) break;
+                }
+                helper.assertTrue(seed < 1000, "No route to " + wanted);
+                System.out.println("B probe " + wanted + " seed " + seed);
+            }
+            engine = new RunEngine(this,rules,this,new KingdomGameplay(),wanted == null);
         }
 
         public Optional<ServerLevel> level() { return Optional.of(helper.getLevel()); }
@@ -77,7 +97,7 @@ public final class RouteProbe {
         public void exit(UUID id) { home.remove(id); }
         public void spectator(UUID id) {}
         public boolean nearLobby(UUID id, MarkerType marker) { return home.contains(id); }
-        public long nextSeed() { return 539L; }
+        public long nextSeed() { return seed; }
         public Profile read(UUID id) { return profiles.getOrDefault(id, Profile.NEW); }
         public void write(UUID id, Profile profile) { profiles.put(id,profile); }
         public Optional<Arena> reserve(UUID run, int node, long seed, NodeType kind, WorldContentManifest world) {
@@ -134,7 +154,7 @@ public final class RouteProbe {
         void next(NodeType expected) {
             helper.assertTrue(view().run().phase() == Phase.ROUTE_SELECTION, "Portal unavailable "+view().run());
             action(Verb.OPEN,Panel.ROUTE.ordinal());
-            var target = view().run().route().stream().filter(RouteNode::available).findFirst().orElseThrow();
+            var target = view().run().route().stream().filter(RouteNode::available).filter(n -> n.type() == expected).findFirst().orElseThrow();
             helper.assertTrue(target.type() == expected, "Wrong route");
             action(Verb.SELECT_NODE,target.id());
             engine.tick();
@@ -148,9 +168,47 @@ public final class RouteProbe {
             helper.getLevel().getEntity(enemy).discard();
         }
 
-        void play(int count) {
+        void chest(NodeType kind) {
+            start(4, true);
+            List.copyOf(stage.bound).forEach(this::defeat);
+            engine.tick();
+            int balance = view().run().wallet();
+            next(kind);
+            engine.tick();
+            int amount = switch (kind) {
+                case CHEST_BRONZE -> Balance.ECONOMY.bronze();
+                case CHEST_SILVER -> Balance.ECONOMY.silver();
+                case CHEST_GOLD -> Balance.ECONOMY.gold();
+                default -> throw new AssertionError();
+            };
+            helper.assertTrue(view().run().wallet() == balance + amount, "Chest credit once");
+            int index = 0;
+            for (var id : players.keySet()) {
+                var role = Hero.values()[index++];
+                var v = views.get(id);
+                helper.assertTrue(v.panel() == Panel.REWARD && v.options().size() == 3, "Reward count");
+                var keys = new HashSet<ResourceLocation>();
+                for (var option : v.options()) {
+                    helper.assertTrue(keys.add(option.id()), "Duplicate choice");
+                    Gear gear = Gear.find(option.id());
+                    var talent = Talent.find(option.id());
+                    helper.assertTrue(gear != null ? gear.hero == role : talent.matches(role), "Foreign class");
+                    if (gear != null && gear.tier == Gameplay.Tier.UNIQUE)
+                        helper.assertTrue(kind == NodeType.CHEST_GOLD && read(id).relics().contains(option.id()), "Locked relic");
+                }
+                var choice = v.options().getFirst().id();
+                var intent = v.intent(Verb.REWARD,NONE,choice,0);
+                helper.assertTrue(engine.request(id,intent) == Result.OK, "Grant in NODE_CLEARED " + choice);
+                helper.assertTrue(engine.request(id,intent) != Result.OK, "Duplicate reward");
+            }
+            engine.tick();
+            helper.assertTrue(view().run().phase() == Phase.ROUTE_SELECTION && view().run().wallet() == balance + amount,
+                    "No portals or double credit");
+        }
+
+        void start(int count, boolean mixed) {
             for (int i=0;i<count;i++) {
-                UUID member=UUID.randomUUID();
+                UUID member = mixed ? new UUID(72,i+1) : UUID.randomUUID();
                 var name="Tester"+i;
                 players.put(member,new FakePlayer(helper.getLevel(),new GameProfile(member,name)));
                 engine.connect(member,name);
@@ -162,13 +220,20 @@ public final class RouteProbe {
                     request(member,Verb.JOIN,leader,EMPTY,0);
                 }
             }
+            int index = 0;
             for (var id : players.keySet()) {
-                request(id,Verb.SELECT_CLASS,NONE,id("warrior"),0);
+                Hero hero = mixed ? Hero.values()[index++] : Hero.WARRIOR;
+                if (mixed && index % 2 == 0) profiles.put(id,new Profile(Set.of(Gear.relics().get(hero.key).display().id()),
+                        Set.of(),Set.of(),EMPTY));
+                request(id,Verb.SELECT_CLASS,NONE,hero.key,0);
                 request(id,Verb.READY,NONE,EMPTY,1);
             }
             action(Verb.START,0);
             engine.tick();
             helper.assertTrue(view().run().phase() == Phase.ACTIVE_NODE,"Failed start");
+        }
+        void play(int count) {
+            start(count, false);
             for (var member : players.keySet()) {
                 request(member,Verb.ABILITY,NONE,EMPTY,1);
                 helper.assertTrue(views.get(member).party().players().stream().filter(m -> m.id().equals(member))

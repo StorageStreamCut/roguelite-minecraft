@@ -19,6 +19,10 @@ record Skills(Hero hero, long firstReady, long secondReady, long protectedUntil,
         return this;
     }
 
+    Skills accelerate(int ticks) {
+        return new Skills(hero, Math.max(0, firstReady - ticks), Math.max(0, secondReady - ticks), protectedUntil, hardened);
+    }
+
     Skills block() { return hardened || hero != WARRIOR ? this : charge(true); }
     Skills hit() { return hardened ? charge(false) : this; }
     private Skills charge(boolean charged) { return new Skills(hero, firstReady, secondReady, protectedUntil, charged); }
