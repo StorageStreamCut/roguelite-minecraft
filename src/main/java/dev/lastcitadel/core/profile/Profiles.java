@@ -68,9 +68,15 @@ public final class Profiles {
         var list = new ArrayList<Option>();
         switch (panel) {
             case RELICS -> {
-                for (var r : game.content().uniques(world).values())
-                    if (p.relics().contains(r.display().id())) list.add(option(r.display(), false));
-                for (var w : game.content().weapons()) list.add(option(w.display(), false));
+                // B's general catalog also includes the four final drops. Reserve their IDs
+                // even when locked, so the equipment list cannot expose or repeat them.
+                var known = new HashSet<ResourceLocation>();
+                for (var r : game.content().uniques(world).values()) {
+                    var item = r.display();
+                    if (known.add(item.id()) && p.relics().contains(item.id())) list.add(option(item, false));
+                }
+                for (var w : game.content().weapons())
+                    if (known.add(w.display().id())) list.add(option(w.display(), false));
             }
             case ARMORY -> {
                 for (var c : game.classes().catalog()) {
