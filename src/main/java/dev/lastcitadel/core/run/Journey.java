@@ -121,7 +121,8 @@ final class Journey {
         if (terminal()) return;
         if (phase == Phase.STARTING || phase == Phase.TRANSITION) {
             s.panel = Panel.TRAVEL;
-            if (arena != null && !arena.move(s.id, s.life)) end(false, Result.INVALID_ROOM);
+            if (arena == null) host.lobby(s.id);
+            else if (!arena.move(s.id, s.life)) end(false, Result.INVALID_ROOM);
             return;
         }
         if (!arrive(s)) { end(false, Result.INVALID_ROOM); return; }

@@ -60,6 +60,7 @@ neoForge {
             sourceSet = sourceSets.dev
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
             systemProperty 'lastcitadel.fixture', providers.gradleProperty('fixture').getOrElse('true')
+            systemProperty 'lastcitadel.shortRun', providers.gradleProperty('shortRun').getOrElse('false')
             systemProperty 'lastcitadel.probe', providers.gradleProperty('probe').getOrElse('')
             logLevel = org.slf4j.event.Level.INFO
         }

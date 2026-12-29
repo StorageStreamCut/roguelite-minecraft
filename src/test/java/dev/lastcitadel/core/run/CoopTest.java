@@ -1,6 +1,9 @@
 package dev.lastcitadel.core.run;
 
 import dev.lastcitadel.api.Contract.*;
+import dev.lastcitadel.api.WorldContentManifest.Marker;
+import dev.lastcitadel.api.WorldContentManifest.MarkerType;
+import dev.lastcitadel.api.WorldContentManifest.Point;
 import dev.lastcitadel.core.profile.Profiles;
 import java.util.List;
 import java.util.Set;
@@ -16,6 +19,42 @@ import static org.junit.jupiter.api.Assertions.*;
 class CoopTest {
     private final EngineHarness h = new EngineHarness(true);
     private final UUID a = h.a, b = h.b, c = h.c;
+
+    @Test void exitMarkerChecksLobbyDistanceAndCannotRemoveRunMember() {
+        var exit = new Marker(MarkerType.EXIT, new Point(1, 1, 1), "");
+        h.group(List.of(a, b));
+        h.tooFar.add(b);
+        h.engine.interact(b, NONE, -1, exit);
+        assertTrue(h.engine.joined(b));
+        h.tooFar.clear();
+        h.engine.interact(b, NONE, -1, exit);
+        assertFalse(h.engine.joined(b));
+        assertEquals(NONE, h.v(b).party().partyId());
+        assertFalse(h.inLobby.contains(b));
+        assertFalse(h.v(a).party().players().getFirst().ready());
+        h.act(a, Verb.READY, 1);
+        h.ok(a, Verb.START);
+        h.engine.tick();
+        h.engine.interact(a, NONE, -1, exit);
+        assertTrue(h.engine.joined(a));
+        assertEquals(Phase.ACTIVE_NODE, h.v(a).run().phase());
+    }
+
+    @Test void reconnectDuringFirstLoadRestoresLobbyAndGivesOneStarter() {
+        h.nextStatus = Platform.Status.PREPARING;
+        h.group(List.of(a));
+        h.ok(a, Verb.START);
+        h.engine.disconnect(a);
+        h.inLobby.clear();
+        h.login(a);
+        assertTrue(h.inLobby.contains(a));
+        assertEquals(Panel.TRAVEL, h.v(a).panel());
+        assertTrue(h.starts.isEmpty());
+        h.arenas.getFirst().status = Platform.Status.READY;
+        h.engine.tick();
+        assertEquals(1, h.starts.get(a));
+        assertFalse(h.inLobby.contains(a));
+    }
 
     @ParameterizedTest @ValueSource(ints = {1,2,3,4})
     void verticalSliceFromLobbyToVictoryAndCleanRetry(int size) {

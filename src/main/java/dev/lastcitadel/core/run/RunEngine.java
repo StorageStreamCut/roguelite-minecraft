@@ -292,6 +292,12 @@ public final class RunEngine {
                 result = p.run.interact(s, marker);
             } else {
                 if (!run.equals(NONE) || !host.nearLobby(actor, marker.type())) return;
+                if (marker.type() == MarkerType.EXIT) {
+                    host.exit(actor);
+                    detach(p, actor);
+                    send(actor, NONE, Result.OK, true);
+                    return;
+                }
                 Panel panel = switch (marker.type()) {
                     case PORTAL -> Panel.PORTAL;
                     case BARRACKS -> Panel.CLASS;
