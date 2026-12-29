@@ -98,7 +98,7 @@ final class PartyScreen extends CitadelScreen {
         if (panel() == Panel.DIRECTORY) {
             int total = view.party().contacts().size();
             center(g, "В лобби  ·  " + total + "     " + (page + 1) + " / " + Math.max(1, (total + PAGE - 1) / PAGE), top + 38, MUTED);
-            if (total == 0) center(g, "Здесь пока нет других игроков.", top + tall / 2 - 6, MUTED);
+            if (total == 0) center(g, "Нет свободных игроков и приглашений.", top + tall / 2 - 6, MUTED);
             status(g, bottom - 21, leader() ? "Выберите игрока для приглашения" : "Приглашать может лидер");
             return;
         }

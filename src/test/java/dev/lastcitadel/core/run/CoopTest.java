@@ -142,6 +142,40 @@ class CoopTest {
         assertFalse(h.engine.joined(a));
     }
 
+    @Test void directoryShowsInvitablePlayersAndIncomingLeadersOnly() {
+        h.group(List.of(a, b));
+        h.group(List.of(c, h.d));
+        h.arrive(h.e);
+        h.open(a, Panel.DIRECTORY);
+        assertEquals(List.of(h.e), h.v(a).party().contacts().stream().map(Contact::id).toList());
+        assertEquals(Result.OK, h.act(a, Verb.INVITE, h.e, EMPTY, 0));
+        h.open(h.e, Panel.DIRECTORY);
+        var contacts = h.v(h.e).party().contacts();
+        assertEquals(1, contacts.size());
+        assertTrue(contacts.getFirst().invitedMe());
+        assertEquals(a, contacts.getFirst().id());
+        assertEquals(Result.OK, h.act(h.e, Verb.JOIN, a, EMPTY, 0));
+        assertTrue(h.v(a).party().contacts().isEmpty());
+    }
+
+    @Test void openDirectoryTracksArrivalsAndInviteTimeoutWithoutChangingReadiness() {
+        h.group(List.of(a));
+        h.open(a, Panel.DIRECTORY);
+        long revision = h.v(a).revision();
+        h.arrive(b);
+        h.tick(20);
+        assertEquals(1, h.v(a).party().contacts().size());
+        assertEquals(revision, h.v(a).revision());
+        assertEquals(Phase.READY, h.v(a).run().phase());
+        assertEquals(Result.OK, h.act(a, Verb.INVITE, b, EMPTY, 0));
+        assertTrue(h.v(b).party().contacts().stream().anyMatch(Contact::invitedMe));
+        h.tick(h.rules.inviteTimeout());
+        assertFalse(h.v(b).party().contacts().stream().anyMatch(Contact::invitedMe));
+        h.engine.disconnect(b);
+        h.tick(20);
+        assertTrue(h.v(a).party().contacts().isEmpty());
+    }
+
     @Test void merchantRaceAfterSharedRouteKeepsTwoViewsConsistent() {
         h.start(2);
         assertTrue(h.ctx(a).wallet().credit(UUID.randomUUID(), 5));

@@ -369,6 +369,7 @@ public final class RunEngine {
             if (r == null) {
                 for (var s : List.copyOf(p.seats.values())) {
                     if (!s.online && clock - s.offlineSince >= rules.reconnectTimeout()) detach(p, s.id);
+                    else if (s.online && clock % 20 == 0) refreshContacts(s);
                 }
                 continue;
             }
@@ -413,13 +414,28 @@ public final class RunEngine {
         } catch (RuntimeException problem) { fault(membership.get(actor), problem); }
     }
 
+    private void refreshContacts(Seat seat) {
+        var previous = published.get(seat.id);
+        if (previous == null) return;
+        var shown = previous.party().contacts();
+        if (seat.panel != Panel.DIRECTORY && shown.stream().noneMatch(Contact::invitedMe)) return;
+        // A directory refresh must not invalidate another player's pending ready/selection request.
+        if (!shown.equals(contacts(seat.id))) send(seat.id, NONE, Result.OK, false);
+    }
+
     private List<Contact> contacts(UUID viewer) {
+        var own = membership.get(viewer);
         var inbox = invites.getOrDefault(viewer, Map.of());
-        return online.entrySet().stream().filter(e -> !e.getKey().equals(viewer))
-                .filter(e -> joined(e.getKey()) && membership.get(e.getKey()).run == null)
-                .map(e -> new Contact(e.getKey(), e.getValue(), inbox.containsKey(e.getKey())
-                        && inbox.get(e.getKey()).expires > clock))
-                .sorted(Comparator.comparing(Contact::invitedMe).reversed().thenComparing(Contact::name))
+        var result = new ArrayList<Contact>();
+        online.forEach((id, name) -> {
+            var other = membership.get(id);
+            if (other == null || other == own || other.run != null) return;
+            var invite = inbox.get(id);
+            boolean join = invite != null && invite.expires > clock && own.seats.size() == 1
+                    && other.id.equals(invite.party) && other.leader.equals(id) && other.seats.size() < 4;
+            if (join || other.seats.size() == 1) result.add(new Contact(id, name, join));
+        });
+        return result.stream().sorted(Comparator.comparing(Contact::invitedMe).reversed().thenComparing(Contact::name))
                 .limit(64).toList();
     }
 
