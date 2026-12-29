@@ -1,0 +1,121 @@
+package dev.lastcitadel.client;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import java.util.ArrayDeque;
+import java.util.Comparator;
+import java.util.HashMap;
+import net.minecraft.client.KeyMapping;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractButton;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.Display.TextDisplay;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Interaction;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+
+/** Client-side input for the opt-in loopback probe. Uses only loaded blocks, visible labels and widgets. */
+final class ProbeControls {
+    private final Minecraft mc;
+    private int strafe = 1;
+
+    ProbeControls(Minecraft mc) { this.mc = mc; }
+
+    void key(int code) {
+        KeyMapping.click(InputConstants.Type.KEYSYM.getOrCreate(code));
+    }
+
+    boolean click(String name) {
+        if (mc.screen == null) return false;
+        for (var widget : mc.screen.children()) {
+            if (widget instanceof AbstractButton button && button.active && button.visible
+                    && button.getMessage().getString().equals(name)) {
+                return mc.screen.mouseClicked(button.getX() + button.getWidth() / 2.0,
+                        button.getY() + button.getHeight() / 2.0, 0);
+            }
+        }
+        return false;
+    }
+
+    void stop() {
+        mc.options.keyUp.setDown(false);
+        mc.options.keyLeft.setDown(false);
+        mc.options.keyRight.setDown(false);
+        mc.options.keyDown.setDown(false);
+    }
+
+    boolean interact(String label) {
+        if (mc.screen != null) return false;
+        var p = mc.player;
+        var name = mc.level.getEntitiesOfClass(TextDisplay.class, p.getBoundingBox().inflate(48)).stream()
+                .filter(d -> d.textRenderState() != null && d.textRenderState().text().getString().equals("[" + label + "]"))
+                .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
+        if (name == null) return false;
+        var hit = mc.level.getEntitiesOfClass(Interaction.class, name.getBoundingBox().inflate(.4, 2, .4)).stream()
+                .min(Comparator.comparingDouble(name::distanceToSqr)).orElse(null);
+        if (hit == null || !approach(hit, 2.4)) return false;
+        mc.gameMode.interact(p, hit, InteractionHand.MAIN_HAND);
+        return true;
+    }
+
+    void melee(Mob target) {
+        if (mc.screen != null || !approach(target, 2.85)) return;
+        var p = mc.player;
+        if (p.getAttackStrengthScale(.5f) >= .95f) {
+            mc.gameMode.attack(p, target);
+            p.swing(InteractionHand.MAIN_HAND);
+        }
+        // Keep moving across the telegraph, reversing at walls and gaps.
+        Vec3 side = p.getLookAngle().cross(new Vec3(0, 1, 0)).normalize().scale(strafe);
+        if (!clear(mc.level, BlockPos.containing(p.position().add(side)))) strafe = -strafe;
+        mc.options.keyLeft.setDown(strafe < 0);
+        mc.options.keyRight.setDown(strafe > 0);
+        mc.options.keyDown.setDown(p.distanceToSqr(target) < 1.8 * 1.8);
+        mc.options.keyUp.setDown(p.distanceToSqr(target) > 2.55 * 2.55);
+    }
+
+    private boolean approach(Entity target, double reach) {
+        stop();
+        var p = mc.player;
+        boolean close = p.distanceToSqr(target) <= reach * reach && p.hasLineOfSight(target);
+        var aim = close ? target.position().add(0, target.getBbHeight() * .6, 0)
+                : waypoint(mc.level, p.blockPosition(), target.blockPosition()).add(0, 1.5, 0);
+        Vec3 delta = aim.subtract(p.getEyePosition());
+        p.setYRot((float) Math.toDegrees(Math.atan2(-delta.x, delta.z)));
+        p.setXRot((float) -Math.toDegrees(Math.atan2(delta.y, delta.horizontalDistance())));
+        mc.options.keyUp.setDown(!close);
+        return close;
+    }
+
+    // M1's templates have a level floor. Walk through connected doorways, regardless of rotation.
+    private static Vec3 waypoint(Level level, BlockPos start, BlockPos end) {
+        var queue = new ArrayDeque<BlockPos>();
+        var previous = new HashMap<BlockPos, BlockPos>();
+        queue.add(start);
+        previous.put(start, start);
+        while (!queue.isEmpty() && previous.size() < 4096) {
+            var pos = queue.removeFirst();
+            if (pos.equals(end)) {
+                while (!pos.equals(start) && !previous.get(pos).equals(start)) pos = previous.get(pos);
+                return Vec3.atBottomCenterOf(pos);
+            }
+            for (var side : Direction.Plane.HORIZONTAL) {
+                var next = pos.relative(side);
+                if (!previous.containsKey(next) && clear(level, next)) {
+                    queue.addLast(next);
+                    previous.put(next, pos);
+                }
+            }
+        }
+        return Vec3.atBottomCenterOf(start);
+    }
+
+    private static boolean clear(Level level, BlockPos at) {
+        return level.isLoaded(at) && level.getBlockState(at.below()).isFaceSturdy(level, at.below(), Direction.UP)
+                && level.getBlockState(at).getCollisionShape(level, at).isEmpty()
+                && level.getBlockState(at.above()).getCollisionShape(level, at.above()).isEmpty();
+    }
+}

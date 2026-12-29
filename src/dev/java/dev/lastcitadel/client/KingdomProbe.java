@@ -1,0 +1,233 @@
+package dev.lastcitadel.client;
+
+import dev.lastcitadel.LastCitadel;
+import dev.lastcitadel.api.ClientBridge;
+import dev.lastcitadel.core.instance.MinecraftPlatform;
+import java.util.Comparator;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.UUID;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
+import org.lwjgl.glfw.GLFW;
+import static dev.lastcitadel.api.Contract.*;
+
+/** -Pprobe=kingdom in a joint A+B checkout, using the normal server, screens and combat packets. */
+@EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
+public final class KingdomProbe {
+    private static final String MODE = System.getProperty("lastcitadel.probe", "");
+    private static final Set<String> RELICS = Set.of("fallen_crown", "last_order", "rift", "redemption");
+    private static KingdomProbe probe;
+
+    private enum Step {
+        HOME, ENTER, PARTY, CLASS, CONFIRM, READY, CLOSE, GATE, START, BATTLE, CLEAR, PORTAL, MARKET,
+        SHOP, BUY, LEAVE, SECOND_PORTAL, FINAL, BOSS, KING, RESULT, RETURN, KEEPER, COLLECTION, BACK, EXIT, CHECK
+    }
+
+    private final Minecraft mc;
+    private final ProbeControls input;
+    private Step step = Step.HOME;
+    private UUID party, run;
+    private final Set<Integer> phases = new LinkedHashSet<>();
+    private int ticks, next, coins, price, phaseAt;
+    private boolean done, cast;
+    private String reward;
+
+    private KingdomProbe(Minecraft mc) {
+        this.mc = mc;
+        input = new ProbeControls(mc);
+    }
+
+    @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
+        if (!MODE.equals("kingdom") && !MODE.equals("collection")) return;
+        var mc = Minecraft.getInstance();
+        if (mc.getCurrentServer() == null || !"127.0.0.1:25641".equals(mc.getCurrentServer().ip)) return;
+        if (probe == null) probe = new KingdomProbe(mc);
+        if (probe.done || mc.player == null || mc.level == null || mc.gameMode == null) return;
+        var view = ClientBridge.current().orElse(null);
+        if (++probe.ticks > 3600) probe.finish(false, "timeout", view);
+        else if (view != null && probe.ticks >= probe.next) probe.advance(view);
+    }
+
+    private void advance(View v) {
+        var p = mc.player;
+        var r = v.run();
+        var me = v.party().players().stream().filter(m -> m.id().equals(p.getUUID())).findFirst().orElseThrow();
+        boolean home = mc.level.dimension().equals(Level.OVERWORLD) && mc.gameMode.getPlayerMode() == GameType.SURVIVAL
+                && p.getInventory().countItem(Items.DIAMOND) == 7 && p.experienceLevel == 9 && mc.screen == null;
+        if (ticks % 100 == 0) log(v);
+        if (v.panel() == Panel.RESULT && v.result() != Result.VICTORY) {
+            finish(false, "unexpected outcome " + v.result(), v);
+            return;
+        }
+        if (run != null && !r.runId().equals(NONE) && !run.equals(r.runId())) {
+            finish(false, "run changed", v);
+            return;
+        }
+        switch (step) {
+            case HOME -> {
+                if (!home || !v.party().partyId().equals(NONE) || !mc.isWindowActive()) return;
+                input.key(GLFW.GLFW_KEY_G);
+            }
+            case ENTER -> { if (!input.click("Войти в цитадель")) return; }
+            case PARTY -> {
+                if (!mc.level.dimension().equals(MinecraftPlatform.DIMENSION) || v.panel() != Panel.PARTY
+                        || v.party().partyId().equals(NONE) || mc.gameMode.getPlayerMode() != GameType.ADVENTURE
+                        || !p.getInventory().isEmpty() || p.experienceLevel != 0 || r.wallet() != 0) return;
+                party = v.party().partyId();
+                if (MODE.equals("collection")) {
+                    if (input.click("В лобби")) go(Step.KEEPER, v);
+                    return;
+                }
+                if (!input.click("Выбрать класс")) return;
+            }
+            case CLASS -> { if (v.panel() != Panel.CLASS || !input.click("Воин")) return; }
+            case CONFIRM -> { if (!input.click("Подтвердить")) return; }
+            case READY -> {
+                if (v.panel() != Panel.PARTY || !me.classId().equals(id("warrior")) || !input.click("Я готов")) return;
+            }
+            case CLOSE -> { if (r.phase() != Phase.READY || !input.click("В лобби")) return; }
+            case GATE -> { if (!input.interact("Начать забег")) return; }
+            case START -> { if (v.panel() != Panel.PORTAL || !input.click("Начать")) return; }
+            case BATTLE -> {
+                if (!active(r, 0, "clearance") || r.wallet() != 0 || r.objective().goal() <= 0
+                        || !me.combat().weaponId().equals(id("sword_shield"))
+                        || !BuiltInRegistries.ITEM.getKey(p.getOffhandItem().getItem()).equals(id("citadel_shield")) || p.getInventory().countItem(Items.DIAMOND) != 0) return;
+                run = r.runId();
+            }
+            case CLEAR -> {
+                if (r.phase() != Phase.ROUTE_SELECTION) { fight(v, me); return; }
+                if (!cast || r.wallet() <= 0) { finish(false, "missing ability or income", v); return; }
+                coins = r.wallet();
+            }
+            case PORTAL, SECOND_PORTAL -> {
+                if (r.phase() != Phase.ROUTE_SELECTION || !r.route().isEmpty()
+                        || !input.interact("Выбор маршрута")) return;
+            }
+            case MARKET, FINAL -> {
+                if (v.panel() != Panel.ROUTE || r.route().size() != 3
+                        || r.route().stream().filter(RouteNode::available).count() != 1
+                        || !input.click(step == Step.MARKET ? "Торговец" : "Финальный босс")) return;
+            }
+            case SHOP -> {
+                if (!active(r, 1, "market") || r.wallet() != coins || !input.interact("Торговец")) return;
+            }
+            case BUY -> {
+                if (v.panel() != Panel.SHOP) return;
+                var axe = v.options().stream().filter(o -> o.id().equals(id("battle_axe"))).findFirst().orElse(null);
+                if (axe == null) { finish(false, "missing axe offer", v); return; }
+                price = axe.price();
+                if (price <= 0 || !input.click(axe.name())) return;
+            }
+            case LEAVE -> {
+                if (r.wallet() != coins - price || !me.combat().weaponId().equals(id("battle_axe"))
+                        || v.options().stream().anyMatch(o -> o.id().equals(id("battle_axe")))
+                        || !input.click("Завершить покупки")) return;
+            }
+            case BOSS -> {
+                if (!active(r, 2, "king") || r.wallet() != coins - price
+                        || !me.combat().weaponId().equals(id("battle_axe"))) return;
+            }
+            case KING -> {
+                if (v.panel() != Panel.RESULT) { fight(v, me); return; }
+                if (!phases.equals(Set.of(1, 2, 3))) { finish(false, "missed king phase", v); return; }
+            }
+            case RESULT -> {
+                if (v.result() != Result.VICTORY || v.message().isBlank() || !v.party().partyId().equals(party)
+                        || !r.runId().equals(NONE) || !r.phase().lobby() || r.wallet() != 0 || !p.getInventory().isEmpty()
+                        || !input.click("К группе")) return;
+                reward = v.message();
+            }
+            case RETURN -> { if (v.panel() != Panel.PARTY || !input.click("В лобби")) return; }
+            case KEEPER -> { if (!input.interact("Хранитель реликвий")) return; }
+            case COLLECTION -> {
+                if (v.panel() != Panel.RELICS) return;
+                var found = v.options().stream().filter(o -> RELICS.contains(o.id().getPath())).toList();
+                if (found.size() != 1 || found.getFirst().enabled() || !p.getInventory().isEmpty()
+                        || reward != null && !reward.equals(found.getFirst().name())) {
+                    finish(false, "unexpected relic catalog " + found, v);
+                    return;
+                }
+                reward = found.getFirst().name();
+                if (!input.click("Закрыть")) return;
+            }
+            case BACK -> {
+                if (mc.screen != null || v.panel() != Panel.NONE) return;
+                input.key(GLFW.GLFW_KEY_G);
+            }
+            case EXIT -> { if (v.panel() != Panel.PARTY || !input.click("В свой мир")) return; }
+            case CHECK -> {
+                if (!home || !v.party().partyId().equals(NONE)) return;
+                finish(true, "returned", v);
+                return;
+            }
+        }
+        go(Step.values()[step.ordinal() + 1], v);
+    }
+
+    private static boolean active(RunSnapshot run, int node, String objective) {
+        return !run.runId().equals(NONE) && run.phase() == Phase.ACTIVE_NODE && run.current() == node
+                && run.objective().id().equals(id(objective));
+    }
+
+    private void fight(View v, Member me) {
+        int phase = v.run().objective().bossPhase();
+        if (phase > 0 && phases.add(phase)) {
+            phaseAt = ticks;
+            log(v);
+        }
+        if (me.combat().secondCooldown() > 0) cast = true;
+        var p = mc.player;
+        var target = mc.level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(64),
+                        m -> m.isAlive() && BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).equals(id("revenant")))
+                .stream().min(Comparator.comparing((Mob m) -> phase > 0 && !m.getName().getString().contains("король"))
+                        .thenComparingDouble(p::distanceToSqr)).orElse(null);
+        if (target == null) { input.stop(); return; }
+        input.melee(target);
+        if (phase > 0 && phaseAt > 0 && ticks - phaseAt >= 4 && p.distanceToSqr(target) < 36) {
+            shot("phase-" + phase);
+            phaseAt = 0;
+        }
+        if (target.distanceToSqr(p) < 25 && me.combat().secondCooldown() == 0 && ticks % 5 == 0)
+            input.key(GLFW.GLFW_KEY_X);
+    }
+
+    private void go(Step target, View v) {
+        input.stop();
+        log(v);
+        shot(step.name());
+        step = target;
+        next = ticks + 8;
+    }
+
+    private void log(View v) {
+        LastCitadel.LOG.info("LC_TEST {} step={} tick={} run={} node={} panel={} phase={} coins={} hp={} pos={} screen={}",
+                MODE, step, ticks, v.run().runId(), v.run().current(), v.panel(), v.run().phase(), v.run().wallet(),
+                mc.player.getHealth(), mc.player.blockPosition(), mc.screen == null ? "-" : mc.screen.getClass().getSimpleName());
+    }
+
+    private void shot(String label) {
+        Screenshot.grab(mc.gameDirectory, MODE + "-" + label + ".png", mc.getMainRenderTarget(), ignored -> {});
+    }
+
+    private void finish(boolean ok, String reason, View view) {
+        input.stop();
+        done = true;
+        if (ok) LastCitadel.LOG.info("LC_TEST PASS {} party={} run={} phases={} wallet={} cost={} reward={} diamonds=7 xp=9 ticks={}",
+                MODE, party, run, phases, coins, price, reward, ticks);
+        else {
+            LastCitadel.LOG.error("LC_TEST FAIL {} reason={} step={} view={} pos={}", MODE, reason, step, view, mc.player.position());
+            shot("failure");
+        }
+        mc.stop();
+    }
+}
