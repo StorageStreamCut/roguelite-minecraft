@@ -45,9 +45,14 @@ final class BattleFixture implements RunContext, RunContext.RevivalService, Auto
         marks.add(new Marker(type, new Point(p.getX(),p.getY(),p.getZ()),""));
     }
 
+    static final class TestPlayer extends FakePlayer {
+        TestPlayer(ServerLevel level, GameProfile profile) { super(level, profile); }
+        void charge() { attackStrengthTicker = 100; }
+    }
+
     ServerPlayer add(String role) {
         var id = UUID.randomUUID();
-        var actor = new FakePlayer(helper.getLevel(),new GameProfile(id,"Tester" + players.size()));
+        var actor = new TestPlayer(helper.getLevel(),new GameProfile(id,"Tester" + players.size()));
         var p = helper.absolutePos(new BlockPos(10 + players.size(),2,8));
         actor.moveTo(p.getX()+.5,p.getY(),p.getZ()+.5,0,0);
         actor.setYHeadRot(0);

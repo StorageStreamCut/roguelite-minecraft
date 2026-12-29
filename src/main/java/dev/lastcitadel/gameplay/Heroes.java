@@ -19,6 +19,7 @@ import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 import net.neoforged.neoforge.event.entity.living.*;
 import static dev.lastcitadel.api.Contract.*;
 import static dev.lastcitadel.gameplay.Hero.*;
@@ -32,6 +33,7 @@ public final class Heroes implements ClassService, CombatService {
     }
     private static final class Combat {
         final Fields fields = new Fields();
+        final Map<UUID,Swing> swings = new HashMap<>();
         final Set<UUID> kills = new HashSet<>();
     }
 
@@ -90,6 +92,7 @@ public final class Heroes implements ClassService, CombatService {
         List<ResourceLocation> effects = new ArrayList<>();
         if (f.skills.guarding(tick)) effects.add(id(f.hero == WARRIOR ? "bastion" : "dodge"));
         if (f.skills.hardened()) effects.add(id("hardened"));
+        if (f.mark != null && f.markUntil > tick) effects.add(id("marked"));
         if (f.magicHits > 0) effects.add(id("overload_" + f.magicHits));
         return new CombatSnapshot(Math.min(actor.getHealth(), actor.getMaxHealth()), actor.getMaxHealth(),
                 BuiltInRegistries.ITEM.getKey(f.kit.weapon()), f.skills.firstLeft(tick), f.skills.secondLeft(tick), effects);
@@ -127,15 +130,28 @@ public final class Heroes implements ClassService, CombatService {
         return true;
     }
 
+    boolean has(RunContext node, UUID player, Gear gear) {
+        var f = states.get(new Key(node.runId(), player));
+        return f != null && (gear.item() == f.kit.primary() || gear.item() == f.kit.secondary());
+    }
+
     public boolean equip(RunContext node, UUID player, ResourceLocation weapon) {
         var f = live(node, player);
-        if (f == null || f.hero != WARRIOR || !id("battle_axe").equals(weapon) || f.kit.secondary() != null
-                || !node.active() && !node.type().chest() && node.type() != NodeType.MINIBOSS) return false;
+        var g = Gear.find(weapon);
+        if (f == null || g == null || g.hero != f.hero || g.tier == Tier.COMMON || has(node, player, g)
+                || g.tier == Tier.UNIQUE && node.type() != NodeType.CHEST_GOLD
+                || !node.active() && !node.type().chest() && node.type() != NodeType.MINIBOSS
+                && node.type() != NodeType.EVENT) return false;
         var actor = node.player(player).orElse(null);
         if (actor == null || actor.level() != node.level().orElse(null) || !f.kit.intact(actor)) return false;
-        f.kit = new Loadout(f.kit.primary(), Armory.AXE.get(), f.kit.shield(), 1);
-        actor.getInventory().setItem(1, new ItemStack(f.kit.secondary()));
-        f.kit.sync(actor);
+        // A ranger always retains the dagger. Everyone else keeps their starter in slot I.
+        var next = f.hero == RANGER ? new Loadout(g.item(), f.kit.secondary(), null, 0)
+                : new Loadout(f.kit.primary(), g.item(), f.kit.shield(), 1);
+        actor.stopUsingItem();
+        actor.getInventory().setItem(next.selected(), new ItemStack(next.weapon()));
+        f.kit = next;
+        f.mark = null;
+        next.sync(actor);
         return true;
     }
 
@@ -353,7 +369,9 @@ public final class Heroes implements ClassService, CombatService {
     @SubscribeEvent public void holding(LivingEntityUseItemEvent.Tick event) {
         if (event.getEntity() instanceof ServerPlayer p && event.getItem().getItem() instanceof VolleyItem weapon)
             current.apply(p).ifPresent(node -> {
-                if (!shoot(node, p, weapon)) event.setCanceled(true);
+                if (weapon.key.equals("arbalest")) {
+                    if (ready(node, p) == null) event.setCanceled(true);
+                } else if (!shoot(node, p, weapon)) event.setCanceled(true);
             });
     }
 
@@ -370,7 +388,8 @@ public final class Heroes implements ClassService, CombatService {
         if (!hits.isEmpty()) {
             var hit = hits.getFirst();
             point = hit.point();
-            strike(node, p, hit.mob(), spec.damage(), true);
+            if (strike(node, p, hit.mob(), spec.damage(), true) && node.active())
+                WeaponEffects.ranged(this, node, p, f, hit.mob(), combat(node).fields);
         }
         var level = p.serverLevel();
         trail(level, eye, point, f.hero == RANGER ? ParticleTypes.CRIT :
@@ -381,9 +400,9 @@ public final class Heroes implements ClassService, CombatService {
     }
 
     // Only the primary hit can advance a combo. Secondary explosions cannot trigger themselves.
-    void strike(RunContext node, ServerPlayer p, Mob mob, float damage, boolean primary) {
+    boolean strike(RunContext node, ServerPlayer p, Mob mob, float damage, boolean primary) {
         Fighter f = ready(node, p);
-        if (f == null || !node.owns(mob.getUUID()) || !mob.isAlive()) return;
+        if (f == null || !node.owns(mob.getUUID()) || !mob.isAlive()) return false;
         long tick = p.level().getGameTime();
         float hp = mob.getHealth();
         int previous = mob.invulnerableTime;
@@ -394,12 +413,37 @@ public final class Heroes implements ClassService, CombatService {
         } finally {
             mob.invulnerableTime = Math.max(previous, mob.invulnerableTime);
         }
-        if (!primary || mob.getHealth() >= hp || !node.active()) return;
+        if (!primary || mob.getHealth() >= hp || !node.active()) return false;
         if (f.hit(mob.getUUID(), tick)) {
             circle(p.serverLevel(), mob.position(), 2.5, ParticleTypes.ELECTRIC_SPARK);
             for (var other : around(node, mob.position(), 2.5))
                 strike(node, p, other, MAGE.value("blast"), false);
         }
+        return true;
+    }
+
+    // NeoForge emits this before Player.attack resets the attack strength timer.
+    private record Swing(UUID target, long tick, boolean full, boolean critical) {}
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void windup(CriticalHitEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        current.apply(p).ifPresent(node -> {
+            if (ready(node, p) == null || !node.owns(event.getTarget().getUUID())) return;
+            combat(node).swings.put(p.getUUID(), new Swing(event.getTarget().getUUID(), p.level().getGameTime(),
+                    p.getAttackStrengthScale(.5f) >= .9f, event.isCriticalHit()));
+        });
+    }
+
+    @SubscribeEvent public void confirmed(LivingDamageEvent.Post event) {
+        if (!(event.getSource().getDirectEntity() instanceof ServerPlayer p)
+                || !(event.getEntity() instanceof Mob mob) || event.getNewDamage() <= 0) return;
+        current.apply(p).ifPresent(node -> {
+            var f = ready(node, p);
+            if (f == null || !node.owns(mob.getUUID())) return;
+            var swing = combat(node).swings.remove(p.getUUID());
+            if (swing == null || !swing.target.equals(mob.getUUID()) || swing.tick != p.level().getGameTime()) return;
+            if (swing.full) WeaponEffects.melee(this, node, p, f, mob);
+        });
     }
 
     @SubscribeEvent public void protect(LivingIncomingDamageEvent event) {

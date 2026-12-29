@@ -10,6 +10,8 @@ final class Fighter {
     Loadout kit;
     long nextShot;
     int magicHits;
+    long nextRelic, nextHeal, markUntil;
+    UUID mark;
     private UUID prey;
     private int chain;
     private long expires;
@@ -25,6 +27,10 @@ final class Fighter {
         copy.skills = skills;
         copy.magicHits = magicHits;
         copy.nextShot = nextShot;
+        copy.nextRelic = nextRelic;
+        copy.nextHeal = nextHeal;
+        copy.markUntil = markUntil;
+        copy.mark = mark;
         copy.prey = prey;
         copy.chain = chain;
         copy.expires = expires;

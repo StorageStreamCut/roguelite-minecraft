@@ -5,9 +5,7 @@ import java.util.*;
 import net.minecraft.resources.ResourceLocation;
 import static dev.lastcitadel.api.Contract.*;
 
-
 final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
-    private static final ResourceLocation CLASS = Hero.WARRIOR.key;
     private final Heroes heroes;
     KingdomGameplay() { this(ServerBridge::current); }
     KingdomGameplay(java.util.function.Function<net.minecraft.server.level.ServerPlayer, Optional<RunContext>> current) {
@@ -19,33 +17,30 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
     public ContentRegistry content() { return this; }
     public Map<ResourceLocation, WorldContentManifest> worlds() { return worlds; }
 
-    private static Display item(String key, String name, String description) {
-        return new Display(id(key), name, description, id("textures/gui/warrior.png"));
-    }
-    private static final Display AXE = item("battle_axe","Боевой топор","Тяжёлый рубящий удар");
-    private static final Display STARTER = item("sword_shield","Меч и щит","Блок усиливает следующий удар");
     public List<WeaponDef> weapons() {
-        return List.of(new WeaponDef(STARTER, CLASS), new WeaponDef(AXE, CLASS));
+        return Arrays.stream(Gear.values()).map(g -> new WeaponDef(g.display, g.hero.key)).toList();
     }
+
     public List<OfferDef> offers(RunContext node, UUID player) {
-        if (!CLASS.equals(node.classId(player)) || !node.alive(player) || !node.active()) return List.of();
-        return List.of(new OfferDef(AXE, CLASS, Balance.ECONOMY.axeCost(), AXE.id(), Balance.ECONOMY.offerTicks()));
+        if (!node.active() || !node.members().contains(player)) return List.of();
+        // A caches offers on arrival, including for participants who might revive at this merchant.
+        return Gear.shop(node.classId(player)).stream().filter(g -> !heroes.has(node, player, g)).map(Gear::offer).toList();
     }
+
     public List<RewardDef> rewards(RunContext node, UUID player) {
-        return CLASS.equals(node.classId(player))
-                ? List.of(new RewardDef(AXE, CLASS, Kind.WEAPON, Tier.RARE, 1)) : List.of();
+        return Gear.shop(node.classId(player)).stream().map(Gear::reward).toList();
     }
-    private static RewardDef relic(String type, String key, String title) {
-        return new RewardDef(item(key, title, "Реликвия Проклятого королевства"),
-                id(type), Kind.WEAPON, Tier.UNIQUE, 1);
+
+    public boolean eligible(RunContext node, UUID player, RewardDef reward) {
+        var gear = Gear.find(reward.display().id());
+        return gear != null && reward.equals(gear.reward()) && gear.hero.key.equals(node.classId(player))
+                && !heroes.has(node, player, gear);
     }
+
     public Map<ResourceLocation,RewardDef> uniques(ResourceLocation world) {
-        if (!KINGDOM.equals(world)) return Map.of();
-        return Map.of(CLASS, relic("warrior","fallen_crown","Клинок павшей короны"),
-                id("ranger"), relic("ranger","last_order","Стрела последнего приказа"),
-                id("mage"), relic("mage","rift","Скипетр раскола"),
-                id("priest"), relic("priest","redemption","Печать искупления"));
+        return KINGDOM.equals(world) ? Gear.relics() : Map.of();
     }
+
     public EncounterHandler encounter(RunContext node) {
         return switch (node.type()) {
             case BATTLE -> heroes.track(node,new Clearance());

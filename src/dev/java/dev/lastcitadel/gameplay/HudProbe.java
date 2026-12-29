@@ -55,6 +55,31 @@ public final class HudProbe {
                 });
             }
         }
+        if (frame == 72) {
+            mc.setScreen(new Screen(Component.literal("Оружейная")) {
+                public void render(GuiGraphics g, int x, int y, float partial) {
+                    g.fill(0,0,width,height,0xff121122);
+                    int n = 0;
+                    for (var entry : Armory.ITEMS.getEntries()) {
+                        var stack = entry.get().getDefaultInstance();
+                        var model = mc.getItemRenderer().getModel(stack, null, null, 0);
+                        if (model == mc.getModelManager().getMissingModel())
+                            throw new IllegalStateException("Missing item model: " + entry.getId());
+                        int dx = width/2 - 200 + (n%6)*72, dy = height/2 - 96 + (n/6)*68;
+                        g.pose().pushPose();
+                        g.pose().translate(dx,dy,0);
+                        g.pose().scale(3,3,1);
+                        g.renderItem(stack,0,0);
+                        g.pose().popPose();
+                        n++;
+                    }
+                }
+            });
+        }
+        if (frame == 90) {
+            Screenshot.grab(mc.gameDirectory, width+"-armory.png", mc.getMainRenderTarget(),
+                    msg -> System.out.println("Rendered " + Armory.ITEMS.getEntries().size() + " items: " + msg.getString()));
+        }
         if (ticks==195) mc.stop();
     }
 }

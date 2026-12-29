@@ -10,7 +10,7 @@ import static dev.lastcitadel.gameplay.Hero.*;
 
 /** Bounded, tick-driven effects. Never keep a capability after handler cleanup. */
 final class Fields {
-    enum Type { METEOR, SANCTUARY }
+    enum Type { METEOR, SANCTUARY, RIFT }
     private record Zone(UUID owner, Type type, Vec3 center, long start, int duration) {}
     private long lastTick = Long.MIN_VALUE;
     private final List<Zone> zones = new ArrayList<>();
@@ -46,7 +46,13 @@ final class Fields {
                     trail(level, z.center.add(0, 5 * (1 - (double)age / z.duration), 0), z.center, ParticleTypes.LAVA);
                 }
             } else if (age >= z.duration) zones.remove(z);
-            else {
+            else if (z.type == Type.RIFT) {
+                var pulse = Gear.SETTINGS.rift();
+                if (age % 4 == 0) circle(level, z.center, pulse.radius(), ParticleTypes.PORTAL);
+                if (age % Gear.SETTINGS.riftPeriod() == 0)
+                    for (var mob : around(node, z.center, pulse.radius()))
+                        service.strike(node, p, mob, pulse.power(), false);
+            } else {
                 if (age % 6 == 0) circle(level, z.center, PRIEST.value("radius"), ParticleTypes.HAPPY_VILLAGER);
                 if (age % 20 == 0) heal(node, z.center, PRIEST.value("radius"), PRIEST.value("pulse"));
             }

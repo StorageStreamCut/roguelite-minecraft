@@ -1,5 +1,14 @@
 {
   "short_bow": { "interval": 6, "damage": 4, "range": 26 },
   "staff": { "interval": 14, "damage": 7, "range": 22 },
-  "wand": { "interval": 11, "damage": 5, "range": 19 }
+  "wand": { "interval": 11, "damage": 5, "range": 19 },
+  "arbalest": { "interval": 23, "damage": 17, "range": 36 },
+  "swift_bow": { "interval": 4, "damage": 3, "range": 20 },
+  "flame_staff": { "interval": 16, "damage": 7, "range": 23 },
+  "frost_staff": { "interval": 12, "damage": 6, "range": 24 },
+  "holy_sceptre": { "interval": 16, "damage": 8, "range": 19 },
+  "light_chain": { "interval": 18, "damage": 6, "range": 17 },
+  "last_order": { "interval": 6, "damage": 5, "range": 28 },
+  "rift": { "interval": 14, "damage": 8, "range": 24 },
+  "redemption": { "interval": 10, "damage": 6, "range": 21 }
 }

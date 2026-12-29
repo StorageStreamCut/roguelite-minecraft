@@ -9,5 +9,16 @@
   "item.lastcitadel.short_bow": "Shortbow",
   "item.lastcitadel.dagger": "Watch dagger",
   "item.lastcitadel.staff": "Mage staff",
-  "item.lastcitadel.wand": "War wand"
+  "item.lastcitadel.wand": "War wand",
+  "item.lastcitadel.greatsword": "Greatsword",
+  "item.lastcitadel.arbalest": "Arbalest",
+  "item.lastcitadel.swift_bow": "Swift bow",
+  "item.lastcitadel.flame_staff": "Ember staff",
+  "item.lastcitadel.frost_staff": "Frost staff",
+  "item.lastcitadel.holy_sceptre": "Holy sceptre",
+  "item.lastcitadel.light_chain": "Flail of light",
+  "item.lastcitadel.fallen_crown": "Blade of the fallen crown",
+  "item.lastcitadel.last_order": "Arrow of the last order",
+  "item.lastcitadel.rift": "Rift sceptre",
+  "item.lastcitadel.redemption": "Seal of redemption"
 }
