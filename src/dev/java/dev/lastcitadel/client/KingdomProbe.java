@@ -27,7 +27,11 @@ import static dev.lastcitadel.api.Contract.*;
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class KingdomProbe {
     private static final String MODE = System.getProperty("lastcitadel.probe", "");
-    private static final int GROUP = MODE.equals("rejoin") ? 2 : MODE.matches("coop[2-4]") ? MODE.charAt(4) - '0' : 1;
+    private static final int GROUP = switch (MODE) {
+        case "rejoin" -> 2;
+        case "rescue" -> 3;
+        default -> MODE.matches("coop[2-4]") ? MODE.charAt(4) - '0' : 1;
+    };
     private static final Set<String> RELICS = Set.of("fallen_crown", "last_order", "rift", "redemption");
     private static KingdomProbe probe;
 
@@ -40,6 +44,7 @@ public final class KingdomProbe {
     private final ProbeControls input;
     private final CoopProbe coop;
     private final RejoinProbe rejoin;
+    private final RescueProbe rescue;
     private Step step = Step.HOME;
     private UUID party, run;
     private final Set<Integer> phases = new LinkedHashSet<>();
@@ -55,6 +60,7 @@ public final class KingdomProbe {
         input = new ProbeControls(mc);
         coop = GROUP == 1 ? null : new CoopProbe(GROUP, input);
         rejoin = MODE.equals("rejoin") ? new RejoinProbe(mc, input) : null;
+        rescue = MODE.equals("rescue") ? new RescueProbe(mc, input) : null;
     }
 
     // At low frame rates several ticks can run before one frame. Do not click a new
@@ -141,14 +147,19 @@ public final class KingdomProbe {
                 run = r.runId();
             }
             case CLEAR -> {
+                if (rescue != null) {
+                    if (!rescue.start(v, me, ticks)) return;
+                    cast = true;
+                }
                 if (r.phase() != Phase.ROUTE_SELECTION) { fight(v, me); return; }
                 if (!cast) { finish(false, "missing warrior cooldown", v); return; }
                 if (r.wallet() <= 0) { finish(false, "missing income", v); return; }
                 coins = r.wallet();
             }
             case PORTAL, SECOND_PORTAL -> {
-                if (r.phase() != Phase.ROUTE_SELECTION || !r.route().isEmpty()
-                        || !input.interact("Выбор маршрута")) return;
+                if (r.phase() != Phase.ROUTE_SELECTION || !r.route().isEmpty() || mc.screen != null) return;
+                if (p.isSpectator()) input.key(GLFW.GLFW_KEY_G);
+                else if (!input.interact("Выбор маршрута")) return;
             }
             case MARKET, FINAL -> {
                 if (v.panel() != Panel.ROUTE || r.route().size() != 3
@@ -157,6 +168,12 @@ public final class KingdomProbe {
                 if (coop == null ? !input.click(name) : !coop.route(v, name, ticks)) return;
             }
             case SHOP -> {
+                if (rescue != null) {
+                    if (!active(r, 1, "market") || !rescue.shop(v, me, ticks, coins)) return;
+                    price = 15;
+                    go(Step.SECOND_PORTAL, v);
+                    return;
+                }
                 // A faster buyer can spend while another client is still rendering the room.
                 // All clients independently verify the exact debit and both loadouts in LEAVE.
                 if (!active(r, 1, "market") || (coop == null || coop.buyer()) && r.wallet() != coins
@@ -177,8 +194,8 @@ public final class KingdomProbe {
                 if (coop == null ? !input.click("Завершить покупки") : !coop.closeMarket(v, ticks)) return;
             }
             case BOSS -> {
-                if (!active(r, 2, "king") || r.wallet() != coins - price
-                        || !equipment(v)) return;
+                if (!active(r, 2, "king") || r.wallet() != coins - price) return;
+                if (rescue == null ? !equipment(v) : !rescue.carrier(v, me, ticks)) return;
             }
             case KING -> {
                 if (v.panel() != Panel.RESULT) { fight(v, me); return; }
@@ -206,6 +223,9 @@ public final class KingdomProbe {
             }
             case BACK -> {
                 if (mc.screen != null || v.panel() != Panel.NONE) return;
+                // A teammate leaving changes the roster revision. Open the party menu only
+                // after their exit is visible here, otherwise the server may reject OPEN as stale.
+                if (coop != null && !coop.canExit(v)) return;
                 input.key(GLFW.GLFW_KEY_G);
             }
             case EXIT -> {
@@ -242,6 +262,7 @@ public final class KingdomProbe {
             phaseAt = ticks;
             log(v);
         }
+        if (me.life() != Life.ALIVE) { input.stop(); return; }
         if (!cast && me.combat().secondCooldown() > 0) {
             cast = true;
             LastCitadel.LOG.info("LC_TEST ability confirmed player={} cooldown={}", me.name(), me.combat().secondCooldown());

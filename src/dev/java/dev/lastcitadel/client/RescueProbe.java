@@ -1,0 +1,122 @@
+package dev.lastcitadel.client;
+
+import dev.lastcitadel.LastCitadel;
+import java.util.UUID;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.level.GameType;
+import org.lwjgl.glfw.GLFW;
+import static dev.lastcitadel.api.Contract.*;
+
+/** Dev-only, three independent loopback clients. Lethal damage comes from the test server console. */
+final class RescueProbe {
+    private final Minecraft mc;
+    private final ProbeControls input;
+    private boolean armed, observedDeaths, paid, witness, restored;
+    private int releaseAt;
+    private UUID duplicate;
+
+    RescueProbe(Minecraft mc, ProbeControls input) {
+        this.mc = mc;
+        this.input = input;
+    }
+
+    boolean start(View v, Member me, int tick) {
+        if (observedDeaths) return true;
+        if (mc.screen != null) return false;
+        if (!armed) {
+            if (me.combat().secondCooldown() == 0) {
+                if (tick % 10 == 0) input.key(GLFW.GLFW_KEY_X);
+                return false;
+            }
+            armed = true;
+            LastCitadel.LOG.info("LC_TEST ready for lethal player={} run={}", me.name(), v.run().runId());
+        }
+        var members = v.party().players();
+        if (members.size() != 3 || members.getFirst().life() != Life.ALIVE
+                || members.get(1).life() != Life.SPECTATING_DEAD || members.getLast().life() != Life.SPECTATING_DEAD
+                || mc.player.isSpectator() != (me.life() == Life.SPECTATING_DEAD)) return false;
+        observedDeaths = true;
+        LastCitadel.LOG.info("LC_TEST deaths confirmed player={} mode={}", me.name(), mc.gameMode.getPlayerMode());
+        return true;
+    }
+
+    boolean shop(View v, Member me, int tick, int coins) {
+        var roster = v.party().players();
+        if (roster.size() != 3 || roster.getLast().life() != Life.SPECTATING_DEAD || mc.screen != null && v.panel() != Panel.SHOP)
+            return false;
+        var second = roster.get(1);
+        boolean leader = me.id().equals(v.party().leaderId());
+        if (!leader) {
+            if (second.life() != Life.ALIVE || v.run().wallet() != coins - 15) return false;
+            if (me.id().equals(second.id()) ? !halfHealth(me) : !mc.player.isSpectator()) return false;
+            LastCitadel.LOG.info("LC_TEST market witness player={} mode={} hp={} wallet={}",
+                    me.name(), mc.gameMode.getPlayerMode(), mc.player.getHealth(), v.run().wallet());
+            return true;
+        }
+        if (v.panel() != Panel.SHOP) {
+            if (input.interact("Торговец")) input.stop();
+            return false;
+        }
+        if (!paid) {
+            var options = v.options().stream().filter(o -> o.id().equals(id("revive")) && o.enabled() && o.price() == 15).toList();
+            if (v.run().wallet() != coins || options.size() != 2) return false;
+            var target = options.stream().filter(o -> o.target().equals(second.id())).findFirst().orElseThrow();
+            paid = input.click(target.name());
+            return false;
+        }
+        if (second.life() != Life.ALIVE || v.run().wallet() != coins - 15
+                || v.options().stream().anyMatch(o -> o.target().equals(second.id()))
+                || v.options().stream().noneMatch(o -> o.target().equals(roster.getLast().id()) && !o.enabled())) return false;
+        if (duplicate == null) {
+            var retry = v.intent(Verb.REVIVE, second.id(), id("revive"), 0);
+            duplicate = retry.requestId();
+            ClientNetwork.send(retry);
+            return false;
+        }
+        if (releaseAt == 0) {
+            if (!input.rejected(duplicate, Result.UNAVAILABLE)) return false;
+            LastCitadel.LOG.info("LC_TEST revive retry denied result={} wallet={}", Result.UNAVAILABLE, v.run().wallet());
+            releaseAt = tick + 80;
+        }
+        return tick >= releaseAt && input.click("Завершить покупки");
+    }
+
+    boolean carrier(View v, Member me, int tick) {
+        if (restored) return true;
+        if (mc.screen != null) return false;
+        var third = v.party().players().getLast();
+        if (third.life() == Life.ALIVE) {
+            if (!witness || v.run().wallet() != 5 || third.combat().hp() != third.combat().maxHp() / 2
+                    || me.id().equals(third.id()) && !halfHealth(me)) return false;
+            LastCitadel.LOG.info("LC_TEST carrier revived player={} hp={} weapon={} wallet={}", third.name(),
+                    third.combat().hp(), third.combat().weaponId(), v.run().wallet());
+            restored = true;
+            input.stop();
+            return true;
+        }
+        var guards = mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(64),
+                m -> m.isAlive() && m.isCurrentlyGlowing() && m.getName().getString().equals("Душа · " + third.name()));
+        if (guards.size() == 1) {
+            if (!witness) {
+                witness = true;
+                LastCitadel.LOG.info("LC_TEST carrier seen player={} entity={}", me.name(), guards.getFirst().getUUID());
+                releaseAt = tick + 40;
+            }
+            if (tick >= releaseAt && me.life() == Life.ALIVE) input.melee(guards.getFirst());
+        } else if (!witness && me.life() == Life.ALIVE) input.explore();
+        else input.stop();
+        return false;
+    }
+
+    private boolean halfHealth(Member me) {
+        var p = mc.player;
+        return mc.gameMode.getPlayerMode() == GameType.ADVENTURE && p.getHealth() == p.getMaxHealth() / 2
+                && me.combat().weaponId().equals(id("sword_shield"))
+                && BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).equals(id("sword_shield"))
+                && BuiltInRegistries.ITEM.getKey(p.getOffhandItem().getItem()).equals(id("citadel_shield"))
+                && p.getInventory().countItem(p.getMainHandItem().getItem()) == 1
+                && p.getInventory().countItem(p.getOffhandItem().getItem()) == 1;
+    }
+}

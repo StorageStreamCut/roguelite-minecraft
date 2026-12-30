@@ -23,7 +23,8 @@ final class OutcomeScreen extends CitadelScreen {
         if (arrivedAt < 0 || minecraft.screen != this) return;
         var p = minecraft.player;
         var level = minecraft.level;
-        if (p == null || level == null || p.isSpectator() || !p.isAlive() || ticks - arrivedAt >= 60
+        // A fallen teammate travels with the party and needs the new section rendered too.
+        if (p == null || level == null || !p.isAlive() || ticks - arrivedAt >= 60
                 || level.isLoaded(p.blockPosition()) && minecraft.levelRenderer.isSectionCompiled(p.blockPosition()))
             minecraft.setScreen(null);
     }
