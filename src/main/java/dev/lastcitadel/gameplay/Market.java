@@ -12,7 +12,7 @@ final class Market implements Gameplay.EncounterHandler {
     static final ResourceLocation LEAVE = id("leave_market");
     private static final Gameplay.Choice FINISH = new Gameplay.Choice(new Gameplay.Display(LEAVE,
             "Завершить покупки", "Открыть порталы для всей группы. Вернуться к торговцу будет нельзя.",
-            id("textures/item/battle_axe.png")), 0, true);
+            id("textures/gui/leave_market.png")), 0, true);
     private RunContext node;
     private boolean done;
 
