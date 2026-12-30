@@ -12,6 +12,13 @@ import com.google.gson.reflect.TypeToken;
 final class Balance {
     private Balance() {}
 
+    static String number(double value) {
+        return java.math.BigDecimal.valueOf(value).setScale(3,java.math.RoundingMode.HALF_UP)
+                .stripTrailingZeros().toPlainString().replace('.',',');
+    }
+
+    static String seconds(int ticks) { return number(ticks / 20d) + " с"; }
+
     static final Economy ECONOMY = load("economy", Economy.class);
 
     static final Map<String,Shot> SHOTS = load("shots", new TypeToken<Map<String,Shot>>() {});

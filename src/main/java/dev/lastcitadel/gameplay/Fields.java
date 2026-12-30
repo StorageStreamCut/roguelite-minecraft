@@ -48,16 +48,19 @@ final class Fields {
         wounds.clear();
     }
 
-    private record Wound(UUID owner, UUID target, long start, float damage) {}
-    private final Map<UUID,Wound> wounds = new HashMap<>();
+    static final int BLEED_PULSES = 3, BLEED_PERIOD = 15;
+    private record Pair(UUID owner, UUID target) {}
+    private record Wound(long start, float damage) {}
+    private final Map<Pair,Wound> wounds = new HashMap<>();
 
     void bleed(ServerPlayer p, net.minecraft.world.entity.Mob mob, float damage) {
-        wounds.put(mob.getUUID(), new Wound(p.getUUID(), mob.getUUID(), p.level().getGameTime(), damage));
+        // Refresh this player's wound only. A second player's critical hit is independent.
+        wounds.put(new Pair(p.getUUID(),mob.getUUID()), new Wound(p.level().getGameTime(),damage));
     }
 
     void cancel(UUID owner) {
         removeIf(z -> z.owner.equals(owner));
-        wounds.values().removeIf(w -> w.owner.equals(owner));
+        wounds.keySet().removeIf(pair -> pair.owner.equals(owner));
     }
 
     void tick(RunContext node, Heroes service) {
@@ -65,14 +68,19 @@ final class Fields {
         long now = level.getGameTime();
         if (lastTick == now) return;
         lastTick = now;
-        for (var w : List.copyOf(wounds.values())) {
+        for (var pair : List.copyOf(wounds.keySet())) {
             if (!node.active()) return;
-            var p = node.player(w.owner).orElse(null);
+            var w = wounds.get(pair);
+            if (w == null) continue;
+            var p = node.player(pair.owner).orElse(null);
             long age = now - w.start;
-            if (age >= 60 || p == null || !node.alive(w.owner) || !node.owns(w.target)
-                    || !(level.getEntity(w.target) instanceof net.minecraft.world.entity.Mob m) || !m.isAlive()) {
-                wounds.remove(w.target);
-            } else if (age > 0 && age % 15 == 0) service.strike(node,p,m,w.damage,false);
+            if (age > BLEED_PERIOD * BLEED_PULSES || p == null || !node.alive(pair.owner) || !node.owns(pair.target)
+                    || !(level.getEntity(pair.target) instanceof net.minecraft.world.entity.Mob m) || !m.isAlive()) {
+                wounds.remove(pair);
+            } else if (age > 0 && age % BLEED_PERIOD == 0) {
+                if (age == BLEED_PERIOD * BLEED_PULSES) wounds.remove(pair);
+                service.strike(node,p,m,w.damage,false);
+            }
         }
         for (var z : List.copyOf(zones)) {
             if (!node.active()) return;
