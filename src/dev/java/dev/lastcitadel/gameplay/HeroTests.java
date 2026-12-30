@@ -63,6 +63,32 @@ public class HeroTests {
     }
 
     @GameTest(template = "kingdom/throne")
+    public static void ramAndDagger(GameTestHelper h) {
+        try (var run = new BattleFixture(h)) {
+            var p = run.add("warrior");
+            var ranger = (BattleFixture.TestPlayer)run.add("ranger");
+            var task = run.game.encounter(run);
+            task.init(run);
+            var mob = first(run);
+            var combat = run.game.combat();
+            mob.setPos(p.position().add(0,0,4));
+            h.assertTrue(combat.ability(run,p.getUUID(),0) && !mob.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Early ram");
+            p.setPos(p.position().add(0,0,1.25));
+            task.tick();
+            h.assertTrue(mob.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Ram missed after movement");
+            mob.setPos(ranger.position().add(0,0,2));
+            ranger.getMainHandItem().use(ranger.level(),ranger,InteractionHand.MAIN_HAND);
+            h.assertTrue(combat.switchWeapon(run,ranger.getUUID(),1), "Dagger");
+            mob.invulnerableTime=0;
+            ranger.charge();
+            ranger.attack(mob);
+            h.assertTrue(combat.snapshot(run,ranger.getUUID()).effects().contains(id("hunter_2")), "Dagger broke Hunter");
+            task.cleanup();
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "kingdom/throne")
     public static void mageOverload(GameTestHelper h) {
         var run = new BattleFixture(h);
         var p = run.add("mage");

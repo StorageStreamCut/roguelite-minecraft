@@ -36,7 +36,7 @@ final class WeaponEffects {
                                 .thenComparing(ServerPlayer::getUUID))
                         .ifPresent(ally -> {
                             f.nextHeal = now + SETTINGS.sceptreTicks();
-                            ally.heal(SETTINGS.sceptreHeal());
+                            restoreHealth(ally, SETTINGS.sceptreHeal());
                             trail(p.serverLevel(), mob.getEyePosition(), ally.getEyePosition(), ParticleTypes.HEART);
                         });
             }

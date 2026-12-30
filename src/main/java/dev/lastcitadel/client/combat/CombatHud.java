@@ -186,6 +186,8 @@ public final class CombatHud {
     }
 
     private static String effect(ResourceLocation id) {
+        if (id.getPath().startsWith("hunter_"))
+            return Component.translatable("effect.lastcitadel.hunter", id.getPath().substring(7)).getString();
         return Component.translatableWithFallback("effect."+id.getNamespace()+"."+id.getPath(),id.getPath()).getString();
     }
 

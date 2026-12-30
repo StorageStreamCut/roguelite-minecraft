@@ -56,11 +56,17 @@ final class Targeting {
         }
     }
 
+    static void restoreHealth(ServerPlayer player, float amount) {
+        float hp = player.getHealth();
+        player.heal(amount);
+        if (player.getHealth() > hp) CombatCues.healed(player);
+    }
+
     static void heal(RunContext run, Vec3 point, double radius, float amount) {
         for (UUID id : run.members()) {
             if (!run.active() || !run.alive(id)) continue;
             run.player(id).filter(p -> p.isAlive() && p.level() == run.level().orElse(null)
-                    && p.distanceToSqr(point) <= radius * radius).ifPresent(p -> p.heal(amount));
+                    && p.distanceToSqr(point) <= radius * radius).ifPresent(p -> restoreHealth(p, amount));
         }
     }
 }

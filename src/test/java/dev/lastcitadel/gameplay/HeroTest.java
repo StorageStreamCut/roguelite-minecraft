@@ -1,6 +1,7 @@
 package dev.lastcitadel.gameplay;
 
 import java.util.UUID;
+import net.minecraft.world.phys.Vec3;
 import org.junit.jupiter.api.Test;
 import static dev.lastcitadel.gameplay.Hero.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -30,6 +31,22 @@ class HeroTest {
         }
     }
 
+    @Test void ramFollowsOnlyTheActualPathOncePerEnemy() {
+        var ram = new Ram(Vec3.ZERO, new Vec3(0,0,1), 200);
+        var target = UUID.randomUUID();
+        assertFalse(ram.contact(target, new Vec3(0,0,4)));
+        assertFalse(ram.contact(target, new Vec3(0,0,-1)));
+        assertFalse(ram.contact(target, new Vec3(2,0,1)));
+        assertTrue(ram.advance(new Vec3(0,0,1.25), 201));
+        assertTrue(ram.contact(target, new Vec3(0,0,4)));
+        assertFalse(ram.contact(target, new Vec3(0,0,4)));
+        assertTrue(ram.advance(new Vec3(0,0,2.4), 202));
+        assertTrue(ram.contact(UUID.randomUUID(), new Vec3(.8,0,1.4)));
+        assertFalse(ram.advance(new Vec3(0,0,1), 203));
+        assertFalse(ram.advance(new Vec3(0,0,9), 203));
+        assertFalse(ram.advance(new Vec3(0,0,3), 206));
+    }
+
     @Test void allRolesHaveIndependentDeadlines() {
         int[][] expected = {{240,500},{200,160},{300,360},{200,600}};
         assertEquals(4, CATALOG.size());
@@ -55,11 +72,13 @@ class HeroTest {
             assertFalse(f.hit(a,i));
         }
         var copy = f.copy();
+        assertEquals(4, f.hunter(10));
         assertEquals(1, f.hunt(b,10));
         f.hit(b,10);
         assertEquals(1, f.hunt(a,11));
         assertEquals(1.48, copy.hunt(a,11), .001);
         assertEquals(1, f.hunt(b,90));
+        assertEquals(0, f.hunter(90));
     }
 
     @Test void overloadEveryThirdPrimary() {

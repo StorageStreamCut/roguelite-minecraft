@@ -58,6 +58,8 @@ final class Fields {
                 if (age >= z.duration) {
                     zones.remove(z);
                     if (service.amount(node, z.owner, Talent.WILDFIRE) > 0) add(p, Type.FIRE, z.center, 80);
+                    level.playSound(null, net.minecraft.core.BlockPos.containing(z.center),
+                            net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE.value(), net.minecraft.sounds.SoundSource.PLAYERS, .65f, .8f);
                     level.sendParticles(ParticleTypes.EXPLOSION, z.center.x, z.center.y, z.center.z, 2, .3, .3, .3, 0);
                     for (var mob : around(node, z.center, 3.5))
                         service.strike(node, p, mob, MAGE.value("power"), true);

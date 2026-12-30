@@ -34,6 +34,7 @@ public final class Heroes implements ClassService, CombatService {
     private static final class Combat {
         boolean eventBattle;
         final Fields fields = new Fields();
+        final Map<UUID,Ram> rams = new HashMap<>();
         final Map<UUID,Swing> swings = new HashMap<>();
         final Set<UUID> kills = new HashSet<>();
     }
@@ -113,6 +114,7 @@ public final class Heroes implements ClassService, CombatService {
         if (f.skills.guarding(tick)) effects.add(id(f.hero == WARRIOR ? "bastion" : "dodge"));
         if (f.skills.hardened()) effects.add(id("hardened"));
         if (f.mark != null && f.markUntil > tick) effects.add(id("marked"));
+        if (f.hunter(tick) > 0) effects.add(id("hunter_" + f.hunter(tick)));
         if (f.magicHits > 0) effects.add(id("overload_" + f.magicHits));
         return new CombatSnapshot(Math.min(actor.getHealth(), actor.getMaxHealth()), actor.getMaxHealth(),
                 BuiltInRegistries.ITEM.getKey(f.kit.weapon()), f.skills.firstLeft(tick), f.skills.secondLeft(tick), effects);
@@ -219,12 +221,20 @@ public final class Heroes implements ClassService, CombatService {
         if (f != null) f.skills = f.skills.accelerate((int)f.build.amount(Talent.MOMENTUM));
         if (f != null && f.hero == PRIEST)
             node.player(killer).filter(p -> p.isAlive() && p.level() == node.level().orElse(null))
-                    .ifPresent(p -> p.heal(PRIEST.value("grace")));
+                    .ifPresent(p -> Targeting.restoreHealth(p, PRIEST.value("grace")));
     }
 
     void tick(RunContext node) {
         var arena = encounters.get(new Arena(node));
-        if (arena != null) arena.fields.tick(node, this);
+        if (arena == null) return;
+        for (var id : List.copyOf(arena.rams.keySet())) {
+            var p = node.player(id).orElse(null);
+            var ram = arena.rams.get(id);
+            if (ram == null || p == null || ready(node, p) == null
+                    || !ram.advance(p.position(), p.level().getGameTime())) arena.rams.remove(id);
+            else ramContact(node, p, ram);
+        }
+        if (node.active()) arena.fields.tick(node, this);
     }
 
     void leave(RunContext node) {
@@ -250,7 +260,11 @@ public final class Heroes implements ClassService, CombatService {
     public void disconnected(RunContext node, UUID player) {
         node.player(player).ifPresent(ServerPlayer::stopUsingItem);
         var arena = encounters.get(new Arena(node));
-        if (arena != null) arena.fields.cancel(player);
+        if (arena != null) {
+            arena.fields.cancel(player);
+            arena.rams.remove(player);
+            arena.swings.remove(player);
+        }
         taunts.values().removeIf(t -> t.actor.getUUID().equals(player));
     }
 
@@ -338,29 +352,28 @@ public final class Heroes implements ClassService, CombatService {
         switch (f.hero) {
             case WARRIOR -> {
                 if (slot == 0) {
-                    dash(p, forward);
+                    dash(p, forward, WARRIOR);
+                    var ram = new Ram(p.position(), forward, tick);
+                    combat(node).rams.put(player, ram);
+                    ramContact(node, p, ram);
                     float wave = f.build.amount(Talent.WAVE);
                     if (wave > 0) {
                         circle(level,p.position(),5,ParticleTypes.SWEEP_ATTACK);
                         for (var target : around(node, p.position(),5))
                             if (p.hasLineOfSight(target)) strike(node,p,target,wave,false);
                     }
-                }
-                for (Mob mob : around(node, p.position(), slot == 0 ? 3 : WARRIOR.value("radius"))) {
-                    if (!p.hasLineOfSight(mob)) continue;
-                    if (slot == 1) {
+                } else {
+                    for (Mob mob : around(node, p.position(), WARRIOR.value("radius"))) {
+                        if (!p.hasLineOfSight(mob)) continue;
                         taunts.put(mob, new Taunt(p, tick + WARRIOR.ticks("duration")));
                         mob.setTarget(p);
-                    } else if (mob.position().subtract(p.position()).normalize().dot(forward) > .65) {
-                        mob.knockback(1, -forward.x, -forward.z);
-                        freeze(mob, WARRIOR.ticks("stun"));
                     }
+                    circle(level, p.position(), WARRIOR.value("radius"), ParticleTypes.WAX_ON);
                 }
-                circle(level, p.position(), slot == 0 ? 2 : 4, ParticleTypes.CRIT);
             }
             case RANGER -> {
                 if (slot == 1) {
-                    dash(p, forward);
+                    dash(p, forward, RANGER);
                     circle(level, p.position(), 1, ParticleTypes.CLOUD);
                 } else {
                     Set<UUID> pierced = new HashSet<>();
@@ -399,13 +412,25 @@ public final class Heroes implements ClassService, CombatService {
                 }
             }
         }
-        level.playSound(null, p.blockPosition(), slot == 0 ? SoundEvents.PLAYER_ATTACK_SWEEP : SoundEvents.AMETHYST_BLOCK_CHIME,
-                SoundSource.PLAYERS, .85f, 1);
+        CombatCues.cast(p, f.hero, slot);
         return true;
     }
 
-    private void dash(ServerPlayer p, Vec3 direction) {
-        p.setDeltaMovement(direction.scale(1.25));
+    private void ramContact(RunContext node, ServerPlayer p, Ram ram) {
+        var dir = ram.direction();
+        var side = new Vec3(dir.z, 0, -dir.x).scale(WARRIOR.value("width"));
+        var front = p.position().add(0, .7, 0).add(dir.scale(.55));
+        trail(p.serverLevel(), front.subtract(side), front.add(side), ParticleTypes.CRIT);
+        for (var mob : around(node, p.position(), WARRIOR.value("travel") + WARRIOR.value("reach"))) {
+            if (!p.hasLineOfSight(mob) || !ram.contact(mob.getUUID(), mob.position())) continue;
+            mob.knockback(1, -dir.x, -dir.z);
+            freeze(mob, WARRIOR.ticks("stun"));
+            CombatCues.impact(p, mob, WARRIOR, true);
+        }
+    }
+
+    private void dash(ServerPlayer p, Vec3 direction, Hero hero) {
+        p.setDeltaMovement(direction.scale(hero.value("impulse")));
         p.hurtMarked = true;
     }
 
@@ -504,12 +529,19 @@ public final class Heroes implements ClassService, CombatService {
             if (f == null || !node.owns(mob.getUUID())) return;
             var swing = combat(node).swings.remove(p.getUUID());
             if (swing == null || !swing.target.equals(mob.getUUID()) || swing.tick != p.level().getGameTime()) return;
+            if (f.hero == RANGER && f.kit.weapon() == Armory.DAGGER.get()) f.hit(mob.getUUID(), swing.tick);
             onHit(node, p, f, mob, swing.critical);
             if (swing.full) WeaponEffects.melee(this, node, p, f, mob);
         });
     }
 
     private void onHit(RunContext node, ServerPlayer p, Fighter f, Mob mob, boolean critical) {
+        CombatCues.impact(p, mob, f.hero, critical);
+        long now = p.level().getGameTime();
+        if (now >= f.nextFeedback) {
+            f.nextFeedback = now + 3;
+            CombatCues.confirmed(p, f.hero, critical);
+        }
         if (!mob.isAlive()) return;
         int slow = (int)f.build.amount(Talent.CHILL);
         if (slow > 0) mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slow, 1));
@@ -561,8 +593,11 @@ public final class Heroes implements ClassService, CombatService {
                     var arena = encounters.get(new Arena(run));
                     var swing = arena == null ? null : arena.swings.get(actor.getUUID());
                     float base = event.getNewDamage();
-                    if (swing != null && swing.tick==actor.level().getGameTime() && swing.target.equals(target.getUUID()))
+                    if (swing != null && swing.tick==actor.level().getGameTime() && swing.target.equals(target.getUUID())) {
                         base = f.build.weapon(Gear.of(f.kit.weapon()),base);
+                        if (f.hero == RANGER && f.kit.weapon() == Armory.DAGGER.get())
+                            base *= f.hunt(target.getUUID(), swing.tick);
+                    }
                     event.setNewDamage(f.build.outgoing(f.skills.outgoing(base),
                             target.getHealth() < target.getMaxHealth() / 2));
                     f.skills = f.skills.hit();

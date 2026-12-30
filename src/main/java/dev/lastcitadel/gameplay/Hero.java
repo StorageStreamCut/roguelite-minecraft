@@ -55,6 +55,11 @@ public enum Hero {
         }
         Balance.range("defence", WARRIOR.value("defence"), .05, 1);
         WARRIOR.ticks("stun");
+        Balance.range("ramTicks", WARRIOR.ticks("ramTicks"), 1, 12);
+        Balance.range("travel", WARRIOR.value("travel"), 1, 8);
+        Balance.range("reach", WARRIOR.value("reach"), 1, 4);
+        Balance.range("width", WARRIOR.value("width"), .5, 2);
+        for (var hero : List.of(WARRIOR, RANGER)) Balance.range("impulse", hero.value("impulse"), .3, 2);
         Balance.range("bonus", RANGER.value("bonus"), .01, .5);
         Balance.range("cap", RANGER.ticks("cap"), 1, 10);
         RANGER.ticks("combo");

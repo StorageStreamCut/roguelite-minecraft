@@ -9,7 +9,7 @@ final class Fighter {
     Build build = new Build();
     Skills skills;
     Loadout kit;
-    long nextShot;
+    long nextShot, nextFeedback;
     int magicHits;
     long nextRelic, nextHeal, markUntil;
     UUID mark;
@@ -42,6 +42,8 @@ final class Fighter {
     float hunt(UUID target, long tick) {
         return hero == RANGER && target.equals(prey) && tick < expires ? 1 + chain * RANGER.value("bonus") : 1;
     }
+
+    int hunter(long tick) { return hero == RANGER && tick < expires ? chain : 0; }
 
     boolean hit(UUID target, long tick) {
         if (hero == RANGER) {
