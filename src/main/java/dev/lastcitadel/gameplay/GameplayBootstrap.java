@@ -12,6 +12,7 @@ public final class GameplayBootstrap {
     public static Optional<Supplier<Gameplay>> register(IEventBus modBus, ModContainer container) {
         Armory.ITEMS.register(modBus);
         Revenant.register(modBus);
+        Landmark.TYPES.register(modBus);
         return Optional.of(KingdomGameplay::new);
     }
 }

@@ -356,6 +356,9 @@ class Room:
             if self.role=="OBJECTIVE":
                 self.mark("OBJECTIVE",-3,3,"west",GOLD)
                 self.mark("OBJECTIVE",3,-3,"east",GOLD)
+                # Additional pads scale the final encounter without changing the short M1 party.
+                for x,z in [(-4,-2),(4,2),(-2,4),(2,-4)]:
+                    self.mark("ENEMY",x,z,"reserve")
         elif self.role in ("REST","CHEST","MERCHANT","EVENT"):
             self.mark(self.role,0,0,self.name,GOLD)
             if self.role=="EVENT":

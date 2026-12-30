@@ -41,7 +41,7 @@ final class Balance {
             throw new IllegalArgumentException(field + " must be in [" + min + ", " + max + "]");
     }
 
-    record Economy(int killCredit, int offerTicks, int axeCost, int bronze, int silver, int gold, float rest) {
+    record Economy(int killCredit, int offerTicks, int axeCost, int bronze, int silver, int gold, int chestWait, float rest) {
         Economy {
             range("killCredit", killCredit, 1, 1000);
             range("offerTicks", offerTicks, 20, 72000);
@@ -49,6 +49,7 @@ final class Balance {
             range("bronze", bronze, 1, 10000);
             range("silver", silver, bronze, 10000);
             range("gold", gold, silver, 10000);
+            range("chestWait", chestWait, 40, 600);
             range("rest", rest, .01, 1);
         }
     }

@@ -72,7 +72,7 @@ public class ObjectiveTests {
                 task.init(run);
                 var at = Dungeon.feet(task.objectives.getFirst());
                 task.tick();
-                h.assertTrue(run.entities.isEmpty(),"Waves before arrival");
+                h.assertTrue(run.entities.values().stream().noneMatch(Revenant.class::isInstance),"Waves before arrival");
                 p.setPos(at);
                 task.tick();
                 for (int wave = 0; wave < Dungeon.RULES.waves(); wave++) {

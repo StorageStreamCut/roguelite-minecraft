@@ -107,9 +107,20 @@ public final class CourtRenderer {
     }
 
     @SubscribeEvent public static void render(RenderLevelStageEvent event) {
-        if (origin == null || event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;
         var mc = Minecraft.getInstance();
-        if (!lobby(mc)) return;
+        if (mc.level == null || mc.player == null || !id("arena").equals(mc.level.dimension().location())) return;
+        var view = ClientBridge.current().orElse(null);
+        if (view == null) return;
+        // A removes all old stations before opening route gates. Draw only the local, reachable cluster.
+        if (view.run().phase() == Phase.ROUTE_SELECTION && !NONE.equals(view.run().runId())) {
+            for (var gate : mc.level.getEntitiesOfClass(Interaction.class,mc.player.getBoundingBox().inflate(24)))
+                portal(event,mc,gate.position());
+            return;
+        }
+        if (origin == null || !lobby(mc)) return;
+        var start = Court.marker(dev.lastcitadel.api.WorldContentManifest.MarkerType.PORTAL);
+        portal(event,mc,Vec3.atBottomCenterOf(origin.offset(start)));
         long tick = mc.level.getGameTime();
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         for (var m : Court.PEOPLE) {
@@ -134,6 +145,16 @@ public final class CourtRenderer {
                     || !event.getFrustum().isVisible(new AABB(pos).inflate(1.25))) continue;
             draw(event, "dummy", Vec3.atCenterOf(pos), -90, LevelRenderer.getLightColor(mc.level, pos.east()));
         }
+    }
+
+    private static void portal(RenderLevelStageEvent event, Minecraft mc, Vec3 point) {
+        if (!event.getFrustum().isVisible(new AABB(point,point.add(0,2,0)).inflate(.8))) return;
+        var model = MODELS.computeIfAbsent("waygate",n -> RetinueRenderer.mesh(n).bakeRoot());
+        float age = (mc.level.getGameTime()%3600) + event.getPartialTick().getGameTimeDeltaPartialTick(false);
+        var star = model.getChild("star");
+        star.zRot = age * .035f;
+        star.y = 11 + (float)Math.sin(age*.12);
+        draw(event,"waygate",point.add(0,1.5,0),-event.getCamera().getYRot(),0xf000f0);
     }
 
     private static void draw(RenderLevelStageEvent event, String name, Vec3 point, float yaw, int light) {

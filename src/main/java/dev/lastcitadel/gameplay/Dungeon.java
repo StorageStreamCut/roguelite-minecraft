@@ -14,7 +14,8 @@ import static dev.lastcitadel.api.WorldContentManifest.*;
 /** One handler per arena generation. Only confirmed deaths of the tracked set grant credit. */
 abstract class Dungeon implements Gameplay.ObjectiveHandler {
     record Rules(int maxAlive, int waves, int waveDelay, int altarHealth, int altarDamage,
-                 int attackInterval, int riftInterval, int riftLimit, double reach, int timeLimit) {
+                 int attackInterval, int riftInterval, int riftLimit, double reach, int timeLimit,
+                 int stagesPerGuard, int siegeBase, double riftWake) {
         Rules {
             Balance.range("maxAlive",maxAlive,6,40);
             Balance.range("waves",waves,2,10);
@@ -26,12 +27,27 @@ abstract class Dungeon implements Gameplay.ObjectiveHandler {
             Balance.range("riftLimit",riftLimit,1,40);
             Balance.range("reach",reach,1,5);
             Balance.range("timeLimit",timeLimit,1200,72000);
+            Balance.range("stagesPerGuard",stagesPerGuard,1,10);
+            Balance.range("siegeBase",siegeBase,1,maxAlive);
+            Balance.range("riftWake",riftWake,reach,24);
         }
     }
     static final Rules RULES = Balance.load("objectives",Rules.class);
     final Map<UUID,Revenant> enemies = new LinkedHashMap<>();
     final List<Marker> spawns = new ArrayList<>();
+    final List<Marker> reserves = new ArrayList<>();
     final List<Marker> objectives = new ArrayList<>();
+    private final Map<Marker,Landmark> scenery = new HashMap<>();
+
+    final void place(Marker marker, Landmark.Form form) {
+        var model = Landmark.place(node,marker,form);
+        if (model != null) scenery.put(marker,model);
+    }
+
+    final void display(Marker marker, int value) {
+        var model = scenery.get(marker);
+        if (model != null) model.state(value);
+    }
     RunContext node;
     private boolean ended;
     int time, kills;
@@ -62,7 +78,10 @@ abstract class Dungeon implements Gameplay.ObjectiveHandler {
             return;
         }
         for (var room : node.rooms()) for (var marker : room.markers()) {
-            if (marker.type() == MarkerType.ENEMY) spawns.add(marker);
+            if (marker.type() == MarkerType.ENEMY) {
+                if ("reserve".equals(marker.tag())) reserves.add(marker);
+                else spawns.add(marker);
+            }
             if (room.template().role() == Role.OBJECTIVE && marker.type() == MarkerType.OBJECTIVE)
                 objectives.add(marker);
         }
@@ -77,10 +96,25 @@ abstract class Dungeon implements Gameplay.ObjectiveHandler {
     abstract void update();
     boolean huntsPlayers(Revenant enemy) { return true; }
 
+    static int reinforcements(int stage, Difficulty difficulty, int players) {
+        return Math.max(0,stage-1)/RULES.stagesPerGuard + difficulty.ordinal() + players-1;
+    }
+
+    final int reinforcements() {
+        return reinforcements(node.stage(), node.difficulty(), node.partySize());
+    }
+
     final void spawnInitial() {
         for (var marker : spawns) if (!spawn(marker)) {
             fail("Не удалось разместить стража в " + marker.at());
             return;
+        }
+        // Keep the two-guard M1 fixture and never fail a room over an occupied optional pad.
+        if (node.rooms().size() <= 3) return;
+        int extra = reinforcements();
+        for (var marker : reserves) {
+            if (extra == 0 || enemies.size() >= RULES.maxAlive) break;
+            if (spawn(marker)) extra--;
         }
     }
 
@@ -123,9 +157,13 @@ abstract class Dungeon implements Gameplay.ObjectiveHandler {
     }
 
     final boolean nearby(UUID id, Marker marker) {
-        if (!active() || !node.members().contains(id) || !node.alive(id)) return false;
+        return active() && reachable(node,id,marker);
+    }
+
+    static boolean reachable(RunContext node, UUID id, Marker marker) {
+        if (!node.active() || !node.members().contains(id) || !node.alive(id)) return false;
         ServerPlayer p = node.player(id).orElse(null);
-        if (p == null || p.level() != node.level().orElse(null) || !p.isAlive()
+        if (p == null || p.isSpectator() || p.level() != node.level().orElse(null) || !p.isAlive()
                 || p.distanceToSqr(feet(marker)) > RULES.reach * RULES.reach) return false;
         return p.level().clip(new ClipContext(p.getEyePosition(),feet(marker).add(0,1,0),
                 ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,p)).getType() == HitResult.Type.MISS;
@@ -153,6 +191,8 @@ abstract class Dungeon implements Gameplay.ObjectiveHandler {
 
     @Override public void cleanup() {
         ended = true;
+        scenery.values().forEach(Entity::discard);
+        scenery.clear();
         enemies.values().forEach(Entity::discard);
         enemies.clear();
         node = null;

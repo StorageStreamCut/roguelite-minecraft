@@ -49,8 +49,8 @@ class MarketTest {
     @Test void firstBattlePaysForAnOffer() {
         var e = Balance.ECONOMY;
         assertTrue(2 * e.killCredit() >= e.axeCost());
-        assertThrows(IllegalArgumentException.class, () -> new Balance.Economy(2, 0, 4, 1, 2, 3, 1));
-        assertThrows(IllegalArgumentException.class, () -> new Balance.Economy(2, 50, 4, 2, 1, 3, 1));
-        assertThrows(IllegalArgumentException.class, () -> new Balance.Economy(2, 50, 4, 1, 2, 3, Float.NaN));
+        assertThrows(IllegalArgumentException.class, () -> new Balance.Economy(2, 0, 4, 1, 2, 3, 200, 1));
+        assertThrows(IllegalArgumentException.class, () -> new Balance.Economy(2, 50, 4, 2, 1, 3, 200, 1));
+        assertThrows(IllegalArgumentException.class, () -> new Balance.Economy(2, 50, 4, 1, 2, 3, 200, Float.NaN));
     }
 }

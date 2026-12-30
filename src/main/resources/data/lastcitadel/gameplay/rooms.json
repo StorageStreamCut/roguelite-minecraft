@@ -983,6 +983,42 @@
           "z": 6
         },
         "tag": "east"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 5,
+          "y": 1,
+          "z": 7
+        },
+        "tag": "reserve"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 13,
+          "y": 1,
+          "z": 11
+        },
+        "tag": "reserve"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 7,
+          "y": 1,
+          "z": 13
+        },
+        "tag": "reserve"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 11,
+          "y": 1,
+          "z": 5
+        },
+        "tag": "reserve"
       }
     ],
     "tags": [
@@ -1089,6 +1125,42 @@
           "z": 5
         },
         "tag": "east"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 6,
+          "y": 1,
+          "z": 6
+        },
+        "tag": "reserve"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 14,
+          "y": 1,
+          "z": 10
+        },
+        "tag": "reserve"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 8,
+          "y": 1,
+          "z": 12
+        },
+        "tag": "reserve"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 12,
+          "y": 1,
+          "z": 4
+        },
+        "tag": "reserve"
       }
     ],
     "tags": [
@@ -1195,6 +1267,42 @@
           "z": 5
         },
         "tag": "east"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 5,
+          "y": 1,
+          "z": 6
+        },
+        "tag": "reserve"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 13,
+          "y": 1,
+          "z": 10
+        },
+        "tag": "reserve"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 7,
+          "y": 1,
+          "z": 12
+        },
+        "tag": "reserve"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 11,
+          "y": 1,
+          "z": 4
+        },
+        "tag": "reserve"
       }
     ],
     "tags": [
@@ -1301,6 +1409,42 @@
           "z": 6
         },
         "tag": "east"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 5,
+          "y": 1,
+          "z": 7
+        },
+        "tag": "reserve"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 13,
+          "y": 1,
+          "z": 11
+        },
+        "tag": "reserve"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 7,
+          "y": 1,
+          "z": 13
+        },
+        "tag": "reserve"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 11,
+          "y": 1,
+          "z": 5
+        },
+        "tag": "reserve"
       }
     ],
     "tags": [

@@ -93,6 +93,7 @@ final class BattleFixture implements RunContext, RunContext.RevivalService, Auto
             case MINIBOSS -> Role.MINIBOSS;
             case FINAL_BOSS -> Role.FINAL_BOSS;
             case EVENT -> Role.EVENT;
+            case CHEST_BRONZE, CHEST_SILVER, CHEST_GOLD -> Role.CHEST;
             default -> Role.OBJECTIVE;
         };
         var template = Kingdom.manifest().rooms().stream().filter(r -> r.role()==role).findFirst().orElseThrow();

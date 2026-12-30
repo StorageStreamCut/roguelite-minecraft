@@ -74,6 +74,7 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
         return switch (node.type()) {
             case BATTLE -> heroes.track(node,Dungeon.select(node));
             case MERCHANT -> new Market();
+            case CHEST_BRONZE, CHEST_SILVER, CHEST_GOLD -> new Treasure();
             case EVENT -> new Story(heroes,Omens.select(node.seed()));
             case MINIBOSS -> heroes.track(node,new KnightFight());
             case FINAL_BOSS -> heroes.track(node,new KingFight());
@@ -84,11 +85,8 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
                         for (UUID member : run.members()) if (run.alive(member))
                             run.player(member).ifPresent(p -> p.heal(p.getMaxHealth() * Balance.ECONOMY.rest()));
                         run.complete();
-                    } else if (run.type().chest()) {
-                        // NodeCommerce resolves the shared credit and individual choices on NODE_CLEARED.
-                        if (run.active()) run.complete();
                     } else {
-                        run.fail("Сцена не входит в M1");
+                        run.fail("Неизвестный тип сцены");
                     }
                 }
                 public void tick() {}

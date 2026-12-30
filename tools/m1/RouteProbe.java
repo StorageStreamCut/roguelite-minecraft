@@ -269,6 +269,12 @@ public final class RouteProbe {
                 helper.assertTrue(stage.bound.size()==1 && helper.getLevel().getEntity(stage.bound.iterator().next())
                         instanceof Revenant r && r.kind()==Bestiary.Kind.KNIGHT,"No Black Guard");
                 defeat(stage.bound.iterator().next());
+            } else {
+                var chest = stage.rooms.stream().flatMap(r -> r.markers().stream())
+                        .filter(m -> m.type()==MarkerType.CHEST).findFirst().orElseThrow();
+                helper.assertTrue(view().run().wallet()==balance,"Early chest payment");
+                engine.interact(leader,view().run().runId(),view().run().current(),chest);
+                engine.interact(leader,view().run().runId(),view().run().current(),chest);
             }
             engine.tick();
             int amount = switch (kind) {

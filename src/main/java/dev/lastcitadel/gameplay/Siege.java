@@ -16,8 +16,12 @@ final class Siege extends Dungeon {
 
     @Override void begin() {
         altar = objectives.getFirst();
+        place(altar,Landmark.Form.SANCTUM);
+        display(altar,100);
         for (var room : node.rooms()) if (room.template().role() == Role.OBJECTIVE)
             for (var marker : room.markers()) if (marker.type() == MarkerType.ENEMY) gates.add(marker);
+        // Keep distant gates first, then fall back to the original ENEMY pad if players stand on a gate.
+        gates.sort(Comparator.comparingDouble((Marker m) -> feet(m).distanceToSqr(feet(altar))).reversed());
         if (gates.isEmpty()) { fail("Нет входов волн у алтаря"); return; }
         for (Marker spawn : spawns) if (!gates.contains(spawn) && !spawn(spawn)) {
             fail("Не удалось разместить охрану осады");
@@ -36,9 +40,13 @@ final class Siege extends Dungeon {
         }
         if (enemies.isEmpty()) {
             if (wave >= RULES.waves()) { success(); return; }
-            if (time < next) return;
+            int size = Math.min(gates.size(), RULES.siegeBase() + wave + reinforcements());
+            if (time < next) {
+                if (next-time <= 40) for (int i=0;i<size;i++) indicate(gate(i),ParticleTypes.FLAME);
+                return;
+            }
             int count = 0;
-            for (var marker : gates) if (spawn(marker)) count++;
+            for (int i=0; i<gates.size() && count<size; i++) if (spawn(gate(i))) count++;
             if (count == 0) {
                 if (++blocked >= 5) fail("Входы осады заблокированы");
                 next = time + 20;
@@ -70,9 +78,17 @@ final class Siege extends Dungeon {
             if (elapsed >= RULES.attackInterval()) {
                 windups.remove(entry.getKey());
                 hp = Math.max(0, hp - RULES.altarDamage());
+                display(altar,100 * hp / RULES.altarHealth());
+                mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND,true);
+                node.level().orElseThrow().playSound(null,net.minecraft.core.BlockPos.containing(at),
+                        net.minecraft.sounds.SoundEvents.ANVIL_LAND,net.minecraft.sounds.SoundSource.HOSTILE,.5f,.85f);
                 if (hp == 0) { fail("Алтарь уничтожен"); return; }
             }
         }
+    }
+
+    private Marker gate(int index) {
+        return gates.get(Math.floorMod(node.seed() + wave + index,gates.size()));
     }
 
     @Override public void onDeath(UUID entity, UUID killer) {
@@ -83,6 +99,7 @@ final class Siege extends Dungeon {
 
     @Override public ObjectiveSnapshot snapshot() {
         String title = !defending ? enemies.isEmpty() ? "Подойдите к алтарю" : "Зачистите путь к алтарю"
+                : next > time && wave < RULES.waves() ? "До волны " + (wave+1) + "/" + RULES.waves() + " · алтарь"
                 : "Осада · волна " + wave + "/" + RULES.waves() + " · алтарь";
         return new ObjectiveSnapshot(id("siege"),title,hp,RULES.altarHealth(),
                 next > time && wave < RULES.waves() ? next-time : left(),0,0);
