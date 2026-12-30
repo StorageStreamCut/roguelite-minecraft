@@ -2,6 +2,8 @@ package dev.lastcitadel.client;
 
 import java.util.List;
 import java.util.UUID;
+import net.minecraft.client.gui.ComponentPath;
+import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.client.gui.GuiGraphics;
@@ -29,6 +31,7 @@ abstract class CitadelScreen extends Screen {
     protected int ticks;
     private UUID waiting = NONE;
     private int sent;
+    private int pointerX = -1, pointerY = -1;
     ScreenNotice notice = ScreenNotice.CLEAR;
 
     CitadelScreen(View view) {
@@ -64,16 +67,20 @@ abstract class CitadelScreen extends Screen {
     final void refreshControls() {
         Object focus = getFocused() instanceof AbstractWidget button ? focusKey(button) : null;
         rebuildWidgets();
+        // Vanilla's initial Tab target is for a newly opened screen. A refresh must not
+        // silently arm it when the player was reading a different offer (or none).
+        clearFocus();
         if (focus == null) return;
         for (var item : children()) {
-            if (item instanceof AbstractWidget w && w.active && w.visible && focus.equals(focusKey(w))) {
+            if (item instanceof AbstractWidget w && focus.equals(focusKey(w))
+                    && w.nextFocusPath(new FocusNavigationEvent.InitialFocus()) != null) {
                 setFocused(w);
                 return;
             }
         }
-        // Never move Enter to an unrelated action when the original offer disappears.
-        clearFocus();
     }
+
+    @Override protected void repositionElements() { refreshControls(); }
 
     private void report(View next) {
         if (next.panel() != Panel.RESULT) notice = notice.receive(next.requestId(), next.result(), ticks);
@@ -109,9 +116,11 @@ abstract class CitadelScreen extends Screen {
         g.drawCenteredString(font, fit(font, line, span - 26), width / 2, y, color);
     }
 
+    protected boolean waitingForServer() { return !waiting.equals(NONE) && ticks - sent > 6; }
+
     protected boolean status(GuiGraphics g, int y, String hint) {
         String error = notice.visible(ticks);
-        if (!waiting.equals(NONE) && ticks - sent > 6) center(g, "Ждём ответ сервера…", y, GOLD);
+        if (waitingForServer()) center(g, "Ждём ответ сервера…", y, GOLD);
         else if (!error.isBlank()) center(g, error, y, RED);
         else {
             if (!hint.isBlank()) center(g, hint, y, MUTED);
@@ -129,15 +138,34 @@ abstract class CitadelScreen extends Screen {
         }
     }
 
+    @Override protected void changeFocus(ComponentPath path) {
+        super.changeFocus(path);
+        // Ignore mouse callbacks at the same scaled pixel after a keyboard selection.
+        var window = minecraft.getWindow();
+        pointerX = (int) (minecraft.mouseHandler.xpos() * width / window.getScreenWidth());
+        pointerY = (int) (minecraft.mouseHandler.ypos() * height / window.getScreenHeight());
+    }
+
     @Override public void mouseMoved(double x, double y) {
-        if (getFocused() != null && !getFocused().isMouseOver(x, y)) clearFocus();
+        if (getFocused() != null && ((int) x != pointerX || (int) y != pointerY)
+                && !getFocused().isMouseOver(x, y)) clearFocus();
+        pointerX = (int) x;
+        pointerY = (int) y;
         super.mouseMoved(x, y);
     }
 
+    @Override public boolean mouseClicked(double x, double y, int button) {
+        boolean handled = super.mouseClicked(x, y, button);
+        // A page button can replace the widgets during onPress. Don't retain that old button.
+        if (getFocused() != null && (!handled || !children().contains(getFocused()))) clearFocus();
+        return handled;
+    }
+
     @Override public void render(GuiGraphics g, int mx, int my, float delta) {
-        // A stationary pointer on another widget must not compete with keyboard focus.
-        boolean keyboard = getFocused() != null && minecraft.getLastInputType().isKeyboard();
-        super.render(g, keyboard ? -1 : mx, keyboard ? -1 : my, delta);
+        // InputType is global and can change between the Tab event and the next frame.
+        // The focused control owns the highlight until the pointer actually moves.
+        boolean suppress = getFocused() != null && !getFocused().isMouseOver(mx, my);
+        super.render(g, suppress ? -1 : mx, suppress ? -1 : my, delta);
     }
 
     @Override public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
