@@ -112,6 +112,76 @@ class CoopTest {
         assertEquals(2, h.starts.get(a));
     }
 
+    @ParameterizedTest @ValueSource(ints = {1, 2, 3, 4})
+    void wipeAfterPurchaseResetsTheSamePartyForANewVictory(int size) {
+        var group = h.users.subList(0, size);
+        h.start(size);
+        var party = h.v(a).party().partyId();
+        var source = UUID.randomUUID();
+        assertTrue(h.ctx(a).wallet().credit(source, 15));
+        h.progress(a);
+        h.open(a, Panel.SHOP);
+        assertEquals(Result.OK, h.act(a, Verb.BUY, NONE, id("test_offer"), 0));
+        var delayed = h.v(a).intent(Verb.BUY, NONE, id("test_offer"), 0);
+        h.progress(a);
+        var old = h.ctx(a);
+        assertTrue(h.game.upgrade(old, a, id("old_effect")));
+        assertEquals(id("test_item"), h.game.snapshot(old, a).weaponId());
+        assertEquals(10, old.wallet().balance());
+        var mob = UUID.randomUUID();
+        h.arenas.getLast().entities.add(mob);
+        for (var player : group.reversed()) assertTrue(h.engine.lethal(player));
+        assertFalse(old.complete());
+        h.engine.tick();
+
+        assertEquals(size, h.cleanups);
+        assertEquals(3, h.handlerCleanup);
+        assertTrue(h.spectators.isEmpty());
+        assertTrue(h.arenas.stream().allMatch(s -> s.closed && s.entities.isEmpty() && s.portals.isEmpty()));
+        for (var player : group) {
+            var view = h.v(player);
+            assertEquals(Panel.RESULT, view.panel());
+            assertEquals(Result.DEFEAT, view.result());
+            assertEquals(RunSnapshot.LOBBY, view.run());
+            assertEquals(party, view.party().partyId());
+            assertTrue(view.party().players().stream().allMatch(m -> m.life() == Life.ALIVE && !m.ready()
+                    && m.combat().equals(CombatSnapshot.EMPTY_COMBAT)));
+            assertTrue(h.inLobby.contains(player));
+            assertTrue(h.read(player).relics().isEmpty());
+            h.open(player, Panel.PARTY);
+        }
+        assertEquals(Result.NOT_READY, h.act(a, Verb.START, 0));
+        for (var player : group) assertEquals(Result.OK, h.act(player, Verb.READY, 1));
+        h.ok(a, Verb.START);
+        h.engine.tick();
+        var fresh = h.ctx(a);
+        assertNotEquals(old.runId(), fresh.runId());
+        assertEquals(0, fresh.wallet().balance());
+        assertEquals(1, fresh.stage());
+        assertEquals(Result.STALE, h.send(a, delayed));
+        assertFalse(old.wallet().credit(UUID.randomUUID(), 100));
+        assertFalse(old.revivals().lethal(a));
+        h.engine.death(old.runId(), old.nodeId(), mob, a);
+        assertTrue(fresh.active());
+        for (var player : group) {
+            assertEquals(2, h.starts.get(player));
+            assertEquals(new CombatSnapshot(20, 20, STARTER, 0, 0, List.of()), h.game.snapshot(fresh, player));
+        }
+        assertTrue(fresh.wallet().credit(source, 5));
+        h.progress(a);
+        assertEquals(Result.OK, h.act(a, Verb.BUY, NONE, id("test_offer"), 0));
+        h.progress(a);
+        assertTrue(h.ctx(a).complete());
+        h.engine.tick();
+        for (var player : group) {
+            assertEquals(Result.VICTORY, h.v(player).result());
+            assertEquals(1, h.read(player).relics().size());
+        }
+        assertEquals(2 * size, h.cleanups);
+        assertEquals(6, h.handlerCleanup);
+        assertEquals(0, h.restores);
+    }
+
     @Test void invitationCapacityAuthorityAndInvalidation() {
         h.group(List.of(a,b));
         h.arrive(c);
