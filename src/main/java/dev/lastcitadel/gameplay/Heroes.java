@@ -180,7 +180,7 @@ public final class Heroes implements ClassService, CombatService {
         if (previous != null) f.build.tempered.remove(Gear.of(previous));
         actor.getInventory().setItem(next.selected(), new ItemStack(next.weapon()));
         f.kit = next;
-        f.mark = null;
+        f.clearMark(actor.serverLevel(),actor.getUUID());
         next.sync(actor);
     }
 
@@ -217,6 +217,10 @@ public final class Heroes implements ClassService, CombatService {
 
     void kill(RunContext node, UUID entity, UUID killer) {
         if (!node.active() || !node.owns(entity) || !combat(node).kills.add(entity)) return;
+        for (var member : node.members()) {
+            var fighter = states.get(new Key(node.runId(), member));
+            if (fighter != null) fighter.lost(entity);
+        }
         var f = live(node, killer);
         if (f != null) f.skills = f.skills.accelerate((int)f.build.amount(Talent.MOMENTUM));
         if (f != null && f.hero == PRIEST)
@@ -240,7 +244,10 @@ public final class Heroes implements ClassService, CombatService {
     void leave(RunContext node) {
         var arena = encounters.remove(new Arena(node));
         if (arena != null) arena.fields.clear();
-        for (var member : node.members()) node.player(member).ifPresent(ServerPlayer::stopUsingItem);
+        for (var member : node.members()) {
+            node.player(member).ifPresent(ServerPlayer::stopUsingItem);
+            resetTargets(node,member);
+        }
         taunts.keySet().removeIf(m -> node.owns(m.getUUID()));
         stunned.keySet().removeIf(m -> node.owns(m.getUUID()));
     }
@@ -258,7 +265,13 @@ public final class Heroes implements ClassService, CombatService {
         });
     }
 
+    private void resetTargets(RunContext node, UUID player) {
+        var f = states.get(new Key(node.runId(),player));
+        if (f != null && f.hero == RANGER) node.level().ifPresent(level -> f.resetTargets(level, player));
+    }
+
     public void disconnected(RunContext node, UUID player) {
+        resetTargets(node,player);
         node.player(player).ifPresent(ServerPlayer::stopUsingItem);
         var arena = encounters.get(new Arena(node));
         if (arena != null) {
@@ -514,7 +527,10 @@ public final class Heroes implements ClassService, CombatService {
         }
         if (!primary || mob.getHealth() >= hp || !node.active()) return false;
         onHit(node, p, f, mob, false);
-        if (f.hit(mob.getUUID(), tick)) {
+        boolean overload = f.hit(mob.getUUID(), tick);
+        // Death can run inside hurt(), before hit() advances the series.
+        if (!mob.isAlive()) f.lost(mob.getUUID());
+        if (overload) {
             circle(p.serverLevel(), mob.position(), 2.5, ParticleTypes.ELECTRIC_SPARK);
             for (var other : around(node, mob.position(), 2.5))
                 strike(node, p, other, MAGE.value("blast"), false);
@@ -542,7 +558,10 @@ public final class Heroes implements ClassService, CombatService {
             if (f == null || !node.owns(mob.getUUID())) return;
             var swing = combat(node).swings.remove(p.getUUID());
             if (swing == null || !swing.target.equals(mob.getUUID()) || swing.tick != p.level().getGameTime()) return;
-            if (f.hero == RANGER && f.kit.weapon() == Armory.DAGGER.get()) f.hit(mob.getUUID(), swing.tick);
+            if (f.hero == RANGER && f.kit.weapon() == Armory.DAGGER.get()) {
+                f.hit(mob.getUUID(), swing.tick);
+                if (!mob.isAlive()) f.lost(mob.getUUID());
+            }
             onHit(node, p, f, mob, swing.critical);
             if (swing.full) WeaponEffects.melee(this, node, p, f, mob);
         });

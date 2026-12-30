@@ -27,6 +27,16 @@ final class EliteAura {
         }
     }
 
+    /** A stationary fletched arrow above the nameplate, separate from the three orbiting runes. */
+    static void order(VertexConsumer out, Matrix4f matrix) {
+        var ink = new Ink(out,matrix);
+        ink.stroke(0,3,0,-4,0xffdbffff);
+        for (int side : new int[]{-1,1}) {
+            ink.stroke(0,1,side*2,3,0xff8ddcff);
+            ink.stroke(0,-4,side*3,-1,0xffffda83);
+        }
+    }
+
     static void rune(VertexConsumer out, Matrix4f matrix, Affix affix) {
         var ink = new Ink(out, matrix);
         switch (affix) {

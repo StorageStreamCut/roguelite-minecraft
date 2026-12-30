@@ -42,10 +42,11 @@ final class WeaponEffects {
             }
             case CHAIN -> chain(service,node,p,mob,SETTINGS.chainHits(), Balance.SHOTS.get("light_chain").damage());
             case ORDER -> {
-                if (now < f.nextRelic) return;
-                if (mob.getUUID().equals(f.mark) && now < f.markUntil) {
+                if (now < f.nextRelic || !mob.isAlive()) return;
+                boolean trigger = mob.getUUID().equals(f.mark) && now < f.markUntil;
+                f.clearMark(p.serverLevel(),p.getUUID());
+                if (trigger) {
                     var pulse = SETTINGS.order();
-                    f.mark = null;
                     f.nextRelic = now + pulse.interval();
                     trail(p.serverLevel(), p.getEyePosition().add(0,1,0), mob.getEyePosition(), ParticleTypes.SOUL_FIRE_FLAME);
                     circle(p.serverLevel(), mob.position(), pulse.radius(), ParticleTypes.SOUL);
@@ -53,6 +54,7 @@ final class WeaponEffects {
                 } else {
                     f.mark = mob.getUUID();
                     f.markUntil = now + SETTINGS.markTicks();
+                    if (mob instanceof Revenant target) target.order(p.getUUID(),f.markUntil);
                     circle(p.serverLevel(), mob.getEyePosition(), .5, ParticleTypes.END_ROD);
                 }
             }

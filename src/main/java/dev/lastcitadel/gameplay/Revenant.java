@@ -1,6 +1,7 @@
 package dev.lastcitadel.gameplay;
 
 import dev.lastcitadel.api.RunContext;
+import java.util.UUID;
 import java.util.function.Supplier;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
@@ -30,6 +31,8 @@ public final class Revenant extends PathfinderMob {
     private static final EntityDataAccessor<Integer> FORM = SynchedEntityData.defineId(Revenant.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<CompoundTag> DISPLAY = SynchedEntityData.defineId(Revenant.class,EntityDataSerializers.COMPOUND_TAG);
     private Threat threat;
+    // At most one expiry for each of the four members of the owning arena.
+    private final CompoundTag orders = new CompoundTag();
     private RunContext arena;
     private Affix affix = Affix.NONE;
     Skirmish ai;
@@ -69,8 +72,24 @@ public final class Revenant extends PathfinderMob {
     public Threat threat() { return threat; }
     void warn(Threat next) {
         threat = next;
-        // Preserve the aura between attacks and when a client starts tracking mid-windup.
-        var display = next == null ? new CompoundTag() : next.encode();
+        publishDisplay();
+    }
+
+    void order(UUID player, long until) {
+        if (arena == null || !arena.members().contains(player)) return;
+        if (until == 0) orders.remove(player.toString());
+        else orders.putLong(player.toString(), until);
+        publishDisplay();
+    }
+
+    public boolean markedFor(UUID player, long tick) {
+        var display = entityData.get(DISPLAY);
+        return display.contains("orders") && display.getCompound("orders").getLong(player.toString()) > tick;
+    }
+
+    private void publishDisplay() {
+        var display = threat == null ? new CompoundTag() : threat.encode();
+        if (!orders.isEmpty()) display.put("orders", orders.copy());
         if (affix != Affix.NONE) display.putString("affix", affix.name());
         entityData.set(DISPLAY, display);
     }

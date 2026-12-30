@@ -1,6 +1,7 @@
 package dev.lastcitadel.gameplay;
 
 import java.util.UUID;
+import net.minecraft.server.level.ServerLevel;
 import static dev.lastcitadel.gameplay.Hero.*;
 
 /** Run-scoped mutable state, copied on death. No world or entity references. */
@@ -37,6 +38,31 @@ final class Fighter {
         copy.chain = chain;
         copy.expires = expires;
         return copy;
+    }
+
+    void clearMark(ServerLevel level, UUID owner) {
+        if (mark != null && level.getEntity(mark) instanceof Revenant target) target.order(owner, 0);
+        mark = null;
+        markUntil = 0;
+    }
+
+    void resetTargets(ServerLevel level, UUID owner) {
+        clearMark(level, owner);
+        prey = null;
+        chain = 0;
+        expires = 0;
+    }
+
+    void lost(UUID target) {
+        if (target.equals(mark)) {
+            mark = null;
+            markUntil = 0;
+        }
+        if (target.equals(prey)) {
+            prey = null;
+            chain = 0;
+            expires = 0;
+        }
     }
 
     float hunt(UUID target, long tick) {

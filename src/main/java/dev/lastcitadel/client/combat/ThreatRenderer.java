@@ -38,15 +38,22 @@ public final class ThreatRenderer {
                 continue;
             }
             if (!(entity instanceof Revenant mob) || !mob.isAlive()
-                    || (!mob.windingUp() && mob.affix() == Affix.NONE)
                     || mob.distanceToSqr(camera) > 48*48) continue;
+            boolean marked = mc.player != null && mob.markedFor(mc.player.getUUID(), tick);
+            if (!mob.windingUp() && mob.affix() == Affix.NONE && !marked) continue;
             if (out == null) out = buffers.getBuffer(type);
-            if (mob.affix() != Affix.NONE) {
+            if (mob.affix() != Affix.NONE || marked) {
                 var stack = event.getPoseStack();
                 var at = mob.getPosition(partial).subtract(camera);
                 stack.pushPose();
                 stack.translate(at.x, at.y, at.z);
                 EliteAura.draw(out, stack, event.getCamera().rotation(), mob.affix(), mob.tickCount + partial);
+                if (marked) {
+                    stack.translate(0, mob.getBbHeight() + .82, 0);
+                    stack.mulPose(event.getCamera().rotation());
+                    stack.scale(.058f, .058f, .058f);
+                    EliteAura.order(out,stack.last().pose());
+                }
                 stack.popPose();
             }
             if (!mob.windingUp()) continue;
