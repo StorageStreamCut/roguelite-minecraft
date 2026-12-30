@@ -19,17 +19,11 @@ final class TooltipBounds {
             var pos = anchor.positionTooltip(width, height, x, y, w, h);
             int left = bound(pos.x(), width, w);
             int top = bound(pos.y(), height, h);
-            if (close != null && left - MARGIN < close.right() && left + w + MARGIN > close.left()
-                    && top - MARGIN < close.bottom() && top + h + MARGIN > close.top()) {
-                // Both vanilla anchors can put a tall card's description over the only exit.
-                // Keep it near the anchor if it fits beside the button, otherwise above the cards.
-                if (left < close.left() && w + 2 * MARGIN <= close.left()) {
-                    left = close.left() - w - MARGIN;
-                } else if (left + w > close.right() && close.right() + w + 2 * MARGIN <= width) {
-                    left = close.right() + MARGIN;
-                } else {
-                    top = Math.max(MARGIN, cardTop - h - MARGIN);
-                }
+            if (close != null) {
+                // Reserve the entire footer, including the hint below the button. A keyboard
+                // anchor can land above the heading even without touching the button.
+                int lastTop = close.top() - h - MARGIN;
+                top = Math.max(MARGIN, Math.min(lastTop, Math.max(cardTop + MARGIN, top)));
             }
             return new Vector2i(left, top);
         };

@@ -1,14 +1,16 @@
 package dev.lastcitadel.client;
 
 import java.util.List;
+import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
-import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import org.lwjgl.glfw.GLFW;
 import static dev.lastcitadel.api.Contract.*;
 import static dev.lastcitadel.client.CitadelStyle.*;
 
@@ -16,15 +18,23 @@ import static dev.lastcitadel.client.CitadelStyle.*;
 final class ChoicesScreen extends CitadelScreen {
     private static final int PAGE = 5;
     private static final int OPTIONS_TOP = 53;
+    private static final int CARD_GAP = 5;
+    private static final int CARD_INSET = 6;
+    private static final int SHORT_CARD = 50;
+    private static final int LINE_HEIGHT = 10;
     private int page, pages;
     private AbstractButton close;
+    private CardLayout layout;
+    private boolean sharedDetails;
+    private int detailPage;
+    private ChoiceKey preview;
     ChoicesScreen(View view) { super(view); }
 
     private boolean readOnly() { return panel() == Panel.RELICS || panel() == Panel.ARMORY; }
     private boolean wallet() { return panel() == Panel.SHOP || panel() == Panel.EVENT; }
 
     @Override protected ClientTooltipPositioner tooltipPositioner(ClientTooltipPositioner anchor) {
-        if (panel() == Panel.REWARD && close != null)
+        if (close != null)
             return TooltipBounds.wrap(anchor, top + OPTIONS_TOP, close.getRectangle());
         return super.tooltipPositioner(anchor);
     }
@@ -33,14 +43,26 @@ final class ChoicesScreen extends CitadelScreen {
         var items = view.options();
         pages = Math.max(1, (items.size() + PAGE - 1) / PAGE);
         page = Math.min(page, pages - 1);
-        boolean cards = panel() == Panel.REWARD && items.size() <= 3;
+        boolean cards = panel() == Panel.REWARD && !items.isEmpty() && items.size() <= 3;
         int area = tall - 112;
         int x = left + 16, y = top + OPTIONS_TOP;
+        int w = cards ? (span - 27) / items.size() : span - 32;
+        sharedDetails = false;
+        if (cards) {
+            // Choose one baseline for the entire hand. Never move a hit area on hover.
+            int lines = 0;
+            for (var item : items) {
+                lines = Math.max(lines, font.split(Component.literal(item.description()), w - CARD_GAP - 2 * CARD_INSET).size());
+                if (font.width(item.name()) > w - CARD_GAP - 10) sharedDetails = true;
+            }
+            layout = CardLayout.choose(area - 3, lines);
+            if (lines > layout.capacity(area - 3)) sharedDetails = true;
+            if (sharedDetails) layout = CardLayout.COMPACT;
+        }
         for (int i = page * PAGE; i < Math.min(items.size(), (page + 1) * PAGE); i++) {
-            int w = cards ? (span - 27) / items.size() : span - 32;
             int h = cards ? area : area / PAGE;
             addRenderableWidget(new Item(x + (cards ? i * w : 0), y + (cards ? 0 : (i % PAGE) * h),
-                    cards ? w - 5 : w, h - 3, items.get(i), cards));
+                    cards ? w - CARD_GAP : w, sharedDetails ? SHORT_CARD : h - 3, items.get(i), cards));
         }
         if (pages > 1) {
             button(x, bottom - 50, 42, 19, "<", page > 0, false, "Назад", () -> { page--; rebuildWidgets(); });
@@ -86,38 +108,83 @@ final class ChoicesScreen extends CitadelScreen {
         }
     }
 
+    private int detailTop() { return top + OPTIONS_TOP + SHORT_CARD + 7; }
+    private int detailRows() {
+        return sharedDetails ? Math.max(1, (close.getY() - 5 - detailTop()) / LINE_HEIGHT) : 2;
+    }
+
+    private Item highlighted() {
+        for (var widget : children())
+            if (widget instanceof Item item && item.isHoveredOrFocused()) return item;
+        return null;
+    }
+
+    private boolean turnDetails(int direction) {
+        Item item = highlighted();
+        if (item == null || item.details.size() <= detailRows()) return false;
+        detailPage = Math.clamp(detailPage + direction, 0, (item.details.size() - 1) / detailRows());
+        return true;
+    }
+
+    @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
+        if (dy != 0 && turnDetails(dy > 0 ? -1 : 1)) return true;
+        return super.mouseScrolled(x, y, dx, dy);
+    }
+
+    @Override public boolean keyPressed(int key, int scan, int mods) {
+        if (key == GLFW.GLFW_KEY_PAGE_UP && turnDetails(-1)) return true;
+        if (key == GLFW.GLFW_KEY_PAGE_DOWN && turnDetails(1)) return true;
+        return super.keyPressed(key, scan, mods);
+    }
+
     @Override public void render(GuiGraphics g, int mx, int my, float delta) {
         super.render(g, mx, my, delta);
-        if (status(g, bottom - 21, "")) return;
-        for (var widget : children()) {
-            if (!(widget instanceof Item item) || !item.isHoveredOrFocused()) continue;
-            if (item.getTooltip() != null) return;
-            if (!item.footer.isEmpty()) {
-                int y = bottom - (item.footer.size() == 1 ? 21 : 26);
-                for (var line : item.footer) {
-                    g.drawCenteredString(font, line, width / 2, y, MUTED);
-                    y += 11;
-                }
-                return;
-            }
+        Item item = highlighted();
+        if (item == null || !item.focusKey().equals(preview)) {
+            preview = item == null ? null : item.focusKey();
+            detailPage = 0;
         }
-        String hint = panel() == Panel.REWARD ? "Выберите карточку  ·  Esc — назад" : "Наведите курсор для подробностей";
-        center(g, view.options().isEmpty() ? "Esc  ·  Назад" : hint, bottom - 21, MUTED);
+        String hint = panel() == Panel.REWARD ? "Выберите карточку  ·  Esc — назад" : "Подробности  ·  курсор или Tab";
+        if (item != null && !item.details.isEmpty()) {
+            int rows = detailRows(), total = Math.ceilDiv(item.details.size(), rows);
+            detailPage = Math.min(detailPage, total - 1);
+            int from = detailPage * rows;
+            int count = Math.min(rows, item.details.size() - from);
+            if (!sharedDetails && status(g, bottom - 21, "")) return;
+            int y = sharedDetails ? detailTop() : bottom - (count == 1 ? 21 : 26);
+            int cx = width / 2;
+            if (total > 1) {
+                String index = (detailPage + 1) + "/" + total;
+                if (sharedDetails) hint = "Описание  " + index + "  ·  колёсико или PgUp/PgDn";
+                else {
+                    cx -= 36;
+                    g.drawCenteredString(font, index, left + span - 49, bottom - 26, GOLD);
+                    g.drawCenteredString(font, "PgUp/PgDn", left + span - 49, bottom - 16, MUTED);
+                }
+            }
+            for (int i = 0; i < count; i++)
+                g.drawCenteredString(font, item.details.get(from + i), cx, y + i * LINE_HEIGHT, TEXT);
+            if (!sharedDetails) return;
+        } else if (sharedDetails) {
+            center(g, "Подробности  ·  курсор или Tab", detailTop() + 14, MUTED);
+        }
+        status(g, bottom - 21, view.options().isEmpty() ? "Esc  ·  Назад" : hint);
     }
 
     private final class Item extends AbstractButton implements KeyedControl {
-        @Override public Object focusKey() { return ChoiceKey.of(option); }
+        @Override public ChoiceKey focusKey() { return key; }
 
         final Option option;
+        final ChoiceKey key;
         final boolean card, textured, revive;
         final String price;
-        final List<FormattedCharSequence> cardLines, footer;
-        final Component details;
-        final CardLayout layout;
+        final List<FormattedCharSequence> cardLines, details;
+        final Component narration;
 
         Item(int x, int y, int width, int height, Option o, boolean card) {
             super(x, y, width, height, Component.literal(o.name()));
             option = o;
+            key = ChoiceKey.of(o);
             this.card = card;
             textured = o.icon().getPath().startsWith("textures/")
                     && minecraft.getResourceManager().getResource(o.icon()).isPresent();
@@ -129,18 +196,16 @@ final class ChoicesScreen extends CitadelScreen {
                     ? "Выбрано" : "Сейчас недоступно";
             String tip = o.name() + (price.isBlank() ? "" : " · " + price)
                     + (o.description().isBlank() ? "" : "\n" + o.description()) + (reason.isBlank() ? "" : "\n" + reason);
-            details = Component.literal(tip);
-            // Keep short details in the footer. A native tooltip is only needed for clipped text.
-            cardLines = card ? font.split(Component.literal(o.description()), width - 12) : List.of();
-            layout = CardLayout.choose(height, cardLines.size());
-            boolean described = card && cardLines.size() <= layout.capacity(height);
-            String summary = described || o.description().isBlank() ? reason
-                    : o.description() + (reason.isBlank() ? "" : "  ·  " + reason);
-            footer = summary.isBlank() ? List.of() : font.split(Component.literal(summary), span - 26);
+            narration = Component.literal(tip);
+            boolean inline = card && !sharedDetails;
+            cardLines = inline ? font.split(Component.literal(o.description()), width - 2 * CARD_INSET) : List.of();
             int suffix = font.width(selected() ? "Выбрано" : price);
-            if (font.width(o.name()) > (card ? width - 10 : width - 40 - suffix)
-                    || footer.size() > 2)
-                setTooltip(Tooltip.create(details));
+            boolean clipped = font.width(o.name()) > (card ? width - 10 : width - 40 - suffix);
+            String summary = clipped ? tip : inline || o.description().isBlank() ? reason
+                    : o.description() + (reason.isBlank() ? "" : "  ·  " + reason);
+            var lines = font.split(Component.literal(summary), span - 32);
+            details = summary.isBlank() ? List.of() : !sharedDetails && lines.size() > 2
+                    ? font.split(Component.literal(summary), span - 104) : lines;
         }
 
         private boolean selected() {
@@ -148,9 +213,14 @@ final class ChoicesScreen extends CitadelScreen {
         }
 
         @Override public void onPress() { if (active) choose(option); }
+        @Override public ComponentPath nextFocusPath(FocusNavigationEvent event) {
+            // Collection rows are readable with Tab but must never send a command.
+            if (readOnly() && visible && !isFocused()) return ComponentPath.leaf(this);
+            return super.nextFocusPath(event);
+        }
         @Override protected void updateWidgetNarration(NarrationElementOutput output) {
             defaultButtonNarrationText(output);
-            if (getTooltip() == null) output.add(NarratedElementType.HINT, details);
+            output.add(NarratedElementType.HINT, narration);
         }
 
         @Override protected void renderWidget(GuiGraphics g, int mx, int my, float delta) {
@@ -174,12 +244,8 @@ final class ChoicesScreen extends CitadelScreen {
             }
             if (card) {
                 g.drawCenteredString(font, fit(font, option.name(), width - 10), cx, y + layout.nameY(), color);
-                int limit = layout.capacity(height);
-                boolean clipped = cardLines.size() > limit;
-                int count = clipped ? limit - 1 : cardLines.size();
-                for (int i = 0; i < count; i++)
+                for (int i = 0; i < cardLines.size(); i++)
                     g.drawCenteredString(font, cardLines.get(i), cx, y + layout.textY() + layout.step() * i, MUTED);
-                if (clipped) g.drawCenteredString(font, "…", cx, y + layout.textY() + layout.step() * count, GOLD);
             } else {
                 String note = selected ? "Выбрано" : price;
                 int suffix = font.width(note);

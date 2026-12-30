@@ -35,6 +35,10 @@ class TooltipBoundsTest {
                                 for (int y : new int[]{card.top(), card.top() + 40, card.bottom() - 1}) {
                                     var p = positioner.positionTooltip(sw, sh, card.left() + 5, y, 170, h);
                                     assertTrue(p.x() >= 5 && p.x() + 175 <= sw && p.y() >= 5 && p.y() + h + 5 <= sh);
+                                    if (h + 10 <= close.top() - card.top()) {
+                                        assertTrue(p.y() - 5 >= card.top() && p.y() + h + 5 <= close.top(),
+                                                "Header or footer obscured at " + sw + "x" + sh);
+                                    }
                                     assertTrue(p.x() + 175 <= close.left() || p.x() - 5 >= close.right()
                                             || p.y() + h + 5 <= close.top() || p.y() - 5 >= close.bottom(),
                                             "Close button obscured at " + sw + "x" + sh);
