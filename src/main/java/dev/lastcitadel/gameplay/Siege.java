@@ -1,6 +1,8 @@
 package dev.lastcitadel.gameplay;
 
 import java.util.*;
+import java.util.function.Function;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.phys.Vec3;
@@ -15,6 +17,11 @@ final class Siege extends Dungeon {
     private final Map<UUID,Integer> strikes = new HashMap<>();
     private final List<Marker> gates = new ArrayList<>();
     private boolean defending;
+    private final Function<Revenant,ServerPlayer> taunt;
+    private final Set<UUID> diverted = new HashSet<>();
+
+    Siege() { this(enemy -> null); }
+    Siege(Function<Revenant,ServerPlayer> taunt) { this.taunt = taunt; }
 
     @Override void begin() {
         altar = objectives.getFirst();
@@ -61,8 +68,18 @@ final class Siege extends Dungeon {
         }
 
         var at = feet(altar);
-        for (var entry : enemies.entrySet()) {
-            var mob = entry.getValue();
+        for (var mob : List.copyOf(enemies.values())) {
+            if (!active()) return;
+            var id = mob.getUUID();
+            if (taunt.apply(mob) != null) {
+                if (diverted.add(id)) {
+                    cancelStrike(mob);
+                    mob.getNavigation().stop();
+                }
+                mob.ai.tick();
+                continue;
+            }
+            if (diverted.remove(id)) mob.ai.returnToAltar();
             var slow = mob.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
             boolean stunned = slow != null && slow.getAmplifier() >= 9;
             boolean distant = mob.distanceToSqr(at) > RULES.altarRadius() * RULES.altarRadius();
@@ -74,7 +91,7 @@ final class Siege extends Dungeon {
             }
             mob.getNavigation().stop();
             // The first strike always gives the full warning. Haste shortens only repeats.
-            int due = strikes.computeIfAbsent(entry.getKey(), id -> time + RULES.attackInterval() - 1);
+            int due = strikes.computeIfAbsent(id, ignored -> time + RULES.attackInterval() - 1);
             if (mob.affix()==Affix.REPULSE && !mob.windingUp() && due > time)
                 mob.warn(Threat.circles(List.of(at), RULES.altarRadius(), mob.level().getGameTime(), due-time));
             if ((due-time) % 8 == 0) Targeting.trail(node.level().orElseThrow(),mob.getEyePosition(),
@@ -82,7 +99,7 @@ final class Siege extends Dungeon {
             if (time >= due) {
                 int repeat = RULES.attackInterval();
                 if (mob.affix()==Affix.HASTE) repeat = (int)Math.round(repeat * Bestiary.DATA.haste());
-                strikes.put(entry.getKey(),time + repeat);
+                strikes.put(id,time + repeat);
                 if (mob.affix()==Affix.SIPHON) mob.heal(Bestiary.DATA.siphon());
                 if (mob.affix()==Affix.REPULSE) repel(mob,at);
                 hp = Math.max(0, hp - RULES.altarDamage());
@@ -115,6 +132,7 @@ final class Siege extends Dungeon {
     }
 
     @Override public void cleanup() {
+        diverted.clear();
         strikes.clear();
         super.cleanup();
     }
@@ -127,7 +145,10 @@ final class Siege extends Dungeon {
         var attacker = enemies.get(entity);
         boolean last = active() && enemies.size() == 1 && attacker != null;
         super.onDeath(entity,killer);
-        if (attacker != null && !enemies.containsKey(entity)) cancelStrike(attacker);
+        if (attacker != null && !enemies.containsKey(entity)) {
+            diverted.remove(entity);
+            cancelStrike(attacker);
+        }
         if (last && enemies.isEmpty()) next = time + RULES.waveDelay();
     }
 

@@ -319,15 +319,23 @@ public final class Heroes implements ClassService, CombatService {
             event.setNewAboutToBeSetTarget(null);
             return;
         }
-        Taunt taunt = taunts.get(enemy);
-        if (taunt == null) return;
-        if (tick >= taunt.until || !taunt.actor.isAlive() ||
-                current.apply(taunt.actor).filter(node -> node.active() && node.owns(enemy.getUUID())
-                        && node.alive(taunt.actor.getUUID())).isEmpty()) {
+        var actor = tauntTarget(enemy);
+        if (actor != null) event.setNewAboutToBeSetTarget(actor);
+    }
+
+    // Altar attackers and ordinary target selection must agree on exactly when Bastion ends.
+    ServerPlayer tauntTarget(Mob enemy) {
+        var taunt = taunts.get(enemy);
+        if (taunt == null) return null;
+        var actor = taunt.actor;
+        if (enemy.level().getGameTime() >= taunt.until || !actor.isAlive() || actor.isSpectator()
+                || actor.level() != enemy.level() || current.apply(actor).filter(node -> node.active()
+                && node.owns(enemy.getUUID()) && node.alive(actor.getUUID())
+                && node.player(actor.getUUID()).orElse(null) == actor).isEmpty()) {
             taunts.remove(enemy);
-            return;
+            return null;
         }
-        event.setNewAboutToBeSetTarget(taunt.actor);
+        return actor;
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

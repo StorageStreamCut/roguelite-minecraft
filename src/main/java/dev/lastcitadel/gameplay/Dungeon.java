@@ -54,15 +54,15 @@ abstract class Dungeon implements Gameplay.ObjectiveHandler {
     int time, kills;
     private int sequence;
 
-    static Dungeon select(RunContext node) {
-        return select(node.seed(),node.rooms().size());
+    static Dungeon select(long seed, int rooms) {
+        return select(seed, rooms, enemy -> null);
     }
 
-    static Dungeon select(long seed, int rooms) {
+    static Dungeon select(long seed, int rooms, java.util.function.Function<Revenant,ServerPlayer> taunt) {
         // M1 A plans always have 3 rooms. Full dungeons have 4–7.
         if (rooms <= 3) return new Clearance();
         return switch (new SplittableRandom(seed).nextInt(4)) {
-            case 1 -> new Siege();
+            case 1 -> new Siege(taunt);
             case 2 -> new Ritual();
             case 3 -> new Rifts();
             default -> new Clearance();

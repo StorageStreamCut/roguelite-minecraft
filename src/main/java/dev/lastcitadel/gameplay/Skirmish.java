@@ -38,6 +38,15 @@ final class Skirmish {
         return slow != null && slow.getAmplifier() >= 9;
     }
 
+    void returnToAltar() {
+        // Never reuse a player attack footprint or its wind-up for the altar strike.
+        if (mob.windingUp()) mob.warn(null);
+        remaining = charge = recovery = 0;
+        lane = null;
+        mob.getNavigation().stop();
+        mob.setTarget(null);
+    }
+
     boolean recovering() { return recovery > 0; }
 
     boolean blocks(ServerPlayer player) {
