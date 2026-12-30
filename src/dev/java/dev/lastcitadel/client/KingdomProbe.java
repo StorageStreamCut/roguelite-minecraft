@@ -28,6 +28,7 @@ import static dev.lastcitadel.api.Contract.*;
 public final class KingdomProbe {
     private static final String MODE = System.getProperty("lastcitadel.probe", "");
     private static final boolean RETRY = MODE.equals("retry");
+    private static final boolean CAMPAIGN = MODE.equals("campaign");
     private static final int GROUP = switch (MODE) {
         case "rejoin" -> 2;
         case "rescue" -> 3;
@@ -46,6 +47,7 @@ public final class KingdomProbe {
     private final CoopProbe coop;
     private final RejoinProbe rejoin;
     private final RescueProbe rescue;
+    private final CampaignProbe campaign;
     private Step step = Step.HOME;
     private UUID party, run, defeatedRun;
     private final Set<Integer> phases = new LinkedHashSet<>();
@@ -64,6 +66,7 @@ public final class KingdomProbe {
         coop = GROUP == 1 ? null : new CoopProbe(GROUP, input);
         rejoin = MODE.equals("rejoin") ? new RejoinProbe(mc, input) : null;
         rescue = MODE.equals("rescue") ? new RescueProbe(mc, input) : null;
+        campaign = CAMPAIGN ? new CampaignProbe(mc, input, this::shot) : null;
     }
 
     // At low frame rates several ticks can run before one frame. Do not click a new
@@ -75,7 +78,7 @@ public final class KingdomProbe {
     }
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
-        if (!MODE.equals("kingdom") && !MODE.equals("collection") && !RETRY && GROUP == 1) return;
+        if (!MODE.equals("kingdom") && !MODE.equals("collection") && !RETRY && !CAMPAIGN && GROUP == 1) return;
         var mc = Minecraft.getInstance();
         if (probe != null && probe.rejoin != null && probe.rejoin.reconnecting()) return;
         if (mc.getCurrentServer() == null || !"127.0.0.1:25641".equals(mc.getCurrentServer().ip)) return;
@@ -83,7 +86,7 @@ public final class KingdomProbe {
         if (probe.done || mc.player == null || mc.level == null || mc.gameMode == null) return;
         var view = ClientBridge.current().orElse(null);
         if (mc.player.isDeadOrDying()) probe.finish(false, "vanilla death", view);
-        else if (++probe.ticks > (GROUP == 1 && !RETRY ? 3600 : 9600)) probe.finish(false, "timeout", view);
+        else if (++probe.ticks > (CAMPAIGN ? 18000 : GROUP == 1 && !RETRY ? 3600 : 9600)) probe.finish(false, "timeout", view);
         else if (view != null) {
             if (view.run().phase() == Phase.ACTIVE_NODE && probe.arriving != view.run().current()) {
                 probe.arriving = view.run().current();
@@ -175,6 +178,25 @@ public final class KingdomProbe {
             }
             case START -> { if (v.panel() != Panel.PORTAL || !input.click("Начать")) return; }
             case BATTLE -> {
+                if (campaign != null) {
+                    if (run == null) {
+                        if (r.phase() != Phase.ACTIVE_NODE || r.current() != 0 || r.wallet() != 0
+                                || !me.combat().weaponId().equals(id("sword_shield")) || !freshWarrior(me)) return;
+                        run = r.runId();
+                    }
+                    var current = v;
+                    try {
+                        if (!campaign.advance(v, me, ticks, () -> fight(current, me))) return;
+                    } catch (IllegalStateException trouble) {
+                        finish(false, trouble.getMessage(), v);
+                        return;
+                    }
+                    if (!phases.equals(Set.of(1, 2, 3))) { finish(false, "missed king phase", v); return; }
+                    coins = campaign.beforePurchase();
+                    price = campaign.cost();
+                    go(Step.RESULT, v);
+                    return;
+                }
                 if (!active(r, 0, "clearance") || r.wallet() != 0 || r.objective().goal() <= 0
                         || !me.combat().weaponId().equals(id("sword_shield"))
                         || !BuiltInRegistries.ITEM.getKey(p.getOffhandItem().getItem()).equals(id("citadel_shield")) || p.getInventory().countItem(Items.DIAMOND) != 0) return;
@@ -381,7 +403,7 @@ public final class KingdomProbe {
 
     private void fight(View v, Member me) {
         int phase = v.run().objective().bossPhase();
-        if (phase > 0 && phases.add(phase)) {
+        if (phase > 0 && (!CAMPAIGN || v.run().objective().id().equals(id("king"))) && phases.add(phase)) {
             phaseAt = ticks;
             log(v);
         }

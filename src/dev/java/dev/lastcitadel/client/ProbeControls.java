@@ -5,12 +5,14 @@ import dev.lastcitadel.api.Contract.Result;
 import java.util.ArrayDeque;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Display.TextDisplay;
 import net.minecraft.world.entity.Entity;
@@ -18,6 +20,7 @@ import net.minecraft.world.entity.Interaction;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import static dev.lastcitadel.api.Contract.id;
 
 /** Client-side input for the opt-in loopback probe. Uses only loaded blocks, visible labels and widgets. */
 final class ProbeControls {
@@ -69,11 +72,31 @@ final class ProbeControls {
                 .filter(d -> d.textRenderState() != null && d.textRenderState().text().getString().equals("[" + label + "]"))
                 .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
         if (name == null) return false;
-        var hit = mc.level.getEntitiesOfClass(Interaction.class, name.getBoundingBox().inflate(.4, 2, .4)).stream()
+        return interact(hit(name));
+    }
+
+    private Interaction hit(TextDisplay name) {
+        return mc.level.getEntitiesOfClass(Interaction.class, name.getBoundingBox().inflate(.4, 2, .4)).stream()
                 .min(Comparator.comparingDouble(name::distanceToSqr)).orElse(null);
+    }
+
+    Interaction objective(Set<UUID> activated, boolean central) {
+        var goals = mc.level.getEntitiesOfClass(TextDisplay.class, mc.player.getBoundingBox().inflate(48)).stream()
+                .filter(d -> d.textRenderState() != null && d.textRenderState().text().getString().equals("[Цель]"))
+                .map(this::hit).filter(t -> t != null && !activated.contains(t.getUUID())).toList();
+        return goals.stream().min(Comparator.comparingDouble(t -> central
+                ? goals.stream().mapToDouble(t::distanceToSqr).sum() : mc.player.distanceToSqr(t))).orElse(null);
+    }
+
+    boolean interact(Interaction hit) {
         if (hit == null || !approach(hit, 2.4)) return false;
-        mc.gameMode.interact(p, hit, InteractionHand.MAIN_HAND);
+        mc.gameMode.interact(mc.player, hit, InteractionHand.MAIN_HAND);
         return true;
+    }
+
+    boolean enemyNearby() {
+        return !mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(10),
+                m -> m.isAlive() && BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).equals(id("revenant"))).isEmpty();
     }
 
     void melee(Mob target) {
