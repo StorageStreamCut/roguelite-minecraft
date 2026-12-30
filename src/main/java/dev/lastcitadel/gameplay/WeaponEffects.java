@@ -30,7 +30,7 @@ final class WeaponEffects {
             case HOLY -> {
                 if (now < f.nextHeal) return;
                 node.members().stream().filter(node::alive).map(node::player).flatMap(Optional::stream)
-                        .filter(a -> a.level() == p.level() && a.isAlive() && a.distanceToSqr(p) <= 36
+                        .filter(a -> a.level() == p.level() && a.isAlive() && !a.isSpectator() && a.distanceToSqr(p) <= 36
                                 && a.getHealth() < a.getMaxHealth())
                         .min(Comparator.comparingDouble((ServerPlayer a) -> a.getHealth() / a.getMaxHealth())
                                 .thenComparing(ServerPlayer::getUUID))

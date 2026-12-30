@@ -65,7 +65,7 @@ final class Targeting {
     static void heal(RunContext run, Vec3 point, double radius, float amount) {
         for (UUID id : run.members()) {
             if (!run.active() || !run.alive(id)) continue;
-            run.player(id).filter(p -> p.isAlive() && p.level() == run.level().orElse(null)
+            run.player(id).filter(p -> p.isAlive() && !p.isSpectator() && p.level() == run.level().orElse(null)
                     && p.distanceToSqr(point) <= radius * radius).ifPresent(p -> restoreHealth(p, amount));
         }
     }

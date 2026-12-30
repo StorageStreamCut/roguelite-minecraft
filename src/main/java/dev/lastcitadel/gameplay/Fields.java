@@ -12,7 +12,19 @@ import static dev.lastcitadel.gameplay.Hero.*;
 
 /** Bounded, tick-driven effects. Never keep a capability after handler cleanup. */
 final class Fields {
-    private record Zone(UUID owner, Kind type, Vec3 center, float radius, long start, int duration, SpellMark mark) {}
+    // The effect can be created before or after this tick's update, including from another zone.
+    // Apply each time window once, starting at the first available tick. Never catch up in bursts.
+    private static final class Pulses {
+        private long last = -1;
+        boolean due(long age, int period) {
+            if (age < 0 || age / period <= last) return false;
+            last = age / period;
+            return true;
+        }
+    }
+
+    private record Zone(UUID owner, Kind type, Vec3 center, float radius, long start, int duration,
+                        SpellMark mark, Pulses pulses) {}
     private long lastTick = Long.MIN_VALUE;
     private final List<Zone> zones = new ArrayList<>();
 
@@ -32,7 +44,7 @@ final class Fields {
         };
         long start = owner.level().getGameTime();
         var mark = SpellMark.place(node, type, center, radius, start, duration);
-        zones.add(new Zone(owner.getUUID(), type, center, radius, start, duration, mark));
+        zones.add(new Zone(owner.getUUID(), type, center, radius, start, duration, mark, new Pulses()));
     }
 
     private void removeIf(Predicate<Zone> match) {
@@ -111,23 +123,20 @@ final class Fields {
                 } else if (age % 3 == 0) {
                     trail(level, z.center.add(0, 5 * (1 - (double)age / z.duration), 0), z.center, ParticleTypes.LAVA);
                 }
-            } else if (age >= z.duration) removeIf(zone -> zone == z);
-            else if (z.type == Kind.FIRE) {
-                if (age % 20 == 0)
-                    for (var mob : around(node, z.center, z.radius))
-                        service.strike(node,p,mob,service.amount(node, z.owner, Talent.WILDFIRE),false);
-            } else if (z.type == Kind.RIFT) {
-                var pulse = Gear.SETTINGS.rift();
-                if (age % Gear.SETTINGS.riftPeriod() == 0)
-                    for (var mob : around(node, z.center, z.radius))
-                        service.strike(node, p, mob, pulse.power(), false);
-            } else {
-                if (age % 20 == 0) {
+            } else if (age >= z.duration) {
+                removeIf(zone -> zone == z);
+            } else if (z.pulses.due(age,z.type.period())) {
+                if (z.type == Kind.SANCTUARY) {
                     heal(node, z.center, z.radius, PRIEST.value("pulse"));
                     float power = service.amount(node, z.owner, Talent.CONSECRATION);
                     if (power > 0) for (var mob : around(node, z.center, z.radius))
                         if (mob.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD))
                             service.strike(node,p,mob,power,false);
+                } else {
+                    float power = z.type == Kind.RIFT ? Gear.SETTINGS.rift().power()
+                            : service.amount(node,z.owner,Talent.WILDFIRE);
+                    if (power > 0) for (var mob : around(node,z.center,z.radius))
+                        service.strike(node,p,mob,power,false);
                 }
             }
         }

@@ -13,7 +13,17 @@ import static dev.lastcitadel.api.Contract.MOD_ID;
 
 /** Visual companion of a server field. Never a source of damage, healing or timing decisions. */
 public final class SpellMark extends Entity {
-    public enum Kind { METEOR, SANCTUARY, RIFT, FIRE }
+    public enum Kind {
+        METEOR, SANCTUARY, RIFT, FIRE;
+
+        int period() {
+            return switch (this) {
+                case SANCTUARY, FIRE -> 20;
+                case RIFT -> Gear.SETTINGS.riftPeriod();
+                case METEOR -> throw new IllegalStateException("A meteor has a single impact");
+            };
+        }
+    }
 
     static final DeferredRegister<EntityType<?>> TYPES = DeferredRegister.create(Registries.ENTITY_TYPE, MOD_ID);
     public static final Supplier<EntityType<SpellMark>> TYPE = TYPES.register("spell_mark", () ->
@@ -43,6 +53,13 @@ public final class SpellMark extends Entity {
     public float radius() { return entityData.get(RADIUS); }
     public float progress(long tick, float partial) {
         return Math.clamp(((tick - entityData.get(START)) + partial) / entityData.get(DURATION), 0f, 1f);
+    }
+
+    public float pulse(long tick, float partial) {
+        if (kind() == Kind.METEOR) return 0;
+        int period = kind().period();
+        long age = Math.max(0, tick - entityData.get(START));
+        return ((age % period) + partial) / period;
     }
 
     static SpellMark place(RunContext node, Kind kind, Vec3 point, float radius, long start, int duration) {

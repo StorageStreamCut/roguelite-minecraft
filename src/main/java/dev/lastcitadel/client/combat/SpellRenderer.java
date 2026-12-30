@@ -21,6 +21,11 @@ public final class SpellRenderer {
     }
 
     static void draw(VertexConsumer out, Matrix4f pose, Vec3 relative, SpellMark.Kind kind, float radius, float progress) {
+        draw(out,pose,relative,kind,radius,progress,0);
+    }
+
+    static void draw(VertexConsumer out, Matrix4f pose, Vec3 relative, SpellMark.Kind kind,
+                     float radius, float progress, float pulse) {
         if (radius <= 0 || progress >= 1) return;
         int color = switch (kind) {
             case SANCTUARY -> 0xed49fada;
@@ -34,6 +39,13 @@ public final class SpellRenderer {
             g.ring(radius * (1-progress), .12, 1);
         } else {
             g.ring(radius * .91, .05, 1-progress);
+            // Short outward ripple on each pulse. Reserve the center for enemy warnings.
+            if (pulse > 0 && pulse < .55f) {
+                double advance = pulse/.55;
+                int alpha = (int)(160*(1-advance));
+                new Ground(out,pose,relative,(alpha << 24) | (color & 0x00ffffff))
+                        .ring(radius*(.42+.45*advance),.065,1);
+            }
         }
         // Repeat the motif so it reads from either side or under a crowd.
         for (int i=0; i<4; i++) {

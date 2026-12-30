@@ -43,7 +43,7 @@ public final class ThreatRenderer {
             if (entity instanceof SpellMark mark && mark.isAlive() && mark.distanceToSqr(camera) <= 48*48) {
                 if (out == null) out = buffers.getBuffer(type);
                 SpellRenderer.draw(out, event.getPoseStack().last().pose(), mark.position().subtract(camera),
-                        mark.kind(), mark.radius(), mark.progress(tick, partial));
+                        mark.kind(), mark.radius(), mark.progress(tick, partial),mark.pulse(tick,partial));
                 continue;
             }
             if (!(entity instanceof Revenant mob) || !mob.isAlive()
