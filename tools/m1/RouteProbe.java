@@ -226,6 +226,9 @@ public final class RouteProbe {
             var ally = new ArrayList<>(players.keySet()).getLast();
             if (event==Omens.FEAST) players.get(leader).setHealth(4);
             action(Verb.OPEN,Panel.EVENT.ordinal());
+            request(ally,Verb.OPEN,NONE,EMPTY,Panel.EVENT.ordinal());
+            helper.assertTrue(view().panel()==Panel.EVENT && views.get(ally).panel()==Panel.EVENT,
+                    "Both players must see the decision " + event);
             var choice = view().options().stream().filter(o -> !o.id().equals(event.decline)).findFirst().orElseThrow();
             helper.assertTrue(choice.enabled() && choice.price()==(event==Omens.FORGE?Omens.RULES.forgePrice():0),
                     "Server choice " + event);
@@ -235,22 +238,29 @@ public final class RouteProbe {
             }
             var intent = view().intent(Verb.EVENT,NONE,choice.id(),0);
             helper.assertTrue(engine.request(leader,intent)==Result.OK,"Rejected choice "+event);
+            helper.assertTrue(view().panel()==Panel.NONE && view().options().isEmpty(),
+                    "Decision left a stale menu " + event);
+            var pending = views.get(ally);
+            helper.assertTrue(event.group() ? pending.panel()==Panel.NONE && pending.options().isEmpty()
+                    : pending.panel()==Panel.EVENT && pending.options().stream().anyMatch(o -> o.id().equals(event.decline)),
+                    "Wrong menu for ally after decision " + event);
             helper.assertTrue(engine.request(leader,intent)!=Result.OK,"Replay "+event);
             coins-=choice.price();
             helper.assertTrue(view().run().wallet()==coins,"Incorrect charge "+event);
             if (!event.group()) {
                 if (event==Omens.FORGE) {
-                    request(ally,Verb.OPEN,NONE,EMPTY,Panel.EVENT.ordinal());
                     var other = views.get(ally).options().stream().filter(o->o.price()>0).findFirst().orElseThrow();
                     helper.assertTrue(!other.enabled() && engine.request(ally,views.get(ally).intent(Verb.EVENT,NONE,
                             other.id(),0))==Result.NO_FUNDS,"Overspending");
                 }
                 request(ally,Verb.EVENT,NONE,event.decline,0);
             } else {
-                action(Verb.CLOSE,0);
+                helper.assertTrue(view().panel()==Panel.NONE && views.get(ally).panel()==Panel.NONE,
+                        "Replay reopened the menu " + event);
                 engine.tick();
                 helper.assertTrue(stage.bound.size()==(event==Omens.TRIAL?Omens.RULES.trialSize():1),"Wave size");
                 action(Verb.ABILITY,1);
+                request(ally,Verb.ABILITY,NONE,EMPTY,1);
                 List.copyOf(stage.bound).forEach(this::defeat);
                 coins+= event==Omens.TRIAL ? Omens.RULES.trialCoins() : Omens.RULES.mimicCoins();
             }
