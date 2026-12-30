@@ -50,6 +50,8 @@ neoForge {
                 }
                 def (width, height) = size.split('x')
                 programArguments.addAll '--width', width, '--height', height
+                if (providers.gradleProperty('probeBorderless').getOrElse('false').toBoolean())
+                    systemProperty 'lastcitadel.probeViewport', size
             }
             if (providers.gradleProperty('joinLocal').isPresent()) {
                 programArguments.addAll '--quickPlayMultiplayer', '127.0.0.1:25641'

@@ -87,11 +87,12 @@ public final class KingdomProbe {
         if (mc.player.isDeadOrDying()) probe.finish(false, "vanilla death", view);
         else if (++probe.ticks > (CAMPAIGN ? 18000 : GROUP == 1 && !RETRY ? 3600 : 9600)) probe.finish(false, "timeout", view);
         else if (view != null) {
-            if (view.run().phase() == Phase.ACTIVE_NODE && probe.arriving != view.run().current()) {
+            boolean inRoom = TerrainWait.inRoom(view.run().phase());
+            if (inRoom && probe.arriving != view.run().current()) {
                 probe.arriving = view.run().current();
                 probe.arrivalTick = probe.ticks;
             }
-            if (view.run().phase() == Phase.ACTIVE_NODE && mc.screen == null
+            if (inRoom && mc.screen == null
                     && probe.rendered.add(view.run().current())) {
                 var at = mc.player.blockPosition();
                 if (!mc.level.isLoaded(at) || !mc.levelRenderer.isSectionCompiled(at)) {
@@ -191,6 +192,7 @@ public final class KingdomProbe {
                         return;
                     }
                     if (!phases.equals(Set.of(1, 2, 3))) { finish(false, "missed king phase", v); return; }
+                    if (rendered.size() != 9) { finish(false, "missed arena " + rendered, v); return; }
                     coins = campaign.beforePurchase();
                     price = campaign.cost();
                     go(Step.RESULT, v);
