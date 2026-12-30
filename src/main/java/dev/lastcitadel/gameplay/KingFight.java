@@ -70,7 +70,7 @@ final class KingFight implements Gameplay.EncounterHandler {
         king.healthFloor = king.getMaxHealth() * (phase==1 ? SETTINGS.guardPhase : phase==2 ? SETTINGS.cursePhase : 0);
         windup = recovery = combo = 0;
         zones.clear();
-        king.windup(false);
+        king.warn(null);
         king.getNavigation().stop();
         if (phase == 2) summonAt = time;
         var level = run.level().orElseThrow();
@@ -94,7 +94,7 @@ final class KingFight implements Gameplay.EncounterHandler {
         if (slow != null && slow.getAmplifier() >= 9) {
             king.getNavigation().stop();
             if (windup > 0) {
-                king.windup(false);
+                king.warn(null);
                 windup = combo = 0;
                 zones.clear();
             }
@@ -103,7 +103,6 @@ final class KingFight implements Gameplay.EncounterHandler {
         if (recovery > 0) { recovery--; return; }
         if (windup > 0) {
             if (--windup == 0) impact();
-            else if (windup % 4 == 0) telegraph();
             return;
         }
         var targets = players();
@@ -125,7 +124,6 @@ final class KingFight implements Gameplay.EncounterHandler {
         king.setYRot(yaw);
         king.setYHeadRot(yaw);
         king.setYBodyRot(yaw);
-        king.windup(true);
         if (phase==3) {
             zones.add(p.position());
             for (var target : targets) {
@@ -138,7 +136,9 @@ final class KingFight implements Gameplay.EncounterHandler {
         } else windup = combo==0 ? SWORD.windup() : SETTINGS.followup;
         run.level().orElseThrow().playSound(null,king.blockPosition(),phase==3 ?
                 SoundEvents.EVOKER_PREPARE_ATTACK : SoundEvents.IRON_GOLEM_ATTACK,SoundSource.HOSTILE,.85f,.85f);
-        telegraph();
+        long now = king.level().getGameTime();
+        king.warn(phase == 3 ? Threat.circles(zones, SETTINGS.curseRadius, now, windup)
+                : Threat.sweep(origin, direction, SWORD.range(), SETTINGS.sweepCos, now, windup));
     }
 
     private List<ServerPlayer> players() {
@@ -163,22 +163,9 @@ final class KingFight implements Gameplay.EncounterHandler {
         summonAt = time + 20;
     }
 
-    private void telegraph() {
-        var level = run.level().orElseThrow();
-        if (phase==3) {
-            for (var point : zones) circle(level,point,SETTINGS.curseRadius,ParticleTypes.WITCH);
-            return;
-        }
-        float arc = (float)Math.acos(SETTINGS.sweepCos);
-        for (int i=-8; i<=8; i++) {
-            var edge = origin.add(direction.yRot(i*arc/8).scale(SWORD.range()));
-            level.sendParticles(ParticleTypes.FLAME,edge.x,edge.y+.2,edge.z,1,0,0,0,0);
-            if (Math.abs(i)==8) trail(level,origin.add(0,.15,0),edge.add(0,.15,0),ParticleTypes.FLAME);
-        }
-    }
-
     private void impact() {
-        king.windup(false);
+        var area = king.threat();
+        king.warn(null);
         king.swing(InteractionHand.MAIN_HAND,true);
         var level = run.level().orElseThrow();
         level.playSound(null,king.blockPosition(),phase==3 ? SoundEvents.GENERIC_EXPLODE.value() :
@@ -186,11 +173,7 @@ final class KingFight implements Gameplay.EncounterHandler {
         for (var at : zones) level.sendParticles(ParticleTypes.DRAGON_BREATH,at.x,at.y+.6,at.z,48,1,.4,1,.025);
         for (var p : players()) {
             if (!run.active()) return;
-            Vec3 delta = p.position().subtract(origin);
-            boolean hit = phase==3 ? zones.stream().anyMatch(pt -> p.distanceToSqr(pt)<=SETTINGS.curseRadius*SETTINGS.curseRadius)
-                    : delta.lengthSqr() <= SWORD.range()*SWORD.range()
-                    && (delta.lengthSqr()<.2 || delta.multiply(1,0,1).normalize().dot(direction) >= SETTINGS.sweepCos);
-            if (hit && king.hasLineOfSight(p)) {
+            if (area.contains(p.position()) && king.hasLineOfSight(p)) {
                 float base = phase==3 ? SETTINGS.curseDamage : SWORD.damage();
                 p.hurt(king.damageSources().mobAttack(king),(float)(base*(1+DATA.difficultyDamage()*run.difficulty().ordinal())));
             }
@@ -213,10 +196,11 @@ final class KingFight implements Gameplay.EncounterHandler {
     public ObjectiveSnapshot snapshot() {
         if (king == null) return ObjectiveSnapshot.IDLE;
         String cue = switch (phase) {
-            case 1 -> "Клинок";
+            case 1 -> "Клинок · " + (combo + 1) + "/" + SETTINGS.combo;
             case 2 -> "Стража";
             default -> "Проклятие";
         };
+        if (windup > 0) cue += phase == 3 ? " · из круга" : " · за спину";
         return new ObjectiveSnapshot(id("king"),Kind.KING.title+" · "+cue,0,0,windup,
                 king.getHealth()/king.getMaxHealth(),phase);
     }

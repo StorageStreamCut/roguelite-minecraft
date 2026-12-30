@@ -40,7 +40,7 @@ public final class Bestiary {
     record Rules(Map<Kind,Stats> units, List<Affix> elitePool, double eliteChance, double eliteHealth,
                  double haste, float siphon, double repulse, double stageHealth, double allyHealth,
                  double difficultyHealth, double difficultyDamage, float heal, int healRange, int healInterval,
-                 int retreat, int aggro, float blockFraction, double chargeSpeed, float vulnerability) {
+                 int retreat, int aggro, float blockFraction, double chargeSpeed, double chargeRadius, float vulnerability) {
         Rules {
             units = Map.copyOf(units);
             elitePool = List.copyOf(elitePool);
@@ -63,6 +63,7 @@ public final class Bestiary {
             range("aggro",aggro,units.get(Kind.ARCHER).range,40);
             range("blockFraction",blockFraction,.1,1);
             range("chargeSpeed",chargeSpeed,.3,.85);
+            range("chargeRadius",chargeRadius,.5,2.5);
             range("vulnerability",vulnerability,1,1.6);
         }
     }

@@ -23,6 +23,7 @@ final class Skirmish {
     private int clock, healAt, recovery, remaining, charge;
     private boolean slam;
     private Vec3 origin, aim;
+    private Threat lane;
     private final Set<UUID> clipped = new HashSet<>();
 
     Skirmish(Revenant mob, RunContext node) {
@@ -66,7 +67,6 @@ final class Skirmish {
         if (charge > 0) { charge(); return; }
         if (remaining > 0) {
             if (--remaining == 0) release();
-            else if (remaining % 5 == 0) warn();
             return;
         }
         if (mob.kind() == PLAGUE && clock >= healAt) mend();
@@ -96,14 +96,22 @@ final class Skirmish {
         origin = mob.position();
         aim = target.position();
         remaining = stats.windup();
-        mob.windup(true);
+        long now = level.getGameTime();
+        if (mob.kind() == KNIGHT && !slam) {
+            lane = Threat.charge(origin, aim, DATA.chargeRadius(), now, remaining);
+            mob.warn(lane);
+        } else {
+            mob.warn(Threat.circles(List.of(center()), stats.radius(), now, remaining));
+        }
         var sound = switch (mob.kind()) {
             case ARCHER -> SoundEvents.CROSSBOW_LOADING_START.value();
             case MAGUS -> SoundEvents.EVOKER_PREPARE_ATTACK;
+            case KNIGHT -> slam ? SoundEvents.ANVIL_LAND : SoundEvents.RAVAGER_ROAR;
+            case EXECUTOR -> SoundEvents.AXE_SCRAPE;
             default -> SoundEvents.IRON_GOLEM_ATTACK;
         };
         level.playSound(null,mob.blockPosition(),sound,SoundSource.HOSTILE,.65f,.7f);
-        warn();
+        if (mob.kind() == ARCHER) trail(level, mob.getEyePosition(), aim.add(0,1,0), ParticleTypes.CRIT);
     }
 
     private void face(Vec3 position) {
@@ -149,16 +157,9 @@ final class Skirmish {
         };
     }
 
-    private void warn() {
-        if (mob.kind() == ARCHER)
-            trail(level, mob.getEyePosition(), aim.add(0,1,0), ParticleTypes.CRIT);
-        else if (mob.kind() == KNIGHT && !slam)
-            trail(level,origin.add(0,.15,0),aim.add(0,.15,0),ParticleTypes.FLAME);
-        else circle(level,center(),stats.radius(),mob.kind() == MAGUS ? ParticleTypes.WITCH : ParticleTypes.FLAME);
-    }
-
     private void release() {
-        mob.windup(false);
+        var area = mob.threat();
+        mob.warn(null);
         mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND,true);
         if (mob.kind() == KNIGHT && !slam) {
             charge = Math.max(1,(int)Math.ceil(origin.distanceTo(aim) / DATA.chargeSpeed()));
@@ -167,28 +168,34 @@ final class Skirmish {
             return;
         }
         var center = center();
-        level.sendParticles(ParticleTypes.SWEEP_ATTACK,center.x,center.y+1,center.z,2,.4,.2,.4,.01);
+        if (mob.kind() == MAGUS || mob.kind() == KNIGHT || mob.kind() == EXECUTOR) {
+            circle(level, center, stats.radius(), mob.kind() == MAGUS ? ParticleTypes.WITCH : ParticleTypes.CRIT);
+            level.playSound(null, mob.blockPosition(), mob.kind() == MAGUS ? SoundEvents.EVOKER_CAST_SPELL
+                    : SoundEvents.IRON_GOLEM_ATTACK, SoundSource.HOSTILE, .75f, .8f);
+        } else if (mob.kind() != ARCHER)
+            level.sendParticles(ParticleTypes.SWEEP_ATTACK,center.x,center.y+1,center.z,2,.4,.2,.4,.01);
         if (mob.kind() == ARCHER) {
             trail(level,mob.getEyePosition(),aim.add(0,1,0),ParticleTypes.ENCHANTED_HIT);
             level.playSound(null,mob.blockPosition(),SoundEvents.ARROW_SHOOT,SoundSource.HOSTILE,.85f,.85f);
         }
         for (var player : players()) {
             if (!node.active()) return;
-            if (player.distanceToSqr(center) <= stats.radius() * stats.radius()
-                    && mob.distanceToSqr(player) <= Math.pow(Math.max(stats.range(),stats.radius())+.5,2))
-                hit(player);
+            if (area.contains(player.position())) hit(player);
         }
         rest();
     }
 
     private void charge() {
         Vec3 dir = aim.subtract(origin).multiply(1,0,1).normalize();
-        Vec3 step = dir.scale(Math.min(DATA.chargeSpeed(),mob.position().distanceTo(aim)));
-        if (!floor(mob.position().add(step))) { rest(); return; }
+        Vec3 before = mob.position();
+        double left = Math.max(0,aim.subtract(before).dot(dir));
+        Vec3 step = dir.scale(Math.min(DATA.chargeSpeed(),left));
+        if (!lane.contains(before) || !floor(before.add(step))) { rest(); return; }
         mob.move(MoverType.SELF,step);
         for (var p : players()) {
             if (!node.active()) return;
-            if (mob.distanceToSqr(p) <= 1.65 && clipped.add(p.getUUID())) hit(p);
+            if (lane.contains(p.position()) && Threat.touches(before, mob.position(), p.position(), lane.radius())
+                    && clipped.add(p.getUUID())) hit(p);
         }
         if (--charge <= 0 || mob.position().distanceToSqr(aim) < .1) rest();
     }
@@ -202,7 +209,8 @@ final class Skirmish {
     }
 
     private void rest() {
-        mob.windup(false);
+        if (mob.windingUp()) mob.warn(null);
+        lane = null;
         remaining = charge = 0;
         recovery = (int)Math.round(stats.recovery() * (mob.affix() == Affix.HASTE ? DATA.haste() : 1));
         if (mob.kind() == KNIGHT) slam = !slam;

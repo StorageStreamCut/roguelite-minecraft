@@ -39,7 +39,8 @@ final class KnightFight implements Gameplay.EncounterHandler {
 
     public ObjectiveSnapshot snapshot() {
         if (knight == null) return ObjectiveSnapshot.IDLE;
-        String suffix = knight.ai.recovering() ? " · уязвим" : knight.windingUp() ? " · уклонитесь" : "";
+        String suffix = knight.ai.recovering() ? " · уязвим" : !knight.windingUp() ? ""
+                : knight.threat().shape() == Threat.Shape.CHARGE ? " · рывок в линию" : " · удар по кругу";
         return new ObjectiveSnapshot(id("black_guard"),Bestiary.Kind.KNIGHT.title + suffix,
                 0,0,Math.max(0,Dungeon.RULES.timeLimit()-time),knight.getHealth()/knight.getMaxHealth(),1);
     }

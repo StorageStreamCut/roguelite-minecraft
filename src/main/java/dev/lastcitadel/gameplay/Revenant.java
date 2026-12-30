@@ -6,6 +6,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.*;
@@ -27,7 +28,8 @@ public final class Revenant extends PathfinderMob {
             EntityType.Builder.<Revenant>of(Revenant::new, MobCategory.MISC).sized(.65f,1.95f)
                     .clientTrackingRange(9).noSummon().noSave().build(MOD_ID + ":revenant"));
     private static final EntityDataAccessor<Integer> FORM = SynchedEntityData.defineId(Revenant.class,EntityDataSerializers.INT);
-    private static final EntityDataAccessor<Boolean> READY = SynchedEntityData.defineId(Revenant.class,EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<CompoundTag> ATTACK = SynchedEntityData.defineId(Revenant.class,EntityDataSerializers.COMPOUND_TAG);
+    private Threat threat;
     private RunContext arena;
     private Affix affix = Affix.NONE;
     Skirmish ai;
@@ -45,7 +47,7 @@ public final class Revenant extends PathfinderMob {
     @Override protected void defineSynchedData(SynchedEntityData.Builder data) {
         super.defineSynchedData(data);
         data.define(FORM,0);
-        data.define(READY,false);
+        data.define(ATTACK,new CompoundTag());
     }
 
     @Override protected EntityDimensions getDefaultDimensions(Pose pose) {
@@ -55,11 +57,16 @@ public final class Revenant extends PathfinderMob {
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
         if (key==FORM) refreshDimensions();
+        if (key==ATTACK && level().isClientSide()) threat = Threat.decode(entityData.get(ATTACK));
     }
 
     public Kind kind() { return Kind.values()[entityData.get(FORM)]; }
-    public boolean windingUp() { return entityData.get(READY); }
-    void windup(boolean ready) { entityData.set(READY,ready); }
+    public boolean windingUp() { return threat != null; }
+    public Threat threat() { return threat; }
+    void warn(Threat next) {
+        threat = next;
+        entityData.set(ATTACK, next == null ? new CompoundTag() : next.encode());
+    }
     Affix affix() { return affix; }
 
     static Revenant spawn(RunContext node, Vec3 point, Kind kind, Affix affix) {
