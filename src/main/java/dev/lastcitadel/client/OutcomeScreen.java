@@ -55,6 +55,9 @@ final class OutcomeScreen extends CitadelScreen {
         if (victory && !view.message().isBlank()) {
             center(g, "Реликвия в коллекции", mid + 14, MUTED);
             center(g, view.message(), mid + 29, MINT);
+        } else if (view.result() == Result.DISCONNECTED) {
+            center(g, "Время возвращения истекло", mid + 14, MUTED);
+            center(g, "Награда за этот забег недоступна", mid + 29, TEXT);
         } else center(g, "Отряд вернулся в цитадель", mid + 17, MUTED);
         status(g, bottom - 21, "Новый забег начнётся с нуля");
     }

@@ -307,8 +307,10 @@ final class Journey {
         for (Seat s : party.seats.values()) {
             if (s.started) safe(() -> game.combat().cleanup(id, s.id));
             if (s.online) safe(() -> host.lobby(s.id));
-            s.outcome = result;
-            s.summary = summary;
+            // The victory loop skips expired seats. Do not promise its unlock to a late spectator.
+            boolean missedVictory = s.expired && result == Result.VICTORY;
+            s.outcome = missedVictory ? Result.DISCONNECTED : result;
+            s.summary = missedVictory ? "" : summary;
             s.finish();
         }
         if (arena != null) safe(arena::release);

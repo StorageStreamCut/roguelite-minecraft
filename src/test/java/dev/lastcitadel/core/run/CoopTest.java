@@ -434,6 +434,48 @@ class CoopTest {
         assertTrue(h.arenas.stream().allMatch(s -> s.closed));
     }
 
+    @ParameterizedTest @ValueSource(booleans = {false, true})
+    void personalResultMatchesUnlockOnEitherSideOfReconnectDeadline(boolean expired) {
+        h.start(2);
+        h.progress(a);
+        h.progress(a);
+        assertEquals(NodeType.FINAL_BOSS, h.ctx(a).type());
+        var run = h.ctx(a).runId();
+        h.engine.disconnect(b);
+        h.tick(h.rules.reconnectTimeout() - (expired ? 0 : 1));
+        h.login(b);
+        assertEquals(run, h.v(b).run().runId());
+        assertEquals(expired, h.spectators.contains(b));
+        assertEquals(!expired, h.engine.current(b).isPresent());
+        assertEquals(1, h.starts.get(b));
+        assertTrue(h.ctx(a).complete());
+        h.engine.tick();
+
+        assertEquals(Result.VICTORY, h.v(a).result());
+        assertFalse(h.v(a).message().isBlank());
+        assertEquals(1, h.read(a).relics().size());
+        assertEquals(Panel.RESULT, h.v(b).panel());
+        assertEquals(expired, h.read(b).relics().isEmpty());
+        if (expired) {
+            assertTrue(h.v(b).message().isBlank(), "A spectator must not see an unlock missing from their profile");
+            assertEquals(Result.DISCONNECTED, h.v(b).result());
+        } else {
+            assertEquals(h.v(a).message(), h.v(b).message());
+            assertEquals(Result.VICTORY, h.v(b).result());
+            assertEquals(h.read(a).relics(), h.read(b).relics());
+        }
+        assertTrue(h.spectators.isEmpty());
+        assertTrue(h.inLobby.containsAll(List.of(a, b)));
+        assertEquals(Result.OK, h.act(a, Verb.READY, 1));
+        assertEquals(Result.OK, h.act(b, Verb.READY, 1));
+        h.ok(a, Verb.START);
+        h.engine.tick();
+        assertNotEquals(run, h.ctx(b).runId());
+        assertEquals(h.ctx(a).runId(), h.ctx(b).runId());
+        assertEquals(2, h.starts.get(b));
+        assertEquals(0, h.v(b).run().wallet());
+    }
+
     @Test void twoRunsNeverShareMembershipMoneyOrEntities() {
         h.start(2);
         h.group(List.of(c,h.d));
