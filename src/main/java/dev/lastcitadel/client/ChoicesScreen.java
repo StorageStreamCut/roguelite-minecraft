@@ -76,7 +76,7 @@ final class ChoicesScreen extends CitadelScreen {
     }
 
     private final class Item extends AbstractButton implements KeyedControl {
-        @Override public Object focusKey() { return option.id(); }
+        @Override public Object focusKey() { return ChoiceKey.of(option); }
 
         final Option option;
         final boolean card, textured, revive;
