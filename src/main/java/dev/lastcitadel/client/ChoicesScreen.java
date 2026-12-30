@@ -23,7 +23,7 @@ final class ChoicesScreen extends CitadelScreen {
     private static final int SHORT_CARD = 50;
     private static final int LINE_HEIGHT = 10;
     private int page, pages;
-    private AbstractButton close;
+    private AbstractButton previous, nextPage, close;
     private CardLayout layout;
     private boolean sharedDetails;
     private int detailPage;
@@ -73,12 +73,14 @@ final class ChoicesScreen extends CitadelScreen {
             addRenderableWidget(new Item(x + (cards ? i * w : 0), y + (cards ? 0 : (i % PAGE) * h),
                     cards ? w - CARD_GAP : w, sharedDetails ? SHORT_CARD : h - 3, items.get(i), cards));
         }
+        previous = nextPage = null;
         if (pages > 1) {
-            button(x, bottom - 50, 42, 19, "<", page > 0, false, "Назад", () -> { page--; rebuildWidgets(); });
-            button(left + span - 58, bottom - 50, 42, 19, ">", page + 1 < pages, false, "Далее",
-                    () -> { page++; rebuildWidgets(); });
+            previous = button(x, bottom - 50, 42, 19, "<", page > 0, false, "",
+                    () -> { page--; refreshControls(); });
+            nextPage = button(left + span - 58, bottom - 50, 42, 19, ">", page + 1 < pages, false, "",
+                    () -> { page++; refreshControls(); });
         }
-        close = button(width / 2 - 60, bottom - 50, 120, 19, "Закрыть", true, false, "Esc", this::onClose);
+        close = button(width / 2 - 60, bottom - 50, 120, 19, "Закрыть", true, false, "", this::onClose);
     }
 
     private void choose(Option option) {
@@ -122,17 +124,33 @@ final class ChoicesScreen extends CitadelScreen {
         return sharedDetails ? Math.max(1, (close.getY() - 5 - detailTop()) / LINE_HEIGHT) : 2;
     }
 
-    private Item highlighted() {
+    private String footerHint() {
+        if (close.isHoveredOrFocused() || view.options().isEmpty()) return "Esc  ·  Назад";
+        if (previous != null && previous.isHoveredOrFocused()) return "Предыдущая страница";
+        if (nextPage != null && nextPage.isHoveredOrFocused()) return "Следующая страница";
+        return panel() == Panel.REWARD ? "Выберите карточку  ·  Esc — назад" : "Подробности  ·  курсор или Tab";
+    }
+
+    private Item highlighted(double x, double y) {
+        if (getFocused() != null) return getFocused() instanceof Item item ? item : null;
+        // Moving down to read or scroll the description must not dismiss it or arm a button.
+        boolean reading = sharedDetails && preview != null && x >= left + 16 && x < left + span - 16
+                && y >= detailTop() - 7 && y < close.getY();
         for (var widget : children())
-            if (widget instanceof Item item && item.isHoveredOrFocused()) return item;
+            if (widget instanceof Item item && (reading ? item.key.equals(preview) : item.isHovered())) return item;
         return null;
     }
 
     private boolean turnDetails(int direction) {
-        Item item = highlighted();
-        if (item == null || item.details.size() <= detailRows()) return false;
-        detailPage = Math.clamp(detailPage + direction, 0, (item.details.size() - 1) / detailRows());
-        return true;
+        if (preview == null) return false;
+        int rows = detailRows();
+        for (var widget : children()) {
+            if (widget instanceof Item item && item.key.equals(preview) && item.details.size() > rows) {
+                detailPage = Math.clamp(detailPage + direction, 0, (item.details.size() - 1) / rows);
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
@@ -148,13 +166,15 @@ final class ChoicesScreen extends CitadelScreen {
 
     @Override public void render(GuiGraphics g, int mx, int my, float delta) {
         super.render(g, mx, my, delta);
-        Item item = highlighted();
+        Item item = highlighted(mx, my);
         if (item == null || !item.focusKey().equals(preview)) {
             preview = item == null ? null : item.focusKey();
             detailPage = 0;
         }
-        String hint = panel() == Panel.REWARD ? "Выберите карточку  ·  Esc — назад" : "Подробности  ·  курсор или Tab";
+        String hint = footerHint();
         if (item != null && !item.details.isEmpty()) {
+            if (sharedDetails && !item.isHoveredOrFocused())
+                g.renderOutline(item.getX(), item.getY(), item.getWidth(), item.getHeight(), GOLD);
             int rows = detailRows(), total = Math.ceilDiv(item.details.size(), rows);
             detailPage = Math.min(detailPage, total - 1);
             int from = detailPage * rows;
@@ -177,7 +197,7 @@ final class ChoicesScreen extends CitadelScreen {
         } else if (sharedDetails) {
             center(g, "Подробности  ·  курсор или Tab", detailTop() + 14, MUTED);
         }
-        status(g, bottom - 21, view.options().isEmpty() ? "Esc  ·  Назад" : hint);
+        status(g, bottom - 21, hint);
     }
 
     private final class Item extends AbstractButton implements KeyedControl {
@@ -234,9 +254,8 @@ final class ChoicesScreen extends CitadelScreen {
 
         @Override public void onPress() { if (active) choose(option); }
         @Override public ComponentPath nextFocusPath(FocusNavigationEvent event) {
-            // Collection rows are readable with Tab but must never send a command.
-            if (readOnly() && visible && !isFocused()) return ComponentPath.leaf(this);
-            return super.nextFocusPath(event);
+            // Tab exposes the price shortfall or disabled reason. Activation still requires active.
+            return visible && !isFocused() ? ComponentPath.leaf(this) : null;
         }
         @Override protected void updateWidgetNarration(NarrationElementOutput output) {
             defaultButtonNarrationText(output);
