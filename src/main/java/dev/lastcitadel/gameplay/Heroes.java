@@ -39,6 +39,10 @@ public final class Heroes implements ClassService, CombatService {
         final Set<UUID> kills = new HashSet<>();
     }
 
+    // Programmatic hits use playerAttack for attribution too. They must never claim a pending
+    // vanilla swing, consume Hardened or apply a weapon's direct-hit multiplier twice.
+    private final Set<net.minecraft.world.damagesource.DamageSource> scriptedHits =
+            Collections.newSetFromMap(new IdentityHashMap<>());
     private final Map<Key,ServerPlayer> actors = new HashMap<>();
     private final Map<Key,Fighter> states = new HashMap<>();
     private final Map<Key,Copy> pending = new HashMap<>();
@@ -521,9 +525,12 @@ public final class Heroes implements ClassService, CombatService {
         int previous = mob.invulnerableTime;
         // A server-rate-limited shot must not be swallowed by a previous shot's vanilla hurt window.
         mob.invulnerableTime = 0;
+        var source = p.damageSources().playerAttack(p);
+        scriptedHits.add(source);
         try {
-            mob.hurt(p.damageSources().playerAttack(p), damage * (primary ? f.hunt(mob.getUUID(), tick) : 1));
+            mob.hurt(source, damage * (primary ? f.hunt(mob.getUUID(), tick) : 1));
         } finally {
+            scriptedHits.remove(source);
             mob.invulnerableTime = Math.max(previous, mob.invulnerableTime);
         }
         if (!primary || mob.getHealth() >= hp || !node.active()) return false;
@@ -552,6 +559,7 @@ public final class Heroes implements ClassService, CombatService {
     }
 
     @SubscribeEvent public void confirmed(LivingDamageEvent.Post event) {
+        if (scriptedHits.contains(event.getSource())) return;
         if (!(event.getSource().getDirectEntity() instanceof ServerPlayer p)
                 || !(event.getEntity() instanceof Mob mob) || event.getNewDamage() <= 0) return;
         current.apply(p).ifPresent(node -> {
@@ -624,16 +632,17 @@ public final class Heroes implements ClassService, CombatService {
                 if (f != null && run.owns(event.getEntity().getUUID())) {
                     var target = event.getEntity();
                     var arena = encounters.get(new Arena(run));
-                    var swing = arena == null ? null : arena.swings.get(actor.getUUID());
+                    boolean direct = !scriptedHits.contains(event.getSource());
+                    var swing = !direct || arena == null ? null : arena.swings.get(actor.getUUID());
                     float base = event.getNewDamage();
                     if (swing != null && swing.tick==actor.level().getGameTime() && swing.target.equals(target.getUUID())) {
                         base = f.build.weapon(Gear.of(f.kit.weapon()),base);
                         if (f.hero == RANGER && f.kit.weapon() == Armory.DAGGER.get())
                             base *= f.hunt(target.getUUID(), swing.tick);
                     }
-                    event.setNewDamage(f.build.outgoing(f.skills.outgoing(base),
+                    event.setNewDamage(f.build.outgoing(direct ? f.skills.outgoing(base) : base,
                             target.getHealth() < target.getMaxHealth() / 2));
-                    f.skills = f.skills.hit();
+                    if (direct) f.skills = f.skills.hit();
                 }
             });
         }

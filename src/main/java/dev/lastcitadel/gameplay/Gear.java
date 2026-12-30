@@ -7,6 +7,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import static dev.lastcitadel.api.Contract.*;
 import static dev.lastcitadel.gameplay.Hero.*;
+import static dev.lastcitadel.gameplay.Balance.number;
+import static dev.lastcitadel.gameplay.Balance.seconds;
 
 /** One table drives shop, class constraints, reward previews and server equip. */
 enum Gear {
@@ -49,13 +51,40 @@ enum Gear {
         return Arrays.stream(values()).filter(g -> g.tier == Tier.RARE && g.hero.key.equals(hero)).toList();
     }
 
+    // Build these after enum initialization, when both balance tables are available.
+    Display card() {
+        var shot = Balance.SHOTS.get(display.id().getPath());
+        String stats = shot == null ? "" : "Урон " + number(shot.damage()) + ", дальность " + shot.range()
+                + " бл., интервал " + seconds(shot.interval()) + ". ";
+        String effect = switch (this) {
+            case GREATSWORD -> "При полном замахе до " + SETTINGS.cleave.targets + " дополнительных целей перед вами получают по "
+                    + number(SETTINGS.cleave.power) + " урона";
+            case CROWN -> "Полный замах выпускает волну на " + number(SETTINGS.crown.power)
+                    + " урона по другим врагам. КД " + seconds(SETTINGS.crown.interval);
+            case ORDER -> "Повторное попадание за " + seconds(SETTINGS.markTicks) + " вызывает призрачный выстрел на "
+                    + number(SETTINGS.order.power) + " урона. КД " + seconds(SETTINGS.order.interval);
+            case RIFT -> "Разлом действует " + seconds(SETTINGS.riftTicks) + ", наносит по " + number(SETTINGS.rift.power)
+                    + " урона каждые " + seconds(SETTINGS.riftPeriod) + ". КД " + seconds(SETTINGS.rift.interval);
+            case SEAL -> "Исцеляет на " + number(SETTINGS.redemption.power) + " HP в радиусе " + SETTINGS.redemption.radius
+                    + " бл. КД " + seconds(SETTINGS.redemption.interval);
+            case FIRE -> "Вспышка наносит соседним врагам " + number(SETTINGS.fireSplash) + " урона";
+            case FROST -> "Замедляет цель на " + seconds(SETTINGS.chillTicks);
+            case HOLY -> "Возвращает " + number(SETTINGS.sceptreHeal) + " HP самому раненому рядом. КД "
+                    + seconds(SETTINGS.sceptreTicks);
+            case CHAIN -> "Луч поражает до " + SETTINGS.chainHits + " целей. Дальность скачка " + SETTINGS.chainRange + " бл";
+            case BOW -> "Удерживайте клавишу использования для стрельбы";
+            default -> display.description();
+        };
+        return new Display(display.id(),display.name(),stats+effect+".",display.icon());
+    }
+
     OfferDef offer() {
         int cost = this == AXE ? Balance.ECONOMY.axeCost() : SETTINGS.prices.get(display.id().getPath());
-        return new OfferDef(display, hero.key, cost, display.id(), Balance.ECONOMY.offerTicks());
+        return new OfferDef(card(), hero.key, cost, display.id(), Balance.ECONOMY.offerTicks());
     }
 
     RewardDef reward() {
-        return new RewardDef(display, hero.key, Kind.WEAPON, tier,
+        return new RewardDef(card(), hero.key, Kind.WEAPON, tier,
                 tier == Tier.UNIQUE ? SETTINGS.uniqueWeight : SETTINGS.weaponWeight);
     }
 

@@ -60,7 +60,7 @@ final class Bargains {
                 String price = contract ? " Входящий урон до конца забега +"+percent(RULES.curse())+"." : "";
                 var key = id(event.accept.getPath()+"_"+slot+"_"+reward.display.id().getPath());
                 var choice = event.option(key,contract ? "Подписать контракт" : "Обменять оружие",
-                        action+" редкое оружие «"+reward.display.name()+"». "+reward.display.description()+"."+price,0);
+                        action+" редкое оружие «"+reward.display.name()+"». "+reward.card().description()+price,0);
                 list.add(new Deal(choice,() -> {
                     var next = slot==0 ? new Loadout(reward.item(),f.kit.secondary(),f.kit.shield(),0)
                             : new Loadout(f.kit.primary(),reward.item(),f.kit.shield(),1);

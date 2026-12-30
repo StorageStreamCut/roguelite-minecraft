@@ -29,7 +29,7 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
     }
 
     public List<WeaponDef> weapons() {
-        return Arrays.stream(Gear.values()).map(g -> new WeaponDef(g.display, g.hero.key)).toList();
+        return Arrays.stream(Gear.values()).map(g -> new WeaponDef(g.card(), g.hero.key)).toList();
     }
 
     public List<OfferDef> offers(RunContext node, UUID player) {
