@@ -113,6 +113,7 @@ final class ChoicesScreen extends CitadelScreen {
         final String price;
         final List<FormattedCharSequence> cardLines, footer;
         final Component details;
+        final CardLayout layout;
 
         Item(int x, int y, int width, int height, Option o, boolean card) {
             super(x, y, width, height, Component.literal(o.name()));
@@ -131,16 +132,16 @@ final class ChoicesScreen extends CitadelScreen {
             details = Component.literal(tip);
             // Keep short details in the footer. A native tooltip is only needed for clipped text.
             cardLines = card ? font.split(Component.literal(o.description()), width - 12) : List.of();
-            String summary = card || o.description().isBlank() ? reason
+            layout = CardLayout.choose(height, cardLines.size());
+            boolean described = card && cardLines.size() <= layout.capacity(height);
+            String summary = described || o.description().isBlank() ? reason
                     : o.description() + (reason.isBlank() ? "" : "  ·  " + reason);
             footer = summary.isBlank() ? List.of() : font.split(Component.literal(summary), span - 26);
             int suffix = font.width(selected() ? "Выбрано" : price);
             if (font.width(o.name()) > (card ? width - 10 : width - 40 - suffix)
-                    || card && cardLines.size() > lineLimit() || footer.size() > 2)
+                    || footer.size() > 2)
                 setTooltip(Tooltip.create(details));
         }
-
-        private int lineLimit() { return (height - 60) / 11; }
 
         private boolean selected() {
             return !active && (panel() == Panel.CHALLENGES || panel() == Panel.TAILOR);
@@ -160,7 +161,7 @@ final class ChoicesScreen extends CitadelScreen {
             int edge = selected ? MINT : hot ? GOLD : active ? LINE : 0xff494160;
             g.fill(x, y, x + width, y + height, edge);
             g.fillGradient(x + 1, y + 1, x + width - 1, y + height - 1, hot ? 0xff453455 : SOFT, INK);
-            int cx = card ? x + width / 2 : x + 13, cy = card ? y + 22 : y + height / 2;
+            int cx = card ? x + width / 2 : x + 13, cy = card ? y + layout.iconY() : y + height / 2;
             if (textured) {
                 int size = card ? 26 : 14;
                 g.blit(option.icon(), cx - size / 2, cy - size / 2, size, size, 0, 0, 32, 32, 32, 32);
@@ -172,9 +173,13 @@ final class ChoicesScreen extends CitadelScreen {
                 diamond(g, cx, cy, card ? 6 : 2, INK);
             }
             if (card) {
-                g.drawCenteredString(font, fit(font, option.name(), width - 10), cx, y + 40, color);
-                for (int i = 0; i < Math.min(cardLines.size(), lineLimit()); i++)
-                    g.drawCenteredString(font, cardLines.get(i), cx, y + 57 + 11 * i, MUTED);
+                g.drawCenteredString(font, fit(font, option.name(), width - 10), cx, y + layout.nameY(), color);
+                int limit = layout.capacity(height);
+                boolean clipped = cardLines.size() > limit;
+                int count = clipped ? limit - 1 : cardLines.size();
+                for (int i = 0; i < count; i++)
+                    g.drawCenteredString(font, cardLines.get(i), cx, y + layout.textY() + layout.step() * i, MUTED);
+                if (clipped) g.drawCenteredString(font, "…", cx, y + layout.textY() + layout.step() * count, GOLD);
             } else {
                 String note = selected ? "Выбрано" : price;
                 int suffix = font.width(note);
