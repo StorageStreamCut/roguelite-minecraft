@@ -1,19 +1,23 @@
 package dev.lastcitadel.core.run;
 
 import dev.lastcitadel.api.Gameplay.*;
+import dev.lastcitadel.api.RunContext;
 import dev.lastcitadel.core.profile.ProfileData;
 import dev.lastcitadel.core.profile.ProfileFiles;
 import dev.lastcitadel.core.route.RouteGraph;
 import dev.lastcitadel.fixture.FixtureGameplay;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
+import net.minecraft.resources.ResourceLocation;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import static dev.lastcitadel.api.Contract.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -102,6 +106,85 @@ class CommerceTest {
         h.login(h.c);
         assertEquals(2, h.restores);
         assertTrue(ctx.alive(h.c));
+    }
+
+    @Test void cannotOpenEmptyEventOverCombat() {
+        h.start(1);
+        assertEquals(Result.UNAVAILABLE, h.act(a, Verb.OPEN, Panel.EVENT.ordinal()));
+        assertEquals(Panel.NONE, h.v(a).panel());
+        assertTrue(h.v(a).options().isEmpty());
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void eventClosesForEveryoneWhoseChoicesEnded(boolean group) {
+        var f = rewardRoute(NodeType.EVENT);
+        var key = id("decide");
+        var answered = new HashSet<UUID>();
+        f.event = new EventHandler() {
+            public void init(RunContext node) {}
+            public void tick() {}
+            public void cleanup() {}
+            public ObjectiveSnapshot snapshot() { return ObjectiveSnapshot.IDLE; }
+            public List<Choice> choices(UUID player) {
+                if (answered.contains(player) || group && !answered.isEmpty()) return List.of();
+                return List.of(new Choice(new Display(key, "Решение", "", EMPTY), 3, group));
+            }
+            public boolean choose(UUID player, ResourceLocation choice) {
+                return key.equals(choice) && answered.add(player);
+            }
+        };
+        f.start(2);
+        enterRewardNode(f, NodeType.EVENT);
+        f.open(a, Panel.EVENT);
+        f.open(b, Panel.EVENT);
+        assertEquals(Result.NO_FUNDS, f.act(a, Verb.EVENT, NONE, key, 0));
+        assertEquals(Panel.EVENT, f.v(a).panel());
+        assertTrue(answered.isEmpty());
+        assertTrue(f.ctx(a).wallet().credit(UUID.randomUUID(), 10));
+        if (group) assertEquals(Result.FORBIDDEN, f.act(b, Verb.EVENT, NONE, key, 0));
+        assertEquals(Result.OK, f.act(a, Verb.EVENT, NONE, key, 0));
+        assertEquals(Phase.ACTIVE_NODE, f.v(a).run().phase());
+        assertEquals(Panel.NONE, f.v(a).panel());
+        assertEquals(group ? Panel.NONE : Panel.EVENT, f.v(b).panel());
+        assertEquals(group ? 0 : 1, f.v(b).options().size());
+        assertEquals(Result.UNAVAILABLE, f.act(a, Verb.OPEN, Panel.EVENT.ordinal()));
+        assertEquals(Result.NOT_FOUND, f.act(a, Verb.EVENT, NONE, key, 0));
+        assertEquals(7, f.v(a).run().wallet());
+        if (!group) {
+            assertEquals(Result.OK, f.act(b, Verb.EVENT, NONE, key, 0));
+            assertEquals(Panel.NONE, f.v(b).panel());
+            assertEquals(4, f.v(a).run().wallet());
+        }
+    }
+
+    @Test void eventCanReplaceItsOwnPanelWithAReward() {
+        var f = rewardRoute(NodeType.EVENT);
+        var choice = new Choice(FixtureGameplay.label("gift", "Дар"), 0, false);
+        var reward = new RewardDef(FixtureGameplay.label("bonus", "Бонус"), EMPTY, Kind.UPGRADE, Tier.RARE, 1);
+        f.event = new EventHandler() {
+            boolean given;
+            public void init(RunContext node) {}
+            public void tick() {}
+            public void cleanup() {}
+            public ObjectiveSnapshot snapshot() { return ObjectiveSnapshot.IDLE; }
+            public List<Choice> choices(UUID player) { return given ? List.of() : List.of(choice); }
+            public boolean choose(UUID player, ResourceLocation key) {
+                given = f.ctx(a).rewards().offer(player, UUID.randomUUID(), List.of(reward));
+                return given;
+            }
+        };
+        f.start(1);
+        enterRewardNode(f, NodeType.EVENT);
+        f.open(a, Panel.EVENT);
+        assertEquals(Result.OK, f.act(a, Verb.EVENT, NONE, choice.display().id(), 0));
+        assertEquals(Panel.REWARD, f.v(a).panel());
+        assertEquals(Result.UNAVAILABLE, f.act(a, Verb.OPEN, Panel.EVENT.ordinal()));
+        assertEquals(Panel.REWARD, f.v(a).panel());
+        assertEquals(reward.display().id(), f.v(a).options().getFirst().id());
+        assertEquals(Result.OK, f.act(a, Verb.REWARD, NONE, reward.display().id(), 0));
+        assertEquals(Panel.NONE, f.v(a).panel());
+        assertEquals(1, f.grants);
     }
 
     private EngineHarness rewardRoute(NodeType target) {

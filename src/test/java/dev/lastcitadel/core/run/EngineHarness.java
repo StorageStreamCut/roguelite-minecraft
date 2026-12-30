@@ -53,6 +53,7 @@ final class EngineHarness implements Platform {
     boolean rejectGrant, failRestore, throwingTick, rejectReserve;
     Status nextStatus = Status.READY;
     long seed = 539;
+    Gameplay.EncounterHandler event;
     final FixtureGameplay game = new FixtureGameplay() {
         public boolean start(RunContext r, UUID player) {
             starts.merge(player, 1, Integer::sum);
@@ -90,6 +91,7 @@ final class EngineHarness implements Platform {
             super.cleanup(id, player);
         }
         public EncounterHandler encounter(RunContext r) {
+            if (event != null && r.type() == NodeType.EVENT) return event;
             return new EncounterHandler() {
                 public void init(RunContext ctx) {}
                 public void tick() { if (throwingTick) throw new IllegalStateException("Test content failure"); }

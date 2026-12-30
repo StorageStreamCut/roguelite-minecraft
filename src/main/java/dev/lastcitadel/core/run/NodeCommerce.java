@@ -205,7 +205,14 @@ final class NodeCommerce {
         if (decisions.contains(decision)) return Result.DUPLICATE;
         boolean granted = run.wallet.purchase(intent.requestId(), c.cost(),
                 () -> run.handler.choose(seat.id, intent.key()));
-        if (granted) decisions.add(decision);
-        return granted ? Result.OK : Result.FAILED;
+        if (!granted) return Result.FAILED;
+        decisions.add(decision);
+        // A shared decision can start combat immediately. Keep other players' personal
+        // choices and any REWARD opened by the grant, but release empty event screens.
+        for (Seat member : run.party.seats.values()) {
+            if (member.panel == Panel.EVENT && (run.resolving || run.handler.choices(member.id).isEmpty()))
+                member.panel = Panel.NONE;
+        }
+        return Result.OK;
     }
 }

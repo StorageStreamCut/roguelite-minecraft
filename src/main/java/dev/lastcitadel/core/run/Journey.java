@@ -240,6 +240,7 @@ final class Journey {
         } else if (phase == Phase.ACTIVE_NODE && !resolving && s.alive()
                 && panel == (type() == NodeType.MERCHANT ? Panel.SHOP : Panel.EVENT)) {
             if (!arena.near(s.id, actionMarker())) return Result.TOO_FAR;
+            if (panel == Panel.EVENT && handler.choices(s.id).isEmpty()) return Result.UNAVAILABLE;
         } else return Result.WRONG_PHASE;
         s.panel = panel;
         return Result.OK;
@@ -251,7 +252,8 @@ final class Journey {
         handler.onInteract(s.id, marker);
         if (resolving || commerce.pending(s.id)) return Result.OK;
         if (type() == NodeType.MERCHANT) return open(s, Panel.SHOP);
-        if (!handler.choices(s.id).isEmpty()) return open(s, Panel.EVENT);
+        // A regular objective interaction can succeed without presenting a decision.
+        if (marker.type() == actionMarker() && !handler.choices(s.id).isEmpty()) s.panel = Panel.EVENT;
         return Result.OK;
     }
 
