@@ -79,6 +79,7 @@ final class RescueProbe {
             if (!(mc.screen instanceof ChoicesScreen shop)
                     || !(shop.getFocused() instanceof CitadelScreen.KeyedControl c) || !key.equals(c.focusKey()))
                 throw new IllegalStateException("Changed revive target before Enter");
+            input.verifyFocus();
             shot.accept("second-target");
             paid = shop.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
             if (!paid) throw new IllegalStateException("Enter did not activate revive");

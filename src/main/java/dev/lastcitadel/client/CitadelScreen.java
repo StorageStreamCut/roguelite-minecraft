@@ -68,9 +68,11 @@ abstract class CitadelScreen extends Screen {
         for (var item : children()) {
             if (item instanceof AbstractWidget w && w.active && w.visible && focus.equals(focusKey(w))) {
                 setFocused(w);
-                break;
+                return;
             }
         }
+        // Never move Enter to an unrelated action when the original offer disappears.
+        clearFocus();
     }
 
     private void report(View next) {
@@ -107,11 +109,15 @@ abstract class CitadelScreen extends Screen {
         g.drawCenteredString(font, fit(font, line, span - 26), width / 2, y, color);
     }
 
-    protected void status(GuiGraphics g, int y, String hint) {
+    protected boolean status(GuiGraphics g, int y, String hint) {
         String error = notice.visible(ticks);
         if (!waiting.equals(NONE) && ticks - sent > 6) center(g, "Ждём ответ сервера…", y, GOLD);
         else if (!error.isBlank()) center(g, error, y, RED);
-        else if (!hint.isBlank()) center(g, hint, y, MUTED);
+        else {
+            if (!hint.isBlank()) center(g, hint, y, MUTED);
+            return false;
+        }
+        return true;
     }
 
     @Override public void tick() {
@@ -121,6 +127,17 @@ abstract class CitadelScreen extends Screen {
             waiting = NONE;
             ClientNetwork.send(Intent.sync());
         }
+    }
+
+    @Override public void mouseMoved(double x, double y) {
+        if (getFocused() != null && !getFocused().isMouseOver(x, y)) clearFocus();
+        super.mouseMoved(x, y);
+    }
+
+    @Override public void render(GuiGraphics g, int mx, int my, float delta) {
+        // A stationary pointer on another widget must not compete with keyboard focus.
+        boolean keyboard = getFocused() != null && minecraft.getLastInputType().isKeyboard();
+        super.render(g, keyboard ? -1 : mx, keyboard ? -1 : my, delta);
     }
 
     @Override public void renderBackground(GuiGraphics g, int mx, int my, float delta) {

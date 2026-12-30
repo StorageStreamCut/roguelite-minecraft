@@ -188,6 +188,7 @@ final class CampaignProbe {
 
     private boolean preview(int tick, java.util.function.Predicate<AbstractButton> matches) {
         if (previewed) {
+            input.verifyFocus();
             previewed = false;
             return false;
         }

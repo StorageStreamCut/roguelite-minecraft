@@ -93,6 +93,13 @@ final class ProbeControls {
         throw new IllegalStateException("Choice unreachable with Tab");
     }
 
+    void verifyFocus() {
+        if (!(mc.screen instanceof CitadelScreen screen) || !(screen.getFocused() instanceof AbstractButton button)
+                || screen.children().stream().anyMatch(w ->
+                        w instanceof AbstractButton other && other != button && other.isHoveredOrFocused()))
+            throw new IllegalStateException("Missing or competing highlight after Tab");
+    }
+
     boolean click(String name) {
         if (mc.screen == null) return false;
         for (var widget : mc.screen.children()) {
