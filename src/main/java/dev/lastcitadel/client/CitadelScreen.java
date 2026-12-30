@@ -1,6 +1,9 @@
 package dev.lastcitadel.client;
 
+import java.util.List;
 import java.util.UUID;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.Screen;
@@ -11,6 +14,12 @@ import static dev.lastcitadel.client.CitadelStyle.*;
 
 /** Native, non-pausing screens. A click is evaluated against the snapshot that rendered the control. */
 abstract class CitadelScreen extends Screen {
+    @Override
+    public void setTooltipForNextRenderPass(List<FormattedCharSequence> lines,
+                                             ClientTooltipPositioner positioner, boolean override) {
+        super.setTooltipForNextRenderPass(lines, TooltipBounds.wrap(positioner), override);
+    }
+
     protected View view;
     protected int left, top, span, tall, bottom;
     protected int ticks;
