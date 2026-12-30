@@ -103,6 +103,7 @@ public final class ClientNetwork {
         }
         mc.setScreen(switch (view.panel()) {
             case PARTY, PORTAL, DIRECTORY -> new PartyScreen(view);
+            case TRAINING, TAVERN -> new StationScreen(view);
             case ROUTE -> new RouteScreen(view);
             case RESULT, TRAVEL -> new OutcomeScreen(view);
             default -> new ChoicesScreen(view);

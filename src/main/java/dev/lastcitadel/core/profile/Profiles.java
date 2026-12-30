@@ -90,20 +90,24 @@ public final class Profiles {
                 // B's general catalog also includes the four final drops. Reserve their IDs
                 // even when locked, so the equipment list cannot expose or repeat them.
                 var known = new HashSet<ResourceLocation>();
-                for (var r : game.content().uniques(world).values()) {
+                var relics = game.content().uniques(world).values().stream()
+                        .sorted(java.util.Comparator.comparing(RewardDef::classId)).toList();
+                for (var r : relics) {
                     var item = r.display();
-                    if (known.add(item.id()) && p.relics().contains(item.id())) list.add(option(item, false));
+                    if (known.add(item.id()) && p.relics().contains(item.id()))
+                        list.add(equipment(item, r.classId(), "Реликвия"));
                 }
                 for (var w : game.content().weapons())
-                    if (known.add(w.display().id())) list.add(option(w.display(), false));
+                    if (known.add(w.display().id())) list.add(equipment(w.display(), w.classId(), "Оружие"));
             }
             case ARMORY -> {
+                var weapons = game.content().weapons();
                 for (var c : game.classes().catalog()) {
                     for (var item : c.starter()) {
-                        var display = game.content().weapons().stream().filter(w -> w.display().id().equals(item))
+                        var display = weapons.stream().filter(w -> w.display().id().equals(item))
                                 .map(Gameplay.WeaponDef::display).findFirst()
-                                .orElse(new Display(item, item.getPath(), c.display().name(), c.display().icon()));
-                        list.add(option(display, false));
+                                .orElse(new Display(item, item.getPath(), "", c.display().icon()));
+                        list.add(equipment(display, c.display().id(), "Старт"));
                     }
                 }
             }
@@ -125,6 +129,15 @@ public final class Profiles {
         }
         return List.copyOf(list);
     }
+
+    private Option equipment(Display d, ResourceLocation role, String kind) {
+        String label = game.classes().catalog().stream().map(Gameplay.ClassDef::display)
+                .filter(c -> c.id().equals(role)).map(c -> c.name() + "  ·  " + kind).findFirst().orElse(kind);
+        String text = d.description().isBlank() ? label : label + "  ·  " + d.description();
+        // Preserve the original description if the extra label would exceed protocol v1.
+        return new Option(d.id(), d.name(), text.length() <= 512 ? text : d.description(), d.icon(), 0, false, NONE);
+    }
+
     public static Option option(Display d, boolean enabled) {
         return new Option(d.id(), d.name(), d.description(), d.icon(), 0, enabled, NONE);
     }

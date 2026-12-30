@@ -90,7 +90,8 @@ final class ChoicesScreen extends CitadelScreen {
         String subtitle = switch (panel()) {
             case SHOP, EVENT -> "Общий кошелёк  ·  " + view.run().wallet();
             case REWARD -> "Личная награда  ·  один вариант";
-            case RELICS, ARMORY -> "Коллекция  ·  только просмотр";
+            case RELICS -> "Реликвии и оружие  ·  только просмотр";
+            case ARMORY -> "Стартовое оружие классов";
             case TAILOR -> "Открытые украшения";
             case CHALLENGES -> "Выберите цель для следующего забега";
             default -> Words.name(view.party().worldId());
@@ -99,8 +100,6 @@ final class ChoicesScreen extends CitadelScreen {
         if (view.options().isEmpty()) {
             String message = switch (panel()) {
                 case RELICS -> "Список реликвий пока пуст";
-                case TRAINING -> "Здесь можно освоиться перед походом";
-                case TAVERN -> "Безопасное место для встречи с отрядом";
                 default -> "Нет доступных вариантов";
             };
             diamond(g, width / 2, top + tall / 2 - 23, 5, GOLD);

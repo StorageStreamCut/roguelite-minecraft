@@ -418,7 +418,8 @@ public final class RunEngine {
         var previous = published.get(seat.id);
         if (previous == null) return;
         var shown = previous.party().contacts();
-        if (seat.panel != Panel.DIRECTORY && shown.stream().noneMatch(Contact::invitedMe)) return;
+        if (seat.panel != Panel.DIRECTORY && seat.panel != Panel.TAVERN && shown.stream().noneMatch(Contact::invitedMe))
+            return;
         // A directory refresh must not invalidate another player's pending ready/selection request.
         if (!shown.equals(contacts(seat.id))) send(seat.id, NONE, Result.OK, false);
     }
