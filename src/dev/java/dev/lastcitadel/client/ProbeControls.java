@@ -1,12 +1,16 @@
 package dev.lastcitadel.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import dev.lastcitadel.LastCitadel;
+import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.api.Contract.Result;
 import java.util.ArrayDeque;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Predicate;
+import net.minecraft.client.InputType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -20,7 +24,8 @@ import net.minecraft.world.entity.Interaction;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import static dev.lastcitadel.api.Contract.id;
+import org.lwjgl.glfw.GLFW;
+import static dev.lastcitadel.api.Contract.*;
 
 /** Client-side input for the opt-in loopback probe. Uses only loaded blocks, visible labels and widgets. */
 final class ProbeControls {
@@ -34,6 +39,32 @@ final class ProbeControls {
         KeyMapping.click(InputConstants.Type.KEYSYM.getOrCreate(code));
     }
 
+    // Only the foreground window consumes G and X. Other test JVMs use the same
+    // menu action and ability request, without activating a window or changing OS focus.
+    private boolean background() {
+        var server = mc.getCurrentServer();
+        return Boolean.getBoolean("lastcitadel.probeBackground") && !mc.isWindowActive()
+                && server != null && "127.0.0.1:25641".equals(server.ip);
+    }
+
+    boolean canOpenMenu() { return mc.isWindowActive() || background(); }
+
+    void menu() {
+        if (!background()) key(GLFW.GLFW_KEY_G);
+        else {
+            LastCitadel.LOG.info("LC_TEST background menu");
+            ClientNetwork.openMenu(mc);
+        }
+    }
+
+    void bastion() {
+        if (!background()) key(GLFW.GLFW_KEY_X);
+        else if (mc.screen == null) {
+            LastCitadel.LOG.info("LC_TEST background ability=1");
+            ClientBridge.send(Verb.ABILITY, NONE, EMPTY, 1);
+        }
+    }
+
     boolean rejected(UUID request, Result result) {
         return mc.screen instanceof CitadelScreen screen && screen.notice.request().equals(request)
                 && screen.notice.result() == result && !screen.notice.visible(screen.ticks).isBlank();
@@ -43,6 +74,23 @@ final class ProbeControls {
         return mc.screen != null && mc.screen.children().stream().anyMatch(widget ->
                 widget instanceof AbstractButton button && !button.active && button.visible
                         && button.getMessage().getString().equals(name));
+    }
+
+    // Navigate the visible page, then simulate a snapshot rebuilding the same controls.
+    // The next key must still operate on the original choice, even with duplicate labels or IDs.
+    boolean tabAndRefresh(Predicate<AbstractButton> matches) {
+        if (!(mc.screen instanceof CitadelScreen screen) || screen.children().stream().noneMatch(w ->
+                w instanceof AbstractButton button && button.active && button.visible && matches.test(button))) return false;
+        mc.setLastInputType(InputType.KEYBOARD_TAB);
+        for (int i = 0; i <= screen.children().size(); i++) {
+            screen.keyPressed(GLFW.GLFW_KEY_TAB, 0, 0);
+            if (screen.getFocused() instanceof AbstractButton button && matches.test(button)) {
+                screen.refreshControls();
+                if (screen.getFocused() instanceof AbstractButton focused && matches.test(focused)) return true;
+                throw new IllegalStateException("Lost focus after refresh: " + button.getMessage().getString());
+            }
+        }
+        throw new IllegalStateException("Choice unreachable with Tab");
     }
 
     boolean click(String name) {

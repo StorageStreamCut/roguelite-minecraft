@@ -8,10 +8,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
-import net.minecraft.client.InputType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractButton;
-import org.lwjgl.glfw.GLFW;
 import net.minecraft.resources.ResourceLocation;
 import static dev.lastcitadel.api.Contract.*;
 
@@ -193,26 +191,13 @@ final class CampaignProbe {
             previewed = false;
             return false;
         }
-        var screen = mc.screen;
-        if (screen == null || screen.children().stream().noneMatch(w ->
-                w instanceof AbstractButton b && b.active && b.visible && matches.test(b))) return false;
-        mc.setLastInputType(InputType.KEYBOARD_TAB);
-        for (int i = 0; i <= screen.children().size(); i++) {
-            screen.keyPressed(GLFW.GLFW_KEY_TAB, 0, 0);
-            if (screen.getFocused() instanceof AbstractButton button && matches.test(button)) {
-                LastCitadel.LOG.info("LC_TEST campaign focus={} size={}x{}", button.getMessage().getString(),
-                        screen.width, screen.height);
-                if (screen instanceof CitadelScreen panel) {
-                    panel.refreshControls();
-                    require(panel.getFocused() instanceof AbstractButton focused && matches.test(focused),
-                            "Lost campaign focus after refresh");
-                }
-                previewed = true;
-                pauseUntil = tick + 10;
-                return true;
-            }
-        }
-        throw new IllegalStateException("Campaign choice unreachable with Tab");
+        if (!input.tabAndRefresh(matches)) return false;
+        var button = (AbstractButton) mc.screen.getFocused();
+        LastCitadel.LOG.info("LC_TEST campaign focus={} size={}x{}", button.getMessage().getString(),
+                mc.screen.width, mc.screen.height);
+        previewed = true;
+        pauseUntil = tick + 10;
+        return true;
     }
 
     private boolean choose(View view, Option option, int tick) {

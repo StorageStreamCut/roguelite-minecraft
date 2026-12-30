@@ -20,7 +20,6 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RenderFrameEvent;
-import org.lwjgl.glfw.GLFW;
 import static dev.lastcitadel.api.Contract.*;
 
 /** Opt-in A+B loopback runs. In retry, lose to the first King and win with the same party. */
@@ -65,7 +64,7 @@ public final class KingdomProbe {
         input = new ProbeControls(mc);
         coop = GROUP == 1 ? null : new CoopProbe(GROUP, input);
         rejoin = MODE.equals("rejoin") ? new RejoinProbe(mc, input) : null;
-        rescue = MODE.equals("rescue") ? new RescueProbe(mc, input) : null;
+        rescue = MODE.equals("rescue") ? new RescueProbe(mc, input, this::shot) : null;
         campaign = CAMPAIGN ? new CampaignProbe(mc, input, this::shot) : null;
     }
 
@@ -149,8 +148,8 @@ public final class KingdomProbe {
         }
         switch (step) {
             case HOME -> {
-                if (!home || !v.party().partyId().equals(NONE) || !mc.isWindowActive()) return;
-                input.key(GLFW.GLFW_KEY_G);
+                if (!home || !v.party().partyId().equals(NONE) || !input.canOpenMenu()) return;
+                input.menu();
             }
             case ENTER -> { if (!input.click("Войти в цитадель")) return; }
             case PARTY -> {
@@ -221,7 +220,7 @@ public final class KingdomProbe {
             }
             case PORTAL, SECOND_PORTAL -> {
                 if (r.phase() != Phase.ROUTE_SELECTION || !r.route().isEmpty() || mc.screen != null) return;
-                if (p.isSpectator()) input.key(GLFW.GLFW_KEY_G);
+                if (p.isSpectator()) input.menu();
                 else if (!input.interact("Выбор маршрута")) return;
             }
             case MARKET, FINAL -> {
@@ -232,7 +231,12 @@ public final class KingdomProbe {
             }
             case SHOP -> {
                 if (rescue != null) {
-                    if (!active(r, 1, "market") || !rescue.shop(v, me, ticks, coins)) return;
+                    try {
+                        if (!active(r, 1, "market") || !rescue.shop(v, me, ticks, coins)) return;
+                    } catch (IllegalStateException trouble) {
+                        finish(false, trouble.getMessage(), v);
+                        return;
+                    }
                     price = 15;
                     go(Step.SECOND_PORTAL, v);
                     return;
@@ -316,7 +320,7 @@ public final class KingdomProbe {
                 // A teammate leaving changes the roster revision. Open the party menu only
                 // after their exit is visible here, otherwise the server may reject OPEN as stale.
                 if (coop != null && !coop.canExit(v)) return;
-                input.key(GLFW.GLFW_KEY_G);
+                input.menu();
                 if (betweenAttempts()) {
                     go(Step.READY, v);
                     return;
@@ -415,7 +419,7 @@ public final class KingdomProbe {
         // Bastion is self-targeted. Teammates may kill the last enemy before a slower
         // client reaches melee range, so confirm the cast as soon as the arena is visible.
         if (coop != null && !cast && phase == 0 && mc.screen == null && ticks % 10 == 0)
-            input.key(GLFW.GLFW_KEY_X);
+            input.bastion();
         var p = mc.player;
         var target = enemy(phase);
         if (target == null) {
@@ -431,7 +435,7 @@ public final class KingdomProbe {
         }
         if ((coop == null || cast || phase > 0) && target.distanceToSqr(p) < 25
                 && me.combat().secondCooldown() == 0 && ticks % 5 == 0)
-            input.key(GLFW.GLFW_KEY_X);
+            input.bastion();
     }
 
     private void go(Step target, View v) {

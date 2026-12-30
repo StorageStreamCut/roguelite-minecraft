@@ -2,6 +2,7 @@ package dev.lastcitadel.client;
 
 import dev.lastcitadel.LastCitadel;
 import java.util.UUID;
+import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Mob;
@@ -14,10 +15,12 @@ final class RescueProbe {
     private final Minecraft mc;
     private final ProbeControls input;
     private boolean armed, observedDeaths, paid, witness, restored;
-    private int releaseAt;
+    private final Consumer<String> shot;
+    private int releaseAt, confirmAt;
     private UUID duplicate;
 
-    RescueProbe(Minecraft mc, ProbeControls input) {
+    RescueProbe(Minecraft mc, ProbeControls input, Consumer<String> shot) {
+        this.shot = shot;
         this.mc = mc;
         this.input = input;
     }
@@ -27,7 +30,7 @@ final class RescueProbe {
         if (mc.screen != null) return false;
         if (!armed) {
             if (me.combat().secondCooldown() == 0) {
-                if (tick % 10 == 0) input.key(GLFW.GLFW_KEY_X);
+                if (tick % 10 == 0) input.bastion();
                 return false;
             }
             armed = true;
@@ -44,13 +47,13 @@ final class RescueProbe {
 
     boolean shop(View v, Member me, int tick, int coins) {
         var roster = v.party().players();
-        if (roster.size() != 3 || roster.getLast().life() != Life.SPECTATING_DEAD || mc.screen != null && v.panel() != Panel.SHOP)
+        if (roster.size() != 3 || roster.get(1).life() != Life.SPECTATING_DEAD || mc.screen != null && v.panel() != Panel.SHOP)
             return false;
-        var second = roster.get(1);
+        var recipient = roster.getLast();
         boolean leader = me.id().equals(v.party().leaderId());
         if (!leader) {
-            if (second.life() != Life.ALIVE || v.run().wallet() != coins - 15) return false;
-            if (me.id().equals(second.id()) ? !halfHealth(me) : !mc.player.isSpectator()) return false;
+            if (recipient.life() != Life.ALIVE || v.run().wallet() != coins - 15) return false;
+            if (me.id().equals(recipient.id()) ? !halfHealth(me) : !mc.player.isSpectator()) return false;
             LastCitadel.LOG.info("LC_TEST market witness player={} mode={} hp={} wallet={}",
                     me.name(), mc.gameMode.getPlayerMode(), mc.player.getHealth(), v.run().wallet());
             return true;
@@ -62,15 +65,32 @@ final class RescueProbe {
         if (!paid) {
             var options = v.options().stream().filter(o -> o.id().equals(id("revive")) && o.enabled() && o.price() == 15).toList();
             if (v.run().wallet() != coins || options.size() != 2) return false;
-            var target = options.stream().filter(o -> o.target().equals(second.id())).findFirst().orElseThrow();
-            paid = input.click(target.name());
+            var target = options.getLast();
+            if (!target.target().equals(recipient.id()) || !options.getFirst().target().equals(roster.get(1).id()))
+                throw new IllegalStateException("Unexpected revive targets");
+            var key = ChoiceKey.of(target);
+            if (confirmAt == 0) {
+                if (!input.tabAndRefresh(b -> b instanceof CitadelScreen.KeyedControl c && key.equals(c.focusKey())))
+                    throw new IllegalStateException("Missing second revive button");
+                confirmAt = tick + 12;
+                return false;
+            }
+            if (tick < confirmAt) return false;
+            if (!(mc.screen instanceof ChoicesScreen shop)
+                    || !(shop.getFocused() instanceof CitadelScreen.KeyedControl c) || !key.equals(c.focusKey()))
+                throw new IllegalStateException("Changed revive target before Enter");
+            shot.accept("second-target");
+            paid = shop.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
+            if (!paid) throw new IllegalStateException("Enter did not activate revive");
+            LastCitadel.LOG.info("LC_TEST second revive target={} wallet={} cost={}",
+                    recipient.name(), coins, target.price());
             return false;
         }
-        if (second.life() != Life.ALIVE || v.run().wallet() != coins - 15
-                || v.options().stream().anyMatch(o -> o.target().equals(second.id()))
-                || v.options().stream().noneMatch(o -> o.target().equals(roster.getLast().id()) && !o.enabled())) return false;
+        if (recipient.life() != Life.ALIVE || v.run().wallet() != coins - 15
+                || v.options().stream().anyMatch(o -> o.target().equals(recipient.id()))
+                || v.options().stream().noneMatch(o -> o.target().equals(roster.get(1).id()) && !o.enabled())) return false;
         if (duplicate == null) {
-            var retry = v.intent(Verb.REVIVE, second.id(), id("revive"), 0);
+            var retry = v.intent(Verb.REVIVE, recipient.id(), id("revive"), 0);
             duplicate = retry.requestId();
             ClientNetwork.send(retry);
             return false;
@@ -86,18 +106,18 @@ final class RescueProbe {
     boolean carrier(View v, Member me, int tick) {
         if (restored) return true;
         if (mc.screen != null) return false;
-        var third = v.party().players().getLast();
-        if (third.life() == Life.ALIVE) {
-            if (!witness || v.run().wallet() != 5 || third.combat().hp() != third.combat().maxHp() / 2
-                    || me.id().equals(third.id()) && !halfHealth(me)) return false;
-            LastCitadel.LOG.info("LC_TEST carrier revived player={} hp={} weapon={} wallet={}", third.name(),
-                    third.combat().hp(), third.combat().weaponId(), v.run().wallet());
+        var soul = v.party().players().get(1);
+        if (soul.life() == Life.ALIVE) {
+            if (!witness || v.run().wallet() != 5 || soul.combat().hp() != soul.combat().maxHp() / 2
+                    || me.id().equals(soul.id()) && !halfHealth(me)) return false;
+            LastCitadel.LOG.info("LC_TEST carrier revived player={} hp={} weapon={} wallet={}", soul.name(),
+                    soul.combat().hp(), soul.combat().weaponId(), v.run().wallet());
             restored = true;
             input.stop();
             return true;
         }
         var guards = mc.level.getEntitiesOfClass(Mob.class, mc.player.getBoundingBox().inflate(64),
-                m -> m.isAlive() && m.isCurrentlyGlowing() && m.getName().getString().equals("Душа · " + third.name()));
+                m -> m.isAlive() && m.isCurrentlyGlowing() && m.getName().getString().equals("Душа · " + soul.name()));
         if (guards.size() == 1) {
             if (!witness) {
                 witness = true;

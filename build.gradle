@@ -70,6 +70,7 @@ neoForge {
             systemProperty 'lastcitadel.fixture', providers.gradleProperty('fixture').getOrElse('true')
             systemProperty 'lastcitadel.shortRun', providers.gradleProperty('shortRun').getOrElse('false')
             systemProperty 'lastcitadel.probe', providers.gradleProperty('probe').getOrElse('')
+            systemProperty 'lastcitadel.probeBackground', providers.gradleProperty('probeBackground').getOrElse('false')
             logLevel = org.slf4j.event.Level.INFO
         }
     }

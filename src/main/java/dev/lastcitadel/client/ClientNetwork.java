@@ -46,7 +46,11 @@ public final class ClientNetwork {
         var mc = Minecraft.getInstance();
         boolean press = false;
         while (MENU.consumeClick()) press = true;
-        if (!press || mc.player == null || mc.screen != null || !mc.isWindowActive()) return;
+        if (press && mc.isWindowActive()) openMenu(mc);
+    }
+
+    static void openMenu(Minecraft mc) {
+        if (mc.player == null || mc.screen != null) return;
         var view = ClientBridge.current().orElse(null);
         if (view == null) return;
         if (view.party().partyId().equals(NONE)) mc.setScreen(new PartyScreen(view));
