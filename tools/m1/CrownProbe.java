@@ -27,12 +27,13 @@ import static dev.lastcitadel.api.Contract.*;
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class CrownProbe {
     private static final String MODE=System.getProperty("lastcitadel.probe","");
+    private static final CompanyProbe COMPANY = CompanyProbe.create(MODE);
     private static final Hero HERO=switch (MODE) {
         case "crown" -> Hero.WARRIOR;
         case "crown-ranger", "crown-vow" -> Hero.RANGER;
         case "crown-mage" -> Hero.MAGE;
         case "crown-priest" -> Hero.PRIEST;
-        default -> null;
+        default -> COMPANY == null ? null : COMPANY.role();
     };
     private static final boolean VOW = MODE.equals("crown-vow");
     private enum Visit { LEAVE, WALK, SELECT, VERIFY, RETURN, DONE }
@@ -44,6 +45,8 @@ public final class CrownProbe {
     private static UUID party, run;
     private static final Set<String> captures = new HashSet<>();
     private static final Minecraft mc = Minecraft.getInstance();
+    static int skills() { return skills; }
+    static int phases() { return phases; }
 
     @SubscribeEvent public static void onTick(ClientTickEvent.Post event) {
         if (HERO==null || step < 0
@@ -59,6 +62,10 @@ public final class CrownProbe {
                 case PRIEST -> Gear.HOLY;
             };
             after=135;
+        }
+        if (COMPANY != null) {
+            COMPANY.tick(v, tick);
+            return;
         }
         if (tick < after) return;
         if (tick > 4800) {
@@ -198,13 +205,13 @@ public final class CrownProbe {
         after=tick+10;
     }
 
-    private static void press(int key) { KeyMapping.click(InputConstants.Type.KEYSYM.getOrCreate(key)); }
+    static void press(int key) { KeyMapping.click(InputConstants.Type.KEYSYM.getOrCreate(key)); }
 
-    private static void capture(String label) {
+    static void capture(String label) {
         if (captures.add(label)) Screenshot.grab(mc.gameDirectory, "crown-"+label+".png", mc.getMainRenderTarget(), ignored -> {});
     }
 
-    private static boolean click(String name) {
+    static boolean click(String name) {
         if (mc.screen==null) return false;
         for (var widget : mc.screen.children()) if (widget instanceof AbstractButton button && button.active
                 && button.getMessage().getString().equals(name)) {
@@ -262,7 +269,7 @@ public final class CrownProbe {
         return Visit.values()[state.ordinal() + 1];
     }
 
-    private static boolean station(boolean lobby) {
+    static boolean station(boolean lobby) {
         if (mc.screen!=null) return false;
         var p=mc.player;
         var hit=mc.level.getEntitiesOfClass(Interaction.class,p.getBoundingBox().inflate(40)).stream()
@@ -286,18 +293,19 @@ public final class CrownProbe {
     }
 
     // Only the client-visible flat floor is searched. Do not query the server for its plan or move the player directly.
+    // A missing target means the next room is beyond the client's entity tracking range.
+    // In that case take one step towards the furthest reachable part of the loaded floor.
     private static Vec3 waypoint(BlockPos goal) {
         var start=mc.player.blockPosition();
         var queue=new ArrayDeque<BlockPos>();
         var via=new HashMap<BlockPos,BlockPos>();
+        BlockPos destination=start;
         queue.add(start);
         via.put(start,start);
         while (!queue.isEmpty() && via.size()<3000) {
             var at=queue.remove();
-            if (at.equals(goal)) {
-                while (!via.get(at).equals(start)) at=via.get(at);
-                return Vec3.atBottomCenterOf(at);
-            }
+            destination=at;
+            if (at.equals(goal)) break;
             for (var direction : Direction.Plane.HORIZONTAL) {
                 var cell=at.relative(direction);
                 if (via.containsKey(cell) || !mc.level.hasChunkAt(cell) || mc.level.isEmptyBlock(cell.below())
@@ -307,10 +315,12 @@ public final class CrownProbe {
                 queue.add(cell);
             }
         }
-        return Vec3.atBottomCenterOf(goal);
+        if (goal!=null && !destination.equals(goal)) return Vec3.atBottomCenterOf(goal);
+        while (!via.get(destination).equals(start)) destination=via.get(destination);
+        return Vec3.atBottomCenterOf(destination);
     }
 
-    private static void fight(RunSnapshot r, Member me) {
+    static void fight(RunSnapshot r, Member me) {
         if (mc.screen!=null || me==null) { release(); return; }
         var p=mc.player;
         var stat=me.combat();
@@ -322,9 +332,26 @@ public final class CrownProbe {
             phases|=1<<(phase-1);
             kingShot=tick+6;
         }
-        var mob=mc.level.getEntitiesOfClass(Revenant.class,p.getBoundingBox().inflate(75)).stream()
-                .filter(Revenant::isAlive).min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
-        if (mob==null) { release(); return; }
+        var enemies=mc.level.getEntitiesOfClass(Revenant.class,p.getBoundingBox().inflate(75),Revenant::isAlive);
+        var mob=enemies.stream().min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
+        // A shield faces one direction. Keep it towards the wind-up of the King's sweep
+        // instead of turning to the nearest soldier in the middle of a combo.
+        if (HERO == Hero.WARRIOR && phase == 2) {
+            mob = enemies.stream().filter(e -> e.kind() == Bestiary.Kind.KING && e.windingUp()
+                    && p.distanceToSqr(e) < 25 && p.hasLineOfSight(e)).findFirst().orElse(mob);
+        }
+        if (mob==null) {
+            release();
+            if (COMPANY!=null && mc.level.hasChunkAt(p.blockPosition())) {
+                var next=waypoint(null);
+                if (!BlockPos.containing(next).equals(p.blockPosition())) {
+                    aim(next.add(0,1.5,0));
+                    mc.options.keyUp.setDown(true);
+                    if (tick%40==0) LastCitadel.LOG.info("LC_PARTY {} approach from={}",HERO,p.blockPosition());
+                }
+            }
+            return;
+        }
         double dist=p.distanceTo(mob);
         boolean visible=p.hasLineOfSight(mob);
         aim(visible ? mob.position().add(0,1.35,0) : waypoint(mob.blockPosition()).add(0,1.5,0));
@@ -355,9 +382,21 @@ public final class CrownProbe {
         mc.options.keyUp.setDown(!visible || dist>2.25);
         boolean block=visible && mob.windingUp() && (phase!=3 || mob.kind()!=Bestiary.Kind.KING);
         mc.options.keyUse.setDown(block);
-        mc.options.keyLeft.setDown(phase==3 && r.objective().ticksLeft()>0);
+        mc.options.keyLeft.setDown(phase == 2 && !block && dist < 3.5
+                || phase == 3 && r.objective().ticksLeft() > 0);
         if (tick%80==0) LastCitadel.LOG.info("LC_CROWN target={} hp={} pos={} visible={} cd={}/{}",
                 mob.kind(),mob.getHealth(),mob.blockPosition(),visible,stat.firstCooldown(),stat.secondCooldown());
+        // Open with a guard and close the distance by charging. In a party the ranged
+        // players can finish an archer before a walking warrior gets into melee range.
+        if (COMPANY!=null && visible && tick-lastCast>14 && skills!=3) {
+            if ((skills&2)==0 && stat.secondCooldown()==0) {
+                press(GLFW.GLFW_KEY_X);
+                lastCast=tick;
+            } else if ((skills&1)==0 && stat.firstCooldown()==0) {
+                press(GLFW.GLFW_KEY_Z);
+                lastCast=tick;
+            }
+        }
         if (!visible) return;
         if (tick-lastCast>14) {
             if (dist<5 && stat.firstCooldown()==0) { press(GLFW.GLFW_KEY_Z); lastCast=tick; }
@@ -371,13 +410,13 @@ public final class CrownProbe {
         }
     }
 
-    private static void release() {
+    static void release() {
         mc.options.keyUp.setDown(false);
         mc.options.keyUse.setDown(false);
         mc.options.keyDown.setDown(false);
         mc.options.keyLeft.setDown(false);
     }
-    private static void finish() {
+    static void finish() {
         release();
         step=-1;
         mc.stop();
