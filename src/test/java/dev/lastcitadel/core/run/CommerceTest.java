@@ -1,12 +1,17 @@
 package dev.lastcitadel.core.run;
 
 import dev.lastcitadel.api.Gameplay.*;
+import dev.lastcitadel.core.profile.ProfileData;
+import dev.lastcitadel.core.profile.ProfileFiles;
 import dev.lastcitadel.core.route.RouteGraph;
 import dev.lastcitadel.fixture.FixtureGameplay;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 import static dev.lastcitadel.api.Contract.*;
@@ -100,7 +105,11 @@ class CommerceTest {
     }
 
     private EngineHarness rewardRoute(NodeType target) {
-        EngineHarness f = new EngineHarness(false);
+        return rewardRoute(target, new ProfileData());
+    }
+
+    private EngineHarness rewardRoute(NodeType target, ProfileData profiles) {
+        EngineHarness f = new EngineHarness(false, profiles);
         for (f.seed = 1; f.seed < 1000; f.seed++) {
             if (RouteGraph.generate(f.seed, f.rules).visible(List.of(0)).stream()
                     .anyMatch(n -> n.type() == target && n.available())) return f;
@@ -208,6 +217,87 @@ class CommerceTest {
         var unlocked = h.game.uniques(KINGDOM).get(FixtureGameplay.TEST_CLASS);
         h.write(a, new dev.lastcitadel.api.ProfileStore.Profile(Set.of(unlocked.display().id()), Set.of(), Set.of(), EMPTY));
         assertFalse(node.rewards().offer(a, UUID.randomUUID(), List.of(unlocked)));
+    }
+
+    private ProfileData winAndReload(long seed, Path dir) throws IOException {
+        h.seed = seed;
+        h.start(2);
+        assertTrue(h.ctx(a).wallet().credit(UUID.randomUUID(), 17));
+        h.progress(a);
+        assertEquals(Result.OK, h.act(a, Verb.BUY, NONE, id("test_offer"), 0));
+        h.progress(a);
+        assertTrue(h.ctx(a).complete());
+        h.engine.tick();
+        assertEquals(Result.VICTORY, h.v(a).result());
+        assertEquals(1, h.read(a).relics().size());
+        assertEquals(h.read(a), h.read(b));
+        assertTrue(h.profiles.isDirty());
+        h.engine.stop();
+
+        var saved = ProfileFiles.reload(h.profiles, dir.resolve("lastcitadel_profiles.dat"));
+        assertEquals(h.read(a), saved.read(a));
+        assertEquals(h.read(b), saved.read(b));
+        return saved;
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = NodeType.class, names = { "CHEST_BRONZE", "CHEST_SILVER", "CHEST_GOLD", "MINIBOSS" })
+    void bossUnlockSurvivesRestartButOnlyEntersItsOwnersGoldPool(NodeType target, @TempDir Path dir)
+            throws IOException {
+        var saved = winAndReload(540, dir);
+        var relic = id("test_relic_0");
+        assertEquals(Set.of(relic), saved.read(a).relics());
+        var f = rewardRoute(target, saved);
+        var newcomer = f.c;
+        assertTrue(f.read(newcomer).relics().isEmpty());
+        f.group(List.of(a, newcomer));
+        f.ok(a, Verb.START);
+        f.engine.tick();
+        assertNotEquals(h.arenas.getFirst().run, f.ctx(a).runId());
+        assertEquals(0, f.ctx(a).wallet().balance());
+        assertEquals(FixtureGameplay.STARTER, f.game.snapshot(f.ctx(a), a).weaponId());
+        enterRewardNode(f, target);
+        // Leave space for an eligible relic without relying on the weighted draw.
+        for (var player : List.of(a, newcomer))
+            f.cappedRewards.put(player, Set.of(id("test_reward_1"), id("test_reward_2")));
+        assertTrue(f.ctx(a).complete());
+        f.engine.tick();
+        assertEquals(Panel.REWARD, f.v(a).panel());
+        assertEquals(Panel.REWARD, f.v(newcomer).panel());
+        assertEquals(target == NodeType.CHEST_GOLD, f.v(a).options().stream().anyMatch(o -> o.id().equals(relic)));
+        assertTrue(f.v(newcomer).options().stream().noneMatch(o -> o.id().equals(relic)));
+        assertEquals(Result.INCOMPATIBLE, f.act(newcomer, Verb.REWARD, NONE, relic, 0));
+        var select = f.v(a).intent(Verb.REWARD, NONE, relic, 0);
+        boolean gold = target == NodeType.CHEST_GOLD;
+        assertEquals(gold ? Result.OK : Result.INCOMPATIBLE, f.send(a, select));
+        assertEquals(Result.DUPLICATE, f.send(a, select));
+        assertEquals(gold ? 1 : 0, f.grants);
+        assertEquals(gold ? relic : FixtureGameplay.STARTER, f.game.snapshot(f.ctx(a), a).weaponId());
+        assertEquals(FixtureGameplay.STARTER, f.game.snapshot(f.ctx(a), newcomer).weaponId());
+        assertEquals(target.chest() ? 12 : 0, f.ctx(a).wallet().balance());
+        assertFalse(saved.isDirty());
+    }
+
+    @Test void otherClassRelicIsVisibleButNotEquippableAfterRestart(@TempDir Path dir) throws IOException {
+        var saved = winAndReload(539, dir);
+        var relic = id("test_relic_1");
+        assertEquals(Set.of(relic), saved.read(a).relics());
+        var f = rewardRoute(NodeType.CHEST_GOLD, saved);
+        f.group(List.of(a));
+        f.open(a, Panel.RELICS);
+        assertTrue(f.v(a).options().stream().anyMatch(o -> o.id().equals(relic) && !o.enabled()));
+        f.ok(a, Verb.START);
+        f.engine.tick();
+        enterRewardNode(f, NodeType.CHEST_GOLD);
+        f.cappedRewards.put(a, Set.of(id("test_reward_1"), id("test_reward_2")));
+        assertTrue(f.ctx(a).complete());
+        f.engine.tick();
+        assertEquals(Panel.REWARD, f.v(a).panel());
+        assertTrue(f.v(a).options().stream().noneMatch(o -> o.id().equals(relic)));
+        assertEquals(Result.INCOMPATIBLE, f.act(a, Verb.REWARD, NONE, relic, 0));
+        assertEquals(FixtureGameplay.STARTER, f.game.snapshot(f.ctx(a), a).weaponId());
+        assertEquals(0, f.grants);
+        assertFalse(saved.isDirty());
     }
 
     @Test void unknownOfferExpiresAndNoFundsDoNotChangeBalance() {

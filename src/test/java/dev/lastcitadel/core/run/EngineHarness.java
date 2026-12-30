@@ -1,7 +1,7 @@
 package dev.lastcitadel.core.run;
 
 import dev.lastcitadel.api.Gameplay;
-import dev.lastcitadel.api.ProfileStore;
+import dev.lastcitadel.api.ProfileStore.Profile;
 import dev.lastcitadel.api.RunContext;
 import dev.lastcitadel.api.WorldContentManifest;
 import dev.lastcitadel.api.WorldContentManifest.MarkerType;
@@ -12,6 +12,7 @@ import dev.lastcitadel.core.RulesFixture;
 import dev.lastcitadel.core.instance.Plans;
 import dev.lastcitadel.core.net.Payloads.Command;
 import dev.lastcitadel.core.net.Payloads.Snapshot;
+import dev.lastcitadel.core.profile.ProfileData;
 import dev.lastcitadel.fixture.FixtureGameplay;
 import io.netty.buffer.Unpooled;
 import java.util.ArrayList;
@@ -32,12 +33,12 @@ import static dev.lastcitadel.api.Contract.*;
 import static dev.lastcitadel.fixture.FixtureGameplay.TEST_CLASS;
 import static org.junit.jupiter.api.Assertions.*;
 
-final class EngineHarness implements Platform, ProfileStore {
+final class EngineHarness implements Platform {
     final UUID a = uuid(1), b = uuid(2), c = uuid(3), d = uuid(4), e = uuid(5);
     final List<UUID> users = List.of(a,b,c,d,e);
     final Rules rules = RulesFixture.defaults();
     final Map<UUID, View> views = new HashMap<>();
-    final Map<UUID, Profile> profiles = new HashMap<>();
+    final ProfileData profiles;
     final List<Space> arenas = new ArrayList<>();
     final Map<UUID, Integer> starts = new HashMap<>();
     final Map<UUID, Integer> reconnects = new HashMap<>();
@@ -99,8 +100,12 @@ final class EngineHarness implements Platform, ProfileStore {
     };
     static UUID uuid(long n) { return new UUID(3,n); }
     EngineHarness(boolean shortRun) {
+        this(shortRun, new ProfileData());
+    }
+    EngineHarness(boolean shortRun, ProfileData profiles) {
         this.shortRun = shortRun;
-        engine = new RunEngine(this, rules, this, game, shortRun);
+        this.profiles = profiles;
+        engine = new RunEngine(this, rules, profiles, game, shortRun);
     }
     private static <T> T roundTrip(StreamCodec<FriendlyByteBuf, T> codec, T packet) {
         var buffer = new FriendlyByteBuf(Unpooled.buffer());
@@ -186,8 +191,8 @@ final class EngineHarness implements Platform, ProfileStore {
         arenas.add(s);
         return Optional.of(s);
     }
-    public Profile read(UUID id) { return profiles.getOrDefault(id, Profile.NEW); }
-    public void write(UUID id, Profile profile) { profiles.put(id, profile); }
+    Profile read(UUID id) { return profiles.read(id); }
+    void write(UUID id, Profile profile) { profiles.write(id, profile); }
 
     final class Space implements Arena {
         final UUID run;
