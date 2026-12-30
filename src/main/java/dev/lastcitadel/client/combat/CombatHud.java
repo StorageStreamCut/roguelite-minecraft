@@ -36,6 +36,7 @@ public final class CombatHud {
             new KeyMapping("key.lastcitadel.sword", GLFW.GLFW_KEY_R, "Last Citadel"),
             new KeyMapping("key.lastcitadel.axe", GLFW.GLFW_KEY_V, "Last Citadel")
     };
+    private static final boolean[] held = new boolean[KEYS.length];
     private static final KeyMapping DETAILS = new KeyMapping("key.lastcitadel.details", GLFW.GLFW_KEY_B, "Last Citadel");
 
     @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
@@ -74,7 +75,11 @@ public final class CombatHud {
     @SubscribeEvent public static void beforeInput(ClientTickEvent.Pre event) {
         var mc = Minecraft.getInstance();
         var me = self(ClientBridge.current().orElse(null));
-        if (me==null || me.life()!=Life.ALIVE || mc.screen!=null) return;
+        if (me==null || me.life()!=Life.ALIVE || mc.screen!=null || mc.isPaused() || !mc.isWindowActive()) {
+            // A menu can close during this tick, before the Post event consumes clicks.
+            for (var key : KEYS) drain(key);
+            return;
+        }
         for (var slot : mc.options.keyHotbarSlots) drain(slot);
         drain(mc.options.keySwapOffhand);
         drain(mc.options.keyDrop);
@@ -161,8 +166,15 @@ public final class CombatHud {
         for (int i = 0; i < KEYS.length; i++) {
             boolean pressed = false;
             while (KEYS[i].consumeClick()) pressed = true;
-            if (pressed && player != null && player.life() == Life.ALIVE && view.run().phase() == Phase.ACTIVE_NODE
-                    && view.panel() == Panel.NONE && mc.screen == null && mc.isWindowActive()) {
+            boolean repeated = held[i] && KEYS[i].isDown();
+            held[i] = KEYS[i].isDown();
+            if (pressed && !repeated && player != null && player.life() == Life.ALIVE
+                    && view.run().phase() == Phase.ACTIVE_NODE && view.panel() == Panel.NONE
+                    && mc.screen == null && !mc.isPaused() && mc.isWindowActive()) {
+                // In a duplicate binding prefer the first command in the controls list.
+                boolean conflict = false;
+                for (int earlier=0; earlier<i; earlier++) if (KEYS[i].same(KEYS[earlier])) conflict = true;
+                if (conflict) continue;
                 var stats = player.combat();
                 if (i==0 && stats.firstCooldown()>0 || i==1 && stats.secondCooldown()>0) continue;
                 ClientBridge.send(i < 2 ? Verb.ABILITY : Verb.WEAPON, NONE, EMPTY, i % 2);
@@ -212,6 +224,14 @@ public final class CombatHud {
             int half=mc.font.width(key)/2+5;
             g.fill(x-half,y+10,x+half,y+23,INK);
             g.drawCenteredString(mc.font,key,x,y+12,GOLD);
+        } else if (mc.player.isUsingItem() && mc.player.getUseItem().getItem()
+                instanceof dev.lastcitadel.gameplay.VolleyItem weapon) {
+            int interval=weapon.shotInterval();
+            int age=mc.player.getTicksUsingItem();
+            boolean single=me.combat().weaponId().equals(id("arbalest"));
+            float progress=single ? Math.min(1f,(float)age/interval) : (float)(age%interval)/interval;
+            g.fill(x-9,y+9,x+9,y+12,INK);
+            g.fill(x-8,y+10,x-8+Math.round(16*progress),y+11,single && progress==1 ? GOLD : MINT);
         } else if (Hero.find(me.classId())==Hero.WARRIOR || me.combat().weaponId().equals(id("dagger"))) {
             float strength=mc.player.getAttackStrengthScale(.5f);
             if (strength < 1) {

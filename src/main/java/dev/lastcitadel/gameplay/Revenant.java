@@ -34,6 +34,8 @@ public final class Revenant extends PathfinderMob {
     public enum Guard { DOWN, RAISED, EXPOSED }
     private Guard guard = Guard.DOWN;
     private Threat threat;
+    private long controlledUntil;
+    private boolean frozen;
     private long altarStart;
     private int altarTicks;
     // At most one expiry for each of the four members of the owning arena.
@@ -121,8 +123,24 @@ public final class Revenant extends PathfinderMob {
         return Math.clamp((level().getGameTime() - data.getLong("altarStart") + partial) / ticks,0f,1f);
     }
 
+    void control(long until, boolean frost) {
+        controlledUntil = until;
+        frozen = frost;
+        publishDisplay();
+    }
+
+    public boolean controlled(long now) {
+        return entityData.get(DISPLAY).getLong("controlUntil") > now;
+    }
+
+    public boolean frostControl() { return entityData.get(DISPLAY).getBoolean("frost"); }
+
     private void publishDisplay() {
         var display = threat == null ? new CompoundTag() : threat.encode();
+        if (controlledUntil > level().getGameTime()) {
+            display.putLong("controlUntil",controlledUntil);
+            display.putBoolean("frost",frozen);
+        }
         if (guard == Guard.RAISED) display.putBoolean("guard",true);
         if (guard == Guard.EXPOSED) display.putBoolean("exposed",true);
         if (!orders.isEmpty()) display.put("orders", orders.copy());

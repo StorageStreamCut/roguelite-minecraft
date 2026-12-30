@@ -427,7 +427,7 @@ public final class Heroes implements ClassService, CombatService {
                 } else {
                     circle(level, p.position(), MAGE.value("radius"), ParticleTypes.SNOWFLAKE);
                     for (Mob mob : around(node, p.position(), MAGE.value("radius")))
-                        if (p.hasLineOfSight(mob)) freeze(mob, MAGE.ticks("duration"));
+                        if (p.hasLineOfSight(mob)) freeze(mob, MAGE);
                 }
             }
             case PRIEST -> {
@@ -455,7 +455,7 @@ public final class Heroes implements ClassService, CombatService {
         for (var mob : around(node, p.position(), WARRIOR.value("travel") + WARRIOR.value("reach"))) {
             if (!p.hasLineOfSight(mob) || !ram.contact(mob.getUUID(), mob.position())) continue;
             mob.knockback(1, -dir.x, -dir.z);
-            freeze(mob, WARRIOR.ticks("stun"));
+            freeze(mob, WARRIOR);
             CombatCues.impact(p, mob, WARRIOR, true);
         }
     }
@@ -465,8 +465,12 @@ public final class Heroes implements ClassService, CombatService {
         p.hurtMarked = true;
     }
 
-    private void freeze(Mob mob, int duration) {
-        stunned.put(mob, mob.level().getGameTime() + duration);
+    private void freeze(Mob mob, Hero source) {
+        int duration = source == MAGE ? MAGE.ticks("duration") : WARRIOR.ticks("stun");
+        long until = mob.level().getGameTime() + duration;
+        if (stunned.getOrDefault(mob,0L) >= until) return;
+        stunned.put(mob, until);
+        if (mob instanceof Revenant enemy) enemy.control(until, source == MAGE);
         mob.getNavigation().stop();
         mob.setTarget(null);
         mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duration, 9));

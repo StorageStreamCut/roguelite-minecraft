@@ -49,25 +49,31 @@ public final class ThreatRenderer {
             if (!(entity instanceof Revenant mob) || !mob.isAlive()
                     || mob.distanceToSqr(camera) > 48*48) continue;
             boolean marked = mc.player != null && mob.markedFor(mc.player.getUUID(), tick);
-            boolean guarding = mob.guard() == Revenant.Guard.RAISED && !mob.windingUp();
-            if (!mob.windingUp() && mob.affix() == Affix.NONE && !marked && !guarding) continue;
+            boolean controlled = mob.controlled(tick);
+            boolean guarding = !controlled && mob.guard() == Revenant.Guard.RAISED && !mob.windingUp();
+            if (!mob.windingUp() && mob.affix() == Affix.NONE && !marked && !guarding && !controlled) continue;
             if (out == null) out = buffers.getBuffer(type);
             if (guarding) {
                 var look = mob.getLookAngle();
                 new Ground(out,event.getPoseStack().last().pose(),camera,0)
                         .shield(mob.getPosition(partial),Math.atan2(look.z,look.x));
             }
-            if (mob.affix() != Affix.NONE || marked) {
+            if (mob.affix() != Affix.NONE || marked || controlled) {
                 var stack = event.getPoseStack();
                 var at = mob.getPosition(partial).subtract(camera);
                 stack.pushPose();
                 stack.translate(at.x, at.y, at.z);
                 EliteAura.draw(out, stack, event.getCamera().rotation(), mob.affix(), mob.tickCount + partial);
-                if (marked) {
+                if (marked || controlled) {
                     stack.translate(0, mob.getBbHeight() + .82, 0);
                     stack.mulPose(event.getCamera().rotation());
                     stack.scale(.058f, .058f, .058f);
-                    EliteAura.order(out,stack.last().pose());
+                    if (controlled) {
+                        if (marked) stack.translate(-5,0,0);
+                        EliteAura.control(out,stack.last().pose(),mob.frostControl());
+                        if (marked) stack.translate(10,0,0);
+                    }
+                    if (marked) EliteAura.order(out,stack.last().pose());
                 }
                 stack.popPose();
             }

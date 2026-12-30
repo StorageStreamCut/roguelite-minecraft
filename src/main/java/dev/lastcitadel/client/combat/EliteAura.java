@@ -37,6 +37,19 @@ final class EliteAura {
         }
     }
 
+    static void control(VertexConsumer out, Matrix4f matrix, boolean frost) {
+        var ink = new Ink(out,matrix);
+        if (frost) {
+            ink.stroke(0,-4,0,4,0xffa5f8ff);
+            ink.stroke(-3,-2,3,2,0xffa5f8ff);
+            ink.stroke(-3,2,3,-2,0xffa5f8ff);
+        } else {
+            ink.stroke(1,4,-2,0,0xffffbf63);
+            ink.stroke(-2,0,2,0,0xffffdf93);
+            ink.stroke(2,0,-1,-4,0xffffbf63);
+        }
+    }
+
     static void rune(VertexConsumer out, Matrix4f matrix, Affix affix) {
         var ink = new Ink(out, matrix);
         switch (affix) {
