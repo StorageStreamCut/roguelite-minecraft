@@ -1,9 +1,11 @@
 package dev.lastcitadel.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import dev.lastcitadel.api.Contract.Result;
 import java.util.ArrayDeque;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.UUID;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractButton;
@@ -21,11 +23,17 @@ import net.minecraft.world.phys.Vec3;
 final class ProbeControls {
     private final Minecraft mc;
     private int strafe = 1;
+    private BlockPos frontier;
 
     ProbeControls(Minecraft mc) { this.mc = mc; }
 
     void key(int code) {
         KeyMapping.click(InputConstants.Type.KEYSYM.getOrCreate(code));
+    }
+
+    boolean rejected(UUID request, Result result) {
+        return mc.screen instanceof CitadelScreen screen && screen.notice.request().equals(request)
+                && screen.notice.result() == result && !screen.notice.visible(screen.ticks).isBlank();
     }
 
     boolean disabled(String name) {
@@ -47,6 +55,7 @@ final class ProbeControls {
     }
 
     void stop() {
+        frontier = null;
         mc.options.keyUp.setDown(false);
         mc.options.keyLeft.setDown(false);
         mc.options.keyRight.setDown(false);
@@ -88,25 +97,49 @@ final class ProbeControls {
         var p = mc.player;
         boolean close = p.distanceToSqr(target) <= reach * reach && p.hasLineOfSight(target);
         var aim = close ? target.position().add(0, target.getBbHeight() * .6, 0)
-                : waypoint(mc.level, p.blockPosition(), target.blockPosition()).add(0, 1.5, 0);
-        Vec3 delta = aim.subtract(p.getEyePosition());
-        p.setYRot((float) Math.toDegrees(Math.atan2(-delta.x, delta.z)));
-        p.setXRot((float) -Math.toDegrees(Math.atan2(delta.y, delta.horizontalDistance())));
+                : Vec3.atBottomCenterOf(waypoint(mc.level, p.blockPosition(), target.blockPosition())).add(0, 1.5, 0);
+        aimAt(aim);
         mc.options.keyUp.setDown(!close);
         return close;
     }
 
+    // The last room can be beyond the client's entity tracking range. Keep a destination
+    // across frames so the driver does not turn around halfway down a long corridor.
+    void explore() {
+        if (mc.screen != null || mc.player.isSpectator()) { stop(); return; }
+        var start = mc.player.blockPosition();
+        if (frontier == null || start.equals(frontier) || !clear(mc.level, frontier)) {
+            stop();
+            frontier = waypoint(mc.level, start, null);
+            if (start.equals(frontier)) return;
+        }
+        var step = waypoint(mc.level, start, frontier);
+        if (start.equals(step)) { stop(); return; }
+        aimAt(Vec3.atBottomCenterOf(step).add(0, 1.5, 0));
+        mc.options.keyUp.setDown(true);
+    }
+
+    private void aimAt(Vec3 aim) {
+        var p = mc.player;
+        Vec3 delta = aim.subtract(p.getEyePosition());
+        p.setYRot((float) Math.toDegrees(Math.atan2(-delta.x, delta.z)));
+        p.setXRot((float) -Math.toDegrees(Math.atan2(delta.y, delta.horizontalDistance())));
+    }
+
     // M1's templates have a level floor. Walk through connected doorways, regardless of rotation.
-    private static Vec3 waypoint(Level level, BlockPos start, BlockPos end) {
+    // With no target return the furthest reachable tile in the loaded section of that floor.
+    private static BlockPos waypoint(Level level, BlockPos start, BlockPos end) {
         var queue = new ArrayDeque<BlockPos>();
         var previous = new HashMap<BlockPos, BlockPos>();
         queue.add(start);
         previous.put(start, start);
+        var last = start;
         while (!queue.isEmpty() && previous.size() < 4096) {
             var pos = queue.removeFirst();
+            last = pos;
             if (pos.equals(end)) {
                 while (!pos.equals(start) && !previous.get(pos).equals(start)) pos = previous.get(pos);
-                return Vec3.atBottomCenterOf(pos);
+                return pos;
             }
             for (var side : Direction.Plane.HORIZONTAL) {
                 var next = pos.relative(side);
@@ -116,7 +149,7 @@ final class ProbeControls {
                 }
             }
         }
-        return Vec3.atBottomCenterOf(start);
+        return end == null ? last : start;
     }
 
     private static boolean clear(Level level, BlockPos at) {

@@ -27,7 +27,7 @@ import static dev.lastcitadel.api.Contract.*;
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class KingdomProbe {
     private static final String MODE = System.getProperty("lastcitadel.probe", "");
-    private static final int GROUP = MODE.matches("coop[2-4]") ? MODE.charAt(4) - '0' : 1;
+    private static final int GROUP = MODE.equals("rejoin") ? 2 : MODE.matches("coop[2-4]") ? MODE.charAt(4) - '0' : 1;
     private static final Set<String> RELICS = Set.of("fallen_crown", "last_order", "rift", "redemption");
     private static KingdomProbe probe;
 
@@ -39,10 +39,12 @@ public final class KingdomProbe {
     private final Minecraft mc;
     private final ProbeControls input;
     private final CoopProbe coop;
+    private final RejoinProbe rejoin;
     private Step step = Step.HOME;
     private UUID party, run;
     private final Set<Integer> phases = new LinkedHashSet<>();
     private final Set<Integer> rendered = new LinkedHashSet<>();
+    private final Set<Integer> explored = new LinkedHashSet<>();
     private int ticks, next, coins, price, phaseAt, homeTicks, shownPhase;
     private Screen shown;
     private boolean done, cast;
@@ -52,6 +54,7 @@ public final class KingdomProbe {
         this.mc = mc;
         input = new ProbeControls(mc);
         coop = GROUP == 1 ? null : new CoopProbe(GROUP, input);
+        rejoin = MODE.equals("rejoin") ? new RejoinProbe(mc, input) : null;
     }
 
     // At low frame rates several ticks can run before one frame. Do not click a new
@@ -65,6 +68,7 @@ public final class KingdomProbe {
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
         if (!MODE.equals("kingdom") && !MODE.equals("collection") && GROUP == 1) return;
         var mc = Minecraft.getInstance();
+        if (probe != null && probe.rejoin != null && probe.rejoin.reconnecting()) return;
         if (mc.getCurrentServer() == null || !"127.0.0.1:25641".equals(mc.getCurrentServer().ip)) return;
         if (probe == null) probe = new KingdomProbe(mc);
         if (probe.done || mc.player == null || mc.level == null || mc.gameMode == null) return;
@@ -166,6 +170,7 @@ public final class KingdomProbe {
                 if (price <= 0 || (coop == null || coop.buyer()) && !input.click(axe.name())) return;
             }
             case LEAVE -> {
+                if (rejoin != null && !rejoin.ready(v, me, ticks, coop.buyer(), coins - price)) return;
                 if (r.wallet() != coins - price || !equipment(v)) return;
                 boolean offered = v.options().stream().anyMatch(o -> o.id().equals(id("battle_axe")));
                 if (offered == (coop == null || coop.buyer())) return;
@@ -246,11 +251,17 @@ public final class KingdomProbe {
         if (coop != null && !cast && phase == 0 && mc.screen == null && ticks % 10 == 0)
             input.key(GLFW.GLFW_KEY_X);
         var p = mc.player;
-        var target = mc.level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(64),
+        // Keep the rejoin scenario reproducible even on a server with a long tracking range.
+        var target = mc.level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(rejoin == null ? 64 : 18),
                         m -> m.isAlive() && BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).equals(id("revenant")))
                 .stream().min(Comparator.comparing((Mob m) -> phase > 0 && !m.getName().getString().contains("король"))
                         .thenComparingDouble(p::distanceToSqr)).orElse(null);
-        if (target == null) { input.stop(); return; }
+        if (target == null) {
+            if (mc.screen == null && explored.add(v.run().current()))
+                LastCitadel.LOG.info("LC_TEST exploring node={} pos={}", v.run().current(), p.blockPosition());
+            input.explore();
+            return;
+        }
         input.melee(target);
         if (phase > 0 && shownPhase == phase && phaseAt > 0 && ticks - phaseAt >= 4 && p.distanceToSqr(target) < 36) {
             shot("phase-" + phase);
