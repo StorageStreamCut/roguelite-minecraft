@@ -4,6 +4,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractButton;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
 import net.minecraft.network.chat.Component;
 import static dev.lastcitadel.api.Contract.*;
 import static dev.lastcitadel.client.CitadelStyle.*;
@@ -11,11 +12,19 @@ import static dev.lastcitadel.client.CitadelStyle.*;
 /** The server is the sole source of prices, eligibility, effects and recipient IDs. */
 final class ChoicesScreen extends CitadelScreen {
     private static final int PAGE = 5;
+    private static final int OPTIONS_TOP = 53;
     private int page, pages;
+    private AbstractButton close;
     ChoicesScreen(View view) { super(view); }
 
     private boolean readOnly() { return panel() == Panel.RELICS || panel() == Panel.ARMORY; }
     private boolean wallet() { return panel() == Panel.SHOP || panel() == Panel.EVENT; }
+
+    @Override protected ClientTooltipPositioner tooltipPositioner(ClientTooltipPositioner anchor) {
+        if (panel() == Panel.REWARD && close != null)
+            return TooltipBounds.wrap(anchor, top + OPTIONS_TOP, close.getRectangle());
+        return super.tooltipPositioner(anchor);
+    }
 
     @Override protected void build() {
         var items = view.options();
@@ -23,7 +32,7 @@ final class ChoicesScreen extends CitadelScreen {
         page = Math.min(page, pages - 1);
         boolean cards = panel() == Panel.REWARD && items.size() <= 3;
         int area = tall - 112;
-        int x = left + 16, y = top + 53;
+        int x = left + 16, y = top + OPTIONS_TOP;
         for (int i = page * PAGE; i < Math.min(items.size(), (page + 1) * PAGE); i++) {
             int w = cards ? (span - 27) / items.size() : span - 32;
             int h = cards ? area : area / PAGE;
@@ -35,7 +44,7 @@ final class ChoicesScreen extends CitadelScreen {
             button(left + span - 58, bottom - 50, 42, 19, ">", page + 1 < pages, false, "Далее",
                     () -> { page++; rebuildWidgets(); });
         }
-        button(width / 2 - 60, bottom - 50, 120, 19, "Закрыть", true, false, "Esc", this::onClose);
+        close = button(width / 2 - 60, bottom - 50, 120, 19, "Закрыть", true, false, "Esc", this::onClose);
     }
 
     private void choose(Option option) {

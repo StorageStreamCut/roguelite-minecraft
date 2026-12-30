@@ -17,7 +17,11 @@ abstract class CitadelScreen extends Screen {
     @Override
     public void setTooltipForNextRenderPass(List<FormattedCharSequence> lines,
                                              ClientTooltipPositioner positioner, boolean override) {
-        super.setTooltipForNextRenderPass(lines, TooltipBounds.wrap(positioner), override);
+        super.setTooltipForNextRenderPass(lines, tooltipPositioner(positioner), override);
+    }
+
+    protected ClientTooltipPositioner tooltipPositioner(ClientTooltipPositioner anchor) {
+        return TooltipBounds.wrap(anchor);
     }
 
     protected View view;
@@ -85,9 +89,9 @@ abstract class CitadelScreen extends Screen {
     protected abstract void build();
     protected abstract void content(GuiGraphics g, int mx, int my, float delta);
 
-    protected void button(int x, int y, int w, int h, String text, boolean enabled, boolean primary,
+    protected Action button(int x, int y, int w, int h, String text, boolean enabled, boolean primary,
                           String tip, Runnable command) {
-        addRenderableWidget(new Action(x, y, w, h, text, enabled, primary, tip, command));
+        return addRenderableWidget(new Action(x, y, w, h, text, enabled, primary, tip, command));
     }
 
     protected void send(Verb verb, UUID target, ResourceLocation key, int value) {
