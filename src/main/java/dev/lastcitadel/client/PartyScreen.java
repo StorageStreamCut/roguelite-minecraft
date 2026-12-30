@@ -76,8 +76,10 @@ final class PartyScreen extends CitadelScreen {
                     if (grouped) send(Verb.LEAVE); else onClose();
                 });
         if (launch) {
-            button(left + 24 + 2 * w, bottom - 53, w, 20, "Начать", view.run().phase() == Phase.READY, true,
-                    "Все участники должны выбрать класс и подтвердить готовность", () -> send(Verb.START));
+            boolean ready = view.run().phase() == Phase.READY;
+            button(left + 24 + 2 * w, bottom - 53, w, 20, "Начать", ready, true,
+                    ready ? "Отправиться на первый уровень" : Words.partyHint(me, view.run().phase(), true, panel()),
+                    () -> send(Verb.START));
         } else {
             button(left + span - 14 - w, bottom - 53, w, 20, "В лобби", true, true, "Продолжить в цитадели", this::onClose);
         }
@@ -125,8 +127,6 @@ final class PartyScreen extends CitadelScreen {
             g.drawString(font, fit(font, role, area - font.width(state) - 16), x + 6, yy + step - 14, MUTED, false);
             g.drawString(font, state, x + area - font.width(state) - 5, yy + step - 14, mark, false);
         }
-        status(g, bottom - 21, !leader() ? "Забег запускает лидер у портала"
-                : panel() == Panel.PORTAL ? "Для старта нужна готовность всей группы"
-                : "Подойдите к порталу и нажмите ПКМ");
+        status(g, bottom - 21, Words.partyHint(self(), view.run().phase(), leader(), panel()));
     }
 }

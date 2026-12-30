@@ -6,6 +6,15 @@ import static dev.lastcitadel.api.Contract.*;
 final class Words {
     private Words() {}
 
+    static String partyHint(Member me, Phase phase, boolean leader, Panel panel) {
+        if (me.classId().equals(EMPTY)) return "Выберите класс для забега";
+        if (!me.ready()) return "Подтвердите готовность кнопкой «Я готов»";
+        if (phase != Phase.READY) return "Ждём готовности остальных участников";
+        if (!leader) return "Все готовы · ждём старта от лидера";
+        return panel == Panel.PORTAL ? "Все готовы · нажмите «Начать»"
+                : "Подойдите к порталу и нажмите ПКМ";
+    }
+
     static String title(Panel panel) {
         return switch (panel) {
             case NONE -> "Последняя цитадель";
