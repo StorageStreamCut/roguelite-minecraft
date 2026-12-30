@@ -55,6 +55,8 @@ public final class KingdomProbe {
     private Screen shown;
     private boolean done, cast, awaitingWipe;
     private String reward;
+    private Intent delayed;
+    private View outcome;
 
     private KingdomProbe(Minecraft mc) {
         this.mc = mc;
@@ -102,6 +104,29 @@ public final class KingdomProbe {
     }
 
     private void advance(View v) {
+        if (RETRY && v.panel() == Panel.RESULT && mc.screen instanceof OutcomeScreen screen) {
+            if (delayed != null) {
+                if (outcome == null) {
+                    input.stop();
+                    outcome = v;
+                    ClientNetwork.send(delayed);
+                    next = ticks + 8;
+                    return;
+                }
+                if (!input.rejected(delayed.requestId(), Result.STALE)) return;
+                if (screen.view.result() != outcome.result() || !screen.view.message().equals(outcome.message())) {
+                    finish(false, "late reply replaced result", v);
+                    return;
+                }
+                LastCitadel.LOG.info("LC_TEST late={} result=STALE preserved={} run={}",
+                        delayed.requestId(), outcome.result(), delayed.runId());
+                shot("late");
+                delayed = null;
+                outcome = null;
+            }
+            // The wire carries the last command error. Continue with the result shown to the player.
+            v = screen.view;
+        }
         var p = mc.player;
         var r = v.run();
         var me = v.party().players().stream().filter(m -> m.id().equals(p.getUUID())).findFirst().orElseThrow();
@@ -212,6 +237,7 @@ public final class KingdomProbe {
             case BOSS -> {
                 if (!active(r, 2, "king") || r.wallet() != coins - price) return;
                 if (rescue == null ? !equipment(v) : !rescue.carrier(v, me, ticks)) return;
+                if (RETRY) delayed = v.intent(Verb.ABILITY, NONE, EMPTY, 1);
             }
             case KING -> {
                 if (RETRY && defeatedRun == null) {

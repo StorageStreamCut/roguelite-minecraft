@@ -13,6 +13,16 @@ final class OutcomeScreen extends CitadelScreen {
 
     @Override void update(View next) {
         if (next.panel() == Panel.TRAVEL) terrain.depart();
+        // RESULT uses the same wire field for the personal outcome and command failures.
+        // A late reply still acknowledges a click and carries the current party revision.
+        if (panel() == Panel.RESULT && next.panel() == Panel.RESULT && !next.requestId().equals(NONE)
+                && view.run().phase().lobby() && view.party().partyId().equals(next.party().partyId())) {
+            if (next.result() != view.result()) {
+                notice = notice.receive(next.requestId(), next.result(), ticks);
+                next = new View(next.requestId(), next.revision(), next.party(), next.run(), next.panel(),
+                        view.result(), view.message(), next.options());
+            } else notice = ScreenNotice.CLEAR;
+        }
         super.update(next);
     }
 
