@@ -42,6 +42,13 @@ final class CombatCues {
         p.playNotifySound(critical ? SoundEvents.PLAYER_ATTACK_CRIT : sound, SoundSource.PLAYERS, .45f, 1.3f);
     }
 
+    static void revived(ServerPlayer p) {
+        p.serverLevel().playSound(null,p.blockPosition(),SoundEvents.AMETHYST_BLOCK_CHIME,
+                SoundSource.PLAYERS,.8f,.65f);
+        p.serverLevel().sendParticles(ParticleTypes.END_ROD,p.getX(),p.getY()+.65,p.getZ(),
+                18,.32,.5,.32,.055);
+    }
+
     static void healed(ServerPlayer p) {
         p.serverLevel().sendParticles(ParticleTypes.HEART,p.getX(),p.getY()+1.8,p.getZ(),3,.24,.14,.24,.01);
     }

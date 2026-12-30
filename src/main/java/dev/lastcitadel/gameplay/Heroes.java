@@ -139,6 +139,7 @@ public final class Heroes implements ClassService, CombatService {
         states.put(key, copy.fighter.copy());
         copy.fighter.build.apply(actor);
         actor.setHealth((float)(hp * actor.getMaxHealth()));
+        CombatCues.revived(actor);
         return true;
     }
 

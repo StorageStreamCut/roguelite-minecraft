@@ -2,7 +2,10 @@ package dev.lastcitadel.client.combat;
 
 import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.gameplay.Hero;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -38,7 +41,10 @@ public final class CombatHud {
     @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
     public static final class Bindings {
         @SubscribeEvent public static void register(RegisterKeyMappingsEvent event) {
-            ClientBridge.onSnapshot(dev.lastcitadel.client.classselect.ClassScreen::receive);
+            ClientBridge.onSnapshot(view -> {
+                lifeChanges(view);
+                dev.lastcitadel.client.classselect.ClassScreen.receive(view);
+            });
             for (var key : KEYS) event.register(key);
             event.register(DETAILS);
         }
@@ -86,6 +92,31 @@ public final class CombatHud {
         if (me != null && me.life() == Life.ALIVE && mc.screen == null) event.setCanceled(true);
     }
 
+    // A may restore a spectator in one server tick, without a separate REVIVING snapshot.
+    private static UUID observedRun = NONE;
+    private static final Map<UUID,Life> lives = new HashMap<>();
+    private static final Map<UUID,Integer> revived = new HashMap<>();
+
+    private static void lifeChanges(View view) {
+        UUID run = view == null || view.run().phase().lobby() ? NONE : view.run().runId();
+        if (!run.equals(observedRun)) {
+            observedRun = run;
+            lives.clear();
+            revived.clear();
+        }
+        if (NONE.equals(run)) return;
+        for (var member : view.party().players()) {
+            var previous = lives.put(member.id(),member.life());
+            if (member.life() != Life.ALIVE || !member.connected()) revived.remove(member.id());
+            else if (previous != null && previous != Life.ALIVE) revived.put(member.id(),60);
+        }
+    }
+
+    private static boolean returned(View view, Member member) {
+        return view.run().runId().equals(observedRun) && member.life() == Life.ALIVE
+                && revived.containsKey(member.id());
+    }
+
     private static boolean hiddenTutorial;
 
     private static boolean inCitadel(Minecraft mc, View view) {
@@ -120,6 +151,11 @@ public final class CombatHud {
         var mc = Minecraft.getInstance();
         var view = ClientBridge.current().orElse(null);
         tutorial(mc,view);
+        if (view == null) lifeChanges(null);
+        if (!revived.isEmpty() && mc.screen == null && !mc.isPaused()) {
+            revived.replaceAll((id, ticks) -> ticks - 1);
+            revived.values().removeIf(ticks -> ticks <= 0);
+        }
         var player = self(view);
         drain(DETAILS);
         for (int i = 0; i < KEYS.length; i++) {
@@ -222,7 +258,9 @@ public final class CombatHud {
             if (ally.id().equals(me.id())) continue;
             var text=state(ally);
             int right=width-f.width(text);
-            g.fill(4,row,width+4,row+13,INK);
+            boolean back = returned(view,ally);
+            g.fill(4,row,width+4,row+13,back ? 0xf017433f : INK);
+            if (back) g.fill(4,row,6,row+13,MINT);
             var hero=Hero.find(ally.classId());
             if (hero!=null)
                 g.blit(id("textures/gui/"+hero.key.getPath()+".png"),6,row+1,11,11,0,0,32,32,32,32);
@@ -295,6 +333,20 @@ public final class CombatHud {
         return Component.translatableWithFallback("effect."+id.getNamespace()+"."+id.getPath(),id.getPath()).getString();
     }
 
+    private static ResourceLocation effectIcon(ResourceLocation effect) {
+        if (!MOD_ID.equals(effect.getNamespace())) return null;
+        String name = switch (effect.getPath()) {
+            case "bastion" -> "warrior_2";
+            case "dodge" -> "ranger_2";
+            case "weakness", "curse", "sacrifice", "mirror_first", "mirror_second", "tempered",
+                    "overload_1", "overload_2", "marked", "hardened", "vitality", "stride", "might",
+                    "focus", "bleed", "momentum", "chill", "ram_wave", "ricochet", "wildfire",
+                    "consecration", "royal_guard", "execution" -> effect.getPath();
+            default -> effect.getPath().startsWith("hunter_") ? "hunter" : null;
+        };
+        return name == null ? null : id("textures/gui/"+name+".png");
+    }
+
     private static void effects(GuiGraphics g, Font f, CombatSnapshot c, int bottom, boolean expanded) {
         var list=c.effects();
         if (list.isEmpty()) return;
@@ -308,13 +360,18 @@ public final class CombatHud {
             int right=w-5-(i%cols)*width, y=bottom-13*(i/cols+1);
             var id=list.get(i);
             String label=effect(id);
-            if (!expanded && i==limit-1 && list.size()>limit) label="+"+(list.size()-limit+1)+"  ·  "+key(f,DETAILS,42)+"  Эффекты";
-            label=fit(f,label,width-8);
+            boolean more = !expanded && i==limit-1 && list.size()>limit;
+            if (more) label="+"+(list.size()-limit+1)+"  ·  "+key(f,DETAILS,42)+"  Эффекты";
+            var icon = more ? null : effectIcon(id);
+            int pad = icon == null ? 8 : 20;
+            label=fit(f,label,width-pad);
             int color=switch(id.getPath()) {
                 case "weakness","curse","sacrifice" -> RED;
                 default -> MINT;
             };
-            g.fill(expanded ? right-width : right-f.width(label)-8,y,right,y+12,INK);
+            int left = expanded ? right-width : right-f.width(label)-pad;
+            g.fill(left,y,right,y+12,INK);
+            if (icon != null) g.blit(icon,left+2,y,12,12,0,0,16,16,16,16);
             g.drawString(f,label,right-f.width(label)-4,y+2,color);
         }
     }
@@ -338,6 +395,12 @@ public final class CombatHud {
             if (member.life()!=Life.REVIVING)
                 g.drawCenteredString(f,"Возврат через носителя души или торговца",w/2,y+25,TEXT);
             return;
+        }
+        if (returned(view,member) && !expanded) {
+            var message=fit(f,Component.translatable("hud.lastcitadel.revived").getString(),w/2-36);
+            g.fill(4,y-22,30+f.width(message),y-4,0xf017433f);
+            g.blit(id("textures/gui/revival.png"),6,y-21,0,0,16,16,16,16);
+            g.drawString(f,message,25,y-17,MINT);
         }
         effects(g,f,c,y-3,expanded);
         int span=Math.min(490,w-8), left=(w-span)/2, a=span*28/100, b=span*44/100;
