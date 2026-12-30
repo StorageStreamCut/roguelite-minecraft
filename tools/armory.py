@@ -1,12 +1,15 @@
 """Original 32 px inventory sprites and class insignia. Python 3 + Pillow, no game files as inputs."""
 import json
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image, ImageColor, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1] / 'src/main/resources/assets/lastcitadel'
 INK, BRASS, GOLD, EDGE = '#18172d', '#a7653f', '#ffc978', '#fff4c2'
 TEAL, VIOLET, SUN = '#56e8bd', '#be94ff', '#ffec85'
 NAMES = {
+    'sword_shield': ('Меч стражи', 'Guard sword'),
+    'battle_axe': ('Боевой топор', 'Battle axe'),
+    'citadel_shield': ('Щит цитадели', 'Citadel shield'),
     'greatsword': ('Тяжёлый меч', 'Greatsword'),
     'arbalest': ('Арбалет', 'Arbalest'),
     'swift_bow': ('Скорострельный лук', 'Swift bow'),
@@ -24,8 +27,23 @@ NAMES = {
     'wand': ('Боевой жезл', 'War wand'),
 }
 
+WARRIOR = json.loads((Path(__file__).resolve().parents[1] / 'art/armory/warrior.json').read_text())
+
+
+def pixel_sheet(key):
+    source = WARRIOR[key]
+    colors = {k: ImageColor.getcolor(color, 'RGBA') for k, color in source['palette'].items()}
+    rows = source['rows']
+    if len(rows) not in (16, 32) or any(len(row) != len(rows) for row in rows):
+        raise ValueError(f'Expected a square 16 or 32 pixel pattern for {key}')
+    image = Image.new('RGBA', (len(rows), len(rows)))
+    image.putdata([colors[c] for row in rows for c in row])
+    return image
+
 
 def sprite(name):
+    if name in WARRIOR:
+        return pixel_sheet(name).resize((32, 32), Image.Resampling.NEAREST)
     canvas = Image.new('RGBA', (32, 32))
     pen = ImageDraw.Draw(canvas)
 
@@ -230,11 +248,19 @@ def weapon_models(key):
         return {'parent':'minecraft:item/handheld', 'textures':layers}
 
     def write(name,data):
-        (ROOT / f'models/item/{name}.json').write_text(json.dumps(data,indent=2)+'\n')
+        indent = 2 if key in BOWS or key in RELICS or key == 'citadel_shield' else None
+        (ROOT / f'models/item/{name}.json').write_text(json.dumps(data, indent=indent) + '\n')
 
     base = model(key)
     if key in RELICS:
         gleam(key)
+    if key == 'citadel_shield':
+        name = 'citadel_shield_guard'
+        sprite(name).save(ROOT / f'textures/item/{name}.png')
+        write(name, model(name))
+        base['overrides'] = [
+            {'predicate': {'lastcitadel:guard': 1}, 'model': f'lastcitadel:item/{name}'}
+        ]
     if key in BOWS:
         base['overrides'] = []
         for step, (pose, threshold) in enumerate([('release',.25),('draw',.5),('ready',1)]):
@@ -248,11 +274,8 @@ def weapon_models(key):
 def export():
     for key in NAMES:
         sprite(key).save(ROOT / f'textures/item/{key}.png')
-        if key in BOWS or key in RELICS:
-            weapon_models(key)
-            continue
-        model = dict(parent='minecraft:item/handheld', textures={'layer0': f'lastcitadel:item/{key}'})
-        (ROOT / f'models/item/{key}.json').write_text(json.dumps(model) + '\n')
+        weapon_models(key)
+    pixel_sheet('citadel_shield').save(ROOT / 'textures/gui/warrior.png')
     for role, key in [('ranger','short_bow'), ('mage','staff'), ('priest','wand')]:
         sprite(key).save(ROOT / f'textures/gui/{role}.png')
     for i, lang in enumerate(['ru_ru','en_us']):

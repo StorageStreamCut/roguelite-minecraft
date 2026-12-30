@@ -4,6 +4,7 @@ import dev.lastcitadel.gameplay.VolleyItem;
 import java.util.List;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.ShieldItem;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -17,6 +18,10 @@ public final class WeaponPoses {
 
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
+            if (BuiltInRegistries.ITEM.get(id("citadel_shield")) instanceof ShieldItem shield) {
+                ItemProperties.register(shield, id("guard"), (stack, level, user, seed) ->
+                        user != null && user.getUseItem() == stack && user.isBlocking() ? 1f : 0f);
+            }
             for (String name : List.of("short_bow", "swift_bow", "last_order", "arbalest")) {
                 if (!(BuiltInRegistries.ITEM.get(id(name)) instanceof VolleyItem weapon)) continue;
                 boolean single = name.equals("arbalest");
