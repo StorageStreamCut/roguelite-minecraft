@@ -8,6 +8,7 @@
     "greatsword": { "attack": 10, "speed": -3.25 },
     "fallen_crown": { "attack": 9, "speed": -3.1 }
   },
+  "cleave": { "radius": 4.0, "cosine": 0.5, "power": 6, "targets": 3 },
   "crown": { "interval": 35, "power": 8, "radius": 5 },
   "order": { "interval": 45, "power": 10, "radius": 2 },
   "rift": { "interval": 80, "power": 3, "radius": 3 },

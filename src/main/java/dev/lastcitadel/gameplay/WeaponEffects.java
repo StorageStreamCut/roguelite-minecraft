@@ -94,6 +94,25 @@ final class WeaponEffects {
         var gear = Gear.of(f.kit.weapon());
         long now = p.level().getGameTime();
         if (gear == Gear.AXE) mob.knockback(1, p.getX() - mob.getX(), p.getZ() - mob.getZ());
+        if (gear == Gear.GREATSWORD) {
+            var cleave = SETTINGS.cleave();
+            var direction = mob.position().subtract(p.position()).multiply(1,0,1).normalize();
+            if (direction.lengthSqr() == 0) return;
+            var arc = Threat.sweep(p.position(),direction,cleave.radius(),cleave.cosine(),now,1);
+            // around() uses a sphere. Include targets up to the arc's 1.5-block height tolerance.
+            var victims = around(node,p.position(),Math.hypot(cleave.radius(),1.5)).stream()
+                    .filter(other -> other != mob && arc.contains(other.position()) && p.hasLineOfSight(other))
+                    .sorted(Comparator.comparingDouble((Mob other) -> other.distanceToSqr(p)).thenComparing(Mob::getUUID))
+                    .limit(cleave.targets()).toList();
+            var at = p.position().add(direction.scale(1.4)).add(0,1,0);
+            p.serverLevel().sendParticles(ParticleTypes.SWEEP_ATTACK, at.x,at.y,at.z, 1,0,0,0,0);
+            p.serverLevel().playSound(null,p.blockPosition(),net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_SWEEP,
+                    net.minecraft.sounds.SoundSource.PLAYERS,.8f,.7f);
+            for (var other : victims) {
+                if (!node.active()) break;
+                service.strike(node,p,other,f.build.weapon(gear,cleave.power()),false);
+            }
+        }
         if (gear == Gear.CROWN && now >= f.nextRelic) {
             var wave = SETTINGS.crown();
             f.nextRelic = now + wave.interval();

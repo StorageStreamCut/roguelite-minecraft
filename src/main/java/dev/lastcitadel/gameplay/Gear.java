@@ -16,7 +16,7 @@ enum Gear {
     STAFF(MAGE, "staff", "Посох мага", "Магические снаряды"),
     WAND(PRIEST, "wand", "Боевой жезл", "Световой луч"),
     AXE(WARRIOR, "battle_axe", "Боевой топор", "Тяжёлый удар отбрасывает врага", Tier.RARE),
-    GREATSWORD(WARRIOR, "greatsword", "Тяжёлый меч", "Медленный широкий замах с высоким уроном", Tier.RARE),
+    GREATSWORD(WARRIOR, "greatsword", "Тяжёлый меч", "Полный замах задевает врагов перед вами", Tier.RARE),
     ARBALEST(RANGER, "arbalest", "Арбалет", "Один мощный дальний выстрел за нажатие", Tier.RARE),
     SWIFT(RANGER, "swift_bow", "Скорострельный лук", "Короткая дистанция и быстрые серии", Tier.RARE),
     FIRE(MAGE, "flame_staff", "Огненный посох", "Вспышка задевает соседей цели", Tier.RARE),
@@ -80,12 +80,22 @@ enum Gear {
         }
     }
 
-    record Settings(Map<String,Integer> prices, Map<String,Melee> melee, Pulse crown, Pulse order, Pulse rift,
+    record Cleave(float radius, float cosine, float power, int targets) {
+        Cleave {
+            Balance.range("cleave radius", radius, 1, 6);
+            Balance.range("cleave cosine", cosine, 0, .95);
+            Balance.range("cleave power", power, .1, 40);
+            Balance.range("cleave targets", targets, 1, 8);
+        }
+    }
+
+    record Settings(Map<String,Integer> prices, Map<String,Melee> melee, Cleave cleave, Pulse crown, Pulse order, Pulse rift,
                     Pulse redemption, int markTicks, int riftTicks, int riftPeriod, int chainHits, int chainRange,
                     float fireSplash, int chillTicks, float sceptreHeal, int sceptreTicks, int weaponWeight, int uniqueWeight) {
         Settings {
             prices = Map.copyOf(prices);
             melee = Map.copyOf(melee);
+            Objects.requireNonNull(cleave, "cleave");
             List.of(crown, order, rift, redemption);
             Balance.range("markTicks", markTicks, 1, 1200);
             Balance.range("riftTicks", riftTicks, 1, 1200);

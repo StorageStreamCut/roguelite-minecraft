@@ -1,6 +1,8 @@
 package dev.lastcitadel.gameplay;
 
 import net.minecraft.world.item.*;
+import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import static dev.lastcitadel.api.Contract.MOD_ID;
@@ -37,8 +39,14 @@ final class Armory {
     private static DeferredItem<SwordItem> sword(String key) {
         return ITEMS.register(key, () -> {
             var config = Gear.SETTINGS.melee().get(key);
-            return new SwordItem(Tiers.IRON, weapon().attributes(
-                    SwordItem.createAttributes(Tiers.IRON, config.attack(), config.speed())));
+            var properties = weapon().attributes(SwordItem.createAttributes(Tiers.IRON, config.attack(), config.speed()));
+            if (!key.equals("greatsword")) return new SwordItem(Tiers.IRON, properties);
+            // The configured arc replaces the vanilla sweep. Never resolve a second area hit.
+            return new SwordItem(Tiers.IRON, properties) {
+                @Override public boolean canPerformAction(ItemStack stack, ItemAbility ability) {
+                    return ability != ItemAbilities.SWORD_SWEEP && super.canPerformAction(stack, ability);
+                }
+            };
         });
     }
 
