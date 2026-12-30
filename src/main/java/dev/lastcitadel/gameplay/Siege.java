@@ -3,6 +3,8 @@ package dev.lastcitadel.gameplay;
 import java.util.*;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.phys.Vec3;
+import static dev.lastcitadel.gameplay.Bestiary.Affix;
 import static dev.lastcitadel.api.Contract.*;
 import static dev.lastcitadel.api.WorldContentManifest.*;
 
@@ -10,7 +12,7 @@ import static dev.lastcitadel.api.WorldContentManifest.*;
 final class Siege extends Dungeon {
     private int hp = RULES.altarHealth(), wave, next, blocked;
     private Marker altar;
-    private final Map<UUID,Integer> windups = new HashMap<>();
+    private final Map<UUID,Integer> strikes = new HashMap<>();
     private final List<Marker> gates = new ArrayList<>();
     private boolean defending;
 
@@ -59,24 +61,30 @@ final class Siege extends Dungeon {
         }
 
         var at = feet(altar);
-        windups.keySet().retainAll(enemies.keySet());
         for (var entry : enemies.entrySet()) {
             var mob = entry.getValue();
             var slow = mob.getEffect(MobEffects.MOVEMENT_SLOWDOWN);
-            if (!mob.isAlive() || slow != null && slow.getAmplifier() >= 9) {
-                windups.remove(entry.getKey());
+            boolean stunned = slow != null && slow.getAmplifier() >= 9;
+            boolean distant = mob.distanceToSqr(at) > RULES.altarRadius() * RULES.altarRadius();
+            if (!mob.isAlive() || stunned || distant) {
+                cancelStrike(mob);
+                if (stunned) mob.getNavigation().stop();
+                else if (mob.isAlive() && time % 10 == 0) mob.getNavigation().moveTo(at.x,at.y,at.z,1.1);
                 continue;
             }
-            if (mob.distanceToSqr(at) > 2.5 * 2.5) {
-                windups.remove(entry.getKey());
-                if (time % 10 == 0) mob.getNavigation().moveTo(at.x,at.y,at.z,1.1);
-                continue;
-            }
-            int elapsed = windups.merge(entry.getKey(),1,Integer::sum);
-            if (elapsed % 8 == 1) Targeting.trail(node.level().orElseThrow(),mob.getEyePosition(),
+            mob.getNavigation().stop();
+            // The first strike always gives the full warning. Haste shortens only repeats.
+            int due = strikes.computeIfAbsent(entry.getKey(), id -> time + RULES.attackInterval() - 1);
+            if (mob.affix()==Affix.REPULSE && !mob.windingUp() && due > time)
+                mob.warn(Threat.circles(List.of(at), RULES.altarRadius(), mob.level().getGameTime(), due-time));
+            if ((due-time) % 8 == 0) Targeting.trail(node.level().orElseThrow(),mob.getEyePosition(),
                     at.add(0,1,0),ParticleTypes.FLAME);
-            if (elapsed >= RULES.attackInterval()) {
-                windups.remove(entry.getKey());
+            if (time >= due) {
+                int repeat = RULES.attackInterval();
+                if (mob.affix()==Affix.HASTE) repeat = (int)Math.round(repeat * Bestiary.DATA.haste());
+                strikes.put(entry.getKey(),time + repeat);
+                if (mob.affix()==Affix.SIPHON) mob.heal(Bestiary.DATA.siphon());
+                if (mob.affix()==Affix.REPULSE) repel(mob,at);
                 hp = Math.max(0, hp - RULES.altarDamage());
                 display(altar,100 * hp / RULES.altarHealth());
                 mob.swing(net.minecraft.world.InteractionHand.MAIN_HAND,true);
@@ -87,13 +95,39 @@ final class Siege extends Dungeon {
         }
     }
 
+    private void repel(Revenant mob, Vec3 at) {
+        var area = mob.threat();
+        mob.warn(null);
+        if (area == null) return;
+        for (var id : node.members()) {
+            var player = node.player(id).orElse(null);
+            if (player == null || !node.alive(id) || !player.isAlive() || player.isSpectator()
+                    || player.level() != mob.level() || !area.contains(player.position())
+                    || !mob.hasLineOfSight(player)) continue;
+            player.knockback(Bestiary.DATA.repulse(),at.x-player.getX(),at.z-player.getZ());
+            player.hurtMarked = true;
+        }
+    }
+
+    private void cancelStrike(Revenant mob) {
+        strikes.remove(mob.getUUID());
+        if (mob.windingUp()) mob.warn(null);
+    }
+
+    @Override public void cleanup() {
+        strikes.clear();
+        super.cleanup();
+    }
+
     private Marker gate(int index) {
         return gates.get(Math.floorMod(node.seed() + wave + index,gates.size()));
     }
 
     @Override public void onDeath(UUID entity, UUID killer) {
-        boolean last = active() && enemies.size() == 1 && enemies.containsKey(entity);
+        var attacker = enemies.get(entity);
+        boolean last = active() && enemies.size() == 1 && attacker != null;
         super.onDeath(entity,killer);
+        if (attacker != null && !enemies.containsKey(entity)) cancelStrike(attacker);
         if (last && enemies.isEmpty()) next = time + RULES.waveDelay();
     }
 

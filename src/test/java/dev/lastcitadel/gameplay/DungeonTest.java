@@ -27,6 +27,7 @@ class DungeonTest {
             modes.add(selected);
         }
         assertEquals(Set.of(Clearance.class, Siege.class, Ritual.class, Rifts.class), modes);
-        assertThrows(IllegalArgumentException.class, () -> new Dungeon.Rules(10,3,80,40,1,1,1,1,2,9000,3,2,10));
+        assertThrows(IllegalArgumentException.class, () -> new Dungeon.Rules(10,3,80,40,1,1,1,1,2,9000,3,2,10,2.5));
+        assertThrows(IllegalArgumentException.class, () -> new Dungeon.Rules(10,3,80,40,1,40,30,1,2,9000,3,2,10,0));
     }
 }

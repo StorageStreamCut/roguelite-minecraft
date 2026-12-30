@@ -98,6 +98,64 @@ public class ObjectiveTests {
     }
 
     @GameTest(template = "kingdom/throne")
+    public static void eliteSiege(GameTestHelper h) {
+        var rules = Dungeon.RULES;
+        for (var affix : Bestiary.Affix.values()) {
+            try (var run = new BattleFixture(h); var other = new BattleFixture(h)) {
+                var player = run.add("warrior");
+                var stranger = other.add("mage");
+                int threat = Bestiary.threat(run.stage(),run.difficulty(),run.partySize());
+                run.seed = java.util.stream.LongStream.range(0,10000)
+                        .filter(seed -> Bestiary.roll(seed,0,threat).affix()==affix).findFirst().orElseThrow();
+                var task = new Siege();
+                task.init(run);
+                var at = Dungeon.feet(task.objectives.getFirst());
+                player.setPos(at.add(1,0,0));
+                stranger.setPos(player.position());
+                for (int i=0; i<=rules.waveDelay(); i++) task.tick();
+                var wave = List.copyOf(task.enemies.values());
+                var attacker = wave.getFirst();
+                h.assertTrue(attacker.affix()==affix,"Unexpected elite");
+                for (var mob : wave) mob.setPos(at.add(0,0,-5));
+                attacker.setPos(at);
+                attacker.setHealth(3);
+                boolean push = affix==Bestiary.Affix.REPULSE;
+                for (int i=0;i<rules.attackInterval()-1;i++) task.tick();
+                h.assertTrue(attacker.windingUp()==push && task.snapshot().progress()==rules.altarHealth(),
+                        "Early hit or missing altar warning " + affix);
+                // Interrupting a nearly completed strike must restart the entire warning.
+                attacker.setPos(at.add(0,0,-4));
+                task.tick();
+                h.assertTrue(!attacker.windingUp(),"Stale altar warning");
+                attacker.setPos(at);
+                for (int i=0;i<rules.attackInterval()-1;i++) task.tick();
+                h.assertTrue(task.snapshot().progress()==rules.altarHealth(),"Windup did not reset");
+                task.tick();
+                int hp = rules.altarHealth()-rules.altarDamage();
+                h.assertTrue(task.snapshot().progress()==hp && !attacker.windingUp(),"Missing altar hit");
+                h.assertTrue(attacker.getHealth()==3+(affix==Bestiary.Affix.SIPHON ? Bestiary.DATA.siphon() : 0),
+                        "Altar siphon");
+                h.assertTrue((player.getDeltaMovement().x>0)==push && stranger.getDeltaMovement().lengthSqr()==0,
+                        "Knockback escaped the siege");
+                player.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                player.setPos(at.add(5,0,0));
+                int delay = affix==Bestiary.Affix.HASTE ?
+                        (int)Math.round(rules.attackInterval()*Bestiary.DATA.haste()) : rules.attackInterval();
+                for (int i=0;i<delay-1;i++) task.tick();
+                h.assertTrue(task.snapshot().progress()==hp,"Early second strike");
+                task.tick();
+                h.assertTrue(task.snapshot().progress()==hp-rules.altarDamage()
+                        && player.getDeltaMovement().lengthSqr()==0,"Wrong repeat or distant knockback " + affix);
+                task.tick();
+                defeat(run,task);
+                h.assertTrue(!attacker.windingUp(),"Dead attacker still winding up");
+                task.cleanup();
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(template = "kingdom/throne")
     public static void wipeAndInvalid(GameTestHelper h) {
         for (int mode = 0; mode < 3; mode++) for (Dungeon task : List.of(new Clearance(),new Ritual(),new Rifts(),new Siege())) {
             try (var run = new BattleFixture(h)) {

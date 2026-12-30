@@ -15,7 +15,7 @@ import static dev.lastcitadel.api.WorldContentManifest.*;
 abstract class Dungeon implements Gameplay.ObjectiveHandler {
     record Rules(int maxAlive, int waves, int waveDelay, int altarHealth, int altarDamage,
                  int attackInterval, int riftInterval, int riftLimit, double reach, int timeLimit,
-                 int stagesPerGuard, int siegeBase, double riftWake) {
+                 int stagesPerGuard, int siegeBase, double riftWake, double altarRadius) {
         Rules {
             Balance.range("maxAlive",maxAlive,6,40);
             Balance.range("waves",waves,2,10);
@@ -30,6 +30,7 @@ abstract class Dungeon implements Gameplay.ObjectiveHandler {
             Balance.range("stagesPerGuard",stagesPerGuard,1,10);
             Balance.range("siegeBase",siegeBase,1,maxAlive);
             Balance.range("riftWake",riftWake,reach,24);
+            Balance.range("altarRadius",altarRadius,1,4);
         }
     }
     static final Rules RULES = Balance.load("objectives",Rules.class);
