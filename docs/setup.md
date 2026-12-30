@@ -22,6 +22,37 @@ $env:Path = "$env:JAVA_HOME\bin;$env:Path"
 
 В другом checkout укажите свой JDK 21. В Linux используйте `./gradlew` вместо `.\gradlew.bat`. Первая сборка загружает зависимости и подготавливает исходники игры. `./gradlew tasks --all` перечисляет задачи. `build/libs/lastcitadel-0.1.0.jar` устанавливается в mods на обеих сторонах с той же версией NeoForge. Сохраните резервную копию существующего мира перед тестами. При отсутствии модуля B полноценный забег недоступен. Тестовый набор загружается только в dev runs, отключается флагом `-Pfixture=false`.
 
+### Один установочный JAR из A и B
+
+Для передачи тестировщикам возьмите два зафиксированных коммита. Git подготовит общее дерево в отдельном каталоге. Локальные правки в него не попадут. В PowerShell с JDK 21 и загруженными зависимостями выполните из корня репозитория
+
+```powershell
+git fetch origin
+if ($LASTEXITCODE) { throw 'git fetch' }
+$a = git rev-parse --verify origin/feature/core-run
+if ($LASTEXITCODE) { throw 'core-run' }
+$b = git rev-parse --verify origin/feature/gameplay-content
+if ($LASTEXITCODE) { throw 'gameplay-content' }
+$tree = git merge-tree --write-tree $a $b
+if ($LASTEXITCODE) { throw 'Согласуйте конфликты с B' }
+$out = "build/QA-A$($a.Substring(0,8))-B$($b.Substring(0,8))"
+New-Item $out -ItemType Directory -ErrorAction Stop | Out-Null
+git archive --format=tar "--output=$out/src.tar" $tree
+if ($LASTEXITCODE) { throw 'git archive' }
+tar -xf "$out/src.tar" -C $out
+if ($LASTEXITCODE) { throw 'tar' }
+Push-Location $out
+try {
+    .\gradlew.bat --offline --console=plain "-PcoreCommit=$a" "-PgameplayCommit=$b" assemble
+    if ($LASTEXITCODE) { throw 'assemble' }
+    python tools/verify_jar.py
+    if ($LASTEXITCODE) { throw 'verify_jar' }
+    Get-FileHash build/libs/lastcitadel-0.1.0.jar -Algorithm SHA256
+} finally { Pop-Location }
+```
+
+Для повторной сборки той же пары выберите свежий каталог. Сверьте полные SHA в `META-INF/MANIFEST.MF` по полям `LastCitadel-Core-Commit` и `LastCitadel-Gameplay-Commit`. Проверьте наличие реализации B и её ресурсов в архиве. Сохраните оба SHA и SHA-256 файла в handoff. На клиент и сервер установите по одной копии одного и того же JAR из `$out/build/libs`. Сборка без обоих параметров по-прежнему подходит для локальной разработки каждой ветки.
+
 ## Изолированная локальная проверка
 
 `./gradlew runClient` использует run-client, `runServer` — run-server, `runGameTestServer` — run-gametest. Не запускайте clean при работающих процессах. Для обычного сервера владелец должен принять [EULA](https://aka.ms/MinecraftEULA) в run-server/eula.txt. Этот файл, серверные данные, кэши и JDK не входят в Git.

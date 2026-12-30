@@ -105,6 +105,16 @@ tasks.named('processResources') {
     }
 }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('jar', Jar) {
+    def core = providers.gradleProperty('coreCommit').orNull
+    def gameplay = providers.gradleProperty('gameplayCommit').orNull
+    if (core != null || gameplay != null) {
+        if (!(core ==~ /[0-9a-f]{40}/) || !(gameplay ==~ /[0-9a-f]{40}/)) {
+            throw new GradleException('Supply both -PcoreCommit and -PgameplayCommit as full Git commit IDs')
+        }
+        manifest.attributes('LastCitadel-Core-Commit': core, 'LastCitadel-Gameplay-Commit': gameplay)
+    }
+}
 tasks.named('test') {
     useJUnitPlatform()
     testLogging { events 'failed', 'skipped' }
