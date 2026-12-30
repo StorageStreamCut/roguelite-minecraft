@@ -50,6 +50,7 @@ abstract class CitadelScreen extends Screen {
     void update(View next) {
         if (waiting.equals(next.requestId())) waiting = NONE;
         boolean changed = next.revision() != view.revision() || !next.options().equals(view.options())
+                || next.run().wallet() != view.run().wallet()
                 || !next.party().equals(view.party()) || !next.run().route().equals(view.run().route());
         view = next;
         report(next);

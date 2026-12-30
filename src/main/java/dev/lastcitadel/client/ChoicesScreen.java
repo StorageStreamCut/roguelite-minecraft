@@ -28,10 +28,19 @@ final class ChoicesScreen extends CitadelScreen {
     private boolean sharedDetails;
     private int detailPage;
     private ChoiceKey preview;
+    private int walletBefore, balanceUntil;
     ChoicesScreen(View view) { super(view); }
 
     private boolean readOnly() { return panel() == Panel.RELICS || panel() == Panel.ARMORY; }
     private boolean wallet() { return panel() == Panel.SHOP || panel() == Panel.EVENT; }
+
+    @Override void update(View next) {
+        if (wallet() && next.run().wallet() != view.run().wallet()) {
+            walletBefore = view.run().wallet();
+            balanceUntil = ticks + 50;
+        }
+        super.update(next);
+    }
 
     @Override protected ClientTooltipPositioner tooltipPositioner(ClientTooltipPositioner anchor) {
         if (close != null)
@@ -88,8 +97,9 @@ final class ChoicesScreen extends CitadelScreen {
 
     @Override protected void content(GuiGraphics g, int mx, int my, float delta) {
         String subtitle = switch (panel()) {
-            case SHOP, EVENT -> "Общий кошелёк  ·  " + view.run().wallet();
-            case REWARD -> "Личная награда  ·  один вариант";
+            case SHOP, EVENT -> "Общий кошелёк  ·  " + (ticks < balanceUntil ? walletBefore + " → " : "")
+                    + view.run().wallet();
+            case REWARD -> view.message().isBlank() ? "Личная награда" : view.message();
             case RELICS -> "Реликвии и оружие  ·  только просмотр";
             case ARMORY -> "Стартовое оружие классов";
             case TAILOR -> "Открытые украшения";
@@ -190,9 +200,7 @@ final class ChoicesScreen extends CitadelScreen {
             revive = panel() == Panel.SHOP && !o.target().equals(NONE) && !o.target().equals(view.run().runId());
             active = !readOnly() && o.enabled();
             price = wallet() && o.price() > 0 ? o.price() + " мон." : "";
-            String reason = active || readOnly() ? "" : wallet() && o.price() > view.run().wallet()
-                    ? Words.result(Result.NO_FUNDS) : panel() == Panel.TAILOR || panel() == Panel.CHALLENGES
-                    ? "Выбрано" : "Сейчас недоступно";
+            String reason = paymentHint();
             String tip = o.name() + (price.isBlank() ? "" : " · " + price)
                     + (o.description().isBlank() ? "" : "\n" + o.description()) + (reason.isBlank() ? "" : "\n" + reason);
             narration = Component.literal(tip);
@@ -205,6 +213,19 @@ final class ChoicesScreen extends CitadelScreen {
             var lines = font.split(Component.literal(summary), span - 32);
             details = summary.isBlank() ? List.of() : !sharedDetails && lines.size() > 2
                     ? font.split(Component.literal(summary), span - 104) : lines;
+        }
+
+        private String paymentHint() {
+            if (readOnly()) return "";
+            if (selected()) return "Выбрано";
+            if (revive && view.party().players().stream().noneMatch(m -> m.id().equals(option.target()) && m.connected()))
+                return "Игрок вне сети";
+            if (!price.isBlank()) {
+                int left = view.run().wallet() - option.price();
+                if (active) return "Останется " + left + " мон.";
+                if (left < 0) return "Не хватает " + (-left) + " мон.";
+            }
+            return active ? "" : "Сейчас недоступно";
         }
 
         private boolean selected() {

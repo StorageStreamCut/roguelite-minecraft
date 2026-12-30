@@ -232,6 +232,17 @@ final class Journey {
         };
     }
 
+    boolean rewardSecond() {
+        return phase == Phase.NODE_CLEARED && deadline > now && (deadline - now) % 20 == 0;
+    }
+
+    String rewardHint(Seat seat) {
+        if (commerce == null || !seat.alive() || !commerce.pending(seat.id)) return "";
+        if (phase == Phase.ACTIVE_NODE) return "Личная награда";
+        if (phase != Phase.NODE_CLEARED) return "";
+        return "Личная награда  ·  " + Math.ceilDiv(deadline - now, 20) + " с";
+    }
+
     Result open(Seat s, Panel panel) {
         if (panel == Panel.ROUTE && phase == Phase.ROUTE_SELECTION) {
             if (s.alive() && !arena.near(s.id, MarkerType.PORTAL)) return Result.TOO_FAR;

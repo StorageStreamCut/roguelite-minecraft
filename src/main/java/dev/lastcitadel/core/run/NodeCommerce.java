@@ -125,15 +125,16 @@ final class NodeCommerce {
         }
         if (seat.panel == Panel.SHOP && run.type() == NodeType.MERCHANT) {
             for (OfferDef o : offers.getOrDefault(seat.id, Map.of()).values()) {
-                if (!matches(seat, o.classId())) continue;
+                if (!matches(seat, o.classId()) || run.now - opened >= o.ttlTicks()) continue;
                 var d = o.display();
                 list.add(new Option(d.id(), d.name(), d.description(), d.icon(), o.cost(),
-                        seat.alive() && run.now - opened < o.ttlTicks() && run.wallet.balance() >= o.cost(), NONE));
+                        seat.alive() && run.wallet.balance() >= o.cost(), NONE));
             }
             for (Seat dead : run.party.seats.values()) if (dead.life == Life.SPECTATING_DEAD && !dead.expired) {
                 int price = run.rules.revivePrice();
-                list.add(new Option(id("revive"), "Возродить · " + dead.name, "Вернуть участника в бой",
-                        id("revive"), price, seat.alive() && dead.online && run.wallet.balance() >= price, dead.id));
+                String effect = "Возврат с " + Math.round(run.rules.reviveFraction() * 100) + "% здоровья";
+                list.add(new Option(id("revive"), "Возродить · " + dead.name, effect, id("textures/gui/revival.png"),
+                        price, seat.alive() && dead.online && run.wallet.balance() >= price, dead.id));
             }
         }
         if ((seat.panel == Panel.EVENT || seat.panel == Panel.SHOP) && run.handler != null && run.phase == Phase.ACTIVE_NODE) {

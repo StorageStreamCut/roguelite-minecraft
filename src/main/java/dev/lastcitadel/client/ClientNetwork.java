@@ -67,14 +67,26 @@ public final class ClientNetwork {
     }
 
     // The vanilla action bar lasts 60 ticks, often well into the next fight.
-    @SubscribeEvent public static void routeHint(RenderGuiEvent.Post event) {
+    @SubscribeEvent public static void menuHint(RenderGuiEvent.Post event) {
         var mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null || mc.options.hideGui) return;
         var view = ClientBridge.current().orElse(null);
-        if (view == null || view.panel() != Panel.NONE || view.run().phase() != Phase.ROUTE_SELECTION) return;
+        if (view == null || view.panel() != Panel.NONE) return;
+        var phase = view.run().phase();
+        String text;
+        if (phase == Phase.ROUTE_SELECTION) {
+            var use = mc.options.keyUse.getTranslatedKeyMessage().getString();
+            String controls = mc.player.isSpectator() ? MENU.getTranslatedKeyMessage().getString() : use + " по порталу";
+            text = "Выбор маршрута  ·  " + controls;
+        } else if ((phase == Phase.NODE_CLEARED || phase == Phase.ACTIVE_NODE) && !view.message().isBlank()) {
+            text = MENU.getTranslatedKeyMessage().getString() + "  ·  " + view.message();
+        } else if (phase == Phase.NODE_CLEARED) text = "Отряд выбирает награды";
+        else return;
         var g = event.getGuiGraphics();
-        String controls = mc.player.isSpectator() ? MENU.getTranslatedKeyMessage().getString() : "ПКМ по порталу";
-        g.drawCenteredString(mc.font, "Выбор маршрута  ·  " + controls, g.guiWidth() / 2, g.guiHeight() - 78, CitadelStyle.GOLD);
+        text = CitadelStyle.fit(mc.font, text, g.guiWidth() - 28);
+        int x = g.guiWidth() / 2, y = g.guiHeight() - 85, half = mc.font.width(text) / 2 + 8;
+        g.fill(x - half, y - 4, x + half, y + 12, 0xdf110f21);
+        g.drawCenteredString(mc.font, text, x, y, CitadelStyle.GOLD);
     }
 
     static void receive(View view) {

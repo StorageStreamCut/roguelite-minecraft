@@ -378,7 +378,11 @@ public final class RunEngine {
                 r.finish();
                 publishChange(p, NONE, NONE);
             } else if (r.dirty) publishChange(p, NONE, NONE);
-            else if (p.phase() == Phase.ACTIVE_NODE && clock % rules.broadcastTicks() == 0)
+            else if (r.rewardSecond()) {
+                // Refresh the personal timer without expiring an in-flight selection or sending a graph.
+                for (Seat s : p.seats.values()) if (s.alive() && r.commerce.pending(s.id))
+                    send(s.id, NONE, Result.OK, false);
+            } else if (p.phase() == Phase.ACTIVE_NODE && clock % rules.broadcastTicks() == 0)
                 for (Seat s : p.seats.values()) if (s.online) send(s.id, NONE, Result.OK, false);
         }
     }
@@ -469,7 +473,9 @@ public final class RunEngine {
         else options = profiles.options(actor, p.world, seat.panel, seat.challenge);
         boolean outcome = seat.panel == Panel.RESULT && p.run == null;
         String message = outcome ? seat.summary : "";
-        if (!seat.challenge.equals(EMPTY)) {
+        if (p.run != null && (seat.panel == Panel.REWARD || seat.panel == Panel.NONE))
+            message = p.run.rewardHint(seat);
+        else if (!seat.challenge.equals(EMPTY)) {
             if (seat.panel == Panel.PARTY || seat.panel == Panel.PORTAL)
                 message = profiles.challengeName(seat.challenge);
             else if (seat.panel == Panel.ROUTE || seat.panel == Panel.TRAVEL)

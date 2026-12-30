@@ -158,6 +158,34 @@ class CommerceTest {
         }
     }
 
+    @Test void dismissedPersonalRewardKeepsItsServerDeadlineAndRevision() {
+        h.start(2);
+        var reward = new RewardDef(FixtureGameplay.label("gift", "Дар"), EMPTY, Kind.UPGRADE, Tier.RARE, 1);
+        assertTrue(h.ctx(a).rewards().offer(a, UUID.randomUUID(), List.of(reward)));
+        assertTrue(h.ctx(a).complete());
+        h.engine.tick();
+        assertEquals(Panel.REWARD, h.v(a).panel());
+        assertTrue(h.v(b).message().isBlank());
+        h.ok(a, Verb.CLOSE);
+        assertEquals(Panel.NONE, h.v(a).panel());
+        assertTrue(h.v(a).options().isEmpty());
+        var before = h.v(a);
+        int seconds = Math.ceilDiv(h.rules.choiceTimeout(), 20);
+        assertTrue(before.message().endsWith(seconds + " с"));
+        h.tick(20);
+        assertTrue(h.v(a).message().endsWith((seconds - 1) + " с"));
+        assertEquals(before.revision(), h.v(a).revision());
+        h.open(a, Panel.REWARD);
+        assertTrue(h.v(a).message().endsWith((seconds - 1) + " с"));
+        var pick = h.v(a).intent(Verb.REWARD, NONE, reward.display().id(), 0);
+        h.tick(20);
+        assertEquals(Result.OK, h.send(a, pick));
+        assertEquals(1, h.grants);
+        assertTrue(h.v(a).message().isBlank());
+        h.engine.tick();
+        assertEquals(Phase.ROUTE_SELECTION, h.v(a).run().phase());
+    }
+
     @Test void eventCanReplaceItsOwnPanelWithAReward() {
         var f = rewardRoute(NodeType.EVENT);
         var choice = new Choice(FixtureGameplay.label("gift", "Дар"), 0, false);
