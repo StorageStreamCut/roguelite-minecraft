@@ -83,7 +83,6 @@ final class NodeCommerce {
         if (chest < 0 || chest > run.rules.maxBalance()) throw new IllegalArgumentException("Bad chest income");
         for (Seat seat : run.party.seats.values()) {
             if (!seat.alive() || !seat.started) continue;
-            var choices = new ArrayList<RewardDef>();
             var pool = new ArrayList<RewardDef>();
             var distinct = new HashSet<ResourceLocation>();
             var source = new ArrayList<>(run.game.content().rewards(run.context, seat.id));
@@ -93,6 +92,9 @@ final class NodeCommerce {
             }
             if (source.size() > 512) throw new IllegalArgumentException("Excessive reward pool");
             for (RewardDef r : source) if (allowed(seat, r) && distinct.add(r.display().id())) pool.add(r);
+            // A capped build can exhaust this tier. Other players and the shared chest still resolve.
+            if (pool.isEmpty()) continue;
+            var choices = new ArrayList<RewardDef>();
             var rng = new SplittableRandom(run.context.seed() ^ seat.id.getMostSignificantBits() ^ seat.id.getLeastSignificantBits());
             while (!pool.isEmpty() && choices.size() < 3) {
                 int roll = rng.nextInt(pool.stream().mapToInt(RewardDef::weight).sum());

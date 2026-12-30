@@ -99,23 +99,32 @@ class CommerceTest {
         assertTrue(ctx.alive(h.c));
     }
 
-    @ParameterizedTest
-    @EnumSource(value = NodeType.class, names = { "CHEST_BRONZE", "CHEST_SILVER", "CHEST_GOLD", "MINIBOSS" })
-    void chestOnceAndPersonalChoices(NodeType target) {
+    private EngineHarness rewardRoute(NodeType target) {
         EngineHarness f = new EngineHarness(false);
         for (f.seed = 1; f.seed < 1000; f.seed++) {
             if (RouteGraph.generate(f.seed, f.rules).visible(List.of(0)).stream()
-                    .anyMatch(n -> n.type() == target && n.available())) break;
+                    .anyMatch(n -> n.type() == target && n.available())) return f;
         }
+        throw new AssertionError("No route to " + target);
+    }
+
+    private void enterRewardNode(EngineHarness f, NodeType target) {
+        f.clear(a);
+        f.open(a, Panel.ROUTE);
+        var node = f.v(a).run().route().stream().filter(n -> n.type() == target).findFirst().orElseThrow();
+        f.choose(a, node.id());
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = NodeType.class, names = { "CHEST_BRONZE", "CHEST_SILVER", "CHEST_GOLD", "MINIBOSS" })
+    void chestOnceAndPersonalChoices(NodeType target) {
+        var f = rewardRoute(target);
         // A third member misses the initial kit and only returns as this node resolves.
         f.group(List.of(a, b, f.c));
         f.ok(a, Verb.START);
         f.engine.disconnect(f.c);
         f.engine.tick();
-        f.clear(a);
-        f.open(a, Panel.ROUTE);
-        var node = f.v(a).run().route().stream().filter(n -> n.type() == target).findFirst().orElseThrow();
-        f.choose(a, node.id());
+        enterRewardNode(f, target);
         assertTrue(f.ctx(a).complete());
         f.login(f.c);
         f.engine.tick();
@@ -136,6 +145,56 @@ class CommerceTest {
         f.tick(f.rules.choiceTimeout());
         assertEquals(Phase.ROUTE_SELECTION, f.v(a).run().phase());
         assertEquals(1, f.grants);
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = NodeType.class, names = { "CHEST_BRONZE", "CHEST_SILVER", "CHEST_GOLD", "MINIBOSS" })
+    void cappedLeaderDoesNotCancelAnotherPlayersLastChoice(NodeType target) {
+        var f = rewardRoute(target);
+        f.start(2);
+        var run = f.ctx(a).runId();
+        enterRewardNode(f, target);
+        f.cappedRewards.put(a, Set.of(id("test_reward_1"), id("test_reward_2"), id("test_reward_3")));
+        f.cappedRewards.put(b, Set.of(id("test_reward_1"), id("test_reward_2")));
+        assertTrue(f.ctx(a).complete());
+        f.engine.tick();
+        assertEquals(Phase.NODE_CLEARED, f.v(a).run().phase());
+        assertEquals(Panel.NONE, f.v(a).panel());
+        assertTrue(f.v(a).options().isEmpty());
+        assertEquals(Result.UNAVAILABLE, f.act(a, Verb.REWARD, NONE, id("test_reward_3"), 0));
+        assertEquals(Panel.REWARD, f.v(b).panel());
+        assertEquals(1, f.v(b).options().size());
+        assertEquals(id("test_reward_3"), f.v(b).options().getFirst().id());
+        var pick = f.v(b).intent(Verb.REWARD, NONE, id("test_reward_3"), 0);
+        assertEquals(Result.OK, f.send(b, pick));
+        assertEquals(Result.DUPLICATE, f.send(b, pick));
+        f.engine.tick();
+        assertEquals(Phase.ROUTE_SELECTION, f.v(a).run().phase());
+        assertEquals(run, f.ctx(b).runId());
+        assertEquals(target.chest() ? 12 : 0, f.v(b).run().wallet());
+        assertEquals(1, f.grants);
+    }
+
+    @ParameterizedTest
+    @EnumSource(value = NodeType.class, names = { "CHEST_BRONZE", "CHEST_SILVER", "CHEST_GOLD", "MINIBOSS" })
+    void fullyCappedPartyCanProceedImmediatelyWithoutDuplicateCredit(NodeType target) {
+        var f = rewardRoute(target);
+        f.start(2);
+        enterRewardNode(f, target);
+        var before = f.ctx(a);
+        for (var player : List.of(a, b))
+            f.cappedRewards.put(player, Set.of(id("test_reward_1"), id("test_reward_2"), id("test_reward_3")));
+        assertTrue(before.complete());
+        assertFalse(before.complete());
+        f.engine.tick();
+        assertEquals(Phase.ROUTE_SELECTION, f.v(a).run().phase());
+        assertEquals(Set.of(a, b), f.arenas.getLast().portals);
+        assertEquals(target.chest() ? 12 : 0, f.v(b).run().wallet());
+        f.choose(a, f.next(a));
+        assertFalse(before.complete());
+        assertEquals(before.runId(), f.ctx(a).runId());
+        assertEquals(target.chest() ? 12 : 0, f.v(a).run().wallet());
+        assertEquals(0, f.grants);
     }
 
     @Test void rewardSourceIsPerPlayerAndUniqueIsGoldOnly() {

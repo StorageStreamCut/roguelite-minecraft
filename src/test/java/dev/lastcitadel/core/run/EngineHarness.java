@@ -45,6 +45,7 @@ final class EngineHarness implements Platform, ProfileStore {
     final Set<UUID> inLobby = new HashSet<>();
     final Set<UUID> spectators = new HashSet<>();
     final Set<UUID> tooFar = new HashSet<>();
+    final Map<UUID, Set<ResourceLocation>> cappedRewards = new HashMap<>();
     final RunEngine engine;
     final boolean shortRun;
     int grants, restores, cleanups, handlerCleanup;
@@ -79,6 +80,9 @@ final class EngineHarness implements Platform, ProfileStore {
             if (rejectGrant) return false;
             grants++;
             return super.upgrade(r, player, item);
+        }
+        public boolean eligible(RunContext r, UUID player, RewardDef reward) {
+            return !cappedRewards.getOrDefault(player, Set.of()).contains(reward.display().id());
         }
         public void cleanup(UUID id, UUID player) {
             cleanups++;
