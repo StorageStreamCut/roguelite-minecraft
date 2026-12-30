@@ -267,8 +267,17 @@ class CoopTest {
         assertEquals(Phase.READY, h.v(a).run().phase());
         assertEquals(Result.OK, h.act(a, Verb.INVITE, b, EMPTY, 0));
         assertTrue(h.v(b).party().contacts().stream().anyMatch(Contact::invitedMe));
+        long invited = h.v(a).revision();
+        assertEquals(List.of(b), h.v(a).options().stream().map(Option::target).toList());
+        assertFalse(h.v(a).options().getFirst().enabled());
+        h.open(b, Panel.DIRECTORY);
+        assertTrue(h.v(b).options().isEmpty());
+        h.open(b, Panel.PARTY);
         h.tick(h.rules.inviteTimeout());
         assertFalse(h.v(b).party().contacts().stream().anyMatch(Contact::invitedMe));
+        assertTrue(h.v(a).options().isEmpty());
+        assertEquals(invited, h.v(a).revision());
+        assertEquals(Phase.READY, h.v(a).run().phase());
         h.engine.disconnect(b);
         h.tick(20);
         assertTrue(h.v(a).party().contacts().isEmpty());

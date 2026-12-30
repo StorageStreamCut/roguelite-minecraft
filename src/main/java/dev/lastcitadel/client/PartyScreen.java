@@ -1,6 +1,9 @@
 package dev.lastcitadel.client;
 
+import java.util.HashMap;
+import java.util.Map;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.resources.ResourceLocation;
 import static dev.lastcitadel.api.Contract.*;
 import static dev.lastcitadel.client.CitadelStyle.*;
 
@@ -8,6 +11,7 @@ import static dev.lastcitadel.client.CitadelStyle.*;
 final class PartyScreen extends CitadelScreen {
     private int page;
     private static final int PAGE = 5;
+    private final Map<ResourceLocation, ResourceLocation> portraits = new HashMap<>();
 
     PartyScreen(View view) { super(view); }
 
@@ -28,11 +32,15 @@ final class PartyScreen extends CitadelScreen {
         for (int i = page * PAGE; i < Math.min(contacts.size(), (page + 1) * PAGE); i++) {
             var c = contacts.get(i);
             boolean join = c.invitedMe();
-            boolean eligible = join ? view.party().players().size() == 1 : leader() && view.party().players().size() < 4;
-            String name = join ? "Принять · " + c.name() : "Пригласить · " + c.name();
+            boolean sent = !join && view.options().stream().anyMatch(o -> o.target().equals(c.id()));
+            boolean eligible = join ? view.party().players().size() == 1
+                    : !sent && leader() && view.party().players().size() < 4;
+            String name = (join ? "Принять · " : sent ? "Приглашён · " : "Пригласить · ") + c.name();
+            String hint = join ? "Присоединиться к группе " + c.name() : sent ? "Ждём ответа от " + c.name()
+                    : !leader() ? "Приглашать может лидер" : !eligible ? "В отряде уже четыре игрока"
+                    : "Пригласить игрока " + c.name();
             button(left + 18, top + 50 + i % PAGE * row, span - 36, row - 3, name, eligible, join,
-                    join ? "Присоединиться к группе " + c.name() : "Пригласить игрока " + c.name(),
-                    () -> send(join ? Verb.JOIN : Verb.INVITE, c.id(), EMPTY, 0));
+                    hint, () -> send(join ? Verb.JOIN : Verb.INVITE, c.id(), EMPTY, 0));
         }
         button(left + 18, bottom - 49, 30, 18, "<", page > 0, false, "Назад", () -> { page--; rebuildWidgets(); });
         button(left + span - 48, bottom - 49, 30, 18, ">", page < last, false, "Далее", () -> { page++; rebuildWidgets(); });
@@ -43,6 +51,13 @@ final class PartyScreen extends CitadelScreen {
     private void controls() {
         var me = self();
         var party = view.party();
+        portraits.clear();
+        for (var member : party.players()) {
+            var role = member.classId();
+            if (role.equals(EMPTY) || portraits.containsKey(role)) continue;
+            var icon = role.withPath("textures/gui/" + role.getPath() + ".png");
+            if (minecraft.getResourceManager().getResource(icon).isPresent()) portraits.put(role, icon);
+        }
         int half = span / 2 - 20;
         int x = left + span / 2 + 5;
         int y = top + 53;
@@ -78,11 +93,23 @@ final class PartyScreen extends CitadelScreen {
         if (launch) {
             boolean ready = view.run().phase() == Phase.READY;
             button(left + 24 + 2 * w, bottom - 53, w, 20, "Начать", ready, true,
-                    ready ? "Отправиться на первый уровень" : Words.partyHint(me, view.run().phase(), true, panel()),
+                    ready ? "Отправиться на первый уровень" : launchHint(),
                     () -> send(Verb.START));
         } else {
             button(left + span - 14 - w, bottom - 53, w, 20, "В лобби", true, true, "Продолжить в цитадели", this::onClose);
         }
+    }
+
+    private String launchHint() {
+        var me = self();
+        if (me.ready() && view.run().phase() != Phase.READY) {
+            for (var member : view.party().players()) {
+                if (!member.connected()) return "Нет связи с " + member.name();
+                if (member.classId().equals(EMPTY)) return member.name() + " выбирает класс";
+                if (!member.ready()) return member.name() + " ещё не готов";
+            }
+        }
+        return Words.partyHint(me, view.run().phase(), leader(), panel());
     }
 
     @Override protected void content(GuiGraphics g, int mx, int my, float delta) {
@@ -101,7 +128,12 @@ final class PartyScreen extends CitadelScreen {
             int total = view.party().contacts().size();
             center(g, "В лобби  ·  " + total + "     " + (page + 1) + " / " + Math.max(1, (total + PAGE - 1) / PAGE), top + 38, MUTED);
             if (total == 0) center(g, "Нет свободных игроков и приглашений.", top + tall / 2 - 6, MUTED);
-            status(g, bottom - 21, leader() ? "Выберите игрока для приглашения" : "Приглашать может лидер");
+            var incoming = view.party().contacts().stream().filter(Contact::invitedMe).count();
+            String hint = incoming > 0 ? "Входящие приглашения  ·  " + incoming
+                    : !leader() ? "Приглашать может лидер" : view.party().players().size() == 4 ? "Отряд в полном составе"
+                    : !view.options().isEmpty() ? "Ожидаем ответа  ·  " + view.options().size()
+                    : total == 0 ? "Список обновится автоматически" : "Выберите игрока для приглашения";
+            status(g, bottom - 21, hint);
             return;
         }
         var party = view.party();
@@ -123,11 +155,18 @@ final class PartyScreen extends CitadelScreen {
             g.fill(x, yy, x + 2, yy + step - 3, mark);
             var role = Words.name(m.classId());
             String state = !m.connected() ? "Нет связи" : m.ready() ? "Готов" : "Ждём";
-            g.drawString(font, fit(font, (captain ? "★ " : "") + m.name(), area - 12), x + 6, yy + 3,
+            int inset = 6;
+            var icon = portraits.get(m.classId());
+            if (icon != null && area >= 155) {
+                int size = Math.min(22, step - 7);
+                g.blit(icon, x + 5, yy + (step - 3 - size) / 2, size, size, 0, 0, 32, 32, 32, 32);
+                inset = size + 10;
+            }
+            g.drawString(font, fit(font, (captain ? "★ " : "") + m.name(), area - inset - 6), x + inset, yy + 3,
                     captain ? GOLD : TEXT, false);
-            g.drawString(font, fit(font, role, area - font.width(state) - 16), x + 6, yy + step - 14, MUTED, false);
+            g.drawString(font, fit(font, role, area - font.width(state) - inset - 10), x + inset, yy + step - 14, MUTED, false);
             g.drawString(font, state, x + area - font.width(state) - 5, yy + step - 14, mark, false);
         }
-        status(g, bottom - 21, Words.partyHint(self(), view.run().phase(), leader(), panel()));
+        status(g, bottom - 21, launchHint());
     }
 }

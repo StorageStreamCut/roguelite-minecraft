@@ -425,7 +425,20 @@ public final class RunEngine {
         if (seat.panel != Panel.DIRECTORY && seat.panel != Panel.TAVERN && shown.stream().noneMatch(Contact::invitedMe))
             return;
         // A directory refresh must not invalidate another player's pending ready/selection request.
-        if (!shown.equals(contacts(seat.id))) send(seat.id, NONE, Result.OK, false);
+        if (!shown.equals(contacts(seat.id)) || seat.panel == Panel.DIRECTORY
+                && !previous.options().equals(outgoing(seat.id, shown))) send(seat.id, NONE, Result.OK, false);
+    }
+
+    private List<Option> outgoing(UUID viewer, List<Contact> contacts) {
+        var party = membership.get(viewer);
+        if (!viewer.equals(party.leader) || party.seats.size() >= 4) return List.of();
+        List<Option> sent = new ArrayList<>();
+        for (var contact : contacts) {
+            var invite = invites.getOrDefault(contact.id(), Map.of()).get(viewer);
+            if (invite != null && invite.party.equals(party.id) && invite.expires > clock)
+                sent.add(new Option(id("invite"), contact.name(), "", EMPTY, 0, false, contact.id()));
+        }
+        return List.copyOf(sent);
     }
 
     private List<Contact> contacts(UUID viewer) {
@@ -468,6 +481,7 @@ public final class RunEngine {
                 .map(c -> Profiles.option(c.display(), game.classes().canSelect(actor, c.display().id()))).toList();
         else if (seat.panel == Panel.PARTY || seat.panel == Panel.PORTAL) options = game.content().worlds().keySet()
                 .stream().sorted().map(w -> new Option(w, w.getPath(), "", EMPTY, 0, actor.equals(p.leader), NONE)).toList();
+        else if (seat.panel == Panel.DIRECTORY) options = outgoing(actor, party.contacts());
         else if (seat.panel == Panel.RESULT)
             options = profiles.challengeReport(actor, seat.attemptedChallenge, seat.challengePassed);
         else options = profiles.options(actor, p.world, seat.panel, seat.challenge);
