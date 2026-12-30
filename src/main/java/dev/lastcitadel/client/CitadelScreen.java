@@ -16,8 +16,7 @@ abstract class CitadelScreen extends Screen {
     protected int ticks;
     private UUID waiting = NONE;
     private int sent;
-    private String error = "";
-    private int errorUntil;
+    ScreenNotice notice = ScreenNotice.CLEAR;
 
     CitadelScreen(View view) {
         super(Component.literal(Words.title(view.panel())));
@@ -47,10 +46,7 @@ abstract class CitadelScreen extends Screen {
     }
 
     private void report(View next) {
-        if (next.result() != Result.OK && next.panel() != Panel.RESULT) {
-            error = Words.result(next.result());
-            errorUntil = ticks + 80;
-        } else if (!next.requestId().equals(NONE)) error = "";
+        if (next.panel() != Panel.RESULT) notice = notice.receive(next.requestId(), next.result(), ticks);
     }
 
     @Override protected void init() {
@@ -84,17 +80,17 @@ abstract class CitadelScreen extends Screen {
     }
 
     protected void status(GuiGraphics g, int y, String hint) {
+        String error = notice.visible(ticks);
         if (!waiting.equals(NONE) && ticks - sent > 6) center(g, "Ждём ответ сервера…", y, GOLD);
-        else if (!error.isBlank() && ticks < errorUntil) center(g, error, y, RED);
+        else if (!error.isBlank()) center(g, error, y, RED);
         else if (!hint.isBlank()) center(g, hint, y, MUTED);
     }
 
     @Override public void tick() {
         ticks++;
         if (!waiting.equals(NONE) && ticks - sent >= 80) {
+            notice = ScreenNotice.timeout(waiting, ticks);
             waiting = NONE;
-            error = "Нет ответа. Запрошено обновление.";
-            errorUntil = ticks + 80;
             ClientNetwork.send(Intent.sync());
         }
     }
