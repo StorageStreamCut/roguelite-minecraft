@@ -59,7 +59,7 @@ final class WeaponEffects {
             case RIFT -> {
                 if (now >= f.nextRelic) {
                     f.nextRelic = now + SETTINGS.rift().interval();
-                    fields.add(p, Fields.Type.RIFT, mob.position(), SETTINGS.riftTicks());
+                    fields.add(node, p, SpellMark.Kind.RIFT, mob.position());
                 }
             }
             case SEAL -> {

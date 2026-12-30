@@ -238,7 +238,8 @@ public final class Heroes implements ClassService, CombatService {
     }
 
     void leave(RunContext node) {
-        encounters.remove(new Arena(node));
+        var arena = encounters.remove(new Arena(node));
+        if (arena != null) arena.fields.clear();
         for (var member : node.members()) node.player(member).ifPresent(ServerPlayer::stopUsingItem);
         taunts.keySet().removeIf(m -> node.owns(m.getUUID()));
         stunned.keySet().removeIf(m -> node.owns(m.getUUID()));
@@ -285,8 +286,13 @@ public final class Heroes implements ClassService, CombatService {
         states.remove(key);
         pending.remove(key);
         taunts.values().removeIf(t -> t.actor.getUUID().equals(player));
-        if (states.keySet().stream().noneMatch(k -> k.run.equals(run)))
-            encounters.keySet().removeIf(a -> a.run.equals(run));
+        boolean last = states.keySet().stream().noneMatch(k -> k.run.equals(run));
+        encounters.entrySet().removeIf(entry -> {
+            if (!entry.getKey().run.equals(run)) return false;
+            if (last) entry.getValue().fields.clear();
+            else entry.getValue().fields.cancel(player);
+            return last;
+        });
     }
 
     void stop() {
@@ -295,6 +301,7 @@ public final class Heroes implements ClassService, CombatService {
         actors.clear();
         states.clear();
         pending.clear();
+        encounters.values().forEach(arena -> arena.fields.clear());
         encounters.clear();
         stunned.clear();
         taunts.clear();
@@ -390,8 +397,7 @@ public final class Heroes implements ClassService, CombatService {
                     var aim = end(p, p.getLookAngle(), 20);
                     var hits = line(node, p, aim);
                     var point = hits.isEmpty() ? aim : hits.getFirst().mob().position();
-                    fields.add(p, Fields.Type.METEOR, point, MAGE.ticks("delay"));
-                    circle(level, point, 3.5, ParticleTypes.FLAME);
+                    fields.add(node, p, SpellMark.Kind.METEOR, point);
                 } else {
                     circle(level, p.position(), MAGE.value("radius"), ParticleTypes.SNOWFLAKE);
                     for (Mob mob : around(node, p.position(), MAGE.value("radius")))
@@ -400,8 +406,7 @@ public final class Heroes implements ClassService, CombatService {
             }
             case PRIEST -> {
                 if (slot == 1) {
-                    fields.add(p, Fields.Type.SANCTUARY, p.position(), PRIEST.ticks("duration"));
-                    circle(level, p.position(), PRIEST.value("radius"), ParticleTypes.HAPPY_VILLAGER);
+                    fields.add(node, p, SpellMark.Kind.SANCTUARY, p.position());
                 } else {
                     for (int i = -3; i <= 3; i++)
                         trail(level, p.getEyePosition(), end(p, forward.yRot(.2f * i), 8), ParticleTypes.END_ROD);

@@ -88,6 +88,58 @@ public class HeroTests {
         h.succeed();
     }
 
+    private static SpellMark mark(BattleFixture run, SpellMark.Kind kind) {
+        var found = run.entities.values().stream().filter(SpellMark.class::isInstance)
+                .map(SpellMark.class::cast).filter(m -> m.isAlive() && m.kind() == kind).toList();
+        run.helper.assertTrue(found.size() == 1, "Expected one active " + kind + ", got " + found.size());
+        var mark = found.getFirst();
+        run.helper.assertTrue(run.helper.getLevel().getEntity(mark.getUUID()) == mark, "Unspawned marker");
+        return mark;
+    }
+
+    @GameTest(template = "kingdom/throne")
+    public static void spellFields(GameTestHelper h) {
+        var run = new BattleFixture(h);
+        var priest = run.add("priest");
+        var mage = run.add("mage");
+        var task = run.game.encounter(run);
+        task.init(run);
+        var service = run.game.combat();
+        h.assertTrue(service.ability(run, priest.getUUID(), 1), "Sanctuary");
+        var ring = mark(run, SpellMark.Kind.SANCTUARY);
+        long now = h.getLevel().getGameTime();
+        h.assertTrue(ring.position().equals(priest.position()) && ring.radius() == Hero.PRIEST.value("radius")
+                && ring.progress(now, 0) == 0 && ring.progress(now + Hero.PRIEST.ticks("duration"), 0) == 1,
+                "Sanctuary geometry or lifetime");
+        h.assertTrue(service.ability(run, mage.getUUID(), 0), "Meteor");
+        var impact = mark(run, SpellMark.Kind.METEOR);
+        service.capture(run, priest.getUUID());
+        run.lethal(priest.getUUID());
+        h.assertTrue(ring.isRemoved() && impact.isAlive(), "Death cancelled the wrong fields");
+        service.disconnected(run, mage.getUUID());
+        h.assertTrue(impact.isRemoved(), "Disconnected caster still targeting");
+        service.reconnected(run, mage.getUUID());
+        var fields = new Fields();
+        fields.add(run, mage, SpellMark.Kind.RIFT, mage.position());
+        var first = mark(run, SpellMark.Kind.RIFT);
+        var target = mage.position().add(1,0,0);
+        fields.add(run, mage, SpellMark.Kind.RIFT, target);
+        var second = mark(run, SpellMark.Kind.RIFT);
+        h.assertTrue(first.isRemoved() && second.position().equals(target)
+                && second.radius() == Gear.SETTINGS.rift().radius(), "Rift did not move");
+        h.runAfterDelay(Gear.SETTINGS.riftTicks()-1, () -> {
+            fields.tick(run, (Heroes) service);
+            h.assertTrue(second.isAlive(), "Rift expired early");
+        });
+        h.runAfterDelay(Gear.SETTINGS.riftTicks(), () -> {
+            fields.tick(run, (Heroes) service);
+            h.assertTrue(second.isRemoved(), "Rift leaked past expiry");
+            task.cleanup();
+            run.close();
+            h.succeed();
+        });
+    }
+
     @GameTest(template = "kingdom/throne")
     public static void mageOverload(GameTestHelper h) {
         var run = new BattleFixture(h);
@@ -100,17 +152,23 @@ public class HeroTests {
         h.assertTrue(mob.getHealth() < 87 && mob.getHealth() > 83
                 && service.snapshot(run,p.getUUID()).effects().isEmpty(), "Overload count " + mob.getHealth());
         h.assertTrue(service.ability(run,p.getUUID(),1) && mob.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "Frost");
+        h.assertTrue(service.upgrade(run,p.getUUID(),Talent.WILDFIRE.key), "Wildfire");
         h.assertTrue(service.ability(run,p.getUUID(),0), "Meteor");
+        var impact = mark(run, SpellMark.Kind.METEOR);
         float hp = mob.getHealth();
         task.tick();
         h.assertTrue(hp == mob.getHealth(), "Meteor too early");
-        h.runAfterDelay(16, () -> {
+        h.runAfterDelay(Hero.MAGE.ticks("delay"), () -> {
             task.tick();
             h.assertTrue(mob.getHealth() < hp, "Missing impact");
+            var fire = mark(run, SpellMark.Kind.FIRE);
+            h.assertTrue(impact.isRemoved() && fire.position().equals(impact.position())
+                    && fire.radius()==impact.radius(), "Fire does not match impact");
             float after = mob.getHealth();
             task.tick();
             h.assertTrue(mob.getHealth() == after, "Double impact");
             task.cleanup();
+            h.assertTrue(fire.isRemoved(), "Fire survived node cleanup");
             run.close();
             h.succeed();
         });

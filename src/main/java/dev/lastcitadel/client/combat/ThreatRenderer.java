@@ -3,6 +3,7 @@ package dev.lastcitadel.client.combat;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.lastcitadel.gameplay.Revenant;
 import dev.lastcitadel.gameplay.Threat;
+import dev.lastcitadel.gameplay.SpellMark;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.phys.Vec3;
@@ -29,6 +30,12 @@ public final class ThreatRenderer {
         long tick = mc.level.getGameTime();
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         for (var entity : mc.level.entitiesForRendering()) {
+            if (entity instanceof SpellMark mark && mark.isAlive() && mark.distanceToSqr(camera) <= 48*48) {
+                if (out == null) out = buffers.getBuffer(type);
+                SpellRenderer.draw(out, event.getPoseStack().last().pose(), mark.position().subtract(camera),
+                        mark.kind(), mark.radius(), mark.progress(tick, partial));
+                continue;
+            }
             if (!(entity instanceof Revenant mob) || !mob.isAlive() || !mob.windingUp()
                     || mob.distanceToSqr(camera) > 48*48) continue;
             if (out == null) out = buffers.getBuffer(type);

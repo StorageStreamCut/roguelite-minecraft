@@ -64,6 +64,8 @@ public enum Hero {
         Balance.range("cap", RANGER.ticks("cap"), 1, 10);
         RANGER.ticks("combo");
         MAGE.ticks("delay");
+        Balance.range("impactRadius", MAGE.value("impactRadius"), 1, 16);
+        MAGE.ticks("fireTicks");
         MAGE.value("blast");
         PRIEST.value("grace");
         PRIEST.value("pulse");

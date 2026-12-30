@@ -13,6 +13,7 @@ public final class GameplayBootstrap {
         Armory.ITEMS.register(modBus);
         Revenant.register(modBus);
         Landmark.TYPES.register(modBus);
+        SpellMark.TYPES.register(modBus);
         return Optional.of(KingdomGameplay::new);
     }
 }

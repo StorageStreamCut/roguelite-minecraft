@@ -1,7 +1,9 @@
 package dev.lastcitadel.gameplay;
 
 import dev.lastcitadel.api.RunContext;
+import dev.lastcitadel.gameplay.SpellMark.Kind;
 import java.util.*;
+import java.util.function.Predicate;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
@@ -10,14 +12,40 @@ import static dev.lastcitadel.gameplay.Hero.*;
 
 /** Bounded, tick-driven effects. Never keep a capability after handler cleanup. */
 final class Fields {
-    enum Type { METEOR, SANCTUARY, RIFT, FIRE }
-    private record Zone(UUID owner, Type type, Vec3 center, long start, int duration) {}
+    private record Zone(UUID owner, Kind type, Vec3 center, float radius, long start, int duration, SpellMark mark) {}
     private long lastTick = Long.MIN_VALUE;
     private final List<Zone> zones = new ArrayList<>();
 
-    void add(ServerPlayer owner, Type type, Vec3 center, int duration) {
-        zones.removeIf(z -> z.owner.equals(owner.getUUID()) && z.type == type);
-        zones.add(new Zone(owner.getUUID(), type, center, owner.level().getGameTime(), duration));
+    void add(RunContext node, ServerPlayer owner, Kind type, Vec3 center) {
+        if (!node.active() || !node.alive(owner.getUUID())) return;
+        removeIf(z -> z.owner.equals(owner.getUUID()) && z.type == type);
+        float radius = switch (type) {
+            case METEOR, FIRE -> MAGE.value("impactRadius");
+            case SANCTUARY -> PRIEST.value("radius");
+            case RIFT -> Gear.SETTINGS.rift().radius();
+        };
+        int duration = switch (type) {
+            case METEOR -> MAGE.ticks("delay");
+            case FIRE -> MAGE.ticks("fireTicks");
+            case SANCTUARY -> PRIEST.ticks("duration");
+            case RIFT -> Gear.SETTINGS.riftTicks();
+        };
+        long start = owner.level().getGameTime();
+        var mark = SpellMark.place(node, type, center, radius, start, duration);
+        zones.add(new Zone(owner.getUUID(), type, center, radius, start, duration, mark));
+    }
+
+    private void removeIf(Predicate<Zone> match) {
+        zones.removeIf(z -> {
+            if (!match.test(z)) return false;
+            z.mark.discard();
+            return true;
+        });
+    }
+
+    void clear() {
+        removeIf(z -> true);
+        wounds.clear();
     }
 
     private record Wound(UUID owner, UUID target, long start, float damage) {}
@@ -28,7 +56,7 @@ final class Fields {
     }
 
     void cancel(UUID owner) {
-        zones.removeIf(z -> z.owner.equals(owner));
+        removeIf(z -> z.owner.equals(owner));
         wounds.values().removeIf(w -> w.owner.equals(owner));
     }
 
@@ -49,42 +77,47 @@ final class Fields {
         for (var z : List.copyOf(zones)) {
             if (!node.active()) return;
             ServerPlayer p = node.player(z.owner).orElse(null);
-            if (p == null || !node.alive(z.owner) || p.level() != level || !zones.contains(z)) {
-                zones.remove(z);
+            if (!zones.contains(z)) continue;
+            if (p == null || !p.isAlive() || p.isSpectator() || !node.alive(z.owner) || p.level() != level) {
+                removeIf(zone -> zone == z);
                 continue;
             }
             long age = now - z.start;
-            if (z.type == Type.METEOR) {
+            // The edge of a room can reject a visual entity. Retain the old particle tell there.
+            if (z.mark.isRemoved() && age < z.duration && age % 6 == 0) {
+                circle(level, z.center, z.radius, switch (z.type) {
+                    case SANCTUARY -> ParticleTypes.HAPPY_VILLAGER;
+                    case RIFT -> ParticleTypes.PORTAL;
+                    case FIRE, METEOR -> ParticleTypes.FLAME;
+                });
+            }
+            if (z.type == Kind.METEOR) {
                 if (age >= z.duration) {
-                    zones.remove(z);
-                    if (service.amount(node, z.owner, Talent.WILDFIRE) > 0) add(p, Type.FIRE, z.center, 80);
+                    removeIf(zone -> zone == z);
+                    if (service.amount(node, z.owner, Talent.WILDFIRE) > 0) add(node, p, Kind.FIRE, z.center);
                     level.playSound(null, net.minecraft.core.BlockPos.containing(z.center),
                             net.minecraft.sounds.SoundEvents.GENERIC_EXPLODE.value(), net.minecraft.sounds.SoundSource.PLAYERS, .65f, .8f);
                     level.sendParticles(ParticleTypes.EXPLOSION, z.center.x, z.center.y, z.center.z, 2, .3, .3, .3, 0);
-                    for (var mob : around(node, z.center, 3.5))
+                    for (var mob : around(node, z.center, z.radius))
                         service.strike(node, p, mob, MAGE.value("power"), true);
                 } else if (age % 3 == 0) {
-                    circle(level, z.center, 3.5, ParticleTypes.FLAME);
                     trail(level, z.center.add(0, 5 * (1 - (double)age / z.duration), 0), z.center, ParticleTypes.LAVA);
                 }
-            } else if (age >= z.duration) zones.remove(z);
-            else if (z.type == Type.FIRE) {
-                if (age % 6 == 0) circle(level, z.center, 3.5, ParticleTypes.FLAME);
+            } else if (age >= z.duration) removeIf(zone -> zone == z);
+            else if (z.type == Kind.FIRE) {
                 if (age % 20 == 0)
-                    for (var mob : around(node, z.center, 3.5))
+                    for (var mob : around(node, z.center, z.radius))
                         service.strike(node,p,mob,service.amount(node, z.owner, Talent.WILDFIRE),false);
-            } else if (z.type == Type.RIFT) {
+            } else if (z.type == Kind.RIFT) {
                 var pulse = Gear.SETTINGS.rift();
-                if (age % 4 == 0) circle(level, z.center, pulse.radius(), ParticleTypes.PORTAL);
                 if (age % Gear.SETTINGS.riftPeriod() == 0)
-                    for (var mob : around(node, z.center, pulse.radius()))
+                    for (var mob : around(node, z.center, z.radius))
                         service.strike(node, p, mob, pulse.power(), false);
             } else {
-                if (age % 6 == 0) circle(level, z.center, PRIEST.value("radius"), ParticleTypes.HAPPY_VILLAGER);
                 if (age % 20 == 0) {
-                    heal(node, z.center, PRIEST.value("radius"), PRIEST.value("pulse"));
+                    heal(node, z.center, z.radius, PRIEST.value("pulse"));
                     float power = service.amount(node, z.owner, Talent.CONSECRATION);
-                    if (power > 0) for (var mob : around(node, z.center, PRIEST.value("radius")))
+                    if (power > 0) for (var mob : around(node, z.center, z.radius))
                         if (mob.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD))
                             service.strike(node,p,mob,power,false);
                 }

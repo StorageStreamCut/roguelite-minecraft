@@ -2,6 +2,6 @@
   "warrior": { "first": 240, "second": 500, "duration": 100, "power": 1.5, "defence": 0.5, "radius": 8, "stun": 30,
                "ramTicks": 6, "travel": 5, "reach": 3, "width": 1.15, "impulse": 1.25 },
   "ranger":  { "first": 200, "second": 160, "duration": 10, "power": 6, "bonus": 0.12, "cap": 4, "combo": 80, "impulse": 1.25 },
-  "mage":    { "first": 300, "second": 360, "duration": 50, "power": 14, "radius": 5, "blast": 4, "delay": 16 },
+  "mage":    { "first": 300, "second": 360, "duration": 50, "power": 14, "radius": 5, "blast": 4, "delay": 16, "impactRadius": 3.5, "fireTicks": 80 },
   "priest":  { "first": 200, "second": 600, "duration": 100, "power": 10, "radius": 5, "grace": 2, "pulse": 2 }
 }
