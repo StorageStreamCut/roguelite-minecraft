@@ -49,11 +49,17 @@ final class Skirmish {
 
     boolean recovering() { return recovery > 0; }
 
+    Revenant.Guard guard() {
+        if (mob.kind() != SHIELD && mob.kind() != KNIGHT) return Revenant.Guard.DOWN;
+        if (mob.kind() == KNIGHT && recovering()) return Revenant.Guard.EXPOSED;
+        if (recovering() || stunned() || remaining > 0 || charge > 0) return Revenant.Guard.DOWN;
+        return Revenant.Guard.RAISED;
+    }
+
     boolean blocks(ServerPlayer player) {
-        if (mob.kind() != SHIELD && mob.kind() != KNIGHT || recovering() || stunned()
-                || remaining > 0 || charge > 0) return false;
+        if (guard() != Revenant.Guard.RAISED) return false;
         Vec3 towards = player.position().subtract(mob.position()).multiply(1,0,1).normalize();
-        return mob.getLookAngle().dot(towards) > .35;
+        return mob.getLookAngle().dot(towards) > Revenant.GUARD_COSINE;
     }
 
     private List<ServerPlayer> players() {

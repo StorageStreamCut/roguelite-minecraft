@@ -30,6 +30,9 @@ public final class Revenant extends PathfinderMob {
                     .clientTrackingRange(9).noSummon().noSave().build(MOD_ID + ":revenant"));
     private static final EntityDataAccessor<Integer> FORM = SynchedEntityData.defineId(Revenant.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<CompoundTag> DISPLAY = SynchedEntityData.defineId(Revenant.class,EntityDataSerializers.COMPOUND_TAG);
+    public static final double GUARD_COSINE = .35;
+    public enum Guard { DOWN, RAISED, EXPOSED }
+    private Guard guard = Guard.DOWN;
     private Threat threat;
     private long altarStart;
     private int altarTicks;
@@ -66,6 +69,20 @@ public final class Revenant extends PathfinderMob {
             var display = entityData.get(DISPLAY);
             threat = Threat.decode(display);
             affix = readAffix(display);
+            guard = display.getBoolean("guard") ? Guard.RAISED
+                    : display.getBoolean("exposed") ? Guard.EXPOSED : Guard.DOWN;
+        }
+    }
+
+    public Guard guard() { return guard; }
+
+    @Override public void tick() {
+        super.tick();
+        if (ai == null || !isAlive() || kind() != Kind.KNIGHT && kind() != Kind.SHIELD) return;
+        var next = ai.guard();
+        if (guard != next) {
+            guard = next;
+            publishDisplay();
         }
     }
 
@@ -106,6 +123,8 @@ public final class Revenant extends PathfinderMob {
 
     private void publishDisplay() {
         var display = threat == null ? new CompoundTag() : threat.encode();
+        if (guard == Guard.RAISED) display.putBoolean("guard",true);
+        if (guard == Guard.EXPOSED) display.putBoolean("exposed",true);
         if (!orders.isEmpty()) display.put("orders", orders.copy());
         if (altarTicks > 0) {
             display.putLong("altarStart",altarStart);

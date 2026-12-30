@@ -122,6 +122,16 @@ public final class RetinueRenderer extends MobRenderer<Revenant,RetinueRenderer.
                     left.xRot = -.36f - (rush ? .48f : -.35f)*lift + .2f*slash;
                     left.yRot = rush ? .65f*lift : .18f;
                     if (rush) arm.xRot = .2f*lift;
+                    if (entity.guard() == Revenant.Guard.RAISED && area == null) {
+                        left.xRot = -.67f;
+                        left.yRot = .42f;
+                    } else if (entity.guard() == Revenant.Guard.EXPOSED) {
+                        left.xRot = .18f;
+                        left.yRot = -.45f;
+                        left.zRot = -.24f;
+                        head.xRot += .36f;
+                        arm.xRot = .27f;
+                    }
                 }
                 case EXECUTOR -> {
                     arm.xRot = -.2f - 1.86f*lift + .83f*slash;

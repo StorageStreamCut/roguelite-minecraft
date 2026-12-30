@@ -49,8 +49,14 @@ public final class ThreatRenderer {
             if (!(entity instanceof Revenant mob) || !mob.isAlive()
                     || mob.distanceToSqr(camera) > 48*48) continue;
             boolean marked = mc.player != null && mob.markedFor(mc.player.getUUID(), tick);
-            if (!mob.windingUp() && mob.affix() == Affix.NONE && !marked) continue;
+            boolean guarding = mob.guard() == Revenant.Guard.RAISED && !mob.windingUp();
+            if (!mob.windingUp() && mob.affix() == Affix.NONE && !marked && !guarding) continue;
             if (out == null) out = buffers.getBuffer(type);
+            if (guarding) {
+                var look = mob.getLookAngle();
+                new Ground(out,event.getPoseStack().last().pose(),camera,0)
+                        .shield(mob.getPosition(partial),Math.atan2(look.z,look.x));
+            }
             if (mob.affix() != Affix.NONE || marked) {
                 var stack = event.getPoseStack();
                 var at = mob.getPosition(partial).subtract(camera);
@@ -97,6 +103,18 @@ public final class ThreatRenderer {
 
         private void quad(Vec3 a, Vec3 b, Vec3 c, Vec3 d, int color) {
             vertex(a,color); vertex(b,color); vertex(c,color); vertex(d,color);
+        }
+
+        // A narrow blue rim leaves the floor visible. Unlike the red sectors it never fills.
+        private void shield(Vec3 at,double heading) {
+            double span = Math.acos(Revenant.GUARD_COSINE);
+            for (int i=0;i<18;i++) {
+                Vec3 a = radial(heading + span*(i/9d-1));
+                Vec3 b = radial(heading + span*((i+1)/9d-1));
+                double inner = i==0 || i==17 || i==8 || i==9 ? .57 : .69;
+                quad(at.add(a.scale(inner)),at.add(b.scale(inner)),at.add(b.scale(.77)),
+                        at.add(a.scale(.77)),0xe286dcff);
+            }
         }
 
         private void arc(Vec3 at, double angle, double span, double radius) {
