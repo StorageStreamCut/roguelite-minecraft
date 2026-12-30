@@ -463,10 +463,19 @@ public final class RunEngine {
                 .map(c -> Profiles.option(c.display(), game.classes().canSelect(actor, c.display().id()))).toList();
         else if (seat.panel == Panel.PARTY || seat.panel == Panel.PORTAL) options = game.content().worlds().keySet()
                 .stream().sorted().map(w -> new Option(w, w.getPath(), "", EMPTY, 0, actor.equals(p.leader), NONE)).toList();
+        else if (seat.panel == Panel.RESULT)
+            options = profiles.challengeReport(actor, seat.attemptedChallenge, seat.challengePassed);
         else options = profiles.options(actor, p.world, seat.panel, seat.challenge);
         boolean outcome = seat.panel == Panel.RESULT && p.run == null;
+        String message = outcome ? seat.summary : "";
+        if (!seat.challenge.equals(EMPTY)) {
+            if (seat.panel == Panel.PARTY || seat.panel == Panel.PORTAL)
+                message = profiles.challengeName(seat.challenge);
+            else if (seat.panel == Panel.ROUTE || seat.panel == Panel.TRAVEL)
+                message = profiles.challengeName(seat.challenge) + (seat.challengeFailed ? " · нарушено" : " · в силе");
+        }
         return new View(request, p.revision, party, run, seat.panel,
-                outcome && result == Result.OK ? seat.outcome : result, outcome ? seat.summary : "", options);
+                outcome && result == Result.OK ? seat.outcome : result, message, options);
     }
     private void guard(Party party, Runnable action) {
         try { action.run(); } catch (RuntimeException error) { fault(party, error); }

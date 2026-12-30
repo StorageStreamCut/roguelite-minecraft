@@ -39,7 +39,8 @@ final class RouteScreen extends CitadelScreen {
 
     @Override protected void content(GuiGraphics g, int mx, int my, float delta) {
         center(g, title.getString(), 12, GOLD);
-        center(g, "Этап " + view.run().stage() + " / " + stages + "  ·  " + Words.name(view.party().worldId()), 26, MUTED);
+        String context = view.message().isBlank() ? Words.name(view.party().worldId()) : view.message();
+        center(g, "Этап " + view.run().stage() + " / " + stages + "  ·  " + context, 26, MUTED);
         rule(g, 17, 42, width - 34);
         Node preview = getFocused() instanceof Node n ? n : null;
         if (preview == null) {

@@ -11,6 +11,7 @@ import dev.lastcitadel.api.RunContext;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.SplittableRandom;
 import java.util.UUID;
@@ -30,8 +31,30 @@ public final class Profiles {
         store.write(player, new Profile(p.relics(), p.cosmetics(), p.challenges(), item));
     }
     public boolean challenge(ResourceLocation id) {
-        return (id.equals(SURVIVOR) || id.equals(ASCETIC)) && game.content().challenges().stream()
-                .anyMatch(c -> c.display().id().equals(id));
+        return goal(id).isPresent();
+    }
+
+    private Optional<ChallengeDef> goal(ResourceLocation id) {
+        if (!id.equals(SURVIVOR) && !id.equals(ASCETIC)) return Optional.empty();
+        return game.content().challenges().stream().filter(c -> c.display().id().equals(id)).findFirst();
+    }
+
+    public String challengeName(ResourceLocation id) {
+        return goal(id).map(c -> c.display().name()).orElse("");
+    }
+
+    /** The result is personal and read-only. A previous unlock does not imply success this time. */
+    public List<Option> challengeReport(UUID player, ResourceLocation id, boolean passed) {
+        var goal = goal(id);
+        if (goal.isEmpty()) return List.of();
+        var definition = goal.get();
+        var d = definition.display();
+        String report = "Условие не выполнено";
+        if (passed && read(player).challenges().contains(id)) {
+            report = game.content().cosmetics().stream().filter(c -> c.id().equals(definition.cosmetic()))
+                    .map(c -> "Выполнено  ·  У портного — " + c.name()).findFirst().orElse("Выполнено");
+        }
+        return List.of(new Option(d.id(), d.name(), report, d.icon(), 0, false, NONE));
     }
 
     /** One draw for the whole party, including classes absent from this run. */
@@ -53,14 +76,10 @@ public final class Profiles {
         Set<ResourceLocation> cosmetics = new HashSet<>(old.cosmetics());
         Set<ResourceLocation> completed = new HashSet<>(old.challenges());
         items.add(relic);
-        if (challenge(challenge)) {
-            for (ChallengeDef c : game.content().challenges()) {
-                if (c.display().id().equals(challenge)) {
-                    completed.add(challenge);
-                    cosmetics.add(c.cosmetic());
-                }
-            }
-        }
+        goal(challenge).ifPresent(c -> {
+            completed.add(challenge);
+            cosmetics.add(c.cosmetic());
+        });
         store.write(player, new Profile(items, cosmetics, completed, old.worn()));
     }
     public List<Option> options(UUID player, ResourceLocation world, Panel panel, ResourceLocation challenge) {

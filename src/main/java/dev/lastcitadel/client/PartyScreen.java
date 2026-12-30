@@ -107,7 +107,8 @@ final class PartyScreen extends CitadelScreen {
         var party = view.party();
         int x = left + 16, y = top + 53, area = span / 2 - 24;
         g.drawString(font, "Отряд  " + party.players().size() + "/4", x, top + 40, GOLD, false);
-        g.drawString(font, "Забег", left + span / 2 + 6, top + 40, GOLD, false);
+        String goal = view.message().isBlank() ? "Забег" : "Цель · " + view.message();
+        g.drawString(font, fit(font, goal, area), left + span / 2 + 6, top + 40, GOLD, false);
         int step = (tall - 117) / 4;
         for (int i = 0; i < 4; i++) {
             int yy = y + i * step;

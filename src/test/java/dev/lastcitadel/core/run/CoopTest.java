@@ -56,6 +56,34 @@ class CoopTest {
         assertFalse(h.inLobby.contains(a));
     }
 
+    @Test void personalChallengeReportSurvivesResetWithoutChangingTheSharedRelic() {
+        h.group(List.of(a, b));
+        assertEquals(Result.OK, h.act(a, Verb.CHALLENGE, NONE, Profiles.SURVIVOR, 0));
+        assertEquals(Result.OK, h.act(b, Verb.CHALLENGE, NONE, Profiles.ASCETIC, 0));
+        assertEquals("Без смертей", h.v(a).message());
+        assertEquals("Без торговцев", h.v(b).message());
+        for (var player : List.of(a, b)) assertEquals(Result.OK, h.act(player, Verb.READY, 1));
+        h.ok(a, Verb.START);
+        h.engine.tick();
+        h.progress(a);
+        h.clear(a);
+        h.open(b, Panel.ROUTE);
+        assertEquals("Без торговцев · нарушено", h.v(b).message());
+        int next = h.next(a);
+        assertEquals("Без смертей · в силе", h.v(a).message());
+        h.choose(a, next);
+        assertTrue(h.ctx(a).complete());
+        h.engine.tick();
+        assertFalse(h.v(a).message().isBlank());
+        assertEquals(h.v(a).message(), h.v(b).message());
+        assertTrue(h.v(a).options().getFirst().description().contains("Плащ"));
+        assertEquals("Условие не выполнено", h.v(b).options().getFirst().description());
+        assertFalse(h.v(a).options().getFirst().enabled());
+        assertTrue(h.read(b).cosmetics().isEmpty());
+        h.open(b, Panel.PARTY);
+        assertEquals("Без торговцев", h.v(b).message());
+    }
+
     @ParameterizedTest @ValueSource(ints = {1,2,3,4})
     void verticalSliceFromLobbyToVictoryAndCleanRetry(int size) {
         var group = h.users.subList(0, size);

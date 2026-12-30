@@ -55,6 +55,8 @@ final class Party {
         boolean started;
         boolean pendingRestore;
         boolean challengeFailed;
+        ResourceLocation attemptedChallenge = EMPTY;
+        boolean challengePassed;
         Life life = Life.ALIVE;
         Panel panel = Panel.PARTY;
         Result outcome = Result.OK;
@@ -63,6 +65,9 @@ final class Party {
         Seat(UUID id, String name) { this.id = id; this.name = name; }
         boolean alive() { return online && !expired && life == Life.ALIVE; }
         void finish() {
+            // Freeze the attempt before resetting for another run with the same selection.
+            attemptedChallenge = challenge;
+            challengePassed = outcome == Result.VICTORY && !challengeFailed && !challenge.equals(EMPTY);
             started = false;
             ready = false;
             expired = false;

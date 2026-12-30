@@ -69,10 +69,13 @@ final class OutcomeScreen extends CitadelScreen {
                 diamond(g, width / 2 + (i - 2) * 21, mid - 24, 4, (ticks / 4) % 5 == i ? GOLD : LINE);
             center(g, terrain.active() ? "Загружаем местность" : view.run().phase() == Phase.RETURNING
                     ? "Возвращение в цитадель" : "Готовим следующий зал", mid, TEXT);
-            status(g, mid + 24, terrain.active() ? "Esc  ·  Скрыть экран загрузки" : "Ожидаем группу");
+            if (!view.message().isBlank()) center(g, view.message(), mid + 18, TEXT);
+            status(g, mid + 38, terrain.active() ? "Esc  ·  Скрыть экран загрузки" : "Ожидаем группу");
             return;
         }
         boolean victory = view.result() == Result.VICTORY;
+        boolean challenge = !view.options().isEmpty();
+        if (challenge) mid -= 9;
         int color = victory ? GOLD : RED;
         diamond(g, width / 2, mid - 55, 12, color);
         diamond(g, width / 2, mid - 55, 9, INK);
@@ -86,6 +89,11 @@ final class OutcomeScreen extends CitadelScreen {
             center(g, "Время возвращения истекло", mid + 14, MUTED);
             center(g, "Награда за этот забег недоступна", mid + 29, TEXT);
         } else center(g, "Отряд вернулся в цитадель", mid + 17, MUTED);
+        if (challenge) {
+            var report = view.options().getFirst();
+            center(g, "Испытание «" + report.name() + "»", mid + 44, GOLD);
+            center(g, report.description(), mid + 56, TEXT);
+        }
         status(g, bottom - 21, "Новый забег начнётся с нуля");
     }
 }
