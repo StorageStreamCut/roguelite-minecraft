@@ -92,7 +92,7 @@ final class ProbeControls {
         mc.options.keyUp.setDown(p.distanceToSqr(target) > 2.55 * 2.55);
     }
 
-    private boolean approach(Entity target, double reach) {
+    boolean approach(Entity target, double reach) {
         stop();
         var p = mc.player;
         boolean close = p.distanceToSqr(target) <= reach * reach && p.hasLineOfSight(target);

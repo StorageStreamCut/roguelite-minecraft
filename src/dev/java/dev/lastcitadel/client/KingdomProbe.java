@@ -23,10 +23,11 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import org.lwjgl.glfw.GLFW;
 import static dev.lastcitadel.api.Contract.*;
 
-/** -Pprobe=kingdom in a joint A+B checkout, using the normal server, screens and combat packets. */
+/** Opt-in A+B loopback runs. In retry, lose to the first King and win with the same party. */
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class KingdomProbe {
     private static final String MODE = System.getProperty("lastcitadel.probe", "");
+    private static final boolean RETRY = MODE.equals("retry");
     private static final int GROUP = switch (MODE) {
         case "rejoin" -> 2;
         case "rescue" -> 3;
@@ -46,13 +47,13 @@ public final class KingdomProbe {
     private final RejoinProbe rejoin;
     private final RescueProbe rescue;
     private Step step = Step.HOME;
-    private UUID party, run;
+    private UUID party, run, defeatedRun;
     private final Set<Integer> phases = new LinkedHashSet<>();
     private final Set<Integer> rendered = new LinkedHashSet<>();
     private final Set<Integer> explored = new LinkedHashSet<>();
-    private int ticks, next, coins, price, phaseAt, homeTicks, shownPhase;
+    private int ticks, next, coins, price, phaseAt, homeTicks, shownPhase, arriving = -1, arrivalTick;
     private Screen shown;
-    private boolean done, cast;
+    private boolean done, cast, awaitingWipe;
     private String reward;
 
     private KingdomProbe(Minecraft mc) {
@@ -72,7 +73,7 @@ public final class KingdomProbe {
     }
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
-        if (!MODE.equals("kingdom") && !MODE.equals("collection") && GROUP == 1) return;
+        if (!MODE.equals("kingdom") && !MODE.equals("collection") && !RETRY && GROUP == 1) return;
         var mc = Minecraft.getInstance();
         if (probe != null && probe.rejoin != null && probe.rejoin.reconnecting()) return;
         if (mc.getCurrentServer() == null || !"127.0.0.1:25641".equals(mc.getCurrentServer().ip)) return;
@@ -80,8 +81,12 @@ public final class KingdomProbe {
         if (probe.done || mc.player == null || mc.level == null || mc.gameMode == null) return;
         var view = ClientBridge.current().orElse(null);
         if (mc.player.isDeadOrDying()) probe.finish(false, "vanilla death", view);
-        else if (++probe.ticks > (GROUP == 1 ? 3600 : 9600)) probe.finish(false, "timeout", view);
+        else if (++probe.ticks > (GROUP == 1 && !RETRY ? 3600 : 9600)) probe.finish(false, "timeout", view);
         else if (view != null) {
+            if (view.run().phase() == Phase.ACTIVE_NODE && probe.arriving != view.run().current()) {
+                probe.arriving = view.run().current();
+                probe.arrivalTick = probe.ticks;
+            }
             if (view.run().phase() == Phase.ACTIVE_NODE && mc.screen == null
                     && probe.rendered.add(view.run().current())) {
                 var at = mc.player.blockPosition();
@@ -89,7 +94,8 @@ public final class KingdomProbe {
                     probe.finish(false, "terrain still loading", view);
                     return;
                 }
-                LastCitadel.LOG.info("LC_TEST arena rendered node={} tick={} pos={}", view.run().current(), probe.ticks, at);
+                LastCitadel.LOG.info("LC_TEST arena rendered node={} tick={} pos={} waitTicks={}",
+                        view.run().current(), probe.ticks, at, probe.ticks - probe.arrivalTick);
             }
             if (probe.ticks >= probe.next && (mc.screen == null || mc.screen == probe.shown)) probe.advance(view);
         }
@@ -103,7 +109,10 @@ public final class KingdomProbe {
                 && p.getInventory().countItem(Items.DIAMOND) == 7 && p.experienceLevel == 9 && mc.screen == null;
         if (ticks % 100 == 0) log(v);
         if (v.panel() == Panel.RESULT && v.result() != Result.VICTORY) {
-            finish(false, "unexpected outcome " + v.result(), v);
+            // Opening PARTY is asynchronous. Do not treat the same defeat as a second wipe.
+            if (step == Step.RETURN && betweenAttempts() && v.result() == Result.DEFEAT) return;
+            if (awaitingWipe && v.result() == Result.DEFEAT) acceptDefeat(v, me);
+            else finish(false, "unexpected outcome " + v.result(), v);
             return;
         }
         if (run != null && !r.runId().equals(NONE) && !run.equals(r.runId())) {
@@ -144,6 +153,13 @@ public final class KingdomProbe {
                 if (!active(r, 0, "clearance") || r.wallet() != 0 || r.objective().goal() <= 0
                         || !me.combat().weaponId().equals(id("sword_shield"))
                         || !BuiltInRegistries.ITEM.getKey(p.getOffhandItem().getItem()).equals(id("citadel_shield")) || p.getInventory().countItem(Items.DIAMOND) != 0) return;
+                if (RETRY && (r.runId().equals(defeatedRun) || !v.party().partyId().equals(party)
+                        || !freshWarrior(me))) {
+                    finish(false, "unclean start", v);
+                    return;
+                }
+                if (betweenAttempts()) LastCitadel.LOG.info("LC_TEST fresh start party={} old={} new={} coins=0",
+                        party, defeatedRun, r.runId());
                 run = r.runId();
             }
             case CLEAR -> {
@@ -198,6 +214,21 @@ public final class KingdomProbe {
                 if (rescue == null ? !equipment(v) : !rescue.carrier(v, me, ticks)) return;
             }
             case KING -> {
+                if (RETRY && defeatedRun == null) {
+                    // Spawn can be outside aggro range. Walk up to the King, then take his hits
+                    // without attacking or casting until the server returns the party to the lobby.
+                    if (v.panel() == Panel.RESULT) { finish(false, "first attempt must lose", v); return; }
+                    if (!awaitingWipe && mc.screen == null && shownPhase == 1 && rendered.equals(Set.of(0, 1, 2))) {
+                        var king = enemy(1);
+                        if (king == null) { input.explore(); return; }
+                        if (!input.approach(king, 2.4)) return;
+                        awaitingWipe = true;
+                        LastCitadel.LOG.info("LC_TEST ready for wipe party={} run={} coins={} weapon={}",
+                                party, run, r.wallet(), me.combat().weaponId());
+                        shot("before-wipe");
+                    }
+                    return;
+                }
                 if (v.panel() != Panel.RESULT) { fight(v, me); return; }
                 if (!phases.equals(Set.of(1, 2, 3))) { finish(false, "missed king phase", v); return; }
                 if (!rendered.equals(Set.of(0, 1, 2))) { finish(false, "missed arena", v); return; }
@@ -213,6 +244,17 @@ public final class KingdomProbe {
             case COLLECTION -> {
                 if (v.panel() != Panel.RELICS) return;
                 var found = v.options().stream().filter(o -> RELICS.contains(o.id().getPath())).toList();
+                if (betweenAttempts()) {
+                    if (!found.isEmpty() || !p.getInventory().isEmpty() || !p.containerMenu.getCarried().isEmpty()) {
+                        finish(false, "items or relic after defeat", v);
+                        return;
+                    }
+                    if (input.click("Закрыть")) {
+                        LastCitadel.LOG.info("LC_TEST no relic after defeat run={}", defeatedRun);
+                        go(Step.BACK, v);
+                    }
+                    return;
+                }
                 if (found.size() != 1 || found.getFirst().enabled() || !p.getInventory().isEmpty()
                         || reward != null && !reward.equals(found.getFirst().name())) {
                     finish(false, "unexpected relic catalog " + found, v);
@@ -227,6 +269,10 @@ public final class KingdomProbe {
                 // after their exit is visible here, otherwise the server may reject OPEN as stale.
                 if (coop != null && !coop.canExit(v)) return;
                 input.key(GLFW.GLFW_KEY_G);
+                if (betweenAttempts()) {
+                    go(Step.READY, v);
+                    return;
+                }
             }
             case EXIT -> {
                 if (v.panel() != Panel.PARTY || coop != null && !coop.canExit(v) || !input.click("В свой мир")) return;
@@ -242,6 +288,48 @@ public final class KingdomProbe {
         go(Step.values()[step.ordinal() + 1], v);
     }
 
+    private boolean betweenAttempts() { return defeatedRun != null && run == null; }
+
+    private boolean freshWarrior(Member me) {
+        var p = mc.player;
+        var inventory = p.getInventory();
+        if (me.life() != Life.ALIVE || !me.connected() || !me.classId().equals(id("warrior"))
+                || !mc.level.dimension().equals(MinecraftPlatform.DIMENSION) || p.isSpectator()
+                || p.experienceLevel != 0
+                || me.combat().firstCooldown() != 0 || me.combat().secondCooldown() != 0
+                || !me.combat().effects().isEmpty() || !p.containerMenu.getCarried().isEmpty()
+                || !BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).equals(id("sword_shield"))
+                || p.getMainHandItem().getCount() != 1 || p.getOffhandItem().getCount() != 1) return false;
+        int occupied = 0;
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            if (!inventory.getItem(i).isEmpty()) occupied++;
+        }
+        return occupied == 2;
+    }
+
+    private void acceptDefeat(View v, Member me) {
+        var p = mc.player;
+        if (step != Step.KING || run == null || defeatedRun != null || !v.party().partyId().equals(party)
+                || !v.run().equals(RunSnapshot.LOBBY) || !v.message().isBlank()
+                || me.ready() || me.life() != Life.ALIVE || !me.combat().equals(CombatSnapshot.EMPTY_COMBAT)) {
+            finish(false, "invalid state on defeat", v);
+            return;
+        }
+        if (!mc.level.dimension().equals(MinecraftPlatform.DIMENSION) || mc.gameMode.getPlayerMode() != GameType.ADVENTURE
+                || !p.getInventory().isEmpty() || !p.containerMenu.getCarried().isEmpty() || !input.click("К группе")) return;
+        LastCitadel.LOG.info("LC_TEST wiped party={} run={} coins=0", party, run);
+        defeatedRun = run;
+        run = null;
+        awaitingWipe = false;
+        cast = false;
+        arriving = -1;
+        coins = price = phaseAt = 0;
+        rendered.clear();
+        explored.clear();
+        phases.clear();
+        go(Step.RETURN, v);
+    }
+
     private boolean equipment(View view) {
         if (view.party().players().size() != GROUP) return false;
         for (var member : view.party().players()) {
@@ -254,6 +342,15 @@ public final class KingdomProbe {
     private static boolean active(RunSnapshot run, int node, String objective) {
         return !run.runId().equals(NONE) && run.phase() == Phase.ACTIVE_NODE && run.current() == node
                 && run.objective().id().equals(id(objective));
+    }
+
+    private Mob enemy(int phase) {
+        var p = mc.player;
+        // Keep the rejoin scenario reproducible even on a server with a long tracking range.
+        return mc.level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(rejoin == null ? 64 : 18),
+                        m -> m.isAlive() && BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).equals(id("revenant")))
+                .stream().min(Comparator.comparing((Mob m) -> phase > 0 && !m.getName().getString().contains("король"))
+                        .thenComparingDouble(p::distanceToSqr)).orElse(null);
     }
 
     private void fight(View v, Member me) {
@@ -272,11 +369,7 @@ public final class KingdomProbe {
         if (coop != null && !cast && phase == 0 && mc.screen == null && ticks % 10 == 0)
             input.key(GLFW.GLFW_KEY_X);
         var p = mc.player;
-        // Keep the rejoin scenario reproducible even on a server with a long tracking range.
-        var target = mc.level.getEntitiesOfClass(Mob.class, p.getBoundingBox().inflate(rejoin == null ? 64 : 18),
-                        m -> m.isAlive() && BuiltInRegistries.ENTITY_TYPE.getKey(m.getType()).equals(id("revenant")))
-                .stream().min(Comparator.comparing((Mob m) -> phase > 0 && !m.getName().getString().contains("король"))
-                        .thenComparingDouble(p::distanceToSqr)).orElse(null);
+        var target = enemy(phase);
         if (target == null) {
             if (mc.screen == null && explored.add(v.run().current()))
                 LastCitadel.LOG.info("LC_TEST exploring node={} pos={}", v.run().current(), p.blockPosition());
@@ -308,7 +401,8 @@ public final class KingdomProbe {
     }
 
     private void shot(String label) {
-        Screenshot.grab(mc.gameDirectory, MODE + "-" + label + ".png", mc.getMainRenderTarget(), ignored -> {});
+        String attempt = RETRY && (defeatedRun == null || betweenAttempts()) ? "-first" : "";
+        Screenshot.grab(mc.gameDirectory, MODE + attempt + "-" + label + ".png", mc.getMainRenderTarget(), ignored -> {});
     }
 
     private void finish(boolean ok, String reason, View view) {
