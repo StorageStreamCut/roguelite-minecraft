@@ -1,81 +1,83 @@
-"""Original pixel glyphs in local 16x16 coordinates. Python 3, Pillow."""
-from pathlib import Path
-from PIL import Image, ImageDraw
+package dev.lastcitadel.gameplay;
 
-OUT = Path(__file__).resolve().parents[1] / 'src/main/resources/assets/lastcitadel/textures/gui'
-GLYPHS = {
-    'vitality': ['3,5 5,3 8,6 11,3 13,5 13,8 8,13 3,8 3,5','8,7 8,10','6,8 10,8'],
-    'stride': ['3,6 10,6 7,10 4,10','2,8 7,8','6,12 13,5'],
-    'might': ['3,12 12,3 11,6 4,13','3,8 7,12'],
-    'focus': ['4,3 12,3 5,12 11,12 4,3','7,10 9,10'],
-    'bleed': ['8,2 12,9 11,12 8,13 5,12 4,9 8,2','6,9 7,11'],
-    'momentum': ['3,9 9,3 9,7 13,7 6,13 7,9 3,9'],
-    'chill': ['8,2 8,13','3,5 13,11','3,11 13,5','6,4 8,6 10,4'],
-    'ram_wave': ['2,4 7,8 2,12','7,4 12,8 7,12','2,8 4,8'],
-    'ricochet': ['2,7 7,12 13,4 9,5','13,4 13,8','4,13 11,13'],
-    'wildfire': ['8,2 11,8 13,6 12,11 8,13 4,11 3,6 6,8 8,2','6,12 8,8 10,12'],
-    'consecration': ['8,2 8,11','5,5 11,5','4,8 2,10 6,13 10,13 14,10 12,8'],
-    'royal_guard': ['3,4 8,3 13,4 12,10 8,13 4,10 3,4','5,6 6,8 8,5 10,8 11,6'],
-    'execution': ['4,4 11,11','4,11 11,4','4,6 3,3 6,4','9,4 12,3 11,6'],
-    'warrior_1': ['2,5 6,5','3,8 7,8','2,11 6,11','6,3 11,3 14,8 11,13 6,13 9,8 6,3'],
-    'warrior_2': ['3,3 8,4 13,3 12,10 8,13 4,10 3,3','8,4 8,12','5,6 5,9','11,6 11,9'],
-    'ranger_1': ['3,13 6,3 4,5','6,3 7,6','3,13 12,4 9,4','12,4 12,7','3,13 13,10 11,9','13,10 11,12'],
-    'ranger_2': ['2,7 6,4 11,4 13,7 11,11 6,12','6,9 10,7 9,5','2,10 6,9 5,13'],
-    'mage_1': ['4,6 11,2','4,7 8,7 10,10 8,13 5,13 3,11 4,7','6,10 7,11','9,7 13,3','11,10 14,6'],
-    'mage_2': ['8,2 8,13','3,5 13,11','3,11 13,5','6,3 8,5 10,3','6,12 8,10 10,12','3,7 5,8 3,9','13,7 11,8 13,9'],
-    'priest_1': ['8,2 8,9','5,5 11,5','3,3 5,8 8,12 11,8 13,3','2,8 4,11 8,14 12,11 14,8'],
-    'priest_2': ['8,2 8,10','5,5 11,5','4,7 2,10 4,12 8,13 12,12 14,10 12,7','5,9 8,11 11,9'],
-    'no_deaths': ['3,4 8,2 13,4 13,8 8,13 3,8 3,4','5,6 8,9 11,5'],
-    'no_merchants': ['4,6 12,6 13,11 11,13 5,13 3,11 4,6','6,5 5,3 11,3 10,5','2,13 13,2'],
-    'dawn_wreath': ['2,5 6,8 8,3 10,8 14,5 12,11 4,11 2,5','4,13 12,13','8,1 8,2'],
-    'pilgrim_trail': ['2,12 5,10 8,7 11,3','3,13 8,12 12,8 13,5','7,3 7,5','9,4 5,4','11,13 13,12'],
-    'revival': ['3,9 3,12 12,12 12,9','4,7 8,3 12,7','8,4 8,10'],
-    'marked': ['4,3 8,6 12,3','8,4 8,13','4,9 8,13 12,9'],
-    'hunter': ['3,6 3,3 6,3','10,3 13,3 13,6','13,10 13,13 10,13','6,13 3,13 3,10','6,8 8,6 10,8 8,10 6,8'],
-    'overload_1': ['3,11 8,2 13,11 3,11','8,7 8,9'],
-    'overload_2': ['3,11 8,2 13,11 3,11','7,7 7,9','9,7 9,9'],
-    'hardened': ['4,4 11,4 13,8 8,13 3,8 4,4','4,8 12,8','6,5 8,12 10,5'],
-    'weakness': ['3,4 8,8 13,4','3,9 8,13 13,9'],
-    'curse': ['2,6 5,8 11,8 14,6','4,4 6,7','12,4 10,7','6,9 4,12','10,9 12,12','8,9 8,13'],
-    'sacrifice': ['8,2 12,8 10,12 6,12 4,8 8,2','3,13 13,3'],
-    'mirror_first': ['4,5 8,2 12,5 12,10 8,13 4,10 4,5','8,5 8,10'],
-    'mirror_second': ['4,5 8,2 12,5 12,10 8,13 4,10 4,5','7,5 7,10','9,5 9,10'],
-    'tempered': ['3,12 10,5','7,4 9,2 13,6 11,8 7,4','7,12 13,12','10,9 10,10'],
-    'evt_01': ['3,7 5,10 11,10 13,7 3,7','8,10 8,13','5,13 11,13','8,2 6,5 10,5 8,2'],
-    'evt_02': ['3,6 3,3 11,3 11,10','5,4 5,12 3,12 3,10 5,10','7,5 9,5','7,7 9,7','8,11 11,9 13,11 11,13 8,11'],
-    'evt_03': ['3,7 13,7 11,10 6,10 3,7','7,10 6,13 12,13 10,10','5,4 7,2 10,5 8,6 5,4','4,2 2,4'],
-    'evt_04': ['5,2 10,2 12,5 12,9 9,12 6,12 3,9 3,5 5,2','6,6 9,3','6,9 10,5','8,12 8,14'],
-    'evt_05': ['4,13 4,2','2,3 13,3','6,3 6,10 9,12 12,10 12,3','9,5 8,7 9,9 10,7 9,5'],
-    'evt_08': ['2,8 13,8 11,12 5,12 2,8','6,13 10,13','5,6 4,4 6,2','9,6 8,4 10,2','11,8 14,4'],
-    'evt_10': ['8,2 8,13','5,13 11,13','2,5 13,4','4,5 2,9 6,9 4,5','11,4 9,8 13,8 11,4'],
-    'evt_11': ['3,12 13,12','4,10 4,7','8,10 8,5','12,10 12,7','3,5 4,3 5,5','7,3 8,1 9,3','11,5 12,3 13,5'],
-    'evt_12': ['2,7 3,4 12,4 13,7 2,7','2,8 2,12 13,12 13,8','4,7 5,10 6,7','9,7 10,10 11,7'],
-    'decline': ['7,3 2,8 7,13','3,8 10,8 13,11'],
-    'leave_market': ['4,13 4,5 7,2 10,5 10,6','4,13 10,13 10,11','7,8 14,8','11,5 14,8 11,11'],
+import dev.lastcitadel.api.Gameplay.*;
+import java.util.*;
+import net.minecraft.resources.ResourceLocation;
+import static dev.lastcitadel.api.Contract.id;
+import static dev.lastcitadel.gameplay.Balance.range;
+
+/** EVENT-only catalogue. The wire exposes only the current scene and its server-selected options. */
+enum Omens {
+    ALTAR("evt_01","Алтарь жертвы",false),
+    CONTRACT("evt_02","Проклятый контракт",false),
+    FORGE("evt_03","Загадочный кузнец",false),
+    MIRROR("evt_04","Зеркало души",false),
+    TRIAL("evt_05","Испытание богов",true),
+    FEAST("evt_08","Подозрительная трапеза",false),
+    EXCHANGE("evt_10","Обмен душами",false),
+    TEMPLE("evt_11","Храм благословений",false),
+    MIMIC("evt_12","Алчный мимик",true);
+
+    final EventDef definition;
+    final ResourceLocation accept, decline;
+
+    Omens(String key,String title,boolean group) {
+        definition = new EventDef(new Display(id(key),title,
+                group ? "Решает лидер группы" : "Личный выбор",id("textures/gui/"+key+".png")),group);
+        accept = id(key+"_accept");
+        decline = id(key+"_decline");
+    }
+
+    record Rules(Map<String,Integer> weights, int decisionTicks, int forgePrice, float forgeDamage,
+                 int sacrifice, float altarPower, float curse, float reflection,
+                 float heal, double poisonChance, float weakness, int trialSize,
+                 int trialCoins, int mimicCoins, int fightTicks) {
+        Rules {
+            weights = Map.copyOf(weights);
+            if (weights.size()!=values().length) throw new IllegalArgumentException("Expected nine event weights");
+            for (var event : values()) range(event.key().toString(),weights.getOrDefault(event.key().getPath(),0),1,1000);
+            range("decisionTicks",decisionTicks,100,6000);
+            range("forgePrice",forgePrice,1,10000);
+            range("forgeDamage",forgeDamage,.01,.5);
+            range("sacrifice",sacrifice,1,12);
+            range("altarPower",altarPower,.01,.5);
+            range("curse",curse,.01,.5);
+            range("reflection",reflection,.05,.4);
+            range("heal",heal,.1,1);
+            range("poisonChance",poisonChance,.01,.95);
+            range("weakness",weakness,.01,.5);
+            range("trialSize",trialSize,1,4);
+            range("trialCoins",trialCoins,1,10000);
+            range("mimicCoins",mimicCoins,trialCoins+1,20000);
+            range("fightTicks",fightTicks,600,12000);
+        }
+    }
+
+    static final Rules RULES = Balance.load("events",Rules.class);
+    ResourceLocation key() { return definition.display().id(); }
+    String title() { return definition.display().name(); }
+    boolean group() { return definition.groupChoice(); }
+
+    static Omens select(long seed) {
+        var weights = RULES.weights;
+        int roll = new SplittableRandom(seed).nextInt(weights.values().stream().mapToInt(Integer::intValue).sum());
+        for (var event : values())
+            if ((roll -= weights.get(event.key().getPath())) < 0) return event;
+        throw new IllegalStateException("Invalid event table");
+    }
+
+    SplittableRandom draw(long seed,UUID player) {
+        return new SplittableRandom(seed ^ player.getMostSignificantBits() ^
+                Long.rotateLeft(player.getLeastSignificantBits(),23) ^ key().getPath().hashCode());
+    }
+
+    Choice option(ResourceLocation key,String name,String text,int cost) {
+        var icon = decline.equals(key) ? id("textures/gui/decline.png") : definition.display().icon();
+        return new Choice(new Display(key,name,text,icon),cost,group());
+    }
+
+    Choice skip() {
+        return option(decline,"Отказаться",group() ? "Группа уйдёт без боя и награды." :
+                "Сохранить снаряжение и ресурсы. Остальные решают за себя.",0);
+    }
 }
-
-
-def draw(key, paths, index):
-    image = Image.new('RGBA',(16,16))
-    pen = ImageDraw.Draw(image)
-    rim = ['#7bd8c4','#ab9af4','#edb856'][min(2,index//4)]
-    if key in ('no_merchants','pilgrim_trail'): rim='#77e4c3'
-    rim = {'warrior':'#f59873', 'ranger':'#77e4c3', 'mage':'#af9afa', 'priest':'#f7d58d'}.get(key.split('_')[0], rim)
-    if key in ('curse','sacrifice','weakness'): rim='#ff7e85'
-    if key in ('marked','hunter','revival'): rim='#74e5eb'
-    if key in ('overload_1','overload_2','mirror_first','mirror_second'): rim='#b99cff'
-    if key in ('evt_01','evt_02','evt_12'): rim='#ff7e85'
-    if key in ('evt_04','evt_10'): rim='#be9aff'
-    if key in ('evt_08','evt_11','leave_market'): rim='#7cddb9'
-    if key == 'decline': rim='#ada4bd'
-    pen.polygon([(3,0),(12,0),(15,3),(15,12),(12,15),(3,15),(0,12),(0,3)],'#211e39',rim)
-    for path in paths:
-        points = [tuple(map(int, pair.split(','))) for pair in path.split()]
-        pen.line([(x,y+1) for x,y in points], '#665178')
-        pen.line(points, '#ffeac1')
-    image.save(OUT / (key+'.png'))
-
-
-if __name__ == '__main__':
-    for i, (key, paths) in enumerate(GLYPHS.items()):
-        draw(key, paths, i)
