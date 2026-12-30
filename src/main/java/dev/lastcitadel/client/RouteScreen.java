@@ -53,7 +53,9 @@ final class RouteScreen extends CitadelScreen {
         status(g, height - 16, "");
     }
 
-    private final class Node extends AbstractButton {
+    private final class Node extends AbstractButton implements KeyedControl {
+        @Override public Object focusKey() { return star.node().id(); }
+
         private final Star star;
 
         Node(Star star) {

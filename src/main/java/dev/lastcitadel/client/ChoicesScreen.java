@@ -75,7 +75,9 @@ final class ChoicesScreen extends CitadelScreen {
         status(g, bottom - 21, view.options().isEmpty() ? "Esc  ·  Назад" : "Наведите курсор для подробностей");
     }
 
-    private final class Item extends AbstractButton {
+    private final class Item extends AbstractButton implements KeyedControl {
+        @Override public Object focusKey() { return option.id(); }
+
         final Option option;
         final boolean card, textured, revive;
         final String price;

@@ -46,11 +46,26 @@ abstract class CitadelScreen extends Screen {
                 || !next.party().equals(view.party()) || !next.run().route().equals(view.run().route());
         view = next;
         report(next);
-        if (changed) {
-            String focus = getFocused() instanceof AbstractWidget button ? button.getMessage().getString() : "";
-            rebuildWidgets();
-            for (var item : children()) if (item instanceof AbstractWidget w && w.active
-                    && w.getMessage().getString().equals(focus)) { setFocused(w); break; }
+        if (changed) refreshControls();
+    }
+
+    interface KeyedControl {
+        Object focusKey();
+    }
+
+    private static Object focusKey(AbstractWidget widget) {
+        return widget instanceof KeyedControl keyed ? keyed.focusKey() : widget.getMessage().getString();
+    }
+
+    final void refreshControls() {
+        Object focus = getFocused() instanceof AbstractWidget button ? focusKey(button) : null;
+        rebuildWidgets();
+        if (focus == null) return;
+        for (var item : children()) {
+            if (item instanceof AbstractWidget w && w.active && w.visible && focus.equals(focusKey(w))) {
+                setFocused(w);
+                break;
+            }
         }
     }
 

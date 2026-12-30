@@ -8,7 +8,10 @@ import java.util.List;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Consumer;
+import net.minecraft.client.InputType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractButton;
+import org.lwjgl.glfw.GLFW;
 import net.minecraft.resources.ResourceLocation;
 import static dev.lastcitadel.api.Contract.*;
 
@@ -151,6 +154,8 @@ final class CampaignProbe {
         if (!(mc.screen instanceof RouteScreen map)) return;
         var star = RouteLayout.place(nodes, map.width, map.height).stream()
                 .filter(s -> s.node().id() == target.id()).findFirst().orElseThrow();
+        if (preview(tick, button -> button.getX() + button.getWidth() / 2 == star.x()
+                && button.getY() + button.getHeight() / 2 == star.y())) return;
         if (!map.mouseClicked(star.x(), star.y(), 0)) return;
         input.stop();
         shot.accept("map-" + run.stage());
@@ -181,7 +186,37 @@ final class CampaignProbe {
                 .orElseThrow(() -> new IllegalStateException("Missing option " + name));
     }
 
+    private boolean previewed;
+
+    private boolean preview(int tick, java.util.function.Predicate<AbstractButton> matches) {
+        if (previewed) {
+            previewed = false;
+            return false;
+        }
+        var screen = mc.screen;
+        if (screen == null || screen.children().stream().noneMatch(w ->
+                w instanceof AbstractButton b && b.active && b.visible && matches.test(b))) return false;
+        mc.setLastInputType(InputType.KEYBOARD_TAB);
+        for (int i = 0; i <= screen.children().size(); i++) {
+            screen.keyPressed(GLFW.GLFW_KEY_TAB, 0, 0);
+            if (screen.getFocused() instanceof AbstractButton button && matches.test(button)) {
+                LastCitadel.LOG.info("LC_TEST campaign focus={} size={}x{}", button.getMessage().getString(),
+                        screen.width, screen.height);
+                if (screen instanceof CitadelScreen panel) {
+                    panel.refreshControls();
+                    require(panel.getFocused() instanceof AbstractButton focused && matches.test(focused),
+                            "Lost campaign focus after refresh");
+                }
+                previewed = true;
+                pauseUntil = tick + 10;
+                return true;
+            }
+        }
+        throw new IllegalStateException("Campaign choice unreachable with Tab");
+    }
+
     private boolean choose(View view, Option option, int tick) {
+        if (preview(tick, button -> button.getMessage().getString().equals(option.name()))) return false;
         if (!input.click(option.name())) {
             if (input.click(">")) pauseUntil = tick + 4;
             return false;
