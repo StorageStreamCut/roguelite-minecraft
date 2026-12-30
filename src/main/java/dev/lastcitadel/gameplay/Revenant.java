@@ -28,7 +28,7 @@ public final class Revenant extends PathfinderMob {
             EntityType.Builder.<Revenant>of(Revenant::new, MobCategory.MISC).sized(.65f,1.95f)
                     .clientTrackingRange(9).noSummon().noSave().build(MOD_ID + ":revenant"));
     private static final EntityDataAccessor<Integer> FORM = SynchedEntityData.defineId(Revenant.class,EntityDataSerializers.INT);
-    private static final EntityDataAccessor<CompoundTag> ATTACK = SynchedEntityData.defineId(Revenant.class,EntityDataSerializers.COMPOUND_TAG);
+    private static final EntityDataAccessor<CompoundTag> DISPLAY = SynchedEntityData.defineId(Revenant.class,EntityDataSerializers.COMPOUND_TAG);
     private Threat threat;
     private RunContext arena;
     private Affix affix = Affix.NONE;
@@ -47,7 +47,7 @@ public final class Revenant extends PathfinderMob {
     @Override protected void defineSynchedData(SynchedEntityData.Builder data) {
         super.defineSynchedData(data);
         data.define(FORM,0);
-        data.define(ATTACK,new CompoundTag());
+        data.define(DISPLAY,new CompoundTag());
     }
 
     @Override protected EntityDimensions getDefaultDimensions(Pose pose) {
@@ -57,7 +57,11 @@ public final class Revenant extends PathfinderMob {
     @Override public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
         super.onSyncedDataUpdated(key);
         if (key==FORM) refreshDimensions();
-        if (key==ATTACK && level().isClientSide()) threat = Threat.decode(entityData.get(ATTACK));
+        if (key==DISPLAY && level().isClientSide()) {
+            var display = entityData.get(DISPLAY);
+            threat = Threat.decode(display);
+            affix = readAffix(display);
+        }
     }
 
     public Kind kind() { return Kind.values()[entityData.get(FORM)]; }
@@ -65,9 +69,19 @@ public final class Revenant extends PathfinderMob {
     public Threat threat() { return threat; }
     void warn(Threat next) {
         threat = next;
-        entityData.set(ATTACK, next == null ? new CompoundTag() : next.encode());
+        // Preserve the aura between attacks and when a client starts tracking mid-windup.
+        var display = next == null ? new CompoundTag() : next.encode();
+        if (affix != Affix.NONE) display.putString("affix", affix.name());
+        entityData.set(DISPLAY, display);
     }
-    Affix affix() { return affix; }
+
+    static Affix readAffix(CompoundTag display) {
+        String name = display.getString("affix");
+        for (var value : Affix.values()) if (value.name().equals(name)) return value;
+        return Affix.NONE;
+    }
+
+    public Affix affix() { return affix; }
 
     static Revenant spawn(RunContext node, Vec3 point, Kind kind, Affix affix) {
         if (!node.active() || node.level().isEmpty()) return null;
@@ -82,6 +96,7 @@ public final class Revenant extends PathfinderMob {
             return null;
         body.arena = node;
         body.affix = affix;
+        if (affix != Affix.NONE) body.warn(null);
         body.ai = new Skirmish(body,node);
         body.setPersistenceRequired();
         body.setCustomName(affix == Affix.NONE ? Component.literal(kind.title) :

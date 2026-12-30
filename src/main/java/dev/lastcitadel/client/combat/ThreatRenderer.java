@@ -1,6 +1,7 @@
 package dev.lastcitadel.client.combat;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import dev.lastcitadel.gameplay.Bestiary.Affix;
 import dev.lastcitadel.gameplay.Revenant;
 import dev.lastcitadel.gameplay.Threat;
 import dev.lastcitadel.gameplay.SpellMark;
@@ -36,9 +37,19 @@ public final class ThreatRenderer {
                         mark.kind(), mark.radius(), mark.progress(tick, partial));
                 continue;
             }
-            if (!(entity instanceof Revenant mob) || !mob.isAlive() || !mob.windingUp()
+            if (!(entity instanceof Revenant mob) || !mob.isAlive()
+                    || (!mob.windingUp() && mob.affix() == Affix.NONE)
                     || mob.distanceToSqr(camera) > 48*48) continue;
             if (out == null) out = buffers.getBuffer(type);
+            if (mob.affix() != Affix.NONE) {
+                var stack = event.getPoseStack();
+                var at = mob.getPosition(partial).subtract(camera);
+                stack.pushPose();
+                stack.translate(at.x, at.y, at.z);
+                EliteAura.draw(out, stack, event.getCamera().rotation(), mob.affix(), mob.tickCount + partial);
+                stack.popPose();
+            }
+            if (!mob.windingUp()) continue;
             var area = mob.threat();
             draw(out,event.getPoseStack().last().pose(),camera,area,area.progress(tick,partial));
         }

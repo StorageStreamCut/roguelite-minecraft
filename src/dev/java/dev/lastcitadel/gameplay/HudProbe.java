@@ -34,7 +34,10 @@ public final class HudProbe {
             if (ticks==230) mc.setScreen(new dev.lastcitadel.client.combat.SpellProbe());
             if (ticks==242) Screenshot.grab(mc.gameDirectory, "fields.png", mc.getMainRenderTarget(),
                     msg -> System.out.println("LC_FIELDS " + msg.getString()));
-            if (ticks==245) {
+            if (ticks==245) mc.setScreen(new dev.lastcitadel.client.combat.AuraProbe());
+            if (ticks==257) Screenshot.grab(mc.gameDirectory, "elites.png", mc.getMainRenderTarget(),
+                    msg -> System.out.println("LC_ELITES " + msg.getString()));
+            if (ticks==260) {
                 System.out.println("LC_HUD PASS scales=2,4 party=4");
                 mc.stop();
             }

@@ -57,8 +57,6 @@ final class Skirmish {
     void tick() {
         if (!node.active() || !mob.isAlive() || mob.isNoAi()) return;
         clock++;
-        if (mob.affix() != Affix.NONE && clock % 8 == 1)
-            level.sendParticles(ParticleTypes.WAX_ON,mob.getX(),mob.getY()+1,mob.getZ(),7,.45,.65,.45,.04);
         if (stunned()) {
             if (remaining > 0 || charge > 0) rest();
             mob.getNavigation().stop();

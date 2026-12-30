@@ -11,6 +11,48 @@ import static dev.lastcitadel.gameplay.Bestiary.Kind.*;
 @PrefixGameTestTemplate(false)
 public class BestiaryTests {
     @GameTest(template = "kingdom/throne")
+    public static void eliteModifiers(GameTestHelper h) {
+        for (var affix : Affix.values()) try (var run = new BattleFixture(h)) {
+            var player = run.add("warrior");
+            var mob = Revenant.spawn(run,player.position().add(0,0,2),SOLDIER,affix);
+            h.assertTrue(mob!=null && !mob.isCurrentlyGlowing(),"Elite looks like a carrier");
+            mob.setHealth(5);
+            checkDisplay(h,mob,affix,false);
+            var hp = player.getHealth();
+            for (int i=0;i<SOLDIER.stats().windup();i++) mob.ai.tick();
+            checkDisplay(h,mob,affix,true);
+            h.assertTrue(player.getHealth()==hp,"Haste skipped warning");
+            mob.ai.tick();
+            checkDisplay(h,mob,affix,false);
+            h.assertTrue(player.getHealth()<hp,"Missed close hit " + affix);
+            h.assertTrue(mob.getHealth()==5+(affix==Affix.SIPHON ? DATA.siphon() : 0),"Wrong heal " + affix);
+            double impulse = -player.getDeltaMovement().z;
+            h.assertTrue((impulse >= DATA.repulse()-.001)==(affix==Affix.REPULSE),"Knockback " + affix + " " + impulse);
+            int delay = (int)Math.round(SOLDIER.stats().recovery() * (affix==Affix.HASTE ? DATA.haste() : 1));
+            for (int i=0;i<delay;i++) {
+                h.assertTrue(mob.ai.recovering(),"Early strike " + affix);
+                mob.ai.tick();
+            }
+            h.assertTrue(!mob.ai.recovering() && !mob.windingUp(),"Recovery " + affix);
+            mob.ai.tick();
+            checkDisplay(h,mob,affix,true);
+        }
+        var unknown = new net.minecraft.nbt.CompoundTag();
+        unknown.putString("affix","unknown");
+        h.assertTrue(Revenant.readAffix(unknown)==Affix.NONE,"Unknown modifier");
+        h.succeed();
+    }
+
+    // Initial tracking sends non-default values, including when a client joins during a tell.
+    private static void checkDisplay(GameTestHelper h, Revenant mob, Affix affix, boolean attack) {
+        var tag = mob.getEntityData().getNonDefaultValues().stream().map(entry -> entry.value())
+                .filter(net.minecraft.nbt.CompoundTag.class::isInstance)
+                .map(net.minecraft.nbt.CompoundTag.class::cast).findFirst().orElseGet(net.minecraft.nbt.CompoundTag::new);
+        h.assertTrue(Revenant.readAffix(tag)==affix && (Threat.decode(tag)!=null)==attack,
+                "Incorrect visual state " + affix + " attack=" + attack);
+    }
+
+    @GameTest(template = "kingdom/throne")
     public static void dodge(GameTestHelper h) {
         for (var kind : List.of(SOLDIER,ARCHER,MAGUS,EXECUTOR,SHIELD,PLAGUE)) {
             for (boolean dodge : List.of(true,false)) {
