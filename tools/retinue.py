@@ -92,6 +92,122 @@ class Figure:
         (source/(name+'.bbmodel')).write_text(json.dumps(project,separators=(',',':'))+'\n')
 
 
+def separate_faces(boxes):
+    """Offset overlapping trim per joint. Keep integer UV sizes and all pivots."""
+    for i, box in enumerate(boxes):
+        for axis in (2,1,0):
+            # Also consider surfaces which can touch after the other two offsets.
+            others = [old for old in boxes[:i] if all(
+                min(box[d]+box[d+3],old[d]+old[d+3]) >= max(box[d],old[d])-.15
+                for d in range(3) if d != axis)]
+            for delta in (0,-.04,.04,-.08,.08,-.12,.12):
+                if all(abs(box[axis]+delta+side*box[axis+3]-old[axis]-side*old[axis+3])>.025
+                       for old in others for side in (0,1)):
+                    box[axis] = round(box[axis]+delta,3)
+                    break
+            else:
+                raise ValueError(f'Coincident faces near {box}')
+
+
+def insignia(f):
+    """Large, asymmetric role cues visible even without colour or a name tag."""
+    b, name = f.box, f.name
+    if name == 'soldier':
+        # Torn horsehair crest and riveted neck guard.
+        b('head','cloth',-1,-9,4,2,5,2)
+        b('head','cloth',-.5,-6,5.1,1,4,1)
+        b('head','metal',-3,-2,-4,6,2,1)
+        for x in (-2.5,-.5,1.5):
+            b('head','void',x,-1.7,-4.1,1,1,1)
+    elif name == 'archer':
+        b('head','cloth',-3,-9,-3,6,2,7)
+        b('head','cloth',-2,-10,0,4,2,5)
+        b('head','cloth',-1,-9,4,2,3,2)
+        b('head','leather',-3,-2.5,-4,6,2,1)
+        b('body','leather',4,-1,3.8,4,12,3)
+        b('body','gold',3.9,-1.5,3.7,4,2,3)
+        for i in range(3):
+            b('body','wood',4.2+i,-6-i,4.4,1,6+i,1)
+            b('body','light',4.2+i,-7-i,4,1,2,2)
+    elif name == 'shield':
+        # Battlements and a long tapered foot on the tower shield.
+        for x in (-4,-.5,3):
+            b('left','gold',x,-2,-4,2,2,2)
+        for i in range(3):
+            b('left','metal',-3+i,14+i,-4,7-i*2,1,2)
+        b('left','gold',0,12,-4.3,1,4,1)
+        b('head','metal',-5,-7,-5,10,2,10)
+        b('head','gold',-5,-5.5,-5.1,10,1,1)
+    elif name == 'magus':
+        # A floating split crystal framed by two prongs.
+        for s in (-1,1):
+            b('head','gold',s*4-.5,-10,-3,1,4,2)
+            b('head','light',s*5-.5,-11,-3,1,2,2)
+            b('right','gold',s*3-.5,-10,-2.5,1,5,2)
+            b('right','light',s*2.5-.5,-11,-2.5,1,2,2)
+        b('head','light',-.5,-7,-4.25,1,3,1)
+        b('right','light',-.5,-12,-2,1,2,1)
+        b('body','cloth',-3,11,-2.25,6,10,1)
+        b('body','gold',-3,20,-2.4,6,1,1)
+    elif name == 'executor':
+        b('head','cloth',-3.5,-9,-3.5,7,2,7)
+        b('head','cloth',-2,-10,-2,4,2,5)
+        b('head','void',-3,-3,-4.3,6,3,1)
+        b('body','leather',-3.5,4,-3.2,7,13,1)
+        b('body','gold',-3.5,9,-3.4,7,2,1)
+        b('right','metal',-1.6,2,-14,3,10,5)
+        for i in range(3):
+            b('right','silver',-1,12+i,-16+i,2,1,4)
+        for part,s in (('right',-1),('left',1)):
+            b(part,'metal',s*3-1,-2, -2,2,5,4)
+            b(part,'bone',s*3-.5,-4,0,1,3,1)
+    elif name == 'plague':
+        b('head','leather',-5.5,-7,-5.5,11,1,11)
+        b('head','metal',-3,-10,-3,6,3,6)
+        b('head','gold',-3,-9,-3.1,6,1,1)
+        b('head','void',-1,-1.8,-8.2,2,1,1)
+        for s in (-1,1):
+            b('right','bone',s*2-1,-8,-2,2,2,1)
+            b('right','bone',s*3-.5,-9,-2,1,2,1)
+            b('body','gold',s*3.5-.5,10,-3,1,3,1)
+            b('body','light',s*3.5-1,13,-3.5,2,3,2)
+    elif name == 'soul':
+        # Broken nimbus, chains and a lantern instead of a spell crystal.
+        b('head','light',-4,-11,2,8,1,1)
+        for i in range(3):
+            b('cloak','gold',-1,2+4*i,1+i,2,4,1)
+            b('cloak','light',-1.5,4+4*i,1.3+i,3,1,1)
+        b('cloak','light',-2,14,3,4,4,2)
+        for s in (-1,1):
+            b('head','light',s*4.5-1,-10,2,2,1,1)
+            b('head','light',s*5.5-.5,-9,2,1,5,1)
+            b('head','light',s*5-.5,-4,2,1,2,1)
+            b('body','light',s*3-.5,1,-2.8,1,9,1)
+            b('right','gold',s*2-.5,-10,-2,1,4,1)
+        b('right','gold',-2,-11,-3.5,4,1,4)
+        b('right','light',-.5,-13,-2,1,2,1)
+    elif name == 'knight':
+        for s in (-1,1):
+            b('head','gold',s*4-1,-8,-2,2,3,3)
+            b('head','metal',s*5-1,-10,-1,2,4,2)
+            b('head','gold',s*5.5-.5,-12,0,1,3,1)
+            b('left','gold',s*3,2,-5,1,4,1)
+            b('left','metal',s*4,1,-5,1,3,1)
+        b('left','light',-.5,5,-5.1,2,2,1)
+        b('right','metal',-1,5,-9,2,5,4)
+    elif name == 'king':
+        for s,part in ((-1,'right'),(1,'left')):
+            b('head','gold',s*4-.5,-10,2,1,2,2)
+            b('head','light',s*4-.5,-11,2,1,1,1)
+            b(part,'gold',s*3-1.5,-3,-3,3,2,6)
+            b(part,'metal',s*4-1,-5,-2,2,3,4)
+            b(part,'gold',s*4.5-.5,-6,-2,1,2,4)
+        b('body','cloth',-3,10,-2.35,6,11,1)
+        b('body','gold',-.5,12,-2.7,1,9,1)
+        b('right','gold',-1,2,-5,2,11,1)
+        b('right','light',-1.1,6,-5.2,2,3,1)
+
+
 def warrior(name,palette):
     f=Figure(name,palette)
     b=f.box
@@ -146,10 +262,17 @@ def warrior(name,palette):
             b('head','bone',-1.5,-3,-6,3,3,3)
             b('head','bone',-1,-2,-8,2,2,3)
     elif name=='archer':
-        b('right','wood',-.5,1,-3,1,14,1)
-        for y in [-1,14]:
-            b('right','gold',-.5,y,-2.6,1,3,2)
-        b('right','silver',-.5,-1,-.4,1,18,1)
+        # Recurved limbs and a bowstring outside the sleeve, visible head-on.
+        b('right','leather',-1,5,-3,2,5,2)
+        for y in (1,10):
+            b('right','wood',-1.6,y,-3,2,4,2)
+        for y in (-1,13):
+            b('right','gold',-3,y,-2.8,2,3,2)
+        for y in (-3,15):
+            b('right','wood',-4.5,y,-2,2,3,2)
+        for y in (-4,17):
+            b('right','light',-4.4,y,-2,1,2,1)
+        b('right','silver',-4.5,-2,-1.4,1,19,1)
     elif name=='executor':
         b('right','wood',-1,7,-14,2,2,19)
         b('right','silver',-1.5,1,-16,3,12,5)
@@ -159,6 +282,9 @@ def warrior(name,palette):
         b('right','gold',-1,4,-5,2,7,1)
         b('right','silver',-.5,6,-17,1,3,12)
         b('right','light',-.55,7,-18,1,1,13)
+    insignia(f)
+    for boxes in f.parts.values():
+        separate_faces(boxes)
     f.export()
 
 def mimic():
