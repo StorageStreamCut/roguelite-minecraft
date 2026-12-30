@@ -42,6 +42,19 @@ public final class CombatHud {
         }
     }
 
+    public static String abilityKey(int slot) {
+        return KEYS[slot].getTranslatedKeyMessage().getString();
+    }
+
+    public static int tint(Hero hero) {
+        return switch (hero) {
+            case WARRIOR -> 0xffffac83;
+            case RANGER -> 0xff81e8c0;
+            case MAGE -> 0xffccafff;
+            case PRIEST -> 0xffffdc82;
+        };
+    }
+
     private static Member self(View v) {
         var player = Minecraft.getInstance().player;
         if (v == null || player == null || v.run().phase().lobby() || NONE.equals(v.run().runId())) return null;
@@ -89,10 +102,15 @@ public final class CombatHud {
     }
 
     @SubscribeEvent public static void hide(RenderGuiLayerEvent.Pre event) {
-        if (!HIDDEN.contains(event.getName())) return;
+        boolean reticle = CROSSHAIR.equals(event.getName());
+        if (!reticle && !HIDDEN.contains(event.getName())) return;
         var view = ClientBridge.current().orElse(null);
         var mc = Minecraft.getInstance();
         if (view == null || mc.level == null || mc.player == null) return;
+        if (reticle) {
+            if (self(view) != null) event.setCanceled(true);
+            return;
+        }
         boolean inParty = !NONE.equals(view.party().partyId()) && ARENA.equals(mc.level.dimension().location());
         if (inParty || self(view) != null) event.setCanceled(true);
     }
@@ -103,6 +121,36 @@ public final class CombatHud {
         var member = self(view);
         if (member == null || mc.screen != null || mc.options.hideGui) return;
         paint(event.getGuiGraphics(),view,member);
+        if (member.life() == Life.ALIVE && mc.options.getCameraType().isFirstPerson())
+            reticle(event.getGuiGraphics(),mc,member);
+    }
+
+    private static void reticle(GuiGraphics g, Minecraft mc, Member me) {
+        int x=g.guiWidth()/2, y=g.guiHeight()/2;
+        boolean enemy = mc.crosshairPickEntity instanceof dev.lastcitadel.gameplay.Revenant;
+        boolean station = mc.crosshairPickEntity instanceof net.minecraft.world.entity.Interaction;
+        int color=enemy ? RED : station ? GOLD : TEXT;
+        int gap=enemy ? 3 : 4;
+        for (int sign : new int[]{-1,1}) {
+            int dx=x+sign*gap, dy=y+sign*gap;
+            g.fill(dx-2,y-1,dx+3,y+2,0xa5111022);
+            g.fill(x-1,dy-2,x+2,dy+3,0xa5111022);
+            g.fill(dx-1,y,dx+2,y+1,color);
+            g.fill(x,dy-1,x+1,dy+2,color);
+        }
+        g.fill(x,y,x+1,y+1,color);
+        if (station) {
+            String key=fit(mc.font,mc.options.keyUse.getTranslatedKeyMessage().getString(),74);
+            int half=mc.font.width(key)/2+5;
+            g.fill(x-half,y+10,x+half,y+23,INK);
+            g.drawCenteredString(mc.font,key,x,y+12,GOLD);
+        } else if (Hero.find(me.classId())==Hero.WARRIOR || me.combat().weaponId().equals(id("dagger"))) {
+            float strength=mc.player.getAttackStrengthScale(.5f);
+            if (strength < 1) {
+                g.fill(x-9,y+9,x+9,y+12,INK);
+                g.fill(x-8,y+10,x-8+Math.round(16*strength),y+11,GOLD);
+            }
+        }
     }
 
     private static String fit(Font font, String text, int width) {
@@ -143,11 +191,20 @@ public final class CombatHud {
             var text=state(ally);
             int right=width-f.width(text);
             g.fill(4,row,width+4,row+13,INK);
-            g.drawString(f,fit(f,ally.name(),right-12),8,row+2,TEXT);
+            var hero=Hero.find(ally.classId());
+            if (hero!=null)
+                g.blit(id("textures/gui/"+hero.key.getPath()+".png"),6,row+1,11,11,0,0,32,32,32,32);
+            g.drawString(f,fit(f,ally.name(),right-23),20,row+2,TEXT);
+            var c=ally.combat();
+            if (ally.connected() && ally.life()==Life.ALIVE && c.maxHp()>0) {
+                int end=5+Math.round((width-2)*Math.clamp(c.hp()/c.maxHp(),0f,1f));
+                g.fill(5,row+11,width+3,row+13,0xff3d2334);
+                g.fill(5,row+11,end,row+13,c.hp() < .3f*c.maxHp() ? RED : MINT);
+            }
             g.drawString(f,text,right,row+2,!ally.connected() ? MUTED : ally.life()==Life.ALIVE ? MINT : RED);
             row+=14;
         }
-        String balance="◆ "+view.run().wallet();
+        String balance="Этап "+view.run().stage()+"   ◆ "+view.run().wallet();
         g.fill(w-f.width(balance)-14,5,w-4,20,INK);
         g.drawString(f,balance,w-f.width(balance)-9,9,GOLD);
     }
@@ -157,7 +214,7 @@ public final class CombatHud {
         var obj=view.run().objective();
         boolean boss=obj.bossPhase()>0;
         String name=switch (view.run().phase()) {
-            case ROUTE_SELECTION -> "Выбор маршрута · ПКМ по порталу";
+            case ROUTE_SELECTION -> "Выбор маршрута · " + Minecraft.getInstance().options.keyUse.getTranslatedKeyMessage().getString() + " по порталу";
             case TRANSITION, STARTING -> "Переход";
             case NODE_CLEARED -> "Узел пройден";
             default -> obj.title();
@@ -165,19 +222,34 @@ public final class CombatHud {
         if (name.isBlank()) return;
         String tail="";
         if (obj.goal()>0) tail+="  "+obj.progress()+"/"+obj.goal();
-        if (boss) tail+="  ·  Фаза "+obj.bossPhase();
-        if (obj.ticksLeft()>0) tail+="  ·  "+((obj.ticksLeft()+19L)/20)+" с";
+        boolean king=obj.id().equals(id("king"));
+        if (king) tail+="  ·  Фаза "+obj.bossPhase();
+        if (obj.ticksLeft()>0) tail+="  ·  "+(king ? seconds(obj.ticksLeft()) : ((obj.ticksLeft()+19L)/20)+" с");
         var title=fit(f,name,width-10-f.width(tail))+tail;
         int y=view.party().players().size()>1 ? 49 : 23;
         int x=(w-width)/2;
-        g.fill(x,y,x+width,y+(boss ? 22 : 14),INK);
+        boolean siege=obj.id().equals(id("siege")) && obj.goal()>0;
+        g.fill(x,y,x+width,y+(boss || siege ? 22 : 14),INK);
         g.drawCenteredString(f,title,w/2,y+3,boss ? RED : GOLD);
         if (boss) bar(g,x+4,y+14,width-8,obj.bossFraction(),0xffcf3c5a);
+        if (siege) {
+            float fraction=(float)obj.progress()/obj.goal();
+            bar(g,x+4,y+14,width-8,fraction,fraction<.35f ? RED : MINT);
+        }
+    }
+
+    private static String seconds(int ticks) {
+        long tenths=(ticks+1L)/2;
+        return ticks<=60 ? tenths/10+","+(tenths%10)+" с" : ((ticks+19L)/20)+" с";
     }
 
     private static void ability(GuiGraphics g, Font f, Hero hero, int i, int ticks, int x, int y, int width) {
         g.blit(id("textures/gui/"+hero.key.getPath()+"_"+(i+1)+".png"),x,y,0,0,16,16,16,16);
-        String time=ticks>0 ? ((ticks+19L)/20)+" с" : "";
+        String time=ticks>0 ? seconds(ticks) : "";
+        if (ticks>0) {
+            int shade=(int)Math.ceil(16*Math.min(1,(double)ticks/hero.baseCooldown(i)));
+            g.fill(x,y+16-shade,x+16,y+16,0xac0d0a1e);
+        } else g.fill(x,y+16,x+16,y+17,tint(hero));
         String bind=key(f,KEYS[i],Math.min(37,width/4));
         int left=x+21+f.width(bind);
         g.drawString(f,bind,x+18,y+4,GOLD);
@@ -237,11 +309,19 @@ public final class CombatHud {
         }
         effects(g,f,c,y-3,expanded);
         int span=Math.min(490,w-8), left=(w-span)/2, a=span*28/100, b=span*44/100;
-        g.fill(left,y,left+span,y+45,INK);
+        g.fillGradient(left,y,left+span,y+45,0xf0201b32,0xf00d0b1c);
         g.fill(left,y,left+span,y+1,LINE);
+        g.fill(left,y,left+a,y+1,tint(hero));
+        g.fill(left+a-3,y+5,left+a-2,y+41,0xff645475);
         bar(g,left+6,y+6,a-12,c.maxHp()>0 ? c.hp()/c.maxHp() : 0,0xffcd394e);
         g.drawString(f,fit(f,hp(c),a-10),left+6,y+16,TEXT);
-        g.drawString(f,fit(f,hero.passive,a-10),left+6,y+29,MINT);
+        String passive=hero.passive;
+        for (var effect : c.effects()) {
+            String key=effect.getPath();
+            if (key.startsWith("hunter_") || key.startsWith("overload_") || key.equals("hardened"))
+                passive=effect(effect);
+        }
+        g.drawString(f,fit(f,passive,a-10),left+6,y+29,tint(hero));
         ability(g,f,hero,0,c.firstCooldown(),left+a+2,y+5,b-10);
         ability(g,f,hero,1,c.secondCooldown(),left+a+2,y+24,b-10);
         int x=left+a+b, width=span-a-b;
@@ -249,8 +329,18 @@ public final class CombatHud {
         var item=Component.translatable("item.lastcitadel."+c.weaponId().getPath()).getString();
         g.fill(x,y+3,x+1,y+42,0xff645475);
         g.blit(id("textures/item/"+c.weaponId().getPath()+".png"),x+4,y+4,16,16,0,0,16,16,16,16);
-        String bindings=key(f,KEYS[2],(width-11)/2)+" / "+key(f,KEYS[3],(width-11)/2);
-        g.drawString(f,fit(f,bindings,width-26),x+24,y+9,GOLD);
+        int keySpace=(width-27)/2;
+        var actor=Minecraft.getInstance().player;
+        for (int slot=0;slot<=1;slot++) {
+            boolean known=actor!=null && actor.getUUID().equals(member.id());
+            boolean selected=known && actor.getInventory().selected==slot;
+            boolean empty=known && actor.getInventory().getItem(slot).isEmpty();
+            int start=x+23+slot*keySpace;
+            g.fill(start,y+5,start+keySpace-2,y+20,selected ? 0xff6a493c : 0xff2e2942);
+            if (selected) g.fill(start,y+19,start+keySpace-2,y+20,GOLD);
+            g.drawCenteredString(f,key(f,KEYS[slot+2],keySpace-5),start+keySpace/2-1,y+8,
+                    empty ? 0xff85788e : selected ? GOLD : TEXT);
+        }
         g.drawString(f,fit(f,item,width-8),x+4,y+28,TEXT);
     }
 }

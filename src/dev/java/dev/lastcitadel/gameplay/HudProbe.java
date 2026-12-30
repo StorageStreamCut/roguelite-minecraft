@@ -117,7 +117,10 @@ public final class HudProbe {
             Screenshot.grab(mc.gameDirectory, width+"-armory.png", mc.getMainRenderTarget(),
                     msg -> System.out.println("Rendered " + Armory.ITEMS.getEntries().size() + " items: " + msg.getString()));
         }
-        if (ticks==195) {
+        if (ticks==191) mc.setScreen(new dev.lastcitadel.client.combat.SceneryProbe());
+        if (ticks==199) Screenshot.grab(mc.gameDirectory,"scenery.png",mc.getMainRenderTarget(),
+                msg -> System.out.println("LC_SCENERY " + msg.getString()));
+        if (ticks==200) {
             System.out.println("LC_HUD PASS scales=2,4 party=4");
             mc.stop();
         }

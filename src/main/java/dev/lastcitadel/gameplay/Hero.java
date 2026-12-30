@@ -70,6 +70,9 @@ public enum Hero {
         for (var hero : List.of(WARRIOR, MAGE, PRIEST)) Balance.range("radius", hero.value("radius"), 1, 16);
     }
 
+    /** Baseline for the class preview and shading. Remaining time always comes from the server. */
+    public int baseCooldown(int slot) { return ticks(slot == 0 ? "first" : "second"); }
+
     float value(String name) {
         var config = switch (this) {
             case WARRIOR -> DATA.warrior;
