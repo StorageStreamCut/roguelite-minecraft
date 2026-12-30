@@ -5,6 +5,7 @@ import dev.lastcitadel.gameplay.Bestiary.Affix;
 import dev.lastcitadel.gameplay.Revenant;
 import dev.lastcitadel.gameplay.Threat;
 import dev.lastcitadel.gameplay.SpellMark;
+import dev.lastcitadel.gameplay.Landmark;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.world.phys.Vec3;
@@ -31,6 +32,14 @@ public final class ThreatRenderer {
         long tick = mc.level.getGameTime();
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         for (var entity : mc.level.entitiesForRendering()) {
+            if (entity instanceof Landmark gate && gate.form() == Landmark.Form.BREACH
+                    && (gate.state()==Landmark.WAVE_GATE || gate.state()==Landmark.SUMMONING)
+                    && gate.distanceToSqr(camera) <= 48*48) {
+                if (out == null) out = buffers.getBuffer(type);
+                SpellRenderer.summon(out,event.getPoseStack().last().pose(),gate.position().subtract(camera),
+                        gate.tickCount+partial);
+                continue;
+            }
             if (entity instanceof SpellMark mark && mark.isAlive() && mark.distanceToSqr(camera) <= 48*48) {
                 if (out == null) out = buffers.getBuffer(type);
                 SpellRenderer.draw(out, event.getPoseStack().last().pose(), mark.position().subtract(camera),

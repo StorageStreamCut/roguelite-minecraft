@@ -14,6 +14,9 @@ import static dev.lastcitadel.api.Contract.MOD_ID;
 
 /** Visual only. A owns the Interaction target, checks, menu and transaction. */
 public final class Landmark extends Entity {
+    // States local to BREACH. Wave gates have no interaction target or collision.
+    public static final int OPEN = 0, SEALED = 1, SUMMONING = 2, WAVE_GATE = 3;
+
     public enum Form {
         CHEST_BRONZE, CHEST_SILVER, CHEST_GOLD, SANCTUM, OBELISK, BREACH;
         public String model() { return name().toLowerCase(Locale.ROOT); }

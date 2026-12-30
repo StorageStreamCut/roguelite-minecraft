@@ -121,7 +121,7 @@ final class Skirmish {
         if (mob.kind() == ARCHER) trail(level, mob.getEyePosition(), aim.add(0,1,0), ParticleTypes.CRIT);
     }
 
-    private void face(Vec3 position) {
+    void face(Vec3 position) {
         Vec3 d = position.subtract(mob.position());
         float angle = (float)Math.toDegrees(Math.atan2(-d.x,d.z));
         mob.setYRot(angle);

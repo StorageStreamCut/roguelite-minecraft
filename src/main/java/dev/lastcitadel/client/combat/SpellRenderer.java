@@ -64,6 +64,21 @@ public final class SpellRenderer {
         }
     }
 
+    /** Inward amber chevrons indicate an incoming spawn, not player damage. */
+    static void summon(VertexConsumer out, Matrix4f pose, Vec3 relative, float age) {
+        var g = new Ground(out,pose,relative,0xffffb552);
+        double r = .96 - .36*((age % 16)/16);
+        g.ring(.52,.07,1);
+        for (int i=0;i<4;i++) {
+            var axis = radial(i*Math.PI/2);
+            var side = radial((i+1)*Math.PI/2).scale(.18);
+            var tip = axis.scale(r);
+            var tail = axis.scale(r+.18);
+            g.line(tip,tail.add(side),.085);
+            g.line(tip,tail.subtract(side),.085);
+        }
+    }
+
     private static Vec3 radial(double angle) { return new Vec3(Math.cos(angle),0,Math.sin(angle)); }
 
     private record Ground(VertexConsumer out, Matrix4f pose, Vec3 offset, int color) {

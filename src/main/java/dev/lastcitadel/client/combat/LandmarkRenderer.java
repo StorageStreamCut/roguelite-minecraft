@@ -37,6 +37,8 @@ public final class LandmarkRenderer extends EntityRenderer<Landmark> {
     }
 
     @Override public void render(Landmark entity, float yaw, float partial, PoseStack stack, MultiBufferSource buffer, int light) {
+        // The floor renderer draws these temporary entrances without an interactable obelisk.
+        if (entity.form() == Landmark.Form.BREACH && entity.state() == Landmark.WAVE_GATE) return;
         var model = models.get(entity.form());
         float age = entity.tickCount + partial;
         boolean lit = pose(model,entity.form(),entity.state(),age);
@@ -57,13 +59,17 @@ public final class LandmarkRenderer extends EntityRenderer<Landmark> {
         }
         var core = model.getChild("core");
         core.resetPose();
-        core.visible = form != Landmark.Form.BREACH || state == 0;
+        core.visible = form != Landmark.Form.BREACH || state != Landmark.SEALED;
         core.y += Mth.sin(age*.12f)*.7f;
         core.yRot = age*.04f;
         return switch (form) {
             case BREACH -> {
+                if (state == Landmark.SUMMONING) {
+                    core.y -= 3;
+                    core.xScale = core.yScale = core.zScale = 1.18f + .12f*Mth.sin(age*.5f);
+                }
                 core.yRot = age*.09f;
-                yield state == 0;
+                yield state != Landmark.SEALED;
             }
             case SANCTUM -> {
                 float scale = .42f + .58f * state/100;

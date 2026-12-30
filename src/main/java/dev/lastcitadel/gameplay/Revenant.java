@@ -31,6 +31,8 @@ public final class Revenant extends PathfinderMob {
     private static final EntityDataAccessor<Integer> FORM = SynchedEntityData.defineId(Revenant.class,EntityDataSerializers.INT);
     private static final EntityDataAccessor<CompoundTag> DISPLAY = SynchedEntityData.defineId(Revenant.class,EntityDataSerializers.COMPOUND_TAG);
     private Threat threat;
+    private long altarStart;
+    private int altarTicks;
     // At most one expiry for each of the four members of the owning arena.
     private final CompoundTag orders = new CompoundTag();
     private RunContext arena;
@@ -87,9 +89,28 @@ public final class Revenant extends PathfinderMob {
         return display.contains("orders") && display.getCompound("orders").getLong(player.toString()) > tick;
     }
 
+    // Separate from a threat: normal siege blows hurt only the altar.
+    void altarStrike(int ticks) {
+        if (ticks == 0 && altarTicks == 0) return;
+        altarStart = level().getGameTime();
+        altarTicks = ticks;
+        publishDisplay();
+    }
+
+    public float altarProgress(float partial) {
+        var data = entityData.get(DISPLAY);
+        int ticks = data.getInt("altarTicks");
+        if (ticks <= 0) return 0;
+        return Math.clamp((level().getGameTime() - data.getLong("altarStart") + partial) / ticks,0f,1f);
+    }
+
     private void publishDisplay() {
         var display = threat == null ? new CompoundTag() : threat.encode();
         if (!orders.isEmpty()) display.put("orders", orders.copy());
+        if (altarTicks > 0) {
+            display.putLong("altarStart",altarStart);
+            display.putInt("altarTicks",altarTicks);
+        }
         if (affix != Affix.NONE) display.putString("affix", affix.name());
         entityData.set(DISPLAY, display);
     }

@@ -19,7 +19,7 @@ final class Rifts extends Dungeon {
     @Override public void onInteract(UUID player, Marker marker) {
         if (!objectives.contains(marker) || sealed.contains(marker) || !nearby(player,marker)) return;
         sealed.add(marker);
-        display(marker,1);
+        display(marker,Landmark.SEALED);
         node.level().orElseThrow().playSound(null,net.minecraft.core.BlockPos.containing(feet(marker)),
                 net.minecraft.sounds.SoundEvents.GLASS_BREAK,net.minecraft.sounds.SoundSource.BLOCKS,.8f,1.1f);
         Targeting.circle(node.level().orElseThrow(),feet(marker),1,ParticleTypes.SOUL);
@@ -40,7 +40,9 @@ final class Rifts extends Dungeon {
             if (sealed.contains(m)) continue;
             boolean open = summons.getOrDefault(m,0) < RULES.riftLimit();
             int left = RULES.riftInterval() - age % RULES.riftInterval();
-            indicate(m,open && left <= 24 ? ParticleTypes.FLAME : ParticleTypes.REVERSE_PORTAL);
+            boolean warning = open && left <= 24;
+            display(m,warning ? Landmark.SUMMONING : Landmark.OPEN);
+            indicate(m,warning ? ParticleTypes.FLAME : ParticleTypes.REVERSE_PORTAL);
             if (age % RULES.riftInterval() == 0 && open && spawn(m))
                 summons.merge(m,1,Integer::sum);
         }

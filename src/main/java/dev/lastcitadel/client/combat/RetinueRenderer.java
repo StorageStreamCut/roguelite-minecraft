@@ -81,6 +81,8 @@ public final class RetinueRenderer extends MobRenderer<Revenant,RetinueRenderer.
             var area = entity.threat();
             float t = area == null ? 0 : area.progress(entity.level().getGameTime(), age-entity.tickCount);
             float lift = area == null ? 0 : .35f + .65f*Mth.sin(t*Mth.HALF_PI);
+            float siege = entity.altarProgress(age-entity.tickCount);
+            if (siege > 0) lift = Math.max(lift,.25f + .75f*siege);
             float slash = Mth.sin(attackTime*Mth.PI);
             if (entity.kind()==Kind.MIMIC) {
                 head.xRot = -.06f + Mth.sin(age*.24f)*.05f - 1.05f*lift + .05f*slash;

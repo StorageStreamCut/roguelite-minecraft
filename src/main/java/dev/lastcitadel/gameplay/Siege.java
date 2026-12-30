@@ -16,6 +16,7 @@ final class Siege extends Dungeon {
     private Marker altar;
     private final Map<UUID,Integer> strikes = new HashMap<>();
     private final List<Marker> gates = new ArrayList<>();
+    private final List<Landmark> warnings = new ArrayList<>();
     private boolean defending;
     private final Function<Revenant,ServerPlayer> taunt;
     private final Set<UUID> diverted = new HashSet<>();
@@ -51,9 +52,12 @@ final class Siege extends Dungeon {
             if (wave >= RULES.waves()) { success(); return; }
             int size = Math.min(gates.size(), RULES.siegeBase() + wave + reinforcements());
             if (time < next) {
+                if (next-time == Math.min(40, RULES.waveDelay()) || blocked > 0 && next-time == 19)
+                    signalGates(size);
                 if (next-time <= 40) for (int i=0;i<size;i++) indicate(gate(i),ParticleTypes.FLAME);
                 return;
             }
+            clearGates();
             int count = 0;
             for (int i=0; i<gates.size() && count<size; i++) if (spawn(gate(i))) count++;
             if (count == 0) {
@@ -91,7 +95,11 @@ final class Siege extends Dungeon {
             }
             mob.getNavigation().stop();
             // The first strike always gives the full warning. Haste shortens only repeats.
-            int due = strikes.computeIfAbsent(id, ignored -> time + RULES.attackInterval() - 1);
+            int due = strikes.computeIfAbsent(id, ignored -> {
+                mob.altarStrike(RULES.attackInterval()-1);
+                return time + RULES.attackInterval() - 1;
+            });
+            mob.ai.face(at);
             if (mob.affix()==Affix.REPULSE && !mob.windingUp() && due > time)
                 mob.warn(Threat.circles(List.of(at), RULES.altarRadius(), mob.level().getGameTime(), due-time));
             if ((due-time) % 8 == 0) Targeting.trail(node.level().orElseThrow(),mob.getEyePosition(),
@@ -100,6 +108,7 @@ final class Siege extends Dungeon {
                 int repeat = RULES.attackInterval();
                 if (mob.affix()==Affix.HASTE) repeat = (int)Math.round(repeat * Bestiary.DATA.haste());
                 strikes.put(id,time + repeat);
+                mob.altarStrike(repeat);
                 if (mob.affix()==Affix.SIPHON) mob.heal(Bestiary.DATA.siphon());
                 if (mob.affix()==Affix.REPULSE) repel(mob,at);
                 hp = Math.max(0, hp - RULES.altarDamage());
@@ -126,12 +135,32 @@ final class Siege extends Dungeon {
         }
     }
 
+    private void signalGates(int count) {
+        for (int i=0; i<count; i++) {
+            var gate = Landmark.place(node,gate(i),Landmark.Form.BREACH);
+            if (gate != null) {
+                gate.state(Landmark.WAVE_GATE);
+                warnings.add(gate);
+            }
+        }
+        node.level().orElseThrow().playSound(null,net.minecraft.core.BlockPos.containing(feet(altar)),
+                net.minecraft.sounds.SoundEvents.EVOKER_PREPARE_ATTACK,
+                net.minecraft.sounds.SoundSource.HOSTILE,.55f,.65f);
+    }
+
+    private void clearGates() {
+        warnings.forEach(Landmark::discard);
+        warnings.clear();
+    }
+
     private void cancelStrike(Revenant mob) {
+        mob.altarStrike(0);
         strikes.remove(mob.getUUID());
         if (mob.windingUp()) mob.warn(null);
     }
 
     @Override public void cleanup() {
+        clearGates();
         diverted.clear();
         strikes.clear();
         super.cleanup();
