@@ -25,6 +25,18 @@ public final class HudProbe {
         var mc = Minecraft.getInstance();
         if (mc.getOverlay()!=null || mc.screen==null || mc.player!=null) return;
         ticks++;
+        if (ticks>=200) {
+            if (ticks==200 || ticks==215)
+                mc.setScreen(new dev.lastcitadel.client.combat.EncounterProbe(ticks==215));
+            if (ticks==213 || ticks==228)
+                Screenshot.grab(mc.gameDirectory,ticks==213 ? "events.png" : "bestiary.png",mc.getMainRenderTarget(),
+                        msg -> System.out.println("LC_GALLERY " + msg.getString()));
+            if (ticks==230) {
+                System.out.println("LC_HUD PASS scales=2,4 party=4");
+                mc.stop();
+            }
+            return;
+        }
         int frame = ticks % 100;
         int width = ticks < 100 ? 1280 : 1920;
         if (frame==2) {
@@ -120,9 +132,5 @@ public final class HudProbe {
         if (ticks==191) mc.setScreen(new dev.lastcitadel.client.combat.SceneryProbe());
         if (ticks==199) Screenshot.grab(mc.gameDirectory,"scenery.png",mc.getMainRenderTarget(),
                 msg -> System.out.println("LC_SCENERY " + msg.getString()));
-        if (ticks==200) {
-            System.out.println("LC_HUD PASS scales=2,4 party=4");
-            mc.stop();
-        }
     }
 }
