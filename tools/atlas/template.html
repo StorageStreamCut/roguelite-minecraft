@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Последняя цитадель · Атлас</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #12111b;
+        color: #f4efe5;
+        margin: auto;
+        max-width: 1220px;
+        padding: 4vw;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #e3ba80;
+        font-size: 12px;
+        letter-spacing: 3px;
+        border-bottom: 1px solid #554331;
+        padding: 0 0 16px;
+      }
+      h1,
+      h2 {
+        font-weight: 400;
+        font-family: Georgia, serif;
+        margin: 0;
+        line-height: 1.2;
+      }
+      h1 {
+        font-size: clamp(34px, 5vw, 68px);
+        margin: 28px 0 12px;
+      }
+      h2 {
+        font-size: 32px;
+        margin: 32px 0 15px;
+      }
+      p,
+      small {
+        color: #bfb9cc;
+      }
+      nav {
+        display: flex;
+        gap: 22px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      a {
+        color: #ecd1a3;
+        text-underline-offset: 6px;
+      }
+      #stage {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+        align-items: start;
+      }
+      #field {
+        background: radial-gradient(ellipse at 50% 45%, #3a354c, #211d30 65%, #191622);
+        border: 1px solid #504053;
+        position: sticky;
+        top: 15px;
+        text-align: center;
+        padding: 18px;
+      }
+      canvas {
+        width: 100%;
+        max-width: 460px;
+        display: block;
+        margin: auto;
+        cursor: grab;
+        touch-action: none;
+      }
+      canvas:active {
+        cursor: grabbing;
+      }
+      img,
+      canvas {
+        image-rendering: pixelated;
+      }
+      #who {
+        font:
+          26px Georgia,
+          serif;
+        color: #f6d79e;
+      }
+      button {
+        color: #dbd7e7;
+        background: #1e1a2a;
+        border: 1px solid #373142;
+        padding: 10px;
+        font: inherit;
+        cursor: pointer;
+        text-align: left;
+      }
+      button:hover,
+      button:focus-visible,
+      button.on {
+        color: #ffeac6;
+        background: #352b33;
+        border-color: #deb77b;
+      }
+      #list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 5px;
+        font-size: 14px;
+      }
+      #list h3 {
+        grid-column: 1/-1;
+        color: #b5a4ce;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin: 9px 0;
+      }
+      #weapons,
+      #glyphs {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+        gap: 10px;
+      }
+      article {
+        background: #1d1929;
+        padding: 16px 8px;
+        text-align: center;
+        min-width: 0;
+      }
+      article img {
+        width: 84px;
+        display: block;
+        margin: auto auto 12px;
+      }
+      #glyphs img {
+        width: 48px;
+      }
+      article span,
+      article small {
+        display: block;
+        font-size: 14px;
+      }
+      article small {
+        font-size: 12px;
+        color: #aca3be;
+        overflow-wrap: anywhere;
+      }
+      #rotate {
+        width: 70%;
+        accent-color: #e3ba80;
+      }
+      #poses {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 15px;
+      }
+      footer {
+        padding: 24px 0;
+        color: #a49aac;
+        font-size: 13px;
+      }
+      @media (max-width: 740px) {
+        #stage {
+          grid-template-columns: 100%;
+        }
+        #field {
+          top: 0;
+          padding: 10px;
+        }
+        canvas {
+          max-width: 275px;
+        }
+        #list {
+          max-height: 300px;
+          overflow: auto;
+        }
+        #who {
+          font-size: 22px;
+        }
+      }
+      .picture {
+        position: relative;
+        width: 84px;
+        height: 84px;
+        overflow: hidden;
+        margin: auto auto 12px;
+      }
+      .picture img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        margin: 0;
+      }
+      #glyphs .picture {
+        width: 48px;
+        height: 48px;
+      }
+      @keyframes shine {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-100%);
+        }
+      }
+      .shine {
+        animation-name: shine;
+        animation-iteration-count: infinite;
+      }
+      #weapons.paused .shine {
+        display: none;
+      }
+      #controls {
+        margin: 0 0 16px;
+        accent-color: #e3ba80;
+      }
+      #who small {
+        display: block;
+        font: 13px system-ui;
+      }
+      #model {
+        max-height: 55vh;
+        object-fit: contain;
+      }
+      @media (max-width: 740px) {
+        #field {
+          position: static;
+        }
+        #model {
+          max-height: 36vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header><b>LAST CITADEL</b><span>МИР I</span></header>
+    <h1>Проклятое королевство</h1>
+    <p>Атлас игровых ресурсов · 34 модели, 18 предметов и __COUNT__ значка</p>
+    <nav><a href="#stage">Модели</a><a href="#arms">Оружие</a><a href="#marks">Значки</a></nav>
+    <section id="stage">
+      <div id="field">
+        <div id="who"></div>
+        <canvas id="model" width="320" height="320" aria-label="Обзор модели"></canvas
+        ><input
+          id="rotate"
+          aria-label="Поворот модели"
+          type="range"
+          min="-180"
+          max="180"
+          value="-24"
+        /><br /><small>Потяните модель, чтобы повернуть</small>
+      </div>
+      <div id="list"></div>
+    </section>
+    <h2 id="arms">Оружейная</h2>
+    <p>
+      Сравните положения луков и арбалета, поднимите щит Воина. У четырёх реликвий можно включить блики.
+    </p>
+    <div id="poses" role="group" aria-label="Положение оружия"></div>
+    <div id="controls">
+      <label><input id="spark" type="checkbox" /> Показать блики реликвий</label>
+    </div>
+    <section id="weapons"></section>
+    <h2 id="marks">Значки и состояния</h2>
+    <section id="glyphs"></section>
+    <footer>
+      Модели показаны в статичной позе с условным освещением. В игре у них есть движения и эффекты.
+      Блики показаны по кадрам без интерполяции. Ресурсы Last Citadel · All Rights Reserved.
+    </footer>
+    <script>
+      const data = __DATA__,
+        $ = (id) => document.getElementById(id);
+      const groups = [
+        [
+          'Противники',
+          {
+            king: 'Проклятый король',
+            knight: 'Рыцарь Чёрной Стражи',
+            soldier: 'Проклятый солдат',
+            archer: 'Павший лучник',
+            shield: 'Щитоносец',
+            magus: 'Осквернённый маг',
+            executor: 'Палач',
+            plague: 'Чумной жрец',
+            soul: 'Носитель души',
+            mimic: 'Алчный мимик',
+          },
+        ],
+        [
+          'Цитадель',
+          {
+            guard: 'Дозорный',
+            smith: 'Кузнец',
+            innkeeper: 'Хозяйка таверны',
+            keeper: 'Хранитель',
+            tailor: 'Портная',
+            herald: 'Глашатай',
+            dummy: 'Манекен',
+            circlet: 'Расколотая корона',
+            waygate: 'Врата',
+          },
+        ],
+        [
+          'Королевство',
+          {
+            merchant: 'Торговец',
+            breach: 'Разлом',
+            obelisk: 'Обелиск',
+            sanctum: 'Алтарь',
+            chest_bronze: 'Бронзовый сундук',
+            chest_silver: 'Серебряный сундук',
+            chest_gold: 'Золотой сундук',
+          },
+        ],
+        [
+          'События',
+          {
+            evt_01: 'Алтарь жертвы',
+            evt_02: 'Проклятый контракт',
+            evt_03: 'Загадочный кузнец',
+            evt_04: 'Зеркало души',
+            evt_05: 'Испытание богов',
+            evt_08: 'Подозрительная трапеза',
+            evt_10: 'Обмен душами',
+            evt_11: 'Храм благословений',
+          },
+        ],
+      ];
+      const icons = {
+        ...groups[3][1],
+        evt_12: 'Алчный мимик',
+        decline: 'Отказ',
+        leave_market: 'Выход из лавки',
+        revival: 'Возрождение',
+        hunter: 'Охотник',
+        warrior: 'Воин',
+        warrior_1: 'Таран',
+        warrior_2: 'Бастион',
+        ranger: 'Следопыт',
+        ranger_1: 'Шквал стрел',
+        ranger_2: 'Ускользание',
+        mage: 'Маг',
+        mage_1: 'Метеор',
+        mage_2: 'Ледяное кольцо',
+        priest: 'Жрец',
+        priest_1: 'Кара',
+        priest_2: 'Освящение',
+        dawn_wreath: 'Венец рассвета',
+        pilgrim_trail: 'След паломника',
+        no_deaths: 'Без смертей',
+        no_merchants: 'Без торговцев',
+      };
+      function add(root, tag, text) {
+        let e = document.createElement(tag);
+        if (text) e.textContent = text;
+        root.appendChild(e);
+        return e;
+      }
+      function choose(b) {
+        for (let el of b.parentNode.querySelectorAll('button')) el.classList.toggle('on', b === el);
+        for (let el of b.parentNode.querySelectorAll('button'))
+          el.setAttribute('aria-pressed', String(b === el));
+      }
+      // Project each textured cuboid to a canvas. In model space, the front faces negative Z.
+      const canvas = $('model'),
+        ctx = canvas.getContext('2d'),
+        n = canvas.width;
+      let selected, texture, boxes;
+      function show(key, name) {
+        selected = key;
+        $('who').textContent = name;
+        add($('who'), 'small', key);
+        let img = new Image();
+        img.onload = () => {
+          if (selected !== key) return;
+          let aux = document.createElement('canvas');
+          aux.width = aux.height = 128;
+          let c = aux.getContext('2d');
+          c.drawImage(img, 0, 0);
+          texture = c.getImageData(0, 0, 128, 128).data;
+          boxes = Object.values(data.meshes[key]).flatMap((j) =>
+            j.boxes.map((b) => b.map((v, i) => (i < 3 ? v + j.pivot[i] : v))),
+          );
+          render();
+        };
+        img.src = data.entity[key];
+      }
+      function render() {
+        if (!boxes) return;
+        let angle = (Number($('rotate').value) * Math.PI) / 180,
+          ca = Math.cos(angle),
+          sa = Math.sin(angle),
+          ct = Math.cos(0.18),
+          st = Math.sin(0.18);
+        function project(x, y, z) {
+          let depth = z * ca + x * sa;
+          return [x * ca - z * sa, y * ct - depth * st, depth * ct + y * st];
+        }
+        let low = [Infinity, Infinity, Infinity],
+          high = [-Infinity, -Infinity, -Infinity];
+        for (let b of boxes)
+          for (let k = 0; k < 3; k++) {
+            low[k] = Math.min(low[k], b[k]);
+            high[k] = Math.max(high[k], b[k] + b[k + 3]);
+          }
+        let mid = low.map((v, k) => (v + high[k]) / 2),
+          scale =
+            (n * 0.83) /
+            Math.max(
+              Math.hypot(high[0] - low[0], high[2] - low[2]),
+              high[1] - low[1] + 0.17 * (high[2] - low[2]),
+            );
+        let points = (x, y, z) =>
+          project(x - mid[0], y - mid[1], z - mid[2]).map((v, i) => v * scale + (i === 2 ? 0 : n / 2));
+        let pix = ctx.createImageData(n, n),
+          depth = new Float32Array(n * n).fill(Infinity);
+        // The inverse of the projected face basis maps screen pixels to UVs.
+        function face(a, b, c, u, v, w, h, light) {
+          let S = b.map((t, i) => t - a[i]),
+            T = c.map((t, i) => t - a[i]),
+            det = S[0] * T[1] - T[0] * S[1];
+          if (Math.abs(det) < 0.001) return;
+          let fourth = b.map((t, i) => t + c[i] - a[i]);
+          let bounds = [0, 1].map((i) => [
+            Math.max(0, Math.floor(Math.min(a[i], b[i], c[i], fourth[i]))),
+            Math.min(n, Math.ceil(Math.max(a[i], b[i], c[i], fourth[i]))),
+          ]);
+          for (let y = bounds[1][0]; y < bounds[1][1]; y++)
+            for (let x = bounds[0][0]; x < bounds[0][1]; x++) {
+              let rx = x + 0.5 - a[0],
+                ry = y + 0.5 - a[1],
+                s = (rx * T[1] - ry * T[0]) / det,
+                t = (ry * S[0] - rx * S[1]) / det;
+              if (s < 0 || s >= 1 || t < 0 || t >= 1) continue;
+              let index = y * n + x,
+                z = a[2] + s * S[2] + t * T[2];
+              if (z >= depth[index]) continue;
+              let j = 4 * (Math.floor(u + w * s) + 128 * Math.floor(v + h * t));
+              if (!texture[j + 3]) continue;
+              depth[index] = z;
+              for (let k = 0; k < 3; k++) pix.data[4 * index + k] = texture[j + k] * light;
+              pix.data[4 * index + 3] = 255;
+            }
+        }
+        for (let [x, y, z, w, h, d, u, v] of boxes) {
+          let p = (a, b, c) => points(x + a * w, y + b * h, z + c * d);
+          if (ca >= 0) face(p(0, 0, 0), p(1, 0, 0), p(0, 1, 0), u + d, v + d, w, h, 1.08);
+          else face(p(1, 0, 1), p(0, 0, 1), p(1, 1, 1), u + 2 * d + w, v + d, w, h, 0.94);
+          if (sa >= 0) face(p(0, 0, 1), p(0, 0, 0), p(0, 1, 1), u, v + d, d, h, 0.87);
+          else face(p(1, 0, 0), p(1, 0, 1), p(1, 1, 0), u + d + w, v + d, d, h, 0.8);
+          face(p(0, 0, 1), p(1, 0, 1), p(0, 0, 0), u + d, v, w, d, 1.23);
+        }
+        ctx.putImageData(pix, 0, 0);
+      }
+      $('rotate').oninput = render;
+      let drag;
+      canvas.onpointerdown = (e) => {
+        drag = [e.clientX, Number($('rotate').value)];
+        canvas.setPointerCapture(e.pointerId);
+      };
+      canvas.onpointermove = (e) => {
+        if (!drag) return;
+        $('rotate').value = ((drag[1] + e.clientX - drag[0] + 1980) % 360) - 180;
+        render();
+      };
+      canvas.onlostpointercapture = () => (drag = null);
+      for (let [group, names] of groups) {
+        add($('list'), 'h3', group);
+        for (let [id, name] of Object.entries(names)) {
+          let b = add($('list'), 'button', name);
+          b.onclick = () => {
+            choose(b);
+            show(id, name);
+          };
+        }
+      }
+      $('list').querySelector('button').click();
+      function card(root, name, key, url) {
+        const card = add(root, 'article'),
+          picture = add(card, 'div'),
+          img = add(picture, 'img');
+        picture.className = 'picture';
+        img.alt = name;
+        img.src = url;
+        const layer = key + '_gleam';
+        if (data.item[layer]) {
+          const highlight = add(picture, 'img');
+          highlight.alt = '';
+          highlight.onload = () => {
+            const count = highlight.naturalHeight / highlight.naturalWidth;
+            highlight.style.animationDuration = count * data.timing[layer] * 50 + 'ms';
+            highlight.style.animationTimingFunction = 'steps(' + count + ')';
+            highlight.className = 'shine';
+          };
+          highlight.src = data.item[layer];
+        }
+        add(card, 'span', name);
+        add(card, 'small', key);
+      }
+      const spark = $('spark');
+      spark.checked = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      spark.onchange = () => $('weapons').classList.toggle('paused', !spark.checked);
+      spark.onchange();
+      const items =
+        'sword_shield citadel_shield battle_axe greatsword fallen_crown short_bow dagger swift_bow arbalest last_order staff flame_staff frost_staff rift wand holy_sceptre light_chain redemption'.split(
+          ' ',
+        );
+      for (let [suffix, label] of Object.entries({
+        rest: 'Покой',
+        draw: 'Натяжение',
+        ready: 'Готовность',
+        release: 'Выстрел',
+        guard: 'Блок щитом',
+      })) {
+        let b = add($('poses'), 'button', label);
+        b.onclick = () => {
+          choose(b);
+          $('weapons').replaceChildren();
+          for (let key of items)
+            card(
+              $('weapons'),
+              data.lang['item.lastcitadel.' + key],
+              key,
+              data.item[key + '_' + suffix] || data.item[key],
+            );
+        };
+      }
+      $('poses').firstChild.click();
+      for (let key of Object.keys(data.gui).sort())
+        card(
+          $('glyphs'),
+          icons[key] || data.lang['effect.lastcitadel.' + key] || key,
+          key,
+          data.gui[key],
+        );
+    </script>
+  </body>
+</html>
