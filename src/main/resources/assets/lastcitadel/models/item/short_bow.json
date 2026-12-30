@@ -1,1 +1,26 @@
-{"parent": "minecraft:item/handheld", "textures": {"layer0": "lastcitadel:item/short_bow"}}
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "lastcitadel:item/short_bow"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "lastcitadel:draw": 0.25
+      },
+      "model": "lastcitadel:item/short_bow_release"
+    },
+    {
+      "predicate": {
+        "lastcitadel:draw": 0.5
+      },
+      "model": "lastcitadel:item/short_bow_draw"
+    },
+    {
+      "predicate": {
+        "lastcitadel:draw": 1
+      },
+      "model": "lastcitadel:item/short_bow_ready"
+    }
+  ]
+}

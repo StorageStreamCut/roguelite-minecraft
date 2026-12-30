@@ -139,10 +139,118 @@ def sprite(name):
     return canvas
 
 
+# Draw release, half draw and full draw directly in item coordinates. No captured game textures.
+BOWS = ('short_bow', 'swift_bow', 'last_order', 'arbalest')
+RELICS = {
+    'fallen_crown': ('#d4a0ff', [(10,21),(10,9),(15,14),(20,19)]),
+    'last_order': ('#8edbff', [(20,11),(14,7),(8,4),(27,23),(24,17)]),
+    'rift': ('#d48fff', [(25,3),(23,6),(25,7),(23,10),(21,13)]),
+    'redemption': ('#ffc35a', [(20,6),(24,10),(20,14),(16,10),(20,10)]),
+}
+
+
+def volley(key, step):
+    canvas = Image.new('RGBA', (32,32))
+    pen = ImageDraw.Draw(canvas)
+    color = {'short_bow':TEAL,'swift_bow':'#bbf374','last_order':'#8edbff','arbalest':'#9ee3ed'}[key]
+
+    def edge(path, tone=GOLD):
+        for width, ink in ((5,INK),(3,BRASS),(1,tone)):
+            pen.line(path,ink,width,joint='curve')
+
+    def stud(x,y,r):
+        pen.polygon([(x-r,y),(x,y-r),(x+r,y),(x,y+r)],color,INK)
+        pen.line([(x-1,y),(x,y-1)],'white')
+
+    pull = [0,4,8][step]
+    arbalest = key == 'arbalest'
+    if arbalest:
+        edge([(4,27),(24,7)],'#ceeeff')
+        ends = [(6,4),(27,25)]
+        grip = (15-pull//2,16+pull//2)
+        edge([ends[0],(14,7),(24,17),ends[1]],color)
+        edge([(6,20),(11,25)])
+        stud(6,25,3)
+        stud(20,11,3)
+    else:
+        flex = [0,1,2][step]
+        ends = [(2,5+flex),(26-flex,29)]
+        grip = (14-pull,17+pull)
+        edge([ends[0],(10,4),(14,7),(20,9),(23,12),(25,18),(28,22),ends[1]])
+        pen.line([(17,8),(23,14)],INK,4)
+        stud(20,11,4)
+        if key == 'swift_bow':
+            for x in (4,8,12):
+                pen.line([(x,4),(x+2,1)],color,2)
+                pen.line([(27,30-x),(30,28-x)],color,2)
+        if key == 'last_order':
+            for x,y in [(8,4),(14,7),(24,17),(27,23)]:
+                stud(x,y,4)
+    pen.line([ends[0],grip,ends[1]],'#e4edff')
+    if step == 0:
+        # Empty string just after release, with two short streaks along the flight path.
+        pen.line([(21,5),(25,1)],EDGE,2)
+        pen.line([(26,10),(30,6)],color,2)
+        pen.line([(23,8),(29,2)],'white')
+    else:
+        x,y = grip
+        tip = (29-step,2+step)
+        pen.line([grip,tip],INK,3)
+        pen.line([grip,tip],EDGE)
+        a,b = tip
+        pen.polygon([(a,b),(a-6,b+1),(a-1,b+6)],color,INK)
+        pen.line([(x,y-4),grip,(x+4,y)],color,2)
+    return canvas
+
+
+def gleam(key):
+    # A second material layer keeps the HUD's flat 32 px icon independent of atlas animation.
+    color, points = RELICS[key]
+    size = 32
+    frames = 2*len(points)
+    strip = Image.new('RGBA',(size,size*frames))
+    pen = ImageDraw.Draw(strip)
+    for frame in range(frames):
+        x,y = points[frame//2]
+        y += frame*size
+        ray = 2 if frame%2 == 0 else 1
+        pen.line([(x-ray,y),(x+ray,y)],color)
+        pen.line([(x,y-ray),(x,y+ray)],color)
+        pen.point((x,y),'white')
+    path = ROOT / f'textures/item/{key}_gleam.png'
+    strip.save(path)
+    path.with_suffix('.png.mcmeta').write_text(json.dumps({'animation':{'frametime':4,'interpolate':True}})+'\n')
+
+
+def weapon_models(key):
+    def model(texture):
+        layers = {'layer0': f'lastcitadel:item/{texture}'}
+        if key in RELICS:
+            layers['layer1'] = f'lastcitadel:item/{key}_gleam'
+        return {'parent':'minecraft:item/handheld', 'textures':layers}
+
+    def write(name,data):
+        (ROOT / f'models/item/{name}.json').write_text(json.dumps(data,indent=2)+'\n')
+
+    base = model(key)
+    if key in RELICS:
+        gleam(key)
+    if key in BOWS:
+        base['overrides'] = []
+        for step, (pose, threshold) in enumerate([('release',.25),('draw',.5),('ready',1)]):
+            name = f'{key}_{pose}'
+            volley(key,step).save(ROOT / f'textures/item/{name}.png')
+            write(name, model(name))
+            base['overrides'].append({'predicate':{'lastcitadel:draw':threshold},'model':f'lastcitadel:item/{name}'})
+    write(key, base)
+
+
 def export():
     for key in NAMES:
-        art = sprite(key)
-        art.save(ROOT / f'textures/item/{key}.png')
+        sprite(key).save(ROOT / f'textures/item/{key}.png')
+        if key in BOWS or key in RELICS:
+            weapon_models(key)
+            continue
         model = dict(parent='minecraft:item/handheld', textures={'layer0': f'lastcitadel:item/{key}'})
         (ROOT / f'models/item/{key}.json').write_text(json.dumps(model) + '\n')
     for role, key in [('ranger','short_bow'), ('mage','staff'), ('priest','wand')]:

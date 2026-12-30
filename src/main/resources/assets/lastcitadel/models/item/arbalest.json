@@ -1,1 +1,26 @@
-{"parent": "minecraft:item/handheld", "textures": {"layer0": "lastcitadel:item/arbalest"}}
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "lastcitadel:item/arbalest"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "lastcitadel:draw": 0.25
+      },
+      "model": "lastcitadel:item/arbalest_release"
+    },
+    {
+      "predicate": {
+        "lastcitadel:draw": 0.5
+      },
+      "model": "lastcitadel:item/arbalest_draw"
+    },
+    {
+      "predicate": {
+        "lastcitadel:draw": 1
+      },
+      "model": "lastcitadel:item/arbalest_ready"
+    }
+  ]
+}

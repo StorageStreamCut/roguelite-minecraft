@@ -1,1 +1,27 @@
-{"parent": "minecraft:item/handheld", "textures": {"layer0": "lastcitadel:item/last_order"}}
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "lastcitadel:item/last_order",
+    "layer1": "lastcitadel:item/last_order_gleam"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "lastcitadel:draw": 0.25
+      },
+      "model": "lastcitadel:item/last_order_release"
+    },
+    {
+      "predicate": {
+        "lastcitadel:draw": 0.5
+      },
+      "model": "lastcitadel:item/last_order_draw"
+    },
+    {
+      "predicate": {
+        "lastcitadel:draw": 1
+      },
+      "model": "lastcitadel:item/last_order_ready"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "lastcitadel:item/last_order_ready",
+    "layer1": "lastcitadel:item/last_order_gleam"
+  }
+}
