@@ -7,6 +7,8 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.toasts.Toast;
+import net.minecraft.client.gui.components.toasts.TutorialToast;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
@@ -84,9 +86,40 @@ public final class CombatHud {
         if (me != null && me.life() == Life.ALIVE && mc.screen == null) event.setCanceled(true);
     }
 
+    private static boolean hiddenTutorial;
+
+    private static boolean inCitadel(Minecraft mc, View view) {
+        return view != null && !NONE.equals(view.party().partyId()) && mc.level != null
+                && ARENA.equals(mc.level.dimension().location());
+    }
+
+    @SubscribeEvent public static void toast(ToastAddEvent event) {
+        if (event.getToast() instanceof TutorialToast
+                && inCitadel(Minecraft.getInstance(), ClientBridge.current().orElse(null))) {
+            event.setCanceled(true);
+            hiddenTutorial = true;
+        }
+    }
+
+    private static void tutorial(Minecraft mc, View view) {
+        if (inCitadel(mc,view)) {
+            // A movement prompt can have been queued before ENTER. Keep all other toasts.
+            var prompt = mc.getToasts().getToast(TutorialToast.class, Toast.NO_TOKEN);
+            if (prompt != null) {
+                prompt.hide();
+                hiddenTutorial = true;
+            }
+        } else if (hiddenTutorial) {
+            // The next vanilla tick resumes the current step without editing options.
+            mc.getTutorial().stop();
+            hiddenTutorial = false;
+        }
+    }
+
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
         var mc = Minecraft.getInstance();
         var view = ClientBridge.current().orElse(null);
+        tutorial(mc,view);
         var player = self(view);
         drain(DETAILS);
         for (int i = 0; i < KEYS.length; i++) {
@@ -111,8 +144,7 @@ public final class CombatHud {
             if (self(view) != null) event.setCanceled(true);
             return;
         }
-        boolean inParty = !NONE.equals(view.party().partyId()) && ARENA.equals(mc.level.dimension().location());
-        if (inParty || self(view) != null) event.setCanceled(true);
+        if (inCitadel(mc,view) || self(view) != null) event.setCanceled(true);
     }
 
     @SubscribeEvent public static void draw(RenderGuiEvent.Post event) {
