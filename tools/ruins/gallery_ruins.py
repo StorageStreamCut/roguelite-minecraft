@@ -72,6 +72,11 @@ CREST = """<svg viewBox="0 0 80 94" aria-hidden="true">
 </svg>"""
 
 
+def frame_url(frame):
+    image = (ROOT / "docs/handoff/ruins" / f"{frame}.png").read_bytes()
+    return "data:image/png;base64," + b64encode(image).decode()
+
+
 def export(path, photos=True):
     catalog = json.loads((ART / "catalog.json").read_text("utf-8"))
     blocks = {b["id"].split(":")[-1]: b for b in catalog["blocks"]}
@@ -86,8 +91,7 @@ def export(path, photos=True):
             frames = [PHOTOS.get(key, key), *EXTRA_PHOTOS.get(key, [])]
             for frame in frames:
                 if photos and frame not in stills:
-                    image = (ROOT / "docs/handoff/ruins" / f"{frame}.png").read_bytes()
-                    stills[frame] = "data:image/png;base64," + b64encode(image).decode()
+                    stills[frame] = frame_url(frame)
             model.update(photos=frames, plan=plan)
             models.append(model)
     if plans:
@@ -97,6 +101,7 @@ def export(path, photos=True):
             "models": models,
             "groups": groups,
             "photos": stills,
+            "overview": frame_url("overview") if photos else None,
             "blocks": blocks,
             "copyLabel": "Копировать /place",
         },
