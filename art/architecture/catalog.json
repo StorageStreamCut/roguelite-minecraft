@@ -1,0 +1,2680 @@
+{
+  "facing": "north",
+  "part_namespace": "lastcitadel",
+  "blocks": [
+    {
+      "id": "lastcitadel:pier_base",
+      "name": "Столп дозора · база",
+      "kind": "stone",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 267
+    },
+    {
+      "id": "lastcitadel:pier_shaft",
+      "name": "Столп дозора · ствол",
+      "kind": "stone",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.1013,
+          0.0,
+          0.1013
+        ],
+        [
+          0.8988,
+          1.0,
+          0.8988
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 138
+    },
+    {
+      "id": "lastcitadel:pier_cap",
+      "name": "Столп дозора · капитель",
+      "kind": "stone",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 399
+    },
+    {
+      "id": "lastcitadel:spire_base",
+      "name": "Колонна капеллы · база",
+      "kind": "stone",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0469,
+          0.0,
+          0.0469
+        ],
+        [
+          0.9531,
+          1.0,
+          0.9531
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 267
+    },
+    {
+      "id": "lastcitadel:spire_shaft",
+      "name": "Колонна капеллы · ствол",
+      "kind": "stone",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.21,
+          0.0,
+          0.21
+        ],
+        [
+          0.79,
+          1.0,
+          0.79
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 130
+    },
+    {
+      "id": "lastcitadel:spire_cap",
+      "name": "Колонна капеллы · капитель",
+      "kind": "stone",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.05,
+          0.0,
+          0.05
+        ],
+        [
+          0.95,
+          1.0,
+          0.95
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 399
+    },
+    {
+      "id": "lastcitadel:arch_spring_left",
+      "name": "Пята арки · −X",
+      "kind": "stone",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          -0.1817,
+          0.0,
+          0.0269
+        ],
+        [
+          1.1805,
+          1.7776,
+          0.9731
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 246
+    },
+    {
+      "id": "lastcitadel:arch_spring_right",
+      "name": "Пята арки · +X",
+      "kind": "stone",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          -0.1805,
+          0.0,
+          0.0269
+        ],
+        [
+          1.1817,
+          1.7776,
+          0.9731
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 246
+    },
+    {
+      "id": "lastcitadel:arch_key",
+      "name": "Замок большой арки",
+      "kind": "stone",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          -0.205,
+          0.2594,
+          0.0009
+        ],
+        [
+          1.205,
+          1.2632,
+          0.9991
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 204
+    },
+    {
+      "id": "lastcitadel:arch_spire",
+      "name": "Пинакль дозора",
+      "kind": "stone",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0938,
+          0.0,
+          0.0938
+        ],
+        [
+          0.9062,
+          2.0,
+          0.9062
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 286
+    },
+    {
+      "id": "lastcitadel:arch_finial",
+      "name": "Навершие солнечной арки",
+      "kind": "stone",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0216,
+          0.0009,
+          0.1609
+        ],
+        [
+          0.9784,
+          0.9991,
+          0.8391
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 100
+    },
+    {
+      "id": "lastcitadel:lancet_hood",
+      "name": "Свод узкой арки",
+      "kind": "stone",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          -0.1455,
+          0.0,
+          0.1131
+        ],
+        [
+          1.1455,
+          0.9674,
+          0.8869
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 162
+    },
+    {
+      "id": "lastcitadel:lancet_tip",
+      "name": "Вершина стрельчатой арки",
+      "kind": "stone",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          -0.129,
+          -0.2746,
+          0.1831
+        ],
+        [
+          1.129,
+          0.9356,
+          0.8169
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 77
+    },
+    {
+      "id": "lastcitadel:vesper_door",
+      "name": "Дверь солнечной капеллы",
+      "kind": "door",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.7072
+        ],
+        [
+          1.0,
+          2.0,
+          1.1053
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 777
+    },
+    {
+      "id": "lastcitadel:vigil_door",
+      "name": "Дверь ночного дозора",
+      "kind": "door",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.7072
+        ],
+        [
+          1.0,
+          2.0,
+          1.1053
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 809
+    },
+    {
+      "id": "lastcitadel:gate_winch",
+      "name": "Ворот подъёма герсы",
+      "kind": "iron",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0147,
+          0.0,
+          0.0
+        ],
+        [
+          0.9853,
+          1.0,
+          0.9984
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 113
+    },
+    {
+      "id": "lastcitadel:gate_chain",
+      "name": "Цепь противовеса",
+      "kind": "iron",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0616,
+          0.0,
+          0.0
+        ],
+        [
+          0.9384,
+          1.0,
+          0.9506
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 94
+    },
+    {
+      "id": "lastcitadel:gate_lintel",
+      "name": "Балка герсы",
+      "kind": "iron",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.0078
+        ],
+        [
+          1.0,
+          1.0,
+          0.9922
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 124
+    },
+    {
+      "id": "lastcitadel:gate_grate",
+      "name": "Решётка герсы",
+      "kind": "iron",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.3469
+        ],
+        [
+          1.0,
+          1.0,
+          0.6531
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 164
+    },
+    {
+      "id": "lastcitadel:gate_teeth",
+      "name": "Зубцы герсы",
+      "kind": "iron",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0144,
+          0.3469
+        ],
+        [
+          1.0,
+          1.0,
+          0.6531
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 150
+    },
+    {
+      "id": "lastcitadel:rose_00",
+      "name": "Витраж «Солнечная роза» · 0/0",
+      "kind": "glass",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          -0.0027,
+          0.0,
+          0.2213
+        ],
+        [
+          1.0027,
+          1.5146,
+          0.7788
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 113
+    },
+    {
+      "id": "lastcitadel:rose_10",
+      "name": "Витраж «Солнечная роза» · 1/0",
+      "kind": "glass",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          -0.0027,
+          0.0,
+          0.2213
+        ],
+        [
+          1.0027,
+          1.5146,
+          0.7788
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 87
+    },
+    {
+      "id": "lastcitadel:rose_20",
+      "name": "Витраж «Солнечная роза» · 2/0",
+      "kind": "glass",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          -0.0027,
+          0.0,
+          0.2213
+        ],
+        [
+          1.0027,
+          1.5146,
+          0.7788
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 113
+    },
+    {
+      "id": "lastcitadel:rose_01",
+      "name": "Витраж «Солнечная роза» · 0/1",
+      "kind": "glass",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          -0.0056,
+          0.0,
+          0.1931
+        ],
+        [
+          1.0,
+          1.0,
+          0.8069
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 92
+    },
+    {
+      "id": "lastcitadel:rose_11",
+      "name": "Витраж «Солнечная роза» · 1/1",
+      "kind": "glass",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          -0.2052,
+          0.0,
+          0.2809
+        ],
+        [
+          1.2052,
+          1.0,
+          0.7191
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 100
+    },
+    {
+      "id": "lastcitadel:rose_21",
+      "name": "Витраж «Солнечная роза» · 2/1",
+      "kind": "glass",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.1931
+        ],
+        [
+          1.0056,
+          1.0,
+          0.8069
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 92
+    },
+    {
+      "id": "lastcitadel:rose_02",
+      "name": "Витраж «Солнечная роза» · 0/2",
+      "kind": "glass",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          -0.0056,
+          -0.0596,
+          0.1931
+        ],
+        [
+          1.0,
+          1.0,
+          0.8069
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 114
+    },
+    {
+      "id": "lastcitadel:rose_12",
+      "name": "Витраж «Солнечная роза» · 1/2",
+      "kind": "glass",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.4128
+        ],
+        [
+          1.0,
+          1.0448,
+          0.5872
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 156
+    },
+    {
+      "id": "lastcitadel:rose_22",
+      "name": "Витраж «Солнечная роза» · 2/2",
+      "kind": "glass",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          -0.0596,
+          0.1931
+        ],
+        [
+          1.0056,
+          1.0,
+          0.8069
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 114
+    },
+    {
+      "id": "lastcitadel:rose_03",
+      "name": "Витраж «Солнечная роза» · 0/3",
+      "kind": "glass",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          -0.1321,
+          0.2263
+        ],
+        [
+          1.0,
+          1.0,
+          0.7738
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 120
+    },
+    {
+      "id": "lastcitadel:rose_13",
+      "name": "Витраж «Солнечная роза» · 1/3",
+      "kind": "glass",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          -0.2052,
+          0.0,
+          0.2263
+        ],
+        [
+          1.2052,
+          1.0,
+          0.7738
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 150
+    },
+    {
+      "id": "lastcitadel:rose_23",
+      "name": "Витраж «Солнечная роза» · 2/3",
+      "kind": "glass",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          -0.1321,
+          0.2263
+        ],
+        [
+          1.0,
+          1.0,
+          0.7738
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 120
+    },
+    {
+      "id": "lastcitadel:nocturne_foot",
+      "name": "Витраж «Ноктюрн» · основание",
+      "kind": "glass",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.2494
+        ],
+        [
+          1.0,
+          1.0,
+          0.7506
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 65
+    },
+    {
+      "id": "lastcitadel:nocturne_mid",
+      "name": "Витраж «Ноктюрн» · середина",
+      "kind": "glass",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          -0.0056,
+          0.0,
+          0.2528
+        ],
+        [
+          1.0056,
+          1.0,
+          0.7472
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 78
+    },
+    {
+      "id": "lastcitadel:nocturne_head",
+      "name": "Витраж «Ноктюрн» · венец",
+      "kind": "glass",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.2528
+        ],
+        [
+          1.0,
+          1.0,
+          0.7472
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 180
+    },
+    {
+      "id": "lastcitadel:sun_cresset",
+      "name": "Фонарь «Жаровня зари»",
+      "kind": "wall",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.2049,
+          0.0147,
+          0.1369
+        ],
+        [
+          0.7951,
+          0.9771,
+          1.0
+        ]
+      ],
+      "light": 15,
+      "texture_px": 256,
+      "quads": 154
+    },
+    {
+      "id": "lastcitadel:moon_cresset",
+      "name": "Фонарь «Лунное копьё»",
+      "kind": "wall",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.3191,
+          0.0147,
+          0.1875
+        ],
+        [
+          0.6809,
+          0.9941,
+          1.0
+        ]
+      ],
+      "light": 12,
+      "texture_px": 256,
+      "quads": 153
+    },
+    {
+      "id": "lastcitadel:banner_dawn",
+      "name": "Знамя Зари",
+      "kind": "wall",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0011,
+          0.0277,
+          0.655
+        ],
+        [
+          0.9989,
+          1.9609,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 249
+    },
+    {
+      "id": "lastcitadel:banner_dusk",
+      "name": "Знамя Ворона",
+      "kind": "wall",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0011,
+          0.0277,
+          0.655
+        ],
+        [
+          0.9989,
+          1.9609,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 239
+    },
+    {
+      "id": "lastcitadel:arms_dawn",
+      "name": "Герб Зари",
+      "kind": "wall",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0035,
+          0.0262,
+          0.6756
+        ],
+        [
+          0.9965,
+          0.9806,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 208
+    },
+    {
+      "id": "lastcitadel:arms_dusk",
+      "name": "Герб Ворона",
+      "kind": "wall",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0286,
+          0.0262,
+          0.7003
+        ],
+        [
+          0.9714,
+          0.9951,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 202
+    }
+  ],
+  "assemblies": [
+    {
+      "template": "lastcitadel:architecture/vesper_door",
+      "name": "Дверь солнечной капеллы",
+      "group": "doors",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 2,
+      "parts": [
+        {
+          "id": "vesper_door",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hinge": "left"
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/vesper_double",
+      "name": "Двустворчатая дверь · Капелла",
+      "group": "doors",
+      "size": [
+        2,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 4,
+      "parts": [
+        {
+          "id": "vesper_door",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hinge": "left"
+        },
+        {
+          "id": "vesper_door",
+          "pos": [
+            1,
+            0,
+            0
+          ],
+          "hinge": "right"
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/vigil_door",
+      "name": "Дверь ночного дозора",
+      "group": "doors",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 2,
+      "parts": [
+        {
+          "id": "vigil_door",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hinge": "left"
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/vigil_double",
+      "name": "Двустворчатая дверь · Дозор",
+      "group": "doors",
+      "size": [
+        2,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 4,
+      "parts": [
+        {
+          "id": "vigil_door",
+          "pos": [
+            0,
+            0,
+            0
+          ],
+          "hinge": "left"
+        },
+        {
+          "id": "vigil_door",
+          "pos": [
+            1,
+            0,
+            0
+          ],
+          "hinge": "right"
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/vesper_arch",
+      "name": "Высокая арка",
+      "group": "arches",
+      "size": [
+        5,
+        6,
+        1
+      ],
+      "hall_centres": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            4,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 18,
+      "parts": [
+        {
+          "id": "pier_base",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "pier_cap",
+          "pos": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_spire",
+          "pos": [
+            0,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "pier_base",
+          "pos": [
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            4,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "pier_cap",
+          "pos": [
+            4,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_spire",
+          "pos": [
+            4,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "arch_spring_left",
+          "pos": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_spring_right",
+          "pos": [
+            3,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_key",
+          "pos": [
+            2,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "arch_finial",
+          "pos": [
+            2,
+            5,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/vesper_arcade",
+      "name": "Двойная аркада",
+      "group": "arches",
+      "size": [
+        9,
+        6,
+        1
+      ],
+      "hall_centres": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ]
+      ],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            4,
+            -1,
+            0
+          ],
+          [
+            8,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 30,
+      "parts": [
+        {
+          "id": "pier_base",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "pier_cap",
+          "pos": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_spire",
+          "pos": [
+            0,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "pier_base",
+          "pos": [
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            4,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "pier_cap",
+          "pos": [
+            4,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_spire",
+          "pos": [
+            4,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "arch_spring_left",
+          "pos": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_spring_right",
+          "pos": [
+            3,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_key",
+          "pos": [
+            2,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "arch_finial",
+          "pos": [
+            2,
+            5,
+            0
+          ]
+        },
+        {
+          "id": "pier_base",
+          "pos": [
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            8,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            8,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "pier_cap",
+          "pos": [
+            8,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_spire",
+          "pos": [
+            8,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "arch_spring_left",
+          "pos": [
+            5,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_spring_right",
+          "pos": [
+            7,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_key",
+          "pos": [
+            6,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "arch_finial",
+          "pos": [
+            6,
+            5,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/lancet_arch",
+      "name": "Малая стрельчатая арка",
+      "group": "arches",
+      "size": [
+        3,
+        4,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            2,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 8,
+      "parts": [
+        {
+          "id": "spire_base",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "spire_shaft",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "spire_cap",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "spire_base",
+          "pos": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "spire_shaft",
+          "pos": [
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "spire_cap",
+          "pos": [
+            2,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "lancet_hood",
+          "pos": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "lancet_tip",
+          "pos": [
+            1,
+            3,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/gate_raised",
+      "name": "Поднятая герса",
+      "group": "gates",
+      "size": [
+        5,
+        6,
+        2
+      ],
+      "hall_centres": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            -1,
+            1
+          ],
+          [
+            4,
+            -1,
+            0
+          ],
+          [
+            4,
+            -1,
+            1
+          ]
+        ]
+      },
+      "cells": 36,
+      "parts": [
+        {
+          "id": "pier_base",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "pier_cap",
+          "pos": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_spire",
+          "pos": [
+            0,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "pier_base",
+          "pos": [
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            4,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "pier_cap",
+          "pos": [
+            4,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_spire",
+          "pos": [
+            4,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "arch_spring_left",
+          "pos": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_spring_right",
+          "pos": [
+            3,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_key",
+          "pos": [
+            2,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "arch_finial",
+          "pos": [
+            2,
+            5,
+            0
+          ]
+        },
+        {
+          "id": "gate_lintel",
+          "pos": [
+            1,
+            5,
+            1
+          ]
+        },
+        {
+          "id": "gate_teeth",
+          "pos": [
+            1,
+            4,
+            1
+          ]
+        },
+        {
+          "id": "gate_lintel",
+          "pos": [
+            2,
+            5,
+            1
+          ]
+        },
+        {
+          "id": "gate_teeth",
+          "pos": [
+            2,
+            4,
+            1
+          ]
+        },
+        {
+          "id": "gate_lintel",
+          "pos": [
+            3,
+            5,
+            1
+          ]
+        },
+        {
+          "id": "gate_teeth",
+          "pos": [
+            3,
+            4,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "gate_winch",
+          "pos": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            0,
+            2,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            0,
+            3,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            0,
+            4,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            0,
+            5,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            4,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "gate_winch",
+          "pos": [
+            4,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            4,
+            2,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            4,
+            4,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            4,
+            5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/gate_closed",
+      "name": "Опущенная герса",
+      "group": "gates",
+      "size": [
+        5,
+        6,
+        2
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            -1,
+            1
+          ],
+          [
+            4,
+            -1,
+            0
+          ],
+          [
+            4,
+            -1,
+            1
+          ]
+        ]
+      },
+      "cells": 48,
+      "parts": [
+        {
+          "id": "pier_base",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "pier_cap",
+          "pos": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_spire",
+          "pos": [
+            0,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "pier_base",
+          "pos": [
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            4,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "pier_cap",
+          "pos": [
+            4,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_spire",
+          "pos": [
+            4,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "arch_spring_left",
+          "pos": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_spring_right",
+          "pos": [
+            3,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "arch_key",
+          "pos": [
+            2,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "arch_finial",
+          "pos": [
+            2,
+            5,
+            0
+          ]
+        },
+        {
+          "id": "gate_lintel",
+          "pos": [
+            1,
+            5,
+            1
+          ]
+        },
+        {
+          "id": "gate_teeth",
+          "pos": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "gate_grate",
+          "pos": [
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "gate_grate",
+          "pos": [
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "id": "gate_grate",
+          "pos": [
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "id": "gate_grate",
+          "pos": [
+            1,
+            4,
+            1
+          ]
+        },
+        {
+          "id": "gate_lintel",
+          "pos": [
+            2,
+            5,
+            1
+          ]
+        },
+        {
+          "id": "gate_teeth",
+          "pos": [
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "gate_grate",
+          "pos": [
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "gate_grate",
+          "pos": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "id": "gate_grate",
+          "pos": [
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "id": "gate_grate",
+          "pos": [
+            2,
+            4,
+            1
+          ]
+        },
+        {
+          "id": "gate_lintel",
+          "pos": [
+            3,
+            5,
+            1
+          ]
+        },
+        {
+          "id": "gate_teeth",
+          "pos": [
+            3,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "gate_grate",
+          "pos": [
+            3,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "gate_grate",
+          "pos": [
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "id": "gate_grate",
+          "pos": [
+            3,
+            3,
+            1
+          ]
+        },
+        {
+          "id": "gate_grate",
+          "pos": [
+            3,
+            4,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "gate_winch",
+          "pos": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            0,
+            2,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            0,
+            3,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            0,
+            4,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            0,
+            5,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            4,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "gate_winch",
+          "pos": [
+            4,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            4,
+            2,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            4,
+            3,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            4,
+            4,
+            1
+          ]
+        },
+        {
+          "id": "gate_chain",
+          "pos": [
+            4,
+            5,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/pier",
+      "name": "Столп дозора",
+      "group": "columns",
+      "size": [
+        1,
+        5,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 5,
+      "parts": [
+        {
+          "id": "pier_base",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "pier_shaft",
+          "pos": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "pier_cap",
+          "pos": [
+            0,
+            4,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/spire",
+      "name": "Колонна капеллы",
+      "group": "columns",
+      "size": [
+        1,
+        4,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 4,
+      "parts": [
+        {
+          "id": "spire_base",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "spire_shaft",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "spire_shaft",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "spire_cap",
+          "pos": [
+            0,
+            3,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/sunrose",
+      "name": "Витраж «Солнечная роза»",
+      "group": "windows",
+      "size": [
+        3,
+        4,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            2,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 12,
+      "parts": [
+        {
+          "id": "rose_00",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "rose_01",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "rose_02",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "rose_03",
+          "pos": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "rose_10",
+          "pos": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "rose_11",
+          "pos": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "rose_12",
+          "pos": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "rose_13",
+          "pos": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "rose_20",
+          "pos": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "rose_21",
+          "pos": [
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "rose_22",
+          "pos": [
+            2,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "rose_23",
+          "pos": [
+            2,
+            3,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/nocturne",
+      "name": "Витраж «Ноктюрн»",
+      "group": "windows",
+      "size": [
+        1,
+        3,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 3,
+      "parts": [
+        {
+          "id": "nocturne_foot",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "nocturne_mid",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "nocturne_head",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/sun_cresset",
+      "name": "Фонарь «Жаровня зари»",
+      "group": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_wall",
+        "positions": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "cells": 1,
+      "parts": [
+        {
+          "id": "sun_cresset",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/moon_cresset",
+      "name": "Фонарь «Лунное копьё»",
+      "group": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_wall",
+        "positions": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "cells": 1,
+      "parts": [
+        {
+          "id": "moon_cresset",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/banner_dawn",
+      "name": "Знамя Зари",
+      "group": "wall",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_wall",
+        "positions": [
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "cells": 2,
+      "parts": [
+        {
+          "id": "banner_dawn",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/banner_dusk",
+      "name": "Знамя Ворона",
+      "group": "wall",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_wall",
+        "positions": [
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "cells": 2,
+      "parts": [
+        {
+          "id": "banner_dusk",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/arms_dawn",
+      "name": "Герб Зари",
+      "group": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_wall",
+        "positions": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "cells": 1,
+      "parts": [
+        {
+          "id": "arms_dawn",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:architecture/arms_dusk",
+      "name": "Герб Ворона",
+      "group": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_wall",
+        "positions": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "cells": 1,
+      "parts": [
+        {
+          "id": "arms_dusk",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

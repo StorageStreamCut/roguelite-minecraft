@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/architecture/sun_cresset",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        204,
+        0
+      ],
+      "translation": [
+        0.32073,
+        -0.17769,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    }
+  }
+}

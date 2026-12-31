@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/architecture/rose_00",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        204,
+        0
+      ],
+      "translation": [
+        0.00018,
+        -2.13279,
+        0
+      ],
+      "scale": [
+        0.5447,
+        0.5447,
+        0.5447
+      ]
+    }
+  }
+}

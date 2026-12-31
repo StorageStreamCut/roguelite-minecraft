@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/architecture/lancet_hood",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        221,
+        0
+      ],
+      "translation": [
+        0,
+        0.1585,
+        0
+      ],
+      "scale": [
+        0.63904,
+        0.63904,
+        0.63904
+      ]
+    }
+  }
+}
