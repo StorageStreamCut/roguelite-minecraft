@@ -1,7 +1,7 @@
 # filename   time   feet X Y Z  yaw pitch verticalFov
 approach 12550 0.5 87 -37.5 0 0 62
-island 12100 -57 136 47 -34 37 60
+island 12100 -57 136 47 -131 36 60
 dial 11950 0.5 94 -44.5 180 90 61
 maple 12600 -3.2 83 -41.7 60 -4 73
-fountain 12600 -8.7 83 -46.6 135 -4 70
+fountain 12600 -11.2 83 -45 155 -7 67
 crossing 12600 0.5 79 2 180 -8 65

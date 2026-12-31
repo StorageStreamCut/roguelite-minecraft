@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "worldId": "lastcitadel:cursed_kingdom",
+  "workshop": {
+    "level": "LastCitadel-BR01",
+    "origin": {
+      "x": -72,
+      "y": 74,
+      "z": -143
+    },
+    "facing": "NORTH",
+    "waterSurfaceY": 77,
+    "dataVersion": 3955,
+    "clipboard": "tidewatch.schem",
+    "tileSize": 48,
+    "parts": [
+      {
+        "file": "tiles/0_0_1.nbt",
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 48
+        },
+        "blocks": 702
+      },
+      {
+        "file": "tiles/1_0_1.nbt",
+        "offset": {
+          "x": 48,
+          "y": 0,
+          "z": 48
+        },
+        "blocks": 10689
+      },
+      {
+        "file": "tiles/2_0_1.nbt",
+        "offset": {
+          "x": 96,
+          "y": 0,
+          "z": 48
+        },
+        "blocks": 921
+      },
+      {
+        "file": "tiles/0_0_2.nbt",
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 96
+        },
+        "blocks": 1161
+      },
+      {
+        "file": "tiles/1_0_2.nbt",
+        "offset": {
+          "x": 48,
+          "y": 0,
+          "z": 96
+        },
+        "blocks": 16962
+      },
+      {
+        "file": "tiles/2_0_2.nbt",
+        "offset": {
+          "x": 96,
+          "y": 0,
+          "z": 96
+        },
+        "blocks": 1422
+      },
+      {
+        "file": "tiles/1_0_3.nbt",
+        "offset": {
+          "x": 48,
+          "y": 0,
+          "z": 144
+        },
+        "blocks": 18078
+      }
+    ]
+  },
+  "template": {
+    "structure": "lastcitadel:citadel/tidewatch",
+    "role": "LOBBY",
+    "size": {
+      "x": 144,
+      "y": 96,
+      "z": 192
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 72,
+          "y": 9,
+          "z": 119
+        },
+        "tag": ""
+      },
+      {
+        "type": "EXIT",
+        "at": {
+          "x": 72,
+          "y": 9,
+          "z": 126
+        },
+        "tag": "home"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 74,
+          "y": 9,
+          "z": 116
+        },
+        "tag": "herald"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 68,
+          "y": 9,
+          "z": 126
+        },
+        "tag": "guard_w"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 76,
+          "y": 9,
+          "z": 126
+        },
+        "tag": "guard_e"
+      },
+      {
+        "type": "TAVERN",
+        "at": {
+          "x": 69,
+          "y": 7,
+          "z": 173
+        },
+        "tag": "tavern"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 66,
+          "y": 7,
+          "z": 173
+        },
+        "tag": "innkeeper"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 59,
+          "y": 7,
+          "z": 174
+        },
+        "tag": "cook"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 74,
+          "y": 7,
+          "z": 177
+        },
+        "tag": "guest"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 68,
+          "y": 13,
+          "z": 163
+        },
+        "tag": "minstrel"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 84,
+          "y": 13,
+          "z": 158
+        },
+        "tag": "watchman"
+      }
+    ],
+    "tags": [
+      "workshop",
+      "tidewatch"
+    ]
+  }
+}
