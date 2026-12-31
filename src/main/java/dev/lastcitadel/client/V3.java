@@ -101,11 +101,18 @@ public final class V3 implements AutoCloseable {
     public void wash(int x, int y, int w, int h) { image(WASH, x, y, w, h); }
 
     public void line(int x, int y, int x2, int y2, int thickness, int color) {
+        line(x, y, x2, y2, thickness, color, false);
+    }
+
+    void line(int x, int y, int x2, int y2, int thickness, int color, boolean dashed) {
         if (x == x2 && y == y2) return;
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
         g.pose().mulPose(new Quaternionf().rotateZ((float)Math.atan2(y2 - y, x2 - x)));
-        g.fill(0, -thickness / 2, (int)Math.round(Math.hypot(x2 - x, y2 - y)), (thickness + 1) / 2, color);
+        int length = (int)Math.round(Math.hypot(x2 - x, y2 - y));
+        int dash = dashed ? 7 : length;
+        for (int i = 0; i < length; i += 2 * dash)
+            g.fill(i, -thickness / 2, Math.min(i + dash, length), (thickness + 1) / 2, color);
         g.pose().popPose();
     }
 

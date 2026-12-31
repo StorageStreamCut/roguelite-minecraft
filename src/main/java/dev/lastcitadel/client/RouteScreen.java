@@ -16,6 +16,7 @@ final class RouteScreen extends CitadelScreen {
     private boolean choose;
     private int stages, preview = -1;
     private List<Integer> exits;
+    private Action confirm;
 
     RouteScreen(View view) { super(view); }
 
@@ -31,13 +32,11 @@ final class RouteScreen extends CitadelScreen {
             stars.put(n.id(), star);
             int r = star.radius();
             control(star.x() - r, star.y() - r, 2 * r, 2 * r, n.id(), Words.node(n.type()),
-                    n.available(), "", () -> {
-                        preview = n.id();
-                        acceptPreview();
-                    }).custom();
+                    n.available(), "", () -> select(n.id())).custom();
         }
-        if (choose && !exits.isEmpty())
-            button(1210, 721, 311, 70, "Выбрать путь", true, true, "", this::acceptPreview).keycap("Enter");
+        confirm = choose && !exits.isEmpty()
+                ? button(1210, 721, 311, 70, "Выбрать путь", true, true, "", this::acceptPreview).keycap("Enter")
+                : null;
         button(270, 835, 249, 50, "Закрыть", true, false, "", this::onClose).keycap("Esc").plain();
     }
 
@@ -59,8 +58,17 @@ final class RouteScreen extends CitadelScreen {
         return true;
     }
 
+    private int inspected() { return pointedKey() instanceof Integer id ? id : preview; }
+
+    private void select(int id) {
+        if (!exits.contains(id)) return;
+        preview = id;
+        if (choose) send(Verb.SELECT_NODE, NONE, EMPTY, id);
+    }
+
     @Override protected boolean acceptPreview() {
-        if (choose && exits.contains(preview)) send(Verb.SELECT_NODE, NONE, EMPTY, preview);
+        // Inspecting a locked star must not commit the previously highlighted exit.
+        select(getFocused() == null ? inspected() : preview);
         return true;
     }
 
@@ -95,6 +103,7 @@ final class RouteScreen extends CitadelScreen {
     @Override protected void content(V3 ui) {
         ui.header(Art.ROSE, Words.name(view.party().worldId()), title.getString());
         ui.wallet(view.run().wallet());
+        if (!view.message().isBlank()) ui.right(view.message(), 1518, 48, 18, 535, GOLD);
         int prev = -1;
         for (var star : stars.values()) {
             int layer = star.node().layer();
@@ -103,24 +112,31 @@ final class RouteScreen extends CitadelScreen {
             String name = layer >= 0 && layer < NUMERALS.length ? NUMERALS[layer] : String.valueOf(layer + 1);
             ui.heading(name, star.x(), 176, 26, 74, layer <= view.run().stage() ? GOLD : MUTED);
         }
+        // A resize or a newly opened map can put a different exit under a stationary cursor.
+        inspect(pointedKey());
         links(ui, false);
         links(ui, true);
         for (var star : stars.values()) drawStar(ui, star);
         ui.rule(60, 686, 1480);
-        var target = stars.get(pointedKey() instanceof Integer id ? id : preview);
+        var target = stars.get(inspected());
+        if (confirm != null) confirm.visible = target != null && target.node().available();
         if (target != null) {
             var n = target.node();
             boolean current = n.id() == view.run().current();
+            boolean closed = !n.visited() && !n.available() && n.layer() < view.run().stage();
             ui.medal(current ? Art.BANNER : symbol(n.type()), Art.BRASS, 125, 756, 81);
-            ui.title(current ? "Вы здесь" : Words.node(n.type()), 200, 735, 42, 470, IVORY);
-            ui.eyebrow("Этап " + (n.layer() + 1) + " / " + stages, 696, 738, 320);
+            String name = current ? "Вы здесь" : closed ? "Ветка закрыта" : Words.node(n.type());
+            ui.title(name, 200, 735, 42, 470, IVORY);
+            ui.eyebrow("Этап " + (n.layer() + 1) + " / " + stages,
+                    224 + Math.min(470, ui.titleWidth(name, 42)), 738, 320);
             String tip = current ? "Следующие доступные узлы соединены с вашей позицией."
                     : n.visited() ? "Группа уже прошла этот участок пути."
-                    : !n.available() && n.layer() < view.run().stage() ? "Отряд прошёл этот этап другим путём."
+                    : closed ? "Отряд прошёл этот этап другим путём."
                     : detail(n.type());
             ui.label(tip, 201, 778, 20, 966, IVORY);
         }
         if (!choose) ui.right("Маршрут выбирает лидер", 1518, 756, 20, 330, GOLD);
+        else if (confirm == null || !confirm.visible) ui.right("Осмотр маршрута", 1518, 756, 20, 330, GOLD);
         ui.rule(0, 822, 1600);
         ui.key("Tab", 80, 861, 46);
         ui.label("Осмотр узлов", 139, 861, 18, 129, IVORY);
@@ -166,9 +182,10 @@ final class RouteScreen extends CitadelScreen {
             boolean next = src.node().id() == view.run().current() && dst.node().available();
             if ((visited || next) != foreground) continue;
             boolean selected = next && id == preview;
-            if (foreground) ui.line(src.x(), src.y(), dst.x(), dst.y(), selected ? 11 : 7, 0x3e9b6424);
+            if (selected || visited) ui.line(src.x(), src.y(), dst.x(), dst.y(), selected ? 11 : 7, 0x3e9b6424);
             ui.line(src.x(), src.y(), dst.x(), dst.y(), foreground ? 3 : 2,
-                    selected ? PALE : foreground ? GOLD : dst.node().layer() < view.run().stage() ? 0x443e657b : 0x99779aad);
+                    selected ? PALE : foreground ? GOLD : dst.node().layer() < view.run().stage() ? 0x443e657b : 0x99779aad,
+                    next && !selected);
         }
     }
 }
