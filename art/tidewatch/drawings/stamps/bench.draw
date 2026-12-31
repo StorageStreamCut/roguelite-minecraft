@@ -1,0 +1,6 @@
+# Facing north. Feet on the paving, low back carved into the next row.
+dark_oak_stairs[s] -1..1 0 0
+dark_oak_trapdoor[half=top] -1..1 0 1
+i:carving -2 0 0;2 0 0
+potted_fern -2 1 0
+lantern 2 1 0

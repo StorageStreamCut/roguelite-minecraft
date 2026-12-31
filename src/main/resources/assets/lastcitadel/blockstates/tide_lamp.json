@@ -1,0 +1,9 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/tide/lamp"
+      }
+    ]
+  }
+}

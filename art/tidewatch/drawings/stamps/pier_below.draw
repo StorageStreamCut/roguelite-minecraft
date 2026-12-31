@@ -1,0 +1,11 @@
+# Seaward drainage arch, facade at z=0. No void behind the rail.
+i:tidemark -3..3 0..3 0
+deepslate_tiles -2..2 1..5 0
+i:ashlar -2..2 6 0
+i:fret -1..1 2..4 -1
+i:embers 0 4 0
+i:ashlar_stairs[w,half=top] 2 5 -1
+i:ashlar_stairs[e,half=top] -2 5 -1
+i:ashlar_stairs[half=top,s] -1..1 6 -1
+t:arc -2..2 7 0
+i:ashlar_slab -3..3 8 0

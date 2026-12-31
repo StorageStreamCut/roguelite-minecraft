@@ -1,0 +1,15 @@
+# Eight courses. Anchor is the outer face of the revetment.
+deepslate_bricks -1..1 0..6 0
+tuff_bricks -1..1 0..2 -1
+tuff -1 0 -2;0 0 -2;0 1 -2
+i:tidemark -1..1 2..3 -1
+i:ashlar -1..1 4 -1
+i:ashlar 0 5 -1
+i:ashlar_stairs[s] -1 5 -1;1 5 -1
+t:arc -1..1 6 0
+i:star 0 6 -1
+i:ashlar -1..1 7 0
+&moon_cresset 0 5 -2
+i:ashlar_slab -1..1 8 0
+i:ashlar 0 8 0
+i:patina_slab 0 9 0

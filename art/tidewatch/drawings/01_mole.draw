@@ -1,0 +1,35 @@
+# Landing of the Copper Star. Z=0 meets the approved walkway at (0,79,1).
+tuff_bricks -4..4 74..78 -4..0;-5..5 74..79 -10..-5;-7..7 74..81 -14..-11
+i:tidemark -5 76..77 -10..-4;5 76..77 -10..-4;-6 76..77 -13..-10;6 76..77 -13..-10
+i:tidemark -4 76..77 -4..0;4 76..77 -4..0
+deepslate_bricks -5 78..79 -9..-5;5 78..79 -9..-5;-7 77..81 -13..-11;7 77..81 -13..-11
+i:flagstone -3..3 78 -4..0
+waxed_weathered_cut_copper -1..1 78 -2..0
+i:carving 0 78 -1
+t:seam -2 78 -3..0;2 78 -3..0
+i:ashlar_stairs[n] -3..3 79 -4;-3..3 80 -5
+t:walk -4..4 80 -10..-6
+t:road -2..2 80 -10..-6
+t:seam -3 80 -10..-6;3 80 -10..-6
+i:flagstone -1..1 80 -9..-7
+i:star 0 80 -8
+t:lamp -2 80 -8;2 80 -8
+i:ashlar_stairs[n] -4..4 81 -10;-4..4 82 -11
+t:walk -6..6 82 -14..-12
+t:road -3..3 82 -14..-12
+t:seam -4 82 -14..-12;4 82 -14..-12
+# Low rail at the old bridge. The ascent widens twice.
+i:ashlar -4 78..79 -4..0;4 78..79 -4..0
+i:ashlar_slab -4 80 -4..0;4 80 -4..0
+polished_deepslate -5 79..81 -10..-5;5 79..81 -10..-5
+i:ashlar_slab -5 82 -9..-5;5 82 -9..-5
+t:guilloche -4 80 -5..-4;4 80 -5..-4
+i:ashlar_slab -4 81 -5..-4;4 81 -5..-4
+@bollard -4 79 -3;4 79 -3
+@sea_pier -6 76 -7 W;6 76 -7 E
+@sea_pier -8 76 -12 S;8 76 -12 S
+@lamp_post -6 83 -7 S;6 83 -7 S
+i:ashlar -6 81..82 -11..-10;6 81..82 -11..-10
+i:star -6 81 -10;6 81 -10
+i:ashlar_slab -6 83 -11..-10;6 83 -11..-10
+@gate_light -6 83 -13 S;6 83 -13 S

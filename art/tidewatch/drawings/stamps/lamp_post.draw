@@ -1,0 +1,13 @@
+# Hooded lantern pair. Pair axis east-west.
+i:ashlar 0 0 0
+t:seam 0 1 0
+i:beam 0 2..5 0
+i:strap 0 4 0
+i:beam[axis=x] -1..1 5 0
+i:carving 0 5 0
+i:patina_slab -1..1 6 0
+i:patina 0 6 0
+lightning_rod 0 7 0
+lantern[hanging=true] -1 4 0; 1 4 0
+dark_oak_trapdoor[half=top] -1 5 -1;1 5 -1
+&arms_dusk 0 2 -1

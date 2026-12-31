@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/tide/walk0"
+      },
+      {
+        "model": "lastcitadel:block/tide/walk1"
+      },
+      {
+        "model": "lastcitadel:block/tide/walk2"
+      },
+      {
+        "model": "lastcitadel:block/tide/walk3"
+      }
+    ]
+  }
+}

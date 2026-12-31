@@ -1,0 +1,36 @@
+# Gardens at the foot of the square leave the centre line clear.
+@seedbed -15 83 -36;15 83 -36 E
+@copper_oak -15 83 -36 E;15 83 -36 N
+@bench -10 83 -36 E;10 83 -36 W
+@bench -21 83 -36 W;21 83 -36 E
+@fount -15 83 -53;15 83 -53
+@fern -10 83 -54;10 83 -54
+@lamp_post -23 83 -41 E;23 83 -41 W;-23 83 -49 W;23 83 -49 E
+@lamp_post -9 83 -57 N;9 83 -57 S;-8 83 -31 S;8 83 -31 N
+@pilgrim -6 83 -20 S;6 83 -20 N
+# Brass division of the avenues along the quays.
+i:ashlar_slab -8 83 -23..-16;8 83 -23..-16
+t:arc -8 83 -24;8 83 -24;-8 83 -16;8 83 -16
+t:lamp -8 84 -24;8 84 -24;-8 84 -16;8 84 -16
+i:patina_slab -8 85 -24;8 85 -24;-8 85 -16;8 85 -16
+i:ashlar_slab -19..-9 83 -15;9..19 83 -15
+t:road -18..-10 82 -24..-17;10..18 82 -24..-17
+@bench -14 83 -17;14 83 -17
+@fern -19 83 -17;19 83 -17
+@fern -10 83 -22;10 83 -22
+@lamp_post -19 83 -23 E;19 83 -23 W
+t:seam -16..-12 82 -21;12..16 82 -21
+i:star -14 82 -21;14 82 -21
+t:lamp -16 82 -23;-12 82 -23;12 82 -23;16 82 -23
+# Gate of return, at the beginning of the old causeway.
+&vesper_arch -2 83 -17
+i:ashlar -3 83..86 -17;3 83..86 -17
+t:arc -3 87 -17;3 87 -17
+i:ashlar_slab -3 88 -17;3 88 -17
+&moon_cresset -3 85 -18;3 85 -18
+&arms_dawn -3 84 -16 S;3 84 -16 S
+# Three wide roads retain a flat edge for station access.
+t:lamp 12 82 -46;-12 82 -46;12 82 -44;-12 82 -44;22 82 -46;-22 82 -46;22 82 -44;-22 82 -44
+i:star -24 82 -45;24 82 -45;-21 82 -60;21 82 -60
+t:lamp -11 82 -61;11 82 -61;-11 82 -59;11 82 -59;-22 82 -29;22 82 -29;-22 82 -27;22 82 -27
+t:seam -28..-25 82 -45;25..28 82 -45

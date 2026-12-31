@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/tide/salt0"
+      },
+      {
+        "model": "lastcitadel:block/tide/salt1"
+      },
+      {
+        "model": "lastcitadel:block/tide/salt2"
+      },
+      {
+        "model": "lastcitadel:block/tide/salt3"
+      }
+    ]
+  }
+}

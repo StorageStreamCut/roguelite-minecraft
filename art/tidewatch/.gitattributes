@@ -1,0 +1,7 @@
+*.mca binary
+*.dat binary
+*.schem binary
+*.draw text eol=lf
+*.mcfunction text eol=lf
+*.shots text eol=lf
+*.mjs text eol=lf

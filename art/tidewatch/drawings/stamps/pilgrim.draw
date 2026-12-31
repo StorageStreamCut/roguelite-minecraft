@@ -1,0 +1,12 @@
+# Gate standard on the double approach.
+i:ashlar -1..1 0 0;0 0 -1..1
+t:arc 0 1 0
+i:ashlar_stairs[e] -1 1 0
+i:ashlar_stairs[w] 1 1 0
+&pier 0 2 0
+i:patina 0 7 0
+i:embers 0 8 0
+i:patina_slab 0 9 0
+&banner_dawn 0 4 -1
+&banner_dusk 0 4 1 S
+&sun_cresset 1 3 0 E;-1 3 0 W

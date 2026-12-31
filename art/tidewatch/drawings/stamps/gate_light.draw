@@ -1,0 +1,17 @@
+# A copper fire bowl set on a saltstone bracket.
+i:ashlar -1..1 0 0; 0 0 -1..1
+i:ashlar_stairs[s] 0 1 -1
+i:ashlar_stairs[n] 0 1 1
+i:ashlar_stairs[e] -1 1 0
+i:ashlar_stairs[w] 1 1 0
+i:star 0 1 0
+t:salt 0 2..3 0
+&arms_dawn 0 2 -1
+t:guilloche 0 4 0
+i:patina_stairs[s,half=top] 0 4 -1
+i:patina_stairs[n,half=top] 0 4 1
+i:patina_stairs[e,half=top] -1 4 0
+i:patina_stairs[w,half=top] 1 4 0
+i:embers 0 5 0
+campfire[facing=north,lit=true,signal_fire=false] 0 6 0
+i:fret 0 5 -1;0 5 1;-1 5 0;1 5 0

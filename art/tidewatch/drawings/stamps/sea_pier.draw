@@ -1,0 +1,12 @@
+# Pier axis at sea level. The shield faces north.
+tuff -1..1 -2..0 -1..1
+i:tidemark -1..1 0..1 -1..1
+polished_deepslate -1..1 2 -1..1
+i:ashlar 0 3..5 0; -1..1 3..4 0; 0 3..4 -1..1
+i:ashlar_stairs[s,half=top] -1 4 -1; 1 4 -1
+i:ashlar_stairs[n,half=top] -1 4 1; 1 4 1
+t:arc -1..1 5 -1..1
+t:walk -1..1 6 -1..1
+i:ashlar_slab -1..1 7 -1..1
+i:strap 0 7 0
+&arms_dusk 0 3 -2
