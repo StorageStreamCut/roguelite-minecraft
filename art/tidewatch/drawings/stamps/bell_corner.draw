@@ -1,0 +1,22 @@
+# Edge of the octagonal carillon. Anchor is the central axis.
+t:salt -3 0..15 -3
+i:ashlar -3 0..4 -4;-4 0..4 -3
+i:ashlar -4 0..2 -4
+t:arc -3 4 -4;-4 4 -3
+i:ashlar_stairs[s] -3 5 -4
+i:ashlar_stairs[e] -4 5 -3
+i:ashlar -3 7..9 -4;-4 7..9 -3
+t:seam -4 8 -3;-3 8 -4
+i:patina_stairs[s] -3 10 -4
+i:patina_stairs[e] -4 10 -3
+i:ashlar -3 14..16 -4;-4 14..16 -3
+t:seam -3 16 -4;-4 16 -3
+i:patina -3 17 -4;-4 17 -3
+i:patina -4 16..17 -4
+i:star -4 17 -4
+&spire -4 18 -4
+t:lamp -4 22 -4
+i:patina_slab -4 23 -4
+i:ashlar -3 18..24 -3
+t:guilloche -3 19 -3;-3 23 -3
+i:ashlar -4 24 -3;-3 24 -4

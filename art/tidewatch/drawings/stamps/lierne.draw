@@ -1,0 +1,14 @@
+# A smaller band links the midpoint of each bay to the high ribs.
+i:patina -6 18 -1;-6 18 1;6 18 -1;6 18 1
+i:patina_stairs[w,half=top] -5 19 -2;-5 19 2
+i:patina_stairs[e,half=top] 5 19 -2;5 19 2
+i:patina -5 20 -2;-5 20 2;5 20 -2;5 20 2
+i:patina -4 21 -3;-4 21 3;4 21 -3;4 21 3
+i:patina -3 22 -4;-3 22 4;3 22 -4;3 22 4
+t:seam -6 18 0;6 18 0
+i:ashlar -7 17 -1..1;7 17 -1..1
+i:ashlar -7 18 -1..1;7 18 -1..1
+i:ashlar -6 19..20 -2..2;6 19..20 -2..2
+i:ashlar -5 21 -3..3;5 21 -3..3
+i:ashlar -4 22 -4..4;4 22 -4..4
+t:guilloche 0 24 -4..4

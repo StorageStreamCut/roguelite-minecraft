@@ -1,0 +1,9 @@
+# The north service door faces onto the raised alley.
+air 0 0..2 -5..-2
+i:boards 0 -1 -4..-1
+i:brace -1 0..2 -4;1 0..2 -4
+i:beam[axis=x] -1..1 3 -4
+&vigil_door 0 0 -4
+&lancet_arch -1 0 -5
+&arms_dusk 0 4 -5
+%wall_lantern -1 2 -6;1 2 -6

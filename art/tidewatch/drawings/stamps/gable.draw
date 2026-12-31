@@ -1,0 +1,24 @@
+# Saltstone stepped gable. Bottom course y=106. The central lantern is nestled in the ridge.
+t:walk -9..9 0..2 0;-8..8 3..4 0;-7..7 5..6 0;-6..6 7 0;-5..5 8..9 0;-4..4 10 0;-3..3 11 0;-2..2 12..13 0;-1..1 14 0;0 15 0
+t:guilloche -9..9 0 0
+i:ashlar -6 1..6 0;6 1..6 0
+t:salt -5..5 1 0
+i:ashlar -4 2..8 0;4 2..8 0
+i:lens -2..2 2..7 0;-1..1 8..9 0
+i:ashlar -1 2..8 0;1 2..8 0
+&nocturne -2 3 0;2 3 0;0 5 0
+i:patina_stairs[e] -3 7 -1;-2 8 -1;-1 9 -1
+i:patina_stairs[w] 3 7 -1;2 8 -1;1 9 -1
+t:guilloche -3..3 2 -1
+i:patina_stairs[s,half=top] -3..3 1 -1
+t:lamp 0 10 -1
+&spire 0 11 -1
+t:lamp 0 15 -1
+lightning_rod 0 16..17 -1
+# Flashing follows the rake. A floating cross would read poorly from the quay.
+i:patina -9 1..3 -1;9 1..3 -1;-8 3..5 -1;8 3..5 -1;-7 5..7 -1;7 5..7 -1
+i:patina -6 7..8 -1;6 7..8 -1;-5 8..10 -1;5 8..10 -1;-4 10..11 -1;4 10..11 -1
+i:patina -3 11..12 -1;3 11..12 -1;-2 12..14 -1;2 12..14 -1;-1 14..15 -1;1 14..15 -1
+i:patina_stairs[e] -9 4 -1;-8 6 -1;-7 8 -1;-6 9 -1;-5 11 -1;-4 12 -1;-3 13 -1;-2 15 -1;-1 16 -1
+i:patina_stairs[w] 9 4 -1;8 6 -1;7 8 -1;6 9 -1;5 11 -1;4 12 -1;3 13 -1;2 15 -1;1 16 -1
+i:star -7 6 -1;7 6 -1;-5 9 -1;5 9 -1;-2 13 -1;2 13 -1

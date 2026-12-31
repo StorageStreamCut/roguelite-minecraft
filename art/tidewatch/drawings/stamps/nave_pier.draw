@@ -1,0 +1,23 @@
+# Anchor y=88 at the inside line of columns. Facing north toward the nave.
+t:salt -1..1 0..1 0;0 0..15 1
+i:kiln 0 1 0
+i:ashlar_stairs[e] -1 2 0
+i:ashlar_stairs[w] 1 2 0
+&pier 0 2 0
+t:guilloche 0 7 0
+&pier 0 8 0
+t:arc 0 13 0
+t:salt 0 14..16 0
+i:ashlar_stairs[s,half=top] 0 12 -1
+t:seam 0 13 -1
+t:lamp 0 14 -1
+i:patina_stairs[s] 0 15 -1
+&spire -1 3 1;1 3 1
+t:seam -1 7 1;1 7 1
+i:ashlar_stairs[s] -1 8 1;1 8 1
+i:star 0 4 1
+&moon_cresset -1 7 0;1 7 0
+i:ashlar_stairs[e,half=top] -1 15 0
+i:ashlar_stairs[w,half=top] 1 15 0
+i:ashlar -1..1 16 0
+t:guilloche -1..1 17 0

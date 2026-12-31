@@ -1,0 +1,6 @@
+# The quatrefoil ornament is also the soffit of the service gantry in the roof.
+i:kiln -2..2 0 -2..2
+i:slate -1..1 0 -1..1
+i:star 0 0 0
+t:lamp -1 0 0;1 0 0;0 0 -1;0 0 1
+t:seam -2 0 0;2 0 0;0 0 -2;0 0 2

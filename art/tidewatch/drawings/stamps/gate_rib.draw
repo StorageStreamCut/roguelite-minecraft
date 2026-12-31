@@ -1,0 +1,25 @@
+# Southern pier of the gate and spring of the arch, seen from the courtyard.
+t:walk -1..1 0..18 0
+i:ashlar -1..1 0..4 -1
+t:arc -1..1 1 -1
+t:guilloche -1..1 4 -1
+t:salt 0 5..14 -1
+i:star 0 7 -1
+&pier 0 0 -2
+t:arc 0 5 -2
+&pier 0 6 -2
+t:guilloche 0 11 -2
+i:patina_stairs[s] 0 12 -2
+t:arc 0 11 -1
+t:salt -1..1 15..18 -1
+t:guilloche -1..1 17 -1
+i:ashlar_stairs[s,half=top] -1..1 15 -2
+i:ashlar -1..1 16 -2
+i:ashlar_stairs[s] -1..1 17 -2
+t:lamp 0 16 -2
+i:patina 0 18 -1
+&spire 0 19 -1
+i:star 0 23 -1
+lightning_rod 0 24 -1
+&sun_cresset 0 6 -3
+&banner_dawn 1 1 -2;-1 1 -2

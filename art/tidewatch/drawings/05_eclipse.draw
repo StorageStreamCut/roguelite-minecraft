@@ -1,0 +1,35 @@
+# Paired belfries and the southern threshold of the portal hall.
+@carillon -14 88 -75;14 88 -75
+@bell_door -14 88 -75;14 88 -75
+@wind_vane -14 132 -75;14 132 -75
+i:ashlar -10..10 88..105 -76
+t:walk -8..8 88..105 -75
+t:guilloche -9..9 97 -75
+t:salt -8..8 98..105 -75
+air -4..4 88..92 -76..-75;-3..3 93 -76..-75;-2..2 94 -76..-75;-1..1 95 -76..-75;0 96 -76..-75
+@gate_rib -7 88 -75 S;7 88 -75 S
+@king_arch 0 88 -75 S
+@king_arch 0 88 -76 N
+@oculus 0 99 -75 S
+@eclipse 0 99 -75 S;0 99 -76 N
+@gable 0 106 -75 S
+# The arch is a walking threshold. Two cressets face the square, no functional gate.
+i:boards -4..4 87 -77..-75
+i:kiln -2..2 87 -77..-75
+t:seam -3 87 -77..-75;3 87 -77..-75
+i:star 0 87 -76
+&sun_cresset -6 92 -77;6 92 -77
+t:arc -7 92 -76;7 92 -76
+&vesper_arch -9 88 -77;5 88 -77
+i:leaded -8..-6 89..91 -76;6..8 89..91 -76
+i:ashlar_stairs[s,half=top] -8..-6 96 -77;6..8 96 -77
+t:guilloche -8..-6 97 -77;6..8 97 -77
+i:ashlar_stairs[s] -8..-6 98 -77;6..8 98 -77
+&arms_dusk -7 97 -78;7 97 -78
+t:guilloche -4..4 98 -76;-4..4 106 -76
+t:walk -8..8 105 -76
+@eclipse 0 99 -76 N
+t:seam -3..3 87 -73
+i:star 0 87 -73
+@reflect -6 88 -71;6 88 -71
+&moon_cresset -9 90 -70 S;9 90 -70 S

@@ -1,0 +1,27 @@
+# A rib spanning the whole nave. Every spring has an actual bearing on both sides.
+@nave_pier -8 0 0 E;8 0 0 W
+i:ashlar -9..-7 17 0;7..9 17 0
+i:ashlar -7 18..20 0;7 18..20 0;-6 20..21 0;6 20..21 0
+i:ashlar -5..-4 22 0;4..5 22 0;-4..-3 23 0;3..4 23 0
+i:ashlar -2..2 24 0
+t:salt -7 16 0;7 16 0;-6 18..19 0;6 18..19 0;-5 20..21 0;5 20..21 0
+t:salt -4 21 0;4 21 0;-3 22 0;3 22 0;-2 23 0;2 23 0
+i:ashlar_stairs[w,half=top] -6 17 0;-5 19 0;-4 20 0;-3 21 0;-2 22 0;-1 23 0
+i:ashlar_stairs[e,half=top] 6 17 0;5 19 0;4 20 0;3 21 0;2 22 0;1 23 0
+i:patina -1..1 24 0
+i:star 0 23 0
+chain 0 15..22 0
+i:star 0 14 0
+i:patina_stairs[w,half=top] 1 14 0
+i:patina_stairs[e,half=top] -1 14 0
+i:patina_stairs[s,half=top] 0 14 -1
+i:patina_stairs[n,half=top] 0 14 1
+i:kiln -2 14 0;2 14 0;0 14 -2;0 14 2
+chain -2 13 0;2 13 0;0 13 -2;0 13 2
+lantern[hanging=true] -2 12 0;2 12 0;0 12 -2;0 12 2
+chain 0 12..13 0
+i:embers 0 11 0
+%crown_chandelier 0 9 0
+# Gold pins at the meeting of the transverse and diagonal ribs.
+t:lamp 0 24 0
+i:kiln -5 21 0;5 21 0

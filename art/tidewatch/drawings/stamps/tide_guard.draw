@@ -1,0 +1,19 @@
+# Spire and watchfire set into the newel. Base at the top stair.
+t:salt -1..1 0 0;0 0 -1..1
+t:arc 0 1 0
+i:ashlar_stairs[s] 0 1 -1
+i:ashlar_stairs[n] 0 1 1
+i:ashlar_stairs[e] -1 1 0
+i:ashlar_stairs[w] 1 1 0
+i:kiln 0 2 0
+&pier 0 3 0
+t:guilloche 0 8 0
+i:patina_stairs[s,half=top] 0 8 -1
+i:patina_stairs[n,half=top] 0 8 1
+i:patina_stairs[w,half=top] 1 8 0
+i:patina_stairs[e,half=top] -1 8 0
+i:embers 0 9 0
+campfire 0 10 0
+i:fret 1 9 0;-1 9 0;0 9 -1;0 9 1
+chain 0 7 -1;0 7 1
+soul_lantern[hanging=true] 0 6 -1;0 6 1

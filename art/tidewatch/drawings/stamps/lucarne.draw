@@ -1,0 +1,11 @@
+# Dormer for the high gallery, north-facing, frame sits astride two courses.
+i:patina -1..1 0 0..2
+i:patina_stairs[s,half=top] -1..1 0 -1
+i:ashlar -1 1..3 0..2;1 1..3 0..2
+i:lens 0 1..3 0
+&lancet_arch -1 1 -1
+i:patina_stairs[e] -2 3 -1..2;-1 4 -1..2
+i:patina_stairs[w] 2 3 -1..2;1 4 -1..2
+i:patina 0 4..5 -1..3
+i:star 0 5 -1
+lightning_rod 0 6 -1

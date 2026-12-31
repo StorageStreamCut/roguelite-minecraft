@@ -1,0 +1,16 @@
+# Pointed surround of the 7x7 medallion. Default faces north. Anchor = bottom centre.
+i:kiln -4..4 -1 0;-4..4 7 0;-4 0..6 0;4 0..6 0
+t:guilloche -3..3 -1 -1;-3..3 7 -1
+i:patina_stairs[s,half=top] -3..3 -2 -1
+i:patina_stairs[s] -3..3 8 -1
+i:star -4 -1 -1;4 -1 -1;-4 7 -1;4 7 -1
+i:patina -4 0..6 -1;4 0..6 -1
+i:patina_stairs[w,half=top] 3 6 -1
+i:patina_stairs[e,half=top] -3 6 -1
+i:patina_stairs[w] 3 0 -1
+i:patina_stairs[e] -3 0 -1
+t:lamp -4 3 -1;4 3 -1;0 7 -1;0 -1 -1
+&spire -5 -1 -1;5 -1 -1
+i:star -5 3 -1;5 3 -1
+&spire -5 4 -1;5 4 -1
+i:patina_slab -5 8 -1;5 8 -1

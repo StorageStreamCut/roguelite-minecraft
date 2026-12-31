@@ -1,0 +1,42 @@
+# Depth is measured from the plane of the gate. Face -Z, standing point at -3.
+t:salt -5..5 -2..-1 0..2;-4..4 -2..-1 -3..-1
+i:ashlar -5..5 -2 -4..-1
+i:ashlar_stairs[s] -4..4 -2 -5;-3..3 -1 -4
+i:patina_stairs[s] -4 -1 -4;4 -1 -4
+t:seam -3..3 -1 -3
+i:flagstone -3..3 -1 -2..-1
+t:guilloche -3..3 -1 -1
+i:star 0 -1 -3
+i:patina -5 0..6 0;5 0..6 0
+t:walk -4..4 0..7 1
+t:salt -4 0..6 0;4 0..6 0;-3..3 7 0;-3..3 8 0
+@oculus 0 0 0
+@kingdom 0 0 0
+# A ring of carved antlers and two freestanding stone hands.
+i:ashlar -5 0..4 -1;5 0..4 -1;-4 7..8 0;4 7..8 0
+t:arc -5 0 -1;5 0 -1;-5 4 -1;5 4 -1
+i:ashlar_stairs[e] -5 5 -1;-4 8 -1;-3 9 0;-2 10 0;-1 11 0
+i:ashlar_stairs[w] 5 5 -1;4 8 -1;3 9 0;2 10 0;1 11 0
+i:kiln -3..3 8 -1;-2..2 9 -1;-1..1 10 -1
+i:star 0 10 -1
+i:patina_stairs[e] -3 9 -1;-2 10 -1;-1 11 -1
+i:patina_stairs[w] 3 9 -1;2 10 -1;1 11 -1
+t:lamp 0 11 -1
+&spire 0 12 -1
+i:star 0 16 -1
+&arms_dawn 0 10 -2
+t:salt -6 -2..3 -1;6 -2..3 -1
+t:arc -6 -1 -1;6 -1 -1
+&spire -6 4 -1;6 4 -1
+t:lamp -6 8 -1;6 8 -1
+i:patina_slab -6 9 -1;6 9 -1
+@spindle -5 -2 -4;5 -2 -4
+i:patina_stairs[w] 5 0 -2;5 0 -3
+i:patina_stairs[e] -5 0 -2;-5 0 -3
+i:star -5 -1 -2;-5 -1 -3;5 -1 -2;5 -1 -3
+t:lamp -3 -1 -3;3 -1 -3
+# The back is a devotional alcove, visible from both return walks.
+t:guilloche -4..4 1 1;-4..4 6 1
+&sunrose 1 2 1 S
+&banner_dusk 3 3 2 S;-3 3 2 S
+&moon_cresset 0 6 2 S

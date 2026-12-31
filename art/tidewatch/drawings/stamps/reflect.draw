@@ -1,0 +1,12 @@
+# Small lantern in an evergreen surrounded by white hyssop.
+i:kiln -1..1 0 0;-1..1 0 1;-1..1 0 -1
+i:ashlar_stairs[n] -1..1 0 1
+i:ashlar_stairs[s] -1..1 0 -1
+i:ashlar_stairs[e] -1 0 0
+i:ashlar_stairs[w] 1 0 0
+moss_block 0 0 0
+spruce_leaves[persistent=true] -1..1 1 0;0 1 -1..1;0 2..4 0
+flowering_azalea_leaves[persistent=true] 1 2 0;-1 2 0;0 2 1;0 2 -1
+t:lamp 0 3 0
+dark_oak_fence 0 5 0
+lantern 0 6 0

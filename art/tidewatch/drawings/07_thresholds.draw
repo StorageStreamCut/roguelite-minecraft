@@ -1,0 +1,17 @@
+# The two cut-off crossings. No new destination, message or activation logic.
+@chapel -10 88 -95 W;10 88 -95 E
+@threshold 0 90 -107 S
+@fern -6 88 -110;6 88 -110
+t:lamp -5 87 -110;5 87 -110;0 87 -110
+i:star -6 87 -100;6 87 -100
+# Paired votive lights before the crossing.
+i:ashlar -4 88 -98;4 88 -98
+t:arc -4 89 -98;4 89 -98
+i:star -4 90 -98;4 90 -98
+%on_table/candle_dish -4 91 -98;4 91 -98
+&banner_dawn -4 89 -97 S;4 89 -97 S
+t:lamp -4 87 -97;4 87 -97
+# A low double rail under the last clerestory.
+i:ashlar_slab -8 88 -108..-105;8 88 -108..-105
+i:star -8 88 -106;8 88 -106
+lantern -8 89 -106;8 89 -106

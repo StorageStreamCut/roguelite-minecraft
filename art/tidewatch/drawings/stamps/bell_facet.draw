@@ -1,0 +1,33 @@
+# South and north of the two carillons use the same copper reveal.
+t:walk -2..2 0..15 -4
+i:ashlar -2..2 0..1 -4
+t:arc -2..2 2 -4
+t:guilloche -2..2 8 -4;-2..2 15 -4
+i:ashlar -2 3..14 -4;2 3..14 -4
+i:leaded -1..1 3..6 -4
+i:lens -1 4..6 -4;1 4..6 -4
+&nocturne 0 4 -4
+i:ashlar -1..1 7 -4
+i:ashlar_stairs[s,half=top] -2..2 7 -5
+t:salt -2..2 8 -5
+i:patina_stairs[s] -2..2 9 -5
+i:star 0 8 -5
+&sunrose -1 10 -4
+&vesper_arch -2 9 -5
+t:arc 0 14 -4
+i:kiln -2 3..5 -5;2 3..5 -5
+i:ashlar_stairs[s] -2 6 -5;2 6 -5
+i:ashlar_stairs[s,half=top] -2 2 -5;2 2 -5
+&banner_dawn -2 3 -6;2 3 -6
+&sun_cresset 0 7 -6
+# The projecting open belfry above the clock.
+i:ashlar_stairs[s,half=top] -2..2 15 -5
+t:seam -2..2 16 -5
+i:patina_slab -2..2 17 -5
+t:guilloche -2..2 17 -4
+&vesper_arch -2 18 -4
+i:ashlar -2..2 24 -4
+i:ashlar_stairs[s,half=top] -2..2 24 -5
+i:star 0 24 -5
+chain 0 23 -5
+lantern[hanging=true] 0 22 -5

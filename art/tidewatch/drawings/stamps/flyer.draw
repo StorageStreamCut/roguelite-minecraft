@@ -1,0 +1,23 @@
+# Flying buttress about the nave. The base is continuous down to the sea platform.
+i:ashlar 0 0..17 -1;0 0..9 -2;0 0..4 -3
+t:salt 0 0..6 -4;0 0..4 -5
+t:arc 0 1 -5;0 4 -5
+t:guilloche 0 2 -5;0 2 -4
+i:ashlar_stairs[s] 0 5 -5
+i:ashlar_stairs[s] 0 5 -3
+&spire 0 7 -4
+t:lamp 0 11 -4
+i:patina_slab 0 12 -4
+i:ashlar_stairs[s,half=top] 0 7 -3
+t:salt 0 8 -3
+i:ashlar_stairs[s] 0 9 -3
+i:ashlar_stairs[s] 0 10 -2
+t:arc 0 10 -1
+t:seam 0 14 -1
+i:ashlar_stairs[s,half=top] 0 13 -2
+i:ashlar 0 14..17 -2
+&arms_dawn 0 15 -3
+t:seam 0 17 -2
+i:patina 0 18 -2
+lightning_rod 0 19 -2
+&moon_cresset 0 3 -6

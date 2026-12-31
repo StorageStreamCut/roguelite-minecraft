@@ -1,0 +1,14 @@
+# Pair of flames on a carved post set in the retaining wall.
+i:ashlar -1..1 0..4 0;0 0..3 -1
+t:guilloche -1..1 1 0
+t:arc 0 2 -1
+&arms_dawn 0 3 -2
+i:ashlar_stairs[w,half=top] 1 4 -1
+i:ashlar_stairs[e,half=top] -1 4 -1
+t:guilloche -1..1 5 -1..0
+i:patina_slab -1..1 6 -1..0
+i:star 0 6 0
+&spire 0 7 0
+t:lamp 0 11 0
+i:patina_slab 0 12 0
+lantern -1 7 0;1 7 0

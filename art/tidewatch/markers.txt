@@ -4,3 +4,4 @@ EXIT home 0 83 -17
 NPC herald 2 83 -27
 NPC guard_w -4 83 -17
 NPC guard_e 4 83 -17
+PORTAL kingdom 0 90 -104

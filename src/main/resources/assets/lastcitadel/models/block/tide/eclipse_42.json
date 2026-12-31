@@ -1,0 +1,52 @@
+{
+  "textures": {
+    "particle": "#glass",
+    "glass": "lastcitadel:block/tide/eclipse_42",
+    "rim": "lastcitadel:block/tide/walk1"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "cullface": "north",
+          "neoforge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#rim",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#rim",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#rim",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#rim",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#rim",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

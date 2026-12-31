@@ -1,0 +1,22 @@
+# Clerestory between buttresses, y=98. North faces out.
+i:ashlar -4..4 0..7 0
+t:guilloche -4..4 0 0
+t:salt -3..3 1..5 0
+i:leaded -2..2 1..4 0
+i:lens -2 1..4 0;0 1..5 0;2 1..4 0
+&nocturne -1 1 0;1 1 0
+i:ashlar_stairs[s,half=top] -3..3 0 -1
+t:seam -3..3 1 -1
+i:ashlar_stairs[s] -3..3 2 -1
+t:arc -3 4 0;3 4 0
+&lancet_arch -1 2 -1
+i:patina_stairs[s,half=top] -3..3 6 -1
+i:patina -3..3 7 -1
+# Warm reveal over the blue glass, and bronze shelf on the nave side.
+i:ashlar_stairs[n,half=top] -3..3 -1 1
+t:seam -3..3 0 1
+i:ashlar_slab -3..3 1 1
+&vesper_arch 2 1 1 S
+t:arc 0 6 0
+t:guilloche -4..4 7 0
+&sun_cresset 0 0 2 S

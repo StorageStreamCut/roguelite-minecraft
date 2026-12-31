@@ -1,0 +1,7 @@
+# Tall openwork candle in the ambulatory.
+t:arc 0 0 0
+i:kiln 0 1 0
+&spire 0 2 0
+t:lamp 0 6 0
+i:patina_slab 0 7 0
+lightning_rod 0 8 0

@@ -1,0 +1,19 @@
+# Storm-side lancets and cabinets beneath. Inside at +z.
+i:ashlar -4..4 0..9 0
+t:arc -4..4 1 0
+i:kiln -3..3 2 0
+i:leaded -2..2 3..6 0
+i:lens -1 3..6 0;1 3..6 0
+&sunrose -1 4 0
+&vesper_arch -2 3 -1
+i:ashlar_stairs[s,half=top] -3..3 1 -1
+t:guilloche -3..3 2 -1
+t:salt -4..4 9 0
+i:ashlar_stairs[n,half=top] -2..2 1 1
+i:cupboard -2..2 0 1
+i:carving 0 0 1
+%on_table/candle_dish -1 2 1 S
+i:patina_slab -2 2 1;2 2 1
+&banner_dusk -3 4 1 S;3 4 1 S
+&moon_cresset -3 4 -1;3 4 -1
+@triforium 0 10 0

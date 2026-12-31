@@ -1,0 +1,36 @@
+# Anchor y=88. The foyer is a small bell-ringers' stair with a gear cupboard.
+i:ashlar -3..3 0..15 -3..3
+air -2..2 0..6 -2..2;-2..2 8..14 -2..2
+i:boards -2..2 7 -2..2
+i:boards -3..3 16 -3..3;-2..2 16 -4..4;-4..4 16 -2..2
+t:walk -3..3 17 -3..3;-2..2 17 -4..4;-4..4 17 -2..2
+@bell_facet 0 0 0;0 0 0 S;0 0 0 E;0 0 0 W
+@bell_corner 0 0 0;0 0 0 E;0 0 0 S;0 0 0 W
+# Service decks, brass weight, chain and horizontal clapper beam.
+i:kiln 0 17 0
+i:beam[axis=z] 0 24 -3..3
+i:beam[axis=x] -3..3 24 0
+i:strap 0 24 0
+chain 0 23 0
+i:star 0 22 0
+waxed_cut_copper -1..1 20..21 0;0 20..21 -1..1
+i:embers 0 20 0
+t:guilloche -1..1 19 -1..1
+lightning_rod[facing=down] 0 18 0
+# Interior maintenance access, with tall ladder and open hatch to the bell.
+air 0 0..17 2
+ladder[n] 0 0..15 2
+i:beam 0 16..18 3
+ladder[n] 0 16..17 2
+i:cupboard 2 0..1 -2..0;-2 8..10 -2..0
+i:cask -2 0..1 -1;-2 0 -2
+i:embers 1 4 -2;-2 12 0
+%wall_lantern -1 3 -2 S;1 11 -2 S
+# Eaves. The bell roof is rounded at the corners.
+i:slate -3..3 25 -4..4;-4..4 25 -3..3;-2..2 25 -5..5;-5..5 25 -2..2
+i:patina_stairs[s] -3..3 25 -5
+i:patina_stairs[n] -3..3 25 5
+i:patina_stairs[e] -5 25 -3..3
+i:patina_stairs[w] 5 25 -3..3
+i:patina -4 25 -4;-4 25 4;4 25 -4;4 25 4
+@needle 0 26 0

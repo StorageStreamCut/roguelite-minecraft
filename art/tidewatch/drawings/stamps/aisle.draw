@@ -1,0 +1,12 @@
+# Lower lateral arch into the side chapel.
+t:salt -4..4 0..9 0
+air -3..3 0..5 0;-2..2 6 0;-1..1 7 0
+t:arc -4 1..2 0;4 1..2 0
+i:ashlar_stairs[w,half=top] -3 5 0;-2 6 0;-1 7 0
+i:ashlar_stairs[e,half=top] 3 5 0;2 6 0;1 7 0
+t:guilloche -4 5 0;4 5 0
+i:kiln -3 6 0;3 6 0;-2 7 0;2 7 0;-1..1 8 0
+i:star 0 8 0
+t:seam -4..4 9 0
+&moon_cresset -3 6 1 S;3 6 1 S
+@triforium 0 10 0

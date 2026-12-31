@@ -1,0 +1,53 @@
+# A transept, outward normal -Z. The two flanks look into the outer precinct.
+i:ashlar -8..8 0..9 -9;-8 0..9 -8..-1;8 0..9 -8..-1
+t:guilloche -8..8 1 -9;-8 1 -8..-1;8 1 -8..-1
+t:arc -8..8 8 -9;-8 8 -8..-1;8 8 -8..-1
+i:lens -8 3..6 -6..-3;8 3..6 -6..-3
+&sunrose -8 3 -3 W;8 3 -5 E
+&vesper_arch -9 2 -2 W;9 2 -6 E
+&vesper_arch -7 2 -6 E;7 2 -2 W
+&moon_cresset -9 4 -7 W;9 4 -7 E
+i:leaded -6..-4 3..6 -9;4..6 3..6 -9
+&nocturne -5 3 -9;5 3 -9
+&vesper_arch -7 2 -10;3 2 -10
+i:patina_stairs[s,half=top] -8..8 8 -10
+t:seam -8..8 9 -10
+@flyer -8 0 -7 W;8 0 -7 E
+i:ashlar -8 0..8 -10;8 0..8 -10
+t:arc -8 1 -10;8 1 -10
+t:guilloche -8 6 -10;8 6 -10
+&banner_dusk -8 3 -11;8 3 -11
+&pier -3 0 -10;3 0 -10
+&spire -3 5 -10;3 5 -10
+t:lamp -3 9 -10;3 9 -10
+i:star 0 7 -9
+&sunrose -1 3 -9
+&vesper_arch -2 2 -10
+# Square of blue tile and a low brass rail before the dormant grille.
+i:kiln -7..7 -1 -8..-1
+t:walk -6..6 -1 -7..-1
+t:seam -6  -1 -7..-1;6 -1 -7..-1;-6..6 -1 -2
+i:star -6 -1 -2;6 -1 -2;0 -1 -2
+t:lamp -5 -1 -5;5 -1 -5;-3 -1 -2;3 -1 -2
+@quiet_door 0 0 -8 S
+@fern -6 0 -7;6 0 -7
+@bench -6 0 -4 E;6 0 -4 W
+# Roof framing, alternating rafters, lamps and dropped ridge.
+i:beam[axis=z] -6 8 -8..-1;-3 8 -8..-1;0 8 -8..-1;3 8 -8..-1;6 8 -8..-1
+i:strap -6 8 -4;-3 8 -4;0 8 -4;3 8 -4;6 8 -4
+i:boards -7..7 9 -8..-1
+i:carving -6..6 9 -4
+chain -3 6..7 -4;3 6..7 -4
+%cross_chandelier -3 5 -4;3 5 -4
+i:slate -8..8 10 -9..-1
+i:patina_stairs[s] -9..9 10 -10
+i:slate_stairs[s] -8..8 11 -9;-8..8 12 -7;-8..8 13 -5;-8..8 14 -3
+i:slate -8..8 11 -8..-1;-8..8 12 -6..-1;-8..8 13 -4..-1;-8..8 14 -2..-1
+i:patina -9 10 -9..-1;9 10 -9..-1
+i:patina -9 11 -8..-1;9 11 -8..-1;-9 12 -6..-1;9 12 -6..-1
+i:patina -9 13 -4..-1;9 13 -4..-1;-9 14 -2..-1;9 14 -2..-1
+@lucarne 0 11 -9
+t:lamp -8 10 -10;8 10 -10
+&spire -8 11 -10;8 11 -10
+i:star -8 15 -10;8 15 -10
+lightning_rod -8 16 -10;8 16 -10

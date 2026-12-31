@@ -1,0 +1,70 @@
+# Four bays along each side, with a north ambulatory behind the main gate.
+i:ashlar -10..-9 88..105 -79..-77;9..10 88..105 -79..-77
+@choir_side -10 88 -83 W;-10 88 -107 W;10 88 -83 E;10 88 -107 E
+@aisle -10 88 -91 W;-10 88 -99 W;10 88 -91 E;10 88 -99 E
+@flyer -10 88 -81 W;-10 88 -108 W;10 88 -81 E;10 88 -108 E
+i:ashlar -10..10 88..105 -112
+t:guilloche -10..10 98 -112;-10..10 104 -112
+@triforium -5 98 -112;5 98 -112
+i:kiln -9..9 89 -112
+t:arc -9..9 94 -112
+&vesper_arcade -1 88 -111 S;9 88 -111 S
+&sunrose -7 90 -112;5 90 -112
+@flyer -9 88 -112;9 88 -112
+@gable 0 106 -112
+# Roof pitches over the high hall.
+i:slate -11..-9 105 -112..-75;9..11 105 -112..-75
+i:slate_stairs[e] -11 106 -112..-75
+i:slate_stairs[w] 11 106 -112..-75
+i:slate -10 106 -112..-75;10 106 -112..-75
+i:slate_stairs[e] -10 107 -112..-75
+i:slate_stairs[w] 10 107 -112..-75
+i:slate -9 106..109 -112..-75;9 106..109 -112..-75
+i:slate -8 109..111 -112..-75;8 109..111 -112..-75
+i:slate -7 111..113 -112..-75;7 111..113 -112..-75
+i:slate -6 113..114 -112..-75;6 113..114 -112..-75
+i:slate -5 114..116 -112..-75;5 114..116 -112..-75
+i:slate -4 116..117 -112..-75;4 116..117 -112..-75
+i:slate -3 117..118 -112..-75;3 117..118 -112..-75
+i:slate -2 118..120 -112..-75;2 118..120 -112..-75
+i:slate -1 120..121 -112..-75;1 120..121 -112..-75
+i:patina 0 121..122 -112..-75
+i:patina_slab 0 123 -112..-75
+@roof_band 0 88 -79;0 88 -87;0 88 -95;0 88 -103;0 88 -111
+@lucarne -9 108 -83 W;9 108 -83 E;-9 108 -107 W;9 108 -107 E
+# Two long raised reveals for the vaulted ceiling. Light is contained by a second layer.
+i:slate -8 105..109 -111..-76;8 105..109 -111..-76
+i:slate -7 107..110 -111..-76;7 107..110 -111..-76
+i:slate -6 109..111 -111..-76;6 109..111 -111..-76
+i:slate -5 110..112 -111..-76;5 110..112 -111..-76
+i:slate -4..4 111..112 -111..-76
+i:kiln -4 111 -111..-76;4 111 -111..-76
+@lierne 0 88 -83;0 88 -91;0 88 -99;0 88 -107
+@coffer 0 111 -83;0 111 -91;0 111 -99;0 111 -107
+@vault 0 88 -79;0 88 -87;0 88 -95;0 88 -103
+# North lunette behind the portal. This rib has no suspended lamp over the frame.
+@nave_pier -8 88 -110 E;8 88 -110 W
+i:kiln -8..8 105 -110
+t:guilloche -6..6 106 -110
+i:ashlar_stairs[half=top,w] -7 104 -110;-6 105 -110
+i:ashlar_stairs[half=top,e] 7 104 -110;6 105 -110
+i:star 0 105 -110
+# Walking floor paved in braided teal and amber stripes, wide throughout.
+i:flagstone -7..7 87 -111..-78
+t:walk -6..6 87 -111..-78
+i:kiln -3..3 87 -105..-78
+t:seam -3 87 -105..-78;3 87 -105..-78
+i:hearthrug -1..1 87 -105..-78
+i:selvedge -2 87 -105..-78;2 87 -105..-78
+t:lamp -3 87 -79;3 87 -79;-3 87 -87;3 87 -87;-3 87 -95;3 87 -95;-3 87 -103;3 87 -103
+t:seam -9..9 87 -97;-9..9 87 -93
+t:road -10..10 87 -96..-94
+t:guilloche -8..8 87 -95
+i:star -6 87 -95;6 87 -95;0 87 -95;0 87 -82;0 87 -89;0 87 -101
+t:lamp -7 87 -83;7 87 -83;-7 87 -91;7 87 -91;-7 87 -99;7 87 -99;-7 87 -107;7 87 -107
+i:kiln -1 87 -94;-1 87 -96;1 87 -94;1 87 -96
+i:star 0 87 -93;0 87 -97
+# Additional lighting in the aisles.
+@reflect -6 88 -80;6 88 -80
+@bench -6 88 -84 E;6 88 -84 W
+@bench -6 88 -88 E;6 88 -88 W
