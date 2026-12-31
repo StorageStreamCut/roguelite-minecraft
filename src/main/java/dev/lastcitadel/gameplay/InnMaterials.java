@@ -2,6 +2,8 @@ package dev.lastcitadel.gameplay;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.GlazedTerracottaBlock;
+import net.minecraft.world.level.block.IronBarsBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
@@ -26,6 +28,7 @@ final class InnMaterials {
         masonry("slate", MapColor.COLOR_BLUE);
         masonry("patina", MapColor.COLOR_CYAN);
         cube("flagstone", stone(MapColor.COLOR_LIGHT_GRAY));
+        cube("tidemark", stone(MapColor.COLOR_CYAN));
         cube("clinker", stone(MapColor.TERRACOTTA_RED));
         cube("limewash", stone(MapColor.SAND));
         cube("brace", wood());
@@ -45,6 +48,16 @@ final class InnMaterials {
         cube("star", stone(MapColor.GOLD).sound(SoundType.COPPER));
         cube("hearthrug", Properties.of().mapColor(MapColor.COLOR_RED).sound(SoundType.WOOL).strength(1F));
         cube("selvedge", Properties.of().mapColor(MapColor.COLOR_RED).sound(SoundType.WOOL).strength(1F));
+        // Full blocks with rotatable upper faces keep the weave flush with the surrounding boards.
+        for (char part = 'a'; part <= 'g'; part++) {
+            ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("inn_compass_" + part,
+                    GlazedTerracottaBlock::new, Properties.ofFullCopy(Blocks.RED_WOOL).noLootTable()));
+        }
+        for (int tile = 1; tile <= 10; tile++) {
+            cube("homeward_" + tile, stone(MapColor.COLOR_BLUE).sound(SoundType.DECORATED_POT));
+        }
+        ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("inn_fret", IronBarsBlock::new,
+                Properties.ofFullCopy(Blocks.IRON_BARS).sound(SoundType.COPPER).noLootTable()));
         ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("inn_beam", RotatedPillarBlock::new, wood().noLootTable()));
         BLOCKS.register(bus);
         ITEMS.register(bus);

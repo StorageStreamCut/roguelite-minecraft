@@ -1,7 +1,65 @@
 {
-  "parent": "minecraft:block/cube_column",
+  "parent": "minecraft:block/block",
   "textures": {
-    "side": "lastcitadel:block/inn/lens",
-    "end": "lastcitadel:block/inn/boards2"
-  }
+    "particle": "lastcitadel:block/inn/lens",
+    "surface": "lastcitadel:block/inn/lens",
+    "trim": "lastcitadel:block/inn/boards2"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#surface",
+          "cullface": "north",
+          "neoforge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#surface",
+          "cullface": "east",
+          "neoforge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#surface",
+          "cullface": "south",
+          "neoforge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#surface",
+          "cullface": "west",
+          "neoforge_data": {
+            "block_light": 14,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#trim",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#trim",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
 }

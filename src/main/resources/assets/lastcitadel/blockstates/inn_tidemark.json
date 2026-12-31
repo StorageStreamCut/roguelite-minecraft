@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/inn/tidemark0"
+      },
+      {
+        "model": "lastcitadel:block/inn/tidemark1"
+      },
+      {
+        "model": "lastcitadel:block/inn/tidemark2"
+      }
+    ]
+  }
+}

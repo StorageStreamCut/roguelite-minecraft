@@ -3,6 +3,8 @@
 import { deflateSync, crc32 } from 'node:zlib'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import { compass, pieces } from './compass.mjs'
+import { homeward } from './homeward.mjs'
 
 export const assets = fileURLToPath(new URL('../../src/main/resources/assets/lastcitadel/', import.meta.url))
 const palette = {
@@ -131,6 +133,17 @@ function bond(seed, stone, joint, courses, offset, bevel, speckle) {
 for (const i of [0,1,2]) {
   bond(22+i,[0x66687a,0x707181,0x666573][i],0x38333e,[0,10,22],[0,9,0],16,1.15)
   keep('ashlar'+i)
+  // Salt bleaches the line above the flood mark. Dark kelp collects in the lower joints.
+  bond(22+i,[0x47535d,0x444e5c,0x49565d][i],0x212835,[0,10,22],[0,9,0],14,1.25)
+  for(let x=0;x<N;x++)for(let y=0;y<N;y++){
+    const height=11+4*Math.sin(x*Math.PI/8+i)+5*noise(x>>1,3,i)
+    const d=y-height+field(x,y,i+21)*.51
+    const tint=field(x,y,11)+noise(x>>1,y>>2,i)*7
+    const seam=(buf[x+32*y]&255)-82
+    if(d>0) pixel(x,y,shadeBy(d<2?0x86907e:d<5?0x506651:d<10?0x33483e:0x253642,
+        tint+seam*.85-(d>14?5:0)))
+  }
+  keep('tidemark'+i)
   bond(9+i,[0x787585,0x777481,0x7a7582][i],0x433f4b,[0,16], [0,8],17,1.37)
   keep('flagstone'+i)
   bond(54+i,[0x994735,0x934831,0xa1523b][i],0x523238,[0,8,16,24],[0,7,0,9],17,1)
@@ -377,6 +390,38 @@ for(const [name,colors] of [
   keep(name)
 }
 
+const harbour=homeward(shadeBy,noise)
+for(let i=0;i<10;i++) {
+  start((x,y)=>harbour(x+32*(i%5),y+32*Math.floor(i/5)))
+  keep('homeward_'+(i+1))
+}
+for(const [part,[u,v]] of Object.entries(pieces)){
+  start((x,y)=>compass(x+32*u,y+32*v,shadeBy,noise))
+  keep('compass_'+part)
+}
+
+// Forged fireplace screen. Open spaces are real cutouts through which the campfires are visible.
+start(clear)
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+  const u=Math.min(x,31-x), edge=0x211c28
+  let c=clear
+  const v=Math.abs(u-7.5), w=Math.abs(y-21)
+  if(y>=28)c=y===28?0xba6b36:y===29?0x633522:edge
+  if(y===26||y===27)c=y===26?0x71412d:edge
+  if(v+w<=5&&v+w>=3)c=v+w>4?edge:0xb65f2a
+  if(v+w<1.6)c=gold
+  if(v<1&&y>=16&&y<=26&&w>4)c=edge
+  if(y>=13&&y<16)c=y===13?0x9b5430:edge
+  if(u>=14&&y>=6)c=[edge,0x8c4a28,0x452a24,edge][x-14]
+  if(Math.abs(x-15.5)+Math.abs(y-6)<4)c=0x34232a
+  if(Math.abs(x-15.5)+Math.abs(y-6)<2)c=amberTint(x)
+  if(u>=13&&(y===9||y===12||y===24||y===28))c=u===14?glint:bronze
+  if(u<1&&y>=13)c=edge
+  if(c!==clear)pixel(x,y,shadeBy(c,noise(x,y,17)*9))
+}
+function amberTint(x) { return x===15?glint:copper }
+keep('fret')
+
 // Tiny lossless RGB(A) writer, also used to inspect the material swatches at integer zoom.
 function uint(i) { const a=Buffer.alloc(4); a.writeUInt32BE(i); return a }
 function chunk(s,data) {
@@ -401,7 +446,21 @@ export function png(width,height,at,alpha=false) {
 export function publish() {
   const base=assets+'textures/block/inn/'
   mkdirSync(base,{recursive:true})
-  for(const [name,tex] of tiles) writeFileSync(base+name+'.png',png(N,N,(x,y)=>tex[x+y*N],tex.includes(clear)))
+  for(const [name,tex] of tiles) {
+    if(name!=='embers'){
+      writeFileSync(base+name+'.png',png(N,N,(x,y)=>tex[x+y*N],tex.includes(clear)))
+      continue
+    }
+    // Let the flame move behind the copper. The light level in the world stays constant.
+    const pulse=[0,7,14,2,-16,-7,4,0,-12,-23,-10,0]
+    writeFileSync(base+name+'.png',png(N,N*pulse.length,(x,y)=>{
+      const original=tex[x+(y%N)*N], brightness=pulse[Math.floor(y/N)]
+      if((original>>16)<225)return original
+      return shadeBy(original,brightness*(.72+(y%N)/42))
+    }))
+    const animation={frametime:4,interpolate:true}
+    writeFileSync(base+name+'.png.mcmeta',JSON.stringify({animation},null,2)+'\n')
+  }
   if(process.argv[2]) {
     const all=[...tiles.values()]
     const s=6*(N+1)
