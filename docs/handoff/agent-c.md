@@ -137,21 +137,44 @@ Context Mode · JDK 21 · NeoForge 21.1.269. Прошли `assemble`, обнов
 
 ## C-R04
 
-**WAITING_FOR_APPROVAL** · 31.12.2026 · «Четыре клятвы» · повторный показ Следопыта и Жреца.
+**WAITING_FOR_APPROVAL** · 31.12.2026 · «Четыре клятвы» · Следопыт и Жрец
 
-Первый комплект `b2cd263` отклонён. Художественное направление Воина и Мага из `4d59858` одобрено. Воин и Маг из `93b8a5c` **APPROVED**. Их исходники, игровые файлы и карточки оставлены без изменений. На одобрении только Следопыт и Жрец.
+Ветка `feature/remaster-3d-props` · [Коммит моделей, экспортов и кадров `6dbf73e0159914faa17e84fd1bcb258757d9dd85`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/6dbf73e0159914faa17e84fd1bcb258757d9dd85) · [ТЗ R1.2, R-ART](https://github.com/StorageStreamCut/roguelite-minecraft/blob/c66a819592cdbc4f650ba5e33ca8c4678c6aa7b0/docs/spec/TZ_03_Remaster_After_Playtest.md#r-art-модели-текстуры-анимации-эффекты)
 
-[Охотник и инквизитор: оба ракурса](classes/hunt.png) · [Четвёрка](classes/turnaround.png) · [Кадр из Minecraft](classes/minecraft.png) · [Силуэты](classes/silhouettes.png) · [Полоса V3](classes/v3.png) · [Исходники, крепления и сборка](../../art/classes/README.md)
+Первый комплект `b2cd263` отклонён. Направление Воина и Мага из `4d59858` одобрено, их модели из `93b8a5c` **APPROVED**. Исходники, текстуры, игровые файлы и карточки обоих сохранены без изменений. После замечаний к паре из `8fc2a6d` восстановлены локальные правки в 19 файлах. У Жреца устранено мерцание на стыке обуви и подола, отделка подогнана к ткани и переплёту.
 
-| Порядок A | ID в lastcitadel | Экспорт B | Изменения |
-|---|---|---|---|
-| Воин | `warrior` | `sword_shield`, `shield` | Широкий сколотый клинок в рост героя, приглушённая фактура стали, подвес с двумя ремнями |
-| Следопыт | `ranger` | `short_bow`, `dagger` | Охотник на проклятых: рваный плащ, трофей на плече, наруч, колчан с серебряными насечками, составной лук и кривой кинжал |
-| Маг | `mage` | `staff` | Уточнены глаза, складки лица, пряди бороды. Силуэт и одежда сохранены |
-| Жрец | `priest` | `wand`, декоративный `breviary` | Боевой инквизитор: закрытая маска, высокий воротник, цепи, печати, реликварий и жезл с навершием в форме колокола |
+### Показ владельцу
 
-**A:** от `assets/lastcitadel/` взять `textures/gui/classes/<id>.png`, RGBA 720×800. Нижняя четверть свободна. Полоса вне JAR, без надписей и рамок.
+![Следопыт и Жрец в Minecraft 1.21.1](classes/duo.png)
 
-**B:** `figures/classes/<id>.json` и `textures/entity/classes/<id>.png` (512×512). `root` у подошв, +Y вверх, фасад −Z. Позы `neutral`, `presentation`, точки `grip_r`, `grip_l`, `back`, `belt`. У Воина `mounts.stowed` меняет родителя меча на `sword_mount` без копии оружия. Масштаб 16 единиц на блок. Габариты оружия не меняют хитбоксы.
+[Пара сзади](classes/reverse.png) · [Четыре класса спереди](classes/minecraft.png) · [Четыре класса сзади](classes/minecraft-rear.png) · [Студийные виды пары](classes/hunt.png) · [Общий лист](classes/turnaround.png) · [Силуэты](classes/silhouettes.png) · [Полоса для A](classes/v3.png)
 
-Кадр снят в отдельном мире Minecraft 1.21.1, NeoForge 21.1.269. Статический показ из JSON и PNG через dev-клиент, не замена модели игрока. Боевые параметры, игровой код и анимации не менялись. Жрец сохраняет свой класс и способности. До одобрения обоих персонажей работу не продолжать.
+На согласовании только две модели.
+
+- **Следопыт** — посадка капюшона с прошитой каймой, переход от короткого плаща и кожаного верха к широким штанам со складками, высокие сапоги с отворотами, пряжками и отдельной подошвой. Сохранены колчан, короткий лук и кинжал.
+- **Жрец** — светлое облачение с бордовыми вставками, закрытый серебряный шлем с позолотой, раскрытая книга с печатями над ладонью вместо посоха. Сзади видны переплёт и отделка плаща.
+
+### Материалы для A и B
+
+[Исходники Blockbench и Blender](../../art/classes/) · [Описание формата и повторная съёмка](../../art/classes/README.md) · [Инструменты экспорта и показа](../../tools/classes/)
+
+| Порядок A | ID | Карточка A | Геометрия и атлас B | Узлы снаряжения |
+|---|---|---|---|---|
+| Воин | `warrior` | [PNG](../../src/main/resources/assets/lastcitadel/textures/gui/classes/warrior.png) | [JSON](../../src/main/resources/assets/lastcitadel/figures/classes/warrior.json) · [PNG](../../src/main/resources/assets/lastcitadel/textures/entity/classes/warrior.png) | `sword_shield`, `shield` |
+| Следопыт | `ranger` | [PNG](../../src/main/resources/assets/lastcitadel/textures/gui/classes/ranger.png) | [JSON](../../src/main/resources/assets/lastcitadel/figures/classes/ranger.json) · [PNG](../../src/main/resources/assets/lastcitadel/textures/entity/classes/ranger.png) | `short_bow`, `dagger`, `quiver` |
+| Маг | `mage` | [PNG](../../src/main/resources/assets/lastcitadel/textures/gui/classes/mage.png) | [JSON](../../src/main/resources/assets/lastcitadel/figures/classes/mage.json) · [PNG](../../src/main/resources/assets/lastcitadel/textures/entity/classes/mage.png) | `staff` |
+| Жрец | `priest` | [PNG](../../src/main/resources/assets/lastcitadel/textures/gui/classes/priest.png) | [JSON](../../src/main/resources/assets/lastcitadel/figures/classes/priest.json) · [PNG](../../src/main/resources/assets/lastcitadel/textures/entity/classes/priest.png) | `book_float`, `book_spine` |
+
+**A** получает карточки 720×800 RGBA. Нижние 200 строк прозрачны. Общая полоса без рамок и надписей хранится вне JAR.
+
+**B** получает JSON и атласы 512×512 в пространстве имён `lastcitadel`. Одна единица равна 1/16 блока. Начало `root` у подошв, +Y вверх, фасад −Z. Позы `neutral` и `presentation`, точки крепления `grip_r`, `grip_l`, `back`, `belt`. Походный вариант Воина `mounts.stowed` переносит меч на `sword_mount`.
+
+У Жреца узел `book_float` закреплён на `torso` независимо от кисти. Обложки `cover_l`, `cover_r` и страницы `leaf_l`, `leaf_r` привязаны к корешку `book_spine`. Для перелистывания предусмотрена локальная ось Y. Боевой ID `wand`, способности и хитбоксы сохранены.
+
+### Минимальная проверка
+
+Локальный Context Mode 2.2.23, JDK 21, Minecraft 1.21.1, NeoForge 21.1.269. Прошли `runClient` с `-Pprobe=oaths` и `-Pfixture=false`, затем `jar` и `git diff --check`. В отдельном мире сняты четыре кадра из игровых JSON и PNG. В JAR сверены все 12 ресурсов классов, код стенда в него не входит. У пары проверены встроенные атласы Blockbench и прозрачный низ карточек.
+
+Показ статический. Книга расположена над ладонью. Анимации, замена модели игрока и подключение к экрану выбора класса в этот пункт не входят. После интеграции QA стоит проверить масштаб на экране выбора и положение книги при движении. Полный QA не проводился.
+
+**Ждать явного одобрения обоих персонажей. К следующему пункту не переходить.**
