@@ -31,7 +31,7 @@ def padded(image, p):
     return out
 
 
-def pack(keys):
+def pack(keys, painter=paint, *, alpha=False):
     pad = 4
     for side in (128, 256, 512, 1024):
         x = y = row = 0
@@ -47,9 +47,9 @@ def pack(keys):
             x += w+pad*2
             row = max(row, h+pad*2)
         else:
-            image = Image.new("RGB", (side, side), "#38252a")
+            image = Image.new("RGBA" if alpha else "RGB", (side, side), "#38252a")
             for key, (x, y, _, _) in rect.items():
-                image.paste(padded(paint(*key), pad), (x-pad, y-pad))
+                image.paste(padded(painter(*key), pad), (x-pad, y-pad))
             png = BytesIO()
             image.save(png, "PNG", optimize=True)
             return side, rect, b64encode(png.getvalue()).decode()
@@ -119,8 +119,8 @@ class Prop:
     def pin(self, x, y, z, mat="gold", size=.52, **kwargs):
         self.centered("Rivet", (x,y,z), (size,size,size), mat, **kwargs)
 
-    def bbmodel(self):
-        side, rects, data = pack(self.islands)
+    def bbmodel(self, painter=paint, *, alpha=False):
+        side, rects, data = pack(self.islands, painter, alpha=alpha)
         tex = dict(name=self.key + ".png", id="0", uuid=uid(self.key+"/texture"), mode="bitmap",
                    width=side, height=side, uv_width=side, uv_height=side,
                    source="data:image/png;base64,"+data)

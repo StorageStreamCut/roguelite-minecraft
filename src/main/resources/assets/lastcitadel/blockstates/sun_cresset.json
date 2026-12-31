@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lastcitadel:block/architecture/sun_cresset",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "lastcitadel:block/architecture/sun_cresset",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lastcitadel:block/architecture/sun_cresset",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lastcitadel:block/architecture/sun_cresset",
+      "y": 270
+    }
+  }
+}

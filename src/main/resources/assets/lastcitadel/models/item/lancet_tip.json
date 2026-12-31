@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/architecture/lancet_tip",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        221,
+        0
+      ],
+      "translation": [
+        0,
+        1.69149,
+        0
+      ],
+      "scale": [
+        0.6558,
+        0.6558,
+        0.6558
+      ]
+    }
+  }
+}

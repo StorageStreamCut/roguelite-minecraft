@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/architecture/pier_shaft",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        221,
+        0
+      ],
+      "translation": [
+        0.00081,
+        -2e-05,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    }
+  }
+}

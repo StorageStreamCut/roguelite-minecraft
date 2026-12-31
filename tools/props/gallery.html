@@ -92,9 +92,10 @@ code,.number{font:14px ui-monospace,Consolas,"Noto Sans Mono",monospace;color:va
 <div id="facts"></div></div></section>
 </main>
 <script>
-const data=__MODELS__;
+const bundle=__MODELS__, data=bundle.models||bundle;
 const $=id=>document.getElementById(id);
-const groups={0:'Мебель',4:'Бар и сервировка',9:'Свет',13:'Вывески и оружейные стойки'};
+const groups=bundle.groups||{0:'Мебель',4:'Бар и сервировка',9:'Свет',13:'Вывески и оружейные стойки'};
+const copyLabel=bundle.copyLabel||'Скопировать /give';
 const mount={table:'На пол',floor:'На пол',wall:'На стену',surface:'На поверхность',ceiling:'К потолку'};
 const faceOrder={north:['110','100','000','010'],south:['011','001','101','111'],
   west:['010','000','001','011'],east:['111','101','100','110'],up:['010','011','111','110'],down:['001','000','100','101']};
@@ -126,6 +127,7 @@ function makeFaces(item){
   return faces;
 }
 function initial(item){
+  if(item.angle)return item.angle;
   if(item.id.endsWith('_sign'))return [68,14];
   if(item.id.endsWith('_rack'))return [22,14];
   if(item.id.endsWith('supper_setting'))return [25,49];
@@ -199,9 +201,9 @@ function select(i){
   $('count').textContent='Модель '+String(index+1).padStart(2,'0')+' / '+data.length;
   $('title').textContent=item.name;
   $('id').textContent=item.id;
-  $('copy').textContent='Скопировать /give';
+  $('copy').textContent=copyLabel;
   $('facts').replaceChildren();
-  for(const [label,value] of [['Опора',mount[item.mount]],['Ячейки','1 × '+item.cells_y+' × 1'],
+  for(const [label,value] of item.facts||[['Опора',mount[item.mount]],['Ячейки','1 × '+item.cells_y+' × 1'],
         ['Свет',item.light+' / 15'],['Текстура',item.texture_px+' px'],['Грани',item.quads]]){
     const row=document.createElement('span'), small=document.createElement('small');
     small.textContent=label; row.append(small,value); $('facts').appendChild(row);
@@ -227,15 +229,15 @@ data.forEach((item,i)=>{
   image.src=item.atlas;
 });
 $('copy').onclick=async()=>{
-  const text='/give @s '+data[index].id;
+  const text=data[index].command||'/give @s '+data[index].id;
   let copied=false;
   try {await navigator.clipboard.writeText(text); copied=true;} catch {
     const input=document.createElement('textarea');input.value=text;document.body.appendChild(input);
     input.select();copied=document.execCommand('copy');input.remove();
   }
-  if(!copied){window.prompt('Команда выдачи',text);return;}
+  if(!copied){window.prompt(copyLabel,text);return;}
   $('copy').textContent='Скопировано';
-  clearTimeout(copyTimeout);copyTimeout=setTimeout(()=>$('copy').textContent='Скопировать /give',1500);
+  clearTimeout(copyTimeout);copyTimeout=setTimeout(()=>$('copy').textContent=copyLabel,1500);
 };
 $('prev').onclick=()=>select(index-1);$('next').onclick=()=>select(index+1);
 $('reset').onclick=reset;$('zoom').oninput=refresh;

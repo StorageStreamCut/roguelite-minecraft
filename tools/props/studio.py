@@ -19,8 +19,8 @@ ORDER = {
 }
 
 
-def geometry(key):
-    data = json.loads((ASSETS/"models/block/props"/(key+".json")).read_text())
+def geometry(key, folder="props"):
+    data = json.loads((ASSETS/"models/block"/folder/(key+".json")).read_text())
     points, quads, uv, slots = [], [], [], []
     for cube in data["elements"]:
         start, end = cube["from"], cube["to"]
@@ -46,7 +46,7 @@ def geometry(key):
     layer = mesh.uv_layers.new()
     for loop, coords in zip(layer.data,uv):
         loop.uv = coords
-    image = bpy.data.images.load(str(ASSETS/"textures/block/props"/(key+".png")))
+    image = bpy.data.images.load(str(ASSETS/"textures/block"/folder/(key+".png")))
     for lit in range(1+max(slots)):
         mat = bpy.data.materials.new(key+("_lit" if lit else ""))
         mat.use_nodes = True
@@ -57,6 +57,10 @@ def geometry(key):
         shader.inputs["Roughness"].default_value = .86
         shader.inputs["Specular IOR Level"].default_value = .10
         links.new(tex.outputs["Color"],shader.inputs["Base Color"])
+        if data.get("render_type") == "minecraft:translucent":
+            links.new(tex.outputs["Alpha"],shader.inputs["Alpha"])
+            links.new(tex.outputs["Color"],shader.inputs["Emission Color"])
+            shader.inputs["Emission Strength"].default_value = .35
         if lit:
             links.new(tex.outputs["Color"],shader.inputs["Emission Color"])
             shader.inputs["Emission Strength"].default_value = 1.68
