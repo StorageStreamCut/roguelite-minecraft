@@ -1,6 +1,8 @@
 package dev.lastcitadel.gameplay;
 
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
@@ -38,6 +40,8 @@ final class InnMaterials {
         cube("kiln", stone(MapColor.COLOR_CYAN).sound(SoundType.DECORATED_POT));
         cube("vine", wood());
         cube("embers", stone(MapColor.COLOR_ORANGE).sound(SoundType.COPPER).lightLevel(state -> 13));
+        leaves("russet", MapColor.TERRACOTTA_ORANGE);
+        leaves("honey", MapColor.COLOR_YELLOW);
         cube("star", stone(MapColor.GOLD).sound(SoundType.COPPER));
         cube("hearthrug", Properties.of().mapColor(MapColor.COLOR_RED).sound(SoundType.WOOL).strength(1F));
         cube("selvedge", Properties.of().mapColor(MapColor.COLOR_RED).sound(SoundType.WOOL).strength(1F));
@@ -56,6 +60,11 @@ final class InnMaterials {
 
     private static void cube(String name, Properties settings) {
         ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("inn_" + name, Block::new, settings.noLootTable()));
+    }
+
+    private static void leaves(String name, MapColor color) {
+        ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("inn_" + name, LeavesBlock::new,
+                Properties.ofFullCopy(Blocks.AZALEA_LEAVES).mapColor(color).noLootTable()));
     }
 
     private static void masonry(String name, MapColor color) {

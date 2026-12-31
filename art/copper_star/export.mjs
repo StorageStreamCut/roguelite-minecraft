@@ -21,6 +21,8 @@ const names = {
   kiln: ['Sea-glaze stove tiles', 'Бирюзовые изразцы'],
   vine: ['Gilt hop frieze', 'Золочёный хмель'],
   embers: ['Pierced copper light', 'Светильник из просечной меди'],
+  russet: ['Copper beech leaves', 'Медная листва бука'],
+  honey: ['Sunlit beech leaves', 'Золотая листва бука'],
   cask: ['Cooper’s panel', 'Панель бондаря'],
   cupboard: ['Cellar shelves', 'Полки погреба'],
   star: ['Copper Star inlay', 'Инкрустация «Медная звезда»'],
@@ -86,6 +88,12 @@ for(const key of Object.keys(names)) {
     model(key,'cube_column',tex)
     model(key+'_side','cube_column_horizontal',tex)
     add(key,{'axis=x':state('beam_side',90,90),'axis=y':state('beam'),'axis=z':state('beam_side',90)})
+  } else if(['russet','honey'].includes(key)) {
+    write('models/block/inn/'+key, {
+      parent:'minecraft:block/cube_all', render_type:'minecraft:cutout_mipped',
+      textures:{all:sprite(key)}
+    })
+    add(key,{'':[0,90,180,270].map(y=>state(key,0,y))})
   } else if(['ashlar','flagstone','boards','clinker','limewash'].includes(key)) {
     const versions=[0,1,2].map(n=>key+n)
     for(const v of versions) model(v,'cube_all',{all:sprite(v)})

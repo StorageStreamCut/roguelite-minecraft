@@ -344,36 +344,70 @@ for (let y=0; y<32; y++) for(let x=0; x<32; x++) {
 for(const y of [7.5,23.5]) windrose(15.5,y,6,gold,glint,crimson,plum,pearl)
 keep('selvedge')
 
-// Tiny lossless RGB writer, also used to inspect the material swatches at integer zoom.
+// Copper beech. The leaf blades wrap across tile seams. Leave air between the twig clusters.
+const clear = 0x1000000
+const sprig = ['..1....','.231.1.','152342.','.25232.','..3341.','...21..','....1..']
+const sprays = [
+  [-2,-1],[5,1],[9,-2],[15,0],[22,-2],[26,1],
+  [2,5],[9,6],[14,5],[20,3],[24,7],[30,5],
+  [-2,11],[4,10],[11,12],[18,10],[21,13],[27,11],
+  [1,17],[7,16],[13,19],[15,15],[23,18],[29,17],
+  [-3,22],[3,23],[9,21],[14,24],[19,20],[25,24],
+  [1,28],[7,27],[11,27],[18,27],[22,25],[30,27]
+]
+for(const [name,colors] of [
+  ['russet',[ink,0x542329,0x853428,0xad4622,0xdf662c,0xf5a239]],
+  ['honey',[ink,0x77391e,0xb05a1d,0xd9901e,0xffb232,0xffdb64]]
+]){
+  start(clear)
+  for(let i=0;i<32;i++){
+    pixel(i,mod(4+Math.floor(i*.68),32),0x4c261c)
+    pixel(i,mod(28-Math.floor(i*.42),32),0x69331b)
+  }
+  for(const [i,[ox,oy]] of sprays.entries()){
+    const turn=(i+(name==='honey'?1:0))%4
+    for(let v=0;v<7;v++)for(let u=0;u<7;u++){
+      const tone=sprig[v][u]
+      if(tone==='.')continue
+      const x=mod(ox+(turn&1?6-u:u),32),y=mod(oy+(turn&2?6-v:v),32)
+      const tint=Math.round(20*noise(ox,oy,5)+18*noise(u,v,i))
+      pixel(x,y,shadeBy(colors[+tone],tint+(i%6===0?-14:0)))
+    }
+  }
+  keep(name)
+}
+
+// Tiny lossless RGB(A) writer, also used to inspect the material swatches at integer zoom.
 function uint(i) { const a=Buffer.alloc(4); a.writeUInt32BE(i); return a }
 function chunk(s,data) {
   const body=Buffer.concat([Buffer.from(s),data])
   return Buffer.concat([uint(data.length),body,uint(crc32(body))])
 }
-export function png(width,height,at) {
-  const data=Buffer.alloc(height*(width*3+1))
+export function png(width,height,at,alpha=false) {
+  const data=Buffer.alloc(height*(width*(alpha ? 4 : 3)+1))
   let p=0
   for(let y=0; y<height; y++){
     data[p++]=0
     for(let x=0; x<width; x++){
       const c=at(x,y)
       data[p++]=c>>16; data[p++]=(c>>8)&255; data[p++]=c&255
+      if(alpha)data[p++]=c===clear ? 0 : 255
     }
   }
   return Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),
-    chunk('IHDR',Buffer.concat([uint(width),uint(height),Buffer.from([8,2,0,0,0])])),
+    chunk('IHDR',Buffer.concat([uint(width),uint(height),Buffer.from([8,alpha?6:2,0,0,0])])),
     chunk('IDAT',deflateSync(data,{level:9})),chunk('IEND',Buffer.alloc(0))])
 }
 export function publish() {
   const base=assets+'textures/block/inn/'
   mkdirSync(base,{recursive:true})
-  for(const [name,tex] of tiles) writeFileSync(base+name+'.png',png(N,N,(x,y)=>tex[x+y*N]))
+  for(const [name,tex] of tiles) writeFileSync(base+name+'.png',png(N,N,(x,y)=>tex[x+y*N],tex.includes(clear)))
   if(process.argv[2]) {
     const all=[...tiles.values()]
     const s=6*(N+1)
     writeFileSync(process.argv[2],png(s*6,s*Math.ceil(all.length/6),(x,y)=>{
       const t=all[(x/s|0)+6*(y/s|0)], u=x%s/6|0,v=y%s/6|0
-      return t&&u<N&&v<N ? t[u+N*v] : 0x1a161e
+      return t&&u<N&&v<N&&t[u+N*v]!==clear ? t[u+N*v] : 0x1a161e
     }))
   }
   console.log(tiles.size+' hand-authored material tiles')
