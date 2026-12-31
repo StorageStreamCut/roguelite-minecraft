@@ -1,4 +1,4 @@
-"""C-R04 / second study. Bind-space box modelling in units of 1/16 block."""
+"""C-R04 / Four Oaths. Bind-space box modelling in units of 1/16 block."""
 
 from oaths import art, geo, tex, sub, json, uuid, base64, random, math, Image, ImageDraw
 
@@ -38,6 +38,54 @@ palette = "101015 24262a 39434c 586575 82909b b5c0c2 352520 654337 925b39 501c22
     brown,
 ) = range(30)
 
+# Heavy fulled wool, from recessed seams to the lit roll of a pleat.
+selvedge, loden, twill, ridge = range(35, 39)
+
+
+def manuscript(design, seed):
+    """Pigment on vellum. Both faces remain readable when a leaf turns."""
+    rng = random.Random(seed)
+    page = Image.new("RGB", (40, 56))
+    pen = ImageDraw.Draw(page)
+    for y in range(56):
+        for x in range(40):
+            wear = max(0, 4 - min(x, 39 - x, y, 55 - y))
+            tone = rng.randrange(-4, 5) - 6 * wear
+            pen.point((x, y), tuple(c + tone for c in (217, 196, 159)))
+    ink, rubric, gilt, light = "#5b3729", "#6f1d22", "#a76d2b", "#f4ce79"
+    pen.rectangle((2, 2, 37, 53), outline=gilt)
+    for x in (4, 35):
+        for y in (4, 51):
+            pen.rectangle((x - 1, y - 1, x + 1, y + 1), fill=rubric)
+            pen.point((x, y), light)
+    if design == "cross":
+        for i in range(16):
+            a = math.pi * i / 8
+            u, v = math.cos(a), math.sin(a)
+            pen.line((round(19 + u * 6), round(17 + v * 6),
+                      round(19 + u * (10 + i % 2 * 2)), round(17 + v * (10 + i % 2 * 2))), gilt)
+        pen.rectangle((17, 7, 21, 28), fill=light)
+        pen.rectangle((11, 13, 27, 17), fill=light)
+        pen.rectangle((18, 7, 20, 28), fill=rubric)
+        pen.rectangle((11, 14, 27, 16), fill=rubric)
+        for x, y in ((19, 7), (19, 28), (11, 15), (27, 15)):
+            pen.rectangle((x - 2, y - 2, x + 2, y + 2), fill=rubric)
+        pen.point((19, 15), light)
+    else:
+        pen.rectangle((6, 6, 17, 19), fill=rubric, outline=gilt)
+        pen.line((8, 16, 11, 9, 12, 9, 15, 16), fill=light, width=2)
+        pen.line((9, 14, 14, 14), fill=light)
+    for y in range(7 if design != "cross" else 34, 50, 4):
+        x = 20 if y < 21 else 6
+        end = 26 if y >= 46 else 34
+        while x < end:
+            length = min(end - x, rng.randint(4, 10))
+            color = rubric if y in (7, 23, 34, 47) else ink
+            pen.rectangle((x, y, x + length - 1, y + 1), fill=color)
+            pen.point((x + length // 2, y - 1), color)
+            x += length + rng.randint(1, 2)
+    return page
+
 
 def texture(parts, rng, hero):
     tones = palette.copy()
@@ -45,10 +93,7 @@ def texture(parts, rng, hero):
         tones[16:19] = ["182f25", "34533c", "788b6e"]
         tones[6:9] = ["2e201d", "553626", "886043"]
         tones[4:6] = ["82918d", "b6bcb0"]
-    if hero == "priest":
-        tones[9:11] = ["531322", "922236"]
-        tones[12:16] = ["141319", "242329", "34333b", "4b464e"]
-        tones[4:6] = ["88919c", "c7c8ca"]
+        tones.extend(["293332", "39433e", "495449", "5a6352"])
     # Separate islands with padded margins. Edge damage and seams follow actual faces.
     atlas = Image.new("RGB", (512, 512))
     pen = ImageDraw.Draw(atlas)
@@ -62,47 +107,54 @@ def texture(parts, rng, hero):
         x += 1
         y += 1
         uv.extend([x, y, x + w, y + h])
-        base = bytes.fromhex(tones[m])
-        phase = rng.random() * 6
-        for i in range(w):
-            for j in range(h):
-                t = rng.gauss(0, 5)
-                rim = min(i, j, w - 1 - i, h - 1 - j) == 0
-                z = i + j * 0.37 + phase
-                if m in (iron, steel, edge, silver):
-                    t = t * 0.26 + 9 * math.sin(z * 0.18) + 3 * math.cos(z * 0.28)
-                    if rim:
+        if isinstance(m, Image.Image):
+            atlas.paste(m, (x, y))
+        else:
+            base = bytes.fromhex(tones[m])
+            phase = rng.random() * 6
+            for i in range(w):
+                for j in range(h):
+                    t = rng.gauss(0, 5)
+                    rim = min(i, j, w - 1 - i, h - 1 - j) == 0
+                    z = i + j * 0.37 + phase
+                    if m in (iron, steel, edge, silver):
+                        t = t * 0.26 + 9 * math.sin(z * 0.18) + 3 * math.cos(z * 0.28)
+                        if rim:
+                            t += (
+                                rng.choice([8, 9, 13, 17, 21])
+                                if i == 0 or j == 0
+                                else rng.choice([-10, -9, -6, 2])
+                            )
+                        if rng.random() < 0.007:
+                            t -= 18
+                    elif m == mail:
+                        t += 21 if (i + 2 * (j // 2)) % 4 == j % 2 else -12
+                    elif m in (leather, hide, tan):
+                        t += (-16 if rim else 0) + rng.gauss(0, 6) + (17 if i == 1 and j % 3 else 0)
+                    elif m in (grain, bark):
+                        t += 12 * math.sin(i * 1.7 + j * 0.2) + rng.gauss(0, 6)
+                    elif m in (selvedge, loden, twill, ridge):
+                        # Fine diagonal weave and long, soft creases. Keep the highlights matte.
+                        t = 0.57 * t + 5 * math.sin(i * 0.95 - j * 0.2 + phase)
+                        t += (4 if (i - j) % 3 == 0 else -2) - 7 * rim
+                    elif m in (quartz, violet, white, amethyst):
+                        t += 22 * math.sin(z * 0.33) + 18 * (i < w * 0.26) + 20 * rim
+                    elif m not in (void, black):
                         t += (
-                            rng.choice([8, 9, 13, 17, 21])
-                            if i == 0 or j == 0
-                            else rng.choice([-10, -9, -6, 2])
+                            4 * ((i + j) % 2)
+                            + 7 * math.sin(i * 0.8 + j * 0.08 + phase)
+                            - 12 * rim
+                            + 3 * math.cos(j * 0.8)
                         )
-                    if rng.random() < 0.007:
-                        t -= 18
-                elif m == mail:
-                    t += 21 if (i + 2 * (j // 2)) % 4 == j % 2 else -12
-                elif m in (leather, hide, tan):
-                    t += (-16 if rim else 0) + rng.gauss(0, 6) + (17 if i == 1 and j % 3 else 0)
-                elif m in (grain, bark):
-                    t += 12 * math.sin(i * 1.7 + j * 0.2) + rng.gauss(0, 6)
-                elif m in (quartz, violet, white, amethyst):
-                    t += 22 * math.sin(z * 0.33) + 18 * (i < w * 0.26) + 20 * rim
-                elif m not in (void, black):
-                    t += (
-                        4 * ((i + j) % 2)
-                        + 7 * math.sin(i * 0.8 + j * 0.08 + phase)
-                        - 12 * rim
-                        + 3 * math.cos(j * 0.8)
-                    )
-                else:
-                    t *= 0.4
-                pen.point((x + i, y + j), tuple(max(2, min(255, round(c + t))) for c in base))
-        if m in (steel, iron, edge, silver) and w >= 5 and h >= 5 and rng.random() < 0.31:
-            for _ in range(w * h // 248 + 1):
-                i = rng.randrange(w - 3)
-                j = rng.randrange(h - 3)
-                pen.line((x + i, y + j + 2, x + i + 2, y + j), fill="#444549")
-                pen.point((x + i + 1, y + j + 2), fill="#acafa8")
+                    else:
+                        t *= 0.4
+                    pen.point((x + i, y + j), tuple(max(2, min(255, round(c + t))) for c in base))
+            if hero != "priest" and m in (steel, iron, edge, silver) and w >= 5 and h >= 5 and rng.random() < 0.31:
+                for _ in range(w * h // 248 + 1):
+                    i = rng.randrange(w - 3)
+                    j = rng.randrange(h - 3)
+                    pen.line((x + i, y + j + 2, x + i + 2, y + j), fill="#444549")
+                    pen.point((x + i + 1, y + j + 2), fill="#acafa8")
         for i in (x - 1, x + w):
             atlas.paste(atlas.crop((x if i < x else i - 1, y, x + 1 if i < x else i, y + h)), (i, y))
         for j in (y - 1, y + h):
@@ -140,7 +192,7 @@ def build(name):
         if parent:
             groups[parent]["children"].append(groups[n])
 
-    def q(x, y, z, a, b, c, m, r=0, rx=0, ry=0):
+    def q(x, y, z, a, b, c, m, r=0, rx=0, ry=0, *, folio=None):
         size = [a, b, c]
         ctr = [x, y, z]
         rot = [rx, ry, r]
@@ -149,7 +201,11 @@ def build(name):
             "north south east west up down".split(), [a, a, c, c, a, a], [b, b, b, b, c, c]
         ):
             uv[side] = []
-            parts.append((max(1, round(w * 2.3)), max(1, round(h * 2.3)), m, uv[side]))
+            if folio and side in ("north", "south"):
+                page = manuscript(folio[0 if side == "north" else 1], n + side)
+                parts.append((*page.size, page, uv[side]))
+            else:
+                parts.append((max(1, round(w * 2.3)), max(1, round(h * 2.3)), m, uv[side]))
         ref = uid(str(len(elements)))
         groups[n]["children"].append(ref)
         nodes[n]["boxes"].append(dict(center=sub(ctr, piv[n]), size=size, rotation=rot, uv=uv))
@@ -682,52 +738,63 @@ def build(name):
             q(0.26 + i, 18.67 + i * 1.17, -3.38, 1.89, 0.29, 0.46, edge, -40)
         q(0, 22.1, 0, 9.52, 2.17, 6.68, deep, 9)
         q(0, 22.76, 0, 8.83, 1.37, 6.94, moss, -4)
-        # Uneven strips flare away from the bow elbow. Only the outer cloth is torn.
-        for i, h in enumerate([10, 13, 12, 16, 15, 17, 14, 16, 11, 14, 8, 10]):
-            u = i - 5.5
-            angle = 3.4 * u - 6
-            cx = u + h * 0.5 * math.sin(math.radians(angle))
-            cy = 22.41 - h * 0.5 * math.cos(math.radians(angle))
-            cz = 3.24 + h * 0.103
-            q(cx, cy, cz, 1.73, h, 0.81, [deep, moss, deep, deep][i % 4], angle, -12)
-            for j in [-1, 1]:
-                length = 1.01 + ((i + j) % 4) * 0.47
-                offset = (h + length) * 0.5 - 0.42
+        # Scalloped half-cape with a moss lining and a double stitched border.
+        for i in range(11):
+            x = i - 5
+            h = 10.92 - 0.147 * x * x + 0.24 * x
+            a = x * 2.85
+            cx = x + h * 0.5 * math.sin(math.radians(a))
+            cy = 22.62 - h * 0.5 * math.cos(math.radians(a))
+            z = 3.26 + h * 0.106
+            q(cx, cy, z, 1.73, h, 0.83, [deep, moss, deep, deep][i % 4], a, -12)
+            for j in [0, 0.53]:
+                v = h * 0.5 - 0.21 - j
                 q(
-                    cx + offset * math.sin(math.radians(angle)) + j * 0.37,
-                    cy - offset * math.cos(math.radians(angle)) + 0.15,
-                    cz + offset * 0.207,
-                    0.78,
-                    length,
-                    0.67,
-                    deep if j < 0 else moss,
-                    angle + j * 5,
+                    cx + v * math.sin(math.radians(a)),
+                    cy - v * math.cos(math.radians(a)) + 0.11,
+                    z + v * 0.213,
+                    1.51,
+                    0.25 if not j else 0.14,
+                    0.92,
+                    sage if not j else tan,
+                    a,
                     -12,
                 )
-        # Three silver fangs on a dark baldric and a pair of stoppered vials.
+        # Embossed oak leaf clasp, not a trophy.
+        q(-2.63, 20.42, -3.52, 2.53, 2.54, 0.51, hide, 31)
+        q(-2.61, 20.38, -3.92, 0.26, 2.42, 0.22, edge, -29)
         for i in range(3):
-            x = -3.39 + i * 0.81
-            y = 19.7 - abs(i - 1) * 0.51
-            q(x, y, -3.18, 0.63, 1.52, 0.63, edge, 13 - i * 13)
-            q(x + 0.12, y - 0.92, -3.18, 0.38, 0.84, 0.47, silver, 18)
-            q(x, y + 0.63, -3.14, 0.81, 0.59, 0.74, hide)
-        q(-2.54, 20.62, -3.16, 3.1, 0.41, 0.58, tan, 5)
+            for t in [-1, 1]:
+                q(
+                    -3.04 + 0.34 * i + t * 0.39,
+                    19.95 + i * 0.51 - t * 0.21,
+                    -3.97,
+                    0.35,
+                    0.73,
+                    0.18,
+                    silver,
+                    -29 - t * 49,
+                )
         node("belt", "torso", (0, 13, 0))
-        q(0, 13.12, 0, 8.62, 1.55, 5.72, brown, -7)
+        q(0, 12.26, 0, 8.62, 2.51, 4.86, loden)
+        q(0, 13.74, 0, 9.16, 1.55, 5.97, hide, -4)
+        q(0, 13.21, 0, 9.25, 0.29, 6.03, tan, -4)
         for i in (0, 1):
             x = -3.44 + 2.26 * i
-            q(x, 12.41, -3.1, 2.04, 2.41, 1.59, leather, -6)
-            q(x, 13, -3.94, 2.14, 1.17, 0.34, tan, -6)
-            riv(x, 12.61, -4.21)
-        q(3.77, 11.56, 0.36, 2.81, 5.18, 5.41, hide, 17)
-        q(4.28, 10.77, 0.37, 2.34, 3.43, 5.62, leather, 17)
+            q(x, 13.16, -3.29, 2.04, 2.14, 1.59, leather, -6)
+            q(x, 13.67, -4.12, 2.14, 1.04, 0.34, tan, -6)
+            riv(x, 13.38, -4.37)
+        q(4.65, 12.61, 0.36, 2.22, 3.31, 4.23, hide, 15)
+        q(5.23, 12.56, 0.37, 1.54, 2.78, 4.43, leather, 15)
+        q(5.58, 12.8, 0.37, 1.26, 0.68, 4.58, tan, 15)
         for i in range(2):
             x = 1.67 + i * 1.49
-            q(x, 11.77, -3.25, 1.14, 2.68, 1.18, moss if i else steel)
-            q(x, 11.58, -3.25, 1.26, 0.69, 1.29, hide)
-            q(x, 13.34, -3.25, 0.68, 0.61, 0.71, tan)
-            q(x, 12.92, -3.25, 1.14, 0.32, 1.19, edge)
-        q(-1.66, 10.46, 0, 3.77, 4.53, 5.31, deep, -11)
+            q(x, 12.57, -3.38, 1.14, 2.38, 1.18, moss if i else steel)
+            q(x, 12.45, -3.38, 1.26, 0.69, 1.29, hide)
+            q(x, 14.06, -3.38, 0.68, 0.61, 0.71, tan)
+            q(x, 13.64, -3.38, 1.14, 0.32, 1.19, edge)
+        q(-3.43, 11.98, -3.22, 2.47, 3.15, 0.48, deep, -21)
+        q(-3.91, 10.77, -3.49, 2.44, 0.18, 0.2, sage, -21)
         node("back", "torso", (0, 19, 3.1))
         node("quiver", "back", (1.5, 20, 6.12), rot=(0, 0, -40))
         q(1.5, 20, 6.12, 4.11, 15.37, 3.89, hide)
@@ -743,9 +810,15 @@ def build(name):
             q(x, y - 4.5, z, 0.32, 9.19, 0.26, grain)
             q(x, y - 1.24, z, 1.08, 2.82, 0.62, ash if i % 2 else moss, 5)
             q(x, y - 0.09, z, 0.44, 0.42, 0.47, hide)
-        for y in [13.04, 26.46, 28.14]:
+        for y in [13.04, 26.46]:
             q(1.5, y, 6.12, 4.98, 0.58, 4.68, steel)
             q(1.5, y + 0.34, 6.12, 5.06, 0.18, 4.73, silver)
+        # A recessed mouth around the shafts, with a folded metal lip.
+        q(1.5, 27.96, 6.12, 4.32, 0.13, 4.24, void)
+        for y, h, metal in [(28.12, 0.58, steel), (28.48, 0.16, silver)]:
+            for t in (-1, 1):
+                q(1.5 + t * 2.26, y, 6.12, 0.52, h, 4.76, metal)
+                q(1.5, y, 6.12 + t * 2.12, 4.02, h, 0.52, metal)
         for t in (-1, 1):
             q(1.5 + t * 1.77, 20, 8.32, 0.47, 13.4, 0.38, tan)
             for j in range(3):
@@ -753,10 +826,18 @@ def build(name):
         q(1.5, 23, 8.55, 0.37, 5.45, 0.33, edge)
         node("head", "torso", (0, 23, 0), show=(1, -9, 3))
         q(0, 26.88, 0, 6.79, 7.51, 6.51, brown)
-        q(0, 26.45, -3.16, 5.85, 3.94, 1.11, brown)
+        q(0, 26.36, -3.27, 5.62, 4.94, 1.29, skin)
+        q(0, 25.84, -4.14, 0.85, 1.39, 0.79, skin, 0, -9)
+        q(0, 24.71, -3.96, 1.57, 0.19, 0.27, brown)
+        q(0, 24.02, -3.73, 3.62, 0.77, 0.74, bark)
         for s in [-1, 1]:
-            q(s * 1.32, 26.99, -3.76, 1.34, 0.26, 0.28, sage, s * 5)
-            q(s * 1.42, 27.48, -3.84, 2.23, 0.42, 0.47, hide, s * 14)
+            q(s * 1.33, 26.63, -3.98, 1.48, 0.49, 0.23, ash, s * 3)
+            q(s * 1.24 - 0.08, 26.63, -4.11, 0.62, 0.56, 0.19, deep)
+            q(s * 1.24 - 0.21, 26.73, -4.22, 0.17, 0.16, 0.11, flax)
+            q(s * 1.42, 27.23, -4.07, 1.91, 0.35, 0.37, brown, s * 5)
+            q(s * 2.41, 26.79, -3.96, 0.78, 3.49, 0.54, bark, -s * 9)
+            q(s * 2, 24.78, -3.91, 0.64, 1.46, 0.31, leather, -s * 25)
+            q(s * 1.98, 24.91, -4.08, 0.76, 0.48, 0.29, bark, -s * 35)
             q(s * 3.84, 26.42, 0.2, 1.69, 7.27, 8.71, deep, s * 7)
             q(s * 3.44, 26.64, -4.21, 0.59, 6.94, 0.83, moss, s * 9)
             q(s * 2.04, 29.17, -4.56, 5.16, 2.73, 2.72, deep, -s * 24)
@@ -764,38 +845,70 @@ def build(name):
             for i in range(6):
                 q(s * (0.48 + i * 0.67), 29.13 - i * 0.29, -6.02, 0.23, 0.14, 0.31, sage, -s * 24)
         q(0, 29.78, 0.1, 8.57, 3.14, 9.76, deep)
-        q(0, 31.54, 0.34, 6.81, 1.77, 8.66, moss)
-        q(0, 32.13, 2.66, 4.51, 1.41, 6.41, deep, 0, 9)
+        q(0, 31.47, 0.34, 6.81, 1.77, 8.92, deep, 0, 4)
+        q(0, 32.07, 1.54, 4.51, 1.41, 7.98, deep, 0, 9)
         q(0, 27, 3.61, 7.87, 6.41, 3.54, deep, 0, 13)
         q(0, 27.41, 5.4, 0.47, 6.55, 0.48, moss, 0, 13)
-        for i in range(3):
-            q(0, 24.01 + i * 0.86, -3.39, 6.48, 1.35, 1.96, [deep, moss, deep][i], (-1) ** i * 7)
-        q(0, 30.08, -5.34, 1.93, 1.72, 2.06, deep, 0, 18)
-        q(0, 28.71, -6.22, 0.45, 2.54, 0.91, steel, 0, 16)
+        q(0, 23.08, -3.39, 7.21, 1.04, 2.04, deep, 3)
+        q(0, 29.79, -5.12, 1.61, 1.44, 1.82, deep, 0, 14)
         for t in (-1, 1):
-            q(t * 1.26, 25.19, -4.37, 2.72, 2.24, 0.92, hide, t * 19, 0, -t * 19)
-            for i in range(3):
-                q(t * (0.61 + i * 0.61), 25.01 + i * 0.16, -5.13 + i * 0.21, 0.21, 1.14, 0.24, edge, t * 16)
-            q(t * 3.23, 24.83, -4.18, 0.74, 4.41, 1.08, deep, -t * 13)
+            q(t * 3.61, 24.94, -3.44, 1.19, 4.31, 1.67, deep, -t * 7)
+            q(t * 3.47, 30.83, -0.02, 1.37, 1.87, 9.17, moss, -t * 34, 5)
+            q(t * 4.47, 27.11, -2.52, 0.69, 6.36, 1.37, deep, t * 5, 17)
+            q(t * 3.67, 25.27, -4.64, 0.32, 4.34, 0.37, moss, t * 10)
+            q(t * 3.52, 25.31, -4.84, 0.14, 4.22, 0.21, sage, t * 10)
+            q(t * 2.62, 25.29, 5.34, 1.36, 4.72, 0.67, deep, -t * 22, 13)
+            q(t * 2.08, 23.88, 5.92, 4.54, 0.48, 0.43, moss, t * 22, 12)
         for s, side in [(-1, "r"), (1, "l")]:
-            x = s * 2.28
-            node("thigh_" + side, "root", (x, 12, 0))
-            q(x, 9.23, 0, 3.83, 6.54, 4.16, brown)
-            q(x, 10.85, 0, 4.09, 1.27, 4.52, hide)
-            node("shin_" + side, "thigh_" + side, (x, 6, 0))
-            q(x, 4.15, 0, 3.72, 6.12, 4.23, leather)
-            q(x, 1.15, -0.85, 4.09, 2.31, 6.16, hide)
-            q(x, 0.375, -0.83, 4.17, 0.73, 6.31, black)
-            q(x, 6.9, -2.12, 3.24, 2.72, 0.93, hide, s * 7)
-            for i in range(3):
-                q(x, 2.44 + i * 1.09, 0, 4.08, 0.51, 4.69, hide if i != 1 else tan, s * 9)
+            # Full breeches. Long pleats fan out from the waistband, then
+            # compress into short transverse folds where the boot gathers them.
+            node("thigh_" + side, "root", (s * 2.34, 12, 0))
+            x = s * 2.81
+            q(x, 9.73, 0, 5.16, 6.54, 5.19, loden, s * 3)
+            q(x + s * 1.76, 10.26, 0, 2.18, 5.87, 4.82, twill, s * 14)
+            q(x + s * 2.3, 9.46, 0.3, 1.45, 4.14, 3.24, loden, s * 11)
+            for f in (-1, 1):
+                bias = f * s
+                q(x - s * 1.56, 10.1, f * 2.38, 1.62, 5.45, 0.85, loden, -s * 7)
+                q(x - s * 0.77, 10.46, f * 2.62, 1.4, 5.47, 0.78, twill, -s * (8 + 3 * bias), -f * 6)
+                q(x + s * 1.12, 10.13, f * 2.46, 1.65, 5.36, 1.14, twill, s * (11 - 3 * bias), -f * 5)
+                q(x + s * 1.67, 10.02, f * 2.99, 0.54, 3.51, 0.38, ridge, s * 15, -f * 6)
+                q(x + s * 0.87, 8.99, f * 2.92, 3.46, 1.38, 0.81, twill, s * (23 + 5 * bias), f * 21)
+                q(x - s * 1.26, 8.87, f * 2.89, 2.28, 1.31, 0.94, loden, -s * (34 + 6 * bias), -f * 19)
+                q(x + s * 0.37, 7.94, f * 2.96, 3.17, 0.7, 0.59, loden, s * (9 + 3 * bias), f * 23)
+            q(x + s * 0.26, 7.91, 0.11, 5.48, 1.55, 5.61, twill, s * 8)
+            q(x, 7.21, 0, 4.91, 1.06, 5.04, selvedge, -s * 5)
+            # Turned boot tops with a green lining, strapped ankle, welt and heel.
+            x = s * 2.96
+            node("shin_" + side, "thigh_" + side, (x, 6.33, 0), rot=(0, -s * 8, 0))
+            q(x, 4.12, 0, 3.96, 5.42, 4.26, leather)
+            q(x, 4.23, -2.04, 2.86, 4.53, 0.61, hide)
+            q(x, 4.47, 2.11, 1.16, 4.14, 0.39, tan)
+            q(x, 6.2, 0, 4.62, 1.51, 4.98, hide, s * 5)
+            q(x, 6.53, 0, 4.83, 0.86, 5.31, moss, s * 4)
+            q(x, 6.82, 0, 4.93, 0.24, 5.53, sage, s * 4)
+            for t in (-1, 1):
+                q(x + t * 1.08, 5.89, -2.52, 2.46, 1.06, 0.38, leather, t * 20 + s * 5)
+                q(x + t * 1.07, 5.45, -2.68, 2.47, 0.24, 0.27, tan, t * 20 + s * 5)
+            q(x, 5.61, -2.85, 0.69, 0.69, 0.22, edge, 45)
+            q(x, 3.29, 0, 4.18, 0.75, 4.85, tan, -s * 13)
+            q(x + s * 1.38, 2.99, -2.43, 1.05, 0.93, 0.28, edge, -s * 13)
+            q(x + s * 1.38, 2.99, -2.58, 0.58, 0.46, 0.14, hide, -s * 13)
+            q(x, 1.47, -0.94, 4.09, 1.72, 6.27, hide)
+            q(x, 1.94, -2.28, 3.73, 1.19, 3.31, leather, 0, -18)
+            q(x, 1.49, -3.66, 4.15, 1.23, 1.57, leather, 0, -9)
+            q(x, 1.43, -4.43, 4.19, 0.91, 0.28, hide, 0, -9)
+            q(x, 0.77, -1.08, 4.31, 0.34, 6.96, tan)
+            q(x, 0.39, -1.09, 4.39, 0.49, 7.09, black)
+            q(x, 0.13, 1.23, 4.14, 0.26, 2.29, hide)
+            q(x, 0.13, -3.21, 4.17, 0.26, 2.74, black)
             x = s * 5.43
             node(
                 "upper_" + side,
                 "torso",
                 (x, 21, 0),
-                rot=(0, 0, s * 7),
-                show=(9, 0, s * (24 if s < 0 else 16)),
+                rot=(0, 0, s * (22 if s < 0 else 19)),
+                show=(9, 0, s * (40 if s < 0 else 21)),
             )
             q(x, 18.49, 0, 3.24, 6.92, 4.04, deep)
             if s == 1:
@@ -808,16 +921,14 @@ def build(name):
                 q(x, 20.55, 0, 3.97, 3.51, 4.97, moss, 9)
                 q(x, 18.34, 0, 3.84, 0.74, 4.52, hide, 8)
             if s == 1:
-                # Carved beast skull on the knife shoulder with a broken tine.
-                q(x + 0.29, 21, -3.1, 3.65, 2.71, 1.81, ash, -13)
-                q(x - 0.24, 19.44, -3.5, 1.79, 1.68, 1.36, ash, -11)
-                for t in (-1, 1):
-                    q(x + 0.23 + t * 0.95, 20.83 - t * 0.19, -4.08, 0.93, 0.74, 0.36, void, t * 19 - 11)
-                    q(x - 0.23 + t * 0.51, 18.59, -3.89, 0.36, 1.06, 0.58, flax, -9)
-                    q(x + 0.41 + t * 1.68, 22.24, -2.98, 0.72, 2.51, 0.91, grey, -t * 37)
-                    q(x + 0.46 + t * 2.33, 23.56, -2.98, 0.47, 1.48 + t * 0.71, 0.61, ash, t * 12)
-                q(x - 0.17, 19.54, -4.21, 0.56, 0.51, 0.24, hide)
-            node("lower_" + side, "upper_" + side, (x, 15.61, 0), show=(51 if s < 0 else 25, 0, 0))
+                q(x, 21.81, 0, 5.06, 1.57, 5.89, moss, -17)
+                for j in range(3):
+                    q(x - 0.68 + j * 0.68, 21.13 - j * 0.15, -3.14, 0.27, 1.11, 0.26, edge, -42)
+            node(
+                "lower_" + side, "upper_" + side, (x, 15.61, 0),
+                rot=(17 if s < 0 else 24, 0, 0),
+                show=(55, 0, -16) if s < 0 else (25, 0, 0),
+            )
             q(x, 13.75, 0, 3.22, 5.31, 3.63, leather)
             q(x, 13.76, -1.73, 2.56, 4.31, 0.82, hide)
             for i in range(3):
@@ -837,22 +948,23 @@ def build(name):
                     riv(x - 1.36, y, -2.76)
             node("grip_" + side, "lower_" + side, (x, 10.48, 0))
             if s < 0:
-                held("short_bow", "grip_r", (x, 10.48, 0), (0, 0, 35), (0, 9, 10))
-                q(x, 10.48, 0, 1.46, 5.94, 1.34, hide)
+                held("short_bow", "grip_r", (x, 10.48, 0), (-63, 177, -8), (0, 25, 1))
+                q(x, 10.48, 0, 1.16, 5.44, 1.21, hide)
                 for i in range(7):
-                    q(x, 8.13 + i * 0.77, 0, 1.61, 0.31, 1.54, tan, 11)
-                for t in (-1, 1):
-                    # Recurved yew limbs, split steel hooks and horn nocks.
-                    path = [
-                        (0, 2.76),
-                        (-2.06, 5.13),
-                        (-2.64, 8.33),
-                        (-0.83, 10.56),
-                        (2.54, 11.33),
-                        (4.77, 12.57),
-                        (4.16, 14.11),
+                    q(x, 8.24 + i * 0.73, 0, 1.27, 0.27, 1.28, tan, 12)
+                for t in [-1, 1]:
+                    points = [
+                        (0, 2.61),
+                        (-1.54, 4.75),
+                        (-2.04, 6.57),
+                        (-1.73, 8.38),
+                        (-0.31, 10.14),
+                        (1.76, 11.22),
+                        (3.59, 11.97),
+                        (4.21, 12.98),
+                        (3.98, 14.11),
                     ]
-                    for i, ((a, b), (c, d)) in enumerate(zip(path, path[1:])):
+                    for j, ((a, b), (c, d)) in enumerate(zip(points, points[1:])):
                         length = math.hypot(c - a, d - b)
                         angle = -t * math.degrees(math.atan2(c - a, d - b))
                         u = x + (a + c) * 0.5
@@ -861,289 +973,266 @@ def build(name):
                             u,
                             v,
                             0,
-                            1.87 - i * 0.21,
-                            length + 0.42,
-                            1.51 - i * 0.11,
-                            grain if i in [1, 2, 3] else iron,
+                            1.39 - j * 0.125,
+                            length + 0.38,
+                            1.24 - j * 0.09,
+                            grain if j < 6 else edge,
                             angle,
                         )
-                        q(
-                            u,
-                            v,
-                            -0.79 + i * 0.05,
-                            0.51,
-                            length + 0.22,
-                            0.24,
-                            edge if i != 5 else silver,
-                            angle,
-                        )
-                    q(x - 3.46, 10.48 + t * 6.36, 0, 0.87, 4.23, 1.31, steel, t * 22)
-                    q(x - 4.52, 10.48 + t * 8.71, 0, 0.52, 1.81, 0.84, silver, t * 27)
-                    q(x - 2.11, 10.48 + t * 5.04, -0.96, 1.22, 1.21, 0.63, hide, 45)
-                    riv(x - 2.11, 10.48 + t * 5.04, -1.41)
+                        q(u, v, 0, 0.24, length + 0.14, 1.44 - j * 0.09, sage if j < 5 else silver, angle)
                     for i in range(3):
                         q(
-                            x + 0.12 + i * 0.48,
-                            10.48 + t * (10.81 + i * 0.11),
+                            x - 1.54 - i * 0.13,
+                            10.48 + t * (4.68 + i * 0.4),
                             0,
-                            0.27,
-                            1.46,
-                            1.46,
-                            tan,
-                            -t * 12,
+                            1.52,
+                            0.22,
+                            1.41,
+                            edge,
+                            t * 16,
                         )
-                q(x + 4.81, 10.48, 0, 0.14, 25.16, 0.17, ash)
+                    q(x, 10.48 + t * 2.72, 0, 1.51, 0.57, 1.48, steel)
+                q(x + 4.14, 10.48, 0, 0.13, 26.14, 0.16, ash)
             else:
-                held("dagger", "grip_l", (x, 10.48, 0), (0, 0, -26), (-9, -8, -39))
+                held("dagger", "grip_l", (x, 10.48, 0), (-24, -10, -31), (-9, -8, -39))
                 q(x, 10.31, 0, 1.03, 6.41, 1.12, hide)
-                q(x, 7.26, 0, 1.71, 1.18, 1.34, edge, 24)
-                q(x, 13.46, 0, 4.84, 0.82, 1.09, steel)
+                q(x + 0.21, 7.57, 0, 1.54, 1.14, 1.34, edge, 24)
+                q(x, 13.46, 0, 4.84, 0.76, 1.09, steel)
+                q(x - 2.43, 13.73, 0, 0.67, 1.23, 1.16, edge, 39)
+                q(x, 13.54, 0, 1.39, 1.39, 1.28, silver, 45)
+                q(x, 13.54, 0, 0.85, 0.85, 1.37, moss, 45)
                 q(x + 1.91, 12.1, 0, 0.66, 3.01, 1.1, steel, -18)
                 q(x + 1.38, 10.87, 0, 0.59, 1.47, 0.87, edge, -44)
-                q(x, 16.64, 0, 2.42, 6.12, 0.81, edge)
-                q(x + 0.57, 16.92, 0, 0.8, 6.63, 0.93, iron)
-                q(x - 1.28, 16.76, 0, 0.49, 6.33, 0.59, silver)
-                q(x + 0.71, 20.57, 0, 1.65, 3.29, 0.66, edge, -26)
-                q(x - 0.23, 20.84, 0, 0.49, 4.17, 0.59, silver, -37)
-                q(x + 1.76, 22.32, 0, 0.67, 1.78, 0.61, silver, -29)
-                for j in range(3):
-                    q(x + 0.99, 14.39 + j * 0.74, 0, 0.92, 0.21, 1, black, -23)
+                # Swept point and a dark fuller echo the bow's laminated limbs.
+                q(x, 16.54, 0, 2.16, 5.72, 0.81, edge)
+                q(x + 0.38, 16.88, 0, 0.49, 5.58, 0.93, iron)
+                q(x - 1.07, 16.65, 0, 0.41, 5.78, 0.59, silver)
+                q(x + 0.27, 19.9, 0, 1.58, 2.19, 0.71, edge, -10)
+                q(x + 0.76, 20.96, 0, 1.18, 1.81, 0.65, edge, -13)
+                q(x - 0.14, 20.69, 0, 0.43, 3.68, 0.74, silver, -32)
+                q(x + 1.06, 21.99, 0, 0.81, 1.05, 0.55, silver, -11)
     else:
-        # Office of the Last Vigil. The barred key is repeated on the visor, spine and mace.
-        def key(x, y, z, k, metal):
-            q(x, y, z, 0.31 * k, 3.57 * k, 0.24, metal)
-            for j, w in [(1.71, 1.34), (0.81, 2.23), (-1.71, 1.11)]:
-                q(x, y + j * k, z, w * k, 0.29 * k, 0.26, metal)
-            for t in [-1, 1]:
-                q(x + t * 1.07 * k, y + 0.98 * k, z, 0.24 * k, 0.67 * k, 0.26, metal)
-
-        def seal(x, y, z, angle):
-            for t in [-1, 1]:
-                q(
-                    x + t * 0.32,
-                    y - 1.56,
-                    z,
-                    0.56,
-                    2.81 + t * 0.71,
-                    0.18,
-                    ash if t > 0 else flax,
-                    angle + t * 6,
-                )
-                for i in range(3):
-                    q(x + t * 0.32, y - 0.92 - i * 0.43, z - 0.13, 0.39, 0.13, 0.14, grey)
-            q(x, y, z - 0.2, 1.42, 1.42, 0.47, wine, 45)
-            q(x, y, z - 0.45, 1.24, 1.24, 0.24, red)
-            q(x, y, z - 0.64, 0.23, 0.81, 0.17, ash)
-
-        def link(x, y, z, index):
-            if index % 2:
-                q(x, y, z, 0.38, 0.91, 0.43, edge, 23)
-            else:
-                for t in [-1, 1]:
-                    q(x + t * 0.32, y, z, 0.17, 0.81, 0.2, silver)
-                    q(x, y + t * 0.33, z, 0.67, 0.16, 0.21, edge)
-
-        q(0, 17.26, 0, 9.14, 11.57, 5.76, night)
-        q(0, 19.13, 0, 10.23, 6.4, 6.33, shadow)
-        # Fitted cassock and heavy, box-pleated outer coat with a wine lining.
+        # Ivory vestments, wine lining, a split stole and the reliquary of the dawn.
+        bone, linen, cream, brass, bronze = range(30, 35)
+        q(0, 17.5, 0, 8.51, 11.52, 5.26, wine)
         for i in range(4):
-            q(0, 12.44 - i * 3.06, 0, 9.28 + i * 1.34, 4.04, 6.08 + i * 0.85, night)
-        for t in [-1, 1]:
-            for i in range(4):
-                x = t * (0.96 + i * 1.93)
-                a = t * (2 + i * 4)
-                h = 14.41 - i * 0.52
-                q(x, 8.51, 0, 2.43, h, 9.48 - i * 0.57, [wine, shadow, night, shadow][i], a)
-                q(x - 0.42 * t, 8.64, -4.74 + i * 0.27, 0.49, h, 0.64, [red, wool, shadow, wool][i], a, 4)
-            q(t * 5.29, 13.18, 2.61, 5.31, 19.41, 5.29, wine, t * 13, -8)
-            q(t * 6.11, 13.25, 2.83, 4.04, 19.57, 5.43, night, t * 14, -8)
-            q(t * 3.47, 12.42, -4.67, 2.57, 19.71, 0.67, wine, t * 5, 5)
-            for j in [-1, 1]:
-                q(t * 3.47 + j * 1.19, 12.42, -5.04, 0.19, 19.68, 0.2, red if j == t else steel, t * 5, 5)
-            key(t * 4.11, 5.57, -5.89, 0.83, edge)
-            for i in range(4):
-                q(t * 4.31 + i * 0.58 - 0.87, 2.33, -5.52, 0.29, 1.32 + 0.42 * (i % 2), 0.39, steel)
-        q(0, 19.45, -3.37, 7.58, 4.82, 1.63, iron)
-        q(0, 21.89, 0, 11.07, 2.71, 7.17, wine)
-        # High split gorget with an open front, bevels and silver clasp studs.
-        q(0, 25.53, 4.12, 13.31, 7.73, 1.62, wine, 0, 18)
-        q(0, 29.24, 5.33, 13.51, 0.56, 1.81, edge)
-        for t in (-1, 1):
+            q(0, 12.5 - i * 3.18, 0, 9.37 + i * 1.46, 4.02, 6.43 + i, linen if i != 3 else bone)
+
+        def cross(x, y, z, k, m, pitch=0):
+            # Keep the whole motif on the cloth, including the ends of the bar.
+            angle = math.radians(pitch)
+            bar_y = y + 0.31 * k * math.cos(angle)
+            bar_z = z + 0.31 * k * math.sin(angle)
+            q(x, y, z, 0.34 * k, 2.82 * k, 0.19, m, rx=pitch)
+            q(x, bar_y, bar_z, 1.98 * k, 0.31 * k, 0.22, m, rx=pitch)
+            for t in (-1, 1):
+                q(x + t * 0.96 * k, bar_y, bar_z, 0.22 * k, 0.73 * k, 0.23, m, rx=pitch)
+
+        for s in (-1, 1):
             for i in range(3):
                 q(
-                    t * (2.42 + i * 1.41),
-                    26.91 + i * 0.26,
-                    5.67 + i * 0.09,
-                    1.61,
-                    0.31,
-                    0.34,
-                    edge,
-                    t * 22,
-                    16,
+                    s * (2.04 + 1.91 * i),
+                    8.64,
+                    0,
+                    2.21,
+                    14.83,
+                    # The inner pleat clears the coplanar faces at the hem by 0.02.
+                    9.43 - i * 0.67 + (0.04 if i == 0 else 0),
+                    [cream, bone, linen][i],
+                    s * (3 + i * 5),
                 )
-                q(
-                    t * (2.42 + i * 1.41),
-                    25.89 + i * 0.26,
-                    5.34 + i * 0.09,
-                    1.61,
-                    0.28,
-                    0.34,
-                    steel,
-                    t * 22,
-                    16,
-                )
-        key(0, 26.51, 5.85, 1.14, edge)
-        for t in [-1, 1]:
-            q(t * 5.84, 24.21, 0.67, 1.83, 8.87, 6.88, shadow, -t * 24, 14)
-            q(t * 5.84, 24.34, -2.64, 1.94, 8.98, 0.71, wine, -t * 24, 14)
-            q(t * 5.32, 24.79, -3.07, 0.37, 8.79, 0.53, edge, -t * 24, 14)
-            q(t * 7.65, 28.1, 1.71, 2.04, 0.44, 7.84, edge, -t * 24, 14)
-            q(t * 3.78, 21.31, -3.73, 6.14, 2.02, 1.33, shadow, t * 21)
-            q(t * 3.64, 20.43, -4.51, 6.42, 0.39, 0.42, steel, t * 21)
-            for i in range(8):
-                link(t * (0.57 + i * 0.72), 18.41 + 0.061 * i * i, -5.49, i)
+                q(s * (2.04 + 1.91 * i), 8.64, -4.56 + i * 0.31, 0.58, 14.63, 0.66, flax, s * (3 + i * 5), 4)
+            q(s * 4.41, 14.37, 2.24, 5.89, 19.03, 5.61, wine, s * 11, -9)
+            q(s * 6.49, 13.57, 2.93, 1.22, 17.71, 4.39, red, s * 11, -9)
+            q(s * 2.93, 12.81, -4.48, 2.91, 19.24, 0.77, wine, s * 3, 5)
+            for t in (-1, 1):
+                q(s * 2.93 + 1.24 * t, 12.81, -4.89, 0.22, 19.28, 0.25, brass, s * 3, 5)
+            for i in range(4):
+                y = 5.47 + i * 3.94
+                xx = s * (2.93 + (12.81 - y) * 0.052)
+                zz = -4.91 + (y - 12.81) * math.tan(math.radians(5))
+                cross(xx, y, zz, 0.81, cream, pitch=5)
+                for t in (-1, 1):
+                    q(xx + t * 0.47, y - 1.56, zz - 0.14, 0.18, 0.82, 0.21, brass, -t * 52)
+            for i in range(5):
+                q(s * 3.41 + i * 0.54 - 1.08, 2.83, -5.28, 0.27, 1.26 + i % 2 * 0.54, 0.44, brass)
+        q(0, 21.17, 0, 13.56, 2.84, 7.88, bone)
+        q(0, 22.29, 0, 12.96, 0.56, 8.18, brass)
+        q(0, 23, 0, 9.53, 1.41, 7.64, wine)
+        for s in [-1, 1]:
+            q(s * 3.64, 20.53, -3.68, 7.11, 3.57, 1.53, linen, s * 24)
+            q(s * 3.54, 19.14, -4.36, 7.53, 0.51, 0.34, bronze, s * 24)
             for i in range(6):
-                link(t * (1.58 + i * 0.73), 16.77 + 0.11 * i * i, -5.32, i + 1)
-        node("belt", "torso", (0, 14, 0))
-        q(0, 14.23, 0, 10.55, 1.57, 8.45, hide)
-        # Reliquary: shrine with a bone fragment behind silver bars.
-        q(0, 15.63, -5.51, 3.87, 4.91, 1.61, iron)
-        q(0, 15.64, -6.38, 3.14, 4.26, 0.46, void)
-        q(0, 15.77, -6.62, 0.74, 2.48, 0.42, flax, 19)
-        q(-0.4, 16.93, -6.64, 1.04, 0.51, 0.41, ash, 17)
-        for t in [-1, 1]:
-            q(t * 1.71, 15.66, -6.46, 0.47, 4.89, 0.69, edge)
-            q(t * 0.89, 18.31, -5.99, 2.71, 0.54, 1.84, silver, -t * 32)
-            q(t * 0.89, 15.67, -6.96, 0.21, 3.98, 0.21, steel)
-            q(0, 15.66 + t * 1.91, -6.83, 3.77, 0.37, 0.43, edge)
+                q(s * (i * 0.62 + 0.44), 17.84 + i * 0.62, -4.55, 0.42, 0.46, 0.37, brass, 24)
+        node("belt", "torso", (0, 15, -4.99))
+        q(0, 15.74, -5.23, 3.37, 4.34, 1.41, bronze)
+        q(0, 15.72, -5.98, 2.51, 3.48, 0.31, wine)
+        cross(0, 15.68, -6.2, 0.99, brass)
+        for s in [-1, 1]:
+            q(s * 0.85, 18.11, -5.27, 2.42, 0.57, 1.62, brass, -s * 31)
+            q(s * 1.58, 15.58, -5.86, 0.42, 4.58, 0.7, brass)
         for i in range(5):
-            link(0, 13.18 - i * 0.69, -5.49, i)
-        key(0, 8.69, -5.69, 0.67, edge)
-        seal(-3.49, 13.7, -5.43, -4)
+            q(0, 13.3 - i * 0.55, -5.41, 0.29 if i % 2 else 0.47, 0.58, 0.45 if i % 2 else 0.56, brass)
         node("back", "torso", (0, 21, 4))
-        q(0, 13.16, 5.17, 9.71, 19.83, 1.67, shadow, 0, -7)
-        q(0, 13.37, 6.12, 5.41, 19.73, 0.62, wine, 0, -7)
-        for t in [-1, 1]:
-            q(t * 2.72, 13.42, 6.44, 0.32, 19.61, 0.42, steel, 0, -7)
-            for i in range(6):
-                link(t * (0.61 + i * 0.77), 17.36 + 0.13 * i * i, 6.45, i)
-        key(0, 13.61, 7.05, 1.97, edge)
-        q(0, 7.01, 7.26, 4.83, 0.33, 0.36, edge)
-        # Black tapered hood and faceted funerary mask. No open human face or glowing eyes.
-        node("head", "torso", (0, 23, 0), show=(2, -5, 0))
-        q(0, 27.68, 0, 7.17, 8.87, 6.76, night)
-        for i in range(4):
-            q(
-                0,
-                31.53 + i * 1.21,
-                0.18,
-                7.51 - 1.23 * i,
-                1.64,
-                6.71 - i * 0.79,
-                shadow if i % 2 == 0 else night,
-            )
-        q(0, 31.26, -3.3, 1.76, 7.56, 1.26, wine, 0, -8)
-        q(0, 32.62, -3.97, 0.38, 5.67, 0.53, edge, 0, -8)
-        for t in [-1, 1]:
-            q(t * 3.61, 30.42, -0.21, 0.63, 8.11, 5.54, steel, -t * 9)
-            q(t * 4.18, 34.91, -0.72, 0.44, 3.29, 1.49, edge, -t * 5)
-            q(t * 3.26, 27.01, -3.44, 1.14, 6.22, 1.83, iron, -t * 5)
-            q(t * 1.49, 26.04, -3.87, 2.78, 4.93, 1.04, edge, -t * 12, -8, -t * 17)
-            q(t * 1.71, 28.24, -4.36, 2.58, 0.61, 0.67, void, t * 13)
-            q(t * 1.74, 29.13, -4.21, 3.47, 0.63, 0.82, silver, t * 17)
-            q(t * 1.67, 29.94, -3.89, 2.95, 0.42, 0.54, steel, t * 17)
+        q(0, 14, 5.32, 8.31, 16.41, 1.18, wine, 0, -8)
+        q(0, 14, 6.08, 4.9, 16.81, 0.48, linen, 0, -8)
+        cross(0, 14, 6.37, 2.14, bronze, pitch=-8)
+        node("head", "torso", (0, 23, 0), show=(2, 7, -1))
+        # Closed silver helm: tapered cheek plates, a single dark sight and swept gilt brows.
+        q(0, 27.36, 0.06, 7.84, 7.82, 7.16, iron)
+        q(0, 29.76, 0, 8.36, 3.86, 7.64, edge)
+        q(0, 31.56, 0.06, 7.16, 1.59, 6.83, silver)
+        q(0, 32.28, 0.04, 4.91, 0.99, 5.51, edge)
+        q(0, 32.65, 0, 1.09, 0.68, 6.21, brass)
+        q(0, 27.34, -3.91, 7.42, 1.34, 1.02, void)
+        q(0, 28.92, -3.97, 0.96, 6.42, 1.16, brass, 0, 7)
+        for s in [-1, 1]:
+            q(s * 3.82, 26.74, 0.16, 1.06, 5.74, 6.97, edge)
+            q(s * 4.29, 28.44, -1.33, 0.67, 2.29, 2.26, bronze, 0, 45)
+            q(s * 4.68, 28.44, -1.33, 0.21, 1.47, 1.47, brass)
+            # Gilt fluting sweeps from the visor hinge toward the back plate.
+            for i in range(3):
+                q(s * (4.38 + i * 0.21), 29.77 - i * 0.39, 0.12 + i * 0.48,
+                  0.49, 3.94 - i * 0.52, 1.13, silver, -s * 16, 36)
+                q(s * (4.51 + i * 0.21), 29.83 - i * 0.39, -0.26 + i * 0.48,
+                  0.42, 4.01 - i * 0.52, 0.26, brass, -s * 16, 36)
+            q(s * 1.84, 25.42, -3.63, 3.94, 3.44, 1.32, silver, s * 8, -8, -s * 17)
+            q(s * 1.82, 23.96, -3.92, 3.95, 0.47, 1.46, brass, s * 8, -8, -s * 17)
+            q(s * 1.89, 26.68, -4.33, 3.88, 0.44, 0.54, steel, s * 10, 0, -s * 14)
             for i in range(3):
                 q(
-                    t * (0.68 + i * 0.57),
-                    25.32 + i * 0.26,
-                    -4.69 + i * 0.18,
-                    0.26,
-                    2.01,
-                    0.27,
-                    black,
-                    -t * 12,
+                    s * (1.11 + i * 0.68),
+                    25.31 + i * 0.14,
+                    -4.74 + i * 0.21,
+                    0.19,
+                    1.16 - i * 0.18,
+                    0.24,
+                    iron,
+                    s * 10,
                     -8,
+                    -s * 17,
                 )
-        q(0, 26.69, -4.79, 0.86, 6.94, 0.87, steel, 0, -7)
-        q(0, 26.98, -5.21, 0.27, 6.53, 0.24, silver, 0, -7)
-        key(0, 31.4, -4.51, 0.87, silver)
-        for t, side in [(-1, "r"), (1, "l")]:
-            x = t * 2.43
+            q(s * 1.92, 28.44, -4.44, 4.06, 0.58, 0.74, brass, s * 14)
+            for i in range(3):
+                q(
+                    s * (1.56 + i * 0.84),
+                    29.19 + i * 0.39,
+                    -4.18,
+                    1.04,
+                    1.98 - i * 0.21,
+                    0.44,
+                    silver,
+                    -s * 32,
+                )
+                q(s * (1.16 + i * 0.86), 29.67 + i * 0.42, -4.51, 0.28, 1.84 - i * 0.21, 0.29, brass, -s * 32)
+            q(s * 3.55, 28.75, 2.26, 0.87, 0.51, 4.1, brass)
+        q(0, 26.89, -4.79, 0.88, 6.02, 0.89, bronze, 0, -4)
+        q(0, 27.29, -5.27, 0.38, 5.64, 0.31, brass, 0, -4)
+        q(0, 30.24, -4.67, 1.28, 1.28, 0.37, brass, 45)
+        q(0, 30.24, -4.93, 0.67, 0.67, 0.29, wine, 45)
+        for i in range(3):
+            q(0, 28.18 - i * 1.43, 3.68 + i * 0.17, 8.16, 1.67, 0.81, [edge, silver, edge][i], 0, -9)
+        q(0, 28.89, 3.97, 8.33, 0.47, 0.56, brass)
+        q(0, 30.42, 3.88, 0.77, 3.55, 0.41, brass)
+        q(0, 27.04, 4.34, 0.32, 3.42, 0.37, brass, 0, -9)
+        q(0, 28.91, 4.35, 1.47, 1.47, 0.42, bronze, 45)
+        q(0, 28.91, 4.59, 0.91, 0.91, 0.23, brass, 45)
+        for s in (-1, 1):
+            q(s * 2.01, 27.98, 4.17, 3.87, 0.37, 0.33, brass, s * 25)
+            q(s * 2.9, 25.87, 4.48, 0.38, 0.38, 0.31, brass, 45)
+        for s, side in [(-1, "r"), (1, "l")]:
+            x = s * 2.31
             node("thigh_" + side, "root", (x, 12, 0))
-            q(x, 9, 0, 3.78, 6.1, 4.13, night)
+            q(x, 9, 0, 3.84, 6.14, 4.31, hide)
             node("shin_" + side, "thigh_" + side, (x, 6, 0))
-            q(x, 3, 0, 3.91, 6.02, 4.19, hide)
-            q(x, 0.86, -1, 4.29, 1.71, 7.54, black)
-            q(x, 1.21, -3.62, 4.39, 1.18, 2.43, iron)
-            x = t * 6.78
+            q(x, 3, 0, 3.95, 6, 4.47, brown)
+            # Recess the toes slightly so their front faces never share the hem plane.
+            q(x, 0.84, -0.92, 4.22, 1.68, 7.43, hide)
+            x = s * 6.01
             node(
                 "upper_" + side,
                 "torso",
                 (x, 21, 0),
-                rot=(0, 0, t * 9),
-                show=(6, 0, t * (23 if t < 0 else 14)),
+                rot=(3, 10, -32) if s < 0 else (0, 0, 9),
+                show=(4, 8, -39) if s < 0 else (6, 0, 14),
             )
-            q(x, 18.32, 0, 4.67, 6.71, 5.64, wine)
-            for i in range(3):
-                q(
-                    x,
-                    18.68 + i * 1.43,
-                    0,
-                    5.21 + i * 0.72,
-                    2.36,
-                    6.07 + i * 0.73,
-                    night if i != 1 else iron,
-                    -t * 19,
-                )
-                q(x, 17.91 + i * 1.43, 0, 5.36 + i * 0.72, 0.37, 6.19 + i * 0.73, edge, -t * 19)
-            if t > 0:
-                seal(x, 21.29, -4.17, -11)
-            node("lower_" + side, "upper_" + side, (x, 15.76, 0), show=(33 if t < 0 else 39, 0, 0))
-            q(x, 13.53, 0, 4.22, 5.03, 5.14, iron)
-            q(x, 13.62, -2.62, 3.74, 4.16, 0.51, steel)
-            key(x, 13.78, -3, 0.81, silver)
-            for y in [11.73, 15.51]:
-                q(x, y, 0, 4.67, 0.68, 5.89, edge)
-            q(x, 10.11, 0, 3.61, 3.26, 4.34, hide)
-            for i in range(3):
-                q(x, 9.23 + i * 0.81, -2.19, 3.41, 0.62, 0.67, iron)
-            node("grip_" + side, "lower_" + side, (x, 10.07, 0))
-            if t < 0:
-                held("wand", "grip_r", (x, 10.07, 0), (0, 0, 19), (-6, 7, 16))
-                q(x, 13.68, 0, 1.62, 24.42, 1.71, iron)
-                q(x, 10, 0, 1.87, 7.32, 1.9, hide)
-                for y in (2.1, 5.71, 13.68, 21.21, 23.53):
-                    q(x, y, 0, 2.42, 0.78, 2.51, edge)
-                for i in range(6):
-                    q(x, 14.83 + i * 1.08, 0, 1.87, 0.44, 1.94, wine, 11)
-                # A flanged cathedral bell, suspended red core and a long central key.
-                q(x, 27.21, 0, 4.57, 6.4, 3.97, black)
-                key(x, 27.13, 2.09, 1.16, edge)
-                q(x, 27.14, -2, 2.77, 4.84, 0.44, wine)
-                for s in [-1, 1]:
-                    q(x + s * 2.91, 27.59, 0, 1.36, 7.11, 3.16, steel, -s * 16)
-                    q(x + s * 3.95, 30.83, 0, 0.93, 4.52, 1.96, edge, -s * 9)
-                    q(x + s * 3.67, 26.11, 0, 1.91, 4.51, 2.03, iron, -s * 38)
-                    q(x + s * 4.78, 27.78, 0, 1.16, 3.17, 1.29, silver, -s * 12)
-                    q(x + s * 1.73, 27.68, -2.09, 0.49, 6.67, 0.79, silver)
-                    q(x + s * 1.31, 30.87, 0, 3.54, 0.68, 2.99, edge, -s * 34)
-                q(x, 31.89, 0, 1.33, 5.42, 1.52, edge)
-                q(x, 34.31, 0, 0.71, 2.21, 0.8, silver)
-                key(x, 27.13, -2.56, 1.16, silver)
-                q(x, 24, 0, 6.41, 0.86, 4.15, edge)
-                seal(x + 1.42, 23.84, -2.44, -8)
+            q(x, 18.32, 0, 4.39, 6.81, 5.76, linen)
+            q(x, 19.72, 0, 4.96, 4.97, 6.49, bone)
+            q(x, 17.64, 0, 5.21, 0.56, 6.68, bronze)
+            node(
+                "lower_" + side, "upper_" + side, (x, 15.76, 0),
+                rot=(54, 0, -12) if s < 0 else (0, 0, 0),
+                show=(55, 0, -14) if s < 0 else (19, 0, 0),
+            )
+            q(x, 13.26, 0, 4.37, 5.76, 5.63, wine)
+            q(x, 12.13, 0, 4.86, 2.89, 5.93, ash)
+            for y in (11.1, 13.28):
+                q(x, y, 0, 5.08, 0.53, 6.12, bronze)
+            if s < 0:
+                q(x, 10.41, 0, 2.65, 1.89, 2.81, hide)
             else:
-                held("breviary", "grip_l", (x, 10.07, 0), (0, 10, -12), (8, -11, -13))
-                q(x, 10, -2.86, 5.42, 7.48, 1.94, ash)
-                for z in (-1.87, -3.94):
-                    q(x, 10, z, 5.74, 7.79, 0.47, wine)
-                q(x - 2.66, 10, -2.91, 0.77, 7.93, 2.57, black)
-                q(x, 10, -4.22, 4.03, 6.21, 0.19, night)
-                key(x, 10, -4.42, 1.23, silver)
-                for s in [-1, 1]:
-                    for j in [-1, 1]:
-                        q(x + 2.06 * s, 10 + j * 3.37, -4.27, 1.57, 0.88, 0.48, edge)
-                seal(x + 1.96, 9.11, -4.69, 6)
+                q(x, 9.98, 0, 3.18, 2.84, 3.72, leather)
+                for i in range(3):
+                    q(x, 9.12 + i * 0.69, -1.92, 2.83, 0.57, 0.47, hide)
+            node("grip_" + side, "lower_" + side, (x, 10, 0))
+            if s < 0:
+                # The palm faces up under the book. Its pivot follows the wrist,
+                # while the book keeps an independent transform in torso space.
+                held("palm_r", "grip_r", (x, 10, 0), (15, -29, 6), (23, -22, 3))
+                q(x - 0.82, 10, 0, 2.68, 1.42, 3.17, leather)
+                for i, length in enumerate((1.71, 2.07, 1.93, 1.42)):
+                    z = -1.16 + i * 0.77
+                    q(x - 1.91 - length / 2, 10.15, z, length, 0.83, 0.71, leather, -12)
+                    q(x - 1.91 - length, 10.64, z, 0.94, 0.71, 0.69, leather, -46)
+                q(x - 0.92, 10.65, -1.71, 1.88, 0.99, 1.02, leather, -23, 0, -23)
+                q(x - 1.29, 10.89, -1.99, 0.56, 1.07, 1.05, brass, -23, 0, -23)
+        # A separate float pivot carries a hinged binding. Top leaves turn independently on the spine.
+        bx, by, bz = -17.04, 24.14, -6.35
+        node("book_float", "torso", (bx, by, bz), rot=(35, -7, 7), show=(32, -8, 9))
+        node("book_spine", "book_float", (bx, by, bz))
+        q(bx, by, bz, 0.91, 8.81, 1.17, hide)
+        for dy in [-4, -2.8, 2.8, 4]:
+            q(bx, by + dy, bz, 1.11, 0.49, 1.43, brass)
+        for t, side in [(-1, "l"), (1, "r")]:
+            node("cover_" + side, "book_spine", (bx, by, bz), rot=(0, t * 17, 0))
+            cx = bx + t * 3.17
+            q(cx, by, bz + 0.37, 6.21, 8.67, 0.63, wine)
+            q(cx, by, bz + 0.74, 5.43, 7.93, 0.21, hide)
+            for j in [-1, 1]:
+                q(cx + j * 2.51, by, bz + 0.89, 0.17, 7.52, 0.18, brass)
+                q(cx, by + j * 3.64, bz + 0.89, 5.21, 0.17, 0.18, brass)
+                q(bx + t * 5.73, by + j * 3.78, bz + 0.28, 1.35, 1.23, 0.97, bronze)
+                q(bx + t * 5.98, by + j * 3.85, bz - 0.26, 0.91, 0.94, 0.23, brass)
+                q(bx + t * 5.86, by + j * 3.84, bz + 0.87, 0.48, 0.48, 0.27, brass, 45)
+            cross(cx, by, bz + 0.9, 1.65, brass)
+            for j in [-1, 1]:
+                q(cx + j * 1.18, by, bz + 0.91, 0.22, 3.35, 0.22, bronze, j * 22)
+            for i in range(5):
+                q(
+                    bx + t * 3.02,
+                    by,
+                    bz - 0.04 - i * 0.14,
+                    5.73 - 0.11 * (i % 2),
+                    7.97 - 0.13 * (i % 2),
+                    0.15,
+                    [flax, cream, linen, ash, cream][i],
+                    folio=("text", "text") if i == 4 else None,
+                )
+            # Pendants stay on the binding below the leaf's swept area.
+            if t > 0:
+                for j in [-1, 1]:
+                    q(cx + 0.96 + j * 0.29, by - 4.93, bz - 0.63, 0.49, 2.67 + j * 0.54, 0.23, wine, j * 10)
+                q(cx + 0.96, by - 4.79, bz - 0.83, 1.24, 1.24, 0.39, wine, 45)
+                q(cx + 0.96, by - 4.79, bz - 1.09, 1.13, 1.13, 0.29, red)
+                q(cx + 0.96, by - 4.79, bz - 1.29, 0.27, 0.77, 0.14, brass)
+            else:
+                q(cx - 1.29, by - 4.68, bz - 0.57, 0.53, 2.32, 0.21, brass, -7)
+                q(cx - 1.36, by - 4.56, bz - 0.77, 0.97, 0.97, 0.26, wine, 45)
+            # One thin, double-sided sheet per half, turning about the same fold.
+            angle = -22 if t < 0 else 25
+            node("leaf_" + side, "book_spine", (bx, by, bz - 0.78), rot=(0, angle, 0))
+            q(bx + t * 3.01, by, bz - 0.78, 5.51, 7.72, 0.061, cream,
+              folio=("cross" if t < 0 else "text", "text" if t < 0 else "cross"))
     atlas = texture(parts, rng, name)
     atlas.save(tex / f"{name}.png")
     data = dict(
