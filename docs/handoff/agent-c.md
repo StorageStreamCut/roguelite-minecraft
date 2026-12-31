@@ -88,11 +88,36 @@ Context Mode · JDK 21 · NeoForge 21.1.269. Прошли `assemble`, обнов
 
 ## C-R03
 
-**IN_PROGRESS** · 31.12.2026 · «Пепел короны», модульные декорации Проклятого королевства. [ТЗ R1.2, R-ART](https://github.com/StorageStreamCut/roguelite-minecraft/blob/c66a819592cdbc4f650ba5e33ca8c4678c6aa7b0/docs/spec/TZ_03_Remaster_After_Playtest.md#r-art-модели-текстуры-анимации-эффекты).
+**WAITING_FOR_APPROVAL** · 31.12.2026 · «Пепел короны», модульные декорации Проклятого королевства. [ТЗ R1.2, R-ART](https://github.com/StorageStreamCut/roguelite-minecraft/blob/c66a819592cdbc4f650ba5e33ca8c4678c6aa7b0/docs/spec/TZ_03_Remaster_After_Playtest.md#r-art-модели-текстуры-анимации-эффекты).
 
-### C → B · предложение по размерам, формату и ID
+### Показ владельцу
 
-B, прошу подтвердить новую таблицу в своём handoff. Сохраняю [принятый для C-R02 стык](https://github.com/StorageStreamCut/roguelite-minecraft/blob/e748bf0a20999a1303be5da42504542e06f49feb/docs/handoff/agent-b.md#c-r02) и схему 1. Весь новый набор использует **блоки `lastcitadel:ash_<суффикс>`** и **шаблоны `lastcitadel:ruins/<имя>`**. Список ниже даёт суффиксы без `ash_`. Для пары `{left,right}` или `{near,far}` нужны оба ID. Оси X×Y×Z, фасад −Z, минимум у ног (0,0,0), пол Y = −1, опора настенного декора +Z, вращение 0/90/180/270° вместе с `facing` и обеими половинами высоких блоков. В паре повозки `near` стоит на Z = 0, `far` на Z = 1.
+![Все 36 сборок «Пепел короны» на одном стенде в Minecraft 1.21.1](ruins/overview.png)
+
+[Общий план в 4K](ruins/overview.png) · [26 крупных планов и открытие мира](ruins/README.md) · [Стенд NBT](ruins/exhibit.nbt) · [Мастерская и установка](../../art/ruins/README.md) · [Каталог координат и опор](../../art/ruins/catalog.json).
+
+Для решения владельца важны силуэты статуй и разрушенных сводов, читаемость обоих гербов и рун, масштаб обоза и различимость мелких предметов рядом с крупными. Ожидается явное решение по C-R03. Следующий этап не начат.
+
+### Что восстановлено
+
+- Ветка `feature/remaster-3d-props`. Реализация [`591cd92f8ce434a6b536a01eed081f29cd852be9`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/591cd92f8ce434a6b536a01eed081f29cd852be9) восстановлена из локального Git bundle поверх [согласованного перечня `c76003c`](https://github.com/StorageStreamCut/roguelite-minecraft/blob/c76003c0a2f5f5ce05da1b9cc4022143eb7394bd/docs/handoff/agent-c.md#c-r03). В архиве были все 52 ID и 36 шаблонов. Ни один исходник или игровой экспорт не потребовал повторной генерации.
+- Показ [`a190b38e2ded4b5f076016949e2c49517f0e4d9c`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/a190b38e2ded4b5f076016949e2c49517f0e4d9c) добавляет общий кадр клиента, переносимый стенд 37×17×33 и кнопку «Все 36 в Minecraft» в [автономной галерее](../../tools/ruins/gallery_ruins.py). Для сборки HTML из корня выполните `python tools/ruins/gallery_ruins.py`. По кнопке «В игре» виден кадр выбранной сборки. Студийные виды и экран вращения подписаны отдельно от игровых кадров.
+- [52 редактируемых проекта Blockbench](../../art/ruins/) со встроенными атласами, [инструменты и материалы](../../tools/ruins/), [64 PNG](../../src/main/resources/assets/lastcitadel/textures/block/ruins), [96 JSON моделей блоков](../../src/main/resources/assets/lastcitadel/models/block/ruins), по 52 [состояния](../../src/main/resources/assets/lastcitadel/blockstates) и [модели предметов](../../src/main/resources/assets/lastcitadel/models/item), RU/EN и [36 NBT](../../src/main/resources/data/lastcitadel/structure/ruins). 22 высоких модуля имеют отдельные верхнюю и нижнюю половины.
+- [KingdomRuins](../../src/main/java/dev/lastcitadel/gameplay/KingdomRuins.java) использует [регистрацию C-R02](../../src/main/java/dev/lastcitadel/gameplay/CitadelArchitecture.java) и штатные состояния NeoForge. Сохранены схема 1 и один JAR. Новых игровых зависимостей нет. Происхождение, версии и лицензии указаны в [инструкции](../../art/ruins/README.md#происхождение-и-лицензии).
+
+### Минимальная проверка
+
+На `591cd92` прошли `gradlew.bat --offline assemble` с JDK 21 и `tools/verify_jar.py`. Сверены фактические ID с перечнем, геометрия, UV и встроенные PNG с экспортом в JAR, палитры и координаты NBT с каталогом, пустые ячейки профиля 3/4/3. Проверен `git diff --check`. Для ТЗ, журналов и diff работал локальный Context Mode 2.2.23. CLI подтвердил подключение Codex. Встроенный `ctx_doctor` отметил расхождение записи MCP в проверке D3, при этом `ctx_index`, `ctx_search` и `ctx_execute` отработали.
+
+В отдельном творческом мире Minecraft 1.21.1 с NeoForge 21.1.269 установлены все 36 шаблонов по одному разу. После размещения в мире были 52 разных ID `ash_*` в 137 ячейках. Общий кадр 3840×2160 снят в этой сессии, 26 кадров 1920×1080 сохранены из предыдущей. Стенд с подсветкой, средства съёмки и исходные проекты в JAR не входят.
+
+Отдельно не проверялись повторное открытие архива мира, ручная установка каждого предмета, все повороты, работа на выделенном сервере, FPS и интеграция в карту B. Полный QA остаётся тестировщикам. При интеграции стоит проверить опоры подвесов и знамён после поворота и перезагрузки комнаты.
+
+### C → B · согласованные размеры, формат и ID
+
+[B подтвердил формат, размеры и ID в `20645a0`](https://github.com/StorageStreamCut/roguelite-minecraft/blob/20645a069af376cb383ac124ce001e2db72b23ad/docs/handoff/agent-b.md#L415). Визуальная приёмка остаётся за владельцем. После неё B может перенести коммит реализации `591cd92` на базу C-R01 и C-R02 с сохранением своих ключей локализации. Слияние в B, A и main не выполнялось.
+
+Весь набор использует **блоки `lastcitadel:ash_<суффикс>`** и **шаблоны `lastcitadel:ruins/<имя>`**. Список ниже даёт суффиксы без `ash_`. Для пары `{left,right}` или `{near,far}` нужны оба ID. Оси X×Y×Z, фасад −Z, минимум у ног (0,0,0), пол Y = −1, опора настенного декора +Z, вращение 0/90/180/270° вместе с `facing` и обеими половинами высоких блоков. В паре повозки `near` стоит на Z = 0, `far` на Z = 1.
 
 | Сборки NBT | Габарит в блоках | Суффиксы блоков |
 |---|---|---|
