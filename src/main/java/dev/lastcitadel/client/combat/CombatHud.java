@@ -2,6 +2,13 @@ package dev.lastcitadel.client.combat;
 
 import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.gameplay.Hero;
+import dev.lastcitadel.client.ClientNetwork;
+import dev.lastcitadel.client.MenuArt;
+import dev.lastcitadel.client.UiViewport;
+import dev.lastcitadel.client.V3;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import static dev.lastcitadel.client.V3.*;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -24,8 +31,7 @@ import static net.neoforged.neoforge.client.gui.VanillaGuiLayers.*;
 
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class CombatHud {
-    private static final int GOLD = 0xfff6d595, TEXT = 0xfff5efff, MINT = 0xff85e3cd, RED = 0xffff8887;
-    private static final int INK = 0xe5111022, MUTED = 0xffb7accc, LINE = 0xffa77d50;
+    private static final int TEXT = IVORY, MINT = GREEN;
     private static final ResourceLocation ARENA=id("arena");
     private static final Set<ResourceLocation> HIDDEN = Set.of(HOTBAR, EXPERIENCE_BAR, EXPERIENCE_LEVEL,
             PLAYER_HEALTH, ARMOR_LEVEL, FOOD_LEVEL, VEHICLE_HEALTH, AIR_LEVEL, SELECTED_ITEM_NAME,
@@ -242,108 +248,6 @@ public final class CombatHud {
         return font.width(text)<=width ? text : font.plainSubstrByWidth(text,Math.max(0,width-font.width("…")))+"…";
     }
 
-    private static String key(Font font, KeyMapping mapping, int width) {
-        return fit(font, mapping.getTranslatedKeyMessage().getString(),width);
-    }
-
-    private static void bar(GuiGraphics g, int x, int y, int width, float fraction, int color) {
-        int end = x+1+Math.round((width-2)*Math.clamp(fraction,0f,1f));
-        g.fill(x,y,x+width,y+6,LINE);
-        g.fill(x+1,y+1,x+width-1,y+5,0xff311828);
-        if (end>x+1) {
-            g.fill(x+1,y+1,end,y+5,color);
-            g.fill(x+1,y+1,end,y+2,0x55ffffff);
-        }
-    }
-
-    private static String hp(CombatSnapshot c) {
-        return (int)Math.ceil(c.hp())+" / "+(int)Math.ceil(c.maxHp());
-    }
-
-    private static String state(Member m) {
-        if (!m.connected()) return "Нет связи";
-        return switch (m.life()) {
-            case SPECTATING_DEAD -> "Наблюдает";
-            case REVIVING -> "Возрождение";
-            case ALIVE -> hp(m.combat());
-        };
-    }
-
-    private static void party(GuiGraphics g, Font f, View view, Member me) {
-        int w=g.guiWidth(), row=5, width=Math.min(172,w/2+8);
-        for (var ally : view.party().players()) {
-            if (ally.id().equals(me.id())) continue;
-            var text=state(ally);
-            int right=width-f.width(text);
-            boolean back = returned(view,ally);
-            g.fill(4,row,width+4,row+13,back ? 0xf017433f : INK);
-            if (back) g.fill(4,row,6,row+13,MINT);
-            var hero=Hero.find(ally.classId());
-            if (hero!=null)
-                g.blit(id("textures/gui/"+hero.key.getPath()+".png"),6,row+1,11,11,0,0,32,32,32,32);
-            g.drawString(f,fit(f,ally.name(),right-23),20,row+2,TEXT);
-            var c=ally.combat();
-            if (ally.connected() && ally.life()==Life.ALIVE && c.maxHp()>0) {
-                int end=5+Math.round((width-2)*Math.clamp(c.hp()/c.maxHp(),0f,1f));
-                g.fill(5,row+11,width+3,row+13,0xff3d2334);
-                g.fill(5,row+11,end,row+13,c.hp() < .3f*c.maxHp() ? RED : MINT);
-            }
-            g.drawString(f,text,right,row+2,!ally.connected() ? MUTED : ally.life()==Life.ALIVE ? MINT : RED);
-            row+=14;
-        }
-        String balance="Этап "+view.run().stage()+"   ◆ "+view.run().wallet();
-        g.fill(w-f.width(balance)-14,5,w-4,20,INK);
-        g.drawString(f,balance,w-f.width(balance)-9,9,GOLD);
-    }
-
-    private static void objective(GuiGraphics g, Font f, View view) {
-        int w=g.guiWidth(), width=Math.min(w-12,348);
-        var obj=view.run().objective();
-        boolean boss=obj.bossPhase()>0;
-        String name=switch (view.run().phase()) {
-            case ROUTE_SELECTION -> "Выбор маршрута · " + Minecraft.getInstance().options.keyUse.getTranslatedKeyMessage().getString() + " по порталу";
-            case TRANSITION, STARTING -> "Переход";
-            case NODE_CLEARED -> "Узел пройден";
-            default -> obj.title();
-        };
-        if (name.isBlank()) return;
-        String tail="";
-        if (obj.goal()>0) tail+="  "+obj.progress()+"/"+obj.goal();
-        boolean king=obj.id().equals(id("king"));
-        if (king) tail+="  ·  Фаза "+obj.bossPhase();
-        if (obj.ticksLeft()>0) tail+="  ·  "+(king ? seconds(obj.ticksLeft()) : ((obj.ticksLeft()+19L)/20)+" с");
-        var title=fit(f,name,width-10-f.width(tail))+tail;
-        int y=view.party().players().size()>1 ? 49 : 23;
-        int x=(w-width)/2;
-        boolean siege=obj.id().equals(id("siege")) && obj.goal()>0;
-        g.fill(x,y,x+width,y+(boss || siege ? 22 : 14),INK);
-        g.drawCenteredString(f,title,w/2,y+3,boss ? RED : GOLD);
-        if (boss) bar(g,x+4,y+14,width-8,obj.bossFraction(),0xffcf3c5a);
-        if (siege) {
-            float fraction=(float)obj.progress()/obj.goal();
-            bar(g,x+4,y+14,width-8,fraction,fraction<.35f ? RED : MINT);
-        }
-    }
-
-    private static String seconds(int ticks) {
-        long tenths=(ticks+1L)/2;
-        return ticks<=60 ? tenths/10+","+(tenths%10)+" с" : ((ticks+19L)/20)+" с";
-    }
-
-    private static void ability(GuiGraphics g, Font f, Hero hero, int i, int ticks, int x, int y, int width) {
-        g.blit(id("textures/gui/"+hero.key.getPath()+"_"+(i+1)+".png"),x,y,0,0,16,16,16,16);
-        String time=ticks>0 ? seconds(ticks) : "";
-        if (ticks>0) {
-            int shade=(int)Math.ceil(16*Math.min(1,(double)ticks/hero.baseCooldown(i)));
-            g.fill(x,y+16-shade,x+16,y+16,0xac0d0a1e);
-        } else g.fill(x,y+16,x+16,y+17,tint(hero));
-        String bind=key(f,KEYS[i],Math.min(37,width/4));
-        int left=x+21+f.width(bind);
-        g.drawString(f,bind,x+18,y+4,GOLD);
-        g.drawString(f,fit(f,i==0 ? hero.first : hero.second,x+width-left-f.width(time)-3),left,y+4,ticks>0 ? MUTED : TEXT);
-        g.drawString(f,time,x+width-f.width(time),y+4,MINT);
-    }
-
     private static String effect(ResourceLocation id) {
         if (id.getPath().startsWith("hunter_"))
             return Component.translatable("effect.lastcitadel.hunter", id.getPath().substring(7)).getString();
@@ -364,95 +268,220 @@ public final class CombatHud {
         return name == null ? null : id("textures/gui/"+name+".png");
     }
 
-    private static void effects(GuiGraphics g, Font f, CombatSnapshot c, int bottom, boolean expanded) {
-        var list=c.effects();
-        if (list.isEmpty()) return;
-        int w=g.guiWidth();
-        // Keep the 32-entry wire limit clear of the group and objective at 320 x 240.
-        int rows=Math.max(1,(bottom-72)/13);
-        int cols=expanded ? Math.max(Math.ceilDiv(list.size(),rows),Math.clamp(w/140,2,4)) : 1;
-        int width=expanded ? Math.min(154,(w-10)/cols) : Math.min(154,w/2);
-        int limit=expanded ? list.size() : Math.min(3,list.size());
-        for (int i=0;i<limit;i++) {
-            int right=w-5-(i%cols)*width, y=bottom-13*(i/cols+1);
-            var id=list.get(i);
-            String label=effect(id);
-            boolean more = !expanded && i==limit-1 && list.size()>limit;
-            if (more) label="+"+(list.size()-limit+1)+"  ·  "+key(f,DETAILS,42)+"  Эффекты";
-            var icon = more ? null : effectIcon(id);
-            int pad = icon == null ? 8 : 20;
-            label=fit(f,label,width-pad);
-            int color=switch(id.getPath()) {
-                case "weakness","curse","sacrifice" -> RED;
-                default -> MINT;
-            };
-            int left = expanded ? right-width : right-f.width(label)-pad;
-            g.fill(left,y,right,y+12,INK);
-            if (icon != null) g.blit(icon,left+2,y,12,12,0,0,16,16,16,16);
-            g.drawString(f,label,right-f.width(label)-4,y+2,color);
-        }
-    }
-
     public static void paint(GuiGraphics g, View view, Member member) {
-        paint(g,view,member,DETAILS.isDown());
+        paint(g, view, member, DETAILS.isDown());
     }
 
     public static void paint(GuiGraphics g, View view, Member member, boolean expanded) {
-        var f=Minecraft.getInstance().font;
-        var hero=Hero.find(member.classId());
-        if (hero==null) return;
-        var c=member.combat();
-        int w=g.guiWidth(), y=g.guiHeight()-48;
-        party(g,f,view,member);
-        objective(g,f,view);
-        if (member.life()!=Life.ALIVE) {
-            String status=member.life()==Life.REVIVING ? "Возрождение" : "Вы погибли · Наблюдение";
-            g.fill(0,y,w,y+48,INK);
-            g.drawCenteredString(f,status,w/2,y+9,GOLD);
-            if (member.life()!=Life.REVIVING)
-                g.drawCenteredString(f,"Возврат через носителя души или торговца",w/2,y+25,TEXT);
-            return;
+        var hero = Hero.find(member.classId());
+        if (hero == null) return;
+        try (var ui = new V3(g, UiViewport.fit(g.guiWidth(), g.guiHeight()))) {
+            ui.background(VEIL);
+            roster(ui, view, member, hero);
+            mission(ui, view, member);
+            if (member.life() != Life.ALIVE) {
+                ui.heading(member.life() == Life.REVIVING ? "Возрождение" : "Вы погибли · Наблюдение",
+                        800, 789, 41, 840, PALE);
+                if (member.life() != Life.REVIVING)
+                    ui.center("Возврат через носителя души или торговца", 800, 845, 22, 810, IVORY);
+                return;
+            }
+            if (returned(view, member))
+                ui.center("Вы вернулись в бой", 800, 690, 23, 581, GREEN);
+            equipment(ui, member);
+            ability(ui, hero, 0, member.combat().firstCooldown(), 746);
+            ability(ui, hero, 1, member.combat().secondCooldown(), 854);
+            effects(ui, member.combat(), expanded);
         }
-        if (returned(view,member) && !expanded) {
-            var message=fit(f,Component.translatable("hud.lastcitadel.revived").getString(),w/2-36);
-            g.fill(4,y-22,30+f.width(message),y-4,0xf017433f);
-            g.blit(id("textures/gui/revival.png"),6,y-21,0,0,16,16,16,16);
-            g.drawString(f,message,25,y-17,MINT);
+    }
+
+    private static void bar(V3 ui, int x, int y, int width, int height, float health) {
+        int end = Math.round((width - 4) * Math.clamp(health, 0f, 1f));
+        ui.g.fill(x - 1, y - 1, x + width + 1, y + height + 1, 0xff241811);
+        ui.border(x, y, width, height, 0xff977e52);
+        ui.g.fill(x + 2, y + 2, x + width - 2, y + height - 2, 0xff272021);
+        if (end > 0) ui.g.fillGradient(x + 2, y + 2, x + 2 + end, y + height - 2, 0xffe66548, 0xff830f0c);
+        ui.diamond(x + width, y + height / 2, height / 2 + 1, GOLD);
+        ui.diamond(x + width, y + height / 2, height / 2 - 2, 0xff543e26);
+    }
+
+    private static String hp(CombatSnapshot c) {
+        return (int)Math.ceil(c.hp()) + " / " + (int)Math.ceil(c.maxHp());
+    }
+
+    private static void roster(V3 ui, View view, Member me, Hero hero) {
+        var c = me.combat();
+        ui.art(crest(me.classId()), 68, 64, 77);
+        ui.title(me.name(), 113, 44, 32, 164, IVORY);
+        ui.right(hp(c), 352, 48, 18, 83, PALE);
+        bar(ui, 113, 63, 238, 13, c.maxHp() == 0 ? 0 : c.hp() / c.maxHp());
+        var passive = switch (hero) {
+            case WARRIOR -> Art.HARD;
+            case RANGER -> Art.HUNT;
+            case MAGE -> Art.CHARGE;
+            case PRIEST -> Art.GRACE;
+        };
+        ui.art(passive, 124, 92, 24);
+        String passiveText = hero.passive;
+        for (var e : c.effects()) {
+            String id = e.getPath();
+            if (id.startsWith("hunter_") || id.startsWith("overload_") || id.equals("hardened")) passiveText = effect(e);
         }
-        effects(g,f,c,y-3,expanded);
-        int span=Math.min(490,w-8), left=(w-span)/2, a=span*28/100, b=span*44/100;
-        g.fillGradient(left,y,left+span,y+45,0xf0201b32,0xf00d0b1c);
-        g.fill(left,y,left+span,y+1,LINE);
-        g.fill(left,y,left+a,y+1,tint(hero));
-        g.fill(left+a-3,y+5,left+a-2,y+41,0xff645475);
-        bar(g,left+6,y+6,a-12,c.maxHp()>0 ? c.hp()/c.maxHp() : 0,0xffcd394e);
-        g.drawString(f,fit(f,hp(c),a-10),left+6,y+16,TEXT);
-        String passive=hero.passive;
-        for (var effect : c.effects()) {
-            String key=effect.getPath();
-            if (key.startsWith("hunter_") || key.startsWith("overload_") || key.equals("hardened"))
-                passive=effect(effect);
+        ui.label(passiveText, 142, 92, 16, 133, PALE);
+        for (int i = 0; i < Math.min(c.effects().size(), 3); i++) {
+            if (i == 2 && c.effects().size() > 3) ui.label("+" + (c.effects().size() - 2), 340, 92, 16, 42, GOLD);
+            else statusIcon(ui, c.effects().get(i), 292 + i * 27, 92, 24);
         }
-        g.drawString(f,fit(f,passive,a-10),left+6,y+29,tint(hero));
-        ability(g,f,hero,0,c.firstCooldown(),left+a+2,y+5,b-10);
-        ability(g,f,hero,1,c.secondCooldown(),left+a+2,y+24,b-10);
-        int x=left+a+b, width=span-a-b;
-        if (c.weaponId().equals(EMPTY)) return;
-        var item=Component.translatable("item.lastcitadel."+c.weaponId().getPath()).getString();
-        g.fill(x,y+3,x+1,y+42,0xff645475);
-        g.blit(id("textures/item/"+c.weaponId().getPath()+".png"),x+4,y+4,16,16,0,0,16,16,16,16);
-        int keySpace=(width-27)/2;
-        var actor=Minecraft.getInstance().player;
-        for (int slot=0;slot<=1;slot++) {
-            boolean known=actor!=null && actor.getUUID().equals(member.id());
-            boolean selected=known && actor.getInventory().selected==slot;
-            boolean empty=known && actor.getInventory().getItem(slot).isEmpty();
-            int start=x+23+slot*keySpace;
-            g.fill(start,y+5,start+keySpace-2,y+20,selected ? 0xff6a493c : 0xff2e2942);
-            if (selected) g.fill(start,y+19,start+keySpace-2,y+20,GOLD);
-            g.drawCenteredString(f,key(f,KEYS[slot+2],keySpace-5),start+keySpace/2-1,y+8,
-                    empty ? 0xff85788e : selected ? GOLD : TEXT);
+
+        int y = 132;
+        for (var ally : view.party().players()) {
+            if (ally.id().equals(me.id())) continue;
+            boolean alive = ally.connected() && ally.life() == Life.ALIVE;
+            String state = !ally.connected() ? "Нет связи" : switch (ally.life()) {
+                case SPECTATING_DEAD -> "Наблюдает";
+                case REVIVING -> "Возрождение";
+                case ALIVE -> returned(view, ally) ? "Вернулся" : hp(ally.combat());
+            };
+            ui.art(crest(ally.classId()), 65, y + 4, 42);
+            ui.title(ally.name(), 96, y - 4, 24, 117, IVORY);
+            ui.right(state, 300, y - 2, 16, 85, alive ? returned(view, ally) ? GREEN : PALE : RED);
+            if (alive && ally.combat().maxHp() > 0)
+                bar(ui, 96, y + 12, 204, 9, ally.combat().hp() / ally.combat().maxHp());
+            else ui.rule(91, y + 13, 209);
+            y += 52;
         }
-        g.drawString(f,fit(f,item,width-8),x+4,y+28,TEXT);
+    }
+
+    private static void mission(V3 ui, View view, Member me) {
+        var run = view.run();
+        var o = run.objective();
+        ui.right("Этап " + run.stage(), 1446, 48, 19, 212, IVORY);
+        ui.art(Art.COIN, 1491, 46, 34);
+        ui.title(String.valueOf(run.wallet()), 1519, 47, 31, 74, PALE);
+        ui.rule(1296, 72, 274);
+        var mc = Minecraft.getInstance();
+        String timer = o.ticksLeft() > 0 ? seconds(o.ticksLeft()) : "";
+        if (run.phase() == Phase.ROUTE_SELECTION) {
+            ui.heading("Выбор маршрута", 1432, 101, 28, 265, PALE);
+            String key = me.life() != Life.ALIVE ? ClientNetwork.menuKey()
+                    : mc.options.keyUse.getTranslatedKeyMessage().getString() + " по порталу";
+            ui.right(key, 1553, 137, 19, 334, IVORY);
+        } else if (run.phase() == Phase.NODE_CLEARED || !view.message().isEmpty()) {
+            ui.right(view.message().isBlank() ? "Отряд выбирает награды" : ClientNetwork.menuKey() + "  ·  " + view.message(),
+                    1554, 112, 20, 461, PALE);
+        } else if (o.bossPhase() > 0) {
+            String[] cue = o.title().split(" · ", 2);
+            boolean king = o.id().equals(id("king"));
+            ui.heading(cue[0], 800, 40, 35, 598, IVORY);
+            bar(ui, 566, 67, 468, 14, o.bossFraction());
+            ui.diamond(566, 74, 8, GOLD);
+            String status = "Фаза " + o.bossPhase() + (cue.length > 1 ? "   ·   " + cue[1] : "");
+            ui.center(status + (timer.isBlank() ? "" : "    " + timer), 800, 101, 19, 575, PALE);
+            ui.heading(king ? "Одолейте короля" : "Одолейте рыцаря", 1433, 100, 28, 272, IVORY);
+        } else if (!o.title().isBlank()) {
+            ui.heading(o.title(), 1372, 102, 29, 370, IVORY);
+            String counts = o.goal() > 0 ? o.progress() + " / " + o.goal() : "";
+            ui.right(counts + (counts.isBlank() || timer.isBlank() ? "" : "     ·     ") + timer, 1552, 138, 19, 345, PALE);
+            if (o.id().equals(id("siege")) && o.goal() > 0)
+                bar(ui, 1302, 160, 247, 10, o.progress() / (float)o.goal());
+        }
+    }
+
+    private static void equipment(V3 ui, Member me) {
+        var actor = Minecraft.getInstance().player;
+        boolean known = actor != null && actor.getUUID().equals(me.id());
+        var active = me.combat().weaponId();
+        if (active.equals(EMPTY)) return;
+        String name = Component.translatableWithFallback("item.lastcitadel." + active.getPath(), active.getPath()).getString();
+        ui.heading(name, 141, 736, 26, 265, IVORY);
+        for (int slot = 0; slot < 2; slot++) {
+            int x = 86 + slot * 90;
+            var weapon = known ? BuiltInRegistries.ITEM.getKey(actor.getInventory().getItem(slot).getItem())
+                    : slot == 0 ? active : EMPTY;
+            boolean selected = active.equals(weapon) && (!known || actor.getInventory().selected == slot);
+            int size = selected ? 78 : 57;
+            if (selected) {
+                ui.art(Art.GLOW, x, 808, 132);
+                ui.rule(x - 53, 848, 106);
+            }
+            var art = MenuArt.icon(weapon);
+            if (art != null) ui.art(art, x, 803, size);
+            else if (MOD_ID.equals(weapon.getNamespace()) && !weapon.equals(EMPTY)) {
+                ui.image(id("textures/item/" + weapon.getPath() + ".png"), x - size / 2, 803 - size / 2, size, size);
+            } else ui.diamond(x, 806, 6, LINE);
+            ui.center(abilityKey(slot + 2), x, 869, 18, 77, selected ? PALE : DIM);
+        }
+    }
+
+    private static String seconds(int ticks) {
+        long tenths = (ticks + 1L) / 2;
+        return tenths / 10 + (tenths % 10 == 0 ? "" : "," + tenths % 10) + " с";
+    }
+
+    private static void ability(V3 ui, Hero hero, int slot, int ticks, int x) {
+        var skill = switch (hero) {
+            case WARRIOR -> slot == 0 ? Art.RAM : Art.BASTION;
+            case RANGER -> slot == 0 ? Art.ARROWS : Art.DASH;
+            case MAGE -> slot == 0 ? Art.METEOR : Art.ICE;
+            case PRIEST -> slot == 0 ? Art.SMITE : Art.SANCTIFY;
+        };
+        if (ticks == 0) ui.art(Art.GLOW, x, 802, 132);
+        ui.medal(skill, ticks == 0 ? Art.BRASS : Art.PATINA, x, 802, 76);
+        if (ticks > 0) {
+            float remaining = Math.min(1f, (float)ticks / hero.baseCooldown(slot));
+            arc(ui, x, 802, 0, 37, remaining, 0xbd03090f);
+            arc(ui, x, 802, 37, 41, 1f - remaining, 0xffcee2e8);
+            ui.center(seconds(ticks), x, 802, 22, 66, IVORY);
+        }
+        ui.center(abilityKey(slot), x, 865, 19, 97, PALE);
+    }
+
+    // One batch per sector. Remaining ticks are from the server, no local ability timer.
+    private static void arc(V3 ui, int x, int y, int inner, int outer, float fraction, int color) {
+        if (fraction <= 0) return;
+        int n = (int)Math.ceil(64 * fraction);
+        var matrix = ui.g.pose().last().pose();
+        var b = ui.g.bufferSource().getBuffer(RenderType.gui());
+        float dx = 0, dy = -1;
+        for (int i = 1; i <= n; i++) {
+            double theta = 2 * Math.PI * fraction * i / n;
+            float nextX = (float)Math.sin(theta), nextY = -(float)Math.cos(theta);
+            b.addVertex(matrix, x + dx * inner, y + dy * inner, 0).setColor(color);
+            b.addVertex(matrix, x + nextX * inner, y + nextY * inner, 0).setColor(color);
+            b.addVertex(matrix, x + nextX * outer, y + nextY * outer, 0).setColor(color);
+            b.addVertex(matrix, x + dx * outer, y + dy * outer, 0).setColor(color);
+            dx = nextX;
+            dy = nextY;
+        }
+        ui.g.flush();
+    }
+
+    private static void statusIcon(V3 ui, ResourceLocation effect, int x, int y, int size) {
+        var symbol = MenuArt.icon(effect);
+        if (symbol != null) ui.art(symbol, x, y, size);
+        else if (effectIcon(effect) != null)
+            ui.image(effectIcon(effect), x - size / 2, y - size / 2, size, size);
+        else ui.diamond(x, y, 6, GOLD);
+    }
+
+    private static void effects(V3 ui, CombatSnapshot c, boolean expanded) {
+        var list = c.effects();
+        String key = DETAILS.getTranslatedKeyMessage().getString();
+        ui.right(key + "     Эффекты", 1555, 858, 18, 266, IVORY);
+        if (!expanded) return;
+        int rows = Math.min(16, Math.max(1, list.size()));
+        int top = 807 - rows * 34;
+        ui.g.fill(list.size() > 16 ? 912 : 1221, top - 8, 1566, 818, 0xe50a0e10);
+        if (list.isEmpty()) ui.right("Нет активных эффектов", 1540, top + 16, 19, 310, MUTED);
+        for (int i = 0; i < list.size(); i++) {
+            var id = list.get(i);
+            int x = 1260 - i / rows * 313, y = top + (i % rows) * 34 + 16;
+            int color = switch (id.getPath()) {
+                case "weakness", "curse", "sacrifice" -> RED;
+                default -> GREEN;
+            };
+            statusIcon(ui, id, x, y, 28);
+            ui.label(effect(id), x + 26, y, 18, 261, color);
+        }
     }
 }

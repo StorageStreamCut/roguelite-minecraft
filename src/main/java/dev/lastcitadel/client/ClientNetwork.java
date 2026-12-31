@@ -14,7 +14,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 import static dev.lastcitadel.api.Contract.*;
@@ -22,6 +21,7 @@ import static dev.lastcitadel.api.Contract.*;
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class ClientNetwork {
     private static final KeyMapping MENU = new KeyMapping("Цитадель · вход и группа", GLFW.GLFW_KEY_G, "Last Citadel");
+    private static boolean menuDown;
     private ClientNetwork() {}
 
     @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
@@ -48,7 +48,9 @@ public final class ClientNetwork {
         var mc = Minecraft.getInstance();
         boolean press = false;
         while (MENU.consumeClick()) press = true;
-        if (press && mc.isWindowActive()) openMenu(mc);
+        boolean repeat = menuDown && MENU.isDown();
+        menuDown = MENU.isDown();
+        if (press && !repeat && mc.isWindowActive() && !mc.isPaused()) openMenu(mc);
     }
 
     static void openMenu(Minecraft mc) {
@@ -58,39 +60,15 @@ public final class ClientNetwork {
         if (view.party().partyId().equals(NONE)) mc.setScreen(new PartyScreen(view));
         else if (view.run().phase().lobby()) ClientBridge.send(Verb.OPEN, NONE, EMPTY, Panel.PARTY.ordinal());
         else if (view.run().phase() == Phase.ROUTE_SELECTION) ClientBridge.send(Verb.OPEN, NONE, EMPTY, Panel.ROUTE.ordinal());
-        else if (view.run().phase() == Phase.NODE_CLEARED || view.run().phase() == Phase.ACTIVE_NODE)
-            ClientBridge.send(Verb.OPEN, NONE, EMPTY, Panel.REWARD.ordinal());
-        else send(Intent.sync());
+        else if ((view.run().phase() == Phase.NODE_CLEARED || view.run().phase() == Phase.ACTIVE_NODE)
+                && !view.message().isBlank()) ClientBridge.send(Verb.OPEN, NONE, EMPTY, Panel.REWARD.ordinal());
     }
 
-    static String menuKey() { return MENU.getTranslatedKeyMessage().getString(); }
+    public static String menuKey() { return MENU.getTranslatedKeyMessage().getString(); }
 
     private static void hint(String text) {
         var player = Minecraft.getInstance().player;
         if (player != null) player.displayClientMessage(Component.literal(text).withColor(0xF6D595), true);
-    }
-
-    // The vanilla action bar lasts 60 ticks, often well into the next fight.
-    @SubscribeEvent public static void menuHint(RenderGuiEvent.Post event) {
-        var mc = Minecraft.getInstance();
-        if (mc.player == null || mc.screen != null || mc.options.hideGui) return;
-        var view = ClientBridge.current().orElse(null);
-        if (view == null || view.panel() != Panel.NONE) return;
-        var phase = view.run().phase();
-        String text;
-        if (phase == Phase.ROUTE_SELECTION) {
-            var use = mc.options.keyUse.getTranslatedKeyMessage().getString();
-            String controls = mc.player.isSpectator() ? MENU.getTranslatedKeyMessage().getString() : use + " по порталу";
-            text = "Выбор маршрута  ·  " + controls;
-        } else if ((phase == Phase.NODE_CLEARED || phase == Phase.ACTIVE_NODE) && !view.message().isBlank()) {
-            text = MENU.getTranslatedKeyMessage().getString() + "  ·  " + view.message();
-        } else if (phase == Phase.NODE_CLEARED) text = "Отряд выбирает награды";
-        else return;
-        var g = event.getGuiGraphics();
-        text = CitadelStyle.fit(mc.font, text, g.guiWidth() - 28);
-        int x = g.guiWidth() / 2, y = g.guiHeight() - 85, half = mc.font.width(text) / 2 + 8;
-        g.fill(x - half, y - 4, x + half, y + 12, 0xdf110f21);
-        g.drawCenteredString(mc.font, text, x, y, CitadelStyle.GOLD);
     }
 
     static void receive(View view) {
