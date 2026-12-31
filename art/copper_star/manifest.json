@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "worldId": "lastcitadel:cursed_kingdom",
+  "workshop": {
+    "level": "Copper-Star-BR01",
+    "origin": {"x": -23, "y": 74, "z": 1},
+    "facing": "NORTH",
+    "waterSurfaceY": 77,
+    "dataVersion": 3955
+  },
+  "template": {
+    "structure": "lastcitadel:citadel/copper_star",
+    "role": "LOBBY",
+    "size": {"x": 47, "y": 38, "z": 48},
+    "doors": [
+      {"socket": "hall", "face": "NORTH", "at": {"x": 23, "y": 5, "z": 0}}
+    ],
+    "markers": [
+      {"type": "SPAWN", "at": {"x": 23, "y": 5, "z": 2}, "tag": "workshop"},
+      {"type": "TAVERN", "at": {"x": 20, "y": 7, "z": 29}, "tag": "tavern"},
+      {"type": "NPC", "at": {"x": 17, "y": 7, "z": 29}, "tag": "innkeeper"},
+      {"type": "NPC", "at": {"x": 10, "y": 7, "z": 30}, "tag": "cook"},
+      {"type": "NPC", "at": {"x": 25, "y": 7, "z": 33}, "tag": "guest"},
+      {"type": "NPC", "at": {"x": 19, "y": 13, "z": 19}, "tag": "minstrel"},
+      {"type": "NPC", "at": {"x": 35, "y": 13, "z": 14}, "tag": "watchman"}
+    ],
+    "tags": ["workshop", "copper_star"]
+  }
+}

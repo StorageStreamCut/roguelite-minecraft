@@ -2,17 +2,29 @@
 import argparse
 import gzip
 import io
+import json
 from pathlib import Path
 import zlib
 
 import nbtlib as nbt
 
 ROOT = Path(__file__).resolve().parent
-WORLD = ROOT / 'world' / 'Copper-Star-BR01'
+MANIFEST = json.loads((ROOT / 'manifest.json').read_text(encoding='utf-8'))
+WORKSHOP = MANIFEST['workshop']
+ROOM = MANIFEST['template']
+WORLD = ROOT / 'world' / WORKSHOP['level']
 TEMPLATE = ROOT.parents[1] / 'src/main/resources/data/lastcitadel/structure/citadel/copper_star.nbt'
-MIN = (-23, 74, 1)
-SIZE = (47, 38, 48)
+SCHEMATIC = ROOT / 'copper_star.schem'
 SECTOR = 4096
+
+
+def xyz(point):
+    return tuple(point[axis] for axis in 'xyz')
+
+
+MIN = xyz(WORKSHOP['origin'])
+SIZE = xyz(ROOM['size'])
+ENTRY = xyz(next(m['at'] for m in ROOM['markers'] if m['type'] == 'SPAWN'))
 
 
 def save_gzip(data, path):
@@ -60,7 +72,7 @@ def region_crop(folder, dest):
 
 def structure_copy(path):
     model = nbt.load(path)
-    if tuple(model['size']) != SIZE or model['entities'] or model['DataVersion'] != 3955:
+    if tuple(model['size']) != SIZE or model['entities'] or model['DataVersion'] != WORKSHOP['dataVersion']:
         raise ValueError('Expected the B-R01 47×38×48 selection, no entities, Java 1.21.1')
     palette = model['palette']
     ignored = {'minecraft:air', 'minecraft:cave_air', 'minecraft:water', 'minecraft:structure_void'}
@@ -79,31 +91,75 @@ def structure_copy(path):
     return model
 
 
+def schematic(model):
+    """Sponge v3 clipboard. Preserve states and block entity data. Anchor the paste at the guest's feet."""
+    w, h, length = SIZE
+    states = nbt.Compound({'minecraft:air': nbt.Int(0)})
+    for i, block in enumerate(model['palette'], 1):
+        key = str(block['Name'])
+        props = sorted(block.get('Properties', {}).items())
+        if props:
+            key += '[' + ','.join(f'{k}={v}' for k, v in props) + ']'
+        states[key] = nbt.Int(i)
+    cells = [0] * (w * length * h)
+    entities = nbt.List[nbt.Compound]()
+    for b in model['blocks']:
+        x, y, z = map(int, b['pos'])
+        cells[x + w * (z + length * y)] = int(b['state']) + 1
+        if 'nbt' in b:
+            data = nbt.Compound(b['nbt'])
+            entities.append(nbt.Compound(Pos=nbt.IntArray([x, y, z]), Id=data.pop('id'), Data=data))
+    for marker in ROOM['doors'] + ROOM['markers']:
+        x, y, z = xyz(marker['at'])
+        if not (0 <= x < w and 0 < y < h - 1 and 0 <= z < length):
+            raise ValueError(f'Outside structure: {marker}')
+        index = x + w * (z + length * y)
+        if not cells[index - w * length] or cells[index] or cells[index + w * length]:
+            raise ValueError(f'Check floor and clearance: {marker}')
+    # Unsigned palette indices use seven payload bits per byte, low group first.
+    stream = []
+    for value in cells:
+        while value >= 128:
+            stream.append((value & 127) - 128)  # NBT's byte array is signed
+            value >>= 7
+        stream.append(value)
+    blocks = nbt.Compound(Palette=states, Data=nbt.ByteArray(stream), BlockEntities=entities)
+    metadata = nbt.Compound(Name=nbt.String(WORKSHOP['level']),
+                            RequiredMods=nbt.List[nbt.String](['lastcitadel']))
+    return nbt.File({'Schematic': nbt.Compound(
+        Version=nbt.Int(3), DataVersion=model['DataVersion'], Metadata=metadata,
+        Width=nbt.Short(w), Height=nbt.Short(h), Length=nbt.Short(length),
+        Offset=nbt.IntArray([-i for i in ENTRY]), Blocks=blocks)})
+
+
 def copy(world, source):
     if world.resolve() == WORLD.resolve():
         raise ValueError('Edit a copy of the saved map and export from that copy.')
     level = nbt.load(world / 'level.dat')
     data = level['Data']
-    if data['DataVersion'] != 3955 or data['LevelName'] != 'Copper-Star-BR01':
+    if data['DataVersion'] != WORKSHOP['dataVersion'] or data['LevelName'] != WORKSHOP['level']:
         raise ValueError('Use the named B-R01 workshop world only')
     model = structure_copy(source)
+    clipboard = schematic(model)
     # Retain Creative mode and a first-person view on the landing. No local profile or inventory.
     player = data['Player']
     for key in ('UUID', 'RootVehicle', 'ShoulderEntityLeft', 'ShoulderEntityRight', 'LastDeathLocation'):
         player.pop(key, None)
     for key in ('Inventory', 'EnderItems'):
         player[key] = nbt.List[nbt.Compound]()
-    player['Pos'] = nbt.List[nbt.Double]([.5, 79, 3.5])
+    x, y, z = (base + offset for base, offset in zip(MIN, ENTRY))
+    player['Pos'] = nbt.List[nbt.Double]([x + .5, y, z + .5])
     player['Motion'] = nbt.List[nbt.Double]([0, 0, 0])
     player['Rotation'] = nbt.List[nbt.Float]([0, -13])
     player['OnGround'] = nbt.Byte(1)
     player['abilities']['flying'] = nbt.Byte(0)
-    data['SpawnX'], data['SpawnY'], data['SpawnZ'] = map(nbt.Int, (0, 79, 3))
+    data['SpawnX'], data['SpawnY'], data['SpawnZ'] = map(nbt.Int, (x, y, z))
     data['SpawnAngle'] = nbt.Float(0)
     region_crop(world / 'region', WORLD / 'region')
     save_gzip(level, WORLD / 'level.dat')
     save_gzip(model, TEMPLATE)
-    print(f'{len(model["blocks"])} occupied cells, {len(model["palette"])} states. World and NBT saved.')
+    save_gzip(clipboard, SCHEMATIC)
+    print(f'{len(model["blocks"])} occupied cells, {len(model["palette"])} states. World, NBT and schematic saved.')
 
 
 if __name__ == '__main__':
