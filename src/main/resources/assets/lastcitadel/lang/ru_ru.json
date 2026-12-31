@@ -132,5 +132,9 @@
   "block.lastcitadel.inn_slate_slab": "Полуночный карниз",
   "block.lastcitadel.inn_slate_stairs": "Скат полуночной кровли",
   "block.lastcitadel.inn_patina_slab": "Карниз с патиной",
-  "block.lastcitadel.inn_patina_stairs": "Скат кровли с патиной"
+  "block.lastcitadel.inn_patina_stairs": "Скат кровли с патиной",
+  "block.lastcitadel.inn_leaded": "Сумеречный переплёт",
+  "block.lastcitadel.inn_kiln": "Бирюзовые изразцы",
+  "block.lastcitadel.inn_vine": "Золочёный хмель",
+  "block.lastcitadel.inn_embers": "Светильник из просечной меди"
 }

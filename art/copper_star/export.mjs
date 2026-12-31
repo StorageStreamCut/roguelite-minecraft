@@ -17,6 +17,10 @@ const names = {
   strap: ['Banded oak', 'Окованный дуб'],
   carving: ['Carved coffer', 'Резной кессон'],
   lens: ['Amber bullseyes', 'Янтарное стекло'],
+  leaded: ['Evening glass', 'Сумеречный переплёт'],
+  kiln: ['Sea-glaze stove tiles', 'Бирюзовые изразцы'],
+  vine: ['Gilt hop frieze', 'Золочёный хмель'],
+  embers: ['Pierced copper light', 'Светильник из просечной меди'],
   cask: ['Cooper’s panel', 'Панель бондаря'],
   cupboard: ['Cellar shelves', 'Полки погреба'],
   star: ['Copper Star inlay', 'Инкрустация «Медная звезда»'],
@@ -87,7 +91,7 @@ for(const key of Object.keys(names)) {
     for(const v of versions) model(v,'cube_all',{all:sprite(v)})
     add(key,{'':versions.map(k=>state(k))},'inn/'+versions[0])
   } else {
-    if(['cask','cupboard','wainscot','brace','strap','lens'].includes(key))
+    if(['cask','cupboard','wainscot','brace','strap','lens','leaded','vine'].includes(key))
       model(key,'cube_column',{side:sprite(key),end:sprite('boards2')})
     else model(key,'cube_all',{all:sprite(key)})
     add(key,{'':state(key)})

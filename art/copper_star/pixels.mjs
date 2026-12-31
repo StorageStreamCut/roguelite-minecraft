@@ -221,6 +221,79 @@ rect(1,2,1,27,sienna);rect(17,2,1,27,oak);rect(30,2,1,27,bronze)
 for(const x of [7,24]){lozenge(x,14,4,bronze);lozenge(x,14,3,gold);lozenge(x,14,2,0xffcb50);lozenge(x,14,1,pearl)}
 keep('lens')
 
+// Evening lights on the quay. Diagonal leading joins across both seams.
+start((x,y)=>{
+  const u=mod(x+y,16), v=mod(x-y-1,16), n=field(x,y,50)
+  const band=mod(Math.floor((x+y)/16)+Math.floor((x-y-1)/16),2)
+  if(u===0 || v===0) return shadeBy(0x161b31,n)
+  if(u===1 || v===15) return shadeBy(0x887364,n)
+  if(u===15 || v===1) return shadeBy(0x122741,n)
+  const streak=u===5 || u===6 || u===9 ? 15 : 0
+  return shadeBy(band ? 0x366687 : 0x285367,streak + n + 7*Math.cos(y*Math.PI/16))
+})
+for(const x of [0,16,32])for(const y of [0,16,32]){
+  lozenge(x,y,4,0x38212a); lozenge(x,y,3,0xba6b38)
+  lozenge(x,y,2,0xf6bd60); lozenge(x,y,1,0xffedb5)
+}
+for(const x of [8,24])for(const y of [8,24]){
+  lozenge(x,y,3,0x141c2b);lozenge(x,y,2,0x74a7aa);pixel(x,y,0xd3ede1)
+}
+keep('leaded')
+
+// Four relief tiles. Hand-painted blue-green glaze, clay peeking through the chipped rims.
+start((x,y)=>shadeBy(0x452833,field(x,y,6)))
+for(const x of [0,16]) for(const y of [0,16]){
+  for(let j=1;j<16;j++)for(let i=1;i<16;i++)
+    pixel(x+i,y+j,shadeBy((x===y ? 0x1b6363 : 0x235766),field(x+i,y+j,8)+8-j))
+  rim(x+1,y+1,15,15,0x599487,0x132d40)
+  rim(x+2,y+2,13,13,0x163f49,0x418883)
+  const u=x+8,v=y+8
+  lozenge(u,v,6,0x123742);lozenge(u,v,5,0x73ac95);lozenge(u,v,4,0x286174)
+  for(const a of [-1,1])for(const b of [-1,1]){
+    pixel(u+4*a,v+4*b,0xaec194);pixel(u+a,v+2*b,0x679587)
+    pixel(u+2*a,v+b,0x679587)
+  }
+  lozenge(u,v,2,0x0d404c);lozenge(u,v,1,0xe29d4b);pixel(u,v,0xffdd85)
+}
+for(const [x,y] of [[4,1],[5,1],[17,11],[24,18],[31,26],[14,20]])pixel(x,y,0x935035)
+keep('kiln')
+
+// Carved frieze for the malt gallery. Two interlocking hop shoots per repeat.
+start((x,y)=>shadeBy(0x183932,grain(x,y,8)-(Math.abs(y-15)>8?12:0)))
+rail(0);rail(27)
+for(const y of [5,25]) { rect(0,y,32,1,0xc17e34);rect(0,y+1,32,1,0x62311c) }
+for (let x=0;x<N;x++) {
+  const y=16+Math.round(4.5*Math.sin(Math.PI*x/16))
+  pixel(x,y+1,ink);pixel(x,y,copper);pixel(x,y-1,x%11<5 ? glint : gold)
+}
+for(const [x,y,d] of [[3,21,1],[13,21,1],[19,10,-1],[29,10,-1]]){
+  lozenge(x,y,3,0x16362d);lozenge(x,y,2,0x6a9c5e)
+  pixel(x,y+d*2,0xe6b94a);pixel(x,y+d,0xc6ca70);pixel(x,y-d*3,0xa36c26)
+}
+for (const [x,y] of [[8,13],[24,18]]) {
+  lozenge(x,y,5,0x4c271f);lozenge(x,y,4,copper)
+  for (const [u,v] of [[0,-3],[-2,-1],[2,-1],[0,1],[0,3]]) {
+    lozenge(x+u,y+v,1,gold); pixel(x+u,y+v-1,pearl);pixel(x+u,y+v+1,0xa05227)
+  }
+}
+keep('vine')
+
+// Copper screen on the soffits, with a bright pierced rosette at the centre.
+start((x,y)=>{
+  const a=Math.abs(15.5-x), b=Math.abs(15.5-y), d=Math.hypot(a,b)
+  const r=Math.max(a,b)+.44*Math.min(a,b)
+  const n=field(x,y,42)
+  if(r>14.8) return shadeBy(0x40252a,n)
+  if(r>13.5) return shadeBy(0xb46731,n+11-y)
+  if(r>12.5 || d<8) return shadeBy(0x502329,n)
+  if(Math.abs(a-b)<1 || a<1 || b<1) return shadeBy(0x824228,n+11-y)
+  return shadeBy(d<10.5 ? 0xffdd70 : 0xff942f,n)
+})
+windrose(15.5,15.5,8,0xffd961,0xfff0a8,0xff993a,0xac4c20,0xffface)
+rim(0,0,32,32,ink,black);rim(1,1,30,30,0x94502c,0x683524)
+for (const x of [3,27])for(const y of [3,27])nail(x,y)
+keep('embers')
+
 // Shuttered ale cell diversifies the back bar without a container or inventory.
 start((x,y)=>{
   const d=Math.hypot(x-15.5,y-15.5)

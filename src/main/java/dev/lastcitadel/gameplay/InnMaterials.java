@@ -34,6 +34,10 @@ final class InnMaterials {
         cube("cask", wood());
         cube("cupboard", wood());
         cube("lens", stone(MapColor.COLOR_ORANGE).sound(SoundType.GLASS).lightLevel(state -> 11));
+        cube("leaded", stone(MapColor.COLOR_BLUE).sound(SoundType.GLASS).lightLevel(state -> 7));
+        cube("kiln", stone(MapColor.COLOR_CYAN).sound(SoundType.DECORATED_POT));
+        cube("vine", wood());
+        cube("embers", stone(MapColor.COLOR_ORANGE).sound(SoundType.COPPER).lightLevel(state -> 13));
         cube("star", stone(MapColor.GOLD).sound(SoundType.COPPER));
         cube("hearthrug", Properties.of().mapColor(MapColor.COLOR_RED).sound(SoundType.WOOL).strength(1F));
         cube("selvedge", Properties.of().mapColor(MapColor.COLOR_RED).sound(SoundType.WOOL).strength(1F));

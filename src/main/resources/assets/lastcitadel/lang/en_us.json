@@ -132,5 +132,9 @@
   "block.lastcitadel.inn_slate_slab": "Midnight eaves",
   "block.lastcitadel.inn_slate_stairs": "Midnight roof slope",
   "block.lastcitadel.inn_patina_slab": "Verdigris eaves",
-  "block.lastcitadel.inn_patina_stairs": "Verdigris roof slope"
+  "block.lastcitadel.inn_patina_stairs": "Verdigris roof slope",
+  "block.lastcitadel.inn_leaded": "Evening glass",
+  "block.lastcitadel.inn_kiln": "Sea-glaze stove tiles",
+  "block.lastcitadel.inn_vine": "Gilt hop frieze",
+  "block.lastcitadel.inn_embers": "Pierced copper light"
 }
