@@ -81,7 +81,9 @@ final class RescueProbe {
                 throw new IllegalStateException("Changed revive target before Enter");
             input.verifyFocus();
             shot.accept("second-target");
-            paid = shop.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
+            boolean review = shop.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
+            shop.keyReleased(GLFW.GLFW_KEY_ENTER, 0, 0);
+            paid = review && input.click("Подтвердить");
             if (!paid) throw new IllegalStateException("Enter did not activate revive");
             LastCitadel.LOG.info("LC_TEST second revive target={} wallet={} cost={}",
                     recipient.name(), coins, target.price());

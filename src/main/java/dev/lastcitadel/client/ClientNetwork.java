@@ -3,6 +3,8 @@ package dev.lastcitadel.client;
 import dev.lastcitadel.LastCitadel;
 import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.core.net.Payloads;
+import dev.lastcitadel.client.classselect.ClassScreen;
+import dev.lastcitadel.gameplay.Hero;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -61,6 +63,8 @@ public final class ClientNetwork {
         else send(Intent.sync());
     }
 
+    static String menuKey() { return MENU.getTranslatedKeyMessage().getString(); }
+
     private static void hint(String text) {
         var player = Minecraft.getInstance().player;
         if (player != null) player.displayClientMessage(Component.literal(text).withColor(0xF6D595), true);
@@ -108,15 +112,13 @@ public final class ClientNetwork {
             current.update(view);
             return;
         }
-        // ClientBridge invokes B's observer after this callback. It alone owns the class preview.
-        if (view.panel() == Panel.CLASS) {
-            if (current != null) mc.setScreen(null);
-            return;
-        }
         mc.setScreen(switch (view.panel()) {
+            case CLASS -> view.options().stream().anyMatch(o -> Hero.find(o.id()) != null)
+                    ? new ClassScreen(view) : new ChoicesScreen(view);
             case PARTY, PORTAL, DIRECTORY -> new PartyScreen(view);
             case TRAINING, TAVERN -> new StationScreen(view);
             case ROUTE -> new RouteScreen(view);
+            case REWARD -> new RewardScreen(view);
             case RESULT, TRAVEL -> new OutcomeScreen(view);
             default -> new ChoicesScreen(view);
         });

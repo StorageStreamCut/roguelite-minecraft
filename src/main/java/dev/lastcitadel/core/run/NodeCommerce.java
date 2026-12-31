@@ -26,6 +26,9 @@ final class NodeCommerce {
     private final Set<Decision> decisions = new HashSet<>();
     private record Decision(UUID player, ResourceLocation choice) {}
     private long opened;
+    private int chestIncome;
+
+    int chestIncome() { return chestIncome; }
 
     NodeCommerce(Journey run) { this.run = run; }
 
@@ -107,6 +110,7 @@ final class NodeCommerce {
         }
         if (chest > 0 && !run.wallet.credit(source("chest"), chest))
             throw new IllegalStateException("Chest credit refused");
+        chestIncome = chest;
     }
     private UUID source(String purpose) {
         return UUID.nameUUIDFromBytes((run.id + "/" + run.current + "/" + purpose).getBytes(StandardCharsets.UTF_8));
@@ -120,7 +124,17 @@ final class NodeCommerce {
         if (seat.panel == Panel.REWARD && pending.containsKey(seat.id)) {
             for (var reward : pending.get(seat.id).getFirst()) {
                 var d = reward.display();
-                list.add(new Option(d.id(), d.name(), d.description(), d.icon(), 0, seat.alive(), NONE));
+                // Presentation only. Keep the v1 display field readable on older clients as well.
+                String rarity = switch (reward.tier()) {
+                    case COMMON -> "Бронзовая";
+                    case RARE -> "Серебряная";
+                    case GOLD -> "Золотая";
+                    case UNIQUE -> "Уникальная";
+                };
+                String label = rarity + " · " + (reward.kind() == Kind.WEAPON ? "Оружие" : "Усиление");
+                String description = label + "\n" + d.description();
+                list.add(new Option(d.id(), d.name(), description.length() <= 512 ? description : d.description(),
+                        d.icon(), 0, seat.alive(), NONE));
             }
         }
         if (seat.panel == Panel.SHOP && run.type() == NodeType.MERCHANT) {

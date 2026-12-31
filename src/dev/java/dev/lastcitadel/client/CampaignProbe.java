@@ -207,6 +207,9 @@ final class CampaignProbe {
             if (input.click(">")) pauseUntil = tick + 4;
             return false;
         }
+        if (view.panel() == Panel.REWARD && !input.click("Принять награду"))
+            throw new IllegalStateException("Missing reward confirmation");
+        if (view.panel() == Panel.SHOP && option.target().equals(NONE)) input.confirmBuy();
         input.stop();
         shot.accept("stage-" + view.run().stage() + "-" + option.id().getPath());
         LastCitadel.LOG.info("LC_TEST campaign action={} price={} wallet={}", option.id(), option.price(), view.run().wallet());

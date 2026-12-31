@@ -1,0 +1,54 @@
+package dev.lastcitadel.client;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.ResourceLocation;
+import static dev.lastcitadel.api.Contract.*;
+import static dev.lastcitadel.client.V3.*;
+
+/** Visual aliases only. Equipment, benefits, rarity, names and availability come from the game. */
+public final class MenuArt {
+    private MenuArt() {}
+
+    public static Art icon(ResourceLocation key) {
+        if (!key.getNamespace().equals(MOD_ID)) return null;
+        return switch (key.getPath()) {
+            case "sword_shield" -> Art.SWORD_SHIELD;
+            case "battle_axe" -> Art.BATTLE_AXE;
+            case "arbalest" -> Art.ARBALEST;
+            case "swift_bow" -> Art.SWIFT_BOW;
+            case "greatsword", "execution" -> Art.JUDGE;
+            case "chill", "frost_staff" -> Art.CHILL;
+            case "flame_staff", "wildfire" -> Art.METEOR;
+            case "holy_sceptre", "consecration" -> Art.SANCTIFY;
+            case "light_chain" -> Art.SMITE;
+            case "royal_guard" -> Art.GUARD;
+            case "ricochet" -> Art.REBOUND;
+            case "last_order" -> Art.ORDER;
+            case "fallen_crown" -> Art.KING;
+            case "redemption" -> Art.GRACE;
+            case "rift" -> Art.RIFT;
+            case "vitality" -> Art.VITAL;
+            case "might" -> Art.MIGHT;
+            case "momentum" -> Art.BREATH;
+            case "stride" -> Art.STRIDE;
+            case "focus" -> Art.GLASS;
+            case "bleed" -> Art.WOUND;
+            case "bastion" -> Art.BASTION;
+            case "ram_wave" -> Art.RAM;
+            case "dodge" -> Art.DASH;
+            case "tempered", "hardened" -> Art.HARD;
+            case "overload_1", "overload_2" -> Art.CHARGE;
+            case "no_merchants" -> Art.MERCHANT;
+            case "no_deaths" -> Art.BANNER;
+            default -> key.getPath().startsWith("hunter_") ? Art.HUNT : crest(key);
+        };
+    }
+
+    public static void option(V3 ui, Option o, int x, int y, int size) {
+        var art = icon(o.id());
+        if (art != null) ui.art(art, x, y, size);
+        else if (!o.icon().equals(EMPTY) && Minecraft.getInstance().getResourceManager().getResource(o.icon()).isPresent())
+            ui.image(o.icon(), x - size / 2, y - size / 2, size, size);
+        else ui.art(Art.ROSE, x, y, size);
+    }
+}

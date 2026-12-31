@@ -254,6 +254,7 @@ public final class KingdomProbe {
                 if (axe == null) { finish(false, "missing axe offer", v); return; }
                 price = axe.price();
                 if (price <= 0 || (coop == null || coop.buyer()) && !input.click(axe.name())) return;
+                if (coop == null || coop.buyer()) input.confirmBuy();
             }
             case LEAVE -> {
                 if (rejoin != null && !rejoin.ready(v, me, ticks, coop.buyer(), coins - price)) return;

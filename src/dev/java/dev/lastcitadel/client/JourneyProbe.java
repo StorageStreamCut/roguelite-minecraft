@@ -85,7 +85,11 @@ public final class JourneyProbe {
                         || v.run().wallet() != (step == 12 ? 10 : 5) || !v.run().runId().equals(run)
                         || !interact(mc, false)) return;
             }
-            case 13 -> { if (v.panel() != Panel.SHOP || !click(mc, "Тестовый предмет")) return; }
+            case 13 -> {
+                if (v.panel() != Panel.SHOP || !click(mc, "Тестовый предмет")) return;
+                if (!click(mc, "Купить") || !click(mc, "Подтвердить"))
+                    throw new IllegalStateException("Missing buyer confirmation");
+            }
             case 14 -> {
                 if (v.run().wallet() != 5 || !v.party().players().getFirst().combat().weaponId().equals(id("test_item"))
                         || !click(mc, "Завершить покупки")) return;

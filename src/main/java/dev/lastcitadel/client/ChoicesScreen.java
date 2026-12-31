@@ -1,296 +1,318 @@
 package dev.lastcitadel.client;
 
 import java.util.List;
-import net.minecraft.client.gui.ComponentPath;
-import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractButton;
-import net.minecraft.client.gui.narration.NarratedElementType;
-import net.minecraft.client.gui.narration.NarrationElementOutput;
-import net.minecraft.client.gui.navigation.FocusNavigationEvent;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
-import net.minecraft.network.chat.Component;
-import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.glfw.GLFW;
 import static dev.lastcitadel.api.Contract.*;
-import static dev.lastcitadel.client.CitadelStyle.*;
+import static dev.lastcitadel.client.V3.*;
 
-/** The server is the sole source of prices, eligibility, effects and recipient IDs. */
+/** The merchant, events and lobby catalogues share a browsable list and a separate inspection area. */
 final class ChoicesScreen extends CitadelScreen {
     private static final int PAGE = 5;
-    private static final int OPTIONS_TOP = 53;
-    private static final int CARD_GAP = 5;
-    private static final int CARD_INSET = 6;
-    private static final int SHORT_CARD = 50;
-    private static final int LINE_HEIGHT = 10;
-    private int page, pages;
-    private AbstractButton previous, nextPage, close;
-    private CardLayout layout;
-    private boolean sharedDetails;
-    private int detailPage;
+    private List<Option> stock = List.of();
+    private int page, pages, detailPage, detailPages;
     private ChoiceKey preview;
-    private int walletBefore, balanceUntil;
+    private PurchaseQuote quote;
+    private Action accept;
+    private Option finish;
+    private String feedback = "";
+    private int feedbackUntil;
+    private boolean error;
+
     ChoicesScreen(View view) { super(view); }
 
+    private boolean merchant() { return panel() == Panel.SHOP; }
+    private boolean wallet() { return merchant() || panel() == Panel.EVENT; }
     private boolean readOnly() { return panel() == Panel.RELICS || panel() == Panel.ARMORY; }
-    private boolean wallet() { return panel() == Panel.SHOP || panel() == Panel.EVENT; }
+    @Override protected ResourceLocation background() { return merchant() ? SHOP : SKY; }
 
     @Override void update(View next) {
-        if (wallet() && next.run().wallet() != view.run().wallet()) {
-            walletBefore = view.run().wallet();
-            balanceUntil = ticks + 50;
+        boolean invalid = quote != null && (!quote.matches(next) || next.result() != Result.OK);
+        if (invalid) {
+            feedback = quote.wallet() != next.run().wallet()
+                    ? "Баланс изменился  ·  " + quote.wallet() + " → " + next.run().wallet()
+                    : "Предложение изменилось. Проверьте выбор.";
+            error = true;
+            feedbackUntil = ticks + 80;
+            quote = null;
         }
         super.update(next);
+        if (invalid) refreshControls();
     }
 
-    @Override protected ClientTooltipPositioner tooltipPositioner(ClientTooltipPositioner anchor) {
-        if (close != null)
-            return TooltipBounds.wrap(anchor, top + OPTIONS_TOP, close.getRectangle());
-        return super.tooltipPositioner(anchor);
+    private boolean isFinish(Option item) {
+        return merchant() && item.target().equals(view.run().runId()) && item.id().equals(id("leave_market"));
     }
 
     @Override protected void build() {
-        var items = view.options();
-        pages = Math.max(1, (items.size() + PAGE - 1) / PAGE);
+        if (quote != null) {
+            button(458, 565, 326, 69, "Отмена", true, false, "", this::cancel).caption("Esc     Отмена");
+            button(817, 565, 326, 69, "Подтвердить", true, true, "", this::confirm)
+                    .caption("Enter     " + verbLabel(quote.offer()));
+            return;
+        }
+        finish = view.options().stream().filter(this::isFinish).findFirst().orElse(null);
+        stock = view.options().stream().filter(o -> !isFinish(o)).toList();
+        pages = Math.max(1, Math.ceilDiv(stock.size(), PAGE));
         page = Math.min(page, pages - 1);
-        boolean cards = panel() == Panel.REWARD && !items.isEmpty() && items.size() <= 3;
-        int area = tall - 112;
-        int x = left + 16, y = top + OPTIONS_TOP;
-        int w = cards ? (span - 27) / items.size() : span - 32;
-        sharedDetails = false;
-        if (cards) {
-            // Choose one baseline for the entire hand. Never move a hit area on hover.
-            int lines = 0;
-            for (var item : items) {
-                lines = Math.max(lines, font.split(Component.literal(item.description()), w - CARD_GAP - 2 * CARD_INSET).size());
-                if (font.width(item.name()) > w - CARD_GAP - 10) sharedDetails = true;
-            }
-            layout = CardLayout.choose(area - 3, lines);
-            if (lines > layout.capacity(area - 3)) sharedDetails = true;
-            if (sharedDetails) layout = CardLayout.COMPACT;
+        if (current() == null && !stock.isEmpty()) preview = ChoiceKey.of(stock.get(page * PAGE));
+        else if (current() != null) page = stock.indexOf(current()) / PAGE;
+        int x = merchant() ? 77 : 110, w = merchant() ? 450 : 612;
+        for (int i = page * PAGE; i < Math.min(stock.size(), (page + 1) * PAGE); i++) {
+            var o = stock.get(i);
+            ChoiceKey key = ChoiceKey.of(o);
+            control(x, row(i), w, 75, key, o.name(), true, "",
+                    () -> {
+                        select(key);
+                        if (!merchant() && !readOnly()) acceptPreview();
+                    }).custom();
         }
-        for (int i = page * PAGE; i < Math.min(items.size(), (page + 1) * PAGE); i++) {
-            int h = cards ? area : area / PAGE;
-            addRenderableWidget(new Item(x + (cards ? i * w : 0), y + (cards ? 0 : (i % PAGE) * h),
-                    cards ? w - CARD_GAP : w, sharedDetails ? SHORT_CARD : h - 3, items.get(i), cards));
-        }
-        previous = nextPage = null;
         if (pages > 1) {
-            previous = button(x, bottom - 50, 42, 19, "<", page > 0, false, "",
-                    () -> { page--; refreshControls(); });
-            nextPage = button(left + span - 58, bottom - 50, 42, 19, ">", page + 1 < pages, false, "",
-                    () -> { page++; refreshControls(); });
+            button(x, 630, 67, 45, "<", page > 0, false, "Назад", () -> turn(-1));
+            button(x + w - 67, 630, 67, 45, ">", page + 1 < pages, false, "Далее", () -> turn(1));
         }
-        close = button(width / 2 - 60, bottom - 50, 120, 19, "Закрыть", true, false, "", this::onClose);
+        if (finish != null && leader())
+            button(76, 681, 449, 60, finish.name(), finish.enabled(), false,
+                    "Порталы откроются для всей группы.", () -> perform(finish));
+        if (!merchant()) button(110, 726, 296, 64, "Закрыть", true, false, "", this::onClose);
+        if (!readOnly() && !stock.isEmpty()) {
+            accept = button(1084, 727, 429, 65, merchant() ? "Купить" : "Выбрать", false, true,
+                    "", this::acceptPreview);
+        } else accept = null;
+        updateAction();
     }
 
-    private void choose(Option option) {
-        Verb verb = switch (panel()) {
-            case REWARD -> Verb.REWARD;
-            case CLASS -> Verb.SELECT_CLASS;
-            case TAILOR -> Verb.COSMETIC;
-            case CHALLENGES -> Verb.CHALLENGE;
-            case EVENT -> Verb.EVENT;
-            case SHOP -> option.target().equals(NONE) ? Verb.BUY
-                    : option.target().equals(view.run().runId()) ? Verb.EVENT : Verb.REVIVE;
-            default -> throw new IllegalStateException("Read-only panel");
-        };
-        send(verb, option.target(), option.id(), 0);
+    private void updateAction() {
+        var item = current();
+        if (accept == null || item == null) return;
+        accept.active = item.enabled() && (!wallet() || view.run().wallet() >= item.price());
+        String label = verbLabel(item) + (revive(item) ? " " + recipient(item) : "");
+        accept.caption(accept.active ? "Enter     " + label + (item.price() > 0 ? "   ·   " + item.price() : "")
+                : wallet() && view.run().wallet() < item.price() ? "Недостаточно монет" : "Недоступно");
     }
 
-    @Override protected void content(GuiGraphics g, int mx, int my, float delta) {
-        String subtitle = switch (panel()) {
-            case SHOP, EVENT -> "Общий кошелёк  ·  " + (ticks < balanceUntil ? walletBefore + " → " : "")
-                    + view.run().wallet();
-            case REWARD -> view.message().isBlank() ? "Личная награда" : view.message();
-            case RELICS -> "Реликвии и оружие  ·  только просмотр";
-            case ARMORY -> "Стартовое оружие классов";
-            case TAILOR -> "Открытые украшения";
-            case CHALLENGES -> "Выберите цель для следующего забега";
-            default -> Words.name(view.party().worldId());
-        };
-        center(g, subtitle + (pages > 1 ? "     " + (page + 1) + " / " + pages : ""), top + 39, MINT);
-        if (view.options().isEmpty()) {
-            String message = switch (panel()) {
-                case RELICS -> "Список реликвий пока пуст";
-                default -> "Нет доступных вариантов";
-            };
-            diamond(g, width / 2, top + tall / 2 - 23, 5, GOLD);
-            center(g, message, top + tall / 2, TEXT);
-        }
+    private boolean revive(Option o) {
+        return merchant() && PurchaseQuote.verb(o, view.run().runId()) == Verb.REVIVE;
     }
 
-    private int detailTop() { return top + OPTIONS_TOP + SHORT_CARD + 7; }
-    private int detailRows() {
-        return sharedDetails ? Math.max(1, (close.getY() - 5 - detailTop()) / LINE_HEIGHT) : 2;
+    private Member target(Option o) {
+        return view.party().players().stream().filter(m -> m.id().equals(o.target())).findFirst().orElse(null);
     }
 
-    private String footerHint() {
-        if (close.isHoveredOrFocused() || view.options().isEmpty()) return "Esc  ·  Назад";
-        if (previous != null && previous.isHoveredOrFocused()) return "Предыдущая страница";
-        if (nextPage != null && nextPage.isHoveredOrFocused()) return "Следующая страница";
-        return panel() == Panel.REWARD ? "Выберите карточку  ·  Esc — назад" : "Подробности  ·  курсор или Tab";
+    private String recipient(Option o) {
+        var m = target(o);
+        return m == null ? o.name() : m.name();
     }
 
-    private Item highlighted(double x, double y) {
-        if (getFocused() != null) return getFocused() instanceof Item item ? item : null;
-        // Moving down to read or scroll the description must not dismiss it or arm a button.
-        boolean reading = sharedDetails && preview != null && x >= left + 16 && x < left + span - 16
-                && y >= detailTop() - 7 && y < close.getY();
-        for (var widget : children())
-            if (widget instanceof Item item && (reading ? item.key.equals(preview) : item.isHovered())) return item;
+    private String verbLabel(Option o) {
+        if (revive(o)) return "Возродить";
+        if (merchant()) return "Купить";
+        return o.price() > 0 ? "Оплатить" : "Выбрать";
+    }
+
+    private int row(int index) {
+        int base = 214 + index % PAGE * 79;
+        if (!merchant()) return base;
+        int first = page * PAGE;
+        return revive(stock.get(index)) && !revive(stock.get(first)) ? base + 48 : base;
+    }
+
+    private Option current() {
+        if (preview == null) return null;
+        for (var item : stock) if (preview.equals(ChoiceKey.of(item))) return item;
         return null;
     }
 
-    private boolean turnDetails(int direction) {
-        if (preview == null) return false;
-        int rows = detailRows();
-        for (var widget : children()) {
-            if (widget instanceof Item item && item.key.equals(preview) && item.details.size() > rows) {
-                detailPage = Math.clamp(detailPage + direction, 0, (item.details.size() - 1) / rows);
-                return true;
-            }
+    private void turn(int by) {
+        page = Math.clamp(page + by, 0, pages - 1);
+        preview = null;
+        detailPage = 0;
+        refreshControls();
+    }
+
+    private void select(ChoiceKey key) {
+        if (!key.equals(preview)) detailPage = 0;
+        preview = key;
+        updateAction();
+    }
+
+    @Override protected void inspect(Object key) {
+        if (key instanceof ChoiceKey k && quote == null) select(k);
+    }
+
+    @Override protected boolean navigate(int key) {
+        if (quote != null || stock.isEmpty()) return false;
+        if (key == GLFW.GLFW_KEY_UP || key == GLFW.GLFW_KEY_DOWN) {
+            int move = key == GLFW.GLFW_KEY_UP ? -1 : 1;
+            int idx = Math.floorMod(stock.indexOf(current()) + move, stock.size());
+            select(ChoiceKey.of(stock.get(idx)));
+            if (page != idx / PAGE) refreshControls();
+            focus(preview);
+            return true;
         }
+        if (key == GLFW.GLFW_KEY_PAGE_UP || key == GLFW.GLFW_KEY_PAGE_DOWN) {
+            int move = key == GLFW.GLFW_KEY_PAGE_UP ? -1 : 1;
+            if (detailPages > 1) detailPage = Math.clamp(detailPage + move, 0, detailPages - 1);
+            else if (pages > 1) turn(move);
+            return true;
+        }
+        if ((key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER)
+                && getFocused() instanceof Action a && a.focusKey() instanceof ChoiceKey) return acceptPreview();
         return false;
     }
 
     @Override public boolean mouseScrolled(double x, double y, double dx, double dy) {
-        if (dy != 0 && turnDetails(dy > 0 ? -1 : 1)) return true;
+        if (quote == null && dy != 0 && !stock.isEmpty()) {
+            if (x > width / 2.0 && detailPages > 1)
+                detailPage = Math.clamp(detailPage + (dy < 0 ? 1 : -1), 0, detailPages - 1);
+            else navigate(dy < 0 ? GLFW.GLFW_KEY_DOWN : GLFW.GLFW_KEY_UP);
+            return true;
+        }
         return super.mouseScrolled(x, y, dx, dy);
     }
 
-    @Override public boolean keyPressed(int key, int scan, int mods) {
-        if (key == GLFW.GLFW_KEY_PAGE_UP && turnDetails(-1)) return true;
-        if (key == GLFW.GLFW_KEY_PAGE_DOWN && turnDetails(1)) return true;
-        return super.keyPressed(key, scan, mods);
+    @Override protected boolean acceptPreview() {
+        if (pending()) return true;
+        if (quote != null) { confirm(); return true; }
+        var item = current();
+        if (item == null || readOnly() || !item.enabled() || wallet() && view.run().wallet() < item.price()) return true;
+        if (merchant() || panel() == Panel.EVENT && item.price() > 0) {
+            quote = PurchaseQuote.of(view, item);
+            refreshControls();
+        } else perform(item);
+        return true;
     }
 
-    @Override public void render(GuiGraphics g, int mx, int my, float delta) {
-        super.render(g, mx, my, delta);
-        Item item = highlighted(mx, my);
-        if (item == null || !item.focusKey().equals(preview)) {
-            preview = item == null ? null : item.focusKey();
-            detailPage = 0;
-        }
-        String hint = footerHint();
-        if (item != null && !item.details.isEmpty()) {
-            if (sharedDetails && !item.isHoveredOrFocused())
-                g.renderOutline(item.getX(), item.getY(), item.getWidth(), item.getHeight(), GOLD);
-            int rows = detailRows(), total = Math.ceilDiv(item.details.size(), rows);
-            detailPage = Math.min(detailPage, total - 1);
-            int from = detailPage * rows;
-            int count = Math.min(rows, item.details.size() - from);
-            if (!sharedDetails && status(g, bottom - 21, "")) return;
-            int y = sharedDetails ? detailTop() : bottom - (count == 1 ? 21 : 26);
-            int cx = width / 2;
-            if (total > 1) {
-                String index = (detailPage + 1) + "/" + total;
-                if (sharedDetails) hint = "Описание  " + index + "  ·  колёсико или PgUp/PgDn";
-                else {
-                    cx -= 36;
-                    g.drawCenteredString(font, index, left + span - 49, bottom - 26, GOLD);
-                    g.drawCenteredString(font, "PgUp/PgDn", left + span - 49, bottom - 16, MUTED);
-                }
-            }
-            for (int i = 0; i < count; i++)
-                g.drawCenteredString(font, item.details.get(from + i), cx, y + i * LINE_HEIGHT, TEXT);
-            if (!sharedDetails) return;
-        } else if (sharedDetails) {
-            center(g, "Подробности  ·  курсор или Tab", detailTop() + 14, MUTED);
-        }
-        status(g, bottom - 21, hint);
+    private void cancel() {
+        quote = null;
+        refreshControls();
+        if (preview != null) focus(preview);
     }
 
-    private final class Item extends AbstractButton implements KeyedControl {
-        @Override public ChoiceKey focusKey() { return key; }
+    private void confirm() {
+        var q = quote;
+        if (q == null || pending()) return;
+        if (!q.matches(view)) { cancel(); return; }
+        quote = null;
+        perform(q.offer());
+        refreshControls();
+    }
 
-        final Option option;
-        final ChoiceKey key;
-        final boolean card, textured, revive;
-        final String price;
-        final List<FormattedCharSequence> cardLines, details;
-        final Component narration;
+    @Override public void onClose() {
+        if (quote != null) cancel();
+        else super.onClose();
+    }
 
-        Item(int x, int y, int width, int height, Option o, boolean card) {
-            super(x, y, width, height, Component.literal(o.name()));
-            option = o;
-            key = ChoiceKey.of(o);
-            this.card = card;
-            textured = o.icon().getPath().startsWith("textures/")
-                    && minecraft.getResourceManager().getResource(o.icon()).isPresent();
-            revive = panel() == Panel.SHOP && !o.target().equals(NONE) && !o.target().equals(view.run().runId());
-            active = !readOnly() && o.enabled();
-            price = wallet() && o.price() > 0 ? o.price() + " мон." : "";
-            String reason = paymentHint();
-            String tip = o.name() + (price.isBlank() ? "" : " · " + price)
-                    + (o.description().isBlank() ? "" : "\n" + o.description()) + (reason.isBlank() ? "" : "\n" + reason);
-            narration = Component.literal(tip);
-            boolean inline = card && !sharedDetails;
-            cardLines = inline ? font.split(Component.literal(o.description()), width - 2 * CARD_INSET) : List.of();
-            int suffix = font.width(selected() ? "Выбрано" : price);
-            boolean clipped = font.width(o.name()) > (card ? width - 10 : width - 40 - suffix);
-            String summary = clipped ? tip : inline || o.description().isBlank() ? reason
-                    : o.description() + (reason.isBlank() ? "" : "  ·  " + reason);
-            var lines = font.split(Component.literal(summary), span - 32);
-            details = summary.isBlank() ? List.of() : !sharedDetails && lines.size() > 2
-                    ? font.split(Component.literal(summary), span - 104) : lines;
-        }
+    private void perform(Option o) {
+        if (!o.enabled() || !view.options().contains(o)) return;
+        Verb verb = switch (panel()) {
+            case CLASS -> Verb.SELECT_CLASS;
+            case TAILOR -> Verb.COSMETIC;
+            case CHALLENGES -> Verb.CHALLENGE;
+            case EVENT -> Verb.EVENT;
+            case SHOP -> PurchaseQuote.verb(o, view.run().runId());
+            default -> throw new IllegalStateException("Read-only panel");
+        };
+        send(verb, o.target(), o.id(), 0);
+    }
 
-        private String paymentHint() {
-            if (readOnly()) return "";
-            if (selected()) return "Выбрано";
-            if (revive && view.party().players().stream().noneMatch(m -> m.id().equals(option.target()) && m.connected()))
-                return "Игрок вне сети";
-            if (!price.isBlank()) {
-                int left = view.run().wallet() - option.price();
-                if (active) return "Останется " + left + " мон.";
-                if (left < 0) return "Не хватает " + (-left) + " мон.";
+    @Override protected void content(V3 ui) {
+        if (quote != null) { confirmation(ui); return; }
+        Art mark = switch (panel()) {
+            case SHOP -> Art.MERCHANT;
+            case EVENT -> Art.EVENT;
+            case CHALLENGES -> Art.BANNER;
+            case ARMORY -> Art.BATTLE;
+            case RELICS -> Art.GOLDEN;
+            default -> Art.ROSE;
+        };
+        ui.header(mark, wallet() ? Words.name(view.party().worldId()) : "Последняя цитадель", title.getString());
+        if (wallet()) ui.wallet(view.run().wallet());
+        int x = merchant() ? 77 : 110, w = merchant() ? 450 : 612;
+        if (stock.isEmpty()) ui.title(merchant() ? "Предложений больше нет" : "Нет доступных вариантов",
+                x, 322, 30, w, MUTED);
+        for (int i = page * PAGE; i < Math.min(stock.size(), (page + 1) * PAGE); i++) {
+            Option o = stock.get(i);
+            boolean selected = ChoiceKey.of(o).equals(preview);
+            int y = row(i);
+            if (i % PAGE == 0 || merchant() && revive(o) && !revive(stock.get(i - 1))) {
+                String group = merchant() ? revive(o) ? "Возродить союзника" : "Оружие  ·  " + Words.name(self().classId())
+                        : readOnly() ? "Только просмотр" : "Варианты";
+                ui.eyebrow(group, x + 5, y - 25, w - 10);
             }
-            return active ? "" : "Сейчас недоступно";
-        }
-
-        private boolean selected() {
-            return !active && (panel() == Panel.CHALLENGES || panel() == Panel.TAILOR);
-        }
-
-        @Override public void onPress() { if (active) choose(option); }
-        @Override public ComponentPath nextFocusPath(FocusNavigationEvent event) {
-            // Tab exposes the price shortfall or disabled reason. Activation still requires active.
-            return visible && !isFocused() ? ComponentPath.leaf(this) : null;
-        }
-        @Override protected void updateWidgetNarration(NarrationElementOutput output) {
-            defaultButtonNarrationText(output);
-            output.add(NarratedElementType.HINT, narration);
-        }
-
-        @Override protected void renderWidget(GuiGraphics g, int mx, int my, float delta) {
-            int x = getX(), y = getY();
-            boolean hot = isHoveredOrFocused();
-            boolean selected = selected();
-            int color = selected ? MINT : !active && !readOnly() ? 0xffaaa4bd : hot ? GOLD : TEXT;
-            int edge = selected ? MINT : hot ? GOLD : active ? LINE : 0xff494160;
-            g.fill(x, y, x + width, y + height, edge);
-            g.fillGradient(x + 1, y + 1, x + width - 1, y + height - 1, hot ? 0xff453455 : SOFT, INK);
-            int cx = card ? x + width / 2 : x + 13, cy = card ? y + layout.iconY() : y + height / 2;
-            if (textured) {
-                int size = card ? 26 : 14;
-                g.blit(option.icon(), cx - size / 2, cy - size / 2, size, size, 0, 0, 32, 32, 32, 32);
-            } else if (revive) {
-                g.fill(cx - 2, cy - 6, cx + 2, cy + 6, MINT);
-                g.fill(cx - 6, cy - 2, cx + 6, cy + 2, MINT);
-            } else {
-                diamond(g, cx, cy, card ? 9 : 4, selected ? MINT : GOLD);
-                diamond(g, cx, cy, card ? 6 : 2, INK);
+            if (selected) {
+                ui.wash(x - 20, y, w + 35, 75);
+                ui.focus(x - 5, y + 38, 11);
             }
-            if (card) {
-                g.drawCenteredString(font, fit(font, option.name(), width - 10), cx, y + layout.nameY(), color);
-                for (int i = 0; i < cardLines.size(); i++)
-                    g.drawCenteredString(font, cardLines.get(i), cx, y + layout.textY() + layout.step() * i, MUTED);
-            } else {
-                String note = selected ? "Выбрано" : price;
-                int suffix = font.width(note);
-                g.drawString(font, fit(font, option.name(), width - 40 - suffix), x + 25, cy - 4, color, false);
-                g.drawString(font, note, x + width - suffix - 8, cy - 4, active ? GOLD : selected ? MINT : RED, false);
+            ui.rule(x, y, w);
+            picture(ui, o, x + 45, y + 37, 61);
+            ui.label(revive(o) ? recipient(o) : o.name(), x + 91, y + 38, 21, w - (o.price() > 0 ? 208 : 108),
+                    selected ? PALE : o.enabled() || readOnly() ? IVORY : DIM);
+            if (o.price() > 0) {
+                ui.art(Art.COIN, x + w - 79, y + 38, 33);
+                ui.title("" + o.price(), x + w - 55, y + 38, 30, 55, o.enabled() ? GOLD : MUTED);
             }
+            ui.rule(x, y + 75, w);
         }
+        if (pages > 1) ui.center((page + 1) + " / " + pages, x + w / 2, 652, 18, 220, PALE);
+        if (merchant()) {
+            ui.center(leader() ? "Порталы откроются для всей группы." : "Покупки завершает лидер.",
+                    300, 766, 18, 472, MUTED);
+        }
+        if (current() != null) details(ui, current());
+        if (ticks < feedbackUntil) ui.center(feedback, 1305, 616, 19, 425, error ? RED : GREEN);
+        if (wallet()) stageHint(ui, "Осмотреть");
+        else footer(ui, "Осмотреть", "Закрыть", readOnly() ? "Только просмотр" : "");
+    }
+
+    private void picture(V3 ui, Option o, int x, int y, int size) {
+        var m = revive(o) ? target(o) : null;
+        if (m == null) MenuArt.option(ui, o, x, y, size);
+        else {
+            ui.portrait(m.classId(), x - size / 2, y - size * 4 / 10, size, size * 10 / 9);
+            ui.art(Art.BRASS, x, y, size * 13 / 10);
+        }
+    }
+
+    private void details(V3 ui, Option o) {
+        int cx = merchant() ? 1306 : 1165, w = merchant() ? 411 : 635;
+        ui.art(Art.GLOW, cx, 250, 306);
+        picture(ui, o, cx, 246, 187);
+        String kind = merchant() ? revive(o) ? "Возрождение" : "Оружие" : title.getString();
+        ui.center(kind.toUpperCase(java.util.Locale.ROOT), cx, 369, 17, w, GOLD);
+        ui.heading(revive(o) ? recipient(o) : o.name(), cx, 411, 41, w, IVORY);
+        var lines = ui.wrap(o.description(), 20, w);
+        int limit = 5;
+        detailPages = Math.max(1, Math.ceilDiv(lines.size(), limit));
+        detailPage = Math.min(detailPage, detailPages - 1);
+        int start = detailPage * limit;
+        ui.lines(lines.subList(start, Math.min(start + limit, lines.size())), cx, 459, 20, 26, true, MUTED);
+        if (detailPages > 1)
+            ui.center("PgUp / PgDn   ·   " + (detailPage + 1) + " / " + detailPages, cx, 589, 17, w, GOLD);
+        if (wallet()) {
+            int left = view.run().wallet() - o.price();
+            ui.rule(1088, 661, 432);
+            String text = left < 0 ? "Не хватает монет  ·  " + -left
+                    : !o.enabled() ? "Действие сейчас недоступно" : o.price() == 0 ? "Без оплаты" : "Останется у группы  ·  " + left;
+            ui.center(text, 1302, 693, 21, 414, left < 0 || !o.enabled() ? RED : IVORY);
+        }
+    }
+
+    private void confirmation(V3 ui) {
+        var o = quote.offer();
+        ui.g.fill(0, 0, 1600, 900, 0xb304090e);
+        ui.g.fillGradient(340, 143, 1260, 695, 0xf910171b, 0xff080c10);
+        ui.rule(332, 143, 936);
+        ui.rule(332, 695, 936);
+        picture(ui, o, 800, 237, 140);
+        String title = revive(o) ? "Возродить " + recipient(o) + "?" : verbLabel(o) + " «" + o.name() + "»?";
+        ui.heading(title, 800, 357, 49, 812, IVORY);
+        ui.center("Общий кошелёк", 800, 417, 21, 744, GOLD);
+        ui.art(Art.COIN, 593, 465, 45);
+        ui.heading(quote.wallet() + "   −   " + o.price() + "   =   " + (quote.wallet() - o.price()),
+                822, 466, 44, 384, PALE);
+        ui.center(revive(o) ? o.description() : merchant() ? "Оружие получит ваш персонаж." : "Общая трата отряда",
+                800, 519, 21, 740, MUTED);
+        footer(ui, "Перейти", "Отмена", "Подтверждает покупатель");
     }
 }

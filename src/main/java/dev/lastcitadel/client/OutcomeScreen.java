@@ -2,9 +2,8 @@ package dev.lastcitadel.client;
 
 import dev.lastcitadel.LastCitadel;
 import net.minecraft.Util;
-import net.minecraft.client.gui.GuiGraphics;
 import static dev.lastcitadel.api.Contract.*;
-import static dev.lastcitadel.client.CitadelStyle.*;
+import static dev.lastcitadel.client.V3.*;
 
 final class OutcomeScreen extends CitadelScreen {
     private final TerrainWait terrain = new TerrainWait();
@@ -58,42 +57,39 @@ final class OutcomeScreen extends CitadelScreen {
 
     @Override protected void build() {
         if (panel() == Panel.TRAVEL) return;
-        button(width / 2 - 119, bottom - 54, 114, 22, "В свой мир", true, false, "", () -> send(Verb.EXIT));
-        button(width / 2 + 5, bottom - 54, 114, 22, "К группе", true, true, "", () -> open(Panel.PARTY));
+        button(424, 704, 356, 70, "В свой мир", true, false, "", () -> send(Verb.EXIT));
+        button(820, 704, 356, 70, "К группе", true, true, "", () -> open(Panel.PARTY));
     }
 
-    @Override protected void content(GuiGraphics g, int mx, int my, float delta) {
-        int mid = top + tall / 2;
+    @Override protected void content(V3 ui) {
         if (panel() == Panel.TRAVEL) {
+            ui.art(Art.GLOW, 800, 370, 473);
+            ui.art(Art.ROSE, 800, 370, 220);
             for (int i = 0; i < 5; i++)
-                diamond(g, width / 2 + (i - 2) * 21, mid - 24, 4, (ticks / 4) % 5 == i ? GOLD : LINE);
-            center(g, terrain.active() ? "Загружаем местность" : view.run().phase() == Phase.RETURNING
-                    ? "Возвращение в цитадель" : "Готовим следующий зал", mid, TEXT);
-            if (!view.message().isBlank()) center(g, view.message(), mid + 18, TEXT);
-            status(g, mid + 38, terrain.active() ? "Esc  ·  Скрыть экран загрузки" : "Ожидаем группу");
+                ui.diamond(800 + (i - 2) * 35, 686, 9, (ticks / 4) % 5 == i ? PALE : LINE);
+            ui.heading(terrain.active() ? "Загружаем местность" : view.run().phase() == Phase.RETURNING
+                    ? "Возвращение в цитадель" : "Готовим следующий зал", 800, 550, 56, 1200, IVORY);
+            ui.center(view.message(), 800, 625, 23, 1216, PALE);
+            ui.center(terrain.active() ? "Esc     Скрыть экран загрузки" : "Ожидаем группу", 800, 854, 19, 840, MUTED);
             return;
         }
         boolean victory = view.result() == Result.VICTORY;
-        boolean challenge = !view.options().isEmpty();
-        if (challenge) mid -= 9;
-        int color = victory ? GOLD : RED;
-        diamond(g, width / 2, mid - 55, 12, color);
-        diamond(g, width / 2, mid - 55, 9, INK);
-        diamond(g, width / 2, mid - 55, 4, color);
-        center(g, Words.result(view.result()), mid - 29, color);
-        center(g, Words.name(view.party().worldId()) + "  ·  " + Words.difficulty(view.party().difficulty()), mid - 8, TEXT);
+        ui.banner(Words.name(view.party().worldId()) + "  ·  " + Words.difficulty(view.party().difficulty()), "Итог забега");
+        ui.art(Art.GLOW, 800, 265, 447);
+        ui.medal(victory ? Art.BANNER : Art.KING, victory ? Art.COMPASS : Art.THORNS, 800, 255, 163);
+        ui.heading(Words.result(view.result()), 800, 421, 76, 1100, victory ? GOLD : RED);
         if (victory && !view.message().isBlank()) {
-            center(g, "Реликвия в коллекции", mid + 14, MUTED);
-            center(g, view.message(), mid + 29, MINT);
+            ui.center("Реликвия в коллекции", 800, 496, 19, 840, MUTED);
+            ui.heading(view.message(), 800, 540, 39, 1140, PALE);
         } else if (view.result() == Result.DISCONNECTED) {
-            center(g, "Время возвращения истекло", mid + 14, MUTED);
-            center(g, "Награда за этот забег недоступна", mid + 29, TEXT);
-        } else center(g, "Отряд вернулся в цитадель", mid + 17, MUTED);
-        if (challenge) {
+            ui.center("Время возвращения истекло", 800, 496, 23, 1000, MUTED);
+            ui.center("Награда за этот забег недоступна", 800, 540, 23, 1000, IVORY);
+        } else ui.center("Отряд вернулся в цитадель", 800, 516, 25, 1000, IVORY);
+        if (!view.options().isEmpty()) {
             var report = view.options().getFirst();
-            center(g, "Испытание «" + report.name() + "»", mid + 44, GOLD);
-            center(g, report.description(), mid + 56, TEXT);
+            ui.center("Испытание «" + report.name() + "»", 800, 607, 22, 1112, GOLD);
+            ui.center(report.description(), 800, 643, 22, 1128, IVORY);
         }
-        status(g, bottom - 21, "Новый забег начнётся с нуля");
+        footer(ui, "Перейти", "Закрыть", "Новый забег начнётся с нуля");
     }
 }

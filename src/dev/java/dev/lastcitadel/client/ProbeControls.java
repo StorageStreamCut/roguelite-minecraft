@@ -112,6 +112,11 @@ final class ProbeControls {
         return false;
     }
 
+    void confirmBuy() {
+        if (!click("Купить") || !click("Подтвердить"))
+            throw new IllegalStateException("Missing merchant confirmation");
+    }
+
     void stop() {
         frontier = null;
         mc.options.keyUp.setDown(false);

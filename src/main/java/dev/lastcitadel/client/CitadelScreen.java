@@ -1,48 +1,40 @@
 package dev.lastcitadel.client;
 
-import java.util.List;
 import java.util.UUID;
 import net.minecraft.client.gui.ComponentPath;
-import net.minecraft.client.gui.navigation.FocusNavigationEvent;
-import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.AbstractButton;
+import net.minecraft.client.gui.narration.NarratedElementType;
+import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import org.lwjgl.glfw.GLFW;
 import static dev.lastcitadel.api.Contract.*;
-import static dev.lastcitadel.client.CitadelStyle.*;
+import static dev.lastcitadel.client.V3.*;
 
-/** Native, non-pausing screens. A click is evaluated against the snapshot that rendered the control. */
-abstract class CitadelScreen extends Screen {
-    @Override
-    public void setTooltipForNextRenderPass(List<FormattedCharSequence> lines,
-                                             ClientTooltipPositioner positioner, boolean override) {
-        super.setTooltipForNextRenderPass(lines, tooltipPositioner(positioner), override);
-    }
-
-    protected ClientTooltipPositioner tooltipPositioner(ClientTooltipPositioner anchor) {
-        return TooltipBounds.wrap(anchor);
-    }
-
+/** One snapshot, native Minecraft hit targets and a shared art direction for all Citadel screens. */
+public abstract class CitadelScreen extends Screen {
     protected View view;
-    protected int left, top, span, tall, bottom;
     protected int ticks;
+    protected UiViewport area;
+    private V3 drawing;
     private UUID waiting = NONE;
     private int sent;
     private int pointerX = -1, pointerY = -1;
+    private int downKey = -1;
+    private Action pointed;
     ScreenNotice notice = ScreenNotice.CLEAR;
 
-    CitadelScreen(View view) {
+    protected CitadelScreen(View view) {
         super(Component.literal(Words.title(view.panel())));
         this.view = view;
         report(view);
     }
 
-    Panel panel() { return view.panel(); }
-    protected boolean leader() { return minecraft.player.getUUID().equals(view.party().leaderId()); }
-    protected Member self() {
+    protected final Panel panel() { return view.panel(); }
+    protected final boolean leader() { return minecraft.player.getUUID().equals(view.party().leaderId()); }
+    protected final Member self() {
         return view.party().players().stream().filter(p -> p.id().equals(minecraft.player.getUUID()))
                 .findFirst().orElseThrow();
     }
@@ -50,31 +42,21 @@ abstract class CitadelScreen extends Screen {
     void update(View next) {
         if (waiting.equals(next.requestId())) waiting = NONE;
         boolean changed = next.revision() != view.revision() || !next.options().equals(view.options())
-                || next.run().wallet() != view.run().wallet()
+                || next.run().wallet() != view.run().wallet() || next.run().phase() != view.run().phase()
                 || !next.party().equals(view.party()) || !next.run().route().equals(view.run().route());
         view = next;
         report(next);
-        if (changed) refreshControls();
+        if (changed && area != null) refreshControls();
     }
 
-    interface KeyedControl {
-        Object focusKey();
-    }
-
-    private static Object focusKey(AbstractWidget widget) {
-        return widget instanceof KeyedControl keyed ? keyed.focusKey() : widget.getMessage().getString();
-    }
+    interface KeyedControl { Object focusKey(); }
 
     final void refreshControls() {
-        Object focus = getFocused() instanceof AbstractWidget button ? focusKey(button) : null;
+        Object focus = getFocused() instanceof KeyedControl button ? button.focusKey() : null;
         rebuildWidgets();
-        // Vanilla's initial Tab target is for a newly opened screen. A refresh must not
-        // silently arm it when the player was reading a different offer (or none).
-        clearFocus();
         if (focus == null) return;
         for (var item : children()) {
-            if (item instanceof AbstractWidget w && focus.equals(focusKey(w))
-                    && w.nextFocusPath(new FocusNavigationEvent.InitialFocus()) != null) {
+            if (item instanceof Action w && focus.equals(w.focusKey()) && w.active && w.visible) {
                 setFocused(w);
                 return;
             }
@@ -82,57 +64,73 @@ abstract class CitadelScreen extends Screen {
     }
 
     @Override protected void repositionElements() { refreshControls(); }
+    // Never pre-arm the first purchase/choice after an unsolicited server update.
+    @Override protected void setInitialFocus() {}
 
     private void report(View next) {
         if (next.panel() != Panel.RESULT) notice = notice.receive(next.requestId(), next.result(), ticks);
     }
 
-    @Override protected void init() {
-        span = Math.min(486, width - 18);
-        tall = Math.min(250, height - 14);
-        left = (width - span) / 2;
-        top = (height - tall) / 2;
-        bottom = top + tall;
+    @Override protected final void init() {
+        area = UiViewport.fit(width, height);
+        pointed = null;
         build();
     }
 
     protected abstract void build();
-    protected abstract void content(GuiGraphics g, int mx, int my, float delta);
+    protected abstract void content(V3 ui);
+    protected ResourceLocation background() { return SKY; }
 
-    protected Action button(int x, int y, int w, int h, String text, boolean enabled, boolean primary,
-                          String tip, Runnable command) {
-        return addRenderableWidget(new Action(x, y, w, h, text, enabled, primary, tip, command));
+    /** Preview on pointer movement or keyboard focus. A mouse click remains an explicit action. */
+    protected void inspect(Object key) {}
+    protected final Object pointedKey() { return pointed == null ? null : pointed.key; }
+    protected boolean acceptPreview() { return false; }
+    protected boolean navigate(int key) { return false; }
+
+    protected final void focus(Object key) {
+        for (var item : children()) {
+            if (item instanceof Action w && w.active && w.visible && w.focusKey().equals(key)) {
+                if (w != getFocused()) changeFocus(ComponentPath.path(this, ComponentPath.leaf(w)));
+                return;
+            }
+        }
     }
 
-    protected void send(Verb verb, UUID target, ResourceLocation key, int value) {
-        if (!waiting.equals(NONE)) return;
+    protected final Action button(int x, int y, int w, int h, String text, boolean enabled, boolean primary,
+                                  String tip, Runnable command) {
+        return control(x, y, w, h, text, text, enabled, tip, command).primary(primary);
+    }
+
+    protected final Action control(int x, int y, int w, int h, Object key, String name,
+                                   boolean enabled, String tip, Runnable command) {
+        return addRenderableWidget(new Action(x, y, w, h, key, name, enabled, tip, command));
+    }
+
+    protected final void send(Verb verb, UUID target, ResourceLocation key, int value) {
+        if (pending()) return;
         var intent = view.intent(verb, target, key, value);
         waiting = intent.requestId();
         sent = ticks;
         ClientNetwork.send(intent);
     }
-    protected void send(Verb verb) { send(verb, NONE, EMPTY, 0); }
-    protected void open(Panel panel) { send(Verb.OPEN, NONE, EMPTY, panel.ordinal()); }
-    protected void center(GuiGraphics g, String line, int y, int color) {
-        g.drawCenteredString(font, fit(font, line, span - 26), width / 2, y, color);
+    protected final void send(Verb verb) { send(verb, NONE, EMPTY, 0); }
+    protected final void open(Panel panel) { send(Verb.OPEN, NONE, EMPTY, panel.ordinal()); }
+    protected final boolean pending() { return !waiting.equals(NONE); }
+
+    protected final void footer(V3 ui, String tab, String esc, String note) {
+        // The footer is the tooltip area. It cannot cover another interactive target.
+        String tip = pointed == null ? "" : pointed.tip;
+        ui.footer(tab, esc, tip.isBlank() ? note : tip);
     }
 
-    protected boolean waitingForServer() { return !waiting.equals(NONE) && ticks - sent > 6; }
-
-    protected boolean status(GuiGraphics g, int y, String hint) {
-        String error = notice.visible(ticks);
-        if (waitingForServer()) center(g, "Ждём ответ сервера…", y, GOLD);
-        else if (!error.isBlank()) center(g, error, y, RED);
-        else {
-            if (!hint.isBlank()) center(g, hint, y, MUTED);
-            return false;
-        }
-        return true;
+    protected final void stageHint(V3 ui, String tab) {
+        footer(ui, tab, "Закрыть", (leader() ? "Лидер группы" : "Участник группы")
+                + "    ·    Этап " + view.run().stage());
     }
 
     @Override public void tick() {
         ticks++;
-        if (!waiting.equals(NONE) && ticks - sent >= 80) {
+        if (pending() && ticks - sent >= 80) {
             notice = ScreenNotice.timeout(waiting, ticks);
             waiting = NONE;
             ClientNetwork.send(Intent.sync());
@@ -141,40 +139,72 @@ abstract class CitadelScreen extends Screen {
 
     @Override protected void changeFocus(ComponentPath path) {
         super.changeFocus(path);
-        // Ignore mouse callbacks at the same scaled pixel after a keyboard selection.
+        if (getFocused() instanceof Action a) inspect(a.key);
         var window = minecraft.getWindow();
         pointerX = (int) (minecraft.mouseHandler.xpos() * width / window.getScreenWidth());
         pointerY = (int) (minecraft.mouseHandler.ypos() * height / window.getScreenHeight());
     }
 
     @Override public void mouseMoved(double x, double y) {
-        if (getFocused() != null && ((int) x != pointerX || (int) y != pointerY)
-                && !getFocused().isMouseOver(x, y)) clearFocus();
-        pointerX = (int) x;
-        pointerY = (int) y;
+        if ((int)x != pointerX || (int)y != pointerY) {
+            if (getFocused() != null && !getFocused().isMouseOver(x, y)) clearFocus();
+            pointerX = (int)x;
+            pointerY = (int)y;
+            for (var item : children()) {
+                if (item instanceof Action a && a.isMouseOver(x, y)) { inspect(a.key); break; }
+            }
+        }
         super.mouseMoved(x, y);
     }
 
     @Override public boolean mouseClicked(double x, double y, int button) {
         boolean handled = super.mouseClicked(x, y, button);
-        // A page button can replace the widgets during onPress. Don't retain that old button.
         if (getFocused() != null && (!handled || !children().contains(getFocused()))) clearFocus();
         return handled;
     }
 
-    @Override public void render(GuiGraphics g, int mx, int my, float delta) {
-        // InputType is global and can change between the Tab event and the next frame.
-        // The focused control owns the highlight until the pointer actually moves.
-        boolean suppress = getFocused() != null && !getFocused().isMouseOver(mx, my);
-        super.render(g, suppress ? -1 : mx, suppress ? -1 : my, delta);
+    @Override public boolean keyPressed(int key, int scan, int mods) {
+        if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER || key == GLFW.GLFW_KEY_SPACE) {
+            if (downKey == key) return true;
+            downKey = key;
+            if (getFocused() == null && key != GLFW.GLFW_KEY_SPACE && acceptPreview()) return true;
+        }
+        return navigate(key) || super.keyPressed(key, scan, mods);
     }
 
-    @Override public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
-        field(g, width, height, false);
-        frame(g, left, top, span, tall);
-        center(g, title.getString(), top + 14, GOLD);
-        rule(g, left + 14, top + 31, span - 28);
-        content(g, mx, my, delta);
+    @Override public boolean keyReleased(int key, int scan, int mods) {
+        if (key == downKey) downKey = -1;
+        return super.keyReleased(key, scan, mods);
+    }
+
+    @Override public final void render(GuiGraphics g, int mx, int my, float delta) {
+        pointed = getFocused() instanceof Action a ? a : null;
+        boolean suppress = pointed != null && !pointed.isMouseOver(mx, my);
+        if (pointed == null) {
+            for (var w : children()) {
+                if (w instanceof Action a && a.visible && a.getRectangle().containsPoint(mx, my)) {
+                    pointed = a;
+                    break;
+                }
+            }
+        }
+        try (var ui = new V3(g, area)) {
+            drawing = ui;
+            super.render(g, suppress ? -1 : mx, suppress ? -1 : my, delta);
+            String err = notice.visible(ticks);
+            boolean busy = pending() && ticks - sent > 6;
+            if (busy || !err.isEmpty()) {
+                g.fill(755, 829, 1545, 895, 0xff05090b);
+                ui.right(busy ? "Ждём ответ сервера…" : err, 1517, 861, 20, 750, busy ? GOLD : RED);
+            }
+        } finally { drawing = null; }
+    }
+
+    @Override public final void renderBackground(GuiGraphics g, int mx, int my, float delta) {
+        // The framework can ask for a background without a full render.
+        if (drawing == null) return;
+        drawing.background(background());
+        content(drawing);
     }
 
     @Override public void onClose() {
@@ -182,4 +212,52 @@ abstract class CitadelScreen extends Screen {
         super.onClose();
     }
     @Override public boolean isPauseScreen() { return false; }
+
+    public final class Action extends AbstractButton implements KeyedControl {
+        private final Runnable command;
+        private final Object key;
+        private final String tip;
+        private final int x, y, w, h;
+        private boolean primary, plain, custom;
+        private String visibleName;
+
+        Action(int x, int y, int w, int h, Object key, String name, boolean enabled, String tip, Runnable command) {
+            super(area.x(x), area.y(y), area.x(x + w) - area.x(x), area.y(y + h) - area.y(y),
+                    Component.literal(name));
+            this.command = command;
+            this.key = key;
+            this.tip = tip;
+            this.visibleName = name;
+            this.x = x;
+            this.y = y;
+            this.w = w;
+            this.h = h;
+            this.active = enabled;
+        }
+
+        public Action primary(boolean value) { primary = value; return this; }
+        public Action plain() { plain = true; return this; }
+        public Action custom() { custom = true; return this; }
+        public Action caption(String text) { visibleName = text; return this; }
+        @Override public Object focusKey() { return key; }
+        @Override public void onPress() { if (active && visible) command.run(); }
+        @Override protected void updateWidgetNarration(NarrationElementOutput output) {
+            defaultButtonNarrationText(output);
+            if (!tip.isBlank()) output.add(NarratedElementType.HINT, Component.literal(tip));
+        }
+
+        @Override protected void renderWidget(GuiGraphics g, int mx, int my, float delta) {
+            if (custom) return;
+            boolean hot = active && isHoveredOrFocused();
+            if (!plain || hot) {
+                if (hot || primary && active) drawing.wash(x, y, w, h);
+                else if (!active) g.fill(x + 24, y, x + w - 24, y + h, 0x33171614);
+                drawing.rule(x, y, w);
+                drawing.rule(x, y + h - 2, w);
+            }
+            if (hot) drawing.focus(x + 14, y + h / 2, 10);
+            drawing.center(visibleName, x + w / 2, y + h / 2, plain ? 18 : 21, w - (hot ? 48 : 24),
+                    !active ? DIM : hot ? PALE : IVORY);
+        }
+    }
 }

@@ -240,7 +240,8 @@ final class Journey {
         if (commerce == null || !seat.alive() || !commerce.pending(seat.id)) return "";
         if (phase == Phase.ACTIVE_NODE) return "Личная награда";
         if (phase != Phase.NODE_CLEARED) return "";
-        return "Личная награда  ·  " + Math.ceilDiv(deadline - now, 20) + " с";
+        String coins = commerce.chestIncome() > 0 ? "+" + commerce.chestIncome() + " в общий кошелёк  ·  " : "";
+        return "Личная награда  ·  " + coins + Math.ceilDiv(deadline - now, 20) + " с";
     }
 
     Result open(Seat s, Panel panel) {

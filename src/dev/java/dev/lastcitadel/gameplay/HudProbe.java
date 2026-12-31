@@ -86,6 +86,8 @@ public final class HudProbe {
                     new Member(UUID.randomUUID(),"Арктур",id("warrior"),true,false,Life.ALIVE,CombatSnapshot.EMPTY_COMBAT));
             var party = new PartySnapshot(id,id,KINGDOM,Difficulty.NORMAL,allies,List.of());
             ClientBridge.receive(new View(NONE,1,party,RunSnapshot.LOBBY,Panel.CLASS,Result.OK,"", Hero.CATALOG.stream().map(c -> new Option(c.display().id(),c.display().name(),"",c.display().icon(),0,true,NONE)).toList()));
+            // This offline atlas runs before login and deliberately has no ClientNetwork transport.
+            mc.setScreen(new ClassScreen(ClientBridge.current().orElseThrow()));
             if (!(mc.screen instanceof ClassScreen)) throw new IllegalStateException("Class screen missing");
             return;
         }

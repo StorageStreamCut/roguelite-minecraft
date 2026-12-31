@@ -42,10 +42,7 @@ public final class CombatHud {
     @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
     public static final class Bindings {
         @SubscribeEvent public static void register(RegisterKeyMappingsEvent event) {
-            ClientBridge.onSnapshot(view -> {
-                lifeChanges(view);
-                dev.lastcitadel.client.classselect.ClassScreen.receive(view);
-            });
+            ClientBridge.onSnapshot(CombatHud::lifeChanges);
             for (var key : KEYS) event.register(key);
             event.register(DETAILS);
         }
