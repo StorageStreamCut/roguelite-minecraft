@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "lastcitadel:item/fallen_crown",
+    "layer1": "lastcitadel:item/fallen_crown_gleam"
+  }
+}

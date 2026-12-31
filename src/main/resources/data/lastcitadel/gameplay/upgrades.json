@@ -1,0 +1,15 @@
+{
+  "vitality": { "amount": 4, "limit": 3, "weight": 6 },
+  "stride": { "amount": 0.08, "limit": 3, "weight": 4 },
+  "might": { "amount": 0.10, "limit": 3, "weight": 5 },
+  "focus": { "amount": 0.10, "limit": 3, "weight": 5 },
+  "bleed": { "amount": 1.5, "limit": 3, "weight": 4 },
+  "momentum": { "amount": 20, "limit": 3, "weight": 4 },
+  "chill": { "amount": 20, "limit": 3, "weight": 4 },
+  "ram_wave": { "amount": 7, "limit": 1, "weight": 6 },
+  "ricochet": { "amount": 3.5, "limit": 1, "weight": 6 },
+  "wildfire": { "amount": 3, "limit": 1, "weight": 6 },
+  "consecration": { "amount": 4, "limit": 1, "weight": 6 },
+  "royal_guard": { "amount": 0.12, "limit": 3, "weight": 4 },
+  "execution": { "amount": 0.25, "limit": 3, "weight": 4 }
+}

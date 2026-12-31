@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "lastcitadel:item/citadel_shield"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "lastcitadel:guard": 1
+      },
+      "model": "lastcitadel:item/citadel_shield_guard"
+    }
+  ]
+}

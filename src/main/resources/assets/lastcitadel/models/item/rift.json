@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "lastcitadel:item/rift",
+    "layer1": "lastcitadel:item/rift_gleam"
+  }
+}

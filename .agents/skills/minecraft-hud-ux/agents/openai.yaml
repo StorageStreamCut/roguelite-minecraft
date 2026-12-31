@@ -1,0 +1,3 @@
+interface:
+  display_name: "Интерфейс боя"
+  short_description: "Проверка HUD, выбора класса и ввода NeoForge"

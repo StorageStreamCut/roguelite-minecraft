@@ -1,0 +1,7 @@
+{
+  "guardPhase": 0.70, "cursePhase": 0.35,
+  "combo": 3, "followup": 13, "sweepCos": 0.2,
+  "guardLimit": 2, "guardInterval": 88,
+  "curseRadius": 2.9, "curseTell": 30, "curseDamage": 7,
+  "curseRecovery": 38, "zoneLimit": 3
+}
