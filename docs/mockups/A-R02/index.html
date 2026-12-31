@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru" data-tone="graphite">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <title>Last Citadel · A-R02 · Выбор класса и HUD</title>
+  <link rel="stylesheet" href="stage.css">
+</head>
+<body>
+  <main id="stage" aria-label="Два визуальных эталона Last Citadel">
+    <svg id="pigments" width="0" height="0" aria-hidden="true">
+      <defs>
+        <!-- Fine grain lives only inside each solid emblem. -->
+        <filter id="etched" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".28 .46" numOctaves="3" seed="12" result="fibers"/>
+          <feColorMatrix in="fibers" type="saturate" values="0" result="gray"/>
+          <feComponentTransfer in="gray" result="patina">
+            <feFuncR type="linear" slope=".74" intercept=".52"/>
+            <feFuncG type="linear" slope=".74" intercept=".52"/>
+            <feFuncB type="linear" slope=".74" intercept=".52"/>
+            <feFuncA type="linear" slope="0" intercept="1"/>
+          </feComponentTransfer>
+          <feBlend in="SourceGraphic" in2="patina" mode="multiply"/>
+          <feComposite in2="SourceAlpha" operator="in"/>
+        </filter>
+        <linearGradient id="metal" x1="0%" y1="0%" x2="46%" y2="100%">
+          <stop offset="0" stop-color="var(--highlight)"/>
+          <stop offset=".32" stop-color="var(--silver)"/>
+          <stop offset=".52" stop-color="var(--highlight)"/>
+          <stop offset="1" stop-color="var(--steel)"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <section id="classes" aria-label="Выбор класса">
+      <img class="world" id="landscape" src="art/scene.png" alt="">
+      <div class="sky"></div>
+      <div class="mist"></div>
+      <div class="foothold"></div>
+      <div id="object">
+        <img class="relic sword" data-item="0" src="art/sword.png" alt="Огромный меч на скале">
+        <img class="relic bow" data-item="1" src="art/bow.png" alt="Лук с резными плечами" hidden>
+        <img class="relic staff" data-item="2" src="art/staff.png" alt="Посох с ледяным кристаллом" hidden>
+        <img class="relic book" data-item="3" src="art/book.png" alt="Раскрытая книга парит над скалой" hidden>
+      </div>
+      <div class="reading">
+        <header>Выбор класса</header>
+        <div id="profile" aria-live="polite"></div>
+        <div id="moves"></div>
+        <div class="starter">
+          <div class="small-caps">Стартовое снаряжение</div>
+          <div id="loadout"></div>
+        </div>
+      </div>
+      <nav id="select" aria-label="Классы"></nav>
+      <div class="hints">
+        <button id="browse" type="button"><span id="directions"></span>Сменить класс</button>
+        <button id="choose" type="button"><kbd>Enter</kbd>Выбрать</button>
+      </div>
+    </section>
+    <section id="combat" aria-label="Боевой HUD" hidden>
+      <img id="sanctuary" class="world" src="art/court.png" alt="Алтарная ниша, кадр Minecraft">
+      <img id="outside" class="world" src="art/cloister.png" alt="Двор, кадр Minecraft" hidden>
+      <div id="overlay">
+        <div class="veils"></div>
+        <div id="roster"></div>
+        <div id="mission">
+          <div class="mission-top"><span>Этап 3</span><span class="wallet"></span></div>
+          <div class="goal">Активируйте обелиски</div>
+          <div class="progress">1 / 2 <span>07:28</span></div>
+        </div>
+        <div id="reticle" aria-hidden="true"></div>
+        <div id="gear"></div>
+        <div id="skills"></div>
+        <button id="effects" type="button" aria-controls="detail" aria-expanded="false"><kbd>B</kbd>Эффекты</button>
+        <div id="detail" hidden></div>
+      </div>
+    </section>
+  </main>
+  <aside id="review" aria-label="Режим просмотра" hidden>
+    <button data-command="1">1　Графит</button>
+    <button data-command="2">2　Полярная ночь</button>
+    <button data-command="h">H　Сменить экран</button>
+    <button data-command="d" class="only-hud">D　Сменить кадр</button>
+    <button data-command="o" class="only-hud">O　Исходный снимок</button>
+    <button data-command="?" aria-label="Скрыть панель">×</button>
+  </aside>
+  <script src="marks.js"></script>
+  <script src="review.js"></script>
+</body>
+</html>
