@@ -76,9 +76,10 @@ final class RewardScreen extends CitadelScreen {
         ui.banner(source.isEmpty() ? "Личная награда" : source + "  ·  Личная награда", "Выберите награду");
         String[] parts = view.message().split("  ·  ");
         String time = parts[parts.length - 1];
-        if (time.endsWith(" с")) {
+        if (time.matches("[0-9]{1,6} с")) {
+            int seconds = Integer.parseInt(time.substring(0, time.length() - 2));
             ui.art(Art.GLASS, 1388, 78, 42);
-            ui.center(time, 1465, 78, 25, 115, PALE);
+            ui.center(V3.clock(seconds), 1465, 78, 25, 115, seconds <= 5 ? RED : PALE);
         }
         if (chest) {
             Art mark = source.startsWith("Золот") ? Art.GOLDEN : source.startsWith("Серебр") ? Art.SILVER
@@ -94,8 +95,13 @@ final class RewardScreen extends CitadelScreen {
         for (var item : view.options()) card(ui, item, start() + step() / 2 + i++ * step());
         ui.rule(60, 698, 1480);
         ui.art(crest(self().classId()), 110, 759, 62);
-        ui.eyebrow("Одна на выбор  ·  " + Words.name(self().classId()), 164, 742, 844);
-        ui.title("До конца забега", 162, 778, 33, 792, IVORY);
+        String kind = view.options().size() == 1 ? "Личная награда" : "Одна на выбор";
+        ui.eyebrow(kind + "  ·  " + Words.name(self().classId()), 164, 742, 844);
+        var item = selected();
+        String duration = item == null ? "" : item.description().startsWith("Уникальная · ")
+                ? "Открытая реликвия на этот забег" : item.description().contains(" · Оружие\n")
+                ? "Оружие до конца забега" : "Усиление до конца забега";
+        ui.title(duration, 162, 778, 33, 792, IVORY);
         footer(ui, "Сравнить награды", "Закрыть", ClientNetwork.menuKey() + "     Вернуться к выбору, пока есть время");
     }
 

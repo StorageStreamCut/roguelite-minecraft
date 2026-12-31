@@ -24,6 +24,6 @@ for font, stem, weight in [('golos-text', 'body', 490), ('cormorant-garamond', '
         name = f'{stem}_{subset}.ttf'
         static.save(DEST / name)
         providers.append(dict(type='ttf', file='lastcitadel:'+name, shift=[0, 0],
-                              size=40, oversample=1.5))
+                              size=40, oversample=1.5 if stem == 'title' else 1.0))
     providers.append(dict(type='reference', id='minecraft:default'))
     (DEST / f'{stem}.json').write_text(json.dumps(dict(providers=providers), indent=2)+'\n', encoding='utf-8')

@@ -10,6 +10,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
+import net.neoforged.neoforge.client.NeoForgeRenderTypes;
 import org.joml.Quaternionf;
 import static dev.lastcitadel.api.Contract.*;
 
@@ -166,11 +167,18 @@ public final class V3 implements AutoCloseable {
     }
 
     private void draw(FormattedCharSequence line, float x, float y, float scale, int color) {
+        // Only filter our downscaled TTF glyphs. Vanilla and other mods keep their chosen setting.
+        boolean previous = NeoForgeRenderTypes.enableTextTextureLinearFiltering;
         g.pose().pushPose();
-        g.pose().translate(x, y + 6 * scale, 0); // FreeType baseline in MC is y + 7, our em is 40.
-        g.pose().scale(scale, scale, 1);
-        g.drawString(font, line, 0, 0, color, false);
-        g.pose().popPose();
+        try {
+            NeoForgeRenderTypes.enableTextTextureLinearFiltering = true;
+            g.pose().translate(x, y + 6 * scale, 0); // FreeType baseline in MC is y + 7, our em is 40.
+            g.pose().scale(scale, scale, 1);
+            g.drawString(font, line, 0, 0, color, false);
+        } finally {
+            NeoForgeRenderTypes.enableTextTextureLinearFiltering = previous;
+            g.pose().popPose();
+        }
     }
 
     public List<FormattedCharSequence> wrap(String s, int pixels, int width) {
@@ -182,6 +190,11 @@ public final class V3 implements AutoCloseable {
             draw(line, centered ? x - font.width(line) * px / 80f : x, y, px / 40f, color);
             y += gap;
         }
+    }
+
+    public static String clock(int seconds) {
+        int m = seconds / 60, s = seconds % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
     }
 
     public void key(String s, int x, int y, int width) {

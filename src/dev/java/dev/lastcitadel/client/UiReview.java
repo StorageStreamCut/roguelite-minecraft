@@ -30,7 +30,7 @@ public final class UiReview {
     private Screen frame;
     private int frames, tick, step, resume, shop, before, cost;
     private boolean triedAbility, bought, chose, closed;
-    private int stage;
+    private int stage, claimedStage;
 
     private UiReview(Minecraft mc) {
         this.mc = mc;
@@ -157,11 +157,19 @@ public final class UiReview {
             } else {
                 if (!input.click("Принять награду")) throw new IllegalStateException("Reward unavailable");
                 chose = true;
+                claimedStage = run.stage();
             }
             delay(10);
         } else if (v.panel() == Panel.SHOP) {
             merchant(v);
         } else if (mc.screen == null && v.panel() == Panel.NONE) {
+            if (claimedStage == stage && (run.phase() == Phase.ROUTE_SELECTION
+                    || run.phase() == Phase.NODE_CLEARED && v.message().isBlank())) {
+                shot("received-" + stage);
+                claimedStage = -1;
+                delay(8);
+                return;
+            }
             if (run.phase() == Phase.ROUTE_SELECTION) {
                 if (input.interact("Выбор маршрута")) { input.stop(); delay(10); }
             } else if (run.phase() == Phase.NODE_CLEARED && !v.message().isEmpty()) {
@@ -189,7 +197,11 @@ public final class UiReview {
                         var foe = mc.level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(72))
                                 .stream().filter(Mob::isAlive).min(Comparator.comparingDouble(player::distanceToSqr));
                         if (foe.isEmpty()) input.explore();
-                        else if (input.approach(foe.get(), 7)) shot(close);
+                        else {
+                            if (input.approach(foe.get(), 7)) shot(close);
+                            else if (boss && player.hasLineOfSight(foe.get()) && player.distanceToSqr(foe.get()) < 400)
+                                shot("approach-" + stage);
+                        }
                     } else input.stop();
                 }
             }

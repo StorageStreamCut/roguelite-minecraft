@@ -22,6 +22,7 @@ import static dev.lastcitadel.api.Contract.*;
 public final class ClientNetwork {
     private static final KeyMapping MENU = new KeyMapping("Цитадель · вход и группа", GLFW.GLFW_KEY_G, "Last Citadel");
     private static boolean menuDown;
+    private static final RewardReceipt REWARDS = new RewardReceipt();
     private ClientNetwork() {}
 
     @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
@@ -31,6 +32,8 @@ public final class ClientNetwork {
 
     @SubscribeEvent public static void login(ClientPlayerNetworkEvent.LoggingIn event) {
         ClientBridge.clear();
+        REWARDS.clear();
+        menuDown = false;
         Intent hello = Intent.sync();
         ClientBridge.install(view -> {
             if (view.requestId().equals(hello.requestId())) {
@@ -46,6 +49,7 @@ public final class ClientNetwork {
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
         var mc = Minecraft.getInstance();
+        if (mc.screen == null && !mc.isPaused()) REWARDS.tick();
         boolean press = false;
         while (MENU.consumeClick()) press = true;
         boolean repeat = menuDown && MENU.isDown();
@@ -66,6 +70,19 @@ public final class ClientNetwork {
 
     public static String menuKey() { return MENU.getTranslatedKeyMessage().getString(); }
 
+    /** Short, non-modal feedback. Don't block the next interaction with the portal. */
+    public static void rewardNotice(V3 ui) {
+        if (!REWARDS.visible()) return;
+        var item = REWARDS.granted();
+        ui.g.fillGradient(505, 629, 1095, 720, 0x9a030609, 0xd3030609);
+        ui.rule(490, 629, 620);
+        ui.rule(490, 719, 620);
+        if (item != null) MenuArt.option(ui, item, 571, 674, 63);
+        else ui.art(V3.Art.GLASS, 571, 674, 60);
+        ui.eyebrow(item != null ? "Награда получена" : "Время вышло", 625, 655, 427);
+        ui.title(item != null ? item.name() : "Личная награда не выбрана", 624, 690, 32, 427, V3.IVORY);
+    }
+
     private static void hint(String text) {
         var player = Minecraft.getInstance().player;
         if (player != null) player.displayClientMessage(Component.literal(text).withColor(0xF6D595), true);
@@ -74,6 +91,7 @@ public final class ClientNetwork {
     static void receive(View view) {
         var mc = Minecraft.getInstance();
         if (mc.player == null) return;
+        REWARDS.receive(view);
         var current = mc.screen instanceof CitadelScreen screen ? screen : null;
         if (view.panel() == Panel.NONE) {
             if (current instanceof OutcomeScreen travel && travel.awaitTerrain(view)) return;
@@ -103,7 +121,11 @@ public final class ClientNetwork {
     }
 
     static void send(Intent intent) {
+        if (intent.verb() == Verb.REWARD) ClientBridge.current().ifPresent(v -> REWARDS.sent(v, intent));
         PacketDistributor.sendToServer(new Payloads.Command(intent));
     }
-    @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event) { ClientBridge.clear(); }
+    @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+        REWARDS.clear();
+        ClientBridge.clear();
+    }
 }

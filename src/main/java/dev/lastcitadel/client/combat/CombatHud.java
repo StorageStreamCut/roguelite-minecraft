@@ -288,6 +288,7 @@ public final class CombatHud {
             }
             if (returned(view, member))
                 ui.center("Вы вернулись в бой", 800, 690, 23, 581, GREEN);
+            else ClientNetwork.rewardNotice(ui);
             equipment(ui, member);
             ability(ui, hero, 0, member.combat().firstCooldown(), 746);
             ability(ui, hero, 1, member.combat().secondCooldown(), 854);
@@ -360,7 +361,8 @@ public final class CombatHud {
         ui.title(String.valueOf(run.wallet()), 1519, 47, 31, 74, PALE);
         ui.rule(1296, 72, 274);
         var mc = Minecraft.getInstance();
-        String timer = o.ticksLeft() > 0 ? seconds(o.ticksLeft()) : "";
+        String timer = o.ticksLeft() >= 1200 ? V3.clock(Math.ceilDiv(o.ticksLeft(), 20))
+                : o.ticksLeft() > 0 ? seconds(o.ticksLeft()) : "";
         if (run.phase() == Phase.ROUTE_SELECTION) {
             ui.heading("Выбор маршрута", 1432, 101, 28, 265, PALE);
             String key = me.life() != Life.ALIVE ? ClientNetwork.menuKey()
