@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "lastcitadel:block/inn/ashlar0",
+    "top": "lastcitadel:block/inn/ashlar0",
+    "side": "lastcitadel:block/inn/ashlar0"
+  }
+}

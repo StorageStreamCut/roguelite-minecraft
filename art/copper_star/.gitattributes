@@ -1,0 +1,3 @@
+*.mca binary
+*.dat binary
+*.mcfunction text eol=lf

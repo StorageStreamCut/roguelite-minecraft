@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lastcitadel:block/inn/ashlar_slab"
+    },
+    "type=top": {
+      "model": "lastcitadel:block/inn/ashlar_slab_top"
+    },
+    "type=double": {
+      "model": "lastcitadel:block/inn/ashlar0"
+    }
+  }
+}

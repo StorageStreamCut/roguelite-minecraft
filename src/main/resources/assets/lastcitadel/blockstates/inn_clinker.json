@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/inn/clinker0"
+      },
+      {
+        "model": "lastcitadel:block/inn/clinker1"
+      },
+      {
+        "model": "lastcitadel:block/inn/clinker2"
+      }
+    ]
+  }
+}

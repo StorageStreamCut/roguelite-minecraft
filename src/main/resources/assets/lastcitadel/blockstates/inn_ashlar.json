@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/inn/ashlar0"
+      },
+      {
+        "model": "lastcitadel:block/inn/ashlar1"
+      },
+      {
+        "model": "lastcitadel:block/inn/ashlar2"
+      }
+    ]
+  }
+}

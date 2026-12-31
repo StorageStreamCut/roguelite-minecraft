@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/inn/limewash0"
+      },
+      {
+        "model": "lastcitadel:block/inn/limewash1"
+      },
+      {
+        "model": "lastcitadel:block/inn/limewash2"
+      }
+    ]
+  }
+}

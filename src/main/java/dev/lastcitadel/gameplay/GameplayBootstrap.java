@@ -13,6 +13,7 @@ public final class GameplayBootstrap {
         Armory.ITEMS.register(modBus);
         CitadelProps.register(modBus);
         CitadelArchitecture.register(modBus);
+        InnMaterials.register(modBus);
         Revenant.register(modBus);
         Landmark.TYPES.register(modBus);
         SpellMark.TYPES.register(modBus);

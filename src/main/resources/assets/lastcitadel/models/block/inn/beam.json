@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "lastcitadel:block/inn/end",
+    "side": "lastcitadel:block/inn/beam"
+  }
+}

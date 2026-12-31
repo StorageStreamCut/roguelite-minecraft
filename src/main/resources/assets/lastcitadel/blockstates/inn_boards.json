@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/inn/boards0"
+      },
+      {
+        "model": "lastcitadel:block/inn/boards1"
+      },
+      {
+        "model": "lastcitadel:block/inn/boards2"
+      }
+    ]
+  }
+}
