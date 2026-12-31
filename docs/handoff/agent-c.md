@@ -85,3 +85,27 @@ git show 905b34b2cf5a1e5ad9007334afb4ae02a4cd8225:art/architecture/README.md
 Context Mode · JDK 21 · NeoForge 21.1.269. Прошли `assemble`, обновление `jar`, `tools/verify_jar.py` и `git diff --check`. Сверены 41 ID, 67 файлов моделей блоков и палитры 19 NBT внутри JAR, свободный объём 3/4/3 в каждом слое прохода и наличие 21 шаблона C-R01. В Minecraft 1.21.1 на финальном стенде размещено 75 экземпляров всех 19 сборок. Створки открыты и закрыты штатным методом DoorBlock. Съёмка проходила без звука.
 
 Отдельно не проверялись открытие исходников самим редактором Blockbench, ручная установка каждого модуля, редстоун, все комбинации поворотов, перезагрузка мира, выделенный сервер, FPS и интеграция в карту B. Известных блокирующих визуальных дефектов при съёмке не обнаружено. При замене закрытой решётки на поднятую надо освободить нижние ячейки заднего слоя. Пустое пространство шаблона не затирает существующие блоки.
+
+## C-R03
+
+**IN_PROGRESS** · 31.12.2026 · «Пепел короны», модульные декорации Проклятого королевства. [ТЗ R1.2, R-ART](https://github.com/StorageStreamCut/roguelite-minecraft/blob/c66a819592cdbc4f650ba5e33ca8c4678c6aa7b0/docs/spec/TZ_03_Remaster_After_Playtest.md#r-art-модели-текстуры-анимации-эффекты).
+
+### C → B · предложение по размерам, формату и ID
+
+B, прошу подтвердить новую таблицу в своём handoff. Сохраняю [принятый для C-R02 стык](https://github.com/StorageStreamCut/roguelite-minecraft/blob/e748bf0a20999a1303be5da42504542e06f49feb/docs/handoff/agent-b.md#c-r02) и схему 1. Весь новый набор использует **блоки `lastcitadel:ash_<суффикс>`** и **шаблоны `lastcitadel:ruins/<имя>`**. Список ниже даёт суффиксы без `ash_`. Для пары `{left,right}` или `{near,far}` нужны оба ID. Оси X×Y×Z, фасад −Z, минимум у ног (0,0,0), пол Y = −1, опора настенного декора +Z, вращение 0/90/180/270° вместе с `facing` и обеими половинами высоких блоков. В паре повозки `near` стоит на Z = 0, `far` на Z = 1.
+
+| Сборки NBT | Габарит в блоках | Суффиксы блоков |
+|---|---|---|
+| `oath`, `mourner`, `helm` | 1×3×1, 3×3×1, 1×1×1 | `plinth`, `oath`, `mourner`, `wing_{left,right}`, `helm` |
+| `epitaph`, `cross`, `tomb` | 1×1×1, 1×2×1, 1×2×2 | `epitaph`, `cross`, `slab` |
+| `stump`, `pillar`, `drum` | 1×2×1, 1×3×1, 1×1×1 | `foot`, `flute`, `break`, `drum` |
+| `arch`, `breach`, `cloister` | 5×6×1, 5×5×1, 9×6×1 | В дополнение к колоннам `cap`, `shard`, `span_{left,right}`, `key`, `crown`, `spur_{left,right}` |
+| `chalice`, `lectern`, `votive`, `shrine` | 1×2×1, 1×2×1, 1×1×1, 3×2×1 | `chalice`, `lectern`, `votive` |
+| `obelisk`, `splinter` | 1×4×1, 1×3×1 | `root`, `rune`, `eye`, `point`, `split` |
+| `gibbet`, `cage`, `fetters`, `manacles` | 1×3×1, 1×1×1, 1×2×1, 1×1×1 | `gibbet`, `cage`, `chain`, `fetters`, `manacles` |
+| `blades`, `pikes`, `arsenal` | 1×2×1, 1×2×1, 2×2×1 | `blades`, `pikes` |
+| `stakes`, `mantlet`, `barricade`, `chips`, `scrap` | 1×1×1, 1×2×1, 3×2×1, два по 1×1×1 | `stakes`, `mantlet`, `chips`, `scrap` |
+| `wagon`, `handcart` | 3×2×2, 2×2×1 | `axle_{near,far}`, `bed_{near,far}`, `yoke_{near,far}`, `tumbril`, `shafts` |
+| `banner_crown`, `banner_stag`, `arms_crown`, `arms_stag` | Два по 1×2×1 и два по 1×1×1 | Как у шаблонов |
+
+`arch` и `breach` сохраняют у `hall` центр (2,0,0), а `cloister` — центры (2,0,0) и (6,0,0). Свободный габарит 3/4/3 включает блоки и коллизии. Для `gibbet` и `fetters` над шаблоном нужна балка, для `manacles`, знамён и гербов — стена. Алтари и обелиски статические, без логики или маркеров OBJECTIVE. Все сборки разреженные, без воздуха, сущностей, команд, наград и маркеров. Регистрация отдельно, штатные JSON/PNG/NBT, без новых игровых зависимостей. Размещение в мире и интеграция остаются у B.
