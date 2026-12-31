@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,on_table=false": {
+      "model": "lastcitadel:block/inn/oaths",
+      "y": 0
+    },
+    "facing=east,on_table=false": {
+      "model": "lastcitadel:block/inn/oaths",
+      "y": 90
+    },
+    "facing=south,on_table=false": {
+      "model": "lastcitadel:block/inn/oaths",
+      "y": 180
+    },
+    "facing=west,on_table=false": {
+      "model": "lastcitadel:block/inn/oaths",
+      "y": 270
+    },
+    "facing=north,on_table=true": {
+      "model": "lastcitadel:block/inn/oaths_low",
+      "y": 0
+    },
+    "facing=east,on_table=true": {
+      "model": "lastcitadel:block/inn/oaths_low",
+      "y": 90
+    },
+    "facing=south,on_table=true": {
+      "model": "lastcitadel:block/inn/oaths_low",
+      "y": 180
+    },
+    "facing=west,on_table=true": {
+      "model": "lastcitadel:block/inn/oaths_low",
+      "y": 270
+    }
+  }
+}

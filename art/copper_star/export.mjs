@@ -1,6 +1,7 @@
 // node art/copper_star/export.mjs [optional-swatches.png]
 import { assets, publish } from './pixels.mjs'
 import { pieces } from './compass.mjs'
+import { publishOaths } from './oaths.mjs'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname } from 'node:path'
 
@@ -156,5 +157,8 @@ for(const key of Object.keys(names)) {
   }
 }
 for(const key of ['ashlar','slate','patina'])trim(key)
+publishOaths()
+languages[0].json['block.lastcitadel.inn_oaths']='Four Oaths game board'
+languages[1].json['block.lastcitadel.inn_oaths']='Игровая доска «Четыре клятвы»'
 for(const {file,json} of languages) writeFileSync(file,JSON.stringify(json,null,2)+'\n')
 console.log(Object.keys(names).length+' registered materials and matching items')

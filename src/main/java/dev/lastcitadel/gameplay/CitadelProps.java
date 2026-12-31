@@ -65,6 +65,8 @@ final class CitadelProps {
         add("wine_service", Mount.SURFACE, 0, Shapes.or(box(.5,0,2,15.5,1.5,14),
                 box(6,1.5,7,13,8.5,13),box(3,1.5,3,12,4.5,7)));
         add("candle_dish", Mount.SURFACE, 11, Shapes.or(box(3,0,3,15,2,13),box(5,2,5,11,11,11)));
+        add("inn_oaths", Mount.SURFACE, 0, Shapes.or(box(.4,0,.4,15.6,1.3,15.6),
+                box(1,1.3,2,15,6.6,7), box(1,1.3,9,15,8,14)));
         add("crown_chandelier", Mount.CEILING, 15, Shapes.or(box(0,3,0,16,8,16),
                 box(4,8,4,12,16,12)), Shapes.or(box(3,0,3,13,9,13),box(5,9,5,11,16,11)));
         add("cross_chandelier", Mount.CEILING, 13, Shapes.or(box(1,2,5,15,12,11),

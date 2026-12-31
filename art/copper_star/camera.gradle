@@ -1,0 +1,36 @@
+// Optional dev capture. Never open the tracked save or reuse a previous run directory.
+gradle.beforeProject { project ->
+    if (project.parent == null) project.afterEvaluate {
+        def dir = project.file(project.findProperty('clientDir') ?: 'run-client').canonicalFile
+        if (dir.parentFile != project.file('.tools/br01-oaths').canonicalFile ||
+                project.findProperty('probe') != 'copper-star') {
+            throw new GradleException('Use -Pprobe=copper-star -PclientDir=.tools/br01-oaths/<new folder>')
+        }
+        project.sourceSets.dev.java.srcDir(project.file('art/copper_star/camera'))
+        project.neoForge.runs.client.programArguments.addAll '--width','960','--height','540'
+        project.tasks.named('runClient').configure {
+            doFirst {
+                def save = new File(dir, 'saves/Copper-Star-BR01')
+                if (save.exists() || new File(dir, 'options.txt').exists()) {
+                    throw new GradleException('Choose a fresh capture folder')
+                }
+                project.copy {
+                    from project.file('art/copper_star/world/Copper-Star-BR01')
+                    into save
+                }
+                new File(dir, 'options.txt').text = '''version:3955
+onboardAccessibility:false
+pauseOnLostFocus:false
+renderDistance:10
+simulationDistance:5
+gamma:0.4
+fovEffectScale:0.0
+bobView:false
+soundCategory_master:0.0
+'''
+                new File(dir, 'placement.mcfunction').bytes =
+                        project.file('art/copper_star/edits/36_four_oaths.mcfunction').bytes
+            }
+        }
+    }
+}
