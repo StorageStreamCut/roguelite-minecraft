@@ -7,18 +7,22 @@ for (const [file, names] of Object.entries({
   skills: ['ram','bastion','battle','banner'],
   crests: ['warrior','ranger','mage','priest','sword_shield','battle_axe'],
   relics: ['coin','hard','strength','bleed'],
-  rims:   ['brass','compass','patina','thorns']
+  rims:   ['brass','compass','patina','thorns'],
+  wares:  ['arbalest','swift_bow','judge','glass'],
+  talents:['arrows','dash','hunt', 'meteor','ice','charge', 'smite','sanctify','grace'],
+  treasures:['guard','rebound','order', 'chill','wound','breath', 'might','stride','vital']
 })) {
-  const columns = names.length / 2
+  const rows = names.length === 9 ? 3 : 2
+  const columns = names.length / rows
   names.forEach((name, i) => cells.set(name, {
-    file, columns, x:(i % columns)*100/(columns - 1), y:Math.floor(i / columns)*100
+    file, columns, rows, x:(i % columns)*100/(columns - 1), y:Math.floor(i / columns)*100/(rows-1)
   }))
 }
 
 function paint(name) {
-  const {file,columns,x,y} = cells.get(name)
+  const {file,columns,rows,x,y} = cells.get(name)
   return `<i class="paint ${file} ${name}" aria-hidden="true"
-    style="background-size:${columns*100}% 200%;background-position:${x}% ${y}%"></i>`
+    style="background-size:${columns*100}% ${rows*100}%;background-position:${x}% ${y}%"></i>`
 }
 
 function medal(name, rim = 'brass') {

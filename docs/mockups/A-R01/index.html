@@ -6,22 +6,29 @@
   <meta name="color-scheme" content="dark">
   <title>LastCitadel · A-R01 · Версия 3</title>
   <link rel="stylesheet" href="v3/design.css">
+  <link rel="stylesheet" href="v3/menus.css">
 </head>
 <body>
   <main id="viewer">
     <div id="stage">
       <figure id="sheet" aria-label="Визуальный макет LastCitadel">
-        <div id="frame"></div>
+        <div id="frame" tabindex="-1"></div>
+        <div id="zones" hidden></div>
       </figure>
     </div>
     <footer id="rail" aria-label="Управление макетом">
       <div class="edition">LastCitadel <small>A-R01 · V3</small></div>
-      <nav aria-label="Три макета">
+      <nav aria-label="Макеты интерфейса">
         <a href="#hud" data-view="hud"><small>1</small> HUD</a>
         <a href="#map" data-view="map"><small>2</small> Маршрут</a>
         <a href="#atlas" data-view="atlas"><small>3</small> 12 иконок</a>
+        <a href="#party" data-view="party"><small>4</small> Группа</a>
+        <a href="#shop" data-view="shop"><small>5</small> Торговец</a>
+        <a href="#class" data-view="class"><small>6</small> Класс</a>
+        <a href="#rewards" data-view="rewards"><small>7</small> Награды</a>
       </nav>
       <div id="controls"></div>
+      <button id="guide" title="Пояснения к зонам (H)" aria-pressed="false">Зоны</button>
       <button id="hide" title="Только кадр (F). Esc вернёт панель." aria-label="Скрыть панель">
         <svg width="20" height="20" stroke="currentColor" stroke-width="1.5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M3 9V3H9M15 3H21V9M3 15V21H9M21 15V21H15"/>
@@ -31,11 +38,16 @@
     <div id="announce" class="sr" role="status" aria-live="polite"></div>
   </main>
   <noscript>Для просмотра макета включите JavaScript. Кадры лежат в v3/views.</noscript>
-  <!-- В редакции 3 используем каталог, снимки графа и координаты второй редакции. -->
+  <!-- Каталог, знаки управления и снимки графа второй редакции. -->
+  <script src="symbols.js"></script>
   <script src="boards.js"></script>
   <script src="v3/paint.js"></script>
   <script src="v3/hud.js"></script>
   <script src="v3/route.js"></script>
+  <script src="v3/menus.js"></script>
+  <script src="v3/party.js"></script>
+  <script src="v3/shop.js"></script>
+  <script src="v3/picks.js"></script>
   <script src="v3/gallery.js"></script>
 </body>
 </html>
