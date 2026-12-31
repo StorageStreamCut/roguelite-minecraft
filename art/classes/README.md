@@ -1,13 +1,13 @@
 # Четыре клятвы · C-R04
 
-[Общий лист](../../docs/handoff/classes/turnaround.png) · [Minecraft 1.21.1](../../docs/handoff/classes/minecraft.png) · [Силуэты](../../docs/handoff/classes/silhouettes.png) · [Полоса для A](../../docs/handoff/classes/v3.png)
+[Следопыт и Жрец](../../docs/handoff/classes/hunt.png) · [Общий лист](../../docs/handoff/classes/turnaround.png) · [Minecraft 1.21.1](../../docs/handoff/classes/minecraft.png) · [Силуэты](../../docs/handoff/classes/silhouettes.png) · [Полоса для A](../../docs/handoff/classes/v3.png)
 
 | ID | Снаряжение | Образ |
 |---|---|---|
 | warrior | sword_shield + shield | Многослойные латы, закрытое забрало, щит с башней |
-| ranger | short_bow + dagger | Лесной капюшон, колчан, короткий лук |
+| ranger | short_bow + dagger | Охотник на проклятых, трофейный наплечник, рваный плащ и лук с серебряными зацепами |
 | mage | staff | Широкополая шляпа, свободная мантия, друза аметиста |
-| priest | wand | Светлая митра, бордовая мантия, солнечный жезл |
+| priest | wand | Инквизитор в закрытой маске, реликварий под цепями, печати и жезл очищения |
 
 `lastcitadel` · Исходники Blockbench в нейтральной позе, Blender с упакованной текстурой и отдельными коллекциями поз. Для второй позы отключите `presentation`, включите `neutral`. Оригинальные работы под лицензией проекта.
 
@@ -32,6 +32,8 @@ python tools/classes/masters.py
 python tools/classes/proof.py
 blender --background --factory-startup --python tools/classes/studio.py
 ```
+
+Для обновления только этой пары добавьте `ranger priest` к команде `masters.py` и `-- ranger priest` к команде Blender. `proof.py` обновляет карточки этой пары и общие листы, берёт утверждённые карточки Воина и Мага без пересборки.
 
 ## Съёмка в Minecraft
 

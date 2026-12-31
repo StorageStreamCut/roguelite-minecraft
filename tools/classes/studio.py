@@ -13,6 +13,10 @@ def radians(a):
 
 
 for src in sorted((assets / "figures/classes").glob("*.json")):
+    import sys
+
+    if "--" in sys.argv and src.stem not in sys.argv[sys.argv.index("--") + 1 :]:
+        continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
     data = json.loads(src.read_text())
     scene = bpy.context.scene
