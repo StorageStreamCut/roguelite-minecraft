@@ -1,12 +1,14 @@
 # Четыре клятвы · C-R04
 
-[Обе позы](../../docs/handoff/classes/turnaround.png) · [Полоса для A](../../docs/handoff/classes/v3.png)
+Вторая версия: [Воин и Маг](../../docs/handoff/classes/masters.png) · [Силуэты](../../docs/handoff/classes/silhouettes.png) · [Масштаб](../../docs/handoff/classes/scale.png)
+
+Первая версия отклонена. Следопыт и Жрец не перерабатывались.
 
 | ID | Снаряжение | Образ |
 |---|---|---|
-| warrior | sword_shield + shield | Стальная маска, алый гребень, щит с рубином |
+| warrior | sword_shield + shield | Многослойные латы, закрытое забрало, щит с башней |
 | ranger | short_bow + dagger | Лесной капюшон, колчан, короткий лук |
-| mage | staff | Складчатый колпак, лунный кристалл |
+| mage | staff | Широкополая шляпа, свободная мантия, друза аметиста |
 | priest | wand | Светлая митра, бордовая мантия, солнечный жезл |
 
 `lastcitadel` · Исходники Blockbench в нейтральной позе, Blender с упакованной текстурой и двумя коллекциями. Для второй позы отключите `presentation`, включите `neutral`. Оригинальные работы под лицензией проекта.
@@ -19,12 +21,12 @@
 
 `grip_r` и `grip_l` определены со стороны персонажа. Для смены оружия заменяется дочернее дерево, не кисть. У воина `sword_shield` обозначает меч из набора, `shield` его левую часть. `back` несёт колчан следопыта, `belt` поясной подсумок. Это данные для интеграции, не регистрация рендера.
 
-## Сборка из корня
+## Сборка Воина и Мага из корня
 
 Сохраните ручные изменения перед генерацией: скрипты перезаписывают результаты. Python 3, Pillow, NumPy и Blender 5.2 нужны только автору.
 
 ```sh
-python tools/classes/oaths.py
-python tools/classes/render.py
+python tools/classes/masters.py
+python tools/classes/proof.py
 blender --background --factory-startup --python tools/classes/studio.py
 ```

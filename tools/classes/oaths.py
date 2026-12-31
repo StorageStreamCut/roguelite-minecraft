@@ -144,4 +144,4 @@ def build(name):
  for d,f in [(data,geo/f'{name}.json'),(bb,art/f'{name}.bbmodel')]:f.write_text(json.dumps(d,separators=(',',':'))+'\n',encoding='utf8')
  print(name,len(elements))
 if __name__=='__main__':
- for key in heroes:build(key)
+ for key in ("ranger","priest"):build(key)
