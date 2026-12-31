@@ -15,13 +15,40 @@
     "tileSize": 48,
     "parts": [
       {
+        "file": "tiles/0_0_0.nbt",
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "blocks": 56
+      },
+      {
+        "file": "tiles/1_0_0.nbt",
+        "offset": {
+          "x": 48,
+          "y": 0,
+          "z": 0
+        },
+        "blocks": 21797
+      },
+      {
+        "file": "tiles/2_0_0.nbt",
+        "offset": {
+          "x": 96,
+          "y": 0,
+          "z": 0
+        },
+        "blocks": 112
+      },
+      {
         "file": "tiles/0_0_1.nbt",
         "offset": {
           "x": 0,
           "y": 0,
           "z": 48
         },
-        "blocks": 702
+        "blocks": 828
       },
       {
         "file": "tiles/1_0_1.nbt",
@@ -30,7 +57,7 @@
           "y": 0,
           "z": 48
         },
-        "blocks": 10689
+        "blocks": 38505
       },
       {
         "file": "tiles/2_0_1.nbt",
@@ -39,7 +66,7 @@
           "y": 0,
           "z": 48
         },
-        "blocks": 921
+        "blocks": 1173
       },
       {
         "file": "tiles/0_0_2.nbt",
@@ -76,6 +103,24 @@
           "z": 144
         },
         "blocks": 18078
+      },
+      {
+        "file": "tiles/1_1_0.nbt",
+        "offset": {
+          "x": 48,
+          "y": 48,
+          "z": 0
+        },
+        "blocks": 40
+      },
+      {
+        "file": "tiles/1_1_1.nbt",
+        "offset": {
+          "x": 48,
+          "y": 48,
+          "z": 48
+        },
+        "blocks": 175
       }
     ]
   },
@@ -133,6 +178,15 @@
           "z": 126
         },
         "tag": "guard_e"
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 72,
+          "y": 16,
+          "z": 39
+        },
+        "tag": "kingdom"
       },
       {
         "type": "TAVERN",
