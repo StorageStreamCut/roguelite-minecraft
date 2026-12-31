@@ -1,0 +1,28 @@
+{
+  "providers": [
+    {
+      "type": "ttf",
+      "file": "lastcitadel:title_latin.ttf",
+      "shift": [
+        0,
+        0
+      ],
+      "size": 40,
+      "oversample": 1.5
+    },
+    {
+      "type": "ttf",
+      "file": "lastcitadel:title_cyrillic.ttf",
+      "shift": [
+        0,
+        0
+      ],
+      "size": 40,
+      "oversample": 1.5
+    },
+    {
+      "type": "reference",
+      "id": "minecraft:default"
+    }
+  ]
+}
