@@ -79,3 +79,32 @@
   #notes{flex:1 1 36%;padding:18px}
 
 }
+#extra{color:#c1dfdf!important}
+#frame{user-select:none}
+#notes .instructions{font-size:14px}
+@media(min-width:1021px) and (max-width:1270px){
+  #sections small{display:none}
+  #rail button{padding:9px 7px;font-size:14px}
+  .edition strong{font-size:22px}
+  .edition small{letter-spacing:.04em}
+  .variants{padding-left:6px}
+  .variants label{width:168px}
+}
+@media(min-width:1021px) and (max-width:1130px){
+  .edition{display:none}
+}
+@media(max-width:650px){
+  #rail button,#state{font-size:13px}
+  #rail button{padding:6px}
+  .variants label{width:min(36vw,177px)}
+}
+@media(max-height:500px) and (orientation:landscape) and (max-width:790px){
+  #rail button,#state{font-size:11px;padding:3px}
+  .variants label{width:114px}
+}
+@media(max-width:365px){
+  #rail{display:grid;grid-template-columns:minmax(0,1fr);row-gap:2px;padding:7px 8px}
+  .variants,.tools{justify-content:space-evenly}
+  .variants label{width:65vw}
+  #rail .tools button{padding:4px 11px;min-height:32px}
+}
