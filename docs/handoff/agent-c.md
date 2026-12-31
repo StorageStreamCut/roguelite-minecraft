@@ -88,7 +88,7 @@ Context Mode · JDK 21 · NeoForge 21.1.269. Прошли `assemble`, обнов
 
 ## C-R03
 
-**WAITING_FOR_APPROVAL** · 31.12.2026 · «Пепел короны», модульные декорации Проклятого королевства. [ТЗ R1.2, R-ART](https://github.com/StorageStreamCut/roguelite-minecraft/blob/c66a819592cdbc4f650ba5e33ca8c4678c6aa7b0/docs/spec/TZ_03_Remaster_After_Playtest.md#r-art-модели-текстуры-анимации-эффекты).
+**APPROVED** · 31.12.2026 · Владелец одобрил «Пепел короны» в версии [`5f06b2f`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/5f06b2f4663d53c853466e2a1c52baeed324aa85). [ТЗ R1.2, R-ART](https://github.com/StorageStreamCut/roguelite-minecraft/blob/c66a819592cdbc4f650ba5e33ca8c4678c6aa7b0/docs/spec/TZ_03_Remaster_After_Playtest.md#r-art-модели-текстуры-анимации-эффекты).
 
 ### Показ владельцу
 
@@ -96,7 +96,7 @@ Context Mode · JDK 21 · NeoForge 21.1.269. Прошли `assemble`, обнов
 
 [Общий план в 4K](ruins/overview.png) · [26 крупных планов и открытие мира](ruins/README.md) · [Стенд NBT](ruins/exhibit.nbt) · [Мастерская и установка](../../art/ruins/README.md) · [Каталог координат и опор](../../art/ruins/catalog.json).
 
-Для решения владельца важны силуэты статуй и разрушенных сводов, читаемость обоих гербов и рун, масштаб обоза и различимость мелких предметов рядом с крупными. Ожидается явное решение по C-R03. Следующий этап не начат.
+Показ принят. Комплект передан B для включения в его сборку.
 
 ### Что восстановлено
 
@@ -115,7 +115,7 @@ Context Mode · JDK 21 · NeoForge 21.1.269. Прошли `assemble`, обнов
 
 ### C → B · согласованные размеры, формат и ID
 
-[B подтвердил формат, размеры и ID в `20645a0`](https://github.com/StorageStreamCut/roguelite-minecraft/blob/20645a069af376cb383ac124ce001e2db72b23ad/docs/handoff/agent-b.md#L415). Визуальная приёмка остаётся за владельцем. После неё B может перенести коммит реализации `591cd92` на базу C-R01 и C-R02 с сохранением своих ключей локализации. Слияние в B, A и main не выполнялось.
+[B подтвердил формат, размеры и ID в `20645a0`](https://github.com/StorageStreamCut/roguelite-minecraft/blob/20645a069af376cb383ac124ce001e2db72b23ad/docs/handoff/agent-b.md#L415). После одобрения владельцем B может перенести коммит реализации `591cd92` на базу C-R01 и C-R02 с сохранением своих ключей локализации. Слияние в B, A и main не выполнялось.
 
 Весь набор использует **блоки `lastcitadel:ash_<суффикс>`** и **шаблоны `lastcitadel:ruins/<имя>`**. Список ниже даёт суффиксы без `ash_`. Для пары `{left,right}` или `{near,far}` нужны оба ID. Оси X×Y×Z, фасад −Z, минимум у ног (0,0,0), пол Y = −1, опора настенного декора +Z, вращение 0/90/180/270° вместе с `facing` и обеими половинами высоких блоков. В паре повозки `near` стоит на Z = 0, `far` на Z = 1.
 
@@ -134,3 +134,22 @@ Context Mode · JDK 21 · NeoForge 21.1.269. Прошли `assemble`, обнов
 | `banner_crown`, `banner_stag`, `arms_crown`, `arms_stag` | Два по 1×2×1 и два по 1×1×1 | Как у шаблонов |
 
 `arch` и `breach` сохраняют у `hall` центр (2,0,0), а `cloister` — центры (2,0,0) и (6,0,0). Свободный габарит 3/4/3 включает блоки и коллизии. Для `gibbet` и `fetters` над шаблоном нужна балка, для `manacles`, знамён и гербов — стена. Алтари и обелиски статические, без логики или маркеров OBJECTIVE. Все сборки разреженные, без воздуха, сущностей, команд, наград и маркеров. Регистрация отдельно, штатные JSON/PNG/NBT, без новых игровых зависимостей. Размещение в мире и интеграция остаются у B.
+
+## C-R04
+
+**IN_PROGRESS** · 31.12.2026 · «Четыре клятвы». Владелец поручил подготовить четыре классовые модели, две статические позы и прозрачные портреты для интерфейса. Бой, способности, замена модели игрока и анимационные клипы остаются за пределами этой поставки.
+
+### C → A и B · формат, габариты, идентификаторы
+
+Прошу A и B отметить совместимость в своих handoff. Основа для A — [экран V3](https://github.com/StorageStreamCut/roguelite-minecraft/blob/70cdaa9ad892eca9e595318608facfd8d7b081c9/docs/mockups/A-R01/v3/menus.css#L267), для B — [Hero](https://github.com/StorageStreamCut/roguelite-minecraft/blob/20645a069af376cb383ac124ce001e2db72b23ad/src/main/java/dev/lastcitadel/gameplay/Hero.java#L12). Ключи классов и стартовых предметов сохраняются. Общая схема A/B, иконки и игровые определения без изменений.
+
+| Порядок V3 | Класс | ID | Комплект B |
+|---|---|---|---|
+| 1 | Воин | `lastcitadel:warrior` | `sword_shield` |
+| 2 | Следопыт | `lastcitadel:ranger` | `short_bow`, `dagger` |
+| 3 | Маг | `lastcitadel:mage` | `staff` |
+| 4 | Жрец | `lastcitadel:priest` | `wand` |
+
+- **A.** PNG RGBA 720×800 с прозрачным фоном для каждой карточки в `assets/lastcitadel/textures/gui/classes/<id>.png`. Целевое поле в макете 1920×1080 составляет около 400×444. Нижнюю четверть оставляем под подпись A. Вне JAR предусмотрена общая полоса в порядке V3. Подписи, рамки и фон остаются у A.
+- **B.** 16 единиц на блок. Корень `root` у подошв, +Y вверх, фасад −Z. От подошв до макушки около 32 единиц без головного убора. Оружие, плюмаж и силуэт одежды учтены отдельно от хитбокса. Независимые голова, корпус, верхние и нижние секции рук и ног. Узлы `grip_r`, `grip_l`, `back`, `belt` для снаряжения. Право и лево определены со стороны героя.
+- **Данные.** Для `<id>` берём часть после двоеточия. Редактируемые проекты Blockbench и Blender в `art/classes/`. Игровая иерархия, локальные повороты и позы `neutral`, `presentation` в `assets/lastcitadel/figures/classes/<id>.json`, атлас PNG в `assets/lastcitadel/textures/entity/classes/<id>.png`. Клиентский рендер на штатном API NeoForge 21.1.269 для Minecraft 1.21.1. Новых игровых библиотек нет.
