@@ -1,0 +1,544 @@
+[
+  {
+    "id": "lastcitadel:trestle_table",
+    "name": "Трапезный стол с дорожкой",
+    "mount": "table",
+    "cells_y": 1,
+    "bounds_north_blocks": [
+      [
+        0.0,
+        0.0,
+        0.015
+      ],
+      [
+        1.0,
+        0.8806,
+        0.985
+      ]
+    ],
+    "anchor": "single",
+    "table_template": null,
+    "light": 0,
+    "quads": 316,
+    "texture_px": 256,
+    "template": "lastcitadel:props/trestle_table",
+    "states": [
+      "facing=north",
+      "facing=east",
+      "facing=south",
+      "facing=west"
+    ]
+  },
+  {
+    "id": "lastcitadel:round_table",
+    "name": "Круглый стол на резной ноге",
+    "mount": "table",
+    "cells_y": 1,
+    "bounds_north_blocks": [
+      [
+        0.01,
+        0.0,
+        0.0231
+      ],
+      [
+        0.99,
+        0.8781,
+        0.9769
+      ]
+    ],
+    "anchor": "single",
+    "table_template": null,
+    "light": 0,
+    "quads": 273,
+    "texture_px": 256,
+    "template": "lastcitadel:props/round_table",
+    "states": [
+      "facing=north",
+      "facing=east",
+      "facing=south",
+      "facing=west"
+    ]
+  },
+  {
+    "id": "lastcitadel:gothic_chair",
+    "name": "Стул с ажурной спинкой",
+    "mount": "floor",
+    "cells_y": 2,
+    "bounds_north_blocks": [
+      [
+        0.125,
+        0.0,
+        0.125
+      ],
+      [
+        0.875,
+        1.3341,
+        0.8562
+      ]
+    ],
+    "anchor": "lower",
+    "table_template": null,
+    "light": 0,
+    "quads": 221,
+    "texture_px": 256,
+    "template": "lastcitadel:props/gothic_chair",
+    "states": [
+      "facing=north,half=lower",
+      "facing=east,half=lower",
+      "facing=south,half=lower",
+      "facing=west,half=lower",
+      "facing=north,half=upper",
+      "facing=east,half=upper",
+      "facing=south,half=upper",
+      "facing=west,half=upper"
+    ]
+  },
+  {
+    "id": "lastcitadel:bar_stool",
+    "name": "Барный табурет",
+    "mount": "floor",
+    "cells_y": 1,
+    "bounds_north_blocks": [
+      [
+        0.1237,
+        0.0,
+        0.1562
+      ],
+      [
+        0.8762,
+        0.7238,
+        0.8438
+      ]
+    ],
+    "anchor": "single",
+    "table_template": null,
+    "light": 0,
+    "quads": 250,
+    "texture_px": 256,
+    "template": "lastcitadel:props/bar_stool",
+    "states": [
+      "facing=north",
+      "facing=east",
+      "facing=south",
+      "facing=west"
+    ]
+  },
+  {
+    "id": "lastcitadel:bar_counter",
+    "name": "Барная стойка",
+    "mount": "floor",
+    "cells_y": 1,
+    "bounds_north_blocks": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0,
+        0.9988
+      ]
+    ],
+    "anchor": "single",
+    "table_template": null,
+    "light": 0,
+    "quads": 188,
+    "texture_px": 256,
+    "template": "lastcitadel:props/bar_counter",
+    "states": [
+      "facing=north",
+      "facing=east",
+      "facing=south",
+      "facing=west"
+    ]
+  },
+  {
+    "id": "lastcitadel:bar_corner",
+    "name": "Угол барной стойки",
+    "mount": "floor",
+    "cells_y": 1,
+    "bounds_north_blocks": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        1.0,
+        1.0025,
+        1.0
+      ]
+    ],
+    "anchor": "single",
+    "table_template": null,
+    "light": 0,
+    "quads": 335,
+    "texture_px": 512,
+    "template": "lastcitadel:props/bar_corner",
+    "states": [
+      "facing=north",
+      "facing=east",
+      "facing=south",
+      "facing=west"
+    ]
+  },
+  {
+    "id": "lastcitadel:ale_tankards",
+    "name": "Кружки с пеной",
+    "mount": "surface",
+    "cells_y": 1,
+    "bounds_north_blocks": [
+      [
+        0.1259,
+        0.0,
+        0.2186
+      ],
+      [
+        0.8584,
+        0.3409,
+        0.7595
+      ]
+    ],
+    "anchor": "single",
+    "table_template": "lastcitadel:props/on_table/ale_tankards",
+    "light": 0,
+    "quads": 166,
+    "texture_px": 128,
+    "template": "lastcitadel:props/ale_tankards",
+    "states": [
+      "facing=north,on_table=false",
+      "facing=east,on_table=false",
+      "facing=south,on_table=false",
+      "facing=west,on_table=false",
+      "facing=north,on_table=true",
+      "facing=east,on_table=true",
+      "facing=south,on_table=true",
+      "facing=west,on_table=true"
+    ]
+  },
+  {
+    "id": "lastcitadel:supper_setting",
+    "name": "Похлёбка с хлебом",
+    "mount": "surface",
+    "cells_y": 1,
+    "bounds_north_blocks": [
+      [
+        0.0544,
+        0.0,
+        0.1381
+      ],
+      [
+        0.9456,
+        0.1997,
+        0.8625
+      ]
+    ],
+    "anchor": "single",
+    "table_template": "lastcitadel:props/on_table/supper_setting",
+    "light": 0,
+    "quads": 224,
+    "texture_px": 256,
+    "template": "lastcitadel:props/supper_setting",
+    "states": [
+      "facing=north,on_table=false",
+      "facing=east,on_table=false",
+      "facing=south,on_table=false",
+      "facing=west,on_table=false",
+      "facing=north,on_table=true",
+      "facing=east,on_table=true",
+      "facing=south,on_table=true",
+      "facing=west,on_table=true"
+    ]
+  },
+  {
+    "id": "lastcitadel:wine_service",
+    "name": "Кувшин с кубками",
+    "mount": "surface",
+    "cells_y": 1,
+    "bounds_north_blocks": [
+      [
+        0.0303,
+        0.0,
+        0.1537
+      ],
+      [
+        0.9697,
+        0.5431,
+        0.8462
+      ]
+    ],
+    "anchor": "single",
+    "table_template": "lastcitadel:props/on_table/wine_service",
+    "light": 0,
+    "quads": 247,
+    "texture_px": 256,
+    "template": "lastcitadel:props/wine_service",
+    "states": [
+      "facing=north,on_table=false",
+      "facing=east,on_table=false",
+      "facing=south,on_table=false",
+      "facing=west,on_table=false",
+      "facing=north,on_table=true",
+      "facing=east,on_table=true",
+      "facing=south,on_table=true",
+      "facing=west,on_table=true"
+    ]
+  },
+  {
+    "id": "lastcitadel:crown_chandelier",
+    "name": "Люстра «Венец»",
+    "mount": "ceiling",
+    "cells_y": 2,
+    "bounds_north_blocks": [
+      [
+        -0.1216,
+        0.1544,
+        -0.1216
+      ],
+      [
+        1.1216,
+        2.0,
+        1.1216
+      ]
+    ],
+    "anchor": "upper",
+    "table_template": null,
+    "light": 15,
+    "quads": 988,
+    "texture_px": 256,
+    "template": "lastcitadel:props/crown_chandelier",
+    "states": [
+      "facing=north,half=lower",
+      "facing=east,half=lower",
+      "facing=south,half=lower",
+      "facing=west,half=lower",
+      "facing=north,half=upper",
+      "facing=east,half=upper",
+      "facing=south,half=upper",
+      "facing=west,half=upper"
+    ]
+  },
+  {
+    "id": "lastcitadel:cross_chandelier",
+    "name": "Люстра «Четыре огня»",
+    "mount": "ceiling",
+    "cells_y": 1,
+    "bounds_north_blocks": [
+      [
+        0.0797,
+        0.0119,
+        0.0797
+      ],
+      [
+        0.9203,
+        1.0,
+        0.9203
+      ]
+    ],
+    "anchor": "single",
+    "table_template": null,
+    "light": 13,
+    "quads": 280,
+    "texture_px": 128,
+    "template": "lastcitadel:props/cross_chandelier",
+    "states": [
+      "facing=north",
+      "facing=east",
+      "facing=south",
+      "facing=west"
+    ]
+  },
+  {
+    "id": "lastcitadel:wall_lantern",
+    "name": "Настенный фонарь",
+    "mount": "wall",
+    "cells_y": 1,
+    "bounds_north_blocks": [
+      [
+        0.3359,
+        0.04,
+        0.1991
+      ],
+      [
+        0.6641,
+        0.9847,
+        1.0
+      ]
+    ],
+    "anchor": "single",
+    "table_template": null,
+    "light": 14,
+    "quads": 156,
+    "texture_px": 128,
+    "template": "lastcitadel:props/wall_lantern",
+    "states": [
+      "facing=north",
+      "facing=east",
+      "facing=south",
+      "facing=west"
+    ]
+  },
+  {
+    "id": "lastcitadel:candle_dish",
+    "name": "Подсвечник на три свечи",
+    "mount": "surface",
+    "cells_y": 1,
+    "bounds_north_blocks": [
+      [
+        0.2188,
+        0.0,
+        0.2188
+      ],
+      [
+        0.9266,
+        0.6817,
+        0.7812
+      ]
+    ],
+    "anchor": "single",
+    "table_template": "lastcitadel:props/on_table/candle_dish",
+    "light": 11,
+    "quads": 206,
+    "texture_px": 128,
+    "template": "lastcitadel:props/candle_dish",
+    "states": [
+      "facing=north,on_table=false",
+      "facing=east,on_table=false",
+      "facing=south,on_table=false",
+      "facing=west,on_table=false",
+      "facing=north,on_table=true",
+      "facing=east,on_table=true",
+      "facing=south,on_table=true",
+      "facing=west,on_table=true"
+    ]
+  },
+  {
+    "id": "lastcitadel:tavern_sign",
+    "name": "Вывеска «Медная звезда»",
+    "mount": "wall",
+    "cells_y": 1,
+    "bounds_north_blocks": [
+      [
+        0.3897,
+        0.0872,
+        -0.0017
+      ],
+      [
+        0.6103,
+        0.995,
+        1.0
+      ]
+    ],
+    "anchor": "single",
+    "table_template": null,
+    "light": 0,
+    "quads": 248,
+    "texture_px": 256,
+    "template": "lastcitadel:props/tavern_sign",
+    "states": [
+      "facing=north",
+      "facing=east",
+      "facing=south",
+      "facing=west"
+    ]
+  },
+  {
+    "id": "lastcitadel:armory_sign",
+    "name": "Вывеска оружейной",
+    "mount": "wall",
+    "cells_y": 1,
+    "bounds_north_blocks": [
+      [
+        0.3897,
+        0.0016,
+        -0.0017
+      ],
+      [
+        0.6103,
+        0.995,
+        1.0
+      ]
+    ],
+    "anchor": "single",
+    "table_template": null,
+    "light": 0,
+    "quads": 361,
+    "texture_px": 256,
+    "template": "lastcitadel:props/armory_sign",
+    "states": [
+      "facing=north",
+      "facing=east",
+      "facing=south",
+      "facing=west"
+    ]
+  },
+  {
+    "id": "lastcitadel:sword_rack",
+    "name": "Стойка с мечами",
+    "mount": "floor",
+    "cells_y": 2,
+    "bounds_north_blocks": [
+      [
+        0.0116,
+        0.0,
+        0.1634
+      ],
+      [
+        0.9884,
+        1.6512,
+        0.8586
+      ]
+    ],
+    "anchor": "lower",
+    "table_template": null,
+    "light": 0,
+    "quads": 428,
+    "texture_px": 256,
+    "template": "lastcitadel:props/sword_rack",
+    "states": [
+      "facing=north,half=lower",
+      "facing=east,half=lower",
+      "facing=south,half=lower",
+      "facing=west,half=lower",
+      "facing=north,half=upper",
+      "facing=east,half=upper",
+      "facing=south,half=upper",
+      "facing=west,half=upper"
+    ]
+  },
+  {
+    "id": "lastcitadel:polearm_rack",
+    "name": "Стойка караула",
+    "mount": "floor",
+    "cells_y": 2,
+    "bounds_north_blocks": [
+      [
+        0.0116,
+        0.0,
+        0.1163
+      ],
+      [
+        0.9884,
+        1.8953,
+        0.8586
+      ]
+    ],
+    "anchor": "lower",
+    "table_template": null,
+    "light": 0,
+    "quads": 535,
+    "texture_px": 256,
+    "template": "lastcitadel:props/polearm_rack",
+    "states": [
+      "facing=north,half=lower",
+      "facing=east,half=lower",
+      "facing=south,half=lower",
+      "facing=west,half=lower",
+      "facing=north,half=upper",
+      "facing=east,half=upper",
+      "facing=south,half=upper",
+      "facing=west,half=upper"
+    ]
+  }
+]

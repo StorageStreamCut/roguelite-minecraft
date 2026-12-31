@@ -50,5 +50,22 @@
   "effect.lastcitadel.wildfire": "Wildfire",
   "effect.lastcitadel.consecration": "Banishment",
   "effect.lastcitadel.royal_guard": "Royal guard",
-  "effect.lastcitadel.execution": "Execution"
+  "effect.lastcitadel.execution": "Execution",
+  "block.lastcitadel.trestle_table": "Refectory table",
+  "block.lastcitadel.round_table": "Cooper’s round table",
+  "block.lastcitadel.gothic_chair": "Tracery chair",
+  "block.lastcitadel.bar_stool": "Alehouse stool",
+  "block.lastcitadel.bar_counter": "Taproom counter",
+  "block.lastcitadel.bar_corner": "Taproom corner",
+  "block.lastcitadel.ale_tankards": "Foaming tankards",
+  "block.lastcitadel.supper_setting": "Stew and bread",
+  "block.lastcitadel.wine_service": "Ewer and goblets",
+  "block.lastcitadel.crown_chandelier": "Coronet chandelier",
+  "block.lastcitadel.cross_chandelier": "Four-light pendant",
+  "block.lastcitadel.wall_lantern": "Amber wall lantern",
+  "block.lastcitadel.candle_dish": "Three-wick candle dish",
+  "block.lastcitadel.tavern_sign": "Copper Star sign",
+  "block.lastcitadel.armory_sign": "Armoury sign",
+  "block.lastcitadel.sword_rack": "Sword rack",
+  "block.lastcitadel.polearm_rack": "Watch polearm stand"
 }

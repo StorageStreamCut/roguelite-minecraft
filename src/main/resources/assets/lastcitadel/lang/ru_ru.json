@@ -50,5 +50,22 @@
   "effect.lastcitadel.wildfire": "Пожарище",
   "effect.lastcitadel.consecration": "Изгнание",
   "effect.lastcitadel.royal_guard": "Королевская защита",
-  "effect.lastcitadel.execution": "Приговор"
+  "effect.lastcitadel.execution": "Приговор",
+  "block.lastcitadel.trestle_table": "Трапезный стол с дорожкой",
+  "block.lastcitadel.round_table": "Круглый стол на резной ноге",
+  "block.lastcitadel.gothic_chair": "Стул с ажурной спинкой",
+  "block.lastcitadel.bar_stool": "Барный табурет",
+  "block.lastcitadel.bar_counter": "Барная стойка",
+  "block.lastcitadel.bar_corner": "Угол барной стойки",
+  "block.lastcitadel.ale_tankards": "Кружки с пеной",
+  "block.lastcitadel.supper_setting": "Похлёбка с хлебом",
+  "block.lastcitadel.wine_service": "Кувшин с кубками",
+  "block.lastcitadel.crown_chandelier": "Люстра «Венец»",
+  "block.lastcitadel.cross_chandelier": "Люстра «Четыре огня»",
+  "block.lastcitadel.wall_lantern": "Настенный фонарь",
+  "block.lastcitadel.candle_dish": "Подсвечник на три свечи",
+  "block.lastcitadel.tavern_sign": "Вывеска «Медная звезда»",
+  "block.lastcitadel.armory_sign": "Вывеска оружейной",
+  "block.lastcitadel.sword_rack": "Стойка с мечами",
+  "block.lastcitadel.polearm_rack": "Стойка караула"
 }

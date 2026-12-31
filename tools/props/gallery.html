@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ru"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Медная звезда · Модели Last Citadel</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--brass:#e9ba78;--line:#bb905a4d;--paper:#fff1d7;--mint:#97d2c7}
+body{margin:0;color:var(--paper);font:15px/1.45 system-ui,sans-serif;background:#10171e}
+body,main{height:100vh;height:100dvh}
+main{display:grid;grid-template-columns:clamp(290px,26vw,400px) minmax(0,1fr)}
+aside{background:#121c24;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+header{padding:24px 24px 19px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+header svg{width:44px;height:53px;flex-shrink:0}
+small,h2{display:block;color:var(--brass);font-size:11px;letter-spacing:2.4px;font-weight:600;text-transform:uppercase}
+h1,h3{font:normal 30px Georgia,"Noto Serif Display",serif;margin:3px 0}
+nav{flex:1;overflow:auto;scrollbar-color:#506065 #121c24;scrollbar-width:thin;padding:0 12px 24px}
+h2{font-size:10px;margin:22px 10px 8px;letter-spacing:2px}
+button,input{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:#121a23b8;cursor:pointer;padding:8px 14px;border-radius:4px;transition:background .15s}
+button:hover{background:#30414a}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+nav button{display:flex;width:100%;border-color:transparent;background:transparent;align-items:center;gap:10px;
+            padding:5px 8px;min-height:64px;text-align:left;border-radius:3px;color:#d9e3e3;font-size:14px}
+nav button[aria-pressed=true]{color:var(--paper);background:linear-gradient(90deg,#2c484a,#20333b);border-color:#5e958869}
+nav canvas{width:54px;height:54px;flex-shrink:0}
+aside footer{font-size:12px;padding:15px 20px;color:#a6b0bd;border-top:1px solid var(--line)}
+section{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0;min-width:0;
+        padding:clamp(16px,3vw,54px);background:radial-gradient(ellipse at 50% 47%,#2d4346 0%,#1b2b34 38%,#101722 78%)}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h3{font-size:clamp(25px,3.3vw,53px);line-height:1.16;margin:9px 0 8px}
+code,.number{font:14px ui-monospace,Consolas,"Noto Sans Mono",monospace;color:var(--mint)}
+#copy{color:#f5d399;font-size:14px;min-width:185px}
+#stage{min-height:0;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#stage:before{content:"";position:absolute;width:60%;height:8%;top:88%;background:radial-gradient(ellipse,#0008,transparent 71%);filter:blur(8px)}
+#model{touch-action:none;width:100%;height:100%;cursor:grab;position:relative;z-index:1;filter:drop-shadow(4px 14px 14px #0005)}
+#model:active{cursor:grabbing}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap}
+.toolbar button{font-size:14px}
+#zoom{width:clamp(64px,11vw,190px);accent-color:var(--brass);cursor:pointer}
+#hint{font-size:13px;text-align:center;color:#b8c6cf;margin:6px 0 19px}
+#facts{border-top:1px solid var(--line);margin-top:22px;padding-top:16px;
+       display:flex;align-items:center;justify-content:center;gap:10px 36px;flex-wrap:wrap}
+#facts span{display:grid;gap:5px;font-size:15px}
+#facts small{letter-spacing:1.3px;font-size:10px;color:#b7c1cc}
+@media(max-width:850px) and (min-width:721px){
+  #facts{column-gap:20px} .toolbar{gap:5px}.toolbar button{padding:6px}section{padding:18px}
+}
+@media(max-width:720px){
+  main{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto}
+  aside{grid-row:2;border-top:1px solid var(--line);border-right:none}
+  header,aside footer,h2{display:none}
+  nav{padding:6px;display:flex;gap:4px}
+  nav button{width:117px;flex-direction:column;gap:0;flex-shrink:0;text-align:center;line-height:1.15;font-size:12px;padding:3px 1px}
+  nav canvas{height:46px;width:46px}
+  section{padding:17px 15px 12px}
+  #copy{min-width:0;font-size:12px;padding:6px 9px}
+  .head{display:block;position:relative}
+  .head small{line-height:29px;font-size:10px;letter-spacing:1.3px}
+  #copy{position:absolute;top:0;right:0}
+  h3{margin:8px 0 4px;font-size:24px}
+  code{font-size:13px}
+  #hint{font-size:12px;margin:3px 0 9px}
+  .toolbar{gap:6px}.toolbar button{padding:6px 9px;font-size:13px}
+  #facts{gap:8px 16px;margin-top:12px;padding-top:9px}
+  #facts span{font-size:13px;gap:2px}#facts small{font-size:9px;letter-spacing:.8px}
+  #facts span:last-child{display:none}
+}
+@media(max-height:560px){#facts,#hint,header,aside footer{display:none}section{padding:10px}h3{font-size:19px;margin:3px 0}}
+</style>
+<main>
+<aside>
+<header>
+<svg viewBox="-70 -70 140 140" aria-hidden="true">
+<path fill="none" stroke="#997e52" stroke-width="2" d="M-55 0L0 -55L55 0L0 55Z"/>
+<path fill="#f3c583" d="M0 -63L10 -10L59 0L10 10L0 63L-10 10L-59 0L-10 -10Z"/>
+<path fill="#9d7642" d="M0 0L0 -63L10 -10M0 0L59 0L10 10M0 0L0 63L-10 10M0 0L-59 0L-10 -10"/>
+<path fill="#2c6e71" stroke="#ffd99f" stroke-width="2" d="M0 -12L12 0L0 12L-12 0Z"/></svg>
+<div><small>Last Citadel</small><h1>Медная звезда</h1></div>
+</header>
+<nav id="list" aria-label="Модели"></nav>
+<footer>Игровые JSON и PNG · Свет условный<br>Minecraft 1.21.1 · NeoForge 21.1.269</footer>
+</aside>
+<section>
+<div class="head"><div><small id="count"></small><h3 id="title"></h3><code id="id"></code></div>
+<button id="copy" title="Копировать команду выдачи">Скопировать /give</button></div>
+<div id="stage"><canvas id="model" tabindex="0" aria-label="Трёхмерная модель. Для поворота перетаскивайте мышью или используйте стрелки."></canvas></div>
+<div><p id="hint">Потяните, чтобы повернуть модель. Колесо меняет масштаб.</p>
+<div class="toolbar"><button id="prev" title="Предыдущая модель" aria-label="Предыдущая модель">←</button>
+<button id="reset">Сбросить вид</button>
+<input type="range" min="60" max="190" step="5" value="100" id="zoom" aria-label="Масштаб">
+<button id="next" title="Следующая модель" aria-label="Следующая модель">→</button></div>
+<div id="facts"></div></div></section>
+</main>
+<script>
+const data=__MODELS__;
+const $=id=>document.getElementById(id);
+const groups={0:'Мебель',4:'Бар и сервировка',9:'Свет',13:'Вывески и оружейные стойки'};
+const mount={table:'На пол',floor:'На пол',wall:'На стену',surface:'На поверхность',ceiling:'К потолку'};
+const faceOrder={north:['110','100','000','010'],south:['011','001','101','111'],
+  west:['010','000','001','011'],east:['111','101','100','110'],up:['010','011','111','110'],down:['001','000','100','101']};
+const rad=Math.PI/180, buttons=[], canvas=$('model');
+let index=0, angle=0, pitch=0, move=null, ticket, copyTimeout;
+
+function makeFaces(item){
+  const [a,b]=item.bounds_north_blocks;
+  const mid=a.map((v,i)=>(v+b[i])*8);
+  const faces=[];
+  for(const e of item.geometry){
+    const r=e.rotation;
+    function vertex(bits){
+      let point=Array.from(bits,(q,i)=>q==='1'?e.to[i]:e.from[i]);
+      if(r){
+        const i=('xyz'.indexOf(r.axis)+1)%3, j=(i+1)%3, c=Math.cos(rad*r.angle), s=Math.sin(rad*r.angle);
+        const u=point[i]-r.origin[i], v=point[j]-r.origin[j];
+        point[i]=r.origin[i]+u*c-v*s;
+        point[j]=r.origin[j]+u*s+v*c;
+      }
+      return point.map((v,i)=>v-mid[i]);
+    }
+    for(const [name,face] of Object.entries(e.faces)){
+      const corners=faceOrder[name].map(vertex), k=(4-(face.rotation||0)/90)%4;
+      faces.push({xyz:[corners[k],corners[(k+3)%4],corners[(k+1)%4]],
+                  uv:face.uv.map(v=>v*item.texture_px/16),lit:!!e.neoforge_data});
+    }
+  }
+  return faces;
+}
+function initial(item){
+  if(item.id.endsWith('_sign'))return [68,14];
+  if(item.id.endsWith('_rack'))return [22,14];
+  if(item.id.endsWith('supper_setting'))return [25,49];
+  if(item.id.endsWith('bar_corner'))return [-38,25];
+  if(item.id.endsWith('wall_lantern'))return [51,19];
+  return [32,24];
+}
+// Adapted from the software atlas in tools/atlas/template.html. Here each face has
+// its own UV island and a rotated 3-D basis; depths are evaluated per pixel.
+function render(dst,item,yaw,tilt,zoom=1){
+  if(!item.pixels)return;
+  const width=dst.width, height=dst.height, ctx=dst.getContext('2d');
+  const ca=Math.cos(yaw*rad), sa=Math.sin(yaw*rad), ct=Math.cos(tilt*rad), st=Math.sin(tilt*rad);
+  let mx=0, my=0;
+  function project([x,y,z]){
+    const d=x*sa+z*ca, px=-x*ca+z*sa, py=-y*ct-d*st;
+    mx=Math.max(mx,Math.abs(px));my=Math.max(my,Math.abs(py));
+    return [px,py,d*ct-y*st];
+  }
+  const faces=item.faces.map(f=>f.xyz.map(project));
+  const size=Math.min(width/(2*mx),height/(2*my))*.88*zoom;
+  const pixels=ctx.createImageData(width,height), depth=new Float32Array(width*height).fill(Infinity);
+  for(let n=0;n<faces.length;n++){
+    const [a,b,c]=faces[n], f=item.faces[n];
+    const S=b.map((v,i)=>v-a[i]), T=c.map((v,i)=>v-a[i]);
+    const nz=S[0]*T[1]-S[1]*T[0];
+    if(nz<=.00001)continue;
+    const nx=S[1]*T[2]-T[1]*S[2], ny=S[2]*T[0]-S[0]*T[2];
+    const light=f.lit?1.32:.78+.38*(.41*nx+.70*ny+.62*nz)/Math.hypot(nx,ny,nz);
+    const [u,v,u2,v2]=f.uv;
+    const ax=a[0]*size+width/2, ay=a[1]*size+height/2;
+    const left=Math.max(0,Math.floor(ax+size*(Math.min(0,S[0])+Math.min(0,T[0]))));
+    const top=Math.max(0,Math.floor(ay+size*(Math.min(0,S[1])+Math.min(0,T[1]))));
+    const right=Math.min(width,Math.ceil(ax+size*(Math.max(0,S[0])+Math.max(0,T[0]))));
+    const bottom=Math.min(height,Math.ceil(ay+size*(Math.max(0,S[1])+Math.max(0,T[1]))));
+    const factor=1/(nz*size);
+    for(let y=top;y<bottom;y++)for(let x=left;x<right;x++){
+      const rx=x+.5-ax, ry=y+.5-ay;
+      const s=(rx*T[1]-ry*T[0])*factor,t=(ry*S[0]-rx*S[1])*factor;
+      if(s<0||s>=1||t<0||t>=1)continue;
+      const pixel=y*width+x,z=a[2]+s*S[2]+t*T[2];
+      if(z>=depth[pixel])continue;
+      const j=4*(Math.floor(u+(u2-u)*s)+item.texture_px*Math.floor(v+(v2-v)*t));
+      if(!item.pixels[j+3])continue;
+      depth[pixel]=z;
+      for(let k=0;k<3;k++)pixels.data[pixel*4+k]=item.pixels[j+k]*light;
+      pixels.data[pixel*4+3]=255;
+    }
+  }
+  ctx.putImageData(pixels,0,0);
+}
+
+
+function refresh(){
+  cancelAnimationFrame(ticket);
+  ticket=requestAnimationFrame(()=>{
+    const box=$('stage').getBoundingClientRect();
+    const scale=Math.min(devicePixelRatio||1, (move?730:1280)/Math.max(1,box.width,box.height));
+    canvas.width=Math.max(1,Math.round(box.width*scale)); canvas.height=Math.max(1,Math.round(box.height*scale));
+    render(canvas,data[index],angle,pitch,$('zoom').value/100);
+  });
+}
+function reset(){
+  [angle,pitch]=initial(data[index]); $('zoom').value=100; refresh();
+}
+function select(i){
+  index=(i+data.length)%data.length;
+  const item=data[index];
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',j===index));
+  buttons[index].scrollIntoView({block:'nearest',inline:'nearest'});
+  $('count').textContent='Модель '+String(index+1).padStart(2,'0')+' / '+data.length;
+  $('title').textContent=item.name;
+  $('id').textContent=item.id;
+  $('copy').textContent='Скопировать /give';
+  $('facts').replaceChildren();
+  for(const [label,value] of [['Опора',mount[item.mount]],['Ячейки','1 × '+item.cells_y+' × 1'],
+        ['Свет',item.light+' / 15'],['Текстура',item.texture_px+' px'],['Грани',item.quads]]){
+    const row=document.createElement('span'), small=document.createElement('small');
+    small.textContent=label; row.append(small,value); $('facts').appendChild(row);
+  }
+  reset();
+}
+data.forEach((item,i)=>{
+  if(groups[i]){
+    const h=document.createElement('h2');h.textContent=groups[i];$('list').appendChild(h);
+  }
+  const button=document.createElement('button'), thumb=document.createElement('canvas');
+  thumb.width=thumb.height=116;button.append(thumb,item.name);button.title=item.id;
+  button.onclick=()=>select(i);$('list').appendChild(button);buttons.push(button);
+  const image=new Image();
+  image.onload=()=>{
+    const source=document.createElement('canvas');
+    source.width=source.height=item.texture_px;
+    const c=source.getContext('2d');c.drawImage(image,0,0);
+    item.pixels=c.getImageData(0,0,source.width,source.height).data;
+    item.faces=makeFaces(item);render(thumb,item,...initial(item));
+    if(i===index)refresh();
+  };
+  image.src=item.atlas;
+});
+$('copy').onclick=async()=>{
+  const text='/give @s '+data[index].id;
+  let copied=false;
+  try {await navigator.clipboard.writeText(text); copied=true;} catch {
+    const input=document.createElement('textarea');input.value=text;document.body.appendChild(input);
+    input.select();copied=document.execCommand('copy');input.remove();
+  }
+  if(!copied){window.prompt('Команда выдачи',text);return;}
+  $('copy').textContent='Скопировано';
+  clearTimeout(copyTimeout);copyTimeout=setTimeout(()=>$('copy').textContent='Скопировать /give',1500);
+};
+$('prev').onclick=()=>select(index-1);$('next').onclick=()=>select(index+1);
+$('reset').onclick=reset;$('zoom').oninput=refresh;
+canvas.onpointerdown=e=>{
+  move=[e.clientX,e.clientY,angle,pitch];
+  canvas.setPointerCapture(e.pointerId);
+};
+canvas.onpointermove=e=>{
+  if(!move)return;
+  angle=move[2]+(e.clientX-move[0])*.48;
+  pitch=Math.max(-89,Math.min(89,move[3]+(e.clientY-move[1])*.35));refresh();
+};
+canvas.onlostpointercapture=()=>{move=null;refresh()};
+canvas.onwheel=e=>{e.preventDefault();$('zoom').value=+$('zoom').value-Math.sign(e.deltaY)*5;refresh()};
+canvas.ondblclick=reset;
+canvas.onkeydown=e=>{
+  if(!e.key.startsWith('Arrow'))return;
+  e.preventDefault();
+  angle+=e.key==='ArrowRight'?15:e.key==='ArrowLeft'?-15:0;
+  pitch=Math.max(-89,Math.min(89,pitch+(e.key==='ArrowUp'?10:e.key==='ArrowDown'?-10:0)));
+  refresh();
+};
+window.addEventListener('resize',refresh);
+select(0);
+</script>
+</html>
