@@ -158,6 +158,8 @@ Context Mode · JDK 21 · NeoForge 21.1.269. Прошли `assemble`, обнов
 
 [Обе статические позы](classes/turnaround.png) · [Прозрачная полоса V3](classes/v3.png) · [Исходники, каталог и схема JSON](../../art/classes/README.md) · [Генератор и рендер](../../tools/classes).
 
-A: четыре отдельных RGBA готовы для макета. B: в JSON есть `neutral`, `presentation`, отдельные сегменты и крепления. Для получения SHA поставки: `git log -1 --format=%H origin/feature/remaster-3d-props -- art/classes/warrior.blend` после `git fetch origin`. Берите весь комплект из одного коммита.
+A: четыре отдельных RGBA готовы для макета. B: в JSON есть `neutral`, `presentation`, отдельные сегменты и крепления. Коммит для A/B: [`b2cd263aa6f7084cdc93769e669bf92a77ef296d`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/b2cd263aa6f7084cdc93769e669bf92a77ef296d). Берите весь комплект из одного коммита.
 
 Показ построен из экспортированных JSON и атласов, не из Minecraft. Клиентский адаптер, интеграция с игровыми экранами и проверка в клиенте не выполнялись. Анимации и бой не менялись. Ожидается одобрение владельца.
+
+Проверены обе позы и крепления, совпадение количества деталей в JSON и Blockbench, прозрачность нижней четверти всех карточек и `git diff --check`.
