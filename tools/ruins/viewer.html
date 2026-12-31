@@ -1,0 +1,186 @@
+<!-- Extension loaded after the shared software renderer in tools/props/gallery.html. -->
+<style>
+:root{--mint:#9edfd7;--brass:#e8bc78}
+header{gap:10px;padding:20px 14px}
+header h1{font-size:clamp(23px,2.1vw,30px)}
+header small{letter-spacing:3.1px}
+aside{background:#121c22}
+h3{font-size:clamp(24px,2.65vw,44px)}
+h2{margin-top:19px;color:#d5b479}
+section{padding:clamp(18px,2.4vw,48px)}
+#id{overflow-wrap:anywhere}
+#facts{column-gap:24px}
+#actions{display:flex;align-items:center;gap:8px}
+#actions button{font-size:14px;padding:8px 13px}
+#setup,#copy{background:#e8bc78;color:#1b222a;border-color:#e8bc78;font-weight:600}
+#setup:hover,#copy:hover{background:#fbd498}
+#switch{color:var(--mint)}
+#shot{display:none;position:absolute;inset:0;width:100%;height:100%;padding:12px 0 0;
+      object-fit:contain;cursor:zoom-in;z-index:2}
+.photo #shot{display:block}
+.photo #model{visibility:hidden}
+.photo #stage:before,.photo #zoom,.photo #reset{display:none}
+.photo #switch{background:#204546}
+#photo-name{display:none;align-items:center;font-size:13px;color:var(--mint);letter-spacing:1px}
+.photo #photo-name{display:flex}
+#photo-name:disabled{background:transparent;cursor:default;border-color:transparent}
+dialog{background:#141f28;color:var(--paper);border:1px solid #876943;border-radius:6px;padding:22px 25px;
+       width:min(660px,94vw);max-height:90dvh;overflow:auto;scrollbar-color:#506065 #121c24}
+dialog::backdrop{background:#060809c9;backdrop-filter:blur(4px)}
+dialog h3{margin:9px 0 15px;font-size:27px}
+.dialog-top,.install-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#exit{line-height:1;font-size:22px;padding:6px 10px}
+select{font:inherit;background:#182c31;color:var(--mint);padding:7px;border:1px solid #3c726f;border-radius:4px}
+#place{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#0f171d;padding:14px;margin:12px 0;
+       border:1px solid #30464e;user-select:all;line-height:1.55}
+.install-row{flex-wrap:wrap}
+#tips{margin:12px 0 16px}
+#tips p,dialog .fine{font-size:14px;color:#d7e2e4;line-height:1.5;margin:6px 0}
+#tips strong{color:var(--brass);font-weight:600}
+#tips code{display:inline-block}
+dialog .fine{font-size:12px;color:#acbec8}
+table{width:100%;margin-top:14px;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 4px;border-bottom:1px solid #51667961}
+td code{font-size:13px}
+th{font-weight:500;color:var(--brass)}
+#lightbox{position:relative;background:#0b141a;width:98vw;max-width:1980px;max-height:98dvh;
+           border:none;padding:0;outline:none}
+#lightbox img{display:block;width:100%;height:auto;max-height:96dvh;object-fit:contain;cursor:zoom-out}
+#lightbox button{position:absolute;right:9px;top:9px;font-size:20px;background:#141f28ec}
+#lightbox button:hover{background:#294958}
+@media(max-width:1000px){
+  #actions button{padding:6px 9px;font-size:13px}
+  .head{position:relative;display:block}
+  #actions{position:absolute;top:0;right:0}
+  .head small{line-height:33px;font-size:10px;letter-spacing:1.2px}
+  h3{margin-top:10px}
+  #facts{column-gap:18px}
+}
+@media(max-width:720px){
+  section{padding:13px 15px 11px}
+  #hint{font-size:11px;line-height:1.4;margin:5px auto 10px;max-width:360px}
+  #photo-name{font-size:11px}
+  #copy{position:static}
+  #facts{column-gap:13px}
+  #facts span:nth-child(4){display:none}
+  #facts span:last-child{display:grid}
+  dialog{padding:16px}
+  dialog h3{font-size:22px}
+  td,th{padding:6px 1px}
+  td code,td,th{font-size:11px}
+  #actions button{padding:6px 8px;font-size:12px}
+  #actions{gap:5px}
+}
+@media(max-width:370px){
+  #facts span:nth-child(n+4){display:none}
+  #id{font-size:11px}
+  .head small{letter-spacing:.3px}
+}
+</style>
+<dialog id="mount" aria-labelledby="install-title">
+  <div class="dialog-top">
+    <small>Установка шаблона</small><button id="exit" aria-label="Закрыть">×</button>
+  </div>
+  <h3 id="install-title"></h3>
+  <div class="install-row">
+    <label for="turn">Фасад
+      <select id="turn">
+        <option>Север · 0°</option><option>Восток · 90°</option>
+        <option>Юг · 180°</option><option>Запад · 270°</option>
+      </select>
+    </label>
+    <div id="copy-here"></div>
+  </div>
+  <code id="place"></code>
+  <p class="fine">Пример для оператора в тестовом мире. Начало шаблона на два блока восточнее ног.
+     Освободите указанный объём и подготовьте опоры до установки. Занятые ячейки заменяют блоки мира.</p>
+  <div id="tips"></div>
+  <small>Локальные координаты от начала шаблона</small>
+  <table>
+    <thead><tr><th>Блок lastcitadel</th><th>X, Y, Z</th><th>Высота</th><th>Свет</th></tr></thead>
+    <tbody id="modules"></tbody>
+  </table>
+  <p class="fine">Высота 2 означает пару lower и upper. В таблице приведена нижняя ячейка.
+    Стрелки и перетаскивание в окне модели меняют только ракурс.</p>
+</dialog>
+<dialog id="lightbox" aria-label="Кадр из Minecraft">
+  <button id="exit-photo" aria-label="Закрыть">×</button><img id="original" alt="">
+</dialog>
+<script>
+(() => {
+  const section=document.querySelector('section'), modelHint=$('hint').textContent;
+  const actions=document.createElement('div');
+  actions.id='actions';
+  actions.innerHTML='<button id="switch">В игре</button><button id="setup">Установка</button>';
+  document.querySelector('.head').append(actions);
+  $('copy-here').append($('copy'));
+  $('stage').insertAdjacentHTML('beforeend','<img id="shot" alt="" tabindex="0" role="button">');
+  $('prev').insertAdjacentHTML('afterend','<button id="photo-name"></button>');
+  if(!Object.keys(bundle.photos).length)$('switch').hidden=true;
+  const turn=$('turn'), mount=$('mount');
+  function rotated([x,y,z]){
+    for (let i=0;i<turn.selectedIndex;i++) [x,z]=[-z,x];
+    return [x,y,z];
+  }
+  function point(pos){return '('+rotated(pos).join(', ')+')'}
+  function points(items){return items.map(p=>'<code>'+point(p)+'</code>').join(' · ')}
+  function showPlan(){
+    const item=data[index], p=item.plan, [x,y,z]=p.size;
+    const r=turn.selectedIndex, end=rotated([x-1,y-1,z-1]);
+    const lo=end.map(v=>Math.min(v,0)), hi=end.map(v=>Math.max(v,0));
+    const sizes=end.map(v=>Math.abs(v)+1).join(' × ');
+    const rotation=['',' clockwise_90',' 180',' counterclockwise_90'][r];
+    item.command='/place template '+item.id+' ~2 ~ ~'+rotation;
+    $('place').textContent=item.command;
+    $('copy').textContent=copyLabel;
+    $('install-title').textContent=item.name;
+    const describe={
+      recommended_floor:'Рекомендуемый пол',
+      required_wall:'Обязательная опора на стене',
+      required_ceiling:'Обязательная балка над цепью'
+    };
+    let tips='<p><strong>Габарит по X, Y, Z</strong> <code>'+sizes+'</code>. От <code>('+lo.join(', ')+
+      ')</code> до <code>('+hi.join(', ')+')</code> включительно.</p>';
+    tips+='<p><strong>'+describe[p.support.kind]+'</strong> '+points(p.support.positions)+'</p>';
+    if(p.hall_centres.length) tips+='<p><strong>Стык hall</strong> '+points(p.hall_centres)+
+      '. Оставьте три колонки высотой 3, 4 и 3 блока свободными.</p>';
+    $('tips').innerHTML=tips;
+    $('modules').replaceChildren();
+    for(const part of p.parts){
+      const tr=document.createElement('tr'), b=bundle.blocks[part.id];
+      tr.title=b.name;
+      tr.innerHTML='<td><code>'+part.id+'</code></td><td>'+point(part.pos)+'</td><td>'+
+        b.cells_y+'</td><td>'+(b.light||'—')+'</td>';
+      $('modules').append(tr);
+    }
+  }
+  let shotIndex=0;
+  function showPhoto(){
+    const photo=section.classList.contains('photo'), item=data[index];
+    $('switch').textContent=photo?'3D-модель':'В игре';
+    $('hint').textContent=photo?'Кадр с демонстрационного стенда. Нажмите, чтобы увеличить.':modelHint;
+    if(photo){
+      $('shot').src=bundle.photos[item.photos[shotIndex]];
+      $('shot').alt=item.name+' в Minecraft. Открыть крупный план';
+      $('photo-name').disabled=item.photos.length===1;
+      $('photo-name').textContent=item.photos.length===1?'Minecraft 1.21.1 · NeoForge':
+        'Другой ракурс · '+(shotIndex+1)+' / '+item.photos.length;
+    }
+    refresh();
+  }
+  window.displayMount=()=>{shotIndex=0;showPlan();showPhoto()};
+  $('photo-name').onclick=()=>{shotIndex=(shotIndex+1)%data[index].photos.length;showPhoto()};
+  $('switch').onclick=()=>{section.classList.toggle('photo');showPhoto()};
+  $('setup').onclick=()=>{showPlan();mount.showModal();mount.scrollTop=0};
+  turn.onchange=showPlan;
+  $('exit').onclick=()=>mount.close();
+  $('shot').onclick=()=>{
+    $('original').src=$('shot').src;
+    $('original').alt=data[index].name+' в Minecraft';
+    $('lightbox').showModal();
+  };
+  $('shot').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('shot').click()}};
+  $('lightbox').onclick=()=>$('lightbox').close();
+  window.displayMount();
+})();
+</script>

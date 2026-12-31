@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/ruins/ash_drum",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        221,
+        0
+      ],
+      "translation": [
+        -0.33481,
+        1.20094,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    }
+  }
+}

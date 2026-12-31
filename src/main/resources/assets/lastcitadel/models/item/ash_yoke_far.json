@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/ruins/ash_yoke_far",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        221,
+        0
+      ],
+      "translation": [
+        -1.50131,
+        0.03508,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    }
+  }
+}

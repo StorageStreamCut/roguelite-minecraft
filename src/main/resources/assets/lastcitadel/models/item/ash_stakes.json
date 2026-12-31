@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/ruins/ash_stakes",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        221,
+        0
+      ],
+      "translation": [
+        0.19272,
+        -0.04605,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    }
+  }
+}

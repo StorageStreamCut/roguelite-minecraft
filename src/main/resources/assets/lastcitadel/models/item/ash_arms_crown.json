@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/ruins/ash_arms_crown",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        204,
+        0
+      ],
+      "translation": [
+        1.50736,
+        -0.76846,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    }
+  }
+}
