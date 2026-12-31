@@ -1,8 +1,6 @@
 # Четыре клятвы · C-R04
 
-Вторая версия: [Воин и Маг](../../docs/handoff/classes/masters.png) · [Силуэты](../../docs/handoff/classes/silhouettes.png) · [Масштаб](../../docs/handoff/classes/scale.png)
-
-Первая версия отклонена. Следопыт и Жрец не перерабатывались.
+[Общий лист](../../docs/handoff/classes/turnaround.png) · [Minecraft 1.21.1](../../docs/handoff/classes/minecraft.png) · [Силуэты](../../docs/handoff/classes/silhouettes.png) · [Полоса для A](../../docs/handoff/classes/v3.png)
 
 | ID | Снаряжение | Образ |
 |---|---|---|
@@ -11,7 +9,7 @@
 | mage | staff | Широкополая шляпа, свободная мантия, друза аметиста |
 | priest | wand | Светлая митра, бордовая мантия, солнечный жезл |
 
-`lastcitadel` · Исходники Blockbench в нейтральной позе, Blender с упакованной текстурой и двумя коллекциями. Для второй позы отключите `presentation`, включите `neutral`. Оригинальные работы под лицензией проекта.
+`lastcitadel` · Исходники Blockbench в нейтральной позе, Blender с упакованной текстурой и отдельными коллекциями поз. Для второй позы отключите `presentation`, включите `neutral`. Оригинальные работы под лицензией проекта.
 
 ## Чтение экспорта
 
@@ -21,7 +19,11 @@
 
 `grip_r` и `grip_l` определены со стороны персонажа. Для смены оружия заменяется дочернее дерево, не кисть. У воина `sword_shield` обозначает меч из набора, `shield` его левую часть. `back` несёт колчан следопыта, `belt` поясной подсумок. Это данные для интеграции, не регистрация рендера.
 
-## Сборка Воина и Мага из корня
+## Походное крепление Воина
+
+Для походного вида взять `neutral` и применить `mounts.stowed`: перенести единственный узел `sword_shield` из `grip_r` в `back/sword_mount`, обнулить его локальные перенос и поворот. Гарда остаётся выше плеча, клинок проходит под двумя ремнями. Щит остаётся на `grip_l`. В Blender включить только коллекцию `stowed`. Это вариант размещения, а не анимация.
+
+## Сборка четвёрки из корня
 
 Сохраните ручные изменения перед генерацией: скрипты перезаписывают результаты. Python 3, Pillow, NumPy и Blender 5.2 нужны только автору.
 
@@ -30,3 +32,13 @@ python tools/classes/masters.py
 python tools/classes/proof.py
 blender --background --factory-startup --python tools/classes/studio.py
 ```
+
+## Съёмка в Minecraft
+
+В отдельном **новом** каталоге `.tools/c-r04/showN` создайте `options.txt` с двумя строками `version:3955` и `onboardAccessibility:false`. На JDK 21:
+
+```powershell
+.\gradlew.bat --no-configuration-cache -I tools/classes/exhibit.gradle '-PclientDir=.tools/c-r04/showN' '-Pprobe=oaths' '-Pfixture=false' runClient
+```
+
+Только этот запуск добавляет к dev-клиенту `OathsView`. Он открывает новый плоский мир, рисует модели из игровых JSON и PNG в масштабе 16 единиц на блок, сохраняет `minecraft.png` в каталоге запуска и закрывает клиент. Не распространяется с модом. Сохранённые миры не переиспользуются.

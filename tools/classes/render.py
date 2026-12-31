@@ -2,7 +2,7 @@
 
 import numpy as np
 from PIL import Image, ImageFilter
-from oaths import heroes, geo, tex, ui, json, Path
+from oaths import geo, tex, ui, json, Path
 
 
 def rot(r):
@@ -20,9 +20,10 @@ def mesh(name, stance):
     data = json.loads((geo / f"{name}.json").read_text())
     trans = {None: (np.eye(3), np.zeros(3))}
     for k, node in data["nodes"].items():
-        p, t = trans[node["parent"]]
-        t = t + p @ node["offset"]
-        p = p @ rot(data["poses"][stance][k])
+        mount = data.get("mounts", {}).get(stance, {}).get(k, {})
+        p, t = trans[mount.get("parent", node["parent"])]
+        t = t + p @ mount.get("offset", node["offset"])
+        p = p @ rot(mount.get("rotation", data["poses"].get(stance, data["poses"]["neutral"])[k]))
         trans[k] = (p, t)
         for box in node["boxes"]:
             center = t + p @ box["center"]
@@ -49,7 +50,7 @@ def draw(name, stance, yaw, pitch=-7, scale=None):
     size = (1600, 1440)
     if scale is not None:
         s = scale * 2
-        off = np.array([720, 1360, 0])
+        off = np.array([720 - s * (hi[0] + lo[0]) / 2, 1360, 0])
     z = np.full(size, 1e5)
     rgb = np.zeros(size + (4,), np.uint8)
     for o, u, v, n, uv in faces:

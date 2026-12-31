@@ -1,0 +1,7 @@
+// Dev-only view. This source is not part of the distributed mod.
+gradle.beforeProject { project ->
+    if (project.parent == null) project.afterEvaluate {
+        project.sourceSets.dev.java.srcDir(project.file('tools/classes/exhibit'))
+        project.neoForge.runs.client.programArguments.addAll '--width','1280','--height','720'
+    }
+}

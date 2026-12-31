@@ -13,8 +13,6 @@ def radians(a):
 
 
 for src in sorted((assets / "figures/classes").glob("*.json")):
-    if src.stem not in ("warrior", "mage"):
-        continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
     data = json.loads(src.read_text())
     scene = bpy.context.scene
@@ -28,11 +26,13 @@ for src in sorted((assets / "figures/classes").glob("*.json")):
     tex.image = image
     tex.interpolation = "Closest"
     tree.links.new(tex.outputs[0], tree.nodes.get("Principled BSDF").inputs["Base Color"])
-    for pose in ("presentation", "neutral"):
+    for pose in (
+        ["presentation", "neutral", "stowed"] if src.stem == "warrior" else ["presentation", "neutral"]
+    ):
         coll = bpy.data.collections.new(pose)
         scene.collection.children.link(coll)
         objects = {}
-        coll.hide_render = coll.hide_viewport = pose == "neutral"
+        coll.hide_render = coll.hide_viewport = pose != "presentation"
         for name, node in data["nodes"].items():
             verts = []
             faces = []
@@ -63,9 +63,12 @@ for src in sorted((assets / "figures/classes").glob("*.json")):
             obj = bpy.data.objects.new(name, mesh)
             objects[name] = obj
             coll.objects.link(obj)
-            obj.parent = objects.get(node["parent"])
-            obj.location = node["offset"]
-            obj.rotation_euler = radians(data["poses"][pose][name])
+            mount = data.get("mounts", {}).get(pose, {}).get(name, {})
+            obj.parent = objects.get(mount.get("parent", node["parent"]))
+            obj.location = mount.get("offset", node["offset"])
+            obj.rotation_euler = radians(
+                mount.get("rotation", data["poses"].get(pose, data["poses"]["neutral"])[name])
+            )
             obj.empty_display_size = 0.5
             if name == "root":
                 obj.rotation_euler = (
