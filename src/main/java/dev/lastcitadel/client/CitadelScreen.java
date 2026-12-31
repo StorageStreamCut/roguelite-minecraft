@@ -40,7 +40,10 @@ public abstract class CitadelScreen extends Screen {
     }
 
     void update(View next) {
-        if (waiting.equals(next.requestId())) waiting = NONE;
+        if (pending() && waiting.equals(next.requestId())) {
+            waiting = NONE;
+            acknowledged(next);
+        }
         boolean changed = next.revision() != view.revision() || !next.options().equals(view.options())
                 || next.run().wallet() != view.run().wallet() || next.run().phase() != view.run().phase()
                 || !next.party().equals(view.party()) || !next.run().route().equals(view.run().route());
@@ -81,7 +84,11 @@ public abstract class CitadelScreen extends Screen {
     protected abstract void content(V3 ui);
     protected ResourceLocation background() { return SKY; }
 
-    /** Preview on pointer movement or keyboard focus. A mouse click remains an explicit action. */
+    /** Unsolicited snapshots must never acknowledge a payment. */
+    protected void acknowledged(View reply) {}
+
+    /** Moving over adjacent cards on the way to Confirm must not change the selection. */
+    protected void hover(Object key) {}
     protected void inspect(Object key) {}
     protected final Object pointedKey() { return pointed == null ? null : pointed.key; }
     protected boolean acceptPreview() { return false; }
@@ -151,7 +158,7 @@ public abstract class CitadelScreen extends Screen {
             pointerX = (int)x;
             pointerY = (int)y;
             for (var item : children()) {
-                if (item instanceof Action a && a.isMouseOver(x, y)) { inspect(a.key); break; }
+                if (item instanceof Action a && a.isMouseOver(x, y)) { hover(a.key); break; }
             }
         }
         super.mouseMoved(x, y);
@@ -193,11 +200,13 @@ public abstract class CitadelScreen extends Screen {
             super.render(g, suppress ? -1 : mx, suppress ? -1 : my, delta);
             String err = notice.visible(ticks);
             boolean busy = pending() && ticks - sent > 6;
-            if (busy || !err.isEmpty()) {
-                g.fill(755, 829, 1545, 895, 0xff05090b);
-                ui.right(busy ? "Ждём ответ сервера…" : err, 1517, 861, 20, 750, busy ? GOLD : RED);
-            }
+            if (busy || !err.isEmpty()) status(ui, busy ? "Ждём ответ сервера…" : err, busy ? GOLD : RED);
         } finally { drawing = null; }
+    }
+
+    protected void status(V3 ui, String message, int color) {
+        ui.g.fill(755, 829, 1545, 895, 0xff05090b);
+        ui.right(message, 1517, 861, 20, 750, color);
     }
 
     @Override public final void renderBackground(GuiGraphics g, int mx, int my, float delta) {
@@ -219,7 +228,8 @@ public abstract class CitadelScreen extends Screen {
         private final String tip;
         private final int x, y, w, h;
         private boolean primary, plain, custom;
-        private String visibleName;
+        private String visibleName, keycap;
+        private Art badge;
 
         Action(int x, int y, int w, int h, Object key, String name, boolean enabled, String tip, Runnable command) {
             super(area.x(x), area.y(y), area.x(x + w) - area.x(x), area.y(y + h) - area.y(y),
@@ -239,6 +249,8 @@ public abstract class CitadelScreen extends Screen {
         public Action plain() { plain = true; return this; }
         public Action custom() { custom = true; return this; }
         public Action caption(String text) { visibleName = text; return this; }
+        public Action keycap(String text) { keycap = text; return this; }
+        public Action badge(Art art) { badge = art; return this; }
         @Override public Object focusKey() { return key; }
         @Override public void onPress() { if (active && visible) command.run(); }
         @Override protected void updateWidgetNarration(NarrationElementOutput output) {
@@ -255,9 +267,15 @@ public abstract class CitadelScreen extends Screen {
                 drawing.rule(x, y, w);
                 drawing.rule(x, y + h - 2, w);
             }
-            if (hot) drawing.focus(x + 14, y + h / 2, 10);
-            drawing.center(visibleName, x + w / 2, y + h / 2, plain ? 18 : 21, w - (hot ? 48 : 24),
-                    !active ? DIM : hot ? PALE : IVORY);
+            int cy = y + h / 2;
+            if (hot && w >= 100) drawing.focus(x + 14, cy, 10);
+            int px = w < 60 ? 32 : plain ? 18 : 21;
+            int extra = keycap != null ? drawing.labelWidth(keycap, 17) + 32 : badge == null ? 0 : 39;
+            int limit = w - extra - (w < 100 ? 14 : 50);
+            int start = x + (w - extra - Math.min(limit, drawing.labelWidth(visibleName, px))) / 2;
+            if (keycap != null) drawing.key(keycap, start, cy, extra - 13);
+            else if (badge != null) drawing.art(badge, start + 14, cy, 28);
+            drawing.center(visibleName, x + (w + extra) / 2, cy, px, limit, !active ? DIM : hot ? PALE : IVORY);
         }
     }
 }

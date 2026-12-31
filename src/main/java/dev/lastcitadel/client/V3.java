@@ -31,7 +31,8 @@ public final class V3 implements AutoCloseable {
         STRENGTH, BLEED, BRASS, COMPASS, PATINA, THORNS, ARBALEST, SWIFT_BOW,
         JUDGE, GLASS, ARROWS, DASH, HUNT, METEOR, ICE, CHARGE,
         SMITE, SANCTIFY, GRACE, GUARD, REBOUND, ORDER, CHILL, WOUND,
-        BREATH, MIGHT, STRIDE, VITAL, ROSE, GLOW
+        BREATH, MIGHT, STRIDE, VITAL, ROSE, GLOW, CROWN, GROUP,
+        CREST, TICK, SAND, WARNING, LOCK
     }
 
     public final GuiGraphics g;
@@ -127,6 +128,14 @@ public final class V3 implements AutoCloseable {
         g.fill(x, y + h - 2, x + w, y + h, color);
         g.fill(x, y + 2, x + 2, y + h - 2, color);
         g.fill(x + w - 2, y + 2, x + w, y + h - 2, color);
+    }
+
+    public int titleWidth(String s, int px) {
+        return (int)Math.ceil(font.width(Component.literal(s).setStyle(TITLE)) * px / 40f);
+    }
+
+    public int labelWidth(String s, int px) {
+        return (int)Math.ceil(font.width(Component.literal(s).setStyle(BODY)) * px / 40f);
     }
 
     public void label(String s, int x, int y, int px, int max, int color) {

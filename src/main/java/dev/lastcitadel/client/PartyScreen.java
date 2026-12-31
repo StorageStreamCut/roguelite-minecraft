@@ -55,9 +55,9 @@ final class PartyScreen extends CitadelScreen {
         var party = view.party();
         boolean invited = party.contacts().stream().anyMatch(Contact::invitedMe);
         button(80, 624, 286, 58, invited ? "Есть приглашение" : "Игроки", true,
-                invited, "Приглашения и другие игроки в лобби", () -> open(Panel.DIRECTORY));
+                invited, "Приглашения и другие игроки в лобби", () -> open(Panel.DIRECTORY)).badge(Art.GROUP);
         button(384, 624, 307, 58, me.classId().equals(EMPTY) ? "Выбрать класс" : "Сменить класс",
-                true, me.classId().equals(EMPTY), "Посмотреть снаряжение и умения", () -> open(Panel.CLASS));
+                true, me.classId().equals(EMPTY), "Посмотреть снаряжение и умения", () -> open(Panel.CLASS)).badge(Art.CREST);
         if (leader() && view.options().size() > 1) {
             button(950, 479, 568, 70, Words.name(party.worldId()), true, false, "Сменить мир", () -> {
                 var worlds = view.options();
@@ -74,14 +74,35 @@ final class PartyScreen extends CitadelScreen {
         }
         button(905, 726, 285, 67, me.ready() ? "Снять готовность" : "Я готов",
                 !me.classId().equals(EMPTY), !me.ready(), me.classId().equals(EMPTY) ? "Сначала выберите класс" : "",
-                () -> send(Verb.READY, NONE, EMPTY, me.ready() ? 0 : 1));
-        boolean launch = leader() && panel() == Panel.PORTAL && view.run().phase() == Phase.READY;
+                () -> send(Verb.READY, NONE, EMPTY, me.ready() ? 0 : 1)).badge(me.ready() ? null : Art.TICK);
+        boolean launch = canStart();
         button(1210, 726, 309, 67, "Начать", launch, true,
-                launch ? "Отправиться на первый уровень" : launchHint(), () -> send(Verb.START)).caption("Начать забег");
+                launch ? "Отправиться на первый уровень" : launchHint(), () -> send(Verb.START)).caption("Начать забег")
+                .badge(launch ? null : Art.LOCK).keycap(launch ? "Enter" : null);
         if (party.players().size() > 1)
             button(1014, 835, 251, 50, "Выйти из группы", true, false, "", () -> send(Verb.LEAVE)).plain();
         button(1300, 835, 218, 50, "В свой мир", true, false, "", () -> send(Verb.EXIT)).plain();
-        button(407, 835, 283, 50, "В лобби", true, false, "", this::onClose).plain().caption("Esc     Закрыть");
+        button(407, 835, 283, 50, "В лобби", true, false, "", this::onClose).plain().caption("Закрыть").keycap("Esc");
+    }
+
+    private boolean canStart() {
+        return panel() == Panel.PORTAL && leader() && view.run().phase() == Phase.READY;
+    }
+
+    @Override protected boolean acceptPreview() {
+        if (!canStart()) return false;
+        send(Verb.START);
+        return true;
+    }
+
+    @Override protected void status(V3 ui, String message, int color) {
+        if (panel() != Panel.PARTY && panel() != Panel.PORTAL) {
+            super.status(ui, message, color);
+            return;
+        }
+        // The right side of the footer contains two real exit buttons.
+        ui.g.fill(136, 764, 883, 805, 0xff05090b);
+        ui.label(message, 144, 780, 19, 728, color);
     }
 
     private String launchHint() {
@@ -148,11 +169,14 @@ final class PartyScreen extends CitadelScreen {
             else ui.portrait(m.classId(), 87, y + 13, 83, 92);
             ui.art(Art.BRASS, 128, y + 48, 101);
             ui.title(m.name(), 186, y + 34, 34, 254, IVORY);
-            if (captain) ui.art(Art.KING, 471, y + 36, 31);
-            if (mine) ui.label("Вы", 499, y + 35, 18, 42, GOLD);
+            int afterName = 202 + Math.min(254, ui.titleWidth(m.name(), 34));
+            if (captain) ui.art(Art.CROWN, afterName + 12, y + 36, 31);
+            if (mine) ui.label("Вы", afterName + (captain ? 38 : 0), y + 35, 18, 42, GOLD);
             ui.art(crest(m.classId()), 196, y + 69, 26);
             ui.label(Words.name(m.classId()), 219, y + 69, 18, 270, MUTED);
             String state = !m.connected() ? "Нет связи" : m.ready() ? "Готов" : "Не готов";
+            ui.art(!m.connected() ? Art.WARNING : m.ready() ? Art.TICK : Art.SAND,
+                    663 - ui.labelWidth(state, 19), y + 48, 24);
             ui.right(state, 680, y + 48, 19, 132, !m.connected() ? RED : m.ready() ? GREEN : GOLD);
         }
         ui.rule(62, 601, 670);

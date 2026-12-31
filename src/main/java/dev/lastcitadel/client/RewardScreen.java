@@ -34,7 +34,7 @@ final class RewardScreen extends CitadelScreen {
                     "", () -> inspect(key)).custom();
         }
         confirm = button(1153, 726, 367, 67, "Принять награду", selected().enabled(), true, "",
-                this::acceptPreview).caption("Enter     Принять награду");
+                this::acceptPreview).keycap("Enter");
     }
 
     @Override protected void inspect(Object key) {
@@ -122,6 +122,7 @@ final class RewardScreen extends CitadelScreen {
         boolean dense = lines.size() > 5;
         int y = dense ? 242 : 285;
         int size = dense ? 160 : 211;
+        if (!hot && ChoiceKey.of(item).equals(pointedKey())) ui.art(Art.GLOW, cx, y, 324);
         if (hot) {
             ui.g.fillGradient(cx - step() / 2 + 11, 156, cx + step() / 2 - 11, 677, 0x383e2f1e, 0x04050506);
             ui.art(Art.GLOW, cx, y + 34, 487);

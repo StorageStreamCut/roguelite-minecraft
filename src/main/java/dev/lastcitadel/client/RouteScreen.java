@@ -37,9 +37,11 @@ final class RouteScreen extends CitadelScreen {
                     }).custom();
         }
         if (choose && !exits.isEmpty())
-            button(1210, 721, 311, 70, "Выбрать путь", true, true, "", this::acceptPreview).caption("Enter    Выбрать путь");
-        button(270, 835, 249, 50, "Закрыть", true, false, "", this::onClose).caption("Esc    Закрыть").plain();
+            button(1210, 721, 311, 70, "Выбрать путь", true, true, "", this::acceptPreview).keycap("Enter");
+        button(270, 835, 249, 50, "Закрыть", true, false, "", this::onClose).keycap("Esc").plain();
     }
+
+    @Override protected void hover(Object key) { inspect(key); }
 
     @Override protected void inspect(Object key) {
         if (key instanceof Integer id && exits.contains(id)) preview = id;

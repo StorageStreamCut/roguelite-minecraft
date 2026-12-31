@@ -15,7 +15,7 @@ final class ChoicesScreen extends CitadelScreen {
     private PurchaseQuote quote;
     private Action accept;
     private Option finish;
-    private String feedback = "";
+    private String feedback = "", purchase = "";
     private int feedbackUntil;
     private boolean error;
 
@@ -25,6 +25,15 @@ final class ChoicesScreen extends CitadelScreen {
     private boolean wallet() { return merchant() || panel() == Panel.EVENT; }
     private boolean readOnly() { return panel() == Panel.RELICS || panel() == Panel.ARMORY; }
     @Override protected ResourceLocation background() { return merchant() ? SHOP : SKY; }
+
+    @Override protected void acknowledged(View reply) {
+        if (!purchase.isEmpty() && reply.result() == Result.OK) {
+            feedback = purchase;
+            error = false;
+            feedbackUntil = ticks + 80;
+        }
+        purchase = "";
+    }
 
     @Override void update(View next) {
         boolean invalid = quote != null && (!quote.matches(next) || next.result() != Result.OK);
@@ -46,9 +55,9 @@ final class ChoicesScreen extends CitadelScreen {
 
     @Override protected void build() {
         if (quote != null) {
-            button(458, 565, 326, 69, "Отмена", true, false, "", this::cancel).caption("Esc     Отмена");
+            button(458, 565, 326, 69, "Отмена", true, false, "", this::cancel).keycap("Esc");
             button(817, 565, 326, 69, "Подтвердить", true, true, "", this::confirm)
-                    .caption("Enter     " + verbLabel(quote.offer()));
+                    .caption(verbLabel(quote.offer())).keycap("Enter");
             return;
         }
         finish = view.options().stream().filter(this::isFinish).findFirst().orElse(null);
@@ -61,7 +70,7 @@ final class ChoicesScreen extends CitadelScreen {
         for (int i = page * PAGE; i < Math.min(stock.size(), (page + 1) * PAGE); i++) {
             var o = stock.get(i);
             ChoiceKey key = ChoiceKey.of(o);
-            control(x, row(i), w, 75, key, o.name(), true, "",
+            control(x, row(i), w, rowHeight(), key, o.name(), true, "",
                     () -> {
                         select(key);
                         if (!merchant() && !readOnly()) acceptPreview();
@@ -73,7 +82,7 @@ final class ChoicesScreen extends CitadelScreen {
         }
         if (finish != null && leader())
             button(76, 681, 449, 60, finish.name(), finish.enabled(), false,
-                    "Порталы откроются для всей группы.", () -> perform(finish));
+                    "Порталы откроются для всей группы.", () -> perform(finish)).badge(Art.CROWN);
         if (!merchant()) button(110, 726, 296, 64, "Закрыть", true, false, "", this::onClose);
         if (!readOnly() && !stock.isEmpty()) {
             accept = button(1084, 727, 429, 65, merchant() ? "Купить" : "Выбрать", false, true,
@@ -87,7 +96,8 @@ final class ChoicesScreen extends CitadelScreen {
         if (accept == null || item == null) return;
         accept.active = item.enabled() && (!wallet() || view.run().wallet() >= item.price());
         String label = verbLabel(item) + (revive(item) ? " " + recipient(item) : "");
-        accept.caption(accept.active ? "Enter     " + label + (item.price() > 0 ? "   ·   " + item.price() : "")
+        accept.keycap(accept.active ? "Enter" : null).badge(accept.active ? null : Art.LOCK);
+        accept.caption(accept.active ? label + (item.price() > 0 ? "   ·   " + item.price() : "")
                 : wallet() && view.run().wallet() < item.price() ? "Недостаточно монет" : "Недоступно");
     }
 
@@ -110,8 +120,10 @@ final class ChoicesScreen extends CitadelScreen {
         return o.price() > 0 ? "Оплатить" : "Выбрать";
     }
 
+    private int rowHeight() { return merchant() && pages > 1 ? 66 : 75; }
+
     private int row(int index) {
-        int base = 214 + index % PAGE * 79;
+        int base = 214 + index % PAGE * (rowHeight() + 4);
         if (!merchant()) return base;
         int first = page * PAGE;
         return revive(stock.get(index)) && !revive(stock.get(first)) ? base + 48 : base;
@@ -204,7 +216,7 @@ final class ChoicesScreen extends CitadelScreen {
     }
 
     private void perform(Option o) {
-        if (!o.enabled() || !view.options().contains(o)) return;
+        if (pending() || !o.enabled() || !view.options().contains(o)) return;
         Verb verb = switch (panel()) {
             case CLASS -> Verb.SELECT_CLASS;
             case TAILOR -> Verb.COSMETIC;
@@ -213,6 +225,12 @@ final class ChoicesScreen extends CitadelScreen {
             case SHOP -> PurchaseQuote.verb(o, view.run().runId());
             default -> throw new IllegalStateException("Read-only panel");
         };
+        purchase = switch (verb) {
+            case BUY -> "Куплено  ·  " + o.name();
+            case REVIVE -> "Возрождение  ·  " + recipient(o);
+            default -> "";
+        };
+        feedbackUntil = 0;
         send(verb, o.target(), o.id(), 0);
     }
 
@@ -234,25 +252,27 @@ final class ChoicesScreen extends CitadelScreen {
         for (int i = page * PAGE; i < Math.min(stock.size(), (page + 1) * PAGE); i++) {
             Option o = stock.get(i);
             boolean selected = ChoiceKey.of(o).equals(preview);
-            int y = row(i);
+            int y = row(i), cy = y + rowHeight() / 2;
             if (i % PAGE == 0 || merchant() && revive(o) && !revive(stock.get(i - 1))) {
                 String group = merchant() ? revive(o) ? "Возродить союзника" : "Оружие  ·  " + Words.name(self().classId())
                         : readOnly() ? "Только просмотр" : "Варианты";
                 ui.eyebrow(group, x + 5, y - 25, w - 10);
             }
             if (selected) {
-                ui.wash(x - 20, y, w + 35, 75);
-                ui.focus(x - 5, y + 38, 11);
-            }
+                ui.wash(x - 20, y, w + 35, rowHeight());
+                ui.focus(x - 5, cy, 11);
+            } else if (ChoiceKey.of(o).equals(pointedKey())) ui.diamond(x - 5, cy, 7, GOLD);
             ui.rule(x, y, w);
-            picture(ui, o, x + 45, y + 37, 61);
-            ui.label(revive(o) ? recipient(o) : o.name(), x + 91, y + 38, 21, w - (o.price() > 0 ? 208 : 108),
+            picture(ui, o, x + 45, cy, 61);
+            Member member = revive(o) ? target(o) : null;
+            if (member != null) ui.label(Words.name(member.classId()), x + 91, cy + 14, 17, w - 208, MUTED);
+            ui.label(revive(o) ? recipient(o) : o.name(), x + 91, cy - (member == null ? 0 : 11), 21, w - (o.price() > 0 ? 208 : 108),
                     selected ? PALE : o.enabled() || readOnly() ? IVORY : DIM);
             if (o.price() > 0) {
-                ui.art(Art.COIN, x + w - 79, y + 38, 33);
-                ui.title("" + o.price(), x + w - 55, y + 38, 30, 55, o.enabled() ? GOLD : MUTED);
+                ui.art(Art.COIN, x + w - 79, cy, 33);
+                ui.title("" + o.price(), x + w - 55, cy, 30, 55, o.enabled() ? GOLD : MUTED);
             }
-            ui.rule(x, y + 75, w);
+            ui.rule(x, y + rowHeight(), w);
         }
         if (pages > 1) ui.center((page + 1) + " / " + pages, x + w / 2, 652, 18, 220, PALE);
         if (merchant()) {
@@ -260,7 +280,7 @@ final class ChoicesScreen extends CitadelScreen {
                     300, 766, 18, 472, MUTED);
         }
         if (current() != null) details(ui, current());
-        if (ticks < feedbackUntil) ui.center(feedback, 1305, 616, 19, 425, error ? RED : GREEN);
+        if (ticks < feedbackUntil) ui.center(feedback, 1305, 638, 19, 425, error ? RED : GREEN);
         if (wallet()) stageHint(ui, "Осмотреть");
         else footer(ui, "Осмотреть", "Закрыть", readOnly() ? "Только просмотр" : "");
     }
@@ -274,6 +294,16 @@ final class ChoicesScreen extends CitadelScreen {
         }
     }
 
+    // The v1 display field already contains server-calculated ranged stats. Keep other formats verbatim.
+    private static final java.util.regex.Pattern RANGED = java.util.regex.Pattern.compile(
+            "Урон ([0-9.,]+), дальность ([0-9.,]+ бл\\.), интервал ([0-9.,]+ с)\\. (.+)");
+
+    private void attribute(V3 ui, int y, String name, String value) {
+        ui.rule(1095, y - 16, 426);
+        ui.label(name, 1103, y, 18, 245, MUTED);
+        ui.right(value, 1508, y, 19, 152, IVORY);
+    }
+
     private void details(V3 ui, Option o) {
         int cx = merchant() ? 1306 : 1165, w = merchant() ? 411 : 635;
         ui.art(Art.GLOW, cx, 250, 306);
@@ -281,7 +311,17 @@ final class ChoicesScreen extends CitadelScreen {
         String kind = merchant() ? revive(o) ? "Возрождение" : "Оружие" : title.getString();
         ui.center(kind.toUpperCase(java.util.Locale.ROOT), cx, 369, 17, w, GOLD);
         ui.heading(revive(o) ? recipient(o) : o.name(), cx, 411, 41, w, IVORY);
+        var stats = RANGED.matcher(o.description());
         var lines = ui.wrap(o.description(), 20, w);
+        if (merchant() && !revive(o) && stats.matches()) {
+            var effect = ui.wrap(stats.group(4), 20, w);
+            if (effect.size() <= 3) {
+                lines = effect;
+                attribute(ui, 545, "Урон", stats.group(1));
+                attribute(ui, 576, "Дальность", stats.group(2));
+                attribute(ui, 607, "Между выстрелами", stats.group(3));
+            }
+        }
         int limit = 5;
         detailPages = Math.max(1, Math.ceilDiv(lines.size(), limit));
         detailPage = Math.min(detailPage, detailPages - 1);

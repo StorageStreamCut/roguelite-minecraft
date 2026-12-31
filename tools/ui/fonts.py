@@ -10,7 +10,7 @@ SOURCE = ROOT / 'docs/mockups/A-R01/fonts'
 DEST = ROOT / 'src/main/resources/assets/lastcitadel/font'
 DEST.mkdir(parents=True, exist_ok=True)
 for font, stem, weight in [('golos-text', 'body', 490), ('cormorant-garamond', 'title', 630)]:
-    copyfile(SOURCE / f'{font}-OFL.txt', DEST / f'{stem}-OFL.txt')
+    copyfile(SOURCE / f'{font}-OFL.txt', DEST / f'ofl_{font.split("-")[0]}.txt')
     providers = []
     for subset in ('latin', 'cyrillic'):
         original = TTFont(SOURCE / f'{font}-{subset}.woff2', recalcTimestamp=False)

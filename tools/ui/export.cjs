@@ -40,7 +40,20 @@ async function exportLayers(browser) {
       }))
       if (document.body.innerText.trim()) throw Error('A texture contains a label')
     },html)
-    await page.screenshot({path:target+'/'+name+'.png',omitBackground:true})
+    const png = await page.screenshot({path:target+'/'+name+'.png',omitBackground:true})
+    // A percentage height on a body without a fixed height can yield a valid but empty PNG.
+    const empty = await page.evaluate(async data => {
+      const source = new Image()
+      source.src = 'data:image/png;base64,' + data
+      await source.decode()
+      const canvas = new OffscreenCanvas(source.width, source.height)
+      const context = canvas.getContext('2d')
+      context.drawImage(source,0,0)
+      const pixels = context.getImageData(0,0,source.width,source.height).data
+      for (let i=3;i<pixels.length;i+=4) if (pixels[i]) return false
+      return true
+    },png.toString('base64'))
+    if (empty) throw Error('Empty UI layer: '+name)
     writeFileSync(target+'/'+name+'.png.mcmeta','{"texture":{"blur":true,"clamp":true}}\n')
   }
   await save('sky',1600,900,'<section class="scene sky chart">'+await page.evaluate(()=>heavens())+'</section>')
@@ -54,6 +67,10 @@ async function exportLayers(browser) {
     let parts = Array.from(cells.keys(),key=>[key,flat.includes(key) ? paint(key)
       : '<i class="medal"><i class="picture">'+paint(key)+'</i></i>'])
     parts.push(['rose',compass()],['glow','<i style="position:absolute;inset:0;background:radial-gradient(closest-side,#eab46594,transparent)"></i>'])
+    for (const name of ['crown','group','crest','tick','sand','warning','lock']) {
+      const color = name === 'tick' ? '#b5dfbf' : name === 'warning' ? '#ffa698' : '#dfbe82'
+      parts.push([name,'<div style="color:'+color+'">'+icon(name,254)+'</div>'])
+    }
     return parts.map(([key,markup],index)=>({key,html:
       '<div style="width:254px;height:254px;--d:254px;position:absolute;left:'+(1+index%8*256)+'px;top:'+
       (1+Math.floor(index/8)*256)+'px">'+markup+'</div>'}))
@@ -61,8 +78,8 @@ async function exportLayers(browser) {
   if (glyphs.length>64) throw Error('Expand the art grid before adding more symbols')
   await save('atlas',2048,2048,glyphs.map(g=>g.html).join(''))
   console.log('Cells in V3.atlas order:',glyphs.map(g=>g.key).join(' '))
-  await save('wash',512,64,'<div style="height:100%;background:linear-gradient(to right,transparent,#a579407d 18%,#8158316e 68%,transparent)"></div>')
-  await save('rule',512,8,'<div style="height:100%;background:linear-gradient(to right,transparent,#dbba7bab 15%,#bd9b5b88 80%,transparent)"></div>')
+  await save('wash',512,64,'<div style="position:absolute;inset:0;background:linear-gradient(to right,transparent,#a579407d 18%,#8158316e 68%,transparent)"></div>')
+  await save('rule',512,8,'<div style="position:absolute;inset:0;background:linear-gradient(to right,transparent,#dbba7bab 15%,#bd9b5b88 80%,transparent)"></div>')
   await page.close()
 }
 ;(async()=>{

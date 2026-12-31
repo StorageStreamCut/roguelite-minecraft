@@ -39,7 +39,7 @@ public final class ClassScreen extends CitadelScreen {
                     enabled(h) ? "" : "Этот класс сейчас недоступен", () -> select(h)).custom();
         }
         confirm = button(1165, 725, 353, 70, "Подтвердить", enabled(preview), true, "",
-                this::acceptPreview).caption("Выбрать класс");
+                this::acceptPreview).caption("Выбрать класс").keycap("Enter");
     }
 
     private void select(Hero h) {
@@ -88,6 +88,7 @@ public final class ClassScreen extends CitadelScreen {
             ui.portrait(h.key, x, 154, 335, 371);
             ui.g.fillGradient(x, 408, x + 335, 525, 0x0006070a, selected ? 0xf13b2813 : 0xf6030607);
             ui.border(x, 154, 335, 371, selected ? PALE : LINE);
+            if (!selected && pointedKey() == h) ui.border(x, 154, 335, 371, GOLD);
             if (selected) {
                 ui.border(x - 6, 148, 347, 383, GOLD);
                 ui.focus(x + 167, 148, 15);
