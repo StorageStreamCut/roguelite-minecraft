@@ -1,0 +1,7 @@
+// The camera, director and encoder live only on the opt-in development class path.
+gradle.beforeProject { project ->
+    if (project.parent == null) project.afterEvaluate {
+        project.sourceSets.dev.java.srcDir(project.file('tools/motion/exhibit'))
+        project.neoForge.runs.client.programArguments.addAll '--width', '1280', '--height', '720'
+    }
+}
