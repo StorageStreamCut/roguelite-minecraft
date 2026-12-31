@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>LastCitadel · A-R01 · Макеты интерфейса</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <main id="viewer">
+    <div id="canvasArea">
+      <figure id="sheet" aria-label="Макет интерфейса">
+        <div id="frame"></div>
+        <div id="pins" hidden></div>
+      </figure>
+      <aside id="notes" aria-label="Пояснения к макету" hidden></aside>
+    </div>
+    <div id="rail">
+      <div class="edition" title="Статичные кадры, без подключения к игре">
+        <strong>LastCitadel</strong><small>Макет · A-R01</small>
+      </div>
+      <nav id="sections" aria-label="Экраны"></nav>
+      <div class="variants">
+        <button id="prev" title="Предыдущее состояние (↑)" aria-label="Предыдущее состояние">‹</button>
+        <label><span id="counter"></span><select id="state" aria-label="Состояние макета"></select></label>
+        <button id="next" title="Следующее состояние (↓)" aria-label="Следующее состояние">›</button>
+      </div>
+      <div class="tools">
+        <button id="explain" aria-pressed="false" aria-controls="notes" title="Пояснения и зоны (H)">Зоны</button>
+        <button id="expand" title="Скрыть панель (F). Esc или щелчок по кадру вернёт её" aria-label="Скрыть панель">
+          <svg width="20" height="20" stroke="currentColor" stroke-width="1.6" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <span id="status" role="status" aria-live="polite"></span>
+  </main>
+  <noscript>Для смены кадров откройте файл в браузере с поддержкой JavaScript. Статичные виды находятся в папке views.</noscript>
+  <script src="symbols.js"></script>
+  <script src="boards.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>
