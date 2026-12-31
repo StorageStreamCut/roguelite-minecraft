@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e4c185' d='M16 0L20 12 32 16 20 20 16 32 12 20 0 16 12 12Z'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23070b0e'/%3E%3C/svg%3E">
+  <title>LastCitadel · A-R02 · Интерфейс в Minecraft</title>
+  <link rel="stylesheet" href="album.css">
+</head>
+<body>
+  <header>
+    <h1>LastCitadel</h1>
+    <span class="edition">A-R02 · V3</span>
+    <span class="version">Minecraft Java 1.21.1 · NeoForge 21.1.269</span>
+    <button id="info" type="button" aria-haspopup="dialog">О съёмке</button>
+  </header>
+  <main>
+    <aside>
+      <h2>Кадры из игры</h2>
+      <nav aria-label="Снимки интерфейса">
+        <a href="frames/01-class.png" data-id="class" data-caption="Стрелкой выбрали Следопыта. Под четырьмя портретами C-R04 показаны умения, а внизу — стартовое оружие.">Выбор класса</a>
+        <a href="frames/02-party.png" data-id="party" data-caption="Группа готова. Для старта лидер должен подойти к порталу. Пока он в лобби, кнопка забега закрыта.">Сбор группы</a>
+        <a href="frames/03-portal.png" data-id="portal" data-caption="После взаимодействия с порталом лидер может начать забег. Состав и выбранная сложность сохранены.">У портала</a>
+        <a href="frames/04-travel.png" data-id="travel" data-caption="Сервер готовит следующий зал для группы. Экран ожидания закрывается при переходе к игровому виду.">Переход</a>
+        <a href="frames/05-hud.png" data-id="hud" data-caption="Следопыт применил «Шквал стрел». Внизу виден отсчёт перезарядки, справа — цель, таймер и 36 тестовых монет.">Боевой HUD</a>
+        <a href="frames/06-reward.png" data-id="reward" data-caption="Бронзовый сундук уже добавил 12 монет в общий кошелёк. На выбор одного личного усиления есть 30 секунд.">Личная награда</a>
+        <a href="frames/07-receipt.png" data-id="receipt" data-caption="После Esc и возврата к выбору через G игрок принял «Силу». Клиент показал ответ сервера рядом с умениями.">Награда получена</a>
+        <a href="frames/08-route.png" data-id="route" data-caption="На третьем этапе открыт путь к торговцу. Сплошная линия ведёт к выбранному узлу, пунктиром отмечен второй выход.">Карта маршрута</a>
+        <a href="frames/09-shop.png" data-id="shop" data-caption="При осмотре арбалета видны урон, дальность, интервал между выстрелами и остаток общих монет после покупки.">Торговец</a>
+        <a href="frames/10-confirm.png" data-id="confirm" data-caption="Покупатель видит получателя и расчёт 48 − 18 = 30. Первая отмена по Esc оставила все 48 монет в кошельке.">Подтверждение</a>
+        <a href="frames/11-paid.png" data-id="paid" data-caption="После повторного открытия и подтверждения сервер списал 18 монет. Арбалет куплен, у группы осталось 30.">Покупка прошла</a>
+        <a href="frames/12-king.png" data-id="king" data-caption="Девятый этап. Над прицелом видны здоровье и фаза босса. В нижнем левом углу — купленный арбалет.">Проклятый король</a>
+        <a href="frames/13-result.png" data-id="result" data-caption="Сценарий намеренно завершает показ поражением. После этого игрок выбрал «В свой мир» и вышел из группы.">Итог забега</a>
+      </nav>
+      <select aria-label="Перейти к кадру"></select>
+    </aside>
+    <section aria-label="Просмотр">
+      <div class="bar">
+        <span id="counter"></span>
+        <span id="format"></span>
+        <a id="download" download>Скачать PNG</a>
+        <button id="expand" type="button" title="Только кадр (F)" aria-label="Развернуть кадр">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+          </svg>
+        </button>
+      </div>
+      <button id="stage" type="button" aria-label="Развернуть кадр" title="Нажмите для просмотра без панелей">
+        <img id="image" alt="">
+      </button>
+      <footer>
+        <div aria-live="polite">
+          <h3 id="name"></h3>
+          <p id="caption"></p>
+        </div>
+        <div class="move">
+          <button type="button" id="prev" title="Предыдущий кадр (←)" aria-label="Предыдущий кадр">←</button>
+          <button type="button" id="next" title="Следующий кадр (→)" aria-label="Следующий кадр">→</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+  <dialog aria-labelledby="about">
+    <h3 id="about">Съёмка интерфейса V3</h3>
+    <p>Перед вами оригинальные снимки из Minecraft. Кадры 01–02 сняты в 1920×1080 при масштабе 4. Остальные — в другом забеге в 1280×720 при масштабе 2.</p>
+    <p>Один клиент и локальный выделенный сервер запущены из исходников <b>03f600b</b>. На старте сценарий добавил 36 монет, ускорил бои и в финале вызвал поражение. Сервер сам сформировал маршруты, предложения и награды. Кооператив и баланс здесь не проверялись.</p>
+    <p>Используйте стрелки ← и → для смены кадра. Нажмите на снимок или F, чтобы скрыть панели. Нажмите ещё раз или Esc, чтобы вернуться.</p>
+    <form method="dialog"><button autofocus>Закрыть</button></form>
+  </dialog>
+  <noscript>Откройте снимок по ссылке в списке кадров.</noscript>
+  <script src="album.js"></script>
+</body>
+</html>
