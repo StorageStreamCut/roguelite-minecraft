@@ -23,6 +23,8 @@ final class Quay {
         GROUPS.put("waterside", new String[]{"keeper/scribe", "dockworker/barge", "citizen/sunday", "player"});
         GROUPS.put("fair", new String[]{"herald/courier", "tailor/cutter", "cook/baker", "player"});
         GROUPS.put("star", new String[]{"cook", "dockworker/carpenter", "citizen/minstrel", "player"});
+        GROUPS.put("mole", new String[]{"dockworker/stevedore", "dockworker/skipper", "guard", "player"});
+        GROUPS.put("tea", new String[]{"merchant/monger", "merchant/buyer", "cook/tea_host", "player"});
         GROUPS.put("neighbors", new String[]{"citizen", "citizen/sunday", "citizen/minstrel", "player"});
     }
 

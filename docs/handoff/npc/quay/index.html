@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>У розы ветров · Жители Прилива · Last Citadel</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--paper:#f0e2c7;--line:#364447;--sub:#bcc6bf;--gold:#e6bc7c}
+body{margin:0;background:#101719;color:var(--paper);font:16px/1.45 system-ui,sans-serif}
+main{width:min(97%,2000px);margin:auto;padding:20px 10px 24px}
+header,nav,.bar,.tools,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.bar,footer{justify-content:space-between;gap:12px}
+h1,h2,p{margin:0}
+h1,h2{font:400 clamp(29px,3vw,48px)/1.16 Georgia,serif}
+h2{font-size:clamp(23px,2.4vw,36px);margin:5px 0}
+.mark{font-size:12px;color:var(--gold);letter-spacing:.16em;text-transform:uppercase}
+p,footer{color:var(--sub)}
+nav{margin:18px 0 13px;gap:6px}
+button,a{background:#192326;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:4px;padding:8px 13px;font:inherit;font-size:14px;text-decoration:none}
+button[aria-pressed=true]{color:#102226;border-color:var(--gold);background:var(--gold)}
+button:hover,a:hover{border-color:var(--gold)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#scene{border:1px solid var(--line);background:#080e10;overflow:auto;cursor:zoom-in;display:flex;align-items:center;justify-content:center;height:min(63vh,42vw);min-height:180px}
+#scene.wide{height:min(56vh,25vw)}
+#photo{display:block;width:100%;height:100%;object-fit:contain}
+#scene.zoom{height:68vh;align-items:flex-start;justify-content:flex-start;cursor:zoom-out}
+#scene.zoom #photo{width:auto;height:auto;flex:none;margin:auto}
+.bar{margin:16px 0}
+#caption{max-width:90ch;font-size:15px}
+#ids{font:13px/1.55 ui-monospace,monospace;color:#d9b677;overflow-wrap:anywhere;max-width:106ch;margin-top:8px}
+footer{padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:720px){main{padding:14px 6px}nav{margin:12px 0;gap:4px}button,a{font-size:13px;padding:7px 9px}#scene{height:44vw}#scene.wide{height:38vw}#scene.zoom{height:60vh}}
+</style>
+<main>
+<header>
+<div><div class="mark">Last Citadel &nbsp; / &nbsp; D-R02 &nbsp; · &nbsp; 12 типов &nbsp; · &nbsp; 28 образов</div><h1>Жители Прилива</h1></div>
+<div class="tools" role="group" aria-label="Ракурс"><button id="front">Спереди</button><button id="rear">Со спины</button></div>
+</header>
+<nav id="nav" aria-label="Группа"></nav>
+<div id="scene"><img id="photo" alt="Жители и игрок на площади"></div>
+<div class="bar">
+<div aria-live="polite">
+<div class="mark" id="counter"></div>
+<h2 id="title"></h2>
+<p id="caption"></p>
+<p id="ids"></p>
+</div>
+<div class="tools"><button id="prev" aria-label="Предыдущая группа">←</button><button id="next" aria-label="Следующая группа">→</button><button id="zoom">Масштаб 1:1</button><a id="save">Скачать PNG</a></div>
+</div>
+<footer><span>Minecraft Java 1.21.1 · NeoForge 21.1.269 · Игровая карта B-R01 · Статический показ</span><span>← → группа &nbsp; · &nbsp; ↑ ↓ ракурс &nbsp; · &nbsp; щелчок по кадру включает масштаб 1:1</span></footer>
+</main>
+<script>
+const groups=[
+ ['all','Все 12','У розы ветров','Слева от игрока стоят стражник, тавернщик, ткачиха, торговец, кузнец и путешественница. Справа — служитель, портовый рабочий, горожанка, глашатай, портная и кухарка.',''],
+ ['market','Рынок','Весы, молот и дорожный посох','Торговец в меховом кафтане, кузнец с клещами на фартуке и путешественница с компасом и скаткой.','merchant · smith · traveler'],
+ ['quay','Пристань','От реликвария к пристани','Служитель с фонарём и книгой, портовый рабочий с крюком и бухтой каната, горожанка с корзиной яблок.','keeper · dockworker · citizen'],
+ ['square','Площадь','Городские ремёсла','Глашатай с указом и рожком, портная с ножницами и мерной лентой, кухарка в завязанном на затылке платке.','herald · tailor · cook'],
+ ['star','Медная звезда','Три образа для сцены F','Кухарка с медным половником, портовый плотник с клиньями и кружкой, менестрель в выцветшем плаще с лютней.','cook · dockworker/carpenter · citizen/minstrel'],
+ ['mole','Мол','У крана и сходней','Грузчик в холщовой рубахе с канатом, шкипер в смоляном плаще с фонарём и дозорный в одобренном снаряжении.','dockworker/stevedore · dockworker/skipper · guard'],
+ ['tea','Павильон','У чайного павильона','Торговка рыбой и солью с весами, приказчик с дощечкой для записей, хозяин павильона с чайником.','merchant/monger · merchant/buyer · cook/tea_host'],
+ ['guild','Рынок II','Другие лица рынка','Торговка с книгой, подмастерье с киянкой, седой путник с фонарём и сумкой для писем.','merchant/factor · smith/apprentice · traveler/pilgrim'],
+ ['waterside','Пристань II','Другие жители пристани','Переписчица с ключами, рабочий с баржи в промасленной накидке, горожанка в праздничном платье.','keeper/scribe · dockworker/barge · citizen/sunday'],
+ ['fair','Площадь II','День ярмарки','Посыльный с указом и почтовой сумкой, закройщик с ножницами, пекарь в колпаке с корзиной и сковородой.','herald/courier · tailor/cutter · cook/baker'],
+ ['neighbors','Горожане','Один тип, три комплекта','Венок и плетёная корзина, бархатный берет и кошель, дорожный плащ с лютней.','citizen · citizen/sunday · citizen/minstrel'],
+ ['founders','Эталоны','Одобренные жители D-R01','Стражник, тавернщик и ткачиха. Исходные модели и атлас из cf38e06.','guard · innkeeper · weaver']
+]
+const $=id=>document.getElementById(id)
+const source=key=>key+'.png'
+let index=0, rear=false
+groups.forEach((g,i)=>{
+ const b=document.createElement('button')
+ b.textContent=g[1];b.onclick=()=>show(i);$('nav').append(b)
+})
+function zoom(on){
+ const s=$('scene')
+ s.classList.toggle('zoom',on)
+ $('zoom').textContent=on?'Вписать в окно':'Масштаб 1:1'
+ if(on)requestAnimationFrame(()=>{s.scrollLeft=(s.scrollWidth-s.clientWidth)/2;s.scrollTop=(s.scrollHeight-s.clientHeight)/2})
+}
+function show(i,back=rear){
+ index=(i+groups.length)%groups.length;rear=back
+ const [group,label,title,description,ids]=groups[index]
+ const key=group+(rear?'-rear':'-front')
+ zoom(false)
+ $('scene').classList.toggle('wide',group==='all')
+ $('front').setAttribute('aria-pressed',String(!rear));$('rear').setAttribute('aria-pressed',String(rear))
+ Array.from($('nav').children).forEach((b,j)=>b.setAttribute('aria-pressed',String(j===index)))
+ $('counter').textContent=String(index+1).padStart(2,'0')+' / '+groups.length+' · '+(rear?'Со спины':'Спереди')+' · Игрок '+(index?'справа':'в центре')
+ $('title').textContent=title;$('caption').textContent=description
+ $('ids').textContent=ids?'lastcitadel:npc/  '+ids:''
+ $('photo').src=source(key);$('photo').alt=label+' · '+(rear?'Со спины':'Спереди')+'. '+description
+ $('save').href=source(key);$('save').download='D-R02-'+key+'.png'
+}
+$('front').onclick=()=>show(index,false);$('rear').onclick=()=>show(index,true)
+$('prev').onclick=()=>show(index-1);$('next').onclick=()=>show(index+1)
+$('zoom').onclick=$('scene').onclick=()=>zoom(!$('scene').classList.contains('zoom'))
+window.onkeydown=e=>{
+ if(e.key.startsWith('Arrow'))e.preventDefault()
+ if(e.key==='ArrowRight')show(index+1)
+ if(e.key==='ArrowLeft')show(index-1)
+ if(e.key==='ArrowUp'||e.key==='ArrowDown')show(index,!rear)
+ if(e.key==='Escape')zoom(false)
+}
+show(0)
+</script></html>

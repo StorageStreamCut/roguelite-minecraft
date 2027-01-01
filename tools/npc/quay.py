@@ -17,6 +17,8 @@ LOOKS = {
         [],
         [
             ("default", 0.955, (2, -7, 3), "amber van_dyke chaperon broker pumps ledger purse scales -"),
+            ("monger", 0.94, (3, -6, 4), "sable bob coif oilcloth clogs - - scales -"),
+            ("buyer", 0.96, (2, 8, -3), "rain crop band clerk slip postbag purse - slate"),
             ("factor", 0.92, (-2, 6, -4), "pearl bob bonnet factor slip - purse - volume"),
         ],
     ),
@@ -49,6 +51,8 @@ LOOKS = {
         [],
         [
             ("default", 0.972, (-3, -8, 4), "tide crop watchcap wharf clogs hawser - hook -"),
+            ("stevedore", 0.987, (-2, 6, 2), "rain queue band canvas fold hawser - hook -"),
+            ("skipper", 0.966, (4, -7, -2), "salt silver mariner tarcoat iron - keys - lantern"),
             ("barge", 0.951, (2, 4, -3), "ember shag band barge iron - bottle hook lantern"),
             ("carpenter", 0.973, (1, 6, 3), "amber silver watchcap joiner iron - wedges - stein"),
         ],
@@ -83,6 +87,7 @@ LOOKS = {
         ["cook"],
         [
             ("default", 0.949, (-3, -6, 3), "honey curls coif kitchen clogs - - ladle -"),
+            ("tea_host", 0.956, (1, 5, 2), "stone van_dyke kerchief tea slip - - teapot -"),
             ("baker", 0.922, (2, 8, -4), "rose queue toque kitchen slip - - basket pan"),
         ],
     ),
@@ -122,6 +127,8 @@ def pose(head, selected):
             "horn": (6, 24, 6, 0),
             "shears": (10, 54, 6, -9),
             "ladle": (8, 38, 9, 13),
+            "teapot": (11, 45, 5, 0),
+            "slate": (8, 52, 2, 9),
             "pan": (12, 49, -10, -5),
             "stein": (10, 52, 3, 0),
         }.get(item, (-5 if s == "l" else 1, 18 if s == "l" else 24, 7, 0))
@@ -198,7 +205,7 @@ def build():
             )
             if key == "default":
                 f.blockbench(atlas, ATLAS, hidden)
-    # F-R01 c82393f. Character identity, location and appearance are independent.
+    # F-R01 76d1418. Character identity, location and appearance are independent.
     cast = {
         "innkeeper": "innkeeper",
         "cook": "cook",
@@ -214,6 +221,19 @@ def build():
             figureId=PREFIX + figure,
         )
         for tag, figure in cast.items()
+    ]
+    # F-R02 50472f9. No NPC marker tags have been assigned on B's map.
+    harbour = {
+        "stevedore": "dockworker/stevedore",
+        "skipper": "dockworker/skipper",
+        "monger": "merchant/monger",
+        "buyer": "merchant/buyer",
+        "tea_host": "cook/tea_host",
+        "patrol": "guard",
+    }
+    catalog["proposedBindings"] = [
+        dict(npcId=PREFIX + "harbour/" + tag, markerTag=None, figureId=PREFIX + figure)
+        for tag, figure in harbour.items()
     ]
     write(
         GEO / "quay.json",

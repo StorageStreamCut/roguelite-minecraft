@@ -118,6 +118,118 @@
           "suggestedMarkers": []
         },
         {
+          "key": "monger",
+          "figureId": "lastcitadel:npc/merchant/monger",
+          "scale": 0.94,
+          "parts": {
+            "face": "face/sable",
+            "hair": "hair/bob",
+            "headwear": "headwear/coif",
+            "outfit": "outfit/oilcloth",
+            "shoes": "shoes/clogs",
+            "grip_r": "grip_r/scales"
+          },
+          "presentation": {
+            "head": [
+              3,
+              -6,
+              4
+            ],
+            "upper_r": [
+              13,
+              0,
+              -9
+            ],
+            "lower_r": [
+              49,
+              0,
+              0
+            ],
+            "grip_r": [
+              -62,
+              0,
+              0
+            ],
+            "scales": [
+              0,
+              0,
+              9
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [
+            "scales"
+          ],
+          "boxes": 97,
+          "suggestedMarkers": []
+        },
+        {
+          "key": "buyer",
+          "figureId": "lastcitadel:npc/merchant/buyer",
+          "scale": 0.96,
+          "parts": {
+            "face": "face/rain",
+            "hair": "hair/crop",
+            "headwear": "headwear/band",
+            "outfit": "outfit/clerk",
+            "shoes": "shoes/slip",
+            "back": "back/postbag",
+            "belt": "belt/purse",
+            "grip_l": "grip_l/slate"
+          },
+          "presentation": {
+            "head": [
+              2,
+              8,
+              -3
+            ],
+            "upper_r": [
+              1,
+              0,
+              -7
+            ],
+            "lower_r": [
+              24,
+              0,
+              0
+            ],
+            "upper_l": [
+              8,
+              0,
+              2
+            ],
+            "lower_l": [
+              52,
+              0,
+              0
+            ],
+            "grip_l": [
+              -60,
+              0,
+              0
+            ],
+            "slate": [
+              0,
+              0,
+              7
+            ]
+          },
+          "hideInNeutral": [
+            "slate"
+          ],
+          "boxes": 97,
+          "suggestedMarkers": []
+        },
+        {
           "key": "factor",
           "figureId": "lastcitadel:npc/merchant/factor",
           "scale": 0.92,
@@ -619,6 +731,118 @@
             "hook"
           ],
           "boxes": 108,
+          "suggestedMarkers": []
+        },
+        {
+          "key": "stevedore",
+          "figureId": "lastcitadel:npc/dockworker/stevedore",
+          "scale": 0.987,
+          "parts": {
+            "face": "face/rain",
+            "hair": "hair/queue",
+            "headwear": "headwear/band",
+            "outfit": "outfit/canvas",
+            "shoes": "shoes/fold",
+            "back": "back/hawser",
+            "grip_r": "grip_r/hook"
+          },
+          "presentation": {
+            "head": [
+              -2,
+              6,
+              2
+            ],
+            "upper_r": [
+              5,
+              0,
+              -8
+            ],
+            "lower_r": [
+              24,
+              0,
+              0
+            ],
+            "grip_r": [
+              -29,
+              0,
+              0
+            ],
+            "hook": [
+              0,
+              0,
+              -1
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [
+            "hook"
+          ],
+          "boxes": 128,
+          "suggestedMarkers": []
+        },
+        {
+          "key": "skipper",
+          "figureId": "lastcitadel:npc/dockworker/skipper",
+          "scale": 0.966,
+          "parts": {
+            "face": "face/salt",
+            "hair": "hair/silver",
+            "headwear": "headwear/mariner",
+            "outfit": "outfit/tarcoat",
+            "shoes": "shoes/iron",
+            "belt": "belt/keys",
+            "grip_l": "grip_l/lantern"
+          },
+          "presentation": {
+            "head": [
+              4,
+              -7,
+              -2
+            ],
+            "upper_r": [
+              1,
+              0,
+              -7
+            ],
+            "lower_r": [
+              24,
+              0,
+              0
+            ],
+            "upper_l": [
+              10,
+              0,
+              9
+            ],
+            "lower_l": [
+              35,
+              0,
+              0
+            ],
+            "grip_l": [
+              -45,
+              0,
+              0
+            ],
+            "lantern": [
+              0,
+              0,
+              -9
+            ]
+          },
+          "hideInNeutral": [
+            "lantern"
+          ],
+          "boxes": 120,
           "suggestedMarkers": []
         },
         {
@@ -1229,6 +1453,61 @@
           ]
         },
         {
+          "key": "tea_host",
+          "figureId": "lastcitadel:npc/cook/tea_host",
+          "scale": 0.956,
+          "parts": {
+            "face": "face/stone",
+            "hair": "hair/van_dyke",
+            "headwear": "headwear/kerchief",
+            "outfit": "outfit/tea",
+            "shoes": "shoes/slip",
+            "grip_r": "grip_r/teapot"
+          },
+          "presentation": {
+            "head": [
+              1,
+              5,
+              2
+            ],
+            "upper_r": [
+              11,
+              0,
+              -5
+            ],
+            "lower_r": [
+              45,
+              0,
+              0
+            ],
+            "grip_r": [
+              -56,
+              0,
+              0
+            ],
+            "teapot": [
+              0,
+              0,
+              5
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [
+            "teapot"
+          ],
+          "boxes": 92,
+          "suggestedMarkers": []
+        },
+        {
           "key": "baker",
           "figureId": "lastcitadel:npc/cook/baker",
           "scale": 0.922,
@@ -1328,6 +1607,38 @@
       "npcId": "lastcitadel:npc/copper_star/weaver",
       "markerTag": null,
       "figureId": "lastcitadel:npc/weaver"
+    }
+  ],
+  "proposedBindings": [
+    {
+      "npcId": "lastcitadel:npc/harbour/stevedore",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/dockworker/stevedore"
+    },
+    {
+      "npcId": "lastcitadel:npc/harbour/skipper",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/dockworker/skipper"
+    },
+    {
+      "npcId": "lastcitadel:npc/harbour/monger",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/merchant/monger"
+    },
+    {
+      "npcId": "lastcitadel:npc/harbour/buyer",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/merchant/buyer"
+    },
+    {
+      "npcId": "lastcitadel:npc/harbour/tea_host",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/cook/tea_host"
+    },
+    {
+      "npcId": "lastcitadel:npc/harbour/patrol",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/guard"
     }
   ]
 }

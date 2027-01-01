@@ -189,6 +189,14 @@ def headwear(f, key):
             q("binding", t * 4.31, 26.34, -3.8, 0.83, 6.82, 0.77, "linen", t * 6)
             q("arch", t * 2.27, 29.51, -3.93, 4.87, 0.87, 1.09, "linen", -t * 17)
         q("keystone", 0, 30.36, -4.18, 1.27, 1.27, 0.73, "brass", 45)
+    elif key == "mariner":
+        q("band", 0, 29.12, 0, 8.86, 1.33, 8.03, "oil", around="seam")
+        q("brim", 0, 28.83, -4.11, 8.84, 0.54, 2.92, "tar", rx=-9)
+        q("cap", 0, 30.57, 0.3, 9.69, 2.08, 8.79, "marine", -3)
+        q("crown", 0.39, 31.52, 0.33, 7.79, 0.84, 7.43, "ink", -3)
+        q("badge", 0, 29.97, -4.16, 1.39, 1.39, 0.42, "brass", 45)
+        for t, _ in PAIR:
+            q("braid", t * 2.15, 29.43, -4.09, 3.91, 0.31, 0.43, "sun", t * 7)
     elif key == "watchcap":
         q("wool", 0, 30, 0, 8.76, 2.71, 8.24, "coral", 2, around="thread")
         q("turnup", 0, 28.91, 0, 9.03, 1.39, 8.54, "madder", 2, around="seam")
@@ -493,6 +501,69 @@ def outfit(f, key):
         q("collar", 0, 22.71, 0, 8.54, 1.24, 6.88, "linen", around="thread")
         belt(f, "sable")
         skirts(f, (b, a), 4.94, "damask", split=True)
+    elif key == "canvas":
+        q = tunic(f, "linen", "flax", "cord", "hide", width=9.36, cut="rolled")
+        q("v", 0, 20.48, -2.94, 3.53, 5.29, 0.42, "oak", north="lace")
+        q("sash", 0, 15.55, 0.02, 9.57, 2.14, 5.81, "madder", 2, around="seam")
+        straps(q, "bark")
+        belt(f, "sable", width=9.77)
+        for t, side in PAIR:
+            a = f.at("sleeve_" + side)
+            a("reinforcement", t * 6.37, 21.29, 0, 4.65, 2.33, 5.32, "bark", -t * 9, around="seam")
+            a = f.at("cuff_" + side)
+            a("glove", t * 6.18, 11.84, -0.32, 3.36, 2.98, 3.71, "hide", north="seam")
+            a("thumb", t * 4.74, 12.17, -1.16, 1.21, 1.66, 1.92, "russet", t * 9)
+            a("welt", t * 6.18, 13.11, -0.22, 3.86, 0.68, 4.46, "russet")
+        skirts(f, "smoke", 3.62, "seam")
+    elif key == "tarcoat":
+        q = tunic(f, "marine", "ink", "oil", "ochre", width=9.22, cut="mantle")
+        q("coat", 0, 18.59, -0.09, 8.86, 8.84, 5.89, "oil")
+        q("collar", 0, 22.88, 0, 10.08, 1.73, 7.22, "ochre", -2)
+        lapels(q, "blue", 1.72, -3.14)
+        q("storm_flap", 0, 19.34, 3.23, 9.58, 5.89, 0.91, "iron", south="seam")
+        for t, _ in PAIR:
+            for j in range(3):
+                q("button", t * 2.77, 19.62 - j * 1.83, -3.29, 0.63, 0.63, 0.51, "brass")
+        belt(f, "bark", width=9.68)
+        skirts(f, "oil", 7.31, "seam", full=True, split=True)
+    elif key in ("oilcloth", "tea"):
+        tea = key == "tea"
+        c, trim = ("fig", "lilac") if tea else ("lake", "ochre")
+        q = tunic(
+            f,
+            "plum" if tea else "pine",
+            "sage" if tea else "linen",
+            "mulberry" if tea else "lagoon",
+            c,
+            width=9.2 if tea else 8.52,
+            cut="rolled",
+        )
+        q("shawl", 0, 22.49, 0.08, 8.73, 1.63, 6.46, trim, -4, around="seam")
+        straps(q, trim)
+        q("bib", 0, 17.96, -3.09, 6.69, 6.66, 0.64, c, north="berry" if tea else "crossing")
+        for t, _ in PAIR:
+            q("fastening", t * 2.86, 20.71, -3.51, 0.6, 0.6, 0.38, "brass")
+            q("tie", t * 1.34, 12.32, 3.47, 1.09, 3.96, 0.54, trim, t * 37)
+        belt(f, trim, width=9.52)
+        skirts(f, "plum" if tea else "pine", 7.54, "seam")
+        a = f.node("apron", "belt")
+        a("lap", 0, 9.87, -3.03, 8.58, 7.43, 0.64, c, north="petal" if tea else "weft")
+        a("pocket", -1.77, 10.96, -3.57, 3.33, 2.91, 0.51, "mulberry" if tea else "marine", north="seam")
+        if not tea:
+            a("rag", 3.36, 10.92, -3.51, 2.02, 5.46, 0.71, "flax", 7, north="stripe")
+        else:
+            for j in range(2):
+                a("tea_tin", 1.71 + j * 1.52, 12.17, -3.98, 1.39, 2.19, 1.43, "bronze" if j else "teal")
+                a("lid", 1.71 + j * 1.52, 13.17, -3.98, 1.47, 0.51, 1.51, "brass")
+    elif key == "clerk":
+        q = tunic(f, "lake", "marine", "teal", "brass", width=7.97)
+        q("front", 0.4, 18.47, -2.93, 5.22, 8.22, 0.45, "lake", north="damask")
+        q("collar", 0, 22.62, 0, 7.04, 1.51, 6.44, "cream", around="thread")
+        for j in range(4):
+            q("frog", 0.44, 21.48 - j * 1.78, -3.33, 2.66, 0.35, 0.39, "cord")
+            q("button", 1.46, 21.48 - j * 1.78, -3.64, 0.62, 0.62, 0.25, "brass")
+        belt(f, "sable")
+        skirts(f, "lake", 6.26, "damask", split=True)
     elif key == "kitchen":
         q = tunic(f, "linen", "cream", "flax", "lagoon", width=9.18, cut="rolled")
         q("jacket", 0.64, 18.51, -2.91, 6.68, 8.29, 0.41, "cream", 3, north="seam")
@@ -743,6 +814,24 @@ def held(f, key, side):
         q("basin", 0, 7.87, -1.34, 3.06, 3.02, 0.38, "hide")
         ring(q, "lip", 0, 7.87, -1.52, 1.67, 0.54, 0.74, "copper")
         q("glint", -0.41, 6.95, -1.59, 1.19, 0.31, 0.22, "bronze", -12)
+    elif key == "slate":
+        q("frame", 0, 0.66, -2.03, 5.18, 6.61, 0.91, "oak", north="seam")
+        q("wax", 0, 0.66, -2.54, 4.4, 5.79, 0.29, "charcoal")
+        for j in range(4):
+            q("tally", -1.57 + j * 0.65, 1.99, -2.75, 0.21, 1.72, 0.19, "linen", -6)
+        q("cross", -0.57, 1.92, -2.87, 2.99, 0.24, 0.19, "chalk", 22)
+        q("stylus", 1.68, -0.06, -2.82, 0.47, 5.01, 0.31, "cord", -9)
+    elif key == "teapot":
+        q("handle", 0, -0.62, 0, 4.81, 0.59, 0.66, "bark")
+        for t, _ in PAIR:
+            q("arch", t * 2.26, -2.13, 0, 0.46, 3.52, 0.55, "brass", 8 * t)
+        q("pot", 0, -5.34, 0, 5.63, 3.62, 5.44, "bronze", around="damask")
+        q("foot", 0, -7.19, 0, 4.52, 0.57, 4.57, "brass")
+        q("lid", 0, -3.48, 0, 4.83, 0.67, 4.71, "copper")
+        q("knob", 0, -2.94, 0, 1.09, 0.69, 1.11, "patina")
+        q("spout", -3.51, -4.78, 0, 1.41, 3.27, 1.53, "copper", 43)
+        q("tip", -4.64, -3.51, 0, 1.12, 1.88, 1.15, "brass", 23)
+        q("rim", -4.99, -2.74, 0, 1.52, 0.51, 1.41, "bronze", 23)
     elif key == "pan":
         q("handle", 0.61, -0.1, -0.12, 6.78, 0.86, 0.86, "bark")
         q("base", 4.63, -0.89, -0.04, 5.19, 0.91, 5.36, "bronze")
