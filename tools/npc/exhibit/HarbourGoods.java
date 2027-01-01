@@ -69,6 +69,21 @@ final class HarbourGoods {
             }
             stack.popPose();
         }
+        void teaSurface(float fill) {
+            // In the grip frame of the approved stein. Leave its handle, wood and hoops intact.
+            stack.pushPose();
+            stack.translate(3.89, 0, -.45);
+            for (int side : new int[]{-1, 1}) {
+                box(INN+"boards2.png", side*1.98, 2.735, 0, .35, .31, 4.25);
+                box(INN+"boards2.png", 0, 2.735, side*1.955, 3.61, .31, .34);
+            }
+            box("minecraft:textures/block/brown_concrete.png", 0, 2.601, 0, 3.62, .022, 3.58);
+            if (fill > 0) {
+                double spread = Math.min(1, Math.sqrt(15*fill));
+                box(TEA, 0, 2.614 + .18*fill, 0, 3.62*spread, .02, 3.58*spread);
+            }
+            stack.popPose();
+        }
         void moor(Household.Pose p) {
             var r=p.at("@line_r");
             var l=p.at("@line_l");
@@ -115,11 +130,16 @@ final class HarbourGoods {
             stack.translate(c.x,c.y,c.z);
             stack.mulPose(Axis.YP.rotationDegrees(p.at("@cup_yaw").y));
             var type=RenderType.entityCutoutNoCull(ResourceLocation.parse(library.get("texture").getAsString()));
-            for (var box:stein.getAsJsonArray("boxes"))
-                HarbourView.box(stack,buffers.getBuffer(type),box.getAsJsonObject(),library.getAsJsonArray("atlas"),light);
+            for (var box : stein.getAsJsonArray("boxes")) {
+                var part = box.getAsJsonObject();
+                // Only the two tavern foam pieces are above the upper hoop.
+                if (part.getAsJsonArray("center").get(1).getAsFloat() > 2) continue;
+                HarbourView.box(stack,buffers.getBuffer(type),part,library.getAsJsonArray("atlas"),light);
+            }
             buffers.endBatch(type);
-            stack.popPose();
             var flow=p.at("@flow");
+            scene.teaSurface(flow.z);
+            stack.popPose();
             if (flow.x>flow.y) {
                 var a=p.at("@spout");
                 var b=p.at("@tea");

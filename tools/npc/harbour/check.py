@@ -2,7 +2,7 @@
 from collections import defaultdict
 from math import ceil
 import numpy as np
-from rigging import HZ, PREFIX, Pose, bindings, catalog, house, mix, models, norm, read, sample, yaw
+from rigging import HZ, PREFIX, Pose, bindings, catalog, ease, house, mix, models, norm, read, sample, yaw
 from load import line_length
 from patrol import STEPS, plants
 from trade import STALL, TEA
@@ -41,6 +41,37 @@ def samples(name):
 def paired(p, location, layout):
     x, angle = layout[p.role]
     return np.array([x,0,0])+p.scale*yaw(angle)@location
+
+
+def check_exchange(giver, receiver, prop, layout, frames, lead, lag):
+    """Check the staggered takes in HarbourShift, including the first frame after release."""
+    contact = clips[giver]['contacts']
+    on, off = [event['time'] for event in contact[-2:]]
+    assert [event['time'] for event in clips[receiver]['contacts']
+            if on <= event['time'] <= off] == [on, off]
+    previous = None
+    for frame in range(frames):
+        t = frame / 96
+        u = t + lead * (1 - ease(t, 0, on)) - lag * ease(t, off, off + .82)
+        a, b = decode(giver, t), decode(receiver, u)
+        anchor = a.props[prop] if t <= off else decode(giver, u).props[prop]
+        if prop == '@cup':
+            rotation = yaw(a.props['@cup_yaw'][1])
+            if t <= off:
+                check('host in take', a.joint('grip_l')[0] - anchor + rotation @ [.29, 0, 0], .02)
+            center = paired(a, anchor + rotation @ [3.89, 0, -.45], layout)
+            if u >= on:
+                palm = paired(b, b.joint('grip_r')[0], layout)
+                check('guest in take', palm - center - [.58, -4.27, 1.90], .02)
+        else:
+            center = paired(a, anchor, layout)
+            if t <= off:
+                check('buyer in take', paired(a, a.joint('grip_r')[0], layout) - center - [2.15, -1.11, 2.05], .015)
+            if u >= on:
+                check('seller in take', paired(b, b.joint('grip_l')[0], layout) - center - [-2.15, -1.11, 2.05], .015)
+        if previous is not None:
+            check(prop + ' per frame', center - previous, .2)
+        previous = center
 
 
 def validate():
@@ -88,18 +119,21 @@ def validate():
                   + line_length(l,d['@deck'],1.2) + norm(d['@tail']-d['@deck']))
         check('line length',length-58.5,.01)
 
-    for t in samples('patrol_about'):
-        p = decode('patrol_about',t)
+    # Include the actual camera instants in addition to the uniform test grid.
+    turn_frames = (i / 96 - .9 for i in range(360) if .9 <= i / 96 < 2.7)
+    for t in [*samples('patrol_about'), *turn_frames]:
+        p = decode('patrol_about', t)
         turn = yaw(p.c['heading'][1])
-        for side,(pos,angle) in plants(p,t).items():
-            if any(s==side and start<t<end for s,start,end,*_ in STEPS):
+        for side, (pos, angle) in plants(p, t).items():
+            if any(s == side and start < t < end for s, start, end, *_ in STEPS):
                 continue
-            ankle,r = p.joint('shoe_'+side)
-            sole = p.nodes['shoe_'+side]['boxes'][0]
-            for sign in (-1,1):
-                corner = sole['center']+np.array(sole['size'])*[sign*.5,-.5,-.5]
-                delta = p.c['travel']+turn@(ankle+r@corner)-pos-yaw(angle)@corner
-                check('planted toe (blocks)',delta/16,.001)
+            ankle, r = p.joint('shoe_' + side)
+            sole = p.nodes['shoe_' + side]['boxes'][0]
+            for x in (-.5, .5):
+                for z in (-.5, .5):
+                    corner = sole['center'] + np.array(sole['size']) * [x, -.5, z]
+                    delta = p.c['travel'] + turn @ (ankle + r @ corner) - pos - yaw(angle) @ corner
+                    check('planted boot (blocks)', delta / 16, .001)
     for t in (0,1.8):
         p = decode('patrol_about',t)
         assert p.c['heading'][1]==100*t
@@ -118,6 +152,7 @@ def validate():
             hand = paired(seller,seller.joint('grip_l')[0],STALL)
             check('seller pinch',hand-coin-[-2.15,-1.11,2.05],.015)
 
+    last_fill = 0.
     for t in samples('pour_tea'):
         host = decode('pour_tea',t)
         d = host.props
@@ -126,7 +161,12 @@ def validate():
               handle+r@[-5.65,-2.99,0]-d['@spout'],.005 if d['@flow'][0]>d['@flow'][1] else .04)
         turn = yaw(d['@cup_yaw'][1])
         center = d['@cup']+turn@[3.89,0,-.45]
-        check('rim',center+[0,2.89,0]-d['@tea'],.01)
+        fill = d['@flow'][2]
+        assert last_fill <= fill <= 1
+        if t < 1.45 or t >= 2.775:
+            assert fill == (1 if t >= 2.775 else 0)
+        last_fill = fill
+        check('tea surface', center + [0, 2.624 + .18*fill, 0] - d['@tea'], .01)
         if d['@flow'][0]>d['@flow'][1]:
             assert d['@spout'][1]>d['@tea'][1]
         if t<=4.51:
@@ -135,6 +175,8 @@ def validate():
             guest = decode('take_tea',t)
             hand = paired(guest,guest.joint('grip_r')[0],TEA)
             check('cup support',hand-paired(host,center,TEA)-[.58,-4.27,1.90],.02)
+    check_exchange('tender_coin', 'weigh_salt', '@copper', STALL, 504, .19, .13)
+    check_exchange('pour_tea', 'take_tea', '@cup', TEA, 552, .12, .10)
     print('D-R04: max deviations in local units unless stated')
     for k,v in maxima.items():
         print(f'{k:24} {v:.7f}')

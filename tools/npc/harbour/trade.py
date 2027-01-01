@@ -106,9 +106,12 @@ def pour(t):
     hand=anchor-orientation@[.29,0,0] if t<=4.51 else mix(offered,[6.6,13.2,-3.82],withdrawal)
     p.arm('l',hand,orientation,pole=mix([.36,-1,.54],[.54,-1,-.46],aim))
     nose=handle+vessel@[-5.65,-2.99,0]
+    # The leading edge reaches the cup at 1.46, the last drop at 2.77.
+    # A thin layer spreads from the point of impact, then rises under the lip.
+    fill=ease(t,1.46,2.77)
     p.props.update({'@cup':anchor,'@cup_yaw':[0,turn-TEA['tea_host'][1],0],
-                    '@spout':nose,'@tea':c+[0,2.89,0],
-                    '@flow':[ease(t,1.26,1.46),ease(t,2.59,2.77),0]})
+                    '@spout':nose,'@tea':c+[0,2.624+.18*fill,0],
+                    '@flow':[ease(t,1.26,1.46),ease(t,2.59,2.77),fill]})
     return p
 
 

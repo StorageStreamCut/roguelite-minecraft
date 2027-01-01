@@ -197,7 +197,7 @@ pour_tea,1.26,stream_on,tea_host,sole_r,-2.34,0.0,-0.72
 pour_tea,1.26,stream_on,tea_host,sole_l,2.34,0.0,-0.72
 pour_tea,1.26,stream_on,tea_host,@cup,2.78961,15.72723,-6.99414
 pour_tea,1.26,stream_on,tea_host,@spout,-1.37715,20.42546,-8.9912
-pour_tea,1.26,stream_on,tea_host,@tea,-0.73529,18.61723,-8.69991
+pour_tea,1.26,stream_on,tea_host,@tea,-0.73529,18.35123,-8.69991
 pour_tea,2.59,stream_off,tea_host,grip_r,-5.16504,25.61873,-8.92
 pour_tea,2.59,stream_off,tea_host,grip_l,3.0947,15.72964,-6.81606
 pour_tea,2.59,stream_off,tea_host,back,0.07092,19.31259,2.58009
@@ -206,7 +206,7 @@ pour_tea,2.59,stream_off,tea_host,sole_r,-2.34,0.0,-0.72
 pour_tea,2.59,stream_off,tea_host,sole_l,2.34,0.0,-0.72
 pour_tea,2.59,stream_off,tea_host,@cup,2.85028,15.72964,-6.97214
 pour_tea,2.59,stream_off,tea_host,@spout,-1.53989,20.35367,-8.92
-pour_tea,2.59,stream_off,tea_host,@tea,-0.67042,18.61964,-8.68656
+pour_tea,2.59,stream_off,tea_host,@tea,-0.67042,18.52438,-8.68656
 pour_tea,2.77,last_drop,tea_host,grip_r,-6.31151,25.23096,-8.92
 pour_tea,2.77,last_drop,tea_host,grip_l,5.22379,15.81533,-6.02028
 pour_tea,2.77,last_drop,tea_host,back,0.07092,19.31259,2.58009
@@ -215,7 +215,7 @@ pour_tea,2.77,last_drop,tea_host,sole_r,-2.34,0.0,-0.72
 pour_tea,2.77,last_drop,tea_host,sole_l,2.34,0.0,-0.72
 pour_tea,2.77,last_drop,tea_host,@cup,4.99391,15.81533,-6.19707
 pour_tea,2.77,last_drop,tea_host,@spout,-1.58008,20.93256,-8.92
-pour_tea,2.77,last_drop,tea_host,@tea,1.63596,18.70533,-8.21171
+pour_tea,2.77,last_drop,tea_host,@tea,1.63596,18.61933,-8.21171
 pour_tea,4.17,cup_offer,tea_host,grip_r,-8.35765,16.5953,-5.74353
 pour_tea,4.17,cup_offer,tea_host,grip_l,8.58494,21.80962,-4.40718
 pour_tea,4.17,cup_offer,tea_host,back,-0.39513,18.99458,3.30293
@@ -224,7 +224,7 @@ pour_tea,4.17,cup_offer,tea_host,sole_r,-2.34,0.0,-0.72
 pour_tea,4.17,cup_offer,tea_host,sole_l,2.34,0.0,-0.72
 pour_tea,4.17,cup_offer,tea_host,@cup,8.70289,21.80962,-4.67211
 pour_tea,4.17,cup_offer,tea_host,@spout,-2.63628,13.74424,-5.74353
-pour_tea,4.17,cup_offer,tea_host,@tea,9.874,24.69962,-8.40884
+pour_tea,4.17,cup_offer,tea_host,@tea,9.874,24.61362,-8.40884
 pour_tea,4.51,cup_release,tea_host,grip_r,-8.38618,16.42317,-5.69636
 pour_tea,4.51,cup_release,tea_host,grip_l,8.58494,21.80962,-4.40718
 pour_tea,4.51,cup_release,tea_host,back,-0.47505,19.12211,3.01632
@@ -233,7 +233,7 @@ pour_tea,4.51,cup_release,tea_host,sole_r,-2.34,0.0,-0.72
 pour_tea,4.51,cup_release,tea_host,sole_l,2.34,0.0,-0.72
 pour_tea,4.51,cup_release,tea_host,@cup,8.70289,21.80962,-4.67211
 pour_tea,4.51,cup_release,tea_host,@spout,-2.63924,13.62401,-5.69636
-pour_tea,4.51,cup_release,tea_host,@tea,9.874,24.69962,-8.40884
+pour_tea,4.51,cup_release,tea_host,@tea,9.874,24.61362,-8.40884
 take_tea,4.17,palm_on,patrol,grip_r,-8.42502,16.58,-7.14308
 take_tea,4.17,palm_on,patrol,grip_l,7.55094,11.38911,0.32844
 take_tea,4.17,palm_on,patrol,back,-0.61222,18.83195,2.50182

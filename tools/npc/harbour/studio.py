@@ -134,7 +134,13 @@ def prop(actor, name, offset=ZERO, size=None):
         for v in mesh.vertices:
             v.co = rig.C @ Vector([a*b/16 for a,b in zip(v.co,size)])
     else:
-        mesh = rig.mesh('stein',library['modules']['grip_l/stein']['stein'],library['atlas'])
+        stein = library['modules']['grip_l/stein']['stein']
+        boxes = [b for b in stein['boxes'] if b['center'][1] <= 2]
+        wood = boxes[-1]
+        for side in (-1, 1):
+            boxes.append(dict(wood, center=[3.89 + side*1.98, 2.735, -.45], size=[.35, .31, 4.25]))
+            boxes.append(dict(wood, center=[3.89, 2.735, -.45 + side*1.955], size=[3.61, .31, .34]))
+        mesh = rig.mesh('stein', dict(stein, boxes=boxes), library['atlas'])
         mesh.materials.append(material(library['texture']))
     marker = guide(obj,name,mesh)
     curves(marker,'location',[local(r[name])+local(offset) for r in take],name)
@@ -142,6 +148,17 @@ def prop(actor, name, offset=ZERO, size=None):
         marker.display_type = 'WIRE'
     else:
         curves(marker,'rotation_euler',[(0,0,-radians(r['@cup_yaw'][1])) for r in take],name)
+        # Match the spread and level in HarbourGoods, in cup space.
+        surface = dict(wood, center=[0,0,0], size=[3.62,.02,3.58])
+        sheet = rig.mesh('Infusion', {'boxes':[surface]}, library['atlas'])
+        mat = bpy.data.materials.new('Amber')
+        mat.diffuse_color = (.76,.21,.03,1)
+        sheet.materials.append(mat)
+        tea = guide(marker, 'Infusion', sheet)
+        levels = [r['@flow'][2] for r in take]
+        curves(tea,'location',[local([3.89,2.614 + .18*f,-.45]) for f in levels],name)
+        spread = [min(1,(15*f)**.5) for f in levels]
+        curves(tea,'scale',[(w,w,1) for w in spread],name)
 
 
 def line(actor, name, paths, radius):
