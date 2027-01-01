@@ -1,0 +1,79 @@
+Run1 / QA-B01 + QA-B01-test-only.zip
+[03:47:23] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/lastcitadel, mod/neoforge, file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip
+[03:47:30] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.21.1
+[03:47:31] [Server thread/INFO] [de.la.LastCitadel/]: Last Citadel protocol 1 gameplay dev.lastcitadel.gameplay.KingdomGameplay shortRun=false
+QAB01 ACTION ENTER
+QAB01 ACTION SELECT_CLASS
+QAB01 ACTION READY
+QAB01 ACTION START
+[03:47:45] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=a312f8ee-6dfb-4e4a-95ca-64396d5f457e node=0 kind=BATTLE seed=1820669185832680755 slot=1 rooms=4 entry=NODE
+QAB01 LIVE a312f8ee-6dfb-4e4a-95ca-64396d5f457e ACTIVE_NODE node=0 knell_customs@1 sett+stone+tumbril+shafts OK lastcitadel:clearance
+QAB01 PHOTO live-spawn lastcitadel:arena (1031.5, 88.0, 27.5) yaw=-119.35775 pitch=0.0 fov=70 HUD=true
+QAB01 PHOTO live-street lastcitadel:arena (1031.5, 88.0, 27.5) yaw=270.0 pitch=-12.0 fov=70 HUD=true
+QAB01 PHOTO END Run
+[03:48:04] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 1m 6s
+
+Survey1 / QA-B01 + QA-B01-test-only.zip
+[03:48:25] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/lastcitadel, mod/neoforge, file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip
+[03:48:32] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.21.1
+[03:48:33] [Server thread/INFO] [de.la.LastCitadel/]: Last Citadel protocol 1 gameplay dev.lastcitadel.gameplay.KingdomGameplay shortRun=false
+QAB01 SURVEY BATTLE seed=15 rooms=7
+QAB01 ROOM customs@1 Point[x=1024, y=80, z=0]
+QAB01 ROOM glass@1 Point[x=1079, y=80, z=0]
+QAB01 ROOM spillway@1 Point[x=1079, y=76, z=-55]
+QAB01 ROOM scales@1 Point[x=1079, y=76, z=-110]
+QAB01 ROOM glass@2 Point[x=1024, y=76, z=-110]
+QAB01 ROOM dyers@2 Point[x=1024, y=76, z=-165]
+QAB01 ROOM belfry@2 Point[x=1079, y=76, z=-165]
+QAB01 SURVEY CHEST_BRONZE seed=11 rooms=1
+QAB01 ROOM mint@0 Point[x=2048, y=80, z=0]
+QAB01 SURVEY CHEST_SILVER seed=11 rooms=1
+QAB01 ROOM assay@0 Point[x=3072, y=80, z=0]
+QAB01 SURVEY CHEST_GOLD seed=11 rooms=1
+QAB01 ROOM regalia@0 Point[x=4096, y=80, z=0]
+QAB01 SURVEY MERCHANT seed=11 rooms=1
+QAB01 ROOM keel@0 Point[x=5120, y=80, z=0]
+QAB01 SURVEY ready 40
+QAB01 PHOTO customs-square lastcitadel:arena (1041.5, 88.0, 29.5) yaw=263.0 pitch=-18.0 fov=74 HUD=false
+QAB01 PHOTO customs-north lastcitadel:arena (1071.5, 88.0, 27.5) yaw=270.0 pitch=-6.0 fov=70 HUD=false
+QAB01 PHOTO glass lastcitadel:arena (1106.5, 88.0, 12.5) yaw=0.0 pitch=-19.0 fov=70 HUD=false
+QAB01 PHOTO glass-west lastcitadel:arena (1106.5, 88.0, 7.5) yaw=180.0 pitch=-6.0 fov=70 HUD=false
+QAB01 PHOTO glass-south lastcitadel:arena (1086.5, 88.0, 27.5) yaw=90.0 pitch=-6.0 fov=70 HUD=false
+QAB01 PHOTO spillway lastcitadel:arena (1106.5, 84.0, -51.5) yaw=3.0 pitch=-13.0 fov=70 HUD=false
+QAB01 PHOTO spillway-rise lastcitadel:arena (1106.5, 88.0, -15.5) yaw=180.0 pitch=7.0 fov=70 HUD=false
+QAB01 PHOTO spillway-west lastcitadel:arena (1106.5, 84.0, -47.5) yaw=180.0 pitch=-6.0 fov=70 HUD=false
+QAB01 PHOTO spillway-east lastcitadel:arena (1106.5, 88.0, -7.5) yaw=0.0 pitch=-6.0 fov=70 HUD=false
+QAB01 PHOTO scales lastcitadel:arena (1091.5, 84.0, -83.5) yaw=272.0 pitch=-14.0 fov=70 HUD=false
+QAB01 PHOTO scales-south lastcitadel:arena (1086.5, 84.0, -82.5) yaw=90.0 pitch=-6.0 fov=70 HUD=false
+QAB01 PHOTO scales-east lastcitadel:arena (1106.5, 84.0, -62.5) yaw=0.0 pitch=-6.0 fov=70 HUD=false
+QAB01 PHOTO dyers lastcitadel:arena (1051.5, 84.0, -121.5) yaw=182.0 pitch=-15.0 fov=69 HUD=false
+QAB01 PHOTO dyers-north lastcitadel:arena (1051.5, 84.0, -117.5) yaw=360.0 pitch=-6.0 fov=70 HUD=false
+QAB01 PHOTO dyers-west lastcitadel:arena (1071.5, 84.0, -137.5) yaw=270.0 pitch=-6.0 fov=70 HUD=false
+QAB01 PHOTO belfry lastcitadel:arena (1086.5, 84.0, -137.5) yaw=270.0 pitch=-21.0 fov=71 HUD=false
+QAB01 PHOTO belfry-rift lastcitadel:arena (1094.5, 88.0, -136.5) yaw=270.0 pitch=21.0 fov=74 HUD=false
+QAB01 PHOTO belfry-east lastcitadel:arena (1086.5, 84.0, -137.5) yaw=90.0 pitch=-6.0 fov=70 HUD=false
+QAB01 PHOTO mint-gate lastcitadel:arena (2075.5, 88.0, 47.5) yaw=180.0 pitch=-7.0 fov=74 HUD=false
+QAB01 PHOTO mint lastcitadel:arena (2075.5, 88.0, 38.5) yaw=180.0 pitch=-17.0 fov=76 HUD=false
+QAB01 PHOTO assay-gate lastcitadel:arena (3099.5, 88.0, 47.5) yaw=180.0 pitch=-7.0 fov=74 HUD=false
+QAB01 PHOTO assay lastcitadel:arena (3099.5, 88.0, 38.5) yaw=180.0 pitch=-17.0 fov=76 HUD=false
+QAB01 PHOTO regalia-gate lastcitadel:arena (4123.5, 88.0, 47.5) yaw=180.0 pitch=-7.0 fov=74 HUD=false
+QAB01 PHOTO regalia lastcitadel:arena (4123.5, 88.0, 38.5) yaw=180.0 pitch=-17.0 fov=76 HUD=false
+QAB01 PHOTO keel-gate lastcitadel:arena (5147.5, 88.0, 47.5) yaw=180.0 pitch=-7.0 fov=74 HUD=false
+QAB01 PHOTO keel lastcitadel:arena (5147.5, 88.0, 38.5) yaw=180.0 pitch=-17.0 fov=76 HUD=false
+QAB01 PHOTO END Survey
+[03:50:41] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 2m 36s
+
+Tidewatch3 / coop.1 + Tidewatch.zip
+[03:46:19] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/lastcitadel, mod/neoforge, file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip
+[03:46:26] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/lastcitadel, mod/neoforge, file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip, server/00000000/640a6a92-b6cb-48a0-b391-831586500359
+[03:46:28] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.21.1
+[03:46:29] [Server thread/INFO] [de.la.LastCitadel/]: Last Citadel protocol 1 gameplay dev.lastcitadel.gameplay.KingdomGameplay shortRun=false
+QAB01 PHOTO arrival minecraft:overworld (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 HUD=false
+QAB01 PHOTO portal minecraft:overworld (0.5, 88.0, -97.3) yaw=180.0 pitch=-19.0 fov=76 HUD=false
+QAB01 PHOTO harbour minecraft:overworld (-91.0, 124.0, 30.0) yaw=-126.0 pitch=16.0 fov=55 HUD=false
+QAB01 PHOTO END Tidewatch
+[03:46:49] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/lastcitadel, mod/neoforge, file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip
+[03:46:57] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 1m 1s

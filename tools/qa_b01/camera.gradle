@@ -1,0 +1,35 @@
+// Run only with an isolated, source-free copy of the project's Gradle files.
+gradle.beforeProject { project ->
+    if (project.parent != null) return
+    project.afterEvaluate {
+        def jarFile = project.file(project.property('mapJar'))
+        def camera = project.file(project.property('cameraDir'))
+        def mode = project.property('probe')
+        def client = project.file(project.property('clientDir')).canonicalFile
+        assert jarFile.isFile() && camera.isDirectory()
+        assert mode in ['Tidewatch', 'Run', 'Survey']
+        assert !project.file('src').exists()
+        assert client.parentFile == project.projectDir.canonicalFile && client.name.startsWith("view-" + mode)
+        assert new File(client, "saves/" + mode + "/level.dat").isFile()
+        assert !new File(client, 'logs').exists()
+        if (!project.hasProperty('clientSize')) {
+            project.neoForge.runs.client.programArguments.addAll '--width', '1280', '--height', '720'
+        }
+        project.sourceSets.main.resources.setSrcDirs([])
+        project.sourceSets.dev.java.setSrcDirs([camera])
+        project.tasks.named('compileJava').configure { enabled = false }
+        def unpack = project.tasks.register('unpackQAClasses', Sync) {
+            from(project.zipTree(jarFile)) { include '**/*.class' }
+            into project.layout.buildDirectory.dir('classes/java/main')
+        }
+        project.tasks.named('classes').configure { dependsOn unpack }
+        project.tasks.named('compileDevJava').configure { dependsOn unpack }
+        project.tasks.named('processResources').configure {
+            from(project.zipTree(jarFile)) { exclude '**/*.class', 'META-INF/MANIFEST.MF' }
+        }
+        project.tasks.named('runClient').configure {
+            maxHeapSize = '3200m'
+            jvmArgs '-XX:ActiveProcessorCount=4'
+        }
+    }
+}

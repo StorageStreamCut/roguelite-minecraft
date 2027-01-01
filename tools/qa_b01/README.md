@@ -39,3 +39,48 @@ $jar = 'D:\LastCitadel-B\build\QA-B01\Run\mods\lastcitadel-0.1.0.jar'
 `MapTiming` измеряет тайм-аут в серверных тиках. GameTestServer выполняет тики ускоренно во время асинхронной загрузки чанков. Для замера нужен уже настроенный тестовый dedicated с EULA, в `run-server/server.properties` задайте `server-ip=127.0.0.1`, `server-port=0`, `white-list=true` и `level-name=QA_B01_Timing`. Применяется только к пустому локальному миру. Установите `Run/datapacks/QA-B01-test-only.zip` в `run-server/QA_B01_Timing/datapacks/` до запуска. Вместо последнего аргумента команды укажите `-PmapRealtime=true runServer`. Проверка последовательно размещает узлы с seed 2 и 10 в `lastcitadel:arena`, проверяет предел `rules.prepareTimeout()`, после освобождения обоих участков штатно завершает тестовый сервер.
 
 [Результаты и передача A](../../docs/handoff/qa-b01/README.md)
+
+## Восстановление из Git без coop.1
+
+Для боевого набора достаточно Python 3.10+ без пакетов. [from_git.py](from_git.py) сверяет все 996 записей. Результат с `--out` — часть каталога ресурсов. В комплекте 19 NBT, 976 файлов assets и [каталог на 20 записей](../../docs/handoff/qa-b01/rooms.json). Не используйте вместо него старый каталог из `src/main`.
+
+```powershell
+python tools\qa_b01\from_git.py --out build\QA-B01-map-input
+python tools\qa_b01\from_git.py --jar build\QA-B01\Run\mods\lastcitadel-0.1.0.jar
+```
+
+[world_from_git.py](world_from_git.py) использует Python 3.12, nbtlib 2.0.4 и NumPy. Исходные регионы и материалы берутся из Git. [Порядок и даты записей BR01](../../docs/handoff/qa-b01/br01-pack.json) нужны для точного SHA-256 встроенного пака после checkout. Без `--out` выполняется только сверка с [delivery.sha256](../../docs/handoff/qa-b01/delivery.sha256). Для записи используйте новый путь. Существующее сохранение скрипт не заменит.
+
+```powershell
+python tools\qa_b01\world_from_git.py --out build\QA-B01-input\Tidewatch
+python tools\qa_b01\world_from_git.py --dimension --out build\QA-B01-input\Tidewatch-A
+```
+
+Первая команда даёт папку для `saves`. Вторая даёт альтернативные файлы для интеграции A. Не совмещать их в одном мире. Для воспроизведения исходного контрольного JAR по-прежнему требуется уже выпущенный базовый JAR coop.1 из поставки A. В репозитории B сохранены все картографические входы и обе описи JAR. Готовые сборочные архивы остаются локально.
+
+## Съёмка в Minecraft
+
+[Галерея](../../docs/handoff/qa-b01/screenshots.md) · [Фактические команды клиента, координаты и seed](../../docs/handoff/qa-b01/client.txt)
+
+Для повторной съёмки нужны исходный `client` coop.1 и файлы готовой поставки в `build\QA-B01`. Из корня B с Java 21 и настроенным выше Python выберите **один** режим и свободный номер. На компьютере B номера Run 1, Survey 1 и Tidewatch 1–3 уже использованы.
+
+```powershell
+$mode = 'Run'    # Run, Survey или Tidewatch
+$index = 4
+$client = 'D:\LastCitadel-Coop-Ready-0.1.0-coop.1\client'
+$qa = (Resolve-Path tools\qa_b01).Path
+python "$qa\prepare_camera.py" $mode $index $client
+if ($LASTEXITCODE -ne 0) { throw 'Проверьте входные файлы и номер сеанса' }
+$jar = (Resolve-Path build\QA-B01\Run\mods\lastcitadel-0.1.0.jar).Path
+if ($mode -eq 'Tidewatch') { $jar = "$client\mods\lastcitadel-0.1.0.jar" }
+Push-Location build\QA-B01-view
+try {
+    .\gradlew.bat --offline --no-configuration-cache --max-workers=2 -I "$qa\camera.gradle" "-PcameraDir=$qa\camera" "-PmapJar=$jar" "-Pprobe=$mode" "-PclientDir=view-$mode$index" -Pplayer=MapReviewB -Pfixture=false -PshortRun=false runClient
+} finally { Pop-Location }
+```
+
+- **Run** отправляет обычные запросы через ClientBridge, перемещает игрока к порталу в лобби и ждёт активного узла. Проверяет четыре блока на клиенте в слоте 1 и снимает HUD. Seed выдаёт игровой сервер. Весь бой не разыгрывается.
+- **Survey** снимает детерминированную расстановку в чистом `lastcitadel:arena` через Plans и RoomLease. Применяется seed 15 для улиц и 11 для каждого двора. После съёмки камера дожидается освобождения пяти аренд. Здесь нет прохождения боевых целей.
+- **Tidewatch** открывает распакованную копию самостоятельного мира с исходным модом coop.1 и встроенным паком. При первом открытии экспериментального сохранения Minecraft создаёт резервную копию в тестовой папке.
+
+Съёмка 02.01 использовала пустой Gradle-проект с настройками объединённой сборки и размером окна 1280 × 720. Для воспроизведения `prepare_camera.py` копирует только Gradle-файлы B и wrapper в пустую папку при её отсутствии. Настройки размера для B задаёт `camera.gradle`. Файлы `main` поступают из выбранного JAR, за исключением упаковочного MANIFEST.MF. Код камеры компилируется отдельно в `dev`. Папка сеанса — `build/QA-B01-view/view-<режим><номер>`. Проверьте строки `QAB01 PHOTO` и отсутствие ошибок, одного кода завершения Gradle недостаточно. В Git оставляйте только отобранные WebP и контрольные суммы. Сырые PNG остаются под `build/`.
