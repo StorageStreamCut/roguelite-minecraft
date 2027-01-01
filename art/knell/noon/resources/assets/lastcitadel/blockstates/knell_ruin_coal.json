@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/ruin_coal0"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_coal1"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_coal2"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_coal3"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_coal4"
+      }
+    ]
+  }
+}

@@ -1,0 +1,74 @@
+# Dry spillway. Relative to the bridge at (0,84,-28), not the bed five below.
+# Upstream pier. Torn-out facing exposes courses of iron, loose voussoirs and roots.
+air -6 -1 -5;-5 0 -5;-5 1 -5;-4 1 -5
+k:ruin_pox -7 -1..0 -5;-6 0 -5;-4 2 -5;-3 2 -5
+k:ruin_soot -6 1 -5
+k:ruin_scar -5 2 -5
+k:ruin_scar -7 -2 -5;-6 0 -4;-6 1 -4;-5 2 -4;-4 2 -6
+k:ruin_rust -7 -2 -6;7 -2 -6;0 3 -6
+k:ruin_slick -7 -3 -5;-7 -4 -4;7 -4 -5;7 -3 -4
+k:ruin_roots[n] -7 -1 -6;-6 -1 -5;-6 0 -6;-5 1 -5;-4 1 -6;-3 1 -5
+k:ruin_roots[e] -6 -2 -5;-6 -1 -4;-6 -2 -4;-6 0 -2
+k:ruin_web[e] -6 -3 -5;-6 -2 -3
+k:ruin_web[n] -5 0 -5;-5 -1 -5;-3 0 -5
+k:ruin_rust_chain[n] -4 -1..0 -6
+k:ruin_web[n] -4 -2 -6
+k:ruin_rubble[e] -6 -5 -5;-6 -5 -6;-5 -5 -6;-6 -5 -4;-5 -5 -7
+k:ruin_spall[n] -4 -5 -6;-5 -5 -8;-6 -5 -9;-4 -5 -7;-4 -5 -5
+k:ruin_sticks[w] -5 -5 -5;-4 -5 -8
+k:ruin_thorns[n] -6 -5 -7;-6 -5 -3
+k:ruin_brand[e] -6 -5 -8
+# A charred prop below the front springing. A bent tie ends above head height.
+k:ruin_coal 6 -5..-2 -5
+dark_oak_log[axis=z] 6 -2 -6..-3
+k:ruin_rafter[s] 5 -1 -5;4 0 -5;3 1 -5
+k:ruin_spar[s] 5 -2 -6
+k:ruin_rust 6 -4 -5;6 -2 -5
+k:ruin_roots[w] 6 0 -4;6 -1 -4;6 -1 -3
+k:ruin_roots[n] 5 0 -6;6 -1 -6;4 1 -6
+k:ruin_web[n] 4 0 -6;5 -1 -6
+k:ruin_scar 6 0 -5;5 1 -5;4 2 -5;3 2 -5;4 2 -4;6 1 -4;7 -1 -4
+k:ruin_rust_chain[n] 2 -1..1 -5
+k:ruin_red[n] 2 -2 -5
+k:ruin_slick 7 -5 -5;7 -4 -4;7 -3 -3;7 -3 -2
+k:ruin_rubble[w] 6 -5 -6;5 -5 -6;6 -5 -4;5 -5 -4;6 -5 -2
+k:ruin_spall[e] 4 -5 -7;5 -5 -7;4 -5 -6;4 -5 -5;5 -5 -3;4 -5 -2;5 -5 0
+k:ruin_thorns[e] 5 -5 -5;6 -5 -7;6 -5 -1
+# Two beams are black with rot. One lamp survived. Leave the gibbet and votive intact.
+k:ruin_rust_chain[n] -4 -1..0 -3
+k:ruin_red[n] -4 -2 -3
+k:ruin_scar -7 -2 -1;-7 -1 -1;7 -2 -1;-7 -2 0;7 -2 0
+k:ruin_slick -7 -4 -3;-7 -4 -2;-7 -4 1;-7 -3 1;-7 -4 3;7 -4 0;7 -4 1
+k:ruin_roots[e] -6 0 -1;-6 -1 -1;-6 0 0;-6 -1 1
+k:ruin_web[e] -6 -2 1
+k:ruin_web[w] 6 0 1;6 -1 1;6 -1 2
+k:ruin_roots[n] -5 0 0;4 0 0;3 1 0;4 0 5
+k:ruin_rust_chain[n] -3 0..1 0;-3 -1 0;1 1 3
+k:ruin_roots[s] -6 0 4;-6 -1 4;5 0 5
+k:ruin_brand[w] 5 -5 1
+k:ruin_pox 7 -3 4;7 -2 4;7 -2 5;6 0 5;7 -2 6;-7 -2 6
+k:ruin_blight -7 -2 3;-7 0 3
+# A thin tongue of water follows the old culvert, gathering in one hollow.
+# Keep the grate visible on the right, with a working line on both sides.
+k:ruin_slick 1 -6 -20..-14;0 -6 -15..-10;-1 -6 -13..-8;-2 -6 -10..-4;-1 -6 -6..-4;0 -6 -5..-2;1 -6 -3..2;2 -6 -2..2;0 -6 1..5;-1 -6 4..9;-2 -6 6..10;-3 -6 8..11;-4 -6 10..12
+k:ruin_silt 0 -6 -13;-2 -6 -9;-1 -6 -5;1 -6 -4;3 -6 2;-2 -6 7;-3 -6 9;-2 -6 9;-4 -6 -5;4 -6 -5
+k:ruin_rot -4 -6 -11;-4 -6 -9..-7;3 -6 -3..-2;4 -6 -1;4 -6 0;3 -6 1;3 -6 3;-4 -6 5..7
+k:ruin_pox -4 -6 -8;-3 -6 -7;-2 -6 -7;-2 -6 -6;-1 -6 -7;0 -6 -8;1 -6 -8;2 -6 -9;3 -6 -10;4 -6 -10;4 -6 -11
+k:ruin_blight -3 -6 -7;0 -6 -8
+k:ruin_rust -3 -6 -18..-17;-3 -6 -13;-3 -6 -8;3 -6 0;-3 -6 6;3 -6 6..7
+k:ruin_drain -3 -6 -12..-9;-3 -6 -6..-1;3 -6 -8..-5
+# Beyond the arch only two small lights remain. A thread of hot iron in the jammed gate.
+k:ruin_embers -3 -3 26;-4 -3 26;-4 -4 26;2 -2 25
+k:ruin_blight 0 -4 25;1 -3 25;2 -1 25
+k:ruin_red[n] -5 -1 23;-4 0 23
+k:ruin_roots[n] 4 2 24;5 2 24;5 1 24
+k:ruin_rust 1 1 24
+k:ruin_rust_chain[n] 1 -1..0 24
+k:ruin_web[n] 1 -2 24
+k:ruin_sticks[e] -4 -5 20;1 -5 17
+k:ruin_spall[e] 0 -5 19;-2 -5 19;4 -5 16
+k:ruin_thorns[w] 3 -5 20;-4 -5 17
+# Two worn iron treads at the turn. No changes to the bridge deck or stair profile.
+k:ruin_rust 8 3 11;8 3 17
+k:ruin_scar 8 -1 7;8 -1 6;8 0 6
+k:ruin_blight 8 -2 7

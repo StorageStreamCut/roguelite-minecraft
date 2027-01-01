@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/ruin_silt0"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_silt1"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_silt2"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_silt3"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_silt4"
+      }
+    ]
+  }
+}

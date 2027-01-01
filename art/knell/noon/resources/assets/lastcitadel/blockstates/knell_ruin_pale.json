@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/ruin_pale0"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_pale1"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_pale2"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_pale3"
+      }
+    ]
+  }
+}

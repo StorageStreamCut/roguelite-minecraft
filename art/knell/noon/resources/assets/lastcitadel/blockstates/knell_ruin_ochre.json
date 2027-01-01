@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/ruin_ochre0"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_ochre1"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_ochre2"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_ochre3"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_ochre4"
+      }
+    ]
+  }
+}

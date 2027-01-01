@@ -1,0 +1,99 @@
+# Street of the dyers. Coordinates relative to (55,88,27). The crown and the centre
+# gable are still the high point. The blue loft to the west has torn off its ridge.
+air -12..-8 20..26 15..21;-11..-8 18..19 16..19;-9..-7 17..19 15..18
+air -11..-9 19..24 22..24;-10 21..24 25;-12 20..22 22
+air -10 19..23 14;-9 17..19 14
+air -8..-7 14..16 16;-9 15..16 16;-11..-10 15..16 16
+k:ruin_coal -13 17..20 16;-11 17..19 17;-8 13..15 19;-7 13..17 20
+dark_oak_log[axis=z] -13 20 15..23;-11 17 16..23;-8 16 15..21;-8 20 19..23;-10 16 16..17
+dark_oak_log[axis=x] -13..-10 19 17;-11..-8 17 20;-11..-8 20 23
+k:ruin_spar[n] -9 19 17;-8 17 15
+k:ruin_spar[s] -10 16 15;-12 20 16
+k:ruin_rafter[s] -12 19 16;-11 18 16;-10 17 16;-9 16 16
+k:ruin_rafter[n] -11 17 18;-10 18 18;-9 19 18;-8 20 18
+k:ruin_rafter[s] -10 14 15;-9 13 15;-8 12 15
+k:ruin_slate -12 20 19;-12 20 20;-9 17 21
+k:ruin_embers -12 14 16;-7 14 19
+k:ruin_web[n] -13 19 15;-12 18 17;-8 15 16
+k:ruin_roots[n] -12 16 16;-10 14 16;-9 15 19
+# A split in the upper dormer. Leave the beam above the lintel and the iron finial.
+air 1..3 21..23 16;2..4 22..25 15..17;3..5 20..22 15..17
+air 4 18..20 15..16;2..3 24..25 18;3..4 22..23 18;2 25 19
+air 1 24 16;2..3 19 16
+k:ruin_coal 1 19..22 17;4 16..19 17
+dark_oak_log[axis=x] 0..2 23 16;4..5 18 17
+dark_oak_log[axis=z] 2 23 16..21;4 19 16..20;3 21 18..20
+k:ruin_rafter[n] 1 20 16;2 21 16;3 22 16;4 23 16
+k:ruin_rafter[s] 2 22 17;3 21 17;4 20 17
+k:ruin_spar[n] 3 23 16;5 19 16
+k:ruin_spar[s] 3 20 15
+k:ruin_pox -2 20 16;-3 19 16
+k:ruin_render 0 24 16
+k:ruin_roots[n] 0 22 15;1 21 15;3 19 17;5 17 16
+k:ruin_web[n] 2 22 16;2 20 17
+# A long blue bolt, split on a nail. The crest on the crossbar stays.
+air -10..-9 7..11 12;-9 12..13 12;-11 7..9 12;-10 14 12
+k:ruin_flax -10 16 12;-11 13 12
+k:ruin_blue[n] -11 9 12;-10 11 12;-9 13 12;-10 14 12
+k:ruin_linen[n] -9 12 12
+k:ruin_rust_chain[n] -12 16..17 12;-12 15 12
+k:ruin_web[n] -12 14 12
+# The central madder cloth keeps the light diamond. The torn end snagged on a hook.
+air -2 9..11 12;-1 10..12 12;0 11..13 12;2 11..14 12;1 14 12
+k:ruin_red[n] -2 11 12;-1 12 12;0 13 12;1 10 12;2 14 12
+k:ruin_linen[n] 1 12 12
+k:ruin_ochre -1 18 12;1 15 12
+k:ruin_rust 0 20 11
+k:ruin_rust_chain[n] -3 14..19 12;3 17..19 12
+air 3 14..16 12
+k:ruin_red[n] -3 13 12;3 16 12
+# A short length of unbleached cloth caught on the broken gallows.
+air 8 10..12 12;9 6..9 12;10 8..11 12
+k:ruin_linen[n] 8 12 12;9 9 12;10 11 12
+k:ruin_red[n] 9 8 12
+k:ruin_rust_chain[n] 11 9..13 12
+k:ruin_roots[n] 5 11 15;6 11 15;8 9 16
+k:ruin_web[n] 7 11 16;12 9 15
+# A damaged bay in the gallery, above a dark heap on the raised deck.
+air -10..-7 7 15;-9..-7 6 15;-9..-7 6 16;-8 6 17
+air -9 5..6 14;-8..-7 6 14
+k:ruin_coal -10 7 15;-6 6 15;-9 6 16;-7 4 16
+k:ruin_rafter[s] -9 6 15;-8 5 15;-7 4 15
+k:ruin_spar[n] -9 7 15
+k:ruin_spar[s] -7 6 15
+k:ruin_rust_chain[n] -9 4..5 16
+k:ruin_web[n] -8 3 15;-7 6 16
+k:ruin_rubble[n] -8 1 16;-9 1 17
+k:ruin_sticks[e] -7 1 16;-8 1 17
+k:ruin_red[n] -6 5 14;-4 4 14
+k:ruin_linen[n] 7 4 14
+k:ruin_embers 0 1 15
+k:ruin_brand[n] 0 3 15
+# Rip the short rolls on the tenter, where the corner of the woad has fallen to earth.
+air -15 5 8;-13 4 8;-9 4 8;-7 1 8;-8 2 8;-9 3 8
+k:ruin_linen[n] -15 5 8;-13 4 8
+k:ruin_blue[n] -9 4 8;-8 2 8;-7 1 8
+k:ruin_red[n] -12 3 8;-14 3 8
+k:ruin_rust_chain[n] -11 5..7 8
+k:ruin_brand[n] -6 1 8
+k:ruin_roots[n] -6 6 8;-7 5 7
+k:ruin_web[n] -5 5 8
+# Stains run out of the two vats. Cold woad turns black near the old fracture.
+k:ruin_slick -12..-10 -1 6;-10..-8 -1 5;-11 -1 5;-9..-8 -1 4;-10 -1 3;-8..-7 -1 3;-7..-6 -1 2;-5 -1 1;-5..-4 -1 0;-4..-3 -1 -2
+k:ruin_pox -9 -1 6;-7 -1 4;-6 -1 1;-2 -1 -3;2 -1 -4
+k:ruin_sett -9 -1 2;-5 -1 2;-3 -1 -4
+k:ruin_blight -10 -1 5;-6 -1 -2;-3 -1 -5
+k:ruin_rust 7 -1 8;6 -1 8..9;4..5 -1 9;3 -1 10;2 -1 9;2 -1 8
+k:ruin_silt 7 -1 9;5 -1 8;5 -1 10;4 -1 10;1 -1 10
+k:ruin_pox 8 0 8;6 -1 10;5 -1 11;3 -1 9;2 -1 10
+k:ruin_blight 7 -1 7;5 -1 9
+k:ruin_flax 0 -1 -1
+k:ruin_sticks[n] -8 0 4;-6 0 6;-6 0 10;-8 0 11;-9 0 12
+k:ruin_spall[e] -7 0 5;-5 0 6;-4 0 9;6 0 5;6 0 9;4 0 11;3 0 12;-4 0 13
+k:ruin_rubble[s] -9 0 11;-7 0 11;-6 0 11;-4 0 10;5 0 11;7 0 9
+k:ruin_thorns[n] -7 0 10;-6 0 12;8 0 11
+# Braziers on surviving plinths flank the opening, out of the running line.
+k:ruin_brand[n] 5 3 15
+k:ruin_embers -8 2 26
+k:ruin_linen[n] 9 5 -13
+k:ruin_red[n] 8 4 -13;11 6 -13

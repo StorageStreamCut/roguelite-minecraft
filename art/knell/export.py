@@ -1,4 +1,5 @@
 """Publish clipboard files and a v1 rooms fragment from existing data. Does not launch Minecraft."""
+import argparse
 from collections import Counter
 import hashlib
 import json
@@ -7,19 +8,19 @@ import zipfile
 import nbtlib as n
 
 from desk import DATA, DIR, ROOT, ROUTE, minimum
-from layout import export_layout
+from layout import MATERIALS, export_layout
 from pickup import ENTRY, VERSION
 from streets import (ANCHOR, SIZE, check_joins, check_paths, chunks, doors, minus, plus,
                      point, read_markers, read_save, read_template, schematic)
-from studio import NAME, SKY, WORLD
+from studio import NAME, SKY
 
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def source_files():
-    level = n.load(WORLD/'level.dat')['Data']
+def source_files(world, templates):
+    level = n.load(world/'level.dat')['Data']
     if (level['DataVersion'] != VERSION or level['LevelName'] != NAME or level['GameType'] != 1
             or 'file/'+SKY not in level['DataPacks']['Enabled']
             or tuple(level['Spawn'+k] for k in 'XYZ') != ENTRY):
@@ -27,17 +28,16 @@ def source_files():
     player = level['Player']
     if 'UUID' in player or player.get('Inventory') or player.get('EnderItems'):
         raise ValueError('Clean the player profile with pickup.py before exporting')
-    pack = WORLD/'resources.zip'
+    pack = world/'resources.zip'
     with zipfile.ZipFile(pack) as archive:
         if archive.testzip() or json.loads(archive.read('pack.mcmeta'))['pack']['pack_format'] != 34:
             raise ValueError('Invalid 1.21.1 resource pack')
-    yield WORLD/'level.dat'
-    yield WORLD/'icon.png'
+    yield world/'level.dat'
+    yield world/'icon.png'
     yield pack
-    yield from sorted((WORLD/'region').glob('*.mca'))
-    yield from sorted(p for p in (WORLD/'datapacks'/SKY).rglob('*') if p.is_file())
-    for room in ROUTE:
-        yield DATA/'kingdom'/('knell_'+room['key']+'.nbt')
+    yield from sorted((world/'region').glob('*.mca'))
+    yield from sorted(p for p in (world/'datapacks'/SKY).rglob('*') if p.is_file())
+    yield from templates.values()
 
 
 def placement_changes(before, after):
@@ -60,9 +60,22 @@ def placement_changes(before, after):
     return dict(absent=dict(sorted(missing.items())), changedStates=dict(sorted(connected.items())))
 
 
-def publish():
-    sources = list(source_files())
-    raw_chunks = list(chunks())
+def publish(*, noon=False):
+    # The preview lives entirely outside the default build and the published 1.0 world.
+    out = DIR/'noon' if noon else DIR
+    world = out/'world'/NAME
+    materials = MATERIALS
+    templates = {r['key']: DATA/'kingdom'/('knell_'+r['key']+'.nbt') for r in ROUTE}
+    if noon:
+        materials = MATERIALS | json.loads((out/'layout.json').read_text(encoding='utf-8'))
+        for key in ('scales', 'dyers', 'spillway'):
+            templates[key] = out/'resources/data/lastcitadel/structure/kingdom'/templates[key].name
+    sources = list(source_files(world, templates))
+    if noon:
+        sources.extend([out/'iris.properties', out/'sodium-options.json', out/'capture-options.txt',
+                        out/'modrinth.json', out/'comparison.shots',
+                        out/'shaderpacks/LastCitadel-GreyNoon-0.2.zip'])
+    raw_chunks = list(chunks(world))
     lows = [minimum(r) for r in ROUTE]
     low = tuple(map(min, zip(*lows)))
     high = plus(tuple(map(max, zip(*lows))), SIZE)
@@ -73,11 +86,11 @@ def publish():
     for spec, corner in zip(ROUTE, lows, strict=True):
         key = spec['key']
         name = 'knell_'+key
-        source = DATA/'kingdom'/(name+'.nbt')
+        source = templates[key]
         cells, entities = read_template(source)
         markers, facing = zip(*table[key])
         room = dict(structure='lastcitadel:kingdom/'+name, role=spec['role'], size=point(SIZE),
-                    doors=list(doors(spec)), markers=markers, tags=['kingdom', 'knell'])
+                    doors=list(doors(spec)), markers=list(markers), tags=['kingdom', 'knell'])
         check_paths(room, cells)
         snapshot = {}
         for local, value in cells.items():
@@ -101,21 +114,25 @@ def publish():
     workshop = dict(level=NAME, dataVersion=VERSION, origin=point(low), size=point(size),
                     maxInclusive=point(minus(high, (1, 1, 1))), spawn=point(ENTRY), facing='NORTH',
                     clipboard='schematics/knell.schem', roomAnchor=point(ANCHOR),
-                    resourcePack=(WORLD/'resources.zip').relative_to(DIR).as_posix(),
+                    resourcePack=(world/'resources.zip').relative_to(out).as_posix(),
                     sourceBlocks=len(placed), savedBlocks=len(saved),
                     propsCR03=sum(s.startswith('lastcitadel:ash_') for s in saved.values()),
                     changesAfterPlacement=changes, placements=placements, joins=check_joins(rooms))
     manifest = dict(schema=1, worldId='lastcitadel:cursed_kingdom', rooms=rooms, workshop=workshop)
     output['manifest.json'] = (json.dumps(manifest, indent=2, ensure_ascii=False)+'\n').encode()
     output[workshop['clipboard']] = schematic(NAME, low, size, ENTRY, saved, saved_entities)
-    output.update(export_layout(raw_chunks, low, size))
+    if noon:
+        original = json.loads((DIR/'manifest.json').read_text(encoding='utf-8'))
+        if original['rooms'] != rooms or original['workshop']['joins'] != workshop['joins']:
+            raise ValueError('The preview must preserve all v1 doors, markers, tags and joins')
+    output.update(export_layout(raw_chunks, low, size, world=world, materials=materials))
 
     # All checks run before touching any derived file. The world and six NBTs are read-only inputs.
     sums = {p.relative_to(ROOT).as_posix(): digest(p.read_bytes()) for p in sources}
-    sums.update({(DIR/k).relative_to(ROOT).as_posix(): digest(v) for k, v in output.items()})
+    sums.update({(out/k).relative_to(ROOT).as_posix(): digest(v) for k, v in output.items()})
     output['SHA256SUMS'] = ''.join(f'{v}  {k}\n' for k, v in sorted(sums.items())).encode()
     for name, data in output.items():
-        path = DIR/name
+        path = out/name
         if not path.exists() or path.read_bytes() != data:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
@@ -125,4 +142,6 @@ def publish():
 
 
 if __name__ == '__main__':
-    publish()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--noon', action='store_true', help='Export only the separate Grey Noon edition')
+    publish(noon=parser.parse_args().noon)

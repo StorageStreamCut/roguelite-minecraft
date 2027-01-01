@@ -40,7 +40,7 @@ for side in ('near', 'far'):
 MATERIALS.update({'ash_'+k: v for k, v in RUINS.items()})
 
 
-def substitute(block):
+def substitute(block, materials=MATERIALS):
     namespace, key = block['Name'].split(':')
     if namespace == 'minecraft':
         return block
@@ -57,20 +57,22 @@ def substitute(block):
     elif key == 'cross_chandelier':
         name, props = 'lantern', {'hanging': 'true'}
     else:
-        name = MATERIALS[key]
+        name = materials[key]
+        if key == 'knell_ruin_rafter':
+            props['facing'] = block['Properties']['facing']
     result = n.Compound(Name=n.String('minecraft:'+name))
     if props:
         result['Properties'] = n.Compound({k: n.String(v) for k, v in props.items()})
     return result
 
 
-def remap(section):
+def remap(section, materials=MATERIALS):
     source = section['palette']
     if all(b['Name'].startswith('minecraft:') for b in source):
         return
     unique, by_state, mapping = n.List[n.Compound](), {}, []
     for old in source:
-        new = substitute(old)
+        new = substitute(old, materials)
         key = state(new)
         if key not in by_state:
             by_state[key] = len(unique)
@@ -89,10 +91,10 @@ def remap(section):
     section['palette'] = unique
 
 
-def convert(chunk):
+def convert(chunk, materials=MATERIALS):
     for sec in chunk['sections']:
         if 'block_states' in sec:
-            remap(sec['block_states'])
+            remap(sec['block_states'], materials)
         if 'biomes' in sec:
             sec['biomes'] = n.Compound(palette=n.List[n.String](['minecraft:plains']))
         for key in ('BlockLight', 'SkyLight'):
@@ -108,8 +110,8 @@ def convert(chunk):
     return zlib.compress(data)
 
 
-def export_layout(chunks, low, size):
-    level = n.load(WORLD/'level.dat')
+def export_layout(chunks, low, size, *, world=WORLD, materials=MATERIALS):
+    level = n.load(world/'level.dat')
     level.pop('fml', None)
     data = level['Data']
     data['DataPacks']['Enabled'] = n.List[n.String](['vanilla'])
@@ -123,11 +125,11 @@ def export_layout(chunks, low, size):
     regions = {name: bytearray(8192) for name in REGIONS}
     for chunk in chunks:
         name, index = origin(int(chunk['xPos']), int(chunk['zPos']))
-        append(regions[name], index, convert(chunk))
+        append(regions[name], index, convert(chunk, materials))
     cells, entities = read_save(chunks, low, size)
     clip = schematic(LAYOUT, low, size, ENTRY, cells, entities, vanilla=True)
     files = {f'vanilla/{LAYOUT}/{k}': bytes(v) for k, v in regions.items()}
     files[f'vanilla/{LAYOUT}/level.dat'] = packed(level)
-    files[f'vanilla/{LAYOUT}/icon.png'] = (WORLD/'icon.png').read_bytes()
+    files[f'vanilla/{LAYOUT}/icon.png'] = (world/'icon.png').read_bytes()
     files['vanilla/knell-layout.schem'] = clip
     return files

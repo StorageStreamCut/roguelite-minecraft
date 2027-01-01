@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/ruin_blight0"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_blight1"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_blight2"
+      }
+    ]
+  }
+}

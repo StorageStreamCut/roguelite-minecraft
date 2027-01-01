@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/ruin_shale0"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_shale1"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_shale2"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_shale3"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_shale4"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_shale5"
+      }
+    ]
+  }
+}

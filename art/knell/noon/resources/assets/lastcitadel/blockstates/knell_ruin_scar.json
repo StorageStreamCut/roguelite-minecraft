@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/ruin_scar0"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_scar1"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_scar2"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_scar3"
+      }
+    ]
+  }
+}

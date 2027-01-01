@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/ruin_shutter0"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_shutter1"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_shutter2"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_shutter3"
+      }
+    ]
+  }
+}

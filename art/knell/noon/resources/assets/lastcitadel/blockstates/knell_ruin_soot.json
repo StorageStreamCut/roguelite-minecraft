@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/ruin_soot0"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_soot1"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_soot2"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_soot3"
+      }
+    ]
+  }
+}

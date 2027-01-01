@@ -1,0 +1,24 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/ruin_render0"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_render1"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_render2"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_render3"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_render4"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_render5"
+      }
+    ]
+  }
+}

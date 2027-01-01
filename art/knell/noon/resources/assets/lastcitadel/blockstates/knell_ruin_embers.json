@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/ruin_embers0"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_embers1"
+      }
+    ]
+  }
+}

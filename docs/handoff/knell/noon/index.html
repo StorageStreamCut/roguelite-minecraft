@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Разрушенные улицы · Серый полдень · Last Citadel</title>
+  <link rel="stylesheet" href="compare.css">
+</head>
+<body>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="seal" viewBox="0 0 52 60">
+      <path d="M26 2l4 15 13-5-3 13 10 5-10 5 3 13-13-5-4 15-4-15-13 5 3-13-10-5 10-5-3-13 13 5z"/>
+      <circle cx="26" cy="30" r="18"/><circle cx="26" cy="30" r="13"/>
+      <path d="M18 37V26l3 3 5-11 5 11 3-3v11zm8-12v12m-5-5v5m10-5v5"/>
+    </symbol>
+    <symbol id="large" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+    <symbol id="eclipse" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M13 3a9 9 0 0 0 0 18A7 9 0 0 1 13 3" fill="currentColor"/></symbol>
+    <symbol id="drag" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5m6-10 5 5-5 5"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></symbol>
+    <symbol id="pair" viewBox="0 0 24 24"><path d="M2 5h8v14H2zm12 0h8v14h-8z"/></symbol>
+    <symbol id="wipe" viewBox="0 0 24 24"><path d="M9 5H2v14h7m6 0h7V5h-7M12 2v20"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><svg><use href="#seal"/></svg><span>Last Citadel</span></div>
+    <span class="overline">Проклятое королевство</span><span class="serial">B-R02</span>
+  </header>
+  <main>
+    <section class="title">
+      <div><h1>Разрушенные улицы</h1><p>Серый полдень <i>◆</i> Сравнение трёх ракурсов в Minecraft</p></div>
+      <div class="edition">Java 1.21.1 <i>·</i> NeoForge 21.1.269<br>1920 × 1080 <i>·</i> время 8400</div>
+      <strong id="paper-mode"></strong>
+    </section>
+    <nav aria-label="Настройки сравнения">
+      <div class="buttons" role="group" aria-label="Свет">
+        <button data-light="plain" aria-pressed="true"><svg><use href="#sun"/></svg>Без шейдера</button>
+        <button data-light="shader" aria-pressed="false"><svg><use href="#eclipse"/></svg>Grey Noon 0.2</button>
+      </div>
+      <div class="buttons" role="group" aria-label="Способ сравнения">
+        <button data-mode="pair" aria-pressed="true"><svg><use href="#pair"/></svg>Рядом</button>
+        <button data-mode="wipe" aria-pressed="false"><svg><use href="#wipe"/></svg>Шторка</button>
+      </div>
+    </nav>
+    <noscript>Чтобы переключать кадры, откройте файл в браузере с включённым JavaScript.</noscript>
+    <div id="scenes"></div>
+    <footer>
+      <details>
+        <summary>Условия съёмки и версии</summary>
+        <p>Один мир и те же камеры. Время остановлено на 8400, погода ясная. Дальность прорисовки 16 чанков, симуляция 5, гамма 0,38. Интерфейс, покачивание и обычные облака отключены. Исходные PNG переведены в WebP без кадрирования, изменения размера или цветокоррекции.</p>
+        <p>В режиме без шейдера старый вид снят со штатным небом биома, новый — с куполом затмения. В режиме с шейдером обе стороны используют один Grey Noon 0.2 на базе MakeUp Ultra Fast 9.6c, Iris 1.8.12 и Sodium 0.6.13. Небо пакета видно и до правок. Положение облаков и фаза анимаций могут различаться.</p>
+        <p>Это изолированная мастерская B-R02. Игровой пул не менялся. Проверка модов в общей сборке остаётся за E.</p>
+      </details>
+      <span>Last Citadel <i>◆</i> 01.01.2027</span>
+    </footer>
+  </main>
+  <template id="row">
+    <section class="scene">
+      <div class="heading"><span class="number"></span><h2></h2>
+        <span class="camera"></span>
+        <button class="expand" title="Открыть на весь экран"><svg><use href="#large"/></svg></button>
+      </div>
+      <div class="images">
+        <div class="before shot"><img draggable="false" width="1920" height="1080" alt=""><span>До</span></div>
+        <div class="after shot"><img draggable="false" width="1920" height="1080" alt=""><span>После</span></div>
+        <div class="line"><b><svg><use href="#drag"/></svg></b></div>
+        <input type="range" min="0" max="100" step="0.1" value="50">
+      </div>
+      <p class="note"></p>
+    </section>
+  </template>
+  <dialog>
+    <div class="zoomtitle">
+      <h2></h2>
+      <div class="buttons" role="group" aria-label="Состояние кадра">
+        <button data-side="before">До</button><button data-side="wipe">Шторка</button><button data-side="after">После</button>
+      </div>
+      <button id="switch" aria-label="Переключить шейдер"></button>
+      <button id="close" aria-label="Закрыть" title="Закрыть (Esc)"><svg><use href="#icon-close"/></svg></button>
+    </div>
+    <div id="zoom"></div>
+  </dialog>
+  <script src="compare.js"></script>
+</body>
+</html>

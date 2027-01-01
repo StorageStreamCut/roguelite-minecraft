@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/ruin_drain0"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_drain1"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_drain2"
+      }
+    ]
+  }
+}

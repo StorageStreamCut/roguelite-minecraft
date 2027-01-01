@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/ruin_woad0"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_woad1"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_woad2"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_woad3"
+      }
+    ]
+  }
+}

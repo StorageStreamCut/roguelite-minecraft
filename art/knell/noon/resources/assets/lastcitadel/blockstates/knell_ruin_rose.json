@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/ruin_rose0"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_rose1"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_rose2"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_rose3"
+      }
+    ]
+  }
+}

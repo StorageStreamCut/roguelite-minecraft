@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/ruin_flax0"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_flax1"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_flax2"
+      },
+      {
+        "model": "lastcitadel:block/knell/ruin_flax3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+// Opt-in B-R02 preview. The regular build, dependency graph and runtime profiles are untouched.
+gradle.beforeProject { project ->
+    if (project.parent != null) return
+    project.layout.buildDirectory.set(project.file('build/knell-noon'))
+    project.afterEvaluate {
+        def edition = project.file('art/knell/noon')
+        def main = project.sourceSets.main
+        def original = project.file('src/main/java/dev/lastcitadel/gameplay/KnellMaterials.java').canonicalFile
+        def originalData = project.file('src/main/resources/data/lastcitadel/structure/kingdom').canonicalFile
+        def replacement = new File(edition, 'resources/data/lastcitadel/structure/kingdom')
+        main.java.srcDir(new File(edition, 'java'))
+        main.java.exclude { it.file.canonicalFile == original }
+        main.resources.srcDir(new File(edition, 'resources'))
+        main.resources.exclude {
+            it.file.parentFile.canonicalFile == originalData && new File(replacement, it.file.name).isFile()
+        }
+        project.tasks.named('jar').configure {
+            archiveClassifier.set('br02-grey-noon')
+            preserveFileTimestamps = false
+            reproducibleFileOrder = true
+        }
+
+        // Capture runs use the existing workshop only in the dev source set.
+        if (project.findProperty('probe') != 'knell') return
+        def dir = project.file(project.findProperty('clientDir') ?: 'run-client').canonicalFile
+        def name = project.findProperty('sessionName') ?: ''
+        if (dir.parentFile != project.file('.tools/br02').canonicalFile || dir.name != name ||
+                !(name ==~ /[a-z0-9_-]+/)) {
+            throw new GradleException('Use a prepared .tools/br02/<sessionName> directory')
+        }
+        project.sourceSets.dev.java.srcDir(project.file('art/knell/editor'))
+        project.neoForge.runs.client.programArguments.addAll '--width', '960', '--height', '540'
+        project.tasks.named('runClient').configure {
+            jvmArgs '-Xmx1880m', '-XX:ActiveProcessorCount=4'
+            doFirst {
+                if (new File(dir, 'options.txt').exists() || new File(dir, 'tiles').exists()) {
+                    throw new GradleException('Start in a fresh directory. Never overwrite an earlier session.')
+                }
+                for (String file in ['paper.mcfunction', 'views.shots', 'exports.txt',
+                                     'resourcepacks/LastCitadel-BR02-Streets-1.0.zip',
+                                     'saves/LastCitadel-BR02-Streets/level.dat']) {
+                    if (!new File(dir, file).isFile()) throw new GradleException("Prepare $file in $dir")
+                }
+                new File(dir, 'options.txt').bytes = new File(edition, 'capture-options.txt').bytes
+            }
+        }
+    }
+}

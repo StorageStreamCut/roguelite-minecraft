@@ -1,0 +1,324 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "coal1": "lastcitadel:block/knell/ruin_coal1",
+    "coal2": "lastcitadel:block/knell/ruin_coal2",
+    "plank1": "lastcitadel:block/knell/ruin_plank1",
+    "rust0": "lastcitadel:block/knell/ruin_rust0",
+    "particle": "lastcitadel:block/knell/ruin_coal1"
+  },
+  "elements": [
+    {
+      "from": [
+        -3.35,
+        5,
+        5
+      ],
+      "to": [
+        19.349999999999998,
+        11,
+        11
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "down": {
+          "texture": "#coal1",
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#coal1",
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ]
+        },
+        "north": {
+          "texture": "#coal1",
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#coal1",
+          "uv": [
+            0,
+            0,
+            16,
+            6
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#coal1",
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#coal1",
+          "uv": [
+            0,
+            0,
+            6,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -3.35,
+        5.25,
+        4.25
+      ],
+      "to": [
+        19.349999999999998,
+        7.25,
+        5.25
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          6.25,
+          4.75
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "down": {
+          "texture": "#coal2",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#coal2",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "north": {
+          "texture": "#coal2",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#coal2",
+          "uv": [
+            0,
+            0,
+            16,
+            2
+          ],
+          "rotation": 90
+        },
+        "west": {
+          "texture": "#coal2",
+          "uv": [
+            0,
+            0,
+            1,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#coal2",
+          "uv": [
+            0,
+            0,
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        -2.2,
+        8.5,
+        10.75
+      ],
+      "to": [
+        16.1,
+        9.75,
+        12.25
+      ],
+      "rotation": {
+        "origin": [
+          6.95,
+          9.125,
+          11.5
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "down": {
+          "texture": "#plank1",
+          "uv": [
+            0,
+            0,
+            16,
+            1.5
+          ]
+        },
+        "up": {
+          "texture": "#plank1",
+          "uv": [
+            0,
+            0,
+            16,
+            1.5
+          ]
+        },
+        "north": {
+          "texture": "#plank1",
+          "uv": [
+            0,
+            0,
+            16,
+            1.25
+          ]
+        },
+        "south": {
+          "texture": "#plank1",
+          "uv": [
+            0,
+            0,
+            16,
+            1.25
+          ]
+        },
+        "west": {
+          "texture": "#plank1",
+          "uv": [
+            0,
+            0,
+            1.5,
+            1.25
+          ]
+        },
+        "east": {
+          "texture": "#plank1",
+          "uv": [
+            0,
+            0,
+            1.5,
+            1.25
+          ]
+        }
+      }
+    },
+    {
+      "from": [
+        6.5,
+        4.5,
+        4.5
+      ],
+      "to": [
+        9,
+        11.5,
+        11.5
+      ],
+      "rotation": {
+        "origin": [
+          7.75,
+          8,
+          8
+        ],
+        "axis": "z",
+        "angle": 45
+      },
+      "faces": {
+        "down": {
+          "texture": "#rust0",
+          "uv": [
+            0,
+            0,
+            2.5,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#rust0",
+          "uv": [
+            0,
+            0,
+            2.5,
+            7
+          ]
+        },
+        "north": {
+          "texture": "#rust0",
+          "uv": [
+            0,
+            0,
+            2.5,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#rust0",
+          "uv": [
+            0,
+            0,
+            2.5,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#rust0",
+          "uv": [
+            0,
+            0,
+            7,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#rust0",
+          "uv": [
+            0,
+            0,
+            7,
+            7
+          ]
+        }
+      }
+    }
+  ]
+}

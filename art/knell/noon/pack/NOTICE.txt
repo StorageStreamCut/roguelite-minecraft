@@ -1,0 +1,6 @@
+LastCitadel · B-R02 · Grey Noon · Streets 1.1
+Original LastCitadel materials and environment by B, January 2027.
+The procedural panorama assets/lastcitadel/textures/environment/knell_overcast.png
+is available under LGPL-3.0-or-later. See the attached LICENSE and COPYING.
+Source and reproducible export in art/knell/noon (squall.mjs and resourcepack.py).
+https://github.com/StorageStreamCut/roguelite-minecraft/tree/feature/gameplay-content/art/knell/noon

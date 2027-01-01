@@ -57,8 +57,8 @@ def read_template(path):
     return cells, entities
 
 
-def chunks():
-    regions = {name: (WORLD/name).read_bytes() for name in REGIONS}
+def chunks(world=WORLD):
+    regions = {name: (world/name).read_bytes() for name in REGIONS}
     for x, z in CHUNKS:
         name, index = origin(x, z)
         raw = zlib.decompress(payload(regions[name], index))
@@ -164,9 +164,12 @@ def check_paths(room, cells):
         x, y, z = at
         return all((x, y+i, z) not in cells for i in range(height))
 
+    # A scatter prop or a slanted timber never counts as a full street block.
     def solid(at, walking=False):
         x, y, z = at
         floor = cells.get((x, y-1, z), '')
+        if floor.startswith('lastcitadel:knell_ruin_') and '[' in floor:
+            return False
         return (floor.startswith(('lastcitadel:knell_', 'minecraft:dark_oak_log['))
                 or floor in ('minecraft:andesite', 'minecraft:coarse_dirt', 'minecraft:spruce_planks',
                              'minecraft:cracked_stone_bricks', 'minecraft:cracked_deepslate_bricks')

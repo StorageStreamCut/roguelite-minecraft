@@ -1,0 +1,12 @@
+version:3955
+onboardAccessibility:false
+pauseOnLostFocus:false
+renderDistance:16
+simulationDistance:5
+entityDistanceScaling:1.0
+gamma:0.38
+fovEffectScale:0.0
+bobView:false
+soundCategory_master:0.0
+showAutosaveIndicator:false
+resourcePacks:["vanilla","mod_resources","file/LastCitadel-BR02-Streets-1.0.zip"]

@@ -1,0 +1,65 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "face": "lastcitadel:block/knell/ruin_blight0",
+    "particle": "#face"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#face",
+          "cullface": "down",
+          "neoforge_data": {
+            "block_light": 4
+          }
+        },
+        "up": {
+          "texture": "#face",
+          "cullface": "up",
+          "neoforge_data": {
+            "block_light": 4
+          }
+        },
+        "north": {
+          "texture": "#face",
+          "cullface": "north",
+          "neoforge_data": {
+            "block_light": 4
+          }
+        },
+        "south": {
+          "texture": "#face",
+          "cullface": "south",
+          "neoforge_data": {
+            "block_light": 4
+          }
+        },
+        "west": {
+          "texture": "#face",
+          "cullface": "west",
+          "neoforge_data": {
+            "block_light": 4
+          }
+        },
+        "east": {
+          "texture": "#face",
+          "cullface": "east",
+          "neoforge_data": {
+            "block_light": 4
+          }
+        }
+      }
+    }
+  ]
+}

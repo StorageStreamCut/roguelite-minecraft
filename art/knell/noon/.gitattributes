@@ -1,0 +1,5 @@
+*.mcfunction text eol=lf
+*.glsl text eol=lf
+*.properties text eol=lf
+*.txt text eol=lf
+COPYING text eol=lf
