@@ -1,0 +1,13 @@
+# Stone bridge rib viewed from the bed. The soffit is seven blocks above the silt.
+k:soot -8..-7 0..5 0;7..8 0..5 0
+k:moss -8..-7 0..1 0;7..8 0..1 0
+k:coping -8..-7 3 0;7..8 3 0
+k:pale -7 4 0;7 4 0;-6 5 0;6 5 0;-5 6 0;5 6 0;-4..-3 7 0;3..4 7 0;-2..2 8 0
+k:stone -8..-7 6..8 0;7..8 6..8 0;-6 6..8 0;6 6..8 0;-5 7..8 0;5 7..8 0;-4..-3 8 0;3..4 8 0
+tuff_brick_stairs[w,half=top] -6 4 0;-5 5 0;-4 6 0;-2 7 0
+tuff_brick_stairs[e,half=top] 6 4 0;5 5 0;4 6 0;2 7 0
+k:rosette 0 8 -1
+tuff_brick_stairs[s,half=top] 0 7 -1
+tuff_brick_wall -7 0..2 -1;7 0..2 -1
+k:waylight -7 3 -1;7 3 -1
+tuff_brick_slab -7 4 -1;7 4 -1

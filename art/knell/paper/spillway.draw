@@ -1,0 +1,290 @@
+# Dry spillway. West apron at zero, channel five lower, mill and east gate four higher.
+@island 0 0 0
+air -8..8 -2..-1 -26..26
+k:soot -9..9 -8..-7 -26..26;-9 -6..-2 -26..26;9 -6..3 -26..26
+k:moss -9..9 -6 -26..26;-9 -5..-4 -26..26;9 -5..-3 -26..26
+k:stone 9..27 0..2 -27..27
+k:sett 9..27 3 -27..27
+k:stone 9 2 -26..26;9 -1..1 -26..26
+k:coping 9 3 -26..26;-9 -1 -26..26
+k:soot 9 0 -26..26;9 -2 -26..26
+k:stone 9..27 3 -27;9..27 3 27;27 3 -26..26
+@wharf -27 0 -22 W;-27 0 11 W;-27 0 22 W
+@wattle -27 0 -11 W
+@wharf 27 4 -22 E;27 4 -11 E;27 4 22 E
+@wattle 27 4 11 E
+@wharf -22 0 -27;-14 0 -27;22 4 -27;14 4 -27
+@wattle -22 0 27 S;22 4 27 S
+@wharf -14 0 27 S;14 4 27 S
+@threshold -27 0 0 W;27 4 0 E
+# At both ends of the bed there are stone outlets. The southern shutters caved in.
+@sluice 0 -5 -25 S;0 -5 25
+air -5..0 -5..2 24..25;-6..-3 1..5 24..25
+k:soot -5..-1 -5..2 26
+k:moss -6..-2 -5..-4 26
+iron_bars -4..-1 -4..1 25
+k:oak -6 -5..3 25
+dark_oak_log[axis=x] -6..-2 2 24;-5..1 0 25
+k:stone -6..-5 2..6 25
+dark_oak_fence -5 3..4 24;-3 1..2 24
+k:madder -5 0..2 23;-4 1..2 23
+air 0 1..4 24
+k:crack -5 3..4 25;-4 4 25;-4 5 25;-3 5 25;-3 6..7 25
+k:rift -3 6 25
+@debris -5 -5 21
+@branched 2 -5 21 W
+!chips -3 -5 23
+# The dry bed curves under the arch. Fly ash, iron-stained mud and the old sluice track.
+k:mud -4..3 -6 -24..22
+k:drain -3 -6 -22..10;3 -6 -20..15
+k:moss -4..-2 -6 -21..-17;-2..-1 -6 -10..-4;3..5 -6 -3..7;2..4 -6 15..18
+k:soot 1 -6 -19..-14;0..1 -6 -11..-8;-1 -6 1..6;-3..-1 -6 7..9;-3 -6 9..14;-4..-3 -6 14..19
+coarse_dirt -4..0 -6 -14..-13;1..2 -6 -6..-5;-5..-3 -6 1..4;0..2 -6 10..11
+rooted_dirt 0..2 -6 -16..-14;-2..1 -6 5..7;-5..-3 -6 14..16
+@shale -1 -6 -19;0 -6 -6 E;1 -6 13
+@worm -3 -6 6 E;2 -6 -14 E
+@bank -6 -5 -19 E;-7 -5 8 E;7 -5 6 W;1 -5 19
+@ash -2 -5 -9 W;4 -5 2 S
+!scrap -3 -5 15;3 -5 8
+!stump -5 -5 17
+!drum 5 -5 -9
+# The old towpaths and a new pair of steps between the two levels.
+k:stone -9..-8 -5..-2 -23..-5;-9..-8 -5..-2 5..22
+k:moss -8 -5..-4 6..22;-8 -5..-4 -23..-7
+k:coping -8 -1 -23..-5;-8 -1 5..22
+k:stone 8 -5..3 6..24
+k:coping 8 3 6..24
+k:moss 8 -5..-3 6..24
+# Stair one descends east from the west towpath into the channel.
+air -12..-8 -5..-1 -15..-11
+k:stone -13 -5..-2 -15..-11;-12 -5..-3 -15..-11;-11 -5..-4 -15..-11;-10 -5 -15..-11
+k:stone -13..-8 -5..-1 -16;-13..-8 -5..-1 -10
+tuff_brick_stairs[w] -12 -1 -15..-11;-11 -2 -15..-11;-10 -3 -15..-11;-9 -4 -15..-11;-8 -5 -15..-11
+k:coping -12..-8 0 -16;-12..-8 0 -10
+tuff_brick_wall -12 1 -16;-12 1 -10;-8 1 -10;-8 1 -16
+iron_bars -11..-9 1 -16;-11..-9 1 -10
+k:waylight -10 -3 -10;-10 -3 -16;-8 0 -16
+# Stair two climbs east to the mills. A turning above it leads back to the main road.
+air 5..13 -5..3 12..16
+k:stone 6..14 -5 12..16;7..14 -4 12..16;8..14 -3 12..16;9..14 -2 12..16;10..14 -1 12..16
+k:stone 11..14 0 12..16;12..14 1 12..16;13..14 2 12..16
+k:stone 8..14 -5..3 11;8..14 -5..3 17
+tuff_brick_stairs[e] 5 -5 12..16;6 -4 12..16;7 -3 12..16;8 -2 12..16;9 -1 12..16
+tuff_brick_stairs[e] 10 0 12..16;11 1 12..16;12 2 12..16;13 3 12..16
+k:coping 8..13 4 11;8..13 4 17;8 4 6..10;8 4 18..22
+tuff_brick_wall 13 5 11;13 5 17;8 5 11;8 5 17;8 5 7;8 5 21
+iron_bars 9..12 5 11;9..12 5 17;8 5 8..10;8 5 18..20
+k:waylight 9 -1 11;9 -1 17;12 2 11;12 2 17;8 4 11
+tuff_brick_slab 7 -3 11;7 -3 17
+!arms_stag 7 2 11 W
+!arms_stag 7 2 17 W
+# Under the arch. Alternate route clear between the bearings. Half a rib has fallen out.
+k:soot -9..9 2 -5..5
+k:stone -8..-7 -5..2 -5..5;7..8 -5..2 -5..5
+k:moss -7 -5..-3 -5..5;7 -5..-3 -5..5
+k:stone -8..-6 1 -5..5;6..8 1 -5..5
+@keel 0 -5 -5;0 -5 5 S
+@keel 0 -5 0
+dark_oak_log[axis=x] -6..6 1 -3;-6..6 1 3
+chain -4 -1..0 -3;4 -1..0 3
+soul_lantern[hanging=true] -4 -2 -3;4 -2 3
+!gibbet 4 -2 -3
+!tomb -6 -5 2 E
+!votive -5 -5 1
+!helm 4 -5 3
+!barricade -5 -5 -4 E
+k:crack -7 -3..0 3;-7 0 2;-7 1 2;-6 1 2;-6 2 2
+k:rift -7 -2 3;-7 1 2
+# Cross the drawbridge at +4, by broad rises with a landing on the west.
+k:soot -17..-9 0 -5..5;-16..-9 1 -5..5;-12..-9 2 -5..5
+k:stone -11..10 3 -5..5
+tuff_brick_stairs[e] -17 0 -4..4;-16 1 -4..4;-12 2 -4..4;-11 3 -4..4
+k:sett -15..-13 1 -4..4;-10..26 3 -3..3;-26..-18 -1 -3..3
+k:pale -19 -1 -5..5;-14 1 -4..4;-9 3 -5..5;9 3 -5..5;21 3 -4..4
+k:soot -26..-18 -1 -4;-26..-18 -1 4;10..26 3 -4;10..26 3 4
+k:drain -22..-21 -1 -4;-22..-21 -1 4;16..17 3 4;16..17 3 -4
+k:stone -15..-12 2 -5;-15..-12 2 5;-13..-11 0..1 -5;-13..-11 0..1 5
+k:coping -18..-17 1 -5;-18..-17 1 5;-16..-13 2 -5;-16..-13 2 5;-12..-11 3 -5;-12..-11 3 5
+k:stone -18 0 -5;-18 0 5
+tuff_brick_wall -18 2 -5;-18 2 5;-13 3 -5;-13 3 5
+k:waylight -18 1 -5;-18 1 5;-12 3 -5;-12 3 5
+k:coping -10..10 4 -5;-10..10 4 5
+iron_bars -10..9 5 -5;-10..10 5 5
+tuff_brick_wall -10 5..6 -5;-10 5..6 5;0 5..6 -5;0 5..6 5;10 5..6 -5;10 5..6 5
+k:drain -8..8 3 -4;-8..8 3 4
+dark_oak_log[axis=z] -7 3 -3..3;7 3 -3..3
+spruce_planks -6..6 3 -3..3
+k:oak -3 3 -3..3;3 3 -3..3
+waxed_weathered_cut_copper -7 3 -3;-7 3 3;7 3 -3;7 3 3;-3 3 -3;-3 3 3;3 3 -3;3 3 3
+dark_oak_log[axis=x] -6..6 3 -2;-6..6 3 2
+k:crack -1 3 3;0 3 3;0 3 2;1 3 2;1 3 1;2 3 1;2 3 0;3 3 0;3 3 -1;4 3 -1
+k:rift 0 3 2;3 3 0
+@winch -8 4 -5;-8 4 5 S
+dark_oak_log[axis=z] -8 14 -6..6;-9 11 -5..5
+dark_oak_stairs[n,half=top] -8 12 -4;-8 13 -3;-9 10 -4
+dark_oak_stairs[s,half=top] -8 12 4;-8 13 3;-9 10 4
+k:oak -8 13 -4;-8 13 4
+iron_bars -8 15 -4..4
+k:madder -10 10..11 -4;-10 10..11 4;-10 9 -4;-10 11 -3
+k:canvas -10 10 4
+!arms_crown -10 11 0 W
+chain -8 12..13 0
+soul_lantern[hanging=true] -8 11 0
+# Disconnected draw chains. A broken length lies on the downstream parapet.
+chain[axis=x] -7..-5 12 5;-4..-2 11 5;-1..1 10 5;2..4 9 5;5..6 8 5;7..8 7 5
+chain -5 11 5;-2 10 5;1 9 5;4 8 5;6 7 5;8 5..6 5
+chain[axis=x] -7..-6 12 -5;-5..-4 11 -5;-1..2 4 -4;5..7 6 -5
+chain -6 11 -5;-4 8..10 -5;7 5..6 -5
+!fetters -4 6 -5 W
+!scrap 1 4 4
+!chips 3 4 -3
+@shale 16 3 2;22 3 -2 E;-22 -1 1 E
+# The face of the old lower mill. Its axle crosses the retaining wall beneath the gallery.
+k:soot 9..10 -2..3 -21..-10
+k:stone 8 -4..3 -23..-22;8 -4..3 -9..-8
+k:coping 8 3 -23..-22;8 3 -9..-8
+k:moss 8 -5..-3 -23..-22;8 -5..-3 -9..-8
+k:oak 8 4..10 -22;8 4..9 -9
+k:stone 9..17 3..4 -21..-10
+k:coping 8 4 -21..-10
+iron_bars 9 3 -18..-12
+@wheel 6 2 -15
+@croft 11 5 -15 W
+@jetty 11 5 -15 W
+@split 11 15 -15 W
+@ridge 11 10 -15 W
+# Exposed drive shaft and the hallway once used for sacks of flour.
+k:oak 11 4..7 -16;11 4..7 -14
+dark_oak_log[axis=z] 10 5 -21..-10;8 10 -22..-9
+k:shutter 11 5 -15
+waxed_oxidized_cut_copper 9 2 -16;9 2 -14;9 1 -15;9 3 -15
+dark_oak_log[axis=x] 7..11 10 -22;7..11 10 -9;8..11 10 -18;8..11 10 -13
+spruce_slab[type=top] 8..10 10 -21..-19;8..10 10 -12..-10;9..10 10 -17..-14
+dark_oak_fence 8 11 -22..-19;8 11 -13..-9
+k:oak 8 10..14 -18;8 10..12 -13
+dark_oak_log[axis=z] 8 14 -21..-17;8 12 -14..-10
+k:canvas 8 13 -20..-18;9 14 -18..-17
+k:madder 8 12 -20..-19;8 11 -19;8 11 -12..-11
+i:cask 8 11 -21;9 11 -20;10 11 -19
+t:sea_rope 9 11 -11
+k:vermilion 10 10 -18..-16;10 15..17 -14;10 15 -13..-12
+k:window 10 11..12 -12
+!banner_stag 9 16 -18 W
+air 12..19 17..27 -11..-10;15..19 18..24 -14..-12;13..14 21..26 -13..-11
+dark_oak_log[axis=x] 10..17 19 -12;10..15 19 -15
+k:oak 14 15..19 -12
+dark_oak_log[axis=z] 15 19 -19..-12
+k:shingles 15 20 -14
+@sconce 11 9 -10 W
+@ivy 11 18 -15 W
+# A crane over the wheel. The chain is gone from the water side.
+k:oak 10 12..22 -16
+dark_oak_log[axis=x] 3..12 22 -16
+dark_oak_stairs[e,half=top] 7 19 -16;6 20 -16;5 21 -16
+k:oak 7..9 20..21 -16;6 21 -16;8..9 19 -16;9 18 -16
+dark_oak_fence 5 23 -16;8 23 -16
+chain[axis=x] 5..10 23 -16
+t:sea_rope 3 21 -16
+chain 3 15..20 -16
+!gibbet 3 12 -16 W
+k:waylight 10 22 -16
+# Back work yard to the east door.
+@salt 15 4 -23
+@shale 22 3 -14 E
+@shale 12 3 -8
+!handcart 21 4 -18 E
+!chips 23 4 -16
+@bank 23 4 -21 W
+@debris 22 4 -24
+@bank 11 4 -25
+@branched 24 4 -10 E
+@ash 22 4 -6
+!wagon 21 4 -5 S
+!barricade 15 4 -5 S
+!helm 17 4 -4
+@bank 11 4 8
+!pillar 10 4 9
+!chips 11 4 7
+@shale 16 3 11 E
+@halfhouse 19 4 11 W
+air 15..18 4..6 13..15
+k:shutter 26 4..6 9..10
+!splinter 23 4 6 S
+!drum 22 4 5
+!votive 23 4 5
+@coal 17 4 19
+@bench 10 4 23
+@shale 19 3 17
+!tomb 24 4 21
+!cross 25 4 23
+@bank 23 4 25
+# A water tower with two broken pipes. A stepped arcade over the lock.
+@ashspan 8 8 -26 S;4 8 -26 S;0 8 -26 S;-4 8 -26 S
+k:stone -8 8..14 -26
+k:coping -9..9 15 -26
+air -8..-5 11..16 -26..-25;-6..-5 10 -26;3..5 15..17 -26..-25
+k:stone -8 11 -26;-4 14 -26;-3 15 -26;3 15 -26;4 15 -26;8 16 -26
+waxed_exposed_cut_copper -1..1 16 -26;5..8 16 -26
+waxed_oxidized_cut_copper 0..2 16 -26;6 16 -26;8..9 16 -26;9 14..15 -26;9..10 13 -26
+waxed_oxidized_cut_copper_stairs[w] 9 16 -26
+chain -4 5..10 -25;0 5..11 -24
+!cage -4 4 -25 S
+!gibbet 0 2 -24 S
+k:indigo 7 11..14 -25;7 9..10 -25;6 12..14 -25;5 13..14 -25
+k:canvas 6 12 -25;7 11 -25
+!votive 5 -5 -23
+@ivy 4 11 -26 S
+# The western half of the district has slumped below the line of the old stone channel.
+@mercer -19 0 -21 E
+k:shutter -26 0..2 -20..-19
+air -27..-20 11..23 -26..-23;-26..-23 8..12 -25..-21
+dark_oak_log[axis=x] -25..-19 10 -23
+k:oak -20 10..15 -22
+@ivy -19 9 -20 E
+@debris -13 0 -20
+!cloister -9 0 -25 S
+!pillar -9 0 -18
+!votive -12 0 -18
+@shale -18 -1 -12 E
+@coal -19 0 -8 E
+!handcart -16 0 -7
+@ash -13 0 -7 W
+k:stone -9..-8 0 -9..-6;-9..-8 0 -23..-17
+k:coping -9..-8 1 -9..-6;-9..-8 1 -23..-17
+tuff_brick_wall -8 2 -9..-6;-8 2 -21..-17
+@halfhouse -19 0 9 E
+@ivy -18 7 9 E
+k:shutter -26 0..2 10..11
+!barricade -22 0 4 S
+!mantlet -24 0 5
+@shale -13 -1 8
+@copse -19 0 19
+@bank -24 0 17 E
+@bank -14 0 25
+!tomb -24 0 21 S
+!cross -23 0 23
+!epitaph -18 0 21
+!oath -15 0 17
+!scrap -12 0 11
+!breach -10 0 7 E
+!arch -10 0 16 E
+k:stone -9 0 6..24
+k:coping -9 1 6..24
+iron_bars -9 2 6..8;-9 2 13..16;-9 2 20..24
+@branched -13 0 20
+@worm -16 -1 16 E
+k:crack -9 1..3 22;-9 0 21;-9 0 22;-9 -1 21;-9 -1 20
+k:rift -9 2 22
+# Fragments of a thin outer gallery on the south lock. Broken head of the third bay.
+@ashspan -8 8 26;-4 8 26;0 8 26;4 8 26
+k:pale 8 8..11 26
+air 1..8 11..18 25..27;-8..-6 14..18 25..26;0 15..17 25..26
+k:stone 1 11 26;4 11..13 26
+k:coping 4 14 26
+polished_blackstone_brick_wall 4 15..17 26
+k:oak -3 8..13 25
+dark_oak_log[axis=x] -8..2 13 25
+chain -1 9..12 25
+soul_lantern[hanging=true] -1 8 25
+@ivy -4 10 26
+!oath 6 8 26
