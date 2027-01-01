@@ -1,0 +1,85 @@
+Last Citadel · A-R03 · 01.01.2027, UTC+05:00
+Выборка строк одного запуска с исходными отметками времени.
+Оригиналы хранятся на стенде в D:\LastCitadel-AR03\.tools\island\take1.
+Клиент записывает кадры и выполняет действия. Мир и сетевые ответы приходят от сервера.
+
+server.log · SHA-256 e456d1e08d08fd9cf1fd025cf29c5a4584c7002895aaad795e50a738f2b06440
+[15:57:23] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[15:57:24] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[15:57:25] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.668s)! For help, type "help"
+[15:57:35] [Server thread/INFO] [de.la.co.in.MinecraftPlatform$Space/]: Last Citadel lobby ready structure=lastcitadel:citadel/tidewatch dimension=lastcitadel:tidewatch spawn=Point[x=0, y=83, z=-24] markers=21 chunks=130
+[15:58:03] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[16:08:43] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA joined the game
+[16:08:44] [Server thread/INFO] [minecraft/MinecraftServer]: Gave 3 [Amethyst Shard] to CitadelA
+[16:08:44] [Server thread/INFO] [minecraft/MinecraftServer]: Set 9 experience levels on CitadelA
+[16:09:26] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=8edcdf0a-8812-44cf-9160-33d1afafc3ee node=0 kind=BATTLE seed=-904609682150589569 slot=1 rooms=6
+[16:09:31] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to 1030.500000, 1.000000, 14.500000
+[16:09:34] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3520ms or 70 ticks behind
+[16:09:36] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to 59.500000, 145.000000, 44.000000
+[16:09:40] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to 0.500000, 167.000000, -46.500000
+[16:09:43] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to 12.000000, 113.000000, -8.000000
+[16:09:47] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to -34.500000, 83.000000, -29.500000
+[16:09:50] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to -38.000000, 83.000000, -52.500000
+[16:09:53] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to -39.500000, 83.000000, -51.500000
+[16:09:56] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to -40.500000, 87.000000, -76.500000
+[16:10:00] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to 20.500000, 83.000000, -27.500000
+[16:10:03] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to 33.000000, 83.000000, -31.000000
+[16:10:05] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to 39.500000, 83.000000, -44.500000
+[16:10:09] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to 42.500000, 87.000000, -78.300000
+[16:10:11] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to 42.500000, 87.000000, -85.350000
+[16:10:14] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to 37.600000, 83.000000, -20.000000
+[16:10:17] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to 0.500000, 81.000000, 23.200000
+[16:10:19] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to -0.450000, 81.000000, 30.500000
+[16:10:23] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to 0.500000, 83.000000, -18.500000
+[16:10:27] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA left the game
+[16:10:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[16:10:45] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[16:10:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+client.log · SHA-256 bc76f985bbf09b6868e2681e5b33e269ccab6ce1039734cb285134c8897b9ca9
+[16:06:55] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources, mod/lastcitadel, mod/neoforge, file/LastCitadel-BR01-1.0.zip
+[16:08:44] [Render thread/INFO] [de.la.LastCitadel/]: Last Citadel snapshot ACK protocol=1 result=OK partySize=1
+[16:08:53] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 recording 1600x900 fps=16
+[16:08:54] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=enter tick=218 frame=13 level=minecraft:overworld pos=(-9.5, -60.0, -3.5) yaw=0.0 pitch=0.0 mode=SURVIVAL screen=PartyScreen
+[16:08:56] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 spawn=(0.5, 83.0, -23.5) yaw=-180.0 pitch=-9.0 clearInventory=true
+[16:09:02] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=arrival tick=365 frame=132 level=lastcitadel:tidewatch pos=(0.5, 83.0, -23.5) yaw=-180.0 pitch=-9.0 mode=ADVENTURE screen=-
+[16:09:06] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=plaza tick=449 frame=198 level=lastcitadel:tidewatch pos=(0.5, 83.0, -36.8795068426071) yaw=180.0 pitch=-7.0 mode=ADVENTURE screen=-
+[16:09:10] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=stairs tick=529 frame=262 level=lastcitadel:tidewatch pos=(0.5, 83.0, -50.906590890438665) yaw=180.0 pitch=-16.0 mode=ADVENTURE screen=-
+[16:09:18] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=nave tick=683 frame=385 level=lastcitadel:tidewatch pos=(0.5, 88.0, -80.90724600047334) yaw=180.0 pitch=-11.0 mode=ADVENTURE screen=-
+[16:09:22] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=kingdom tick=777 frame=460 level=lastcitadel:tidewatch pos=(0.5, 88.0, -97.95635700601893) yaw=180.0 pitch=-18.0 mode=ADVENTURE screen=-
+[16:09:24] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=portal tick=812 frame=489 level=lastcitadel:tidewatch pos=(0.5, 90.0, -102.26978299630488) yaw=180.0 pitch=-8.0 mode=ADVENTURE screen=-
+[16:09:25] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=ready tick=838 frame=509 level=lastcitadel:tidewatch pos=(0.5, 90.0, -102.26978299630488) yaw=-180.0 pitch=52.78721 mode=ADVENTURE screen=PartyScreen
+[16:09:28] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 battle run=8edcdf0a-8812-44cf-9160-33d1afafc3ee stage=1 phase=ACTIVE_NODE
+[16:09:30] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=arena tick=927 frame=580 level=lastcitadel:arena pos=(1030.5, 81.0, 14.5) yaw=167.27565 pitch=0.0 mode=ADVENTURE screen=-
+[16:09:30] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 movie frames=580 code=0
+[16:09:30] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 test-return
+[16:09:31] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=returned tick=945 frame=580 level=lastcitadel:tidewatch pos=(0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 mode=ADVENTURE screen=OutcomeScreen
+[16:09:39] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=island tick=1107 frame=580 level=lastcitadel:tidewatch pos=(59.5, 145.0, 44.0) yaw=145.0 pitch=30.0 mode=SPECTATOR screen=-
+[16:09:42] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=atlas tick=1177 frame=580 level=lastcitadel:tidewatch pos=(0.5, 167.0, -46.5) yaw=90.0 pitch=90.0 mode=SPECTATOR screen=-
+[16:09:46] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=square tick=1247 frame=580 level=lastcitadel:tidewatch pos=(12.0, 113.0, -8.0) yaw=166.0 pitch=25.0 mode=SPECTATOR screen=-
+[16:09:48] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=training tick=1293 frame=580 level=lastcitadel:tidewatch pos=(-34.5, 83.0, -29.5) yaw=90.0 pitch=2.0 mode=ADVENTURE screen=-
+[16:09:49] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 station=TRAINING result=OK screen=StationScreen
+[16:09:51] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=forge tick=1361 frame=580 level=lastcitadel:tidewatch pos=(-38.0, 83.0, -52.5) yaw=90.0 pitch=-7.0 mode=ADVENTURE screen=-
+[16:09:54] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=armory tick=1412 frame=580 level=lastcitadel:tidewatch pos=(-39.5, 83.0, -51.5) yaw=180.0 pitch=-2.0 mode=ADVENTURE screen=-
+[16:09:55] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 station=ARMORY result=OK screen=ChoicesScreen
+[16:09:57] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=barracks tick=1480 frame=580 level=lastcitadel:tidewatch pos=(-40.5, 87.0, -76.5) yaw=180.0 pitch=-9.0 mode=ADVENTURE screen=-
+[16:09:58] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 station=CLASS result=OK screen=ClassScreen
+[16:10:01] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=board tick=1556 frame=580 level=lastcitadel:tidewatch pos=(20.5, 83.0, -27.5) yaw=-90.0 pitch=0.0 mode=ADVENTURE screen=-
+[16:10:02] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 station=CHALLENGES result=OK screen=ChoicesScreen
+[16:10:05] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=market tick=1624 frame=580 level=lastcitadel:tidewatch pos=(33.0, 83.0, -31.0) yaw=-58.0 pitch=-4.0 mode=ADVENTURE screen=-
+[16:10:07] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=tailor tick=1670 frame=580 level=lastcitadel:tidewatch pos=(39.5, 83.0, -44.5) yaw=-90.0 pitch=1.0 mode=ADVENTURE screen=-
+[16:10:08] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 station=TAILOR result=OK screen=ChoicesScreen
+[16:10:10] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=archive tick=1738 frame=580 level=lastcitadel:tidewatch pos=(42.5, 87.0, -78.3) yaw=180.0 pitch=-12.0 mode=ADVENTURE screen=-
+[16:10:13] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=keeper tick=1784 frame=580 level=lastcitadel:tidewatch pos=(42.5, 87.0, -85.35) yaw=180.0 pitch=-1.0 mode=ADVENTURE screen=-
+[16:10:13] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 station=RELICS result=OK screen=ChoicesScreen
+[16:10:16] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=pier tick=1852 frame=580 level=lastcitadel:tidewatch pos=(37.6, 83.0, -20.0) yaw=-21.0 pitch=-7.0 mode=ADVENTURE screen=-
+[16:10:18] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=hall tick=1898 frame=580 level=lastcitadel:tidewatch pos=(0.5, 81.0, 23.2) yaw=0.0 pitch=-10.0 mode=ADVENTURE screen=-
+[16:10:21] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=bar tick=1944 frame=580 level=lastcitadel:tidewatch pos=(-0.45, 81.0, 30.5) yaw=112.0 pitch=1.0 mode=ADVENTURE screen=-
+[16:10:21] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 station=TAVERN result=OK screen=StationScreen
+[16:10:21] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=station tick=1958 frame=580 level=lastcitadel:tidewatch pos=(-0.45, 81.0, 30.5) yaw=90.0 pitch=38.31734 mode=ADVENTURE screen=StationScreen
+[16:10:24] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=exit tick=2012 frame=580 level=lastcitadel:tidewatch pos=(0.5, 83.0, -18.5) yaw=0.0 pitch=0.0 mode=ADVENTURE screen=-
+[16:10:24] [Render thread/WARN] [minecraft/ClientPacketListener]: Received passengers for unknown entity
+[16:10:26] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 shot=home tick=2050 frame=580 level=minecraft:overworld pos=(-9.5, -60.0, -3.5) yaw=0.0 pitch=0.0 mode=SURVIVAL screen=-
+[16:10:26] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 home distance=0.0 xp=9 shards=3
+[16:10:27] [Render thread/INFO] [de.la.LastCitadel/]: LC_AR03 end ok=true step=22 cameras=15 tick=2070
+BUILD SUCCESSFUL in 4m 49s
