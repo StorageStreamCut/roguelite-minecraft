@@ -1,0 +1,166 @@
+﻿{
+    "profile_name":  "lastcitadel-minimal-test-profile-v1",
+    "status":  "WAITING_FOR_APPROVAL",
+    "date":  "2027-01-01",
+    "minecraft":  "1.21.1",
+    "neoforge":  {
+                     "installer_url":  "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.269/neoforge-21.1.269-installer.jar",
+                     "installer_sha256":  "055acc0e97ab089923f47359a3d1395e11a5e571fe152ace0af1f27745d3696c",
+                     "version":  "21.1.269"
+                 },
+    "java":  "21 (tested with Eclipse Temurin 21.0.13.1+2)",
+    "tested_lastcitadel_jars":  [
+                                    {
+                                        "notes":  "Core 3fdd8a8 (A-R04 PlayerFoodMixin, A-R05) + Gameplay 4941b54",
+                                        "size_bytes":  20649963,
+                                        "sha256":  "73dd15fb798410920e9c629e51c16fa4ddd7fc5e3c03595c11596a2d55e1d67a",
+                                        "filename":  "lastcitadel-0.1.0.jar",
+                                        "role":  "combined_AB"
+                                    },
+                                    {
+                                        "notes":  "C-R05 native 37 entity animations",
+                                        "size_bytes":  5334392,
+                                        "sha256":  "2b4f2e453ed45f0d308a72b63dfc3914fda3da2fb623beb23804b50194af9675",
+                                        "filename":  "lastcitadel-0.1.0.jar",
+                                        "role":  "branch_C_animations"
+                                    }
+                                ],
+    "mods":  [
+                 {
+                     "id":  "ferrite-core",
+                     "group":  "A",
+                     "version":  "7.0.3-neoforge",
+                     "modrinth_version_id":  "x7kQWVju",
+                     "filename":  "ferritecore-7.0.3-neoforge.jar",
+                     "size_bytes":  121559,
+                     "sha256":  "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8",
+                     "sha512":  "19af89a2075bb10a63884fa853ebf84b02c79dc3242430ecdad056fd764fdcde367a7303276b329df01b0736e2ef264c5d80c7dc92c6aebd244f556a230bb417",
+                     "client":  true,
+                     "server":  true,
+                     "license":  "MIT",
+                     "modrinth_page":  "https://modrinth.com/mod/ferrite-core/version/x7kQWVju",
+                     "download_url":  "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar"
+                 },
+                 {
+                     "id":  "modernfix",
+                     "group":  "A",
+                     "version":  "5.29.2+mc1.21.1",
+                     "modrinth_version_id":  "sKWZJdbL",
+                     "filename":  "modernfix-neoforge-5.29.2+mc1.21.1.jar",
+                     "size_bytes":  633044,
+                     "sha256":  "6158bb73d1bd055d8266e577e8e8507cfcb345c2608fee82fab985b9fc69fb2d",
+                     "sha512":  "5772379ce63ce857cde1ae6d3d37cb4630604193a660d7f49e2e1bb9e01d4fe70e3233bf9c091a7aa65a747c55cc58b479748fd068723cfe6336e5ad12bd86f1",
+                     "client":  true,
+                     "server":  true,
+                     "license":  "LGPL-3.0-only",
+                     "modrinth_page":  "https://modrinth.com/mod/modernfix/version/sKWZJdbL",
+                     "download_url":  "https://cdn.modrinth.com/data/nmDcB62a/versions/sKWZJdbL/modernfix-neoforge-5.29.2%2Bmc1.21.1.jar"
+                 },
+                 {
+                     "id":  "lithium",
+                     "group":  "A",
+                     "version":  "mc1.21.1-0.15.4-neoforge",
+                     "modrinth_version_id":  "DDUrRVCA",
+                     "filename":  "lithium-neoforge-0.15.4+mc1.21.1.jar",
+                     "size_bytes":  774220,
+                     "sha256":  "488f33216030c1cb0baa33e59de3d657d08d5795a6c2080c8c8bbbc133fc8757",
+                     "sha512":  "2735da2088b88a8bdcd4ad02a2b6fffbfd3925557cefd4fa54b5477dfb9e582ea7f521300c060f57dff1325dd21bff276b7333363ad3371ed6893e3de9eca9cd",
+                     "client":  true,
+                     "server":  true,
+                     "license":  "LGPL-3.0-only",
+                     "modrinth_page":  "https://modrinth.com/mod/lithium/version/DDUrRVCA",
+                     "download_url":  "https://cdn.modrinth.com/data/gvQqBUqZ/versions/DDUrRVCA/lithium-neoforge-0.15.4%2Bmc1.21.1.jar"
+                 },
+                 {
+                     "id":  "sodium",
+                     "group":  "B",
+                     "version":  "mc1.21.1-0.6.13-neoforge",
+                     "modrinth_version_id":  "Pb3OXVqC",
+                     "filename":  "sodium-neoforge-0.6.13+mc1.21.1.jar",
+                     "size_bytes":  1162994,
+                     "sha256":  "7acd7af2ef75ec883a6872c17494ead65e38025151eb08a1d60e36d34377f403",
+                     "sha512":  "ce58f34d05d96c0a109a5cea23c741f6bdb2e6be31fc087c5989274cefca5f10ba0c08c62083cf554a51f2c7667bf46e4164383f675c844e77633aef2659996b",
+                     "client":  true,
+                     "server":  false,
+                     "license":  "PolyForm-Shield-1.0.0",
+                     "modrinth_page":  "https://modrinth.com/mod/sodium/version/Pb3OXVqC",
+                     "download_url":  "https://cdn.modrinth.com/data/AANobbMI/versions/Pb3OXVqC/sodium-neoforge-0.6.13%2Bmc1.21.1.jar"
+                 },
+                 {
+                     "id":  "immediatelyfast",
+                     "group":  "B",
+                     "version":  "1.6.16+1.21.1-neoforge",
+                     "modrinth_version_id":  "I578nxbz",
+                     "filename":  "ImmediatelyFast-NeoForge-1.6.16+1.21.1.jar",
+                     "size_bytes":  367825,
+                     "sha256":  "ba544000076d6c142c8a166f9b6319e3344223ca93265538ded6f48d67a98e21",
+                     "sha512":  "549abcd0ea1847757fa1572e4c3b93ee93ab99555549b5fb9f9b79c44667e368a2aada6b7462b92f698ad7e67bc1321f30bc47554a134273baab3bccf0c35abf",
+                     "client":  true,
+                     "server":  false,
+                     "license":  "LGPL-3.0-or-later",
+                     "modrinth_page":  "https://modrinth.com/mod/immediatelyfast/version/I578nxbz",
+                     "download_url":  "https://cdn.modrinth.com/data/5ZwdcRci/versions/I578nxbz/ImmediatelyFast-NeoForge-1.6.16%2B1.21.1.jar"
+                 },
+                 {
+                     "id":  "entityculling",
+                     "group":  "B",
+                     "version":  "1.12.3",
+                     "modrinth_version_id":  "pp9lpd91",
+                     "filename":  "entityculling-neoforge-1.12.3-mc1.21.1.jar",
+                     "size_bytes":  1526850,
+                     "sha256":  "a56939ac00f863e561c6e366561ccab75c30456ec35d15ecf754e5a6fa9571c4",
+                     "sha512":  "4cf3d3ff4ff604d40ad8695dbcda02c1bf1663a0674747f34182c2d7a06f3bcafd47719a9a434b0166f9035163037d7bac27ba5ab99003c84e5cb911d08e5e2f",
+                     "client":  true,
+                     "server":  false,
+                     "license":  "tr7zw-Protective-License",
+                     "modrinth_page":  "https://modrinth.com/mod/entityculling/version/pp9lpd91",
+                     "download_url":  "https://cdn.modrinth.com/data/NNAgCjsB/versions/pp9lpd91/entityculling-neoforge-1.12.3-mc1.21.1.jar"
+                 },
+                 {
+                     "id":  "iris",
+                     "group":  "C",
+                     "version":  "1.8.12+1.21.1-neoforge",
+                     "modrinth_version_id":  "t3ruzodq",
+                     "filename":  "iris-neoforge-1.8.12+mc1.21.1.jar",
+                     "size_bytes":  2438548,
+                     "sha256":  "3e3f94d2d5cdcb8145c4385d521974aa2d8669b2cc212351f70cf06488182e83",
+                     "sha512":  "57b8026a3c3c433cf6123d63dc6ce7e11f6d480a72926370db1fc7f2b06059bc16a753ecd7e7af659c19e90b592103196b0e89585ce4f0744a4ca433f59bcf1a",
+                     "client":  true,
+                     "server":  false,
+                     "license":  "LGPL-3.0-only",
+                     "modrinth_page":  "https://modrinth.com/mod/iris/version/t3ruzodq",
+                     "download_url":  "https://cdn.modrinth.com/data/YL57xq9U/versions/t3ruzodq/iris-neoforge-1.8.12%2Bmc1.21.1.jar"
+                 }
+             ],
+    "shader_fixtures_test_only":  [
+                                      {
+                                          "size_bytes":  407003,
+                                          "id":  "makeup-ultra-fast-shaders",
+                                          "filename":  "MakeUp-UltraFast-9.6c.zip",
+                                          "version":  "9.6c",
+                                          "notes":  "TEST ONLY (not part of modpack). Emits 1x GlDebug id=1282 GL_INVALID_OPERATION on Iris 1.8.12 + Sodium 0.6.13 + NVIDIA 621.40.",
+                                          "sha512":  "a494d1c205aea1408fec0f9e0d29af36074bc675e12d7410f8063d1e711de0dc6e23bd2239fc488ad9d5ce42fc9b60bf2edde81a4c0ddcb078df6768339a51ba",
+                                          "sha256":  "b1b83cf7a1f9ee2634c7b33da49417375fae14007bd6dd47cc51c0dae8ca23cd",
+                                          "modrinth_page":  "https://modrinth.com/shader/makeup-ultra-fast-shaders/version/ymrhTBZ7",
+                                          "download_url":  "https://cdn.modrinth.com/data/izsIPI7a/versions/ymrhTBZ7/MakeUp-UltraFast-9.6c.zip",
+                                          "license":  "LGPL-3.0-or-later"
+                                      },
+                                      {
+                                          "size_bytes":  567666,
+                                          "id":  "complementary-reimagined",
+                                          "filename":  "ComplementaryReimagined_r5.10.1.zip",
+                                          "version":  "r5.10.1",
+                                          "notes":  "TEST ONLY (not part of modpack). Emits the SAME 1x GlDebug id=1282 GL_INVALID_OPERATION on Iris 1.8.12 + Sodium 0.6.13 + NVIDIA 621.40; proves error is not MakeUp-specific.",
+                                          "sha512":  "0dd864b05e7682b7321111ffce667b7599bf61f8e99a53790a5fd6911cd16809e4b8f381b5d6b316e930e14eafafe1eb8b6e69a99c51459f931078edb224321e",
+                                          "sha256":  "f40440916515ce17ce51f86a974b3fcbf40b29a776138ab2d31d3a2a6cc5a928",
+                                          "modrinth_page":  "https://modrinth.com/shader/complementary-reimagined/version/fokAwHpM",
+                                          "download_url":  "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
+                                          "license":  "LicenseRef-Custom"
+                                      }
+                                  ],
+    "notes":  [
+                  "Do NOT redistribute third-party JARs or shaderpacks inside Git. Download strictly from official Modrinth/Maven URLs and verify SHA-256/SHA-512.",
+                  "Do NOT update Sodium or Iris independently (strict lock: Sodium 0.6.13 + Iris 1.8.12).",
+                  "Bundled JiJ dependencies inside JARs: transition \u0026 trender (EntityCulling), fabric_* subset (Sodium)."
+              ]
+}

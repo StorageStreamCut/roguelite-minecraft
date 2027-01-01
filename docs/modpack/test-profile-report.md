@@ -1,7 +1,7 @@
 # LastCitadel — Отчёт фактической проверки минимального тестового профиля
 
 - **Агент:** E
-- **Статус:** `WAITING_FOR_APPROVAL`
+- **Статус:** `WAITING_FOR_APPROVAL` (дополнение: разбор `GL_INVALID_OPERATION`, совместный вход 2 клиентов и воспроизводимый профиль — см. [profile/README.md](profile/README.md) и [agent-e.md](../handoff/agent-e.md))
 - **Ветка:** `feature/modpack-research`
 - **Назначение:** отдельный тестовый профиль (не production, Gradle и рабочие сборки A/B не менялись, чужие JAR в Git не добавляются)
 - **Стенд:** Windows 10 (amd64) · Eclipse Temurin `OpenJDK 21.0.13.1+2` · Intel Core `i5-9600K` (6 ядер) · `NVIDIA GeForce GTX 1660` (OpenGL `4.6.0 NVIDIA 621.40`) · Minecraft `1.21.1` · NeoForge `21.1.269` (официальный установщик сервера `SHA-256: 055acc0e97ab089923f47359a3d1395e11a5e571fe152ace0af1f27745d3696c`)

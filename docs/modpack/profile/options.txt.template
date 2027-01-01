@@ -1,0 +1,12 @@
+﻿version:3955
+lang:ru_ru
+renderDistance:8
+simulationDistance:6
+guiScale:2
+enableVsync:false
+maxFps:120
+pauseOnLostFocus:false
+fullscreen:false
+overrideWidth:1280
+overrideHeight:720
+autoJump:false

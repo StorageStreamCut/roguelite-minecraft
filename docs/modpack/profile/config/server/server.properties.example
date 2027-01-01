@@ -1,0 +1,13 @@
+﻿# Example for isolated local/LAN test server ONLY. Do NOT expose online-mode=false publicly.
+server-ip=127.0.0.1
+server-port=25670
+online-mode=true
+enforce-secure-profile=true
+enable-query=false
+enable-rcon=false
+spawn-protection=0
+view-distance=6
+simulation-distance=4
+max-players=4
+difficulty=normal
+motd=LastCitadel Test Profile (1.21.1 / NeoForge 21.1.269)
