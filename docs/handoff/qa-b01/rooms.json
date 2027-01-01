@@ -1,0 +1,1775 @@
+[
+  {
+    "name": "court",
+    "role": "LOBBY",
+    "size": {
+      "x": 41,
+      "y": 13,
+      "z": 41
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 20,
+          "y": 1,
+          "z": 20
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 20,
+          "y": 1,
+          "z": 4
+        },
+        "tag": "kingdom"
+      },
+      {
+        "type": "EXIT",
+        "at": {
+          "x": 20,
+          "y": 1,
+          "z": 36
+        },
+        "tag": "home"
+      },
+      {
+        "type": "BARRACKS",
+        "at": {
+          "x": 7,
+          "y": 1,
+          "z": 5
+        },
+        "tag": "barracks"
+      },
+      {
+        "type": "ARMORY",
+        "at": {
+          "x": 7,
+          "y": 1,
+          "z": 15
+        },
+        "tag": "armory"
+      },
+      {
+        "type": "TRAINING",
+        "at": {
+          "x": 7,
+          "y": 1,
+          "z": 25
+        },
+        "tag": "training"
+      },
+      {
+        "type": "TAVERN",
+        "at": {
+          "x": 7,
+          "y": 1,
+          "z": 35
+        },
+        "tag": "tavern"
+      },
+      {
+        "type": "RELICS",
+        "at": {
+          "x": 33,
+          "y": 1,
+          "z": 5
+        },
+        "tag": "relics"
+      },
+      {
+        "type": "TAILOR",
+        "at": {
+          "x": 33,
+          "y": 1,
+          "z": 15
+        },
+        "tag": "tailor"
+      },
+      {
+        "type": "CHALLENGES",
+        "at": {
+          "x": 33,
+          "y": 1,
+          "z": 25
+        },
+        "tag": "challenges"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 33,
+          "y": 1,
+          "z": 35
+        },
+        "tag": "herald"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 3,
+          "y": 1,
+          "z": 15
+        },
+        "tag": "smith"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 34,
+          "y": 1,
+          "z": 7
+        },
+        "tag": "keeper"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 34,
+          "y": 1,
+          "z": 17
+        },
+        "tag": "tailor"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 6,
+          "y": 1,
+          "z": 33
+        },
+        "tag": "innkeeper"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 12,
+          "y": 1,
+          "z": 20
+        },
+        "tag": "guard_w"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 28,
+          "y": 1,
+          "z": 20
+        },
+        "tag": "guard_e"
+      }
+    ],
+    "tags": [
+      "kingdom"
+    ]
+  },
+  {
+    "name": "hearth",
+    "role": "REST",
+    "size": {
+      "x": 15,
+      "y": 9,
+      "z": 13
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 2,
+          "y": 1,
+          "z": 6
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 12,
+          "y": 1,
+          "z": 6
+        },
+        "tag": ""
+      },
+      {
+        "type": "REST",
+        "at": {
+          "x": 7,
+          "y": 1,
+          "z": 6
+        },
+        "tag": "hearth"
+      }
+    ],
+    "tags": [
+      "kingdom"
+    ]
+  },
+  {
+    "name": "spring",
+    "role": "REST",
+    "size": {
+      "x": 15,
+      "y": 10,
+      "z": 15
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 2,
+          "y": 1,
+          "z": 7
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 12,
+          "y": 1,
+          "z": 7
+        },
+        "tag": ""
+      },
+      {
+        "type": "REST",
+        "at": {
+          "x": 7,
+          "y": 1,
+          "z": 7
+        },
+        "tag": "spring"
+      }
+    ],
+    "tags": [
+      "kingdom"
+    ]
+  },
+  {
+    "name": "tribunal",
+    "role": "EVENT",
+    "size": {
+      "x": 19,
+      "y": 10,
+      "z": 17
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 2,
+          "y": 1,
+          "z": 8
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 16,
+          "y": 1,
+          "z": 8
+        },
+        "tag": ""
+      },
+      {
+        "type": "EVENT",
+        "at": {
+          "x": 9,
+          "y": 1,
+          "z": 8
+        },
+        "tag": "tribunal"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 6,
+          "y": 1,
+          "z": 5
+        },
+        "tag": "trial"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 6,
+          "y": 1,
+          "z": 11
+        },
+        "tag": "trial"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 12,
+          "y": 1,
+          "z": 5
+        },
+        "tag": "trial"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 12,
+          "y": 1,
+          "z": 11
+        },
+        "tag": "trial"
+      }
+    ],
+    "tags": [
+      "kingdom"
+    ]
+  },
+  {
+    "name": "archive",
+    "role": "EVENT",
+    "size": {
+      "x": 17,
+      "y": 11,
+      "z": 17
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 2,
+          "y": 1,
+          "z": 8
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 14,
+          "y": 1,
+          "z": 8
+        },
+        "tag": ""
+      },
+      {
+        "type": "EVENT",
+        "at": {
+          "x": 8,
+          "y": 1,
+          "z": 8
+        },
+        "tag": "archive"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 5,
+          "y": 1,
+          "z": 5
+        },
+        "tag": "trial"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 5,
+          "y": 1,
+          "z": 11
+        },
+        "tag": "trial"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 11,
+          "y": 1,
+          "z": 5
+        },
+        "tag": "trial"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 11,
+          "y": 1,
+          "z": 11
+        },
+        "tag": "trial"
+      }
+    ],
+    "tags": [
+      "kingdom"
+    ]
+  },
+  {
+    "name": "eclipse",
+    "role": "EVENT",
+    "size": {
+      "x": 19,
+      "y": 12,
+      "z": 19
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 2,
+          "y": 1,
+          "z": 9
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 16,
+          "y": 1,
+          "z": 9
+        },
+        "tag": ""
+      },
+      {
+        "type": "EVENT",
+        "at": {
+          "x": 9,
+          "y": 1,
+          "z": 9
+        },
+        "tag": "eclipse"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 6,
+          "y": 1,
+          "z": 6
+        },
+        "tag": "trial"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 6,
+          "y": 1,
+          "z": 12
+        },
+        "tag": "trial"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 12,
+          "y": 1,
+          "z": 6
+        },
+        "tag": "trial"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 12,
+          "y": 1,
+          "z": 12
+        },
+        "tag": "trial"
+      }
+    ],
+    "tags": [
+      "kingdom"
+    ]
+  },
+  {
+    "name": "lists",
+    "role": "MINIBOSS",
+    "size": {
+      "x": 21,
+      "y": 11,
+      "z": 19
+    },
+    "doors": [
+      {
+        "socket": "hall",
+        "face": "WEST",
+        "at": {
+          "x": 0,
+          "y": 1,
+          "z": 9
+        }
+      }
+    ],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 2,
+          "y": 1,
+          "z": 9
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 18,
+          "y": 1,
+          "z": 9
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 12,
+          "y": 1,
+          "z": 11
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 10,
+          "y": 1,
+          "z": 6
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 7,
+          "y": 1,
+          "z": 9
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 13,
+          "y": 1,
+          "z": 9
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 10,
+          "y": 1,
+          "z": 9
+        },
+        "tag": "centre"
+      }
+    ],
+    "tags": [
+      "kingdom"
+    ]
+  },
+  {
+    "name": "rampart",
+    "role": "MINIBOSS",
+    "size": {
+      "x": 21,
+      "y": 12,
+      "z": 21
+    },
+    "doors": [
+      {
+        "socket": "hall",
+        "face": "WEST",
+        "at": {
+          "x": 0,
+          "y": 1,
+          "z": 10
+        }
+      }
+    ],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 2,
+          "y": 1,
+          "z": 10
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 18,
+          "y": 1,
+          "z": 10
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 12,
+          "y": 1,
+          "z": 12
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 10,
+          "y": 1,
+          "z": 7
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 7,
+          "y": 1,
+          "z": 10
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 13,
+          "y": 1,
+          "z": 10
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 10,
+          "y": 1,
+          "z": 10
+        },
+        "tag": "centre"
+      }
+    ],
+    "tags": [
+      "kingdom"
+    ]
+  },
+  {
+    "name": "throne",
+    "role": "FINAL_BOSS",
+    "size": {
+      "x": 21,
+      "y": 13,
+      "z": 21
+    },
+    "doors": [
+      {
+        "socket": "hall",
+        "face": "WEST",
+        "at": {
+          "x": 0,
+          "y": 1,
+          "z": 10
+        }
+      }
+    ],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 2,
+          "y": 1,
+          "z": 10
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 17,
+          "y": 1,
+          "z": 10
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 12,
+          "y": 1,
+          "z": 12
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 10,
+          "y": 1,
+          "z": 7
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 7,
+          "y": 1,
+          "z": 10
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 13,
+          "y": 1,
+          "z": 10
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 10,
+          "y": 1,
+          "z": 10
+        },
+        "tag": "centre"
+      }
+    ],
+    "tags": [
+      "kingdom"
+    ]
+  },
+  {
+    "name": "coronation",
+    "role": "FINAL_BOSS",
+    "size": {
+      "x": 25,
+      "y": 14,
+      "z": 23
+    },
+    "doors": [
+      {
+        "socket": "hall",
+        "face": "WEST",
+        "at": {
+          "x": 0,
+          "y": 1,
+          "z": 11
+        }
+      }
+    ],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 2,
+          "y": 1,
+          "z": 11
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 21,
+          "y": 1,
+          "z": 11
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 14,
+          "y": 1,
+          "z": 13
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 12,
+          "y": 1,
+          "z": 8
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 9,
+          "y": 1,
+          "z": 11
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 15,
+          "y": 1,
+          "z": 11
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 12,
+          "y": 1,
+          "z": 11
+        },
+        "tag": "centre"
+      }
+    ],
+    "tags": [
+      "kingdom"
+    ]
+  },
+  {
+    "name": "knell_customs",
+    "role": "START",
+    "size": {
+      "x": 55,
+      "y": 48,
+      "z": 55
+    },
+    "doors": [
+      {
+        "socket": "hall",
+        "face": "NORTH",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 0
+        }
+      }
+    ],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 47
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 18
+        },
+        "tag": ""
+      }
+    ],
+    "tags": [
+      "kingdom",
+      "knell"
+    ]
+  },
+  {
+    "name": "knell_scales",
+    "role": "BATTLE",
+    "size": {
+      "x": 55,
+      "y": 48,
+      "z": 55
+    },
+    "doors": [
+      {
+        "socket": "hall",
+        "face": "SOUTH",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 54
+        }
+      },
+      {
+        "socket": "hall",
+        "face": "EAST",
+        "at": {
+          "x": 54,
+          "y": 8,
+          "z": 27
+        }
+      }
+    ],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 45
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 45,
+          "y": 8,
+          "z": 27
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 22,
+          "y": 8,
+          "z": 18
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 33,
+          "y": 8,
+          "z": 36
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 27
+        },
+        "tag": "centre"
+      }
+    ],
+    "tags": [
+      "kingdom",
+      "knell"
+    ]
+  },
+  {
+    "name": "knell_spillway",
+    "role": "CONNECTOR",
+    "size": {
+      "x": 55,
+      "y": 48,
+      "z": 55
+    },
+    "doors": [
+      {
+        "socket": "hall",
+        "face": "WEST",
+        "at": {
+          "x": 0,
+          "y": 8,
+          "z": 27
+        }
+      },
+      {
+        "socket": "hall",
+        "face": "EAST",
+        "at": {
+          "x": 54,
+          "y": 12,
+          "z": 27
+        }
+      }
+    ],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 5,
+          "y": 8,
+          "z": 27
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 39,
+          "y": 12,
+          "z": 27
+        },
+        "tag": ""
+      }
+    ],
+    "tags": [
+      "kingdom",
+      "knell"
+    ]
+  },
+  {
+    "name": "knell_glass",
+    "role": "BATTLE",
+    "size": {
+      "x": 55,
+      "y": 48,
+      "z": 55
+    },
+    "doors": [
+      {
+        "socket": "hall",
+        "face": "WEST",
+        "at": {
+          "x": 0,
+          "y": 8,
+          "z": 27
+        }
+      },
+      {
+        "socket": "hall",
+        "face": "SOUTH",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 54
+        }
+      }
+    ],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 8,
+          "y": 8,
+          "z": 28
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 45
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 33,
+          "y": 8,
+          "z": 24
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 23,
+          "y": 8,
+          "z": 33
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 27
+        },
+        "tag": "centre"
+      }
+    ],
+    "tags": [
+      "kingdom",
+      "knell"
+    ]
+  },
+  {
+    "name": "knell_dyers",
+    "role": "BATTLE",
+    "size": {
+      "x": 55,
+      "y": 48,
+      "z": 55
+    },
+    "doors": [
+      {
+        "socket": "hall",
+        "face": "NORTH",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 0
+        }
+      },
+      {
+        "socket": "hall",
+        "face": "WEST",
+        "at": {
+          "x": 0,
+          "y": 8,
+          "z": 27
+        }
+      }
+    ],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 9
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 15,
+          "y": 8,
+          "z": 25
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 29,
+          "y": 8,
+          "z": 34
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 21,
+          "y": 8,
+          "z": 25
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 26
+        },
+        "tag": "centre"
+      }
+    ],
+    "tags": [
+      "kingdom",
+      "knell"
+    ]
+  },
+  {
+    "name": "knell_belfry",
+    "role": "OBJECTIVE",
+    "size": {
+      "x": 55,
+      "y": 48,
+      "z": 55
+    },
+    "doors": [
+      {
+        "socket": "hall",
+        "face": "EAST",
+        "at": {
+          "x": 54,
+          "y": 8,
+          "z": 27
+        }
+      }
+    ],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 48,
+          "y": 8,
+          "z": 27
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 14,
+          "y": 10,
+          "z": 27
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 22,
+          "y": 8,
+          "z": 27
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 30,
+          "y": 8,
+          "z": 18
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 30,
+          "y": 8,
+          "z": 36
+        },
+        "tag": ""
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 42,
+          "y": 8,
+          "z": 27
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 30,
+          "y": 8,
+          "z": 27
+        },
+        "tag": "centre"
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 24,
+          "y": 8,
+          "z": 32
+        },
+        "tag": "west"
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 36,
+          "y": 8,
+          "z": 22
+        },
+        "tag": "east"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 23,
+          "y": 8,
+          "z": 19
+        },
+        "tag": "reserve"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 25,
+          "y": 8,
+          "z": 37
+        },
+        "tag": "reserve"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 37,
+          "y": 8,
+          "z": 36
+        },
+        "tag": "reserve"
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 37,
+          "y": 8,
+          "z": 17
+        },
+        "tag": "reserve"
+      }
+    ],
+    "tags": [
+      "kingdom",
+      "knell"
+    ]
+  },
+  {
+    "name": "knell_mint",
+    "role": "CHEST",
+    "size": {
+      "x": 55,
+      "y": 48,
+      "z": 55
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 47
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 23,
+          "y": 8,
+          "z": 35
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 33,
+          "y": 8,
+          "z": 32
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 18,
+          "y": 8,
+          "z": 24
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 29,
+          "y": 8,
+          "z": 20
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 27
+        },
+        "tag": "centre"
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 37,
+          "y": 8,
+          "z": 37
+        },
+        "tag": ""
+      },
+      {
+        "type": "CHEST",
+        "at": {
+          "x": 27,
+          "y": 10,
+          "z": 10
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 34,
+          "y": 10,
+          "z": 11
+        },
+        "tag": ""
+      }
+    ],
+    "tags": [
+      "kingdom",
+      "knell",
+      "chest_bronze"
+    ]
+  },
+  {
+    "name": "knell_assay",
+    "role": "CHEST",
+    "size": {
+      "x": 55,
+      "y": 48,
+      "z": 55
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 47
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 31,
+          "y": 8,
+          "z": 36
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 21,
+          "y": 8,
+          "z": 33
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 37,
+          "y": 8,
+          "z": 28
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 16,
+          "y": 8,
+          "z": 24
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 23,
+          "y": 8,
+          "z": 20
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 32,
+          "y": 8,
+          "z": 21
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 32
+        },
+        "tag": "centre"
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 18,
+          "y": 8,
+          "z": 37
+        },
+        "tag": ""
+      },
+      {
+        "type": "CHEST",
+        "at": {
+          "x": 27,
+          "y": 11,
+          "z": 10
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 20,
+          "y": 11,
+          "z": 11
+        },
+        "tag": ""
+      }
+    ],
+    "tags": [
+      "kingdom",
+      "knell",
+      "chest_silver"
+    ]
+  },
+  {
+    "name": "knell_regalia",
+    "role": "CHEST",
+    "size": {
+      "x": 55,
+      "y": 48,
+      "z": 55
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 47
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 22,
+          "y": 8,
+          "z": 37
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 31,
+          "y": 8,
+          "z": 35
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 16,
+          "y": 8,
+          "z": 31
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 38,
+          "y": 8,
+          "z": 29
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 24,
+          "y": 8,
+          "z": 28
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 32,
+          "y": 8,
+          "z": 24
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 19,
+          "y": 8,
+          "z": 21
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 20
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 24
+        },
+        "tag": "centre"
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 37,
+          "y": 8,
+          "z": 37
+        },
+        "tag": ""
+      },
+      {
+        "type": "CHEST",
+        "at": {
+          "x": 27,
+          "y": 12,
+          "z": 10
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 34,
+          "y": 12,
+          "z": 11
+        },
+        "tag": ""
+      }
+    ],
+    "tags": [
+      "kingdom",
+      "knell",
+      "chest_gold"
+    ]
+  },
+  {
+    "name": "knell_keel",
+    "role": "MERCHANT",
+    "size": {
+      "x": 55,
+      "y": 48,
+      "z": 55
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 47
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 23,
+          "y": 8,
+          "z": 36
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 32,
+          "y": 8,
+          "z": 33
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 17,
+          "y": 8,
+          "z": 28
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 36,
+          "y": 8,
+          "z": 24
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 26,
+          "y": 8,
+          "z": 20
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 23,
+          "y": 8,
+          "z": 25
+        },
+        "tag": "centre"
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 38,
+          "y": 8,
+          "z": 37
+        },
+        "tag": ""
+      },
+      {
+        "type": "MERCHANT",
+        "at": {
+          "x": 33,
+          "y": 10,
+          "z": 9
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 24,
+          "y": 10,
+          "z": 12
+        },
+        "tag": ""
+      }
+    ],
+    "tags": [
+      "kingdom",
+      "knell",
+      "merchant"
+    ]
+  }
+]

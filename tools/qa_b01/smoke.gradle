@@ -1,0 +1,27 @@
+// Use only in a fresh combined A+B dev tree. Supply -PmapJar and -PmapTests.
+// Keep the staging project's Java sources, feed processResources the actual test JAR.
+gradle.beforeProject { project ->
+    if (project.parent != null) return
+    project.afterEvaluate {
+        def mod = project.file(project.property('mapJar'))
+        def tests = project.file(project.property('mapTests'))
+        assert mod.isFile() && new File(tests, 'MapExportTests.java').isFile()
+        project.sourceSets.main.resources.setSrcDirs([])
+        project.tasks.named('processResources').configure {
+            from(project.zipTree(mod)) {
+                exclude '**/*.class', 'META-INF/MANIFEST.MF'
+            }
+        }
+        project.sourceSets.dev.java.setSrcDirs([tests])
+        if (project.hasProperty('mapRealtime')) {
+            project.tasks.named('runServer').configure {
+                maxHeapSize = '1600m'
+                jvmArgs '-XX:ActiveProcessorCount=2', '-Dlastcitadel.mapTiming=true'
+            }
+        }
+        project.tasks.named('runGameTestServer').configure {
+            maxHeapSize = '1600m'
+            jvmArgs '-XX:ActiveProcessorCount=2'
+        }
+    }
+}

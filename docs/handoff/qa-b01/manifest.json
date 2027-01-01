@@ -1,0 +1,1372 @@
+{
+  "schema": 1,
+  "worldId": "lastcitadel:cursed_kingdom",
+  "rooms": [
+    {
+      "structure": "lastcitadel:kingdom/knell_customs",
+      "role": "START",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [
+        {
+          "socket": "hall",
+          "face": "NORTH",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 0
+          }
+        }
+      ],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 47
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 18
+          },
+          "tag": ""
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell"
+      ]
+    },
+    {
+      "structure": "lastcitadel:kingdom/knell_scales",
+      "role": "BATTLE",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [
+        {
+          "socket": "hall",
+          "face": "SOUTH",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 54
+          }
+        },
+        {
+          "socket": "hall",
+          "face": "EAST",
+          "at": {
+            "x": 54,
+            "y": 8,
+            "z": 27
+          }
+        }
+      ],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 45
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 45,
+            "y": 8,
+            "z": 27
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 22,
+            "y": 8,
+            "z": 18
+          },
+          "tag": ""
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 33,
+            "y": 8,
+            "z": 36
+          },
+          "tag": ""
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 27
+          },
+          "tag": "centre"
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell"
+      ]
+    },
+    {
+      "structure": "lastcitadel:kingdom/knell_spillway",
+      "role": "CONNECTOR",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [
+        {
+          "socket": "hall",
+          "face": "WEST",
+          "at": {
+            "x": 0,
+            "y": 8,
+            "z": 27
+          }
+        },
+        {
+          "socket": "hall",
+          "face": "EAST",
+          "at": {
+            "x": 54,
+            "y": 12,
+            "z": 27
+          }
+        }
+      ],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 5,
+            "y": 8,
+            "z": 27
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 39,
+            "y": 12,
+            "z": 27
+          },
+          "tag": ""
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell"
+      ]
+    },
+    {
+      "structure": "lastcitadel:kingdom/knell_glass",
+      "role": "BATTLE",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [
+        {
+          "socket": "hall",
+          "face": "WEST",
+          "at": {
+            "x": 0,
+            "y": 8,
+            "z": 27
+          }
+        },
+        {
+          "socket": "hall",
+          "face": "SOUTH",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 54
+          }
+        }
+      ],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 8,
+            "y": 8,
+            "z": 28
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 45
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 33,
+            "y": 8,
+            "z": 24
+          },
+          "tag": ""
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 23,
+            "y": 8,
+            "z": 33
+          },
+          "tag": ""
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 27
+          },
+          "tag": "centre"
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell"
+      ]
+    },
+    {
+      "structure": "lastcitadel:kingdom/knell_dyers",
+      "role": "BATTLE",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [
+        {
+          "socket": "hall",
+          "face": "NORTH",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 0
+          }
+        },
+        {
+          "socket": "hall",
+          "face": "WEST",
+          "at": {
+            "x": 0,
+            "y": 8,
+            "z": 27
+          }
+        }
+      ],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 9
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 15,
+            "y": 8,
+            "z": 25
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 29,
+            "y": 8,
+            "z": 34
+          },
+          "tag": ""
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 21,
+            "y": 8,
+            "z": 25
+          },
+          "tag": ""
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 26
+          },
+          "tag": "centre"
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell"
+      ]
+    },
+    {
+      "structure": "lastcitadel:kingdom/knell_belfry",
+      "role": "OBJECTIVE",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [
+        {
+          "socket": "hall",
+          "face": "EAST",
+          "at": {
+            "x": 54,
+            "y": 8,
+            "z": 27
+          }
+        }
+      ],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 48,
+            "y": 8,
+            "z": 27
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 14,
+            "y": 10,
+            "z": 27
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 22,
+            "y": 8,
+            "z": 27
+          },
+          "tag": ""
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 30,
+            "y": 8,
+            "z": 18
+          },
+          "tag": ""
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 30,
+            "y": 8,
+            "z": 36
+          },
+          "tag": ""
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 42,
+            "y": 8,
+            "z": 27
+          },
+          "tag": ""
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 30,
+            "y": 8,
+            "z": 27
+          },
+          "tag": "centre"
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 24,
+            "y": 8,
+            "z": 32
+          },
+          "tag": "west"
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 36,
+            "y": 8,
+            "z": 22
+          },
+          "tag": "east"
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 23,
+            "y": 8,
+            "z": 19
+          },
+          "tag": "reserve"
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 25,
+            "y": 8,
+            "z": 37
+          },
+          "tag": "reserve"
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 37,
+            "y": 8,
+            "z": 36
+          },
+          "tag": "reserve"
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 37,
+            "y": 8,
+            "z": 17
+          },
+          "tag": "reserve"
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell"
+      ]
+    },
+    {
+      "structure": "lastcitadel:kingdom/knell_mint",
+      "role": "CHEST",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 47
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 23,
+            "y": 8,
+            "z": 35
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 33,
+            "y": 8,
+            "z": 32
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 18,
+            "y": 8,
+            "z": 24
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 29,
+            "y": 8,
+            "z": 20
+          },
+          "tag": ""
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 27
+          },
+          "tag": "centre"
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 37,
+            "y": 8,
+            "z": 37
+          },
+          "tag": ""
+        },
+        {
+          "type": "CHEST",
+          "at": {
+            "x": 27,
+            "y": 10,
+            "z": 10
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 34,
+            "y": 10,
+            "z": 11
+          },
+          "tag": ""
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell",
+        "chest_bronze"
+      ]
+    },
+    {
+      "structure": "lastcitadel:kingdom/knell_assay",
+      "role": "CHEST",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 47
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 31,
+            "y": 8,
+            "z": 36
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 21,
+            "y": 8,
+            "z": 33
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 37,
+            "y": 8,
+            "z": 28
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 16,
+            "y": 8,
+            "z": 24
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 23,
+            "y": 8,
+            "z": 20
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 32,
+            "y": 8,
+            "z": 21
+          },
+          "tag": ""
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 32
+          },
+          "tag": "centre"
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 18,
+            "y": 8,
+            "z": 37
+          },
+          "tag": ""
+        },
+        {
+          "type": "CHEST",
+          "at": {
+            "x": 27,
+            "y": 11,
+            "z": 10
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 20,
+            "y": 11,
+            "z": 11
+          },
+          "tag": ""
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell",
+        "chest_silver"
+      ]
+    },
+    {
+      "structure": "lastcitadel:kingdom/knell_regalia",
+      "role": "CHEST",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 47
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 22,
+            "y": 8,
+            "z": 37
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 31,
+            "y": 8,
+            "z": 35
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 16,
+            "y": 8,
+            "z": 31
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 38,
+            "y": 8,
+            "z": 29
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 24,
+            "y": 8,
+            "z": 28
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 32,
+            "y": 8,
+            "z": 24
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 19,
+            "y": 8,
+            "z": 21
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 20
+          },
+          "tag": ""
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 24
+          },
+          "tag": "centre"
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 37,
+            "y": 8,
+            "z": 37
+          },
+          "tag": ""
+        },
+        {
+          "type": "CHEST",
+          "at": {
+            "x": 27,
+            "y": 12,
+            "z": 10
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 34,
+            "y": 12,
+            "z": 11
+          },
+          "tag": ""
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell",
+        "chest_gold"
+      ]
+    },
+    {
+      "structure": "lastcitadel:kingdom/knell_keel",
+      "role": "MERCHANT",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 47
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 23,
+            "y": 8,
+            "z": 36
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 32,
+            "y": 8,
+            "z": 33
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 17,
+            "y": 8,
+            "z": 28
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 36,
+            "y": 8,
+            "z": 24
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 26,
+            "y": 8,
+            "z": 20
+          },
+          "tag": ""
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 23,
+            "y": 8,
+            "z": 25
+          },
+          "tag": "centre"
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 38,
+            "y": 8,
+            "z": 37
+          },
+          "tag": ""
+        },
+        {
+          "type": "MERCHANT",
+          "at": {
+            "x": 33,
+            "y": 10,
+            "z": 9
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 24,
+            "y": 10,
+            "z": 12
+          },
+          "tag": ""
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell",
+        "merchant"
+      ]
+    }
+  ],
+  "workshops": [
+    {
+      "id": "noon",
+      "commit": "ab70d4bcd7dc4f8b895bb39c2e89cc813d7fd09f",
+      "manifestSha256": "976f0cf101068acccc3a88ad136509fd058f1a5893c55d03eb8c9ddfda633b64",
+      "level": "LastCitadel-BR02-Streets",
+      "placements": [
+        {
+          "key": "customs",
+          "title": "Застава солеваров",
+          "structure": "lastcitadel:kingdom/knell_customs",
+          "min": {
+            "x": -82,
+            "y": 76,
+            "z": 0
+          },
+          "rotation": 0,
+          "markerFacing": [
+            "NORTH",
+            "NORTH"
+          ],
+          "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_customs.nbt",
+          "sha256": "4a093e37639449641dcf3000cb442877c315f699a3231277ebe033e939f435b6",
+          "blocks": 16308,
+          "clipboard": "schematics/knell_customs.schem",
+          "sourceNbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_customs.nbt",
+          "schematicSha256": "da3738f5a04219ef9817ab07c47e531d916d902d8c25ac6c97ea0de2816fc4a7"
+        },
+        {
+          "key": "scales",
+          "title": "Площадь весов",
+          "structure": "lastcitadel:kingdom/knell_scales",
+          "min": {
+            "x": -82,
+            "y": 76,
+            "z": -55
+          },
+          "rotation": 0,
+          "markerFacing": [
+            "NORTH",
+            "EAST",
+            "SOUTH",
+            "WEST",
+            "SOUTH"
+          ],
+          "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_scales.nbt",
+          "sha256": "f9393805679fdbb8ff370f503d6ccda18a415d73f0f024bed89cafe14be4ba3b",
+          "blocks": 16377,
+          "clipboard": "schematics/knell_scales.schem",
+          "sourceNbt": "art/knell/noon/resources/data/lastcitadel/structure/kingdom/knell_scales.nbt",
+          "schematicSha256": "2dd8c303cfcbc27ab7923da2fa8c500471e975c8eecacb4e889ae8fc80ef8362"
+        },
+        {
+          "key": "spillway",
+          "title": "Сухой водосброс",
+          "structure": "lastcitadel:kingdom/knell_spillway",
+          "min": {
+            "x": -27,
+            "y": 76,
+            "z": -55
+          },
+          "rotation": 0,
+          "markerFacing": [
+            "EAST",
+            "EAST"
+          ],
+          "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_spillway.nbt",
+          "sha256": "875d91c6c79a018cdafe69e40276ebedc27d91a91ee15ec262fe374bf12047b3",
+          "blocks": 21870,
+          "clipboard": "schematics/knell_spillway.schem",
+          "sourceNbt": "art/knell/noon/resources/data/lastcitadel/structure/kingdom/knell_spillway.nbt",
+          "schematicSha256": "f0075cb332a0de9650933184413ec435df71703e63681fba2f9422e4683bc0a9"
+        },
+        {
+          "key": "glass",
+          "title": "Стекольный ряд",
+          "structure": "lastcitadel:kingdom/knell_glass",
+          "min": {
+            "x": 28,
+            "y": 80,
+            "z": -55
+          },
+          "rotation": 0,
+          "markerFacing": [
+            "EAST",
+            "SOUTH",
+            "WEST",
+            "NORTH",
+            "WEST"
+          ],
+          "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_glass.nbt",
+          "sha256": "1417c0cce66d17ac22958dc6b95fdb7b37f2642d88f92e1610ef178264471b82",
+          "blocks": 18296,
+          "clipboard": "schematics/knell_glass.schem",
+          "sourceNbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_glass.nbt",
+          "schematicSha256": "b4059d3b414646adcb8bc23ed85b62f2962b3f44923ebf0947db8e6dc500f241"
+        },
+        {
+          "key": "dyers",
+          "title": "Двор красильщиков",
+          "structure": "lastcitadel:kingdom/knell_dyers",
+          "min": {
+            "x": 28,
+            "y": 80,
+            "z": 0
+          },
+          "rotation": 0,
+          "markerFacing": [
+            "SOUTH",
+            "WEST",
+            "NORTH",
+            "EAST",
+            "NORTH"
+          ],
+          "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_dyers.nbt",
+          "sha256": "6c63493f1985617f5923bc844d04792745e487e4a8d994df57c5f2c8b32f647c",
+          "blocks": 18202,
+          "clipboard": "schematics/knell_dyers.schem",
+          "sourceNbt": "art/knell/noon/resources/data/lastcitadel/structure/kingdom/knell_dyers.nbt",
+          "schematicSha256": "b08677990609672faf401f03a80faef9a373a1b4f53fb97d0162bde93a22a0d4"
+        },
+        {
+          "key": "belfry",
+          "title": "Площадь Глухого звона",
+          "structure": "lastcitadel:kingdom/knell_belfry",
+          "min": {
+            "x": -27,
+            "y": 80,
+            "z": 0
+          },
+          "rotation": 0,
+          "markerFacing": [
+            "WEST",
+            "WEST",
+            "EAST",
+            "SOUTH",
+            "NORTH",
+            "WEST",
+            "EAST",
+            "EAST",
+            "WEST",
+            "EAST",
+            "NORTH",
+            "NORTH",
+            "SOUTH"
+          ],
+          "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_belfry.nbt",
+          "sha256": "7d9953624713f457381bf63d9fe7d69e9fa6a1605d3b817dfde0a54cdf6adb50",
+          "blocks": 18848,
+          "clipboard": "schematics/knell_belfry.schem",
+          "sourceNbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_belfry.nbt",
+          "schematicSha256": "6afceb8abc2545f33724ffc1c584228c65de9014a34830d38ff0c454f2f2c53f"
+        }
+      ],
+      "joins": [
+        {
+          "start": "customs",
+          "end": "scales",
+          "feetWorld": [
+            {
+              "x": -55,
+              "y": 84,
+              "z": 0
+            },
+            {
+              "x": -55,
+              "y": 84,
+              "z": -1
+            }
+          ]
+        },
+        {
+          "start": "scales",
+          "end": "spillway",
+          "feetWorld": [
+            {
+              "x": -28,
+              "y": 84,
+              "z": -28
+            },
+            {
+              "x": -27,
+              "y": 84,
+              "z": -28
+            }
+          ]
+        },
+        {
+          "start": "spillway",
+          "end": "glass",
+          "feetWorld": [
+            {
+              "x": 27,
+              "y": 88,
+              "z": -28
+            },
+            {
+              "x": 28,
+              "y": 88,
+              "z": -28
+            }
+          ]
+        },
+        {
+          "start": "glass",
+          "end": "dyers",
+          "feetWorld": [
+            {
+              "x": 55,
+              "y": 88,
+              "z": -1
+            },
+            {
+              "x": 55,
+              "y": 88,
+              "z": 0
+            }
+          ]
+        },
+        {
+          "start": "dyers",
+          "end": "belfry",
+          "feetWorld": [
+            {
+              "x": 28,
+              "y": 88,
+              "z": 27
+            },
+            {
+              "x": 27,
+              "y": 88,
+              "z": 27
+            }
+          ]
+        }
+      ],
+      "sheet": "schematics/knell.schem",
+      "creativeDelta": {
+        "absent": {
+          "lastcitadel:inn_oaths": 12,
+          "minecraft:dead_bush": 5,
+          "minecraft:glow_lichen": 9,
+          "minecraft:hanging_roots": 29,
+          "minecraft:ladder": 2,
+          "minecraft:vine": 11
+        },
+        "changedStates": {
+          "minecraft:dark_oak_fence": 4,
+          "minecraft:iron_bars": 27,
+          "minecraft:tuff_brick_wall": 6
+        }
+      }
+    },
+    {
+      "id": "approaches",
+      "commit": "d8c332ef0973ebdc952da14f1cdcc66de2806761",
+      "manifestSha256": "665f22c4ba554c82e0b9bbb2814553b730e58f7d816b285077f4c43e421b10bc",
+      "level": "LastCitadel-BR02-Approaches",
+      "placements": [
+        {
+          "key": "mint",
+          "title": "Медный оттиск",
+          "structure": "lastcitadel:kingdom/knell_mint",
+          "min": {
+            "x": -82,
+            "y": 76,
+            "z": 0
+          },
+          "rotation": 0,
+          "markerFacing": [
+            "NORTH",
+            "SOUTH",
+            "SOUTH",
+            "EAST",
+            "SOUTH",
+            "NORTH",
+            "WEST",
+            "SOUTH",
+            "SOUTH"
+          ],
+          "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_mint.nbt",
+          "sha256": "12da08e2ad32e401204f9b82e57348779c33e1ffea20da2c3acfe3aaf42cfbf3",
+          "blocks": 19721,
+          "clipboard": "schematics/knell_mint.schem",
+          "guards": 4,
+          "internalHall": {
+            "at": {
+              "x": 27,
+              "y": 8,
+              "z": 42
+            },
+            "width": 7,
+            "height": 4,
+            "depth": 3
+          },
+          "sourceNbt": "art/knell/approaches/resources/data/lastcitadel/structure/kingdom/knell_mint.nbt",
+          "schematicSha256": "17f25df0b25f580bfc850b408b6ff543c9b74947f2c5fba57b26dbcdb3f352c5"
+        },
+        {
+          "key": "assay",
+          "title": "Расколотые весы",
+          "structure": "lastcitadel:kingdom/knell_assay",
+          "min": {
+            "x": -27,
+            "y": 76,
+            "z": 0
+          },
+          "rotation": 0,
+          "markerFacing": [
+            "NORTH",
+            "SOUTH",
+            "SOUTH",
+            "WEST",
+            "EAST",
+            "SOUTH",
+            "SOUTH",
+            "NORTH",
+            "EAST",
+            "SOUTH",
+            "SOUTH"
+          ],
+          "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_assay.nbt",
+          "sha256": "59273bf73cacbdc07af45dd2b2ffade11b3d92a1c35748458e4461a508f6ee15",
+          "blocks": 23333,
+          "clipboard": "schematics/knell_assay.schem",
+          "guards": 6,
+          "internalHall": {
+            "at": {
+              "x": 27,
+              "y": 8,
+              "z": 42
+            },
+            "width": 7,
+            "height": 4,
+            "depth": 3
+          },
+          "sourceNbt": "art/knell/approaches/resources/data/lastcitadel/structure/kingdom/knell_assay.nbt",
+          "schematicSha256": "098489de3a0b36d9120253cef7e5b33cc7bb374c3c3a809ec6711db65e8bc9fc"
+        },
+        {
+          "key": "regalia",
+          "title": "Венец регента",
+          "structure": "lastcitadel:kingdom/knell_regalia",
+          "min": {
+            "x": -82,
+            "y": 76,
+            "z": -55
+          },
+          "rotation": 0,
+          "markerFacing": [
+            "NORTH",
+            "SOUTH",
+            "SOUTH",
+            "EAST",
+            "WEST",
+            "SOUTH",
+            "SOUTH",
+            "EAST",
+            "SOUTH",
+            "SOUTH",
+            "WEST",
+            "SOUTH",
+            "SOUTH"
+          ],
+          "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_regalia.nbt",
+          "sha256": "7b5a5b445cb70fdc2a4a939c684865eff88bd2210391cd75e0a70a268ba72e57",
+          "blocks": 24045,
+          "clipboard": "schematics/knell_regalia.schem",
+          "guards": 8,
+          "internalHall": {
+            "at": {
+              "x": 27,
+              "y": 8,
+              "z": 42
+            },
+            "width": 7,
+            "height": 4,
+            "depth": 3
+          },
+          "sourceNbt": "art/knell/approaches/resources/data/lastcitadel/structure/kingdom/knell_regalia.nbt",
+          "schematicSha256": "34844fbb3948dff36d2e05434a767a9e87e341fe0ee1f2dafe9c5c0627547a41"
+        },
+        {
+          "key": "keel",
+          "title": "Приют под килем",
+          "structure": "lastcitadel:kingdom/knell_keel",
+          "min": {
+            "x": -27,
+            "y": 76,
+            "z": -55
+          },
+          "rotation": 0,
+          "markerFacing": [
+            "NORTH",
+            "SOUTH",
+            "SOUTH",
+            "EAST",
+            "SOUTH",
+            "SOUTH",
+            "NORTH",
+            "WEST",
+            "SOUTH",
+            "SOUTH"
+          ],
+          "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_keel.nbt",
+          "sha256": "cdfb85148831a7d97df7058ecd399b1edd4db0d83f25375b2b2a92cefc9e34de",
+          "blocks": 19199,
+          "clipboard": "schematics/knell_keel.schem",
+          "guards": 5,
+          "internalHall": {
+            "at": {
+              "x": 27,
+              "y": 8,
+              "z": 42
+            },
+            "width": 7,
+            "height": 4,
+            "depth": 3
+          },
+          "sourceNbt": "art/knell/approaches/resources/data/lastcitadel/structure/kingdom/knell_keel.nbt",
+          "schematicSha256": "2971a46b9c43819f758f588c1247798ac5f9210d1c366c6d05fcb2c23a50da34"
+        }
+      ],
+      "joins": [],
+      "sheet": "schematics/knell-approaches.schem",
+      "creativeDelta": {
+        "absent": {},
+        "changedStates": {}
+      }
+    }
+  ]
+}

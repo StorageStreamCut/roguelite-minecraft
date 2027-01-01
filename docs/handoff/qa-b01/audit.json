@@ -1,0 +1,177 @@
+{
+  "approved": {
+    "noon": "ab70d4bcd7dc4f8b895bb39c2e89cc813d7fd09f",
+    "approaches": "d8c332ef0973ebdc952da14f1cdcc66de2806761"
+  },
+  "tidewatchCommit": "4941b540f05b6a282775808e392d04c1a16eec25",
+  "baseline": {
+    "sha256": "3abe99f1cdb5951eeb775de803c13bc1cfb233d8f24dfa6989ac570453f6ad1a",
+    "files": 2957,
+    "classes": 318,
+    "assets": 2533,
+    "data": 103,
+    "roomsSha256": "5eba26efa1dbf898dd8cb7c5691805ef3c5dc7ef687b119e8c0b16ae0f45aea4",
+    "rows": 29,
+    "roles": {
+      "BATTLE": [
+        "hall",
+        "cistern",
+        "prison",
+        "barracks",
+        "street",
+        "chapel"
+      ],
+      "CHEST": [
+        "knell_mint",
+        "knell_assay",
+        "knell_regalia"
+      ],
+      "CONNECTOR": [
+        "bridge",
+        "elbow",
+        "cloister"
+      ],
+      "EVENT": [
+        "tribunal",
+        "archive",
+        "eclipse"
+      ],
+      "FINAL_BOSS": [
+        "throne",
+        "coronation"
+      ],
+      "LOBBY": [
+        "court"
+      ],
+      "MERCHANT": [
+        "knell_keel"
+      ],
+      "MINIBOSS": [
+        "lists",
+        "rampart"
+      ],
+      "OBJECTIVE": [
+        "altar",
+        "choir",
+        "crypt",
+        "seal"
+      ],
+      "REST": [
+        "hearth",
+        "spring"
+      ],
+      "START": [
+        "gate",
+        "vestry"
+      ]
+    },
+    "kingdomNbt": 34,
+    "orphanNbt": [
+      "bronze",
+      "caravan",
+      "gold",
+      "market",
+      "silver"
+    ],
+    "metadataOnly": []
+  },
+  "test": {
+    "sha256": "266b35a0b03ed30ca4019c5d036a92c3fbe848ee2a26f9407933ca37f7fe7372",
+    "files": 2940,
+    "classes": 318,
+    "assets": 2533,
+    "data": 86,
+    "roomsSha256": "008ec891c69a7f3660228b9b30ba10be7871293baf97a9610eb6b7a9c265aee6",
+    "rows": 20,
+    "roles": {
+      "BATTLE": [
+        "knell_scales",
+        "knell_glass",
+        "knell_dyers"
+      ],
+      "CHEST": [
+        "knell_mint",
+        "knell_assay",
+        "knell_regalia"
+      ],
+      "CONNECTOR": [
+        "knell_spillway"
+      ],
+      "EVENT": [
+        "tribunal",
+        "archive",
+        "eclipse"
+      ],
+      "FINAL_BOSS": [
+        "throne",
+        "coronation"
+      ],
+      "LOBBY": [
+        "court"
+      ],
+      "MERCHANT": [
+        "knell_keel"
+      ],
+      "MINIBOSS": [
+        "lists",
+        "rampart"
+      ],
+      "OBJECTIVE": [
+        "knell_belfry"
+      ],
+      "REST": [
+        "hearth",
+        "spring"
+      ],
+      "START": [
+        "knell_customs"
+      ]
+    },
+    "kingdomNbt": 19,
+    "orphanNbt": [],
+    "metadataOnly": [
+      "court"
+    ]
+  },
+  "geometry": {
+    "noon": {
+      "blocks": 109901,
+      "blockEntities": 34,
+      "propsCR03": 1305,
+      "markers": 32,
+      "doors": 10
+    },
+    "approaches": {
+      "blocks": 86298,
+      "blockEntities": 19,
+      "propsCR03": 980,
+      "markers": 43,
+      "doors": 0
+    },
+    "blockIds": 147,
+    "assets": 976
+  },
+  "tidewatch": {
+    "chunks": 180,
+    "islandChunks": 130,
+    "blocks": 220877,
+    "states": 1165,
+    "blockEntities": 39,
+    "decor": 75919,
+    "waterlogged": 0,
+    "seaCells": 33160,
+    "markers": 21,
+    "floors": {
+      "lastcitadel:inn_beam[axis=z]": 1,
+      "lastcitadel:inn_boards": 6,
+      "lastcitadel:inn_flagstone": 4,
+      "lastcitadel:inn_hearthrug": 1,
+      "lastcitadel:tide_ash": 3,
+      "lastcitadel:tide_chart[facing=north,piece=17]": 1,
+      "lastcitadel:tide_cloth_5": 1,
+      "lastcitadel:tide_garnet": 1,
+      "lastcitadel:tide_moon_seal": 1,
+      "lastcitadel:tide_road": 2
+    }
+  }
+}

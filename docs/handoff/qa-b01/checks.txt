@@ -1,0 +1,125 @@
+QAB01 PLANS seeds=2048 joins=9162 turns=24 slopes=[0, -4, 4] lengths=[4, 5, 6, 7] samples=12
+QAB01 COMPAT mixed=1024 single=1024 totalSamples=64
+QAB01 READY seed=0 spawn=Point[x=1031, y=88, z=27] chunks=65 [knell_customs@1, knell_scales@1, knell_dyers@0, knell_scales@0, knell_belfry@3]
+QAB01 READY seed=1 spawn=Point[x=1051, y=88, z=7] chunks=71 [knell_customs@2, knell_glass@2, knell_spillway@0, knell_glass@1, knell_belfry@1]
+QAB01 READY seed=2 spawn=Point[x=1031, y=88, z=27] chunks=56 [knell_customs@1, knell_dyers@0, knell_scales@1, knell_belfry@0]
+QAB01 READY seed=3 spawn=Point[x=1071, y=88, z=27] chunks=88 [knell_customs@3, knell_glass@3, knell_dyers@1, knell_glass@0, knell_dyers@0, knell_belfry@0]
+QAB01 READY seed=4 spawn=Point[x=1051, y=88, z=47] chunks=88 [knell_customs@0, knell_glass@3, knell_spillway@0, knell_scales@1, knell_dyers@0, knell_belfry@0]
+QAB01 READY seed=5 spawn=Point[x=1031, y=88, z=27] chunks=56 [knell_customs@1, knell_scales@1, knell_glass@2, knell_belfry@2]
+QAB01 READY seed=6 spawn=Point[x=1051, y=88, z=7] chunks=56 [knell_customs@2, knell_scales@2, knell_spillway@0, knell_belfry@0]
+QAB01 READY seed=8 spawn=Point[x=1051, y=88, z=7] chunks=56 [knell_customs@2, knell_scales@3, knell_dyers@3, knell_belfry@3]
+QAB01 READY seed=10 spawn=Point[x=1071, y=88, z=27] chunks=96 [knell_customs@3, knell_scales@0, knell_glass@2, knell_scales@1, knell_glass@2, knell_dyers@0, knell_belfry@1]
+QAB01 READY seed=11 spawn=Point[x=1051, y=88, z=47] chunks=92 [knell_customs@0, knell_dyers@3, knell_spillway@2, knell_dyers@2, knell_glass@1, knell_belfry@0]
+QAB01 READY seed=15 spawn=Point[x=1031, y=88, z=27] chunks=96 [knell_customs@1, knell_glass@1, knell_spillway@1, knell_scales@1, knell_glass@2, knell_dyers@2, knell_belfry@2]
+QAB01 READY seed=16 spawn=Point[x=1031, y=88, z=27] chunks=92 [knell_customs@1, knell_glass@1, knell_spillway@3, knell_dyers@2, knell_scales@2, knell_belfry@1]
+QAB01 READY seed=0 spawn=Point[x=1031, y=88, z=27] chunks=16 [knell_mint@1]
+QAB01 READY seed=3 spawn=Point[x=1051, y=88, z=7] chunks=16 [knell_mint@2]
+QAB01 READY seed=5 spawn=Point[x=1071, y=88, z=27] chunks=16 [knell_mint@3]
+QAB01 READY seed=11 spawn=Point[x=1051, y=88, z=47] chunks=16 [knell_mint@0]
+QAB01 READY seed=0 spawn=Point[x=1031, y=88, z=27] chunks=16 [knell_assay@1]
+QAB01 READY seed=3 spawn=Point[x=1051, y=88, z=7] chunks=16 [knell_assay@2]
+QAB01 READY seed=5 spawn=Point[x=1071, y=88, z=27] chunks=16 [knell_assay@3]
+QAB01 READY seed=11 spawn=Point[x=1051, y=88, z=47] chunks=16 [knell_assay@0]
+QAB01 READY seed=0 spawn=Point[x=1031, y=88, z=27] chunks=16 [knell_regalia@1]
+QAB01 READY seed=3 spawn=Point[x=1051, y=88, z=7] chunks=16 [knell_regalia@2]
+QAB01 READY seed=5 spawn=Point[x=1071, y=88, z=27] chunks=16 [knell_regalia@3]
+QAB01 READY seed=11 spawn=Point[x=1051, y=88, z=47] chunks=16 [knell_regalia@0]
+QAB01 READY seed=0 spawn=Point[x=1031, y=88, z=27] chunks=16 [knell_keel@1]
+QAB01 READY seed=3 spawn=Point[x=1051, y=88, z=7] chunks=16 [knell_keel@2]
+QAB01 READY seed=5 spawn=Point[x=1071, y=88, z=27] chunks=16 [knell_keel@3]
+QAB01 READY seed=11 spawn=Point[x=1051, y=88, z=47] chunks=16 [knell_keel@0]
+QAB01 READY seed=0 spawn=Point[x=1071, y=88, z=27] chunks=66 [knell_customs@3, knell_scales@3, knell_dyers@2, knell_scales@2, lists@3]
+QAB01 READY seed=1 spawn=Point[x=1051, y=88, z=47] chunks=62 [knell_customs@0, knell_glass@0, knell_spillway@0, knell_glass@2, rampart@3]
+QAB01 READY seed=2 spawn=Point[x=1051, y=88, z=47] chunks=52 [knell_customs@0, knell_dyers@3, knell_scales@0, lists@1]
+QAB01 READY seed=4 spawn=Point[x=1031, y=88, z=27] chunks=73 [knell_customs@1, knell_glass@0, knell_spillway@1, knell_scales@2, knell_dyers@2, rampart@1]
+QAB01 READY seed=5 spawn=Point[x=1031, y=88, z=27] chunks=44 [knell_customs@1, knell_scales@1, knell_glass@2, lists@0]
+QAB01 READY seed=7 spawn=Point[x=1071, y=88, z=27] chunks=46 [knell_customs@3, knell_dyers@2, knell_glass@1, rampart@2]
+QAB01 READY seed=16 spawn=Point[x=1051, y=88, z=47] chunks=76 [knell_customs@0, knell_glass@0, knell_spillway@0, knell_dyers@1, knell_scales@1, lists@2]
+QAB01 READY seed=23 spawn=Point[x=1031, y=88, z=27] chunks=44 [knell_customs@1, knell_scales@1, knell_dyers@1, rampart@0]
+QAB01 READY seed=0 spawn=Point[x=1071, y=88, z=27] chunks=66 [knell_customs@3, knell_scales@3, knell_dyers@2, knell_scales@2, throne@3]
+QAB01 READY seed=1 spawn=Point[x=1051, y=88, z=47] chunks=62 [knell_customs@0, knell_glass@0, knell_spillway@0, knell_glass@2, coronation@3]
+QAB01 READY seed=2 spawn=Point[x=1051, y=88, z=47] chunks=52 [knell_customs@0, knell_dyers@3, knell_scales@0, throne@1]
+QAB01 READY seed=4 spawn=Point[x=1031, y=88, z=27] chunks=73 [knell_customs@1, knell_glass@0, knell_spillway@1, knell_scales@2, knell_dyers@2, coronation@1]
+QAB01 READY seed=5 spawn=Point[x=1031, y=88, z=27] chunks=44 [knell_customs@1, knell_scales@1, knell_glass@2, throne@0]
+QAB01 READY seed=7 spawn=Point[x=1071, y=88, z=27] chunks=46 [knell_customs@3, knell_dyers@2, knell_glass@1, coronation@2]
+QAB01 READY seed=16 spawn=Point[x=1051, y=88, z=47] chunks=76 [knell_customs@0, knell_glass@0, knell_spillway@0, knell_dyers@1, knell_scales@1, throne@2]
+QAB01 READY seed=23 spawn=Point[x=1031, y=88, z=27] chunks=44 [knell_customs@1, knell_scales@1, knell_dyers@1, coronation@0]
+QAB01 READY seed=0 spawn=Point[x=1031, y=81, z=2] chunks=1 [spring@1]
+QAB01 READY seed=2 spawn=Point[x=1030, y=81, z=2] chunks=1 [hearth@1]
+QAB01 READY seed=3 spawn=Point[x=1036, y=81, z=6] chunks=1 [hearth@2]
+QAB01 READY seed=5 spawn=Point[x=1030, y=81, z=12] chunks=1 [hearth@3]
+QAB01 READY seed=11 spawn=Point[x=1026, y=81, z=6] chunks=1 [hearth@0]
+QAB01 READY seed=13 spawn=Point[x=1026, y=81, z=7] chunks=1 [spring@0]
+QAB01 READY seed=14 spawn=Point[x=1031, y=81, z=12] chunks=1 [spring@3]
+QAB01 READY seed=38 spawn=Point[x=1036, y=81, z=7] chunks=1 [spring@2]
+QAB01 READY seed=0 spawn=Point[x=1032, y=81, z=2] chunks=4 [archive@1]
+QAB01 READY seed=1 spawn=Point[x=1033, y=81, z=2] chunks=4 [eclipse@1]
+QAB01 READY seed=3 spawn=Point[x=1040, y=81, z=9] chunks=4 [eclipse@2]
+QAB01 READY seed=5 spawn=Point[x=1032, y=81, z=16] chunks=4 [tribunal@3]
+QAB01 READY seed=7 spawn=Point[x=1038, y=81, z=8] chunks=4 [archive@2]
+QAB01 READY seed=9 spawn=Point[x=1032, y=81, z=14] chunks=4 [archive@3]
+QAB01 READY seed=11 spawn=Point[x=1026, y=81, z=8] chunks=4 [tribunal@0]
+QAB01 READY seed=15 spawn=Point[x=1032, y=81, z=2] chunks=4 [tribunal@1]
+QAB01 READY seed=22 spawn=Point[x=1040, y=81, z=8] chunks=4 [tribunal@2]
+QAB01 READY seed=25 spawn=Point[x=1026, y=81, z=9] chunks=4 [eclipse@0]
+QAB01 READY seed=41 spawn=Point[x=1026, y=81, z=8] chunks=4 [archive@0]
+QAB01 READY seed=43 spawn=Point[x=1033, y=81, z=16] chunks=4 [eclipse@3]
+QAB01 PASS leases=64 loaded=76 markers=988 doors=224 narrow=16 blocks=633800
+[03:31:54] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+BUILD SUCCESSFUL in 1m 24s
+
+QAB01 TIMING lastcitadel:arena seed=2 rooms=4 spawn=Point[x=1031, y=88, z=27]
+QAB01 TIMING READY seed=2 ticks=157/1200 wallMs=7796 chunks=56
+QAB01 TIMING lastcitadel:arena seed=10 rooms=7 spawn=Point[x=1071, y=88, z=27]
+QAB01 TIMING READY seed=10 ticks=272/1200 wallMs=13543 chunks=96
+QAB01 TIMING PASS, both leases released
+
+dediFresh/blank
+Last Citadel lobby ready structure=lastcitadel:citadel/tidewatch dimension=lastcitadel:tidewatch spawn=Point[x=0, y=83, z=-24] markers=21 chunks=130
+[Not Secure] [Server] QAB-DIM-SPAWN
+ThreadedAnvilChunkStorage: All dimensions are saved
+ThreadedAnvilChunkStorage: All dimensions are saved
+
+dedi1/edit
+Last Citadel lobby ready structure=lastcitadel:citadel/tidewatch dimension=lastcitadel:tidewatch spawn=Point[x=0, y=83, z=-24] markers=21 chunks=130
+[Not Secure] [Server] QAB-DIM-SPAWN
+[Not Secure] [Server] QAB-EDIT-SPAWN
+[Not Secure] [Server] QAB-EDIT-PORTAL
+[Not Secure] [Server] QAB-EDIT-TAVERN
+[Not Secure] [Server] QAB-EDIT-SEA
+[Not Secure] [Server] QAB-EDIT-WRITE
+ThreadedAnvilChunkStorage: All dimensions are saved
+ThreadedAnvilChunkStorage: All dimensions are saved
+
+dedi1/again
+Last Citadel lobby ready structure=lastcitadel:citadel/tidewatch dimension=lastcitadel:tidewatch spawn=Point[x=0, y=83, z=-24] markers=21 chunks=130
+[Not Secure] [Server] QAB-DIM-SPAWN
+[Not Secure] [Server] QAB-EDIT-SPAWN
+[Not Secure] [Server] QAB-EDIT-PORTAL
+[Not Secure] [Server] QAB-EDIT-TAVERN
+[Not Secure] [Server] QAB-EDIT-SEA
+[Not Secure] [Server] QAB-EDIT-WRITE
+ThreadedAnvilChunkStorage: All dimensions are saved
+ThreadedAnvilChunkStorage: All dimensions are saved
+
+dediDim/seeded
+Last Citadel lobby ready structure=lastcitadel:citadel/tidewatch dimension=lastcitadel:tidewatch spawn=Point[x=0, y=83, z=-24] markers=21 chunks=130
+[Not Secure] [Server] QAB-DIM-SPAWN
+[Not Secure] [Server] QAB-EDIT-SPAWN
+[Not Secure] [Server] QAB-EDIT-PORTAL
+[Not Secure] [Server] QAB-EDIT-TAVERN
+[Not Secure] [Server] QAB-EDIT-SEA
+[Not Secure] [Server] QAB-CHANGED-ON-COPY
+ThreadedAnvilChunkStorage: All dimensions are saved
+ThreadedAnvilChunkStorage: All dimensions are saved
+
+dediDim/check
+Last Citadel lobby ready structure=lastcitadel:citadel/tidewatch dimension=lastcitadel:tidewatch spawn=Point[x=0, y=83, z=-24] markers=21 chunks=130
+[Not Secure] [Server] QAB-DIM-SPAWN
+[Not Secure] [Server] QAB-EDIT-SPAWN
+[Not Secure] [Server] QAB-EDIT-PORTAL
+[Not Secure] [Server] QAB-EDIT-TAVERN
+[Not Secure] [Server] QAB-EDIT-SEA
+[Not Secure] [Server] QAB-LEGACY-RESTORED
+ThreadedAnvilChunkStorage: All dimensions are saved
+ThreadedAnvilChunkStorage: All dimensions are saved

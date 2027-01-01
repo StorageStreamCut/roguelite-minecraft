@@ -1,0 +1,291 @@
+{
+  "schema": 1,
+  "worldId": "lastcitadel:cursed_kingdom",
+  "workshop": {
+    "level": "Tidewatch",
+    "origin": {
+      "x": -72,
+      "y": 74,
+      "z": -143
+    },
+    "facing": "NORTH",
+    "waterSurfaceY": 77,
+    "dataVersion": 3955,
+    "seaLayers": [
+      74,
+      75,
+      76
+    ],
+    "spawn": {
+      "x": 0,
+      "y": 83,
+      "z": -24
+    },
+    "markerFacing": {
+      "SPAWN": "NORTH",
+      "EXIT/home": "SOUTH",
+      "PORTAL/kingdom": "NORTH",
+      "TRAINING/training": "WEST",
+      "ARMORY/armory": "NORTH",
+      "BARRACKS/barracks": "NORTH",
+      "CHALLENGES/challenges": "EAST",
+      "TAILOR/tailor": "EAST",
+      "RELICS/relics": "NORTH",
+      "TAVERN/tavern": "WEST",
+      "NPC/herald": "SOUTH",
+      "NPC/guard_w": "NORTH",
+      "NPC/guard_e": "NORTH",
+      "NPC/smith": "SOUTH",
+      "NPC/tailor": "WEST",
+      "NPC/keeper": "SOUTH",
+      "NPC/innkeeper": "EAST",
+      "NPC/cook": "NORTH",
+      "NPC/guest": "NORTH",
+      "NPC/minstrel": "SOUTH",
+      "NPC/watchman": "SOUTH"
+    },
+    "maxInclusive": {
+      "x": 71,
+      "y": 169,
+      "z": 48
+    },
+    "landmarksWorld": {
+      "compass": {
+        "x": 0,
+        "y": 83,
+        "z": -45
+      },
+      "quay": {
+        "x": 37,
+        "y": 80,
+        "z": -8
+      },
+      "deck": {
+        "x": 48,
+        "y": 81,
+        "z": 0
+      },
+      "westWall": {
+        "x": -60,
+        "y": 90,
+        "z": -34
+      },
+      "lighthouse": {
+        "x": 0,
+        "y": 88,
+        "z": -120
+      }
+    }
+  },
+  "template": {
+    "structure": "lastcitadel:citadel/tidewatch",
+    "role": "LOBBY",
+    "size": {
+      "x": 144,
+      "y": 96,
+      "z": 192
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 72,
+          "y": 9,
+          "z": 119
+        },
+        "tag": ""
+      },
+      {
+        "type": "EXIT",
+        "at": {
+          "x": 72,
+          "y": 9,
+          "z": 126
+        },
+        "tag": "home"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 74,
+          "y": 9,
+          "z": 116
+        },
+        "tag": "herald"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 68,
+          "y": 9,
+          "z": 126
+        },
+        "tag": "guard_w"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 76,
+          "y": 9,
+          "z": 126
+        },
+        "tag": "guard_e"
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 72,
+          "y": 16,
+          "z": 39
+        },
+        "tag": "kingdom"
+      },
+      {
+        "type": "TRAINING",
+        "at": {
+          "x": 35,
+          "y": 9,
+          "z": 113
+        },
+        "tag": "training"
+      },
+      {
+        "type": "ARMORY",
+        "at": {
+          "x": 32,
+          "y": 9,
+          "z": 89
+        },
+        "tag": "armory"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 32,
+          "y": 9,
+          "z": 86
+        },
+        "tag": "smith"
+      },
+      {
+        "type": "BARRACKS",
+        "at": {
+          "x": 31,
+          "y": 13,
+          "z": 64
+        },
+        "tag": "barracks"
+      },
+      {
+        "type": "CHALLENGES",
+        "at": {
+          "x": 94,
+          "y": 9,
+          "z": 115
+        },
+        "tag": "challenges"
+      },
+      {
+        "type": "TAILOR",
+        "at": {
+          "x": 113,
+          "y": 9,
+          "z": 98
+        },
+        "tag": "tailor"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 115,
+          "y": 9,
+          "z": 98
+        },
+        "tag": "tailor"
+      },
+      {
+        "type": "RELICS",
+        "at": {
+          "x": 114,
+          "y": 13,
+          "z": 56
+        },
+        "tag": "relics"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 114,
+          "y": 13,
+          "z": 53
+        },
+        "tag": "keeper"
+      },
+      {
+        "type": "TAVERN",
+        "at": {
+          "x": 69,
+          "y": 7,
+          "z": 173
+        },
+        "tag": "tavern"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 66,
+          "y": 7,
+          "z": 173
+        },
+        "tag": "innkeeper"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 59,
+          "y": 7,
+          "z": 174
+        },
+        "tag": "cook"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 74,
+          "y": 7,
+          "z": 177
+        },
+        "tag": "guest"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 68,
+          "y": 13,
+          "z": 163
+        },
+        "tag": "minstrel"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 84,
+          "y": 13,
+          "z": 158
+        },
+        "tag": "watchman"
+      }
+    ],
+    "tags": [
+      "workshop",
+      "tidewatch"
+    ]
+  },
+  "dimension": "lastcitadel:tidewatch",
+  "spawnView": {
+    "yaw": 180,
+    "pitch": -9
+  },
+  "storage": "dimensions/lastcitadel/tidewatch/region"
+}
