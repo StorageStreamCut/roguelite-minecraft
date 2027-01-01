@@ -12,6 +12,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.EventPriority;
@@ -62,6 +63,11 @@ public final class ServerSession implements AutoCloseable {
         if (server == p.server) engine.connect(p.getUUID(), p.getGameProfile().getName());
     }
 
+    @SubscribeEvent public void clonePlayer(PlayerEvent.Clone event) {
+        if (event.getOriginal() instanceof ServerPlayer previous && joined(previous)
+                && event.getEntity() instanceof ServerPlayer next) PlayerReturn.respawn(previous, next);
+    }
+
     @SubscribeEvent public void logout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer p && p.server == server) {
             engine.disconnect(p.getUUID());
@@ -88,7 +94,8 @@ public final class ServerSession implements AutoCloseable {
         var attacker = event.getSource().getEntity();
         var target = event.getEntity();
         if (target instanceof ServerPlayer p && joined(p)) {
-            if (frozen(p) || attacker instanceof Player || attacker != null && !platform.belongs(p, attacker))
+            if (event.getSource().is(DamageTypes.STARVE) || frozen(p)
+                    || attacker instanceof Player || attacker != null && !platform.belongs(p, attacker))
                 event.setCanceled(true);
         } else if (attacker instanceof ServerPlayer p && joined(p) && (frozen(p) || !platform.belongs(p, target))) {
             event.setCanceled(true);

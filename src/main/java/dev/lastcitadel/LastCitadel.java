@@ -83,6 +83,7 @@ public final class LastCitadel {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         try {
             if (session == null || !session.joined(p.getUUID())) PlayerReturn.restore(p);
+            else PlayerReturn.resume(p);
             if (session != null) session.connected(p);
         } catch (RuntimeException error) {
             LOG.error("Could not recover player {}. Retaining return record.", p.getUUID(), error);

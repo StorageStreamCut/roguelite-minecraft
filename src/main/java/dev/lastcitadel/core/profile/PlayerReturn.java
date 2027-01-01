@@ -62,9 +62,22 @@ public final class PlayerReturn {
         return true;
     }
 
+    /** A reconnect creates a new ServerPlayer, even when rejoining an active room directly. */
+    public static void resume(ServerPlayer p) {
+        if (!pending(p)) throw new IllegalStateException("Missing Last Citadel return data");
+        CitadelFood.suspend(p);
+    }
+
+    /** Normally death is intercepted. Preserve the ticket if Minecraft does replace the entity. */
+    public static void respawn(ServerPlayer previous, ServerPlayer next) {
+        if (!pending(previous) || !previous.getUUID().equals(next.getUUID())) return;
+        next.getPersistentData().put(KEY, previous.getPersistentData().getCompound(KEY).copy());
+        resume(next);
+    }
+
     /** Only clear local run state when we have the original. Never touch ender storage or other attachments. */
     public static void resetForLobby(ServerPlayer p) {
-        if (!pending(p)) throw new IllegalStateException("Missing Last Citadel return data");
+        resume(p);
         clear(p);
         p.setGameMode(GameType.ADVENTURE);
         p.getAbilities().flying = false;
@@ -74,9 +87,6 @@ public final class PlayerReturn {
         p.experienceProgress = 0;
         p.setHealth(p.getMaxHealth());
         p.setAirSupply(p.getMaxAirSupply());
-        p.getFoodData().setFoodLevel(17);
-        p.getFoodData().setSaturation(0);
-        p.getFoodData().setExhaustion(0);
         sync(p);
     }
 
@@ -130,7 +140,8 @@ public final class PlayerReturn {
             effects.add(effect);
         }
         for (String key : List.of("x", "y", "z", "yaw", "pitch", "mode", "health", "slot", "xp", "level",
-                "progress", "absorption", "air", "fire", "frozen", "fall", "foodLevel", "flying"))
+                "progress", "absorption", "air", "fire", "frozen", "fall", "flying",
+                "foodLevel", "foodSaturationLevel", "foodExhaustionLevel", "foodTickTimer"))
             if (!tag.contains(key, Tag.TAG_ANY_NUMERIC) || !Double.isFinite(tag.getDouble(key)))
                 throw new IllegalStateException("Invalid Last Citadel return field " + key);
         int slot = tag.getInt("slot");
@@ -149,7 +160,7 @@ public final class PlayerReturn {
         p.experienceLevel = tag.getInt("level");
         p.totalExperience = tag.getInt("xp");
         p.experienceProgress = tag.getFloat("progress");
-        p.getFoodData().readAdditionalSaveData(tag);
+        CitadelFood.restore(p, tag);
         effects.forEach(p::addEffect);
         p.setHealth(tag.getFloat("health"));
         p.setAbsorptionAmount(tag.getFloat("absorption"));
