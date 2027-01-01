@@ -57,13 +57,35 @@ public final class MenuArt {
             case "tempered", "hardened" -> Art.HARD;
             case "overload_1", "overload_2" -> Art.CHARGE;
             case "no_merchants" -> Art.MERCHANT;
+            case "dawn_wreath" -> Art.CROWN;
+            case "pilgrim_trail" -> Art.DASH;
+            case "revive" -> Art.GRACE;
             case "no_deaths" -> Art.BANNER;
             default -> key.getPath().startsWith("hunter_") ? Art.HUNT : crest(key);
         };
     }
 
-    public static void option(CitadelUi ui, Option o, int x, int y, int size) {
+    static Art optionArt(Option o) {
         var art = icon(o.id());
+        if (art != null || !MOD_ID.equals(o.icon().getNamespace())) return art;
+        // Deal IDs can include a slot and weapon. The server supplies a stable icon for each event.
+        return switch (o.icon().getPath()) {
+            case "textures/gui/decline.png" -> Art.LEFT;
+            case "textures/gui/evt_01.png" -> Art.WOUND;
+            case "textures/gui/evt_02.png" -> Art.BOOK;
+            case "textures/gui/evt_03.png" -> Art.HARD;
+            case "textures/gui/evt_04.png" -> Art.RIFT;
+            case "textures/gui/evt_05.png" -> Art.BATTLE;
+            case "textures/gui/evt_08.png" -> Art.VITAL;
+            case "textures/gui/evt_10.png" -> Art.REBOUND;
+            case "textures/gui/evt_11.png" -> Art.GRACE;
+            case "textures/gui/evt_12.png" -> Art.BRONZE;
+            default -> null;
+        };
+    }
+
+    public static void option(CitadelUi ui, Option o, int x, int y, int size) {
+        var art = optionArt(o);
         if (art != null) ui.art(art, x, y, size);
         else if (!o.icon().equals(EMPTY) && Minecraft.getInstance().getResourceManager().getResource(o.icon()).isPresent())
             ui.image(o.icon(), x - size / 2, y - size / 2, size, size);

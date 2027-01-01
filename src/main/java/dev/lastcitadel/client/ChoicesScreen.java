@@ -243,7 +243,9 @@ final class ChoicesScreen extends CitadelScreen {
             case RELICS -> Art.GOLDEN;
             default -> Art.ROSE;
         };
-        ui.header(mark, wallet() ? Words.name(view.party().worldId()) : "Последняя цитадель", title.getString());
+        String event = panel() == Panel.EVENT ? view.run().objective().title() : "";
+        ui.header(mark, wallet() ? Words.name(view.party().worldId()) : "Последняя цитадель",
+                event.isBlank() ? title.getString() : event);
         if (wallet()) ui.wallet(view.run().wallet());
         int x = merchant() ? 77 : 110, w = merchant() ? 450 : 612;
         if (stock.isEmpty()) ui.title(merchant() ? "Предложений больше нет" : "Нет доступных вариантов",
