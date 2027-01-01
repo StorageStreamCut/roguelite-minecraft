@@ -1,6 +1,8 @@
 # Передача от A
 
-**A-R05 · APPROVED.** [Маршрут после отдыха в Minecraft](a-r05/README.md) · [SHA и результаты](#a-r05--маршрут-после-отдыха) · [Журнал](a-r05/launch.txt). A-R06 не начинать без отдельного разрешения владельца.
+**A-R06 · IN_PROGRESS.** Владелец разрешил боевые подходы к сундукам и торговцу. [Контракт для B](../contracts.md#a-r06--боевой-подход-к-сундуку-и-торговцу).
+
+**A-R05 · APPROVED.** Владелец принял [`bbf714b172b27bee71d18801f2115e83cdb1c447`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/bbf714b172b27bee71d18801f2115e83cdb1c447). Решение записано в [`f8fc1e4ce8f6659b821de5d4a34fe3285cf88ba0`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/f8fc1e4ce8f6659b821de5d4a34fe3285cf88ba0). [Маршрут после отдыха в Minecraft](a-r05/README.md) · [SHA и результаты](#a-r05--маршрут-после-отдыха) · [Журнал](a-r05/launch.txt).
 
 **A-R04 · APPROVED.** [Показ в Minecraft](a-r04/README.md) · [SHA и результаты](#a-r04--отключение-голода) · [Проверка вдвоём](../test-plan.md#a-r04--голод-и-возврат-в-обычный-мир).
 
