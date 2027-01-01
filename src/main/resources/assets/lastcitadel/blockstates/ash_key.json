@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lastcitadel:block/ruins/ash_key",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "lastcitadel:block/ruins/ash_key",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lastcitadel:block/ruins/ash_key",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lastcitadel:block/ruins/ash_key",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/ruins/ash_manacles",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        204,
+        0
+      ],
+      "translation": [
+        1.29065,
+        -1.1697,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    }
+  }
+}

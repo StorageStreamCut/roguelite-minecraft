@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -41,7 +42,7 @@ import static net.minecraft.world.level.block.Block.box;
 import static net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER;
 import static net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER;
 
-/** The C-R02 kit uses native door hinges and ordinary, structure-safe block states. */
+/** Native door hinges and shared, structure-safe block states for the C-R02 and C-R03 kits. */
 final class CitadelArchitecture {
     private CitadelArchitecture() {}
 
@@ -103,6 +104,7 @@ final class CitadelArchitecture {
                     box(1,1,10,15,16,12), box(0,0,10,16,15,16));
             add("arms_" + house, SoundType.METAL, 0, true, null, box(0,0,11,16,16,16), null);
         }
+        KingdomRuins.register();
         BLOCKS.register(bus);
         ITEMS.register(bus);
     }
@@ -117,13 +119,34 @@ final class CitadelArchitecture {
 
     private static void add(String name, SoundType sound, int light, boolean wall, @Nullable String reflection,
                             VoxelShape lower, @Nullable VoxelShape upper) {
-        var spec = new Spec(wall, reflection, lower, upper);
-        var settings = properties().sound(sound).lightLevel(state -> light);
-        if (wall) settings.noCollission();
-        ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock(name, spec::create, settings));
+        add(name, sound, light, wall ? Mount.WALL : Mount.STANDING, reflection, lower, upper);
     }
 
-    private record Spec(boolean wall, @Nullable String reflection, VoxelShape lower, @Nullable VoxelShape upper) {
+    enum Mount { STANDING, WALL, CHAIN, HANGING, SCATTER }
+
+    static void add(String name, SoundType sound, int light, Mount mount, @Nullable String reflection,
+                    VoxelShape lower, @Nullable VoxelShape upper) {
+        var spec = new Spec(mount, reflection, lower, upper);
+        var settings = properties().sound(sound).lightLevel(state -> light);
+        if (mount == Mount.WALL || mount == Mount.CHAIN || mount == Mount.SCATTER) settings.noCollission();
+        var block = BLOCKS.registerBlock(name, spec::create, settings);
+        if (mount == Mount.HANGING && upper != null) {
+            ITEMS.registerItem(name, p -> new BlockItem(block.get(), p) {
+                // Click the underside of the beam or chain. The first free cell is the upper half.
+                @Nullable @Override public BlockPlaceContext updatePlacementContext(BlockPlaceContext ctx) {
+                    if (ctx.getClickedFace() != Direction.DOWN) return ctx;
+                    BlockPos base = ctx.getClickedPos().below();
+                    var target = BlockPlaceContext.at(ctx, base, Direction.DOWN);
+                    return target.replacingClickedOnBlock() && !ctx.getLevel().isOutsideBuildHeight(base)
+                            && ctx.getLevel().getWorldBorder().isWithinBounds(base) ? target : null;
+                }
+            });
+        } else {
+            ITEMS.registerSimpleBlockItem(block);
+        }
+    }
+
+    private record Spec(Mount mount, @Nullable String reflection, VoxelShape lower, @Nullable VoxelShape upper) {
         Piece create(Properties properties) {
             return upper == null ? new Piece(properties, this) : new DoublePiece(properties, this);
         }
@@ -168,7 +191,7 @@ final class CitadelArchitecture {
         }
 
         @Nullable @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) {
-            Direction front = spec.wall ? ctx.getClickedFace() : ctx.getHorizontalDirection().getOpposite();
+            Direction front = spec.mount == Mount.WALL ? ctx.getClickedFace() : ctx.getHorizontalDirection().getOpposite();
             if (!front.getAxis().isHorizontal()) return null;
             return defaultBlockState().setValue(FACING, front);
         }
@@ -182,15 +205,24 @@ final class CitadelArchitecture {
         }
 
         @Override protected boolean canSurvive(BlockState state, LevelReader world, BlockPos pos) {
-            if (!spec.wall) return true;
+            if (spec.mount == Mount.CHAIN || spec.mount == Mount.HANGING) {
+                var support = world.getBlockState(pos.above()).getBlock();
+                return (support instanceof Piece p && p.spec.mount == Mount.CHAIN)
+                        || canSupportCenter(world, pos.above(), Direction.DOWN);
+            }
+            if (spec.mount != Mount.WALL) return true;
             Direction front = state.getValue(FACING);
             return canSupportCenter(world, pos.relative(front.getOpposite()), front);
         }
 
         @Override protected BlockState updateShape(BlockState state, Direction dir, BlockState neighbour,
                                                     LevelAccessor world, BlockPos pos, BlockPos next) {
-            return spec.wall && dir == state.getValue(FACING).getOpposite() && !state.canSurvive(world, pos)
-                    ? Blocks.AIR.defaultBlockState() : state;
+            boolean check = switch (spec.mount) {
+                case WALL -> dir == state.getValue(FACING).getOpposite();
+                case HANGING, CHAIN -> dir == Direction.UP;
+                default -> false;
+            };
+            return check && !state.canSurvive(world, pos) ? Blocks.AIR.defaultBlockState() : state;
         }
     }
 
@@ -235,9 +267,13 @@ final class CitadelArchitecture {
 
         @Override protected BlockState updateShape(BlockState state, Direction dir, BlockState neighbour,
                                                     LevelAccessor world, BlockPos pos, BlockPos next) {
-            if (dir == (state.getValue(HALF) == LOWER ? Direction.UP : Direction.DOWN)
-                    && (!neighbour.is(this) || neighbour.getValue(HALF) == state.getValue(HALF)
-                    || neighbour.getValue(FACING) != state.getValue(FACING))) return Blocks.AIR.defaultBlockState();
+            if (dir == (state.getValue(HALF) == LOWER ? Direction.UP : Direction.DOWN)) {
+                // Templates are installed bottom-up. When the partner arrives, the chain
+                // can still be absent. Only the upper half checks changes to the anchor.
+                boolean paired = neighbour.is(this) && neighbour.getValue(HALF) != state.getValue(HALF)
+                        && neighbour.getValue(FACING) == state.getValue(FACING);
+                return paired ? state : Blocks.AIR.defaultBlockState();
+            }
             return super.updateShape(state, dir, neighbour, world, pos, next);
         }
     }

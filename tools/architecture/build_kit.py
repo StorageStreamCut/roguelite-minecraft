@@ -49,15 +49,18 @@ def open_leaf(element):
     return e
 
 
-def emit(u, rebuild):
-    source = ART / (u.key + ".bbmodel")
+def emit(u, rebuild, *, folder="architecture", painter=paint):
+    """Bake a single Java-block project. Keep each kit's output in its own folder."""
+    source = ROOT / "art" / folder / (u.key + ".bbmodel")
+    textures = ASSETS / "textures/block" / folder
+    models = ASSETS / "models/block" / folder
     if rebuild:
         write_json(source, u.bbmodel())
     bb = json.loads(source.read_text("utf-8"))
     png, elements = bake(bb)
-    (PNG / (u.key + ".png")).write_bytes(png)
-    paint(u.particle, 16, 16).save(PNG / ("chip_" + u.particle + ".png"))
-    prefix = "lastcitadel:block/architecture/"
+    (textures / (u.key + ".png")).write_bytes(png)
+    painter(u.particle, 16, 16).save(textures / ("chip_" + u.particle + ".png"))
+    prefix = f"lastcitadel:block/{folder}/"
     base = prefix + u.key
     variants = {}
 
@@ -70,7 +73,7 @@ def emit(u, rebuild):
         )
         if u.mount == "glass":
             obj["render_type"] = "minecraft:translucent"
-        write_json(MODELS / (u.key + suffix + ".json"), obj)
+        write_json(models / (u.key + suffix + ".json"), obj)
         if not item_only:
             for i, facing in enumerate(DIRECTIONS):
                 variants[f"facing={facing}" + states] = dict(model=base + suffix, y=(i * 90 + turn) % 360)

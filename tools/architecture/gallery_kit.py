@@ -10,8 +10,8 @@ from PIL import Image
 from build_kit import ART, MODELS, PNG, ROOT, bounds, other_hinge, tidy
 
 
-def atlas(parts):
-    images = {k: Image.open(PNG / (k + ".png")).convert("RGBA") for k in {p["id"] for p in parts}}
+def atlas(parts, png_dir=PNG):
+    images = {k: Image.open(png_dir / (k + ".png")).convert("RGBA") for k in {p["id"] for p in parts}}
     for side in (128, 256, 512, 1024, 2048):
         if max(i.width for i in images.values()) > side:
             continue
@@ -36,13 +36,13 @@ def atlas(parts):
     raise ValueError("Gallery atlas is too large")
 
 
-def combine(plan):
+def combine(plan, *, models=MODELS, png_dir=PNG, view=None):
     elements = []
-    side, rects, uri = atlas(plan["parts"])
+    side, rects, uri = atlas(plan["parts"], png_dir)
     for part in plan["parts"]:
         key, at = part["id"], part["pos"]
         offset = rects[key]
-        for cube in json.loads((MODELS / (key + ".json")).read_text("utf-8"))["elements"]:
+        for cube in json.loads((models / (key + ".json")).read_text("utf-8"))["elements"]:
             if part.get("hinge") == "right":
                 cube = other_hinge(cube)
             vectors = [cube["from"], cube["to"]]
@@ -54,7 +54,7 @@ def combine(plan):
                 f["uv"] = [(offset[i % 2] * 16 + offset[2] * v) / side for i, v in enumerate(f["uv"])]
             elements.append(cube)
     group = plan["group"]
-    angle = {
+    angle = view or {
         "windows": [15, 9],
         "gates": [23, 12],
         "columns": [25, 15],
@@ -62,9 +62,12 @@ def combine(plan):
         "doors": [16, 13],
         "wall": [25, 13],
     }[group]
-    support = {"required_wall": "Стена +Z", "required_floor": "Пол", "recommended_floor": "Основание"}[
-        plan["support"]["kind"]
-    ]
+    support = {
+        "required_wall": "Стена +Z",
+        "required_ceiling": "Балка +Y",
+        "required_floor": "Пол",
+        "recommended_floor": "Основание",
+    }[plan["support"]["kind"]]
     facts = [
         ["Размер", " × ".join(map(str, plan["size"]))],
         ["Опора", support],

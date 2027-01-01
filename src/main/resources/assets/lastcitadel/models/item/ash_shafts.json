@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/ruins/ash_shafts",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        221,
+        0
+      ],
+      "translation": [
+        -0.07607,
+        2.63972,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    }
+  }
+}

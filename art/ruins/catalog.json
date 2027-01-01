@@ -1,0 +1,2915 @@
+{
+  "facing": "north",
+  "part_namespace": "lastcitadel",
+  "blocks": [
+    {
+      "id": "lastcitadel:ash_plinth",
+      "name": "Постамент клятвы",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 156
+    },
+    {
+      "id": "lastcitadel:ash_oath",
+      "name": "Изваяние последнего рыцаря",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0086,
+          0.0,
+          0.05
+        ],
+        [
+          0.9914,
+          1.9447,
+          0.95
+        ]
+      ],
+      "light": 0,
+      "texture_px": 512,
+      "quads": 552
+    },
+    {
+      "id": "lastcitadel:ash_mourner",
+      "name": "Плакальщица с огнём",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.035
+        ],
+        [
+          1.0,
+          1.9925,
+          0.965
+        ]
+      ],
+      "light": 8,
+      "texture_px": 512,
+      "quads": 565
+    },
+    {
+      "id": "lastcitadel:ash_wing_left",
+      "name": "Крыло плакальщицы · −X",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0005,
+          0.3287,
+          0.3547
+        ],
+        [
+          1.0,
+          1.9873,
+          0.8503
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 184
+    },
+    {
+      "id": "lastcitadel:ash_wing_right",
+      "name": "Крыло плакальщицы · +X",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.3287,
+          0.3547
+        ],
+        [
+          0.9881,
+          1.8479,
+          0.8503
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 172
+    },
+    {
+      "id": "lastcitadel:ash_helm",
+      "name": "Брошенный шлем гвардии",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0563,
+          0.0,
+          0.1155
+        ],
+        [
+          0.9208,
+          0.8083,
+          0.8814
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 183
+    },
+    {
+      "id": "lastcitadel:ash_epitaph",
+      "name": "Забытая эпитафия",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.025,
+          0.0,
+          0.2206
+        ],
+        [
+          0.975,
+          0.989,
+          0.7794
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 81
+    },
+    {
+      "id": "lastcitadel:ash_cross",
+      "name": "Крест затмения",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0031,
+          0.0,
+          0.0031
+        ],
+        [
+          0.9969,
+          1.9744,
+          0.9969
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 282
+    },
+    {
+      "id": "lastcitadel:ash_slab",
+      "name": "Плита усопшего",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0056,
+          0.0,
+          0.0
+        ],
+        [
+          0.9944,
+          0.6616,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 153
+    },
+    {
+      "id": "lastcitadel:ash_foot",
+      "name": "Пята монастырской колонны",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 230
+    },
+    {
+      "id": "lastcitadel:ash_flute",
+      "name": "Каннелированный ствол",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.1528,
+          0.0,
+          0.1528
+        ],
+        [
+          0.8472,
+          1.0,
+          0.8472
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 180
+    },
+    {
+      "id": "lastcitadel:ash_break",
+      "name": "Расколотый ствол",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.1406,
+          0.0,
+          0.1406
+        ],
+        [
+          0.8594,
+          0.9247,
+          0.8594
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 128
+    },
+    {
+      "id": "lastcitadel:ash_drum",
+      "name": "Поваленный барабан",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0795,
+          0.0,
+          0.0102
+        ],
+        [
+          0.9205,
+          0.8025,
+          0.9012
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 460
+    },
+    {
+      "id": "lastcitadel:ash_cap",
+      "name": "Капитель с шипами",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 261
+    },
+    {
+      "id": "lastcitadel:ash_shard",
+      "name": "Сбитый пинакль",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0828,
+          0.0,
+          0.07
+        ],
+        [
+          0.9172,
+          0.9606,
+          0.93
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 129
+    },
+    {
+      "id": "lastcitadel:ash_span_left",
+      "name": "Плечо арки · −X",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.0434
+        ],
+        [
+          1.0,
+          1.8404,
+          0.9566
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 282
+    },
+    {
+      "id": "lastcitadel:ash_span_right",
+      "name": "Плечо арки · +X",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.0434
+        ],
+        [
+          1.0,
+          1.8404,
+          0.9566
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 282
+    },
+    {
+      "id": "lastcitadel:ash_key",
+      "name": "Замок затмения",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0347,
+          0.0009
+        ],
+        [
+          1.0,
+          1.0,
+          0.9991
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 119
+    },
+    {
+      "id": "lastcitadel:ash_crown",
+      "name": "Терновое навершие",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0187,
+          0.0,
+          0.1791
+        ],
+        [
+          0.9813,
+          1.0,
+          0.8209
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 124
+    },
+    {
+      "id": "lastcitadel:ash_spur_left",
+      "name": "Обломок арки · −X",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.0434
+        ],
+        [
+          0.7428,
+          1.6021,
+          0.9566
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 140
+    },
+    {
+      "id": "lastcitadel:ash_spur_right",
+      "name": "Обломок арки · +X",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.3057,
+          0.0,
+          0.0434
+        ],
+        [
+          1.0,
+          1.3813,
+          0.9566
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 128
+    },
+    {
+      "id": "lastcitadel:ash_chalice",
+      "name": "Чаша безмолвия",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0025,
+          0.0,
+          0.0025
+        ],
+        [
+          0.9975,
+          1.9596,
+          0.9975
+        ]
+      ],
+      "light": 12,
+      "texture_px": 512,
+      "quads": 528
+    },
+    {
+      "id": "lastcitadel:ash_lectern",
+      "name": "Аналой с псалтырью",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0041,
+          0.0,
+          0.0066
+        ],
+        [
+          0.9959,
+          1.6236,
+          0.9441
+        ]
+      ],
+      "light": 0,
+      "texture_px": 512,
+      "quads": 258
+    },
+    {
+      "id": "lastcitadel:ash_votive",
+      "name": "Поминальные свечи",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0931,
+          0.0,
+          0.0931
+        ],
+        [
+          0.9069,
+          0.9934,
+          0.9069
+        ]
+      ],
+      "light": 12,
+      "texture_px": 256,
+      "quads": 304
+    },
+    {
+      "id": "lastcitadel:ash_root",
+      "name": "Основание обелиска",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          1.0,
+          1.0,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 224
+    },
+    {
+      "id": "lastcitadel:ash_rune",
+      "name": "Скрижаль обелиска",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.1434,
+          0.0,
+          0.1434
+        ],
+        [
+          0.8566,
+          1.0,
+          0.8566
+        ]
+      ],
+      "light": 4,
+      "texture_px": 256,
+      "quads": 118
+    },
+    {
+      "id": "lastcitadel:ash_eye",
+      "name": "Око бездны",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0216,
+          0.0,
+          0.1878
+        ],
+        [
+          0.9784,
+          1.0,
+          0.8122
+        ]
+      ],
+      "light": 9,
+      "texture_px": 256,
+      "quads": 500
+    },
+    {
+      "id": "lastcitadel:ash_point",
+      "name": "Пика обелиска",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.1481,
+          0.0,
+          0.1481
+        ],
+        [
+          0.8519,
+          1.0,
+          0.8519
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 155
+    },
+    {
+      "id": "lastcitadel:ash_split",
+      "name": "Скол обелиска",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.1481,
+          0.0,
+          0.1481
+        ],
+        [
+          0.8519,
+          0.94,
+          0.8519
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 134
+    },
+    {
+      "id": "lastcitadel:ash_gibbet",
+      "name": "Темничная клетка",
+      "kind": "hanging",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0425,
+          0.0213,
+          0.0025
+        ],
+        [
+          0.9575,
+          2.0,
+          0.9575
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 509
+    },
+    {
+      "id": "lastcitadel:ash_cage",
+      "name": "Клетка для ворона",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0887,
+          0.0,
+          0.0879
+        ],
+        [
+          0.9113,
+          0.9941,
+          0.9113
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 476
+    },
+    {
+      "id": "lastcitadel:ash_chain",
+      "name": "Цепь под сводом",
+      "kind": "chain",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.2512,
+          0.0,
+          0.2512
+        ],
+        [
+          0.7488,
+          1.0,
+          0.7488
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 132
+    },
+    {
+      "id": "lastcitadel:ash_fetters",
+      "name": "Парные оковы",
+      "kind": "hanging",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0262,
+          0.1034,
+          0.3869
+        ],
+        [
+          0.9738,
+          1.0,
+          0.6131
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 340
+    },
+    {
+      "id": "lastcitadel:ash_manacles",
+      "name": "Настенные кандалы",
+      "kind": "wall",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0066,
+          0.0909,
+          0.5509
+        ],
+        [
+          0.9934,
+          0.9591,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 386
+    },
+    {
+      "id": "lastcitadel:ash_blades",
+      "name": "Клинки разорённой стражи",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0069,
+          0.0,
+          0.0931
+        ],
+        [
+          0.9931,
+          1.9504,
+          0.8881
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 434
+    },
+    {
+      "id": "lastcitadel:ash_pikes",
+      "name": "Пики и топор дозора",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0069,
+          0.0,
+          0.0931
+        ],
+        [
+          0.9944,
+          1.9803,
+          0.8881
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 605
+    },
+    {
+      "id": "lastcitadel:ash_stakes",
+      "name": "Рогатки и колья",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0006,
+          0.0,
+          0.1816
+        ],
+        [
+          0.9994,
+          0.9959,
+          0.8694
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 198
+    },
+    {
+      "id": "lastcitadel:ash_mantlet",
+      "name": "Осадный щит короны",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0034,
+          0.0,
+          0.0098
+        ],
+        [
+          0.9966,
+          1.8162,
+          0.95
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 298
+    },
+    {
+      "id": "lastcitadel:ash_chips",
+      "name": "Каменная осыпь",
+      "kind": "scatter",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0434,
+          0.0,
+          0.0523
+        ],
+        [
+          0.9547,
+          0.3467,
+          0.9134
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 84
+    },
+    {
+      "id": "lastcitadel:ash_scrap",
+      "name": "Сломанный клинок",
+      "kind": "scatter",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.1481,
+          0.0,
+          0.1379
+        ],
+        [
+          0.9102,
+          0.1131,
+          0.8942
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 113
+    },
+    {
+      "id": "lastcitadel:ash_axle_near",
+      "name": "Задняя ось · −Z",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0003,
+          0.0206
+        ],
+        [
+          1.0,
+          1.9078,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 512,
+      "quads": 564
+    },
+    {
+      "id": "lastcitadel:ash_axle_far",
+      "name": "Задняя ось · +Z",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0003,
+          0.0
+        ],
+        [
+          1.0,
+          1.9078,
+          0.9794
+        ]
+      ],
+      "light": 0,
+      "texture_px": 512,
+      "quads": 564
+    },
+    {
+      "id": "lastcitadel:ash_bed_near",
+      "name": "Передок повозки · −Z",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0003,
+          0.0206
+        ],
+        [
+          1.0,
+          1.9078,
+          1.0
+        ]
+      ],
+      "light": 7,
+      "texture_px": 256,
+      "quads": 535
+    },
+    {
+      "id": "lastcitadel:ash_bed_far",
+      "name": "Передок повозки · +Z",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0003,
+          0.0
+        ],
+        [
+          1.0,
+          1.9078,
+          0.9794
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 542
+    },
+    {
+      "id": "lastcitadel:ash_yoke_near",
+      "name": "Оглобля обоза · −Z",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.4594,
+          0.3775
+        ],
+        [
+          0.9828,
+          0.6231,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 53
+    },
+    {
+      "id": "lastcitadel:ash_yoke_far",
+      "name": "Оглобля обоза · +Z",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.4594,
+          0.0
+        ],
+        [
+          0.9828,
+          0.6231,
+          0.6225
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 53
+    },
+    {
+      "id": "lastcitadel:ash_tumbril",
+      "name": "Повозка сборщика",
+      "kind": "standing",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0003,
+          0.0063
+        ],
+        [
+          1.0,
+          1.25,
+          0.9938
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 975
+    },
+    {
+      "id": "lastcitadel:ash_shafts",
+      "name": "Рукояти тележки",
+      "kind": "standing",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0,
+          0.0,
+          0.2175
+        ],
+        [
+          0.9825,
+          0.5144,
+          0.7825
+        ]
+      ],
+      "light": 0,
+      "texture_px": 128,
+      "quads": 76
+    },
+    {
+      "id": "lastcitadel:ash_banner_crown",
+      "name": "Штандарт расколотой короны",
+      "kind": "wall",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0024,
+          0.0141,
+          0.5731
+        ],
+        [
+          0.9976,
+          1.998,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 223
+    },
+    {
+      "id": "lastcitadel:ash_banner_stag",
+      "name": "Вымпел белого оленя",
+      "kind": "wall",
+      "cells_y": 2,
+      "bounds_north_blocks": [
+        [
+          0.0024,
+          0.0016,
+          0.5731
+        ],
+        [
+          0.9976,
+          1.998,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 223
+    },
+    {
+      "id": "lastcitadel:ash_arms_crown",
+      "name": "Герб расколотой короны",
+      "kind": "wall",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0656,
+          0.0068,
+          0.6434
+        ],
+        [
+          0.9344,
+          0.9425,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 192
+    },
+    {
+      "id": "lastcitadel:ash_arms_stag",
+      "name": "Герб белого оленя",
+      "kind": "wall",
+      "cells_y": 1,
+      "bounds_north_blocks": [
+        [
+          0.0449,
+          0.0068,
+          0.5763
+        ],
+        [
+          0.9551,
+          0.9805,
+          1.0
+        ]
+      ],
+      "light": 0,
+      "texture_px": 256,
+      "quads": 226
+    }
+  ],
+  "assemblies": [
+    {
+      "template": "lastcitadel:ruins/oath",
+      "name": "Последняя клятва",
+      "group": "statues",
+      "size": [
+        1,
+        3,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 3,
+      "parts": [
+        {
+          "id": "ash_plinth",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_oath",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/mourner",
+      "name": "Плакальщица",
+      "group": "statues",
+      "size": [
+        3,
+        3,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            1,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 7,
+      "parts": [
+        {
+          "id": "ash_plinth",
+          "pos": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_mourner",
+          "pos": [
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "ash_wing_left",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "ash_wing_right",
+          "pos": [
+            2,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/helm",
+      "name": "Брошенный шлем гвардии",
+      "group": "statues",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 1,
+      "parts": [
+        {
+          "id": "ash_helm",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/epitaph",
+      "name": "Забытая эпитафия",
+      "group": "graves",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 1,
+      "parts": [
+        {
+          "id": "ash_epitaph",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/cross",
+      "name": "Крест затмения",
+      "group": "graves",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 2,
+      "parts": [
+        {
+          "id": "ash_cross",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/tomb",
+      "name": "Гробница стража",
+      "group": "graves",
+      "size": [
+        1,
+        2,
+        2
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            -1,
+            1
+          ]
+        ]
+      },
+      "cells": 3,
+      "parts": [
+        {
+          "id": "ash_slab",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_cross",
+          "pos": [
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/stump",
+      "name": "Обломок колонны",
+      "group": "columns",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 2,
+      "parts": [
+        {
+          "id": "ash_foot",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_break",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/pillar",
+      "name": "Руина колонны",
+      "group": "columns",
+      "size": [
+        1,
+        3,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 3,
+      "parts": [
+        {
+          "id": "ash_foot",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_flute",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "ash_break",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/drum",
+      "name": "Поваленный барабан",
+      "group": "columns",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 1,
+      "parts": [
+        {
+          "id": "ash_drum",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/arch",
+      "name": "Арка затмения",
+      "group": "arches",
+      "size": [
+        5,
+        6,
+        1
+      ],
+      "hall_centres": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            4,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 16,
+      "parts": [
+        {
+          "id": "ash_foot",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_flute",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "ash_flute",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "ash_cap",
+          "pos": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "ash_shard",
+          "pos": [
+            0,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "ash_foot",
+          "pos": [
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_flute",
+          "pos": [
+            4,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "ash_flute",
+          "pos": [
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "ash_cap",
+          "pos": [
+            4,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "ash_shard",
+          "pos": [
+            4,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "ash_span_left",
+          "pos": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "ash_span_right",
+          "pos": [
+            3,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "ash_key",
+          "pos": [
+            2,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "ash_crown",
+          "pos": [
+            2,
+            5,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/breach",
+      "name": "Пролом в своде",
+      "group": "arches",
+      "size": [
+        5,
+        5,
+        1
+      ],
+      "hall_centres": [
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            4,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 14,
+      "parts": [
+        {
+          "id": "ash_foot",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_flute",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "ash_flute",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "ash_cap",
+          "pos": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "ash_shard",
+          "pos": [
+            0,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "ash_foot",
+          "pos": [
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_flute",
+          "pos": [
+            4,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "ash_flute",
+          "pos": [
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "ash_cap",
+          "pos": [
+            4,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "ash_shard",
+          "pos": [
+            4,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "ash_spur_left",
+          "pos": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "ash_spur_right",
+          "pos": [
+            3,
+            3,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/cloister",
+      "name": "Разрушенная галерея",
+      "group": "arches",
+      "size": [
+        9,
+        6,
+        1
+      ],
+      "hall_centres": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          6,
+          0,
+          0
+        ]
+      ],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            4,
+            -1,
+            0
+          ],
+          [
+            8,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 25,
+      "parts": [
+        {
+          "id": "ash_foot",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_flute",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "ash_flute",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "ash_cap",
+          "pos": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "ash_shard",
+          "pos": [
+            0,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "ash_foot",
+          "pos": [
+            4,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_flute",
+          "pos": [
+            4,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "ash_flute",
+          "pos": [
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "ash_cap",
+          "pos": [
+            4,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "ash_shard",
+          "pos": [
+            4,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "ash_span_left",
+          "pos": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "ash_span_right",
+          "pos": [
+            3,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "ash_key",
+          "pos": [
+            2,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "ash_crown",
+          "pos": [
+            2,
+            5,
+            0
+          ]
+        },
+        {
+          "id": "ash_foot",
+          "pos": [
+            8,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_flute",
+          "pos": [
+            8,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "ash_flute",
+          "pos": [
+            8,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "ash_cap",
+          "pos": [
+            8,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "ash_shard",
+          "pos": [
+            8,
+            4,
+            0
+          ]
+        },
+        {
+          "id": "ash_spur_left",
+          "pos": [
+            5,
+            3,
+            0
+          ]
+        },
+        {
+          "id": "ash_spur_right",
+          "pos": [
+            7,
+            3,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/chalice",
+      "name": "Чаша безмолвия",
+      "group": "altar",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 2,
+      "parts": [
+        {
+          "id": "ash_chalice",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/lectern",
+      "name": "Аналой с псалтырью",
+      "group": "altar",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 2,
+      "parts": [
+        {
+          "id": "ash_lectern",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/votive",
+      "name": "Поминальные свечи",
+      "group": "altar",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 1,
+      "parts": [
+        {
+          "id": "ash_votive",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/shrine",
+      "name": "Алтарь памяти",
+      "group": "altar",
+      "size": [
+        3,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            2,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 4,
+      "parts": [
+        {
+          "id": "ash_votive",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_chalice",
+          "pos": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_votive",
+          "pos": [
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/obelisk",
+      "name": "Око бездны",
+      "group": "stones",
+      "size": [
+        1,
+        4,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 4,
+      "parts": [
+        {
+          "id": "ash_root",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_rune",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "ash_eye",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "ash_point",
+          "pos": [
+            0,
+            3,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/splinter",
+      "name": "Осколок бездны",
+      "group": "stones",
+      "size": [
+        1,
+        3,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 3,
+      "parts": [
+        {
+          "id": "ash_root",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_rune",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "ash_split",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/gibbet",
+      "name": "Подвесная клетка темницы",
+      "group": "hanging",
+      "size": [
+        1,
+        3,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_ceiling",
+        "positions": [
+          [
+            0,
+            3,
+            0
+          ]
+        ]
+      },
+      "cells": 3,
+      "parts": [
+        {
+          "id": "ash_chain",
+          "pos": [
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "id": "ash_gibbet",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/cage",
+      "name": "Клетка для ворона",
+      "group": "prison",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 1,
+      "parts": [
+        {
+          "id": "ash_cage",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/fetters",
+      "name": "Оковы узника",
+      "group": "hanging",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_ceiling",
+        "positions": [
+          [
+            0,
+            2,
+            0
+          ]
+        ]
+      },
+      "cells": 2,
+      "parts": [
+        {
+          "id": "ash_chain",
+          "pos": [
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "id": "ash_fetters",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/manacles",
+      "name": "Настенные кандалы",
+      "group": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_wall",
+        "positions": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "cells": 1,
+      "parts": [
+        {
+          "id": "ash_manacles",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/blades",
+      "name": "Клинки разорённой стражи",
+      "group": "arms",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 2,
+      "parts": [
+        {
+          "id": "ash_blades",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/pikes",
+      "name": "Пики и топор дозора",
+      "group": "arms",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 2,
+      "parts": [
+        {
+          "id": "ash_pikes",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/arsenal",
+      "name": "Арсенал гвардии",
+      "group": "arms",
+      "size": [
+        2,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 4,
+      "parts": [
+        {
+          "id": "ash_blades",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_pikes",
+          "pos": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/stakes",
+      "name": "Рогатки и колья",
+      "group": "siege",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 1,
+      "parts": [
+        {
+          "id": "ash_stakes",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/mantlet",
+      "name": "Осадный щит короны",
+      "group": "siege",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 2,
+      "parts": [
+        {
+          "id": "ash_mantlet",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/barricade",
+      "name": "Последняя баррикада",
+      "group": "siege",
+      "size": [
+        3,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            2,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 4,
+      "parts": [
+        {
+          "id": "ash_stakes",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_mantlet",
+          "pos": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_stakes",
+          "pos": [
+            2,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/chips",
+      "name": "Каменная осыпь",
+      "group": "debris",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 1,
+      "parts": [
+        {
+          "id": "ash_chips",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/scrap",
+      "name": "Сломанный клинок",
+      "group": "debris",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 1,
+      "parts": [
+        {
+          "id": "ash_scrap",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/wagon",
+      "name": "Обоз короны",
+      "group": "carts",
+      "size": [
+        3,
+        2,
+        2
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            -1,
+            1
+          ],
+          [
+            1,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            1
+          ],
+          [
+            2,
+            -1,
+            0
+          ],
+          [
+            2,
+            -1,
+            1
+          ]
+        ]
+      },
+      "cells": 10,
+      "parts": [
+        {
+          "id": "ash_axle_near",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_axle_far",
+          "pos": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "ash_bed_near",
+          "pos": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_bed_far",
+          "pos": [
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "id": "ash_yoke_near",
+          "pos": [
+            2,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_yoke_far",
+          "pos": [
+            2,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/handcart",
+      "name": "Ручная тележка",
+      "group": "carts",
+      "size": [
+        2,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "recommended_floor",
+        "positions": [
+          [
+            0,
+            -1,
+            0
+          ],
+          [
+            1,
+            -1,
+            0
+          ]
+        ]
+      },
+      "cells": 3,
+      "parts": [
+        {
+          "id": "ash_tumbril",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "ash_shafts",
+          "pos": [
+            1,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/banner_crown",
+      "name": "Штандарт расколотой короны",
+      "group": "wall",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_wall",
+        "positions": [
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "cells": 2,
+      "parts": [
+        {
+          "id": "ash_banner_crown",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/banner_stag",
+      "name": "Вымпел белого оленя",
+      "group": "wall",
+      "size": [
+        1,
+        2,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_wall",
+        "positions": [
+          [
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "cells": 2,
+      "parts": [
+        {
+          "id": "ash_banner_stag",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/arms_crown",
+      "name": "Герб расколотой короны",
+      "group": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_wall",
+        "positions": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "cells": 1,
+      "parts": [
+        {
+          "id": "ash_arms_crown",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "template": "lastcitadel:ruins/arms_stag",
+      "name": "Герб белого оленя",
+      "group": "wall",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "hall_centres": [],
+      "support": {
+        "kind": "required_wall",
+        "positions": [
+          [
+            0,
+            0,
+            1
+          ]
+        ]
+      },
+      "cells": 1,
+      "parts": [
+        {
+          "id": "ash_arms_stag",
+          "pos": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ]
+}

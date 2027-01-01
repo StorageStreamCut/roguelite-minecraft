@@ -46,7 +46,7 @@ class Plan:
                 self.put("gate_winch" if y == 1 else "gate_chain", x, y, 1)
         return self
 
-    def save(self, path, units):
+    def save(self, path, units, *, folder="architecture"):
         palette, blocks = List[Compound](), List[Compound]()
         taken = set()
         for part in self.parts:
@@ -87,14 +87,17 @@ class Plan:
         buf = BytesIO()
         data.write(buf)
         (path / (self.key + ".nbt")).write_bytes(compress(buf.getvalue(), mtime=0))
-        if self.group == "wall":
+        if self.group == "hanging":
+            supports = [[0, self.size[1], 0]]
+            support_kind = "required_ceiling"
+        elif self.group == "wall":
             supports = [[0, self.size[1] - 1, 1]]
             support_kind = "required_wall"
         else:
             supports = [[x, -1, z] for x, y, z in sorted(taken) if y == 0 and (self.group != "gates" or x in (0, 4))]
             support_kind = "required_floor" if self.group == "doors" else "recommended_floor"
         return dict(
-            template="lastcitadel:architecture/" + self.key,
+            template=f"lastcitadel:{folder}/" + self.key,
             name=self.name,
             group=self.group,
             size=list(self.size),

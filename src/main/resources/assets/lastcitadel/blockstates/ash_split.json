@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lastcitadel:block/ruins/ash_split",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "lastcitadel:block/ruins/ash_split",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lastcitadel:block/ruins/ash_split",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lastcitadel:block/ruins/ash_split",
+      "y": 270
+    }
+  }
+}
