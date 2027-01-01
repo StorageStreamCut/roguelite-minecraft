@@ -14,6 +14,7 @@ FIGURES = ASSETS / "figures/motion"
 MOTIONS = ASSETS / "neoforge/animations/entity/classes"
 IDS = ("warrior", "ranger", "mage", "priest")
 ZERO = (0, 0, 0)
+PAGE_STRIPS = 5
 
 
 def rotation(xyz):
@@ -155,6 +156,9 @@ def make_rig(hero):
                 bone("stole_" + side, "torso", (s * 2.93, 9.5, -3.7), range(start + 2, start + 34))
                 hems.extend(range(start, start + 34))
         if mage:
+            # Separate the existing fist from the bell sleeve. The right wrist
+            # carries the crystal's full weight, the cuff slides over the elbow.
+            wrist("r", range(20, 25))
             bone("mantle", "back", (0, 1, .95), range(22))
             omit("back", range(22))
             bone("sash", "torso", (2.2, 1.3, -4.7), range(52, 63))
@@ -169,15 +173,35 @@ def make_rig(hero):
                 xyz = np.add(part["center"], [0, .76, 0])
                 bone(f"finger_{i}", "palm_l", vector(xyz), [i + 2])
             omit("palm_l", range(2, 6))
+            for side in "rl":
+                bone("cuff_" + side, "lower_" + side, ZERO, range(19))
+                omit("lower_" + side, range(19))
         else:
             bone("pendant", "belt", (0, -1.42, -.42), range(10, 15))
             omit("belt", range(10, 15))
             bone("palm_l", "lower_l", (0, -5.08, 0), range(4, 8))
             omit("lower_l", range(4, 8))
-            # A double-sided leaf under the top sheet. Keep both illustrated pages readable.
-            bones["folio"] = deepcopy(bones["leaf_r"])
-            bones["folio"]["offset"] = [0, 0, -.735]
-            bones["folio"]["rotation"] = [0, 22, 0]
+            # Hinges along one additional leaf. Its recto and verso reuse the
+            # two illustrated pages. At rest it lies under the right-hand sheet.
+            front = bones["leaf_r"]["boxes"][0]
+            rear = bones["leaf_l"]["boxes"][0]
+            width = front["size"][0] / PAGE_STRIPS
+            margin = front["center"][0] - front["size"][0] * .5
+            bone("folio", "book_spine", (0, 0, -.646), angle=(0, 25, 0))
+            parent = "folio"
+            for i in range(PAGE_STRIPS):
+                piece = deepcopy(front)
+                piece["size"][0] = width
+                piece["center"][0] = width * .5
+                piece["uv"]["south"] = rear["uv"]["north"].copy()
+                for face in ("north", "south", "up", "down"):
+                    uv = piece["uv"][face]
+                    start = i if face != "south" else PAGE_STRIPS - i - 1
+                    step = (uv[2] - uv[0]) / PAGE_STRIPS
+                    uv[0], uv[2] = uv[0] + start * step, uv[0] + (start + 1) * step
+                name = f"paper_{i}"
+                bone(name, parent, (margin if i == 0 else width, 0, 0)).append(piece)
+                parent = name
         omit("torso", {*middle, *hems})
 
     return {**{k: src[k] for k in ("id", "units", "atlas", "texture")}, "nodes": bones}

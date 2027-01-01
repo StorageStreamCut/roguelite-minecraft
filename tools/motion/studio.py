@@ -12,6 +12,13 @@ ART = ROOT / "art/motion"
 RES = ROOT / "src/main/resources/assets/lastcitadel"
 FPS = 60
 CATALOG = json.loads((ART / "clips.json").read_bytes())
+# Opening marker, normalized time, orbit, target and distance in model units.
+FOCUS = {
+    "warrior": ("cleave", .646, 246, (-3, 10, 28), 104),
+    "ranger": ("stab", .46, 128, (0, 9, 17), 62),
+    "mage": ("cast", .654, 192, (-5, 6, 21), 77),
+    "priest": ("blessing", .61, 166, (-1, 4, 20), 69),
+}
 SIDES = ("north", "south", "east", "west", "up", "down")
 
 
@@ -98,39 +105,39 @@ def studio(hero):
         objects[name] = obj
         coll.objects.link(obj)
     frame = 1
-    focus = None
+    focus, phase, orbit, center, distance = FOCUS[hero]
+    # Overlay clips are editable on a still of the hero's actual first idle pose.
+    # Applying these keys to bind alone would leave the limbs in presentation poses.
+    idle = {}
     for clip, note in CATALOG[hero].items():
         data = json.loads((RES / f"neoforge/animations/entity/classes/{hero}/{clip}.json").read_bytes())
         scene.timeline_markers.new(clip + ("  +" if note["additive"] else ""), frame=round(frame))
         end = frame + data["length"] * FPS
-        if clip == "sweep":
-            focus = frame, end, frame + .56 * (end - frame)
-        if clip == "draw":
-            start_draw = frame
-        if clip == "loose":
-            focus = start_draw, end, frame
+        if clip == focus:
+            start, stop, key = frame, end, frame + phase * (end - frame)
         channels = {(c["bone"], c["target"].split(":")[-1]): c["keyframes"] for c in data["animations"]}
+        if clip == "idle":
+            idle = {k: frames[0]["target"] for k, frames in channels.items()}
         for name, obj in objects.items():
             for kind in ("rotation", "position", "scale"):
-                if (name, kind) in channels:
-                    for k in channels[name, kind]:
-                        # Preserve the exporter’s sub-frame timing, including the draw → loose seam.
-                        insert(obj, nodes[name], kind, k["target"], frame + k["timestamp"] * FPS)
+                channel = name, kind
+                default = [1 if kind == "scale" else 0] * 3
+                base = idle.get(channel, default) if note["additive"] else default
+                if channel in channels:
+                    for k in channels[channel]:
+                        # Preserve sub-frame timing, including the draw → loose seam.
+                        value = Vector(base) + Vector(k["target"]) - Vector(default)
+                        insert(obj, nodes[name], kind, value, frame + k["timestamp"] * FPS)
                 else:
-                    value = [(.001 if name == "arrow" else 1) if kind == "scale" else 0] * 3
                     for t in (frame, end):
-                        insert(obj, nodes[name], kind, value, t)
+                        insert(obj, nodes[name], kind, base, t)
         # A shot is one continuous performance. No separator at the nock.
         frame = end if clip == "draw" else round(end) + 12
     scene.frame_end = math.ceil(end)
-    if focus:
-        start, stop, key = focus
-        scene.use_preview_range = True
-        scene.frame_preview_start = round(start)
-        scene.frame_preview_end = math.floor(stop)
-        scene.frame_set(math.floor(key), subframe=key - math.floor(key))
-    else:
-        scene.frame_set(1)
+    scene.use_preview_range = True
+    scene.frame_preview_start = round(start)
+    scene.frame_preview_end = math.floor(stop)
+    scene.frame_set(math.floor(key), subframe=key - math.floor(key))
     for screen in bpy.data.screens:
         for area in screen.areas:
             if area.type == "VIEW_3D":
@@ -138,9 +145,8 @@ def studio(hero):
                 space.shading.color_type = "TEXTURE"
                 space.overlay.show_overlays = False
                 view = space.region_3d
-                view.view_location = (0, 8 if focus else 0, 19 if hero == "warrior" else 18)
-                view.view_distance = 95 if hero == "warrior" else 61
-                orbit = {"warrior": 204, "ranger": 119}.get(hero, 166)
+                view.view_location = center
+                view.view_distance = distance
                 view.view_rotation = Euler((math.radians(84), 0, math.radians(orbit))).to_quaternion()
                 view.view_perspective = "ORTHO"
     bpy.ops.wm.save_as_mainfile(filepath=str(ART / f"{hero}.blend"), compress=True)

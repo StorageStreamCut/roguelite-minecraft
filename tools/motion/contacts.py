@@ -1,4 +1,4 @@
-"""Offline constraints for the two C-R05 studies. Units are 1/16 block, facing -Z."""
+"""Offline constraints for the C-R05 studies. Units are 1/16 block, facing -Z."""
 from functools import lru_cache
 from math import hypot, sqrt
 
@@ -9,7 +9,7 @@ from scipy.spatial.transform import Rotation
 from rig import rotation
 
 
-@lru_cache(maxsize=32)
+@lru_cache(maxsize=128)
 def _spline(keys):
     a = np.array(keys)
     return CubicSpline(a[:, 0], a[:, 1:], bc_type="clamped")

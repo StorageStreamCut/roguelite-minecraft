@@ -5,7 +5,8 @@ import java.util.List;
 
 /** Two fixed-camera studies. Sample the live animation at both rates, without cross-fades. */
 record Review(String hero, String title, int tint, String filename, List<Take> takes) implements Film {
-    static final boolean ENABLED = "pair".equals(System.getenv("LC_MOTION_REVIEW"));
+    static final boolean CLASSES = "classes".equals(System.getenv("LC_MOTION_REVIEW"));
+    static final boolean ENABLED = CLASSES || "pair".equals(System.getenv("LC_MOTION_REVIEW"));
     static final int FOV = 22;
 
     // Camera orbit, elevation and framing in the same model coordinates as the source curves.

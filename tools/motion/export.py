@@ -4,24 +4,25 @@ from pathlib import Path
 import sys
 import numpy as np
 
-from actions import ACTIONS
+from actions import ACTIONS, CARRY
 from locomotion import BREATH, HITS, JUMPS, WALK, RUN, hurt, idle, jump, stride
 from rig import FIGURES, IDS, MOTIONS, ROOT, ZERO, make_rig
 
 LOOP = {"idle", "walk", "run", "hover"}
 OVERLAY = {"hurt", "turn", "hover"}
-SAMPLES = 60
+SAMPLES = 120
 # Preserve the grip and string contacts through linear interpolation at 1/4 speed.
 # In particular, the end of the power stroke (35 ms) must be an actual sample.
 DETAIL = {("warrior", "sweep"): 200, ("ranger", "draw"): 200, ("ranger", "loose"): 400}
 
 
 def takes(hero):
+    carry = CARRY[hero]
     return {
-        "idle": (BREATH[hero], idle),
-        "walk": (WALK[hero].seconds, stride, False),
-        "run": (RUN[hero].seconds, stride, True),
-        "jump": (JUMPS[hero], jump),
+        "idle": (BREATH[hero], idle, carry),
+        "walk": (WALK[hero].seconds, stride, False, carry),
+        "run": (RUN[hero].seconds, stride, True, carry),
+        "jump": (JUMPS[hero], jump, carry),
         "hurt": (HITS[hero], hurt),
         **ACTIONS[hero],
     }
@@ -85,7 +86,7 @@ def bake(hero, rig, name, take, anchor=None):
             keyframes = [
                 dict(timestamp=round(i * duration / count, 6), target=rounded(values[i]),
                      interpolation="minecraft:linear")
-                for i in thin(values, tol / 5 if rate > SAMPLES else tol)
+                for i in thin(values, tol / (5 if rate > SAMPLES else 3))
             ]
             channels.append(dict(bone=bone, target="minecraft:" + kind, keyframes=keyframes))
             if kind == "rotation":

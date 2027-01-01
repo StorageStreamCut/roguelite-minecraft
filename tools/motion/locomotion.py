@@ -1,9 +1,10 @@
 """Foot plants, weight shifts, follow-through and reactions. Offline authoring only."""
-from math import acos, atan2, cos, degrees, pi, radians, sin, sqrt
+from math import cos, pi, sin
 from typing import NamedTuple
 from functools import lru_cache
 from scipy.interpolate import CubicHermiteSpline, PchipInterpolator
 import numpy as np
+from contacts import boot, stance, track
 from rig import Pose, rotation
 
 TAU = 2 * pi
@@ -30,8 +31,8 @@ WALK = {
 RUN = {
     "warrior": Gait(.76, 24.4, .41, 3.45, .55, 14, 11, 23),
     "ranger": Gait(.60, 28.5, .35, 4.35, .39, 23, 16, 37),
-    "mage": Gait(.74, 22.2, .405, 3.45, .4, 15, 11, 26),
-    "priest": Gait(.80, 21.6, .43, 3.25, .39, 10, 9, 21),
+    "mage": Gait(.74, 22.2, .405, 2.65, .4, 15, 11, 26),
+    "priest": Gait(.80, 21.6, .43, 2.36, .39, 10, 9, 21),
 }
 BREATH = {"warrior": 3.4, "ranger": 2.8, "mage": 3.8, "priest": 4.4}
 
@@ -47,38 +48,6 @@ def rise(t, start, end):
 
 def accent(t, start, apex, end):
     return rise(t, start, apex) - rise(t, apex, end)
-
-
-def legs(p, dy, placements, sway=0, slide=0, gait=False):
-    """Solve two links from the ankle targets. Drop the pelvis to stay in reach."""
-    for side, (forward, lift, pitch) in zip("rl", placements):
-        l = -p.rig["shin_" + side]["offset"][1] - p.rig["foot_" + side]["offset"][1]
-        limit = sqrt(max(1, l*l - (forward - slide)**2 - sway**2)) - l + lift
-        if gait:
-            # Leave a little bend at full reach, avoiding a knee snap at heel strike.
-            limit -= .11
-            dy = min(dy, limit) - .08 * max(0, 1 - abs(dy - limit) / .32)**2
-        else:
-            dy = min(dy, limit)
-    p.move("root", [sway, dy, -slide])
-    for side, (forward, lift, pitch) in zip("rl", placements):
-        thigh, shin, foot = "thigh_" + side, "shin_" + side, "foot_" + side
-        a, b = -p.rig[shin]["offset"][1], -p.rig[foot]["offset"][1]
-        down = a + b + dy - lift
-        lateral = atan2(-sway, down)
-        vertical = np.hypot(down, sway)
-        z = forward - slide
-        bend = acos(np.clip((vertical**2 + z*z - a*a - b*b) / (2*a*b), -1, 1))
-        hip = atan2(z, vertical) + atan2(b * sin(bend), a + b * cos(bend))
-        yaw = p.rig[shin]["rotation"][1]
-        p.set(thigh, (degrees(hip), 0, degrees(lateral)))
-        flex = rotation([-degrees(bend), 0, 0]) @ rotation([0, yaw, 0])
-        p.orient(shin, flex, thigh)
-        p.orient(foot, rotation([pitch, yaw, 0]), "root")
-        if "greave_" + side in p.rig:
-            p.set("greave_" + side, .67 * p.r[foot])
-            p.set("kneecap_" + side, -.39 * p.r[shin])
-    return dy
 
 
 def cloth(hero, p, drag=0, wave=0):
@@ -97,18 +66,20 @@ def cloth(hero, p, drag=0, wave=0):
         for i, side in enumerate("rl"):
             leg = p.r["thigh_" + side][0]
             knee = p.r["shin_" + side][0]
-            fold = np.clip(.74 * leg + .36 * knee, -27, 33)
+            fold = np.clip(.71 * leg + .185 * knee, -23, 36)
+            gather = rise(-knee, 34, 109)
             # The skirt follows the legs below the waist, not the twist in the shoulders.
-            p.orient("robe_" + side, rotation([fold, yaw * .21, roll * .17]), "root")
-            length = min(1.015, max(.73, 1 + .084 * min(0, dy) - abs(fold) * .0032))
-            p.scale("robe_" + side, [1, length, 1])
+            p.orient("robe_" + side, rotation([fold, yaw * .06, roll * .11]), "root")
+            length = min(1.015, max(.73, 1 + .092 * min(0, dy) - abs(fold) * .0034 - .043 * gather))
+            p.scale("robe_" + side, [1 + .042 * gather, length, 1 + .18 * gather])
             if hero == "priest":
                 p.add("cape_" + side, [-drag - 1.7 * wave * (-1)**i, -yaw * .10, -roll * .14])
-                p.add("stole_" + side, [max(.5 * fold, -.8) - .55 * pitch, -yaw * .21, wave])
+                p.add("stole_" + side, [max(.56 * fold, -.8) - .91 * pitch, -yaw * .21, wave])
                 p.scale("stole_" + side, [1, min(1, 1 + dy * .041), 1])
         if hero == "mage":
             p.add("mantle", [-drag * 1.45 + 2 * wave, -yaw * .16, wave * 2.5])
             p.add("sash", [max(0, .52 * p.r["thigh_l"][0]) - .57 * pitch, -yaw * .32, 2 * wave])
+            p.scale("sash", [1, 1 + .041 * min(0, dy), 1])
             p.add("beard", [max(0, -pitch * .29) + 3 * wave, 1.2 * wave, 2 * wave])
             p.add("hat", [1.4 * wave, 0, 1.9 * wave])
         else:
@@ -116,127 +87,150 @@ def cloth(hero, p, drag=0, wave=0):
             p.add("pendant", [-pitch * .52 + 2.1 * wave, 0, 4 * wave])
 
 
-def idle(hero, rig, t):
+# (ankle height, toe, heel, spacing in motion, toe out). The support pivots
+# are measured on the undersides of the four C-R04 boots, in model units.
+SOLES = {
+    "warrior": (2.05, -5.25, 3.25, 3.55, 10),
+    "ranger": (2.54, -4.58, 2.375, 2.96, 7),
+    "mage": (1.82, -5.275, 2.895, 2.63, 6),
+    "priest": (1.50, -4.635, 2.795, 2.55, 5),
+}
+
+
+class Ready(NamedTuple):
+    right: tuple     # x, z, yaw
+    left: tuple
+    hips: tuple      # x, height, forward, yaw
+    chest: tuple     # yaw, pitch, bank
+    eyes: tuple      # pitch, yaw, bank
+
+
+HOME = {
+    "warrior": Ready((-3.85, .34, 16), (3.85, -.34, -7), (0, -.54, .12, 3),
+                     (6, -3, 0), (.22, -3, 0)),
+    "ranger": Ready((-3.72, 1.24, 19), (3.58, -1.35, -9), (-.18, -.95, .15, 10),
+                    (16, -6, -1), (-2, -4, 3)),
+    "mage": Ready((-2.94, -1.10, 7), (2.98, 1.14, -17), (0, -.58, .08, -6),
+                  (-9, -3, 1), (2, 6, -3)),
+    "priest": Ready((-2.74, -.72, 9), (2.77, .77, -13), (0, -.38, 0, -4),
+                    (-4, -1, 0), (-1, 10, -1)),
+}
+
+
+class Motion(NamedTuple):
+    """Signals for the class-specific arms. Zero is the common transition pose."""
+    breath: float = 0
+    drift: float = 0
+    glance: float = 0
+    pace: float = 0
+    swing: float = 0
+    follow: float = 0
+    bounce: float = 0
+    load: float = 0
+    spring: float = 0
+    flight: float = 0
+    land: float = 0
+    settle: float = 0
+
+
+def plant(hero, side, dx=0, forward=0, yaw=0, pitch=0, lift=0):
+    """Keep the contact point fixed when a planted foot rolls onto the toe or heel."""
+    x, z, turn = HOME[hero].right if side == "r" else HOME[hero].left
+    height, toe, heel, *_ = SOLES[hero]
+    ankle, sole = boot(x + dx, height, z - forward, turn + yaw, pitch, toe if pitch < 0 else heel)
+    return ankle + [0, lift, 0], sole
+
+
+def body(p, hips, right, left, chest, eyes):
+    x, y, forward, pelvis = hips
+    yaw, lean, bank = chest
+    stance(p, (x, y, -forward), pelvis, right, left)
+    p.orient("torso", rotation([lean, 0, bank]) @ rotation([0, yaw, 0]))
+    p.orient("head", rotation(eyes))
+
+
+def idle(hero, rig, t, carry):
     p = Pose(rig)
     a = TAU * t
-    inhale, shift, lag = sin(a), sin(a - .8), sin(a - 1.25)
-    if hero == "warrior":
-        p.move("torso", [.22 * shift, .24 * inhale, -.09 * inhale])
-        p.add("torso", [1.7 * inhale, 2.9 * shift, .82 * shift])
-        p.add("head", [-1.4 * shift, 6 * sin(a + .32), -.7 * lag])
-        p.add("upper_r", [-2.4 * shift, 0, 1.3 * inhale])
-        p.add("lower_r", [3.8 * lag, 0, 0])
-        p.add("sword_shield", [-2.8 * lag, 1.6 * shift, 2 * lag])
-        p.add("upper_l", [1.6 * shift, 0, -1.6 * lag])
-        p.add("shield", [-1.8 * shift, 2 * inhale, 1.3 * lag])
-    elif hero == "ranger":
-        glance = accent(t, .12, .29, .55) - .64 * accent(t, .57, .81, .98)
-        legs(p, -.63 + .16 * inhale, [(0, 0, 0)] * 2, .57 * shift)
-        p.add("torso", [-4 + 1.3 * inhale, 4 * glance, 1.85 * shift])
-        p.add("head", [1.6 + 2.2 * shift, 13.5 * glance, -1.6 * lag])
-        p.add("upper_r", [6 + 3.5 * shift, 1.7 * lag, -3 * inhale])
-        p.add("lower_r", [3 * inhale, 0, 2.2 * lag])
-        p.add("short_bow", [-3 * shift, 7 + 2 * inhale, 1.45 * shift])
-        p.add("upper_l", [-3 * shift, 2.2 * lag, 3 * lag])
-        p.add("dagger", [6 * shift, 5 * lag, -3 * inhale])
-    elif hero == "mage":
-        p.move("torso", [.24 * shift, .23 * inhale, -.18 * shift])
-        p.add("torso", [1.6 * inhale, 2.8 * shift, lag])
-        p.add("head", [3 * lag, 6 * inhale, -1.6 * inhale])
-        p.add("upper_r", [1.7 * lag, 0, -1.1 * inhale])
-        p.add("lower_r", [3 * shift, 0, 0])
-        p.add("staff", [-2 * shift, 2.6 * lag, 1.1 * lag])
-        p.add("lower_l", [8 * lag, 0, -2 * inhale])
-        p.add("palm_l", [8 * inhale, 3 * lag, 0])
-        for i in range(4):
-            p.add(f"finger_{i}", [9 + 8 * sin(a - i * .51), 0, 0])
-    else:
-        p.move("torso", [.14 * shift, .21 * inhale, 0])
-        p.add("torso", [1.1 * inhale, 2.4 * shift, .5 * shift])
-        p.add("head", [-3 + 3.7 * lag, 8 + 8.6 * shift, .8 * shift])
-        p.add("upper_r", [3 * inhale, 0, 1.6 * shift])
-        p.add("lower_r", [2 * lag, 0, 0])
-        p.add("palm_r", [-2 * inhale, 4 * lag, -2 * shift])
-        p.add("lower_l", [2.4 * shift, 0, 1.3 * lag])
-    cloth(hero, p, .65, lag * .68)
+    # Short inhale, longer exhale. The eyes pick a point before the shoulders turn.
+    breath = sin(a) + .16 * sin(2 * a)
+    drift = .72 * sin(a) - .32 * sin(2 * a)
+    scan = accent(t, .095, .264, .59) - .71 * accent(t, .58, .76, .985)
+    lag = accent(t, .16, .37, .625) - .65 * accent(t, .64, .844, .995)
+    turn = {"warrior": 7, "ranger": 18, "mage": 10, "priest": 17}[hero]
+    rest = HOME[hero]
+    hips = np.add(rest.hips, [.38 * drift, .13 * breath, .13 * lag, .9 * drift])
+    chest = np.add(rest.chest, [.21 * turn * lag, .91 * breath, .88 * drift])
+    nod = (-9 * scan if hero == "priest" else -2 * drift) + .85 * breath
+    eyes = np.add(rest.eyes, [nod, turn * scan, -.76 * lag])
+    body(p, hips, plant(hero, "r"), plant(hero, "l"), chest, eyes)
+    p.move("torso", [0, .13 * breath, -.11 * breath])
+    carry(p, Motion(breath, drift, lag))
     return p
 
 
 @lru_cache(maxsize=8)
 def swing_path(g, run):
-    # Match the speed of the supporting foot at both ends of a free step.
-    d, stride = g.stance, g.stride
-    a = .5 * d * stride
-    v = -stride * (1 - d)
+    # Derivatives at both joins equal the negative world speed of the character.
+    # This leaves neither a kick at toe-off nor a skid at the next heel strike.
+    a = .5 * g.stance * g.stride
+    v = -g.stride * (1 - g.stance)
     fore = CubicHermiteSpline(
-        [0, .17, .46, .74, .91, 1], [-a, -a + .077 * v, -.23*a, .68*a, a - .04*v, a],
-        [v, 0, 3.8*a, 2.65*a, 0, v])
-    toe = 16 if run else 10
-    u = [0, .17, .32, .48, .63, .74, .88, 1]
-    pitch = PchipInterpolator(u, [-toe,-39,-51,-39,-20,-3,9,7] if run else [-toe,-20,-26,-19,-10,-1,7,7])
-    h = g.lift
-    height = PchipInterpolator(u, [
-        4.72 * sin(radians(toe)), h * .91, h * 1.09, h, h * .81,
-        h * .68, h * .45, 3.05 * sin(radians(7))])
+        [0, .16, .49, .76, .91, 1], [-a, -a + .073*v, -.29*a, .78*a, a - .04*v, a],
+        [v, 0, 4.65*a, 2.55*a, 0, v])
+    u = [0, .16, .34, .5, .67, .82, .93, 1]
+    pitch = PchipInterpolator(u, [-21, -37, -48, -32, -14, 3, 8, 5] if run
+                              else [-13, -19, -23, -15, -4, 7, 10, 8])
+    height = PchipInterpolator(u, np.array([0, .13, .52, .75, .7, .33, .075, 0]) * g.lift)
     return fore, pitch, height
 
 
-def footprint(g, phase, run):
+def footprint(hero, g, phase, sign, run):
+    h, toe, heel, half, angle = SOLES[hero]
     d = g.stance
+    side = sign * (half - (.36 if run else 0))
+    yaw = -sign * angle * (.52 if run else 1)
     if phase < d:
-        angle = 7 * (1 - rise(phase / d, 0, .23)) - (16 if run else 10) * rise(phase / d, .66, 1)
-        lift = max(3.05 * sin(radians(angle)), -4.72 * sin(radians(angle)))
-        return g.stride * (.5 * d - phase), lift, angle
+        q = phase / d
+        pitch = (5 if run else 8) * (1 - rise(q, 0, .24)) - (21 if run else 13) * rise(q, .59, 1)
+        return boot(side, h, g.stride * (phase - .5*d), yaw, pitch, toe if pitch < 0 else heel)
     u = (phase - d) / (1 - d)
     fore, pitch, height = swing_path(g, run)
-    angle = float(pitch(u))
-    lift = max(float(height(u)), -4.72 * sin(radians(angle)) + .15 * sin(pi * u))
-    return float(fore(u)), lift, angle
+    roll = float(pitch(u))
+    # The long skirts limit knee lift between toe-off and the passing pose.
+    if run and hero in ("mage", "priest"):
+        roll += 12 * accent(u, .046, .344, .7)
+    arc = sin(pi * u)**2
+    # Carry the ankle through in a shallow outside arc. Blend the two virtual
+    # pivots in flight so rotating through horizontal never kinks the foot path.
+    pivot = toe + (heel - toe) * rise(u, .52, .89)
+    ankle, sole = boot(side + sign * .47 * arc, h, -float(fore(u)),
+                       yaw - sign * 4 * arc, roll, pivot)
+    return ankle + [0, float(height(u)), 0], sole
 
 
-def stride(hero, rig, t, run):
-    g = (RUN if run else WALK)[hero]
+def stride(hero, rig, t, run, carry):
     p = Pose(rig)
+    g = (RUN if run else WALK)[hero]
     a = TAU * (t - g.stance * .5)
-    swing, wave, rock = -sin(a), sin(a - .64), cos(2 * a)
-    dy = (-.56 - 1.02 * rock) if run else (-.72 + .52 * rock)
-    legs(p, dy, [footprint(g, (t + o) % 1, run) for o in (0, .5)], -g.bank * cos(a), gait=True)
-    lift = (2.3 if run else 1.25) * sin(2 * a - .7)
-    p.add("torso", [-g.lean + lift, -g.twist * swing, 2.4 * cos(a)])
-    p.add("head", [g.lean * .84 - lift * .55, g.twist * swing * .79, -1.65 * cos(a)])
-    arm = g.arm * swing
-    if hero == "warrior":
-        p.add("upper_r", [-arm * .49, -3 * wave, -6 if run else -3])
-        p.add("lower_r", [(14 if run else 5) + arm * .16, 0, 0])
-        p.add("sword_shield", [arm * .31 + (3 if run else -1), 3 * wave, -6 + 3 * wave])
-        p.add("upper_l", [arm * .59, -4 * wave, 4 - 2 * wave])
-        p.add("lower_l", [23 if run else 6, 0, 0])
-        p.add("shield", [-arm * .57 - (3 if run else 1), -5, -5 + 2 * swing])
-    elif hero == "ranger":
-        p.add("upper_r", [-.71 * arm, -6 * wave, 7 + 4 * wave])
-        p.add("lower_r", [(25 if run else 10) + 4 * wave, 0, 7])
-        p.add("short_bow", [arm * .38 + (13 if run else 10), 22 if run else 17, (21 if run else 12) + 6 * wave])
-        p.add("upper_l", [arm * 1.14, 0, -4 + 5 * swing])
-        p.add("lower_l", [(44 if run else 15) - arm * .17, 0, 0])
-        p.add("dagger", [-arm * .3 - (36 if run else 9), -12 * wave, -6])
-    elif hero == "mage":
-        p.add("upper_r", [-arm * .68, 0, 6])
-        p.add("lower_r", [(-4 if run else -9) + 5 * wave, 0, 0])
-        p.add("staff", [g.lean * .86 + 8 + arm * .51, 0, (10 if run else 1) + 4 * wave])
-        p.add("upper_l", [arm, -4 * swing, -7])
-        p.add("lower_l", [(31 if run else 3) - .26 * arm, 0, 0])
-        p.add("palm_l", [9 - arm * .37, 0, 0])
-        for i in range(4):
-            p.add(f"finger_{i}", [16 + i * 4 + 2 * wave, 0, 0])
-    else:
-        p.add("upper_r", [-arm * .26, 3, 5])
-        p.add("lower_r", [g.lean + .17 * arm, 0, 0])
-        p.add("palm_r", [wave * 6, swing * 6, 0])
-        p.add("upper_l", [.98 * arm, 0, 6 + 3 * wave])
-        p.add("lower_l", [(34 if run else 9) - arm * .19, 0, 0])
-        p.move("book_float", [wave * .45, .34 * rock, 1.03 * wave])
-        p.add("book_float", [g.lean * .7, g.twist * .69 * swing, 4 * wave])
-    cloth(hero, p, (7.5 if run else 2.7) + .81 * rock, wave)
+    swing = -sin(a)
+    follow = -sin(a - .58)
+    roll = cos(a)
+    # While the right leg advances (-X), the left shoulder comes through.
+    twist = .94 * g.twist * follow
+    pelvis = -.64 * g.twist * swing
+    bounce = -cos(2 * TAU * (t - (.141 if run else .048)))
+    dy = (-1.08 + 1.01 * bounce) if run else (-.94 + .47 * bounce)
+    hips = (-g.bank * roll, dy, 0, pelvis)
+    right = footprint(hero, g, t % 1, -1, run)
+    left = footprint(hero, g, (t + .5) % 1, 1, run)
+    lean = -g.lean + (2.42 if run else 1.32) * sin(2 * a - .4)
+    chest = (.36 * HOME[hero].chest[0] + twist, lean, 2.46 * roll)
+    gaze = (.19 * lean + 1.7 * bounce, -.16 * twist, -.9 * roll)
+    body(p, hips, right, left, chest, gaze)
+    strength = g.arm / 20
+    carry(p, Motion(pace=1.6 if run else 1, swing=strength * swing, follow=strength * follow,
+                    bounce=bounce * (1 if run else .52)))
     return p
 
 
@@ -245,92 +239,89 @@ JUMPS = {"warrior": 1.29, "ranger": 1.04, "mage": 1.21, "priest": 1.34}
 HITS = {"warrior": .67, "ranger": .54, "mage": .77, "priest": .72}
 
 
-def jump(hero, rig, t):
+def jump(hero, rig, t, carry):
     p = Pose(rig)
-    prep = accent(t, 0, .125, .215)
-    lift = accent(t, .12, .23, .42)
-    tuck = accent(t, .195, .41, .70)
-    flight = accent(t, .18, .43, .73)
-    land = accent(t, .665, .795, 1)
-    drag = accent(t, .20, .58, .86)
-    settle = accent(t, .8, .89, 1)
-    w = {"warrior": 1.09, "ranger": 1.19, "mage": .88, "priest": .76}[hero]
-    crouch = (1.72 * prep + 2.4 * land) * w
-    reach = 2.58 * w
-    placements = [(reach * tuck, 3.3 * w * tuck, -9 * flight),
-                  (-1.84 * w * tuck, 2.89 * w * tuck, -24 * flight)]
-    if hero in ("mage", "ranger"):
-        placements.reverse()
-    legs(p, -crouch, placements, .22 * tuck)
-    p.add("torso", [-7.3 * crouch + 5.2 * lift - 6 * tuck + 1.8 * settle, 8 * tuck, 2 * tuck])
-    p.add("head", [4 * crouch + 6 * lift - 6 * drag, -6.5 * tuck, -2 * tuck])
-    extension = lift + flight * .66
-    if hero == "warrior":
-        p.add("upper_r", [-12 * prep + 22 * extension - 9 * land, 0, -14 * tuck])
-        p.add("lower_r", [8 * prep + 3 * tuck + 7 * land, 0, 0])
-        p.add("sword_shield", [10 * prep - 22 * extension - 10 * land, 15 * tuck, -12 * lift])
-        p.add("upper_l", [15 * land + 19 * extension, -6 * tuck, 14 * tuck])
-        p.add("lower_l", [27 * land + 16 * prep, 0, 0])
-        p.add("shield", [-16 * extension - 18 * land, -12 * tuck, -8 * tuck])
-    elif hero == "ranger":
-        p.add("upper_r", [29 * extension - 12 * prep, 22 * tuck, -26 * flight])
-        p.add("lower_r", [23 * prep - 23 * flight + 32 * land, 0, 0])
-        p.add("short_bow", [-12 * extension + 17 * tuck, 25 * flight + 21 * land + 16 * prep, -16 * tuck + 13 * land + 8 * prep])
-        p.add("upper_l", [-36 * tuck - 17 * prep + 23 * land, -15 * tuck, 40 * flight])
-        p.add("lower_l", [-16 * flight + 15 * land, 0, 0])
-        p.add("dagger", [10 * land - 34 * flight, 18 * tuck, -37 * flight])
-    elif hero == "mage":
-        p.add("upper_r", [31 * extension - 16 * prep, 9 * tuck, -22 * flight])
-        p.add("lower_r", [-13 * lift + 9 * land, 0, 0])
-        p.add("staff", [15 * prep - 11 * extension - 5 * land, 7 * tuck, 10 * flight])
-        p.add("upper_l", [-21 * prep + 21 * extension, -4 * tuck, 49 * flight + 22 * land])
-        p.add("lower_l", [12 * prep - 22 * flight, 0, 0])
-        p.add("palm_l", [-17 * flight + 13 * drag, 0, 0])
-    else:
-        p.add("upper_r", [17 * extension + 18 * land, -6 * lift, -11 * flight])
-        p.add("lower_r", [-13 * flight, 0, 0])
-        p.add("upper_l", [7 * extension - 24 * tuck, 10 * drag, 48 * flight + 11 * land])
-        p.add("palm_l", [17 * flight, 5 * tuck, 0])
-        p.move("book_float", [-1.4 * flight, 1.9 * prep - 2.2 * lift + 2.1 * drag + 2.8 * land, -1.1 * tuck])
-        p.add("book_float", [7 * land - 6 * tuck, -7 * tuck, 8 * lift - 11 * drag])
-    cloth(hero, p, 10 * lift + 8 * drag + 2 * land, 1.3 * (drag - land + .76 * settle))
+    rest = HOME[hero]
+    weight = {"warrior": 1.06, "ranger": 1.19, "mage": .91, "priest": .76}[hero]
+    prep = accent(t, 0, .116, .215)
+    lift = accent(t, .122, .222, .413)
+    tuck = accent(t, .21, .444, .703)
+    flight = accent(t, .185, .468, .732)
+    land = accent(t, .702, .8, .966)
+    settle = accent(t, .821, .915, 1)
+    depart = accent(t, .135, .202, .32)
+    descend = accent(t, .568, .707, .779)
+    dip = weight * (1.47 * prep + 1.99 * land)
+    height = -dip + .93 * depart + .41 * settle + .57 * descend
+    lead = "l" if hero in ("warrior", "priest") else "r"
+    direction = 1 if lead == "l" else -1
+    soles = []
+    for side in "rl":
+        front = side == lead
+        follow = tuck if front else accent(t, .241, .505, .719)
+        pitch = -10 * depart - (8 if front else 22) * follow - (6 if front else 12) * descend
+        # Absorb the deep crouch on the ball of the foot before letting the heel
+        # settle. The high boot on the rear leg needs more room at the ankle.
+        if hero == "mage":
+            pitch -= (1.4 if front else 3.4) * prep + (2.5 if front else 5.8) * land
+        elif hero == "ranger":
+            pitch -= 2.4 * prep + (4 if front else 2.8) * land
+        forward = (2.62 if front else -2.54) * follow * weight
+        up = (3.33 if front else 1.86) * follow * weight
+        soles.append(plant(hero, side, forward=forward, pitch=pitch, lift=up))
+    hips = np.add(rest.hips, [.3 * direction * flight, height, .62 * land - .52 * prep,
+                              direction * 7 * flight])
+    chest = np.add(rest.chest, [-direction * 11 * tuck, -6 * dip + 6 * lift - 5 * flight + 2 * settle,
+                                direction * 3 * flight])
+    eyes = np.add(rest.eyes, [6 * lift - 7 * tuck - 3 * land, direction * 4 * tuck, -2 * flight])
+    body(p, hips, *soles, chest, eyes)
+    carry(p, Motion(load=prep, spring=lift, flight=flight, land=land, settle=settle))
     return p
 
 
 def hurt(hero, rig, t):
-    # Pure additive reaction. A planted foot, held item or spell retains its base action.
+    """Additive recoil. Keep the primary animation's grips and foot plants intact."""
     p = Pose(rig)
-    shock = accent(t, 0, .115, .49)
-    recoil = accent(t, .035, .29, .89)
-    echo = accent(t, .39, .595, 1)
-    drag = accent(t, .15, .41, .85)
     side = -1 if hero in ("warrior", "priest") else 1
-    force = {"warrior": .76, "ranger": 1.24, "mage": 1.05, "priest": .90}[hero]
-    p.move("torso", (.43 * side * recoil, -.68 * recoil, .64 * shock))
-    p.add("torso", [force * (9 * shock + 7 * recoil - 6 * echo), side * (13 * recoil - 5 * echo),
-                    side * (5.5 * shock + 4 * drag - 2 * echo)])
-    p.add("head", [(13 * shock - 9 * drag + 2 * echo) * force, side * (11 * shock - 6 * drag),
-                   side * (4 * shock - 2 * echo)])
-    p.add("upper_r", [-14 * recoil + 8 * echo, 4 * shock, -12 * drag])
-    p.add("upper_l", [-9 * shock + 13 * echo, -8 * shock, 8 * recoil])
+    force = {"warrior": .78, "ranger": 1.15, "mage": .98, "priest": .88}[hero]
+    shock = accent(t, 0, .118, .389)
+    brace = accent(t, .025, .276, .797)
+    drag = accent(t, .091, .355, .81)
+    rebound = accent(t, .344, .587, .91)
+    settle = accent(t, .62, .781, 1)
+    p.move("torso", [.5 * side * brace, -.62 * brace + .1 * rebound, .8 * shock + .32 * drag])
+    p.add("torso", [force * (8 * shock + 8.5 * brace - 5 * rebound + settle),
+                    side * (13 * brace - 4.5 * rebound), side * (4 * shock + 3 * drag - 2 * rebound)])
+    p.add("head", [force * (14 * shock - 9 * drag + 3.5 * settle),
+                   side * (10 * shock - 7 * drag), -side * (2 * shock + 3 * brace)])
     if hero == "warrior":
-        p.add("lower_l", [22 * recoil, 10 * recoil, 0])
-        p.add("shield", [-21 * recoil + 7 * echo, -5 * recoil, -10 * shock])
-        p.add("sword_shield", [13 * drag - 6 * echo, -7 * drag, 9 * recoil])
+        p.add("upper_l", [13 * brace - 7 * rebound, 5 * shock, 4 * drag])
+        p.add("lower_l", [8 * shock - 3 * rebound, 0, 0])
+        p.add("shield", [-19 * brace + 4 * rebound, 3 * drag, -4 * brace])
+        p.add("upper_r", [-9 * brace + 4 * rebound, -5 * shock, -7 * drag])
+        p.add("mantle", [-13 * drag + 6 * rebound, -8 * drag, -3 * settle])
     elif hero == "ranger":
-        p.add("short_bow", [-15 * drag, 10 * shock, 11 * recoil])
-        p.add("dagger", [13 * drag, 0, 8 * recoil])
-        p.add("mantle", [-14 * recoil + 3 * echo, 0, -4 * drag])
+        p.add("upper_r", [3 * brace, -4 * shock, -13 * drag])
+        p.add("upper_l", [-14 * brace + 8 * rebound, 7 * shock, 14 * drag])
+        p.add("lower_l", [12 * drag, 0, 0])
+        p.add("mantle", [-12 * drag + 3 * settle, 0, -4 * drag])
+        p.add("quiver", [-7 * drag + 6 * rebound, 3 * drag, 3 * brace])
     elif hero == "mage":
-        p.add("staff", [18 * drag - 13 * echo, 6 * recoil, 8 * drag])
-        p.add("hat", [-10 * shock + 9 * drag - 3 * echo, 4 * recoil, 6 * shock])
-        p.add("beard", [18 * drag - 4 * echo, 0, 7 * drag])
-        p.add("lower_l", [22 * recoil, 5 * drag, -7 * drag])
+        p.add("upper_r", [5 * brace - 3 * settle, 0, -7 * drag])
+        p.add("lower_r", [7 * drag, 0, 0])
+        p.add("upper_l", [7 * shock, -8 * drag, 12 * brace])
+        p.add("lower_l", [25 * brace - 5 * settle, 0, 0])
+        p.add("hat", [-8 * shock + 10 * drag - 6 * rebound, 4 * brace, 4 * shock])
+        p.add("beard", [7 * shock + 9 * drag - 6 * settle, 0, 6 * drag])
+        for i in range(4):
+            p.add(f"finger_{i}", [27 * brace - 10 * rebound, 0, 0])
     else:
-        p.move("book_float", [-1.7 * recoil, 1.9 * drag - .7 * echo, -1.4 * recoil])
-        p.add("book_float", [-13 * shock + 6 * drag, -11 * drag, -13 * recoil + 4 * echo])
-        p.add("palm_r", [-14 * drag, -7 * drag, 9 * recoil])
-        p.add("lower_l", [20 * recoil, -15 * recoil, 0])
+        p.add("upper_r", [6 * brace, 4 * drag, -9 * drag])
+        p.add("upper_l", [13 * brace, 6 * drag, 15 * brace])
+        p.add("lower_l", [21 * drag, 0, 0])
+        p.move("book_float", [-1.4 * brace, 1.14 * drag - .7 * settle, -1.26 * shock])
+        p.add("book_float", [-13 * shock + 8 * drag, -11 * drag, -8 * brace + 5 * rebound])
+        p.add("pendant", [-16 * drag, 3 * settle, 10 * rebound])
     if hero in ("mage", "priest"):
         for k in ("robe_r", "robe_l"):
             p.add(k, -p.r["torso"] * .89)

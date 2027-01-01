@@ -64,6 +64,10 @@ final class Gallery {
                     int ring = Math.max(Math.abs(x), Math.abs(z));
                     floor = ring < 5 ? Blocks.CYAN_TERRACOTTA
                             : ring == 5 ? Blocks.POLISHED_DEEPSLATE : Blocks.DEEPSLATE_BRICKS;
+                    // Paving joints provide fixed references for the traveling camera.
+                    if (Review.CLASSES && ring < 5 && Math.abs(x) == 1) {
+                        floor = Blocks.POLISHED_DEEPSLATE;
+                    }
                 }
                 set(level, new BlockPos(x, Y - 1, z), floor);
             }

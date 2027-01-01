@@ -21,7 +21,7 @@ final class Movie implements AutoCloseable {
         var command = new ProcessBuilder(System.getenv("LC_FFMPEG"), "-nostdin", "-loglevel", "error",
                 "-f", "rawvideo", "-pixel_format", "rgba", "-video_size", WIDTH + "x" + HEIGHT,
                 "-framerate", String.valueOf(FPS), "-i", "pipe:0", "-an", "-c:v", "libx264",
-                "-threads", "4", "-preset", "fast", "-crf", Review.ENABLED ? "16" : "18", "-pix_fmt", "yuv420p",
+                "-threads", "4", "-preset", "fast", "-crf", Review.ENABLED && !Review.CLASSES ? "16" : "18", "-pix_fmt", "yuv420p",
                 "-movflags", "+faststart", "-n", root.resolve(hero + ".mp4").toString());
         command.redirectError(root.resolve(hero + "-encoder.log").toFile());
         encoder = command.start();

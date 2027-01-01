@@ -38,7 +38,8 @@ import org.joml.Vector3f;
 @EventBusSubscriber(modid = "lastcitadel", value = Dist.CLIENT)
 public final class MotionView {
     private static final boolean ENABLED = "motion".equals(System.getProperty("lastcitadel.probe"));
-    private static final Film[] FILMS = Review.ENABLED ? Review.FILMS : Study.FILMS;
+    private static final Film[] FILMS = Review.CLASSES ? Repertoire.select()
+            : Review.ENABLED ? Review.FILMS : Study.FILMS;
     private static final int LIGHT = 15728880;
     private static final RenderType SHADOW = RenderType.entityShadow(ResourceLocation.withDefaultNamespace("textures/misc/shadow.png"));
     private static volatile boolean ready;
@@ -83,7 +84,7 @@ public final class MotionView {
         var mc = Minecraft.getInstance();
         try {
             if (failure != null) throw failure;
-            if (++ticks > 13200) throw new IllegalStateException("Exhibit timeout");
+            if (++ticks > (Review.CLASSES ? 26400 : 13200)) throw new IllegalStateException("Exhibit timeout");
             mc.options.pauseOnLostFocus = false;
             if (!started) {
                 if (mc.getOverlay() == null && mc.screen instanceof TitleScreen && mc.isGameLoadFinished()) open(mc);
@@ -107,6 +108,7 @@ public final class MotionView {
             if (!ready || mc.screen != null || mc.getOverlay() != null) return;
             if (camera == null) {
                 mc.options.hideGui = true;
+                mc.options.showAutosaveIndicator().set(false);
                 mc.options.fov().set(Study.FOV);
                 mc.options.guiScale().set(3);
                 camera = new ArmorStand(mc.level, .5, Gallery.Y + 1, 7);
@@ -164,22 +166,29 @@ public final class MotionView {
         var hips = root.last().pose().getTranslation(new Vector3f());
         stack.pushPose();
         stack.translate(hips.x, 0, hips.z);
-        shadow(stack, out, 0, 62);
+        shadow(stack, out, 0, (int) (62 - 27 * shot.y()));
         stack.popPose();
         // Project each sole onto the gallery floor. A lifted heel casts less shadow.
-        boolean heavy = FILMS[index].hero().equals("warrior");
+        String hero = FILMS[index].hero();
+        boolean heavy = hero.equals("warrior");
+        float ankle = switch (hero) {
+            case "warrior" -> 2.05f;
+            case "mage" -> 1.82f;
+            case "priest" -> 1.5f;
+            default -> 2.54f;
+        };
         for (String foot : List.of("foot_r", "foot_l")) {
             var local = new PoseStack();
             figure.toBone(local, foot);
             for (int j = 0; j < 4; j++) {
                 float u = j >= 2 ? 1 : 0;
                 float v = j == 1 || j == 2 ? 1 : 0;
-                var p = new Vector3f((u - .5f) * (heavy ? 8 : 6), heavy ? -2.05f : -2.54f,
+                var p = new Vector3f((u - .5f) * (heavy ? 8 : 6), -ankle,
                         -1 - (v - .5f) * (heavy ? 11 : 9)).div(16);
                 local.last().pose().transformPosition(p);
-                int alpha = Math.clamp(Math.round(147 - p.y * 790), 24, 147);
+                int alpha = Math.clamp(Math.round(147 - p.y * 790 - 240 * shot.y()), 24, 147);
                 out.addVertex(stack.last().pose(), p.x, .004f, p.z)
-                        .setColor(255, 255, 255, alpha).setUv(u, v)
+                        .setColor(255, 255, 255, (int) (alpha * (1 - shot.y()))).setUv(u, v)
                         .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LIGHT).setNormal(stack.last(), 0, 1, 0);
             }
         }
@@ -256,7 +265,7 @@ public final class MotionView {
             Film study = FILMS[index];
             if (movie == null) {
                 movie = new Movie(root, study.filename());
-                System.out.println("C05 recording " + study.hero());
+                System.out.println("C05 recording " + study.filename());
             }
             try (var image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
                 movie.capture(image);
@@ -264,7 +273,7 @@ public final class MotionView {
             if (++frame >= Math.round(study.duration() * Movie.FPS)) {
                 movie.close();
                 movie = null;
-                System.out.println("C05 saved " + study.hero() + " frames=" + frame);
+                System.out.println("C05 saved " + study.filename() + " frames=" + frame);
                 frame = 0;
                 figure = null;
                 shot = null;
