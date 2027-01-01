@@ -32,7 +32,10 @@ public final class CopperStar {
     }
 
     void tick(long now, List<Conversations.Visitor> visitors) {
-        for (var actor : people.values()) actor.advance(now, seats);
+        for (var actor : people.values()) {
+            actor.advance(now, seats);
+            actor.giveWay(now, people.values());
+        }
         conversations.update(now, visitors);
         for (var actor : people.values()) actor.work(now);
     }

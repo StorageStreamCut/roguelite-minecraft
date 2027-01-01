@@ -209,7 +209,7 @@ final class Conversations {
             if (warn) c.warned = true;
             if ((!entered && !warn) || visit.quietUntil > now || now < nextVoice || now < nextApproach
                     || distance > nearest || !roomFor(role)) continue;
-            if (actor.inDialogue || actor.gesture.active(now)) continue;
+            if (!actor.free(now)) continue;
 
             Entry e = response(actor, visitor.eye(), distance, angle, c.visits.size(), warn);
             if (e != null && available(e)) {

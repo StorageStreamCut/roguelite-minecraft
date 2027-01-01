@@ -60,6 +60,10 @@ final class CopperStarTest {
                 }
             }
             assertTrue(bubbles <= 2);
+            positions.forEach((role, p) -> positions.forEach((other, q) -> {
+                if (role.ordinal() < other.ordinal()) assertFalse(p.closerThan(q, .72),
+                        () -> role + " at " + p + " intersects " + other + " at " + q);
+            }));
         }
         stops.forEach((role, visited) -> assertTrue(visited.size() >= 3, role + " " + visited));
         assertEquals(6, stops.size());

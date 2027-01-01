@@ -36,13 +36,18 @@ final class Routine {
 
     Place place() { return motion.from(); }
     Vec3 feet(double now) { return motion.feet(role, now); }
-    boolean free(long now) { return motion.settled() && !inDialogue && !gesture.active(now); }
+    boolean free(long now) { return destination == null && motion.settled() && !inDialogue && !gesture.active(now); }
 
     void advance(long now, EnumMap<Place, Role> seats) {
         if (motion.end() > now) return;
         switch (motion.kind()) {
             case REST, SEATED -> {
-                if (now < leave || !free(now)) return;
+                if (now < leave) return;
+                if (destination != null) {
+                    turnOrGo(now, motion.yaw());
+                    return;
+                }
+                if (!free(now)) return;
                 if (motion.kind() == SEATED) {
                     motion = anchored(STAND_UP, now, Motion.SIT);
                     return;
@@ -69,6 +74,28 @@ final class Routine {
                 if (role == Role.FEB) stoolFixed = true;
             }
         }
+    }
+
+    /** Yield at a stop before two routes cross. All stationary places lie off other
+     * people's lanes, so the first walker can always finish, even in a one-block passage. */
+    void giveWay(long now, Iterable<Routine> others) {
+        if (motion.kind() != WALK || motion.start() != now) return;
+        for (var other : others) {
+            var path = other.motion;
+            if (other == this || path.kind() != WALK && path.kind() != STOP) continue;
+            long through = Math.min(motion.end() + Motion.STOP, path.end() + Motion.STOP);
+            for (long t = now; t <= through; t += 2) {
+                if (!project(t).closerThan(other.project(t), .89)) continue;
+                motion = new Motion(REST, place(), place(), now, 0, motion.yaw(), 0);
+                leave = now + random.nextInt(13, 29);
+                return;
+            }
+        }
+    }
+
+    private Vec3 project(long tick) {
+        if (motion.kind() != WALK || tick < motion.end()) return feet(tick);
+        return new Motion(STOP, place(), destination, motion.end(), Motion.STOP, 0, 0).feet(role, tick);
     }
 
     private Motion anchored(Motion.Kind kind, long now, int ticks) {
