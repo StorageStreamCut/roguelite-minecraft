@@ -5,6 +5,7 @@
 | Источник | Наблюдение для постановки |
 |---|---|
 | [HSE, Good handling technique](https://www.hse.gov.uk/msd/manual-handling/good-handling-technique.htm) | Сначала устойчивые стопы и обхват с двух сторон. Таз и колени разгибаются вместе. При переносе держать тяжесть близко к поясу, при опускании отпустить только после контакта с настилом. |
+| [OSHA, Heavy lifting](https://www.osha.gov/etools/electrical-contractors/materials-handling/heavy) | Сравнить захват и положение спины при подъёме. Клим сначала опускает таз, держит бочонок за скобы и перемещает стопы без скручивания корпуса. |
 | [Animated Knots, Cleat Hitch (Dock Line)](https://www.animatedknots.com/cleat-hitch-knot-dock-line) | Дальняя опора, обнос, перехлёст. Кисти работают со свободным концом. На карте у Валда уже закреплённый швартов на деревянном кнехте. Он выбирает слабину и проверяет натяжение. |
 | [Равноплечие весы, 1850](https://commons.wikimedia.org/wiki/File:Balance_à_tabac_1850.JPG) | Рукоять следует за кистью, чашки остаются под точками подвеса. Дать колебанию затихнуть, прежде чем принять плату. |
 | [Ippodo, Standard Sencha Brew, шаг 4](https://ippodotea.com/blogs/recipes-to-brew-japanese-tea/standard-sencha-brew) | Сначала совместить носик с чашкой, затем наклонить корпус чайника. После последней капли вернуть кисть и лишь потом подать кружку. |

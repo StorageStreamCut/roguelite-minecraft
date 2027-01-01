@@ -11,17 +11,17 @@ final class HarbourShift {
     static final int HZ = 96;
     static final int[] CUT = {0, 720, 1128, 1488, 1992, 2544};
     static final Shot[] SHOTS = {
-        new Shot("pier_hoist", 52.15,80.25,-11.0, -26.5f,11,39,0,-1,0),
-        new Shot("cutter_berth", 50.20,80.17,-9.60, -27,11,42,0,-1,0),
-        new Shot("pier_stair", 37.43,80,-11.60, 0,9,37,0,-1,0),
-        new Shot("east_market", 41,83,-26.90, -90,7.5f,33,0,-1,0),
-        new Shot("tea_pavilion", 38.82,83,-19.56, -90,9,39,0,-1,0)
+        new Shot("pier_hoist", 53.08,80.21,-10.65, -8,13,49,0,-1,0),
+        new Shot("cutter_berth", 53.37,80.59,-9.78, 32,17,35,0,-1,0),
+        new Shot("pier_stair", 37.43,80.10,-11.75, 0,10,37,0,-1,0),
+        new Shot("east_market", 41,83.17,-26.90, -90,9,34,0,-1,0),
+        new Shot("tea_pavilion", 37.03,83.07,-20.75, -76,9,38,0,-1,0)
     };
     static double fieldOfView(int view, int sample) {
         double u = (sample-CUT[view])/(double)(CUT[view+1]-CUT[view]);
         return SHOTS[view].fov() - switch (view) {
-            case 3 -> 6 * smooth(u);
-            case 4 -> 8 * smooth(u);
+            case 3 -> 5 * smooth(u);
+            case 4 -> 5 * smooth(u);
             default -> 0;
         };
     }
@@ -107,7 +107,7 @@ final class HarbourShift {
             base.layer(pose,"idle",age+1.08,(float)smooth((age-7.4)/.55));
             pose.at("travel").set(origin);
         }
-        return place(name,pose,55.15,80,-7.30,-90);
+        return place(name,pose,55.50,80,-7.30,-90);
     }
 
     private Actor patrol(double age) {
@@ -130,21 +130,26 @@ final class HarbourShift {
 
     // Before the offered object touches both hands the second performer has a
     // different lead-in. After release the now free hand can settle independently.
-    private static double partner(double age,double on,double off) {
-        return age + .19*(1-smooth(age/on)) - .13*smooth((age-off)/.82);
+    private record Response(int startFrame, double lead, double on, double off, double lag) {
+        double seconds(int frame) {
+            double t = (frame-startFrame)/(double)HZ;
+            return t + lead*(1-smooth(t/on)) - lag*smooth((t-off)/.82);
+        }
     }
+    private static final Response NORA = new Response(1488,.19,2.92,3.36,.13);
+    private static final Response KAYA = new Response(1992,.12,4.17,4.51,.10);
 
     Actor[] actors(int view, int sample) {
         double elapsed = sample/(double)HZ;
         return switch (view) {
             case 0,1 -> new Actor[]{
                 cargo(elapsed),
-                place("moor_tend",sample("moor_tend",5.04+.95*elapsed),51.53,80,-6.66,180)
+                place("moor_tend",sample("moor_tend",5.04+.95*elapsed),51.53,80,-6.66,180-HarbourGoods.HAUL)
             };
             case 2 -> new Actor[]{patrol(elapsed-11.75)};
             case 3 -> {
                 double buyer = elapsed-15.50;
-                double seller = partner(buyer,2.92,3.36);
+                double seller = NORA.seconds(sample);
                 // The coin stays in buyer space for the whole take. Its new owner leads after release.
                 double coin = buyer<=3.36 ? buyer : seller;
                 var tim = sample("tender_coin",buyer);
@@ -156,12 +161,12 @@ final class HarbourShift {
             }
             case 4 -> {
                 double host = elapsed-20.75;
-                double guest = partner(host,4.17,4.51);
+                double guest = KAYA.seconds(sample);
                 var pot = sample("pour_tea",host);
                 if (host>4.51) pot.at("@cup").set(sample("pour_tea",guest).at("@cup"));
                 yield new Actor[]{
-                    place("pour_tea",pot,42.08,83,-19.56-10.8/16,-79),
-                    place("take_tea",sample("take_tea",guest),42.08,83,-19.56+10.8/16,-108)
+                    place("pour_tea",pot,40.52,83,-19.87-10.8/16,-79),
+                    place("take_tea",sample("take_tea",guest),40.52,83,-19.87+10.8/16,-108)
                 };
             }
             default -> throw new IllegalArgumentException("Shot "+view);

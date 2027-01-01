@@ -11,6 +11,7 @@ import org.joml.Vector3f;
 
 /** Loose objects in the same model frame as HarbourView.part. No entities or item swaps. */
 final class HarbourGoods {
+    static final int HAUL = 60;
     private static final String INN="lastcitadel:textures/block/inn/";
     private static final String ROPE="lastcitadel:textures/block/tide/sea_rope.png";
     private static final String COIN="minecraft:textures/block/gold_block.png";
@@ -73,20 +74,24 @@ final class HarbourGoods {
             var l=p.at("@line_l");
             float slack=1-p.at("@tension").x;
             // Existing post at X=52..53, Z=-6..-5. The wraps never follow the hands.
-            var start=new Vector3f(-8.34f,21,10.38f);
+            // Keep the post fixed when Vald turns his right shoulder towards it.
+            float angle=(float)Math.toRadians(-HAUL);
+            var start=p.at("@post");
             rope(r,start,.26+1.6*slack);
             var point=start;
             for (int j=0;j<2;j++) {
                 float h=21+j*1.35f;
-                for (var end:new Vector3f[]{new Vector3f(-24.9f,h,10.38f),new Vector3f(-24.9f,h,28),
-                        new Vector3f(-7.24f,h+.7f,28),new Vector3f(-7.24f,h+1.35f,10.38f)}) {
+                for (var end:new Vector3f[]{new Vector3f(-24.9f,h,28),
+                        new Vector3f(-7.24f,h+.7f,28),new Vector3f(-7.24f,h+.7f,10.38f),
+                        new Vector3f(-24.9f,h+1.35f,10.38f)}) {
+                    end.rotateY(angle);
                     strand(ROPE,point,end,1.04);
                     point=end;
                 }
             }
             rope(r,l,.58+1.25*slack);
-            rope(l,new Vector3f(8.7f,.63f,-9.6f),1.2);
-            rope(new Vector3f(8.7f,.63f,-9.6f),new Vector3f(21,.63f,-13),0);
+            rope(l,p.at("@deck"),1.2);
+            strand(ROPE,p.at("@deck"),p.at("@tail"),1.04);
         }
     }
 

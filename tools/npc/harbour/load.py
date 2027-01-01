@@ -1,4 +1,4 @@
-"""Klim. A chest-height inhale, two-handed purchase, four loaded steps and a quiet release."""
+"""Klim. A chest-height inhale, two-handed purchase, four loaded steps, a closing step and a quiet release."""
 from rigging import *
 
 # seconds, hip descent, back displacement, back pitch, gaze, grip height, grip Z
@@ -9,10 +9,10 @@ lift=curve((0,-.12,0,-2,-10,7.65,-13),
            (1.17,-4.4,.15,-38,17,7.65,-13),
            (1.37,-3.87,.12,-34,19,8.05,-12.95),
            (1.72,-1.2,0,-12,5,12.88,-11.97),
-           (1.98,-.32,-.22,2,-7,15.11,-9.89),
-           (2.20,-.77,0,1,-5,14.6,-10.16))
-lower=curve((0,-.77,0,1,-5,14.6,-10.16),
-            (.23,-.52,0,-1,-10,14.96,-10.26),
+           (1.98,-.32,-.22,2,-7,15.57,-9.89),
+           (2.20,-.77,0,1,-5,15.05,-10.16))
+lower=curve((0,-.77,0,1,-5,15.05,-10.16),
+            (.23,-.52,0,-1,-10,15.38,-10.26),
             (.71,-2.88,.16,-27,6,10.21,-12.45),
             (1.08,-4.10,.23,-39,12,7.77,-13),
             (1.24,-4.16,.22,-39,12,7.65,-13),
@@ -42,7 +42,7 @@ def freight(t):
         back=0
         pitch=1+1.3*pulse
         nod=-5+2.0*sin(pi*u)
-        y=14.60-.19*pulse+.18*sin(2*pi*u)
+        y=15.05-.19*pulse+.18*sin(2*pi*u)
         z=-10.16-.16*pulse
     p.c['travel']=np.array([0,0,-travel])
     feet={}
@@ -72,6 +72,12 @@ def freight(t):
     return p
 
 
+def line_length(a,b,sag):
+    # Same six segments as the stand. Pay out the free tail, never stretch the rope.
+    points=[mix(a,b,u)-[0,4*u*(1-u)*sag,0] for u in np.linspace(0,1,7)]
+    return sum(norm(b-a) for a,b in zip(points,points[1:]))
+
+
 def mooring(t):
     p=Pose('skipper',t,.44)
     # Checking a belayed working end: one hand guides while the other takes up slack.
@@ -85,5 +91,11 @@ def mooring(t):
     l=np.array([5.20-1.75*tug,15.60+1.37*tug-.36*reach,-9.25+3.68*tug-2.15*reach])
     p.arm('l',l)
     p.arm('r',r)
-    p.props.update({'@line_r':r,'@line_l':l,'@tension':[tug,0,0]})
+    post=yaw(-60)@[-24.9,21,10.38]
+    deck=np.array([8.7,.54,-9.6])
+    used=(line_length(r,post,.26+1.6*(1-tug))+line_length(r,l,.58+1.25*(1-tug))
+          +line_length(l,deck,1.2))
+    tail=deck+unit([12.3,0,-3.4])*(58.5-used)
+    p.props.update({'@line_r':r,'@line_l':l,'@tension':[tug,0,0],
+                    '@post':post,'@deck':deck,'@tail':tail})
     return p

@@ -59,7 +59,7 @@ def tender(t):
     hand=mix(copper(t)+[2.15,.85,1.59],[5.39,15.75,-5.65],ease(t,3.36,4.26))
     paired(p,STALL,'r',hand)
     # The free prop is expressed in the buyer's frame even after the exchange.
-    p.props['@copper']=local(p,STALL,copper(t)+[0,1.67,1.59])
+    p.props['@copper']=local(p,STALL,copper(t)+[0,1.96,-.46])
     return p
 
 
@@ -75,14 +75,14 @@ pot=curve((0,-7.26,16.8,-6.3,0),(.38,-7.65,16.42,-6.2,0),
 def cup(t):
     x,a=TEA['tea_host']
     scale=models['tea_host'][1]
-    near=np.array([x,0,0])+scale*yaw(a)@np.array([-.83,15.99,-8.11])
+    near=np.array([x,0,0])+scale*yaw(a)@np.array([-.93,15.72,-8.74])
     raised=np.array([x,0,0])+scale*yaw(a)@np.array([5.53,15.96,-7.41])
     serve=window(t,.57,1.34,2.52,3.10)
     pose=mix(raised,near,serve)
     twist=ease(t,3.20,4.06)
     pose=mix(pose,[0,20.85,-6.09],ease(t,3.46,4.17))
     pose=mix(pose,[4.55,20.6,-8.66],ease(t,4.51,5.48))
-    return pose,134+a-(134+a-55)*twist
+    return pose,134+a+14*serve-(134+a-55)*twist
 
 
 def pour(t):
@@ -92,9 +92,10 @@ def pour(t):
     p.c['head']+=np.array([-4-7*aim,-12+18*aim,3*aim])
     p.c['torso']=mix(p.c['torso'],[-8,-5,-2.4],aim)
     x,y,z,angle=pot(t)
-    handle=np.array([x,y,z])
+    # Keep the working elbow outside the cheek. Tilt after the spout clears the rim.
+    handle=np.array([x,y,z])+np.array([-.96,-1.23,-.76])*window(t,.40,1.08,2.77,3.54)
     vessel=rot([0,0,-angle])@yaw(180)
-    p.arm('r',handle,vessel,pole=mix([-1.1,-.55,.65],[.41,.91,1.1],aim)-[1.28*sin(pi*aim),0,0])
+    p.arm('r',handle,vessel,pole=mix([-1.1,-.55,.65],[-.43,1,.65],window(t,.16,.99,2.76,3.60)))
     center,turn=cup(t)
     orientation=yaw(turn-TEA['tea_host'][1])
     c=local(p,TEA,center)
@@ -103,7 +104,7 @@ def pour(t):
     # Leave the cup only after its base has come to rest on Kaya's palm.
     offered=local(p,TEA,cup(4.35)[0])-yaw(55-TEA['tea_host'][1])@[4.18,0,-.45]
     hand=anchor-orientation@[.29,0,0] if t<=4.51 else mix(offered,[6.6,13.2,-3.82],withdrawal)
-    p.arm('l',hand,orientation,pole=[.36,-1,.54])
+    p.arm('l',hand,orientation,pole=mix([.36,-1,.54],[.54,-1,-.46],aim))
     nose=handle+vessel@[-5.65,-2.99,0]
     p.props.update({'@cup':anchor,'@cup_yaw':[0,turn-TEA['tea_host'][1],0],
                     '@spout':nose,'@tea':c+[0,2.89,0],
@@ -118,7 +119,7 @@ def receive(t):
     p.c['head']+=np.array([-6-7*ready,13,1])
     center,_=cup(t)
     p.c['torso']=mix(p.c['torso'],[-7.55,-14,1],.85)
-    under=center+[1.48,-4.40,1.58]
+    under=center+[.58,-4.27,1.90]
     hand=mix([5.35,15.32,-5.4],under,ready)
     paired(p,TEA,'r',hand)
     return p

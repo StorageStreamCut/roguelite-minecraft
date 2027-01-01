@@ -120,12 +120,12 @@ public final class HarbourView {
     }
 
     // The stand uses meshes without entities, so draw the vanilla contact shadow explicitly.
-    private static void shadow(PoseStack p, VertexConsumer out) {
+    private static void shadow(PoseStack p, VertexConsumer out, int alpha) {
         for (int j = 0; j < 4; j++) {
             float u = j >= 2 ? 1 : 0;
             float v = j == 1 || j == 2 ? 1 : 0;
             out.addVertex(p.last().pose(), (u - .5f) * 1.58f, -.007f, (v - .5f) * 1.06f)
-                    .setColor(255,255,255,158).setUv(u,v).setOverlay(OverlayTexture.NO_OVERLAY)
+                    .setColor(255,255,255,alpha).setUv(u,v).setOverlay(OverlayTexture.NO_OVERLAY)
                     .setLight(15728880).setNormal(p.last(),0,1,0);
         }
     }
@@ -181,8 +181,20 @@ public final class HarbourView {
             double depth = MOTION ? actor.z() : 0;
             if (HARBOUR) stack.translate(worker.x()-cam.x,worker.y()+.01-cam.y,worker.z()-cam.z);
             else stack.translate(lateral,0,depth);
-            shadow(stack,buffers.getBuffer(ground));
+            shadow(stack,buffers.getBuffer(ground),158);
+            if (HARBOUR && worker.pose().channels.containsKey("@cask")) {
+                var c = worker.pose().at("@cask");
+                float height = Math.clamp((c.y - 7.65f) / 7.4f, 0, 1);
+                float unit = worker.pose().scale / 16;
+                stack.pushPose();
+                stack.mulPose(Axis.YP.rotationDegrees(worker.facing()));
+                stack.translate(c.x * unit, .0005f, -c.z * unit);
+                stack.scale(.62f + .13f * height, 1, .77f + .14f * height);
+                shadow(stack,buffers.getBuffer(ground),Math.round(194 - 107 * height));
+                stack.popPose();
+            }
             buffers.endBatch(ground);
+            if (HARBOUR) stack.translate(0,-.008,0);
             stack.mulPose(Axis.YP.rotationDegrees(HARBOUR ? worker.facing() : MOTION ? actor.facing() : shot.turn+(shot.group()?angle[i]:0)));
             double yaw=Math.toRadians(shot.yaw);
             double range=shot.range-depth;

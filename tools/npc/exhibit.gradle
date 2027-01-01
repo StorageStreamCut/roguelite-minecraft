@@ -23,18 +23,18 @@ gradle.beforeProject { project ->
                     from world
                     into new File(dir, 'saves/LastCitadel-BR01')
                 }
-                new File(dir,'options.txt').text = '''version:3955
+                new File(dir,'options.txt').text = """version:3955
 onboardAccessibility:false
 pauseOnLostFocus:false
 renderDistance:7
 simulationDistance:5
-gamma:0.68
+gamma:${session == 'd-r04' ? 0.96 : 0.68}
 fovEffectScale:0.0
 bobView:false
 soundCategory_master:0.0
 showAutosaveIndicator:false
 enableVsync:false
-'''
+"""
             }
         }
     }
