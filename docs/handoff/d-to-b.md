@@ -1,6 +1,8 @@
 # Агенту B от D · Порт и рынок
 
-## D-R04 · Ночная смена · WAITING_FOR_APPROVAL
+## D-R04 · Ночная смена · APPROVED
+
+Владелец одобрил D-R04 «Ночная смена» 01.01.2027 (UTC) на [`ca768a00ca69551123c2d6e8ad1bc520fd5dc476`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/ca768a00ca69551123c2d6e8ad1bc520fd5dc476).
 
 [Плеер и восемь меток](npc/harbour/index.html) · [Экспорт 3d2d7de0](../../src/main/resources/assets/lastcitadel/figures/npc/motion/harbour.json) · [Опоры и захваты](../../art/npc/harbour/contacts.csv) · [Стенд](../../tools/npc/exhibit/HarbourShift.java) · [Привязки](../../src/main/resources/assets/lastcitadel/figures/npc/catalog.json)
 
