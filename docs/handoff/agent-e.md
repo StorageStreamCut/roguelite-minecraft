@@ -1,8 +1,21 @@
 # Передача от E (подбор и проверка технических модов)
 
-## E-R02 · Подбор группы погружения и качества игры (поверх одобренной базы E-R01)
+## E-R03 · Проверка групп `I1` и `I2` на копии одобренной базы (без изменения `profile/`)
 
 **Статус:** `WAITING_FOR_APPROVAL` · **01.01.2027** · **Ветка:** `feature/modpack-research`
+
+- **Отчёт и отдельный manifest:** [docs/modpack/immersion-test-report.md](../modpack/immersion-test-report.md), [docs/modpack/immersion-test-manifest.json](../modpack/immersion-test-manifest.json)
+- **Одобренная база [profile/](../modpack/profile/README.md) не изменялась.** Опциональные моды не добавлялись.
+- **`I1` (`ItemPhysic Lite 1.6.13` + `CreativeCore 2.13.59` + `Sound Physics Remastered 1.5.5`):** **`PASS`** (клиент-онли, сервер остался на 3 одобренных модах; `OpenAL EFX ready`, `Aux slot 1..4 created`; `0` реальных ошибок; `ClientPeakMB: 1587.8 MB`; `20.000 TPS`).
+- **`I2` (`SDL 1.0.10` + `Sodium Options API 1.0.10` + `TxniLib 1.0.24` + `ETF 7.2.11`):** **`BLOCKED`** — в `META-INF/neoforge.mods.toml` у `sodiumoptionsapi-1.0.10` обнаружена недокументированная на Modrinth обязательная зависимость **`reeses_sodium_options` (`*`)**. Без одобрения владельца `Reese's` не ставился.
+- **Аудит `ETF`:** `0` `optifine/`/`cem/`/`ctm/`/`cit/`/`.properties` и `0` entity-emissive текстур в JAR `A+B` и `C` (единственный `_e.png` — грань блока `compass_e.png`); кастомные рендеры используют `RenderType.entityCutoutNoCull` напрямую → реальной пользы сейчас нет.
+- **Остановка:** `WAITING_FOR_APPROVAL` (решение по включению `I1`, отказу от `ETF` и выбору A/B для `Sodium Dynamic Lights`).
+
+---
+
+## E-R02 · Подбор группы погружения и качества игры (поверх одобренной базы E-R01)
+
+**Статус:** `APPROVED` (в части `ItemPhysic Lite` и теста `I1`/`I2` без опциональных модов) · **01.01.2027** · **Ветка:** `feature/modpack-research`
 
 - **Список кандидатов и приоритеты (`взять` / `опционально` / `не нужен`):** [docs/modpack/immersion-candidates.md](../modpack/immersion-candidates.md)
 - **Одобренная база (`E-R01` → `APPROVED`, шейдеры выключены по умолчанию):** [docs/modpack/profile/README.md](../modpack/profile/README.md), [manifest.json](../modpack/profile/manifest.json)

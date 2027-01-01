@@ -1,0 +1,167 @@
+﻿{
+    "name":  "lastcitadel-immersion-test-manifest-v1",
+    "status":  "WAITING_FOR_APPROVAL",
+    "date":  "2027-01-01",
+    "base_profile":  "docs/modpack/profile/manifest.json (UNCHANGED, APPROVED)",
+    "minecraft":  "1.21.1",
+    "neoforge":  "21.1.269",
+    "java":  "21 (Eclipse Temurin 21.0.13.1+2)",
+    "groups":  {
+                   "I2":  {
+                              "result":  "BLOCKED (undocumented hard dep in sodiumoptionsapi-1.0.10: reeses_sodium_options any)",
+                              "etf_audit":  "No real benefit for current LastCitadel assets/renderers: 0 optifine/cem/ctm/cit/.properties, 0 entity emissives; custom RenderType.entityCutoutNoCull used directly.",
+                              "server_mods_added":  false,
+                              "blocker":  "META-INF/neoforge.mods.toml of sodiumoptionsapi-neoforge-1.0.10-1.21.1.jar requires reeses_sodium_options \u0027*\u0027"
+                          },
+                   "I1":  {
+                              "configs":  [
+                                              {
+                                                  "path":  "config/creativecore-client.json",
+                                                  "sha256":  "acb6c8c1394d4d6f2d0c98d5c314c5ef8ad34b8a76f0a420fc596733bcbc51ac",
+                                                  "size":  23
+                                              },
+                                              {
+                                                  "path":  "config/itemphysiclite-client.json",
+                                                  "sha256":  "e0ab9dbd2ac5ae54053431f22cfd56c0a49f438a3a313e2e40641351477d65ce",
+                                                  "size":  308
+                                              },
+                                              {
+                                                  "path":  "config/sound_physics_remastered/soundphysics.properties",
+                                                  "sha256":  "d29dede3f214ee4b1aa03314f92c3f973c21ee6e26d173eba3d01a2083237b6d",
+                                                  "size":  5104
+                                              },
+                                              {
+                                                  "path":  "config/sound_physics_remastered/occlusion.properties",
+                                                  "sha256":  "ebbac45fbb3ca01487b85ffee9601b213b71896e6606fb297bcb0f3ac9c30ffb",
+                                                  "size":  4831
+                                              },
+                                              {
+                                                  "path":  "config/sound_physics_remastered/reflectivity.properties",
+                                                  "sha256":  "e26b00784bb6239988759ed1a64551b9f301dc33c5a855d91e976ee4bf40ac8a",
+                                                  "size":  4713
+                                              },
+                                              {
+                                                  "path":  "config/sound_physics_remastered/sound_rates.properties",
+                                                  "sha256":  "5162786fefb992baa8fc858fb3e5806b54ce09c954ed29c5a0e2e011166f1e8a",
+                                                  "size":  62803
+                                              }
+                                          ],
+                              "server_start_sec":  22.52,
+                              "total_elapsed_sec":  50.99,
+                              "result":  "PASS (startup, server join, OpenAL EFX ready, ItemPhysic Lite + CreativeCore loaded, 0 real errors)",
+                              "client_peak_mb":  1587.8,
+                              "server_peak_mb":  1308.6,
+                              "server_mods_added":  false
+                          }
+               },
+    "mods":  {
+                 "value":  [
+                               {
+                                   "Group":  "I1",
+                                   "Slug":  "itemphysic-lite",
+                                   "Version":  "1.6.13",
+                                   "VersionType":  "release",
+                                   "VersionId":  "KyZkwHoQ",
+                                   "Filename":  "ItemPhysicLite_NEOFORGE_v1.6.13_mc1.21.1.jar",
+                                   "SizeBytes":  20187,
+                                   "SHA256":  "6c062b12319daf72d156623b36b6acf4a9e0c999884b9301c7e2ffabd8d6b847",
+                                   "SHA512":  "85598a59ec3e4bb32a4e2d5a4df0822d0926307fad504579b8f828059f59585fa86248935bd08d61b4bf6170404949624580e1b0141f37356be4784199f6fb76",
+                                   "License":  "LGPL-2.1-only",
+                                   "DownloadUrl":  "https://cdn.modrinth.com/data/OuyCgP8t/versions/KyZkwHoQ/ItemPhysicLite_NEOFORGE_v1.6.13_mc1.21.1.jar",
+                                   "PageUrl":  "https://modrinth.com/mod/itemphysic-lite/version/KyZkwHoQ",
+                                   "Published":  "2026-09-25T20:30:39.541615Z"
+                               },
+                               {
+                                   "Group":  "I1",
+                                   "Slug":  "creativecore",
+                                   "Version":  "2.13.59",
+                                   "VersionType":  "release",
+                                   "VersionId":  "Z1K0Wxbf",
+                                   "Filename":  "CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar",
+                                   "SizeBytes":  1245678,
+                                   "SHA256":  "680848c9288935d4458524b98bff0114dd46827e0938734dcb64190bb1b204cf",
+                                   "SHA512":  "4e37c7729a0d01e937a61ef328a851d14d4c397f27419328a50ce5eaa110155fe72a2eb54bc03060ffe735e671b40213996dde4394338de3dfbc2673b533ed86",
+                                   "License":  "LGPL-3.0-only",
+                                   "DownloadUrl":  "https://cdn.modrinth.com/data/OsZiaDHq/versions/Z1K0Wxbf/CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar",
+                                   "PageUrl":  "https://modrinth.com/mod/creativecore/version/Z1K0Wxbf",
+                                   "Published":  "2026-12-17T16:15:36.086119Z"
+                               },
+                               {
+                                   "Group":  "I1",
+                                   "Slug":  "sound-physics-remastered",
+                                   "Version":  "neoforge-1.21.1-1.5.5",
+                                   "VersionType":  "beta",
+                                   "VersionId":  "FzWntP3D",
+                                   "Filename":  "sound-physics-remastered-neoforge-1.21.1-1.5.5.jar",
+                                   "SizeBytes":  207659,
+                                   "SHA256":  "b3c3e6b55b0783eb3f7adeabdc87c44454bf86b849fb9c0e2062952702c86b14",
+                                   "SHA512":  "970410d5b9eeaf2f821c5656a7ccd546c3bc8f84b914e8f502e7e71d4ee1ab4f527c12e13398508b75cdd78cf4ce457ff751651330c330e344d74c947bdf9567",
+                                   "License":  "GPL-3.0-only",
+                                   "DownloadUrl":  "https://cdn.modrinth.com/data/qyVF9oeo/versions/FzWntP3D/sound-physics-remastered-neoforge-1.21.1-1.5.5.jar",
+                                   "PageUrl":  "https://modrinth.com/mod/sound-physics-remastered/version/FzWntP3D",
+                                   "Published":  "2026-12-08T15:24:26.202051Z"
+                               },
+                               {
+                                   "Group":  "I2",
+                                   "Slug":  "sodium-dynamic-lights",
+                                   "Version":  "neoforge-1.21.1-1.0.10",
+                                   "VersionType":  "release",
+                                   "VersionId":  "XI0WLXdn",
+                                   "Filename":  "sodiumdynamiclights-neoforge-1.0.10-1.21.1.jar",
+                                   "SizeBytes":  299353,
+                                   "SHA256":  "d78002d50865db928fbf2c17c716ffcbbd6d33bff88aa1f0f3a04152a2665e25",
+                                   "SHA512":  "ec19a81cf2dfde255990a457d8f6d7375df53cb94190dce71c4bfe5d5263f4862027ce4aa0af20cb11d56c7c031d5e149b3bdf95bec6343e5bd4552450b14c0a",
+                                   "License":  "MIT",
+                                   "DownloadUrl":  "https://cdn.modrinth.com/data/PxQSWIcD/versions/XI0WLXdn/sodiumdynamiclights-neoforge-1.0.10-1.21.1.jar",
+                                   "PageUrl":  "https://modrinth.com/mod/sodium-dynamic-lights/version/XI0WLXdn",
+                                   "Published":  "2025-01-02T01:22:43.914842Z"
+                               },
+                               {
+                                   "Group":  "I2",
+                                   "Slug":  "sodium-options-api",
+                                   "Version":  "neoforge-1.21.1-1.0.10",
+                                   "VersionType":  "release",
+                                   "VersionId":  "lrsX3TMS",
+                                   "Filename":  "sodiumoptionsapi-neoforge-1.0.10-1.21.1.jar",
+                                   "SizeBytes":  309122,
+                                   "SHA256":  "a6b9114615e2fff97e1a99fbf9fae17b87baacb26b69dde2f423867b5932bc02",
+                                   "SHA512":  "f2f022183f300961d7d0503461daa59e3e606c32f189f1cb3307edaf765986c541929205b7bf6f40c4c88319696e9d863c1bf711bd441dc9b7081c198ddb445b",
+                                   "License":  "GPL-3.0-only",
+                                   "DownloadUrl":  "https://cdn.modrinth.com/data/Es5v4eyq/versions/lrsX3TMS/sodiumoptionsapi-neoforge-1.0.10-1.21.1.jar",
+                                   "PageUrl":  "https://modrinth.com/mod/sodium-options-api/version/lrsX3TMS",
+                                   "Published":  "2025-01-18T20:48:20.047599Z"
+                               },
+                               {
+                                   "Group":  "I2",
+                                   "Slug":  "txnilib",
+                                   "Version":  "neoforge-1.21.1-1.0.24",
+                                   "VersionType":  "release",
+                                   "VersionId":  "M1CyD3Uu",
+                                   "Filename":  "txnilib-neoforge-1.0.24-1.21.1.jar",
+                                   "SizeBytes":  6276522,
+                                   "SHA256":  "411e811a6a53a63c2716dbf71cd1167e3a98d000b884458759d6192720be3e18",
+                                   "SHA512":  "656cd5746fe1b3a2cc7c516619d9f88556f37387e672bb0f362c8aecefc6f1d06705d3a84564c8779856fbbf69fee67b6038a24ffcf46f36f2c478a1aff43a57",
+                                   "License":  "MIT",
+                                   "DownloadUrl":  "https://cdn.modrinth.com/data/vBbPDuOs/versions/M1CyD3Uu/txnilib-neoforge-1.0.24-1.21.1.jar",
+                                   "PageUrl":  "https://modrinth.com/mod/txnilib/version/M1CyD3Uu",
+                                   "Published":  "2025-05-15T21:54:12.613150Z"
+                               },
+                               {
+                                   "Group":  "I2",
+                                   "Slug":  "entitytexturefeatures",
+                                   "Version":  "7.2.11-neoforge-1.21",
+                                   "VersionType":  "release",
+                                   "VersionId":  "B3V6gc0V",
+                                   "Filename":  "entity_texture_features-7.2.11-1.21-neoforge.jar",
+                                   "SizeBytes":  837144,
+                                   "SHA256":  "3fd1006be1b25f2d604f2bc4fba8defb3dfa2f40944503be719cd024d8d00553",
+                                   "SHA512":  "f9a1ca6d8116d3d201cfcb756f261ee844e57daab4306db6913b64be88c12bb0b0ed52b087caf0d47f04733351244d859627ee91f9cf1d225b41e03fe92b635c",
+                                   "License":  "LGPL-3.0-only",
+                                   "DownloadUrl":  "https://cdn.modrinth.com/data/BVzZfTc1/versions/B3V6gc0V/entity_texture_features-7.2.11-1.21-neoforge.jar",
+                                   "PageUrl":  "https://modrinth.com/mod/entitytexturefeatures/version/B3V6gc0V",
+                                   "Published":  "2026-12-20T04:35:58.232355Z"
+                               }
+                           ],
+                 "Count":  7
+             }
+}
