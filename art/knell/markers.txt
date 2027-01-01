@@ -1,0 +1,34 @@
+# Offsets from the street datum of each sheet, NOT the corner of the NBT.
+# sheet   type       tag      x  feet-y  z   look
+customs  SPAWN      -         0  0  20   NORTH
+customs  PORTAL     -         0  0  -9   NORTH
+scales   SPAWN      -         0  0  18   NORTH
+scales   PORTAL     -        18  0   0   EAST
+scales   ENEMY      -        -5  0  -9   SOUTH
+scales   SOUL       -         6  0   9   WEST
+scales   OBJECTIVE  centre    0  0   0   SOUTH
+spillway SPAWN      -       -22  0   0   EAST
+spillway PORTAL     -        12  4   0   EAST
+glass    SPAWN      -       -19  0   1   EAST
+glass    PORTAL     -         0  0  18   SOUTH
+glass    ENEMY      -         6  0  -3   WEST
+glass    SOUL       -        -4  0   6   NORTH
+glass    OBJECTIVE  centre    0  0   0   WEST
+dyers    SPAWN      -         0  0 -18   SOUTH
+dyers    PORTAL     -       -12  0  -2   WEST
+dyers    ENEMY      -         2  0   7   NORTH
+dyers    SOUL       -        -6  0  -2   EAST
+dyers    OBJECTIVE  centre    0  0  -1   NORTH
+belfry   SPAWN      -        21  0   0   WEST
+belfry   PORTAL     -       -13  2   0   WEST
+belfry   ENEMY      -        -5  0   0   EAST
+belfry   SOUL       -         3  0  -9   SOUTH
+belfry   SOUL       -         3  0   9   NORTH
+belfry   SOUL       -        15  0   0   WEST
+belfry   OBJECTIVE  centre    3  0   0   EAST
+belfry   OBJECTIVE  west     -3  0   5   EAST
+belfry   OBJECTIVE  east      9  0  -5   WEST
+belfry   ENEMY      reserve  -4  0  -8   EAST
+belfry   ENEMY      reserve  -2  0  10   NORTH
+belfry   ENEMY      reserve  10  0   9   NORTH
+belfry   ENEMY      reserve  10  0 -10   SOUTH

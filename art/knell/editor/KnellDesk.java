@@ -135,7 +135,12 @@ public final class KnellDesk {
             level.setDayTime(shot.time);
             var at = player.getBoundingBox().move(shot.x-player.getX(),shot.y-player.getY(),shot.z-player.getZ());
             if (!level.noCollision(player, at)) skipped = "blocked camera at "+shot.x+" "+shot.y+" "+shot.z;
-            else player.teleportTo(level,shot.x,shot.y,shot.z,shot.yaw,shot.pitch);
+            else {
+                player.teleportTo(level,shot.x,shot.y,shot.z,shot.yaw,shot.pitch);
+                // Touching the street cancels Creative flight. Re-arm it for the next rooftop shot.
+                player.getAbilities().flying = true;
+                player.onUpdateAbilities();
+            }
         }
         ready = true;
     }
@@ -183,8 +188,12 @@ public final class KnellDesk {
             }
             // The integrated server syncs its clock periodically. A busy client can render
             // the new pose while it still has the previous shot's sky and light map.
-            if (Math.floorMod(game.level.getDayTime(), 24000L) != shot.time
-                    || game.player.distanceToSqr(shot.x, shot.y, shot.z) > .0001) {
+            if (game.player.distanceToSqr(shot.x, shot.y, shot.z) > .0001) {
+                frames=0;
+                if (waiting%60==0) ready=false;
+                return;
+            }
+            if (Math.floorMod(game.level.getDayTime(), 24000L) != shot.time) {
                 frames=0;
                 return;
             }
