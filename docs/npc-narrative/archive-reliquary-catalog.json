@@ -1,0 +1,964 @@
+{
+  "schema": 1,
+  "sceneId": "lastcitadel:scene/archive_reliquary_night",
+  "extendsScenes": [
+    "lastcitadel:scene/copper_star_evening",
+    "lastcitadel:scene/harbour_market_night",
+    "lastcitadel:scene/garrison_quarter_night"
+  ],
+  "title": "Архив и район Хранителя реликвий · асинхронный ночной цикл (F-R02.3)",
+  "status": "WAITING_FOR_APPROVAL",
+  "locale": "ru_RU",
+  "schedule": {
+    "mode": "independent_per_npc_jittered",
+    "lobbyLighting": "permanent_night_R1_4",
+    "independentOfMcTime": true,
+    "synchronousLoopForbidden": true,
+    "notes": "Наследуется асинхронная схема F-R02.2: собственные стартовые смещения, случайные интервалы стоянки, джиттер переходов и вероятностные ветки маршрутов без общего 5-минутного сброса."
+  },
+  "rules": {
+    "maxCharsPerLine": 64,
+    "displayDurationSec": [2.8, 4.0],
+    "dialogueTurnGapSec": [1.5, 2.6],
+    "listenRadiusBlocks": 7.5,
+    "playerGreetRadiusBlocks": 4.2,
+    "requireLineOfSight": true,
+    "maxConcurrentBubblesInRadius": 2,
+    "bubbleCapRadiusBlocks": 10,
+    "npcGlobalCooldownSec": 8,
+    "noImmediateRepeatVariant": true,
+    "defaultNoReactionChance": 0.45,
+    "noReactionDuringDialogueChance": 0.88,
+    "grumpySituationOnly": true,
+    "hostileInSafeLobby": false,
+    "interruptPolicy": "may_ignore_or_yield_briefly_then_resume",
+    "protectRelicKeeper": true,
+    "protectEconomy": true
+  },
+  "zones": [
+    {
+      "id": "archive_worktop",
+      "label": "Рабочий стол Хранителя, шкафы и табуреты",
+      "markerRef": "NPC/keeper",
+      "tidewatchAt": [114, 13, 53],
+      "worldAt": [42, 87, -90],
+      "sourceRef": "art/tidewatch/drawings/17_archive.draw",
+      "safetyNote": "Оставлять свободными оба обхода стола (x=38 и x=46) и зону взаимодействия с NPC/keeper."
+    },
+    {
+      "id": "archive_orrery",
+      "label": "Астролябия и каменная карта созвездий",
+      "markerRef": "RELICS/relics",
+      "tidewatchAt": [114, 13, 56],
+      "worldAt": [42, 87, -87],
+      "sourceRef": "art/tidewatch/drawings/17_archive.draw",
+      "safetyNote": "Не перекрывать пьедестал RELICS/relics и центр компаса (@dial 42 86 -84)."
+    },
+    {
+      "id": "archive_vitrines_n",
+      "label": "Северные витрины (аметист и heavy_core)",
+      "worldApprox": [42, 87, -92],
+      "sourceRef": "art/tidewatch/drawings/17_archive.draw",
+      "safetyNote": "Держать отступ от стёкол и висящего трофея Court.TROPHY (world 45 90 -85)."
+    },
+    {
+      "id": "archive_vitrines_s",
+      "label": "Южные витрины (призмарин и стержень Края)",
+      "worldApprox": [42, 87, -76],
+      "sourceRef": "art/tidewatch/drawings/17_archive.draw"
+    },
+    {
+      "id": "archive_reliquary_east",
+      "label": "Восточный реликварий и две скамьи",
+      "worldApprox": [49, 87, -84],
+      "sourceRef": "art/tidewatch/drawings/17_archive.draw",
+      "safetyNote": "Перед посадкой на @bench 49 87 -81/-87 учитывать правило D-R03 о поклаже на back."
+    },
+    {
+      "id": "moon_terrace_stair",
+      "label": "Лунная терраса и южная лестница к рынку",
+      "worldApprox": [42, 86, -70],
+      "sourceRef": "art/tidewatch/drawings/16_moon_steps.draw"
+    },
+    {
+      "id": "archive_west_bridge",
+      "label": "Западный вход через мост и спуск в переулок",
+      "worldApprox": [27, 87, -92],
+      "sourceRef": "art/tidewatch/drawings/16_moon_steps.draw"
+    },
+    {
+      "id": "seaward_walk",
+      "label": "Северо-восточная приморская галерея",
+      "worldApprox": [42, 86, -98],
+      "sourceRef": "art/tidewatch/drawings/16_moon_steps.draw"
+    }
+  ],
+  "externalCharactersReferenced": [
+    "lastcitadel:npc/harbour/buyer",
+    "lastcitadel:npc/garrison/armourer",
+    "lastcitadel:npc/copper_star/minstrel"
+  ],
+  "bindings": [
+    {
+      "npcId": "lastcitadel:npc/archive/keeper",
+      "markerTag": "keeper",
+      "figureId": "lastcitadel:npc/keeper",
+      "figureStatus": "D-R02_APPROVED",
+      "hideInNeutral": ["lantern", "volume"],
+      "approvedMotionClips": ["idle", "walk", "stop", "turn", "greet", "talk", "listen"]
+    },
+    {
+      "npcId": "lastcitadel:npc/archive/scribe",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/keeper/scribe",
+      "figureStatus": "D-R02_APPROVED",
+      "hideInNeutral": ["volume"],
+      "sitRule": "hide_back_ledger_or_skip_sit",
+      "approvedMotionClips": ["idle", "walk", "stop", "turn", "greet", "talk", "listen", "sit_down", "seated", "stand_up"]
+    },
+    {
+      "npcId": "lastcitadel:npc/archive/assessor",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/merchant/factor",
+      "figureStatus": "D-R02_APPROVED",
+      "hideInNeutral": ["volume"],
+      "approvedMotionClips": ["idle", "walk", "stop", "turn", "greet", "talk", "listen"]
+    },
+    {
+      "npcId": "lastcitadel:npc/archive/visitor",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/traveler/pilgrim",
+      "figureStatus": "D-R02_APPROVED",
+      "hideInNeutral": ["lantern"],
+      "sitRule": "hide_back_postbag_or_skip_sit",
+      "approvedMotionClips": ["idle", "walk", "stop", "turn", "greet", "talk", "listen", "sit_down", "seated", "stand_up"]
+    },
+    {
+      "npcId": "lastcitadel:npc/archive/courier",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/herald/courier",
+      "figureStatus": "D-R02_APPROVED",
+      "hideInNeutral": ["decree"],
+      "sitRule": "hide_back_postbag_or_skip_sit",
+      "approvedMotionClips": ["idle", "walk", "stop", "turn", "greet", "talk", "listen", "sit_down", "seated", "stand_up"]
+    }
+  ],
+  "characters": [
+    {
+      "id": "lastcitadel:npc/archive/keeper",
+      "name": "Роан",
+      "profession": "Хранитель реликвий (существующий житель B-R01)",
+      "reusedFrom": "Residents.java#keeper",
+      "markerTag": "keeper",
+      "figureId": "lastcitadel:npc/keeper",
+      "figureStatus": "D-R02_APPROVED",
+      "homeZone": "archive_worktop",
+      "routine": ["archive_worktop", "archive_vitrines_n", "archive_orrery", "archive_vitrines_s", "seaward_walk"],
+      "initialOffsetSecRange": [0, 37],
+      "dwellSecRange": [38, 79],
+      "jitterSecRange": [-7, 14],
+      "branchRoutes": {
+        "archive_worktop": [
+          { "to": "archive_vitrines_n", "weight": 0.4 },
+          { "to": "archive_orrery", "weight": 0.35 },
+          { "to": "seaward_walk", "weight": 0.25 }
+        ],
+        "archive_vitrines_n": [
+          { "to": "archive_worktop", "weight": 0.6 },
+          { "to": "archive_orrery", "weight": 0.4 }
+        ],
+        "archive_orrery": [
+          { "to": "archive_vitrines_s", "weight": 0.45 },
+          { "to": "archive_worktop", "weight": 0.55 }
+        ]
+      },
+      "personality": "Спокойный, суховато-внимательный хранитель: ценит тишину, сухие страницы и аккуратные полки.",
+      "alignmentNote": "Переиспользован без создания двойника. Функционал RELICS/relics и J-реплики в Residents.java не меняются."
+    },
+    {
+      "id": "lastcitadel:npc/archive/scribe",
+      "name": "Марта",
+      "profession": "Переписчица и хранительница описи",
+      "figureId": "lastcitadel:npc/keeper/scribe",
+      "figureStatus": "D-R02_APPROVED",
+      "homeZone": "archive_worktop",
+      "routine": ["archive_worktop", "archive_orrery", "archive_reliquary_east", "moon_terrace_stair"],
+      "initialOffsetSecRange": [19, 62],
+      "dwellSecRange": [29, 64],
+      "jitterSecRange": [-9, 13],
+      "branchRoutes": {
+        "archive_worktop": [
+          { "to": "archive_orrery", "weight": 0.4 },
+          { "to": "archive_reliquary_east", "weight": 0.35 },
+          { "to": "moon_terrace_stair", "weight": 0.25 }
+        ],
+        "archive_reliquary_east": [
+          { "to": "archive_worktop", "weight": 0.55 },
+          { "to": "archive_orrery", "weight": 0.45 }
+        ]
+      },
+      "personality": "Педантичная и слегка рассеянная: ищет закладки, ворчит на кляксы и сырой морской воздух."
+    },
+    {
+      "id": "lastcitadel:npc/archive/assessor",
+      "name": "Ида",
+      "profession": "Приёмщица и сортировщица вещей",
+      "figureId": "lastcitadel:npc/merchant/factor",
+      "figureStatus": "D-R02_APPROVED",
+      "homeZone": "archive_vitrines_n",
+      "routine": ["archive_vitrines_n", "archive_worktop", "archive_west_bridge", "moon_terrace_stair"],
+      "initialOffsetSecRange": [11, 53],
+      "dwellSecRange": [24, 55],
+      "jitterSecRange": [-8, 15],
+      "branchRoutes": {
+        "archive_vitrines_n": [
+          { "to": "archive_worktop", "weight": 0.4 },
+          { "to": "archive_west_bridge", "weight": 0.35 },
+          { "to": "moon_terrace_stair", "weight": 0.25 }
+        ],
+        "archive_west_bridge": [
+          { "to": "archive_worktop", "weight": 0.5 },
+          { "to": "archive_vitrines_n", "weight": 0.5 }
+        ]
+      },
+      "personality": "Практичная и добродушная: проверяет бирки, клейма и сколы, экономику и награды не ведёт."
+    },
+    {
+      "id": "lastcitadel:npc/archive/visitor",
+      "name": "Фома",
+      "profession": "Странник-читатель после забега",
+      "figureId": "lastcitadel:npc/traveler/pilgrim",
+      "figureStatus": "D-R02_APPROVED",
+      "homeZone": "archive_reliquary_east",
+      "routine": ["archive_reliquary_east", "archive_orrery", "seaward_walk", "archive_vitrines_s", "archive_west_bridge"],
+      "initialOffsetSecRange": [28, 74],
+      "dwellSecRange": [31, 68],
+      "jitterSecRange": [-10, 17],
+      "branchRoutes": {
+        "archive_reliquary_east": [
+          { "to": "archive_orrery", "weight": 0.35 },
+          { "to": "seaward_walk", "weight": 0.4 },
+          { "to": "archive_vitrines_s", "weight": 0.25 }
+        ],
+        "seaward_walk": [
+          { "to": "archive_reliquary_east", "weight": 0.6 },
+          { "to": "archive_west_bridge", "weight": 0.4 }
+        ]
+      },
+      "personality": "Тихий, усталый после вылазки путник; ценит покой, сверяет дорожные заметки без лишнего шума."
+    },
+    {
+      "id": "lastcitadel:npc/archive/courier",
+      "name": "Лев",
+      "profession": "Посыльный со сводками и грамотами",
+      "figureId": "lastcitadel:npc/herald/courier",
+      "figureStatus": "D-R02_APPROVED",
+      "homeZone": "moon_terrace_stair",
+      "routine": ["moon_terrace_stair", "archive_west_bridge", "archive_worktop", "seaward_walk"],
+      "initialOffsetSecRange": [6, 41],
+      "dwellSecRange": [17, 39],
+      "jitterSecRange": [-6, 12],
+      "branchRoutes": {
+        "moon_terrace_stair": [
+          { "to": "archive_west_bridge", "weight": 0.45 },
+          { "to": "archive_worktop", "weight": 0.3 },
+          { "to": "seaward_walk", "weight": 0.25 }
+        ],
+        "archive_west_bridge": [
+          { "to": "archive_worktop", "weight": 0.55 },
+          { "to": "moon_terrace_stair", "weight": 0.45 }
+        ]
+      },
+      "personality": "Бойкий и вечно на ногах, но в залах архива старается говорить шёпотом."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "adlg_ledger_bookmark",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:keeper+scribe@archive_worktop",
+      "zone": "archive_worktop",
+      "priority": 3,
+      "weight": 1.0,
+      "cooldownSec": 185,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/scribe",
+          "addressee": "lastcitadel:npc/archive/keeper",
+          "variants": [
+            "Роан, синюю закладку не брал? Опять пропала.",
+            "На третьей полке ярлык кверх ногами висит."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/archive/keeper",
+          "addressee": "lastcitadel:npc/archive/scribe",
+          "variants": [
+            "Лежит под чернильницей. Как и вчера.",
+            "Значит, кто-то спешил. Переложи аккуратно."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/archive/scribe",
+          "addressee": "lastcitadel:npc/archive/keeper",
+          "variants": [
+            "Точно. Хоть привязывай её к пальцу.",
+            "Уже поправила. И крышку плотнее закрою."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adlg_sort_pouch",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:assessor+keeper@archive_vitrines_n",
+      "zone": "archive_vitrines_n",
+      "priority": 3,
+      "weight": 0.95,
+      "cooldownSec": 210,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/assessor",
+          "addressee": "lastcitadel:npc/archive/keeper",
+          "variants": [
+            "Три пряжки со сколом. В опись или в короб?",
+            "Снова принесли мешочек битого стекла."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/archive/keeper",
+          "addressee": "lastcitadel:npc/archive/assessor",
+          "variants": [
+            "В короб под столом. Бирку только приклей.",
+            "Протри от пыли и запиши без догадок."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/archive/assessor",
+          "addressee": "lastcitadel:npc/archive/keeper",
+          "variants": [
+            "Ладно. Хорошо хоть печать целая осталась.",
+            "Принято. А то полки снова трещат."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adlg_run_notes",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:visitor+scribe@archive_reliquary_east",
+      "zone": "archive_reliquary_east",
+      "priority": 3,
+      "weight": 0.9,
+      "cooldownSec": 195,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/visitor",
+          "addressee": "lastcitadel:npc/archive/scribe",
+          "variants": [
+            "Пометь у себя: западный мост опять осевший.",
+            "За воротами дым стоял, дальше не прошли."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/archive/scribe",
+          "addressee": "lastcitadel:npc/archive/visitor",
+          "variants": [
+            "Пишу коротко. У вас хоть сапоги сухие?",
+            "Отметила. Спасибо, что не забыл заглянуть."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/archive/visitor",
+          "addressee": "lastcitadel:npc/archive/scribe",
+          "variants": [
+            "Куда там — по колено в золе. Но вернулись.",
+            "Не до сушки. Главное, листы уберёг."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adlg_courier_damp",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:courier+assessor@moon_terrace_stair",
+      "zone": "moon_terrace_stair",
+      "priority": 3,
+      "weight": 1.0,
+      "cooldownSec": 165,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/courier",
+          "addressee": "lastcitadel:npc/archive/assessor",
+          "variants": [
+            "Фух… ступени! Пакет вроде не отсырел.",
+            "Ида, распишись тут. Мне ещё вниз бежать."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/archive/assessor",
+          "addressee": "lastcitadel:npc/archive/courier",
+          "variants": [
+            "Шепчи, Лев, тут эхо на весь зал.",
+            "Край подмок, но сургуч держит. Передавай."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/archive/courier",
+          "addressee": "lastcitadel:npc/archive/assessor",
+          "variants": [
+            "Ага, понял… почти шёпотом уже говорю.",
+            "Ладно, отдышусь и пойду на западный мост."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adlg_orrery_dust",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:scribe+visitor@archive_orrery",
+      "zone": "archive_orrery",
+      "priority": 2,
+      "weight": 0.85,
+      "cooldownSec": 225,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/visitor",
+          "addressee": "lastcitadel:npc/archive/scribe",
+          "variants": [
+            "Круг красивый. Только пыль на краю легла.",
+            "У вас всегда так тихо, будто время встало?"
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/archive/scribe",
+          "addressee": "lastcitadel:npc/archive/visitor",
+          "variants": [
+            "Попробуй протри — через час опять сядет.",
+            "Днём тут тоже ночь. Вот и кажется."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adlg_seaward_breather",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:keeper+visitor@seaward_walk",
+      "zone": "seaward_walk",
+      "priority": 2,
+      "weight": 0.8,
+      "cooldownSec": 255,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/keeper",
+          "addressee": "lastcitadel:npc/archive/visitor",
+          "variants": [
+            "Тоже вышел от пыли подышать?",
+            "Ветер свежий. На скамье потом легче читается."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/archive/visitor",
+          "addressee": "lastcitadel:npc/archive/keeper",
+          "variants": [
+            "Да. После дороги стены чуток давят.",
+            "Хорошо тут. Море снизу не торопит."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adlg_tim_wax_bridge",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:buyer@moon_terrace_stair && near:scribe",
+      "zone": "moon_terrace_stair",
+      "priority": 2,
+      "weight": 0.8,
+      "cooldownSec": 240,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/buyer",
+          "addressee": "lastcitadel:npc/archive/scribe",
+          "variants": [
+            "Марта, сухой воск и пачка листов. Сверяй.",
+            "Поднялся с рынка — проверил сам каждый край."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/archive/scribe",
+          "addressee": "lastcitadel:npc/harbour/buyer",
+          "variants": [
+            "Сухо, ровно. Даже считать второй раз не буду.",
+            "Умница, Тим. Без сырых углов, наконец."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/harbour/buyer",
+          "addressee": "lastcitadel:npc/archive/scribe",
+          "variants": [
+            "Ого, редкость! Я тогда чай у Савы возьму.",
+            "Ну всё, вниз обратно, пока не простыл."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adlg_greta_clasp_bridge",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:armourer@archive_west_bridge && near:assessor",
+      "zone": "archive_west_bridge",
+      "priority": 2,
+      "weight": 0.75,
+      "cooldownSec": 265,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/armourer",
+          "addressee": "lastcitadel:npc/archive/assessor",
+          "variants": [
+            "Ида, глянь клеймо. Нашли в углу оружейной.",
+            "Занесла старую пряжку — вдруг есть в описи."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/archive/assessor",
+          "addressee": "lastcitadel:npc/garrison/armourer",
+          "variants": [
+            "Ого, старый оттиск. Оставь, сверю со стопкой.",
+            "Крепкая вещь. Бран такие уже редко чинит."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adlg_dal_verse_bridge",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:minstrel@archive_reliquary_east && near:scribe",
+      "zone": "archive_reliquary_east",
+      "priority": 2,
+      "weight": 0.7,
+      "cooldownSec": 275,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/minstrel",
+          "addressee": "lastcitadel:npc/archive/scribe",
+          "variants": [
+            "Марта, перепиши две строчки? Без лишней пыли.",
+            "Шёпотом: почерк у меня как порванная струна."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/archive/scribe",
+          "addressee": "lastcitadel:npc/copper_star/minstrel",
+          "variants": [
+            "Если без рыданий о коронах — перепишу.",
+            "Давай сюда. Только лютню о скамью не стукни."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/copper_star/minstrel",
+          "addressee": "lastcitadel:npc/archive/scribe",
+          "variants": [
+            "Сделка! С меня кружка в «Звезде».",
+            "Ценю. Ни единого пафосного слова."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aamb_roan_wick",
+      "category": "ambient_monologue",
+      "trigger": "idle@archive_vitrines_s",
+      "zone": "archive_vitrines_s",
+      "priority": 1,
+      "weight": 0.5,
+      "cooldownSec": 145,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/keeper",
+          "addressee": "self",
+          "variants": [
+            "Тихий свет. Стекло почти не запотело.",
+            "Фитиль ровный, ещё на смену хватит."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aamb_marta_ink",
+      "category": "ambient_monologue",
+      "trigger": "idle@archive_worktop",
+      "zone": "archive_worktop",
+      "priority": 1,
+      "weight": 0.55,
+      "cooldownSec": 135,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/scribe",
+          "addressee": "self",
+          "variants": [
+            "Опять чернила густеют. Прохладно тут.",
+            "Четыре листа… нет, пять. Вот потеряшка."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "achore_ida_tag",
+      "category": "chore_reaction",
+      "trigger": "chore@archive_vitrines_n",
+      "zone": "archive_vitrines_n",
+      "priority": 1,
+      "weight": 0.55,
+      "cooldownSec": 125,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/assessor",
+          "addressee": "self",
+          "variants": [
+            "Ровная бирка — полдела сделано.",
+            "Сколько пыли нанесло с террасы…"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "achore_lev_strap",
+      "category": "chore_reaction",
+      "trigger": "chore@archive_west_bridge",
+      "zone": "archive_west_bridge",
+      "priority": 1,
+      "weight": 0.5,
+      "cooldownSec": 140,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/courier",
+          "addressee": "self",
+          "variants": [
+            "Ремень снова съехал. Но хоть не порвался.",
+            "На мосту сквозит, бегом дальше."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agreet_roan",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "archive_worktop",
+      "priority": 2,
+      "weight": 0.8,
+      "noReactionChance": 0.45,
+      "cooldownSec": 85,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/keeper",
+          "addressee": "player",
+          "variants": [
+            "Тихой ночи. Проходи, не стесняйся.",
+            "Заглядывай к витринам. Здесь спокойно."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agreet_marta",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "archive_worktop",
+      "priority": 2,
+      "weight": 0.85,
+      "noReactionChance": 0.42,
+      "cooldownSec": 75,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/scribe",
+          "addressee": "player",
+          "variants": [
+            "Здравствуй. Листы сухие, можешь глянуть.",
+            "Доброй ночи. Говорить можно тихо."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agreet_ida",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "archive_vitrines_n",
+      "priority": 2,
+      "weight": 0.85,
+      "noReactionChance": 0.4,
+      "cooldownSec": 70,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/assessor",
+          "addressee": "player",
+          "variants": [
+            "Привет. Принёс находки или просто гуляешь?",
+            "С возвращением. Полки сегодня в порядке."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agreet_foma",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "archive_reliquary_east",
+      "priority": 2,
+      "weight": 0.8,
+      "noReactionChance": 0.45,
+      "cooldownSec": 80,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/visitor",
+          "addressee": "player",
+          "variants": [
+            "Хорошая ночь. На скамье приятно передохнуть.",
+            "Доброй дороги. В зале тихо и тепло."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "agreet_lev",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "moon_terrace_stair",
+      "priority": 2,
+      "weight": 0.9,
+      "noReactionChance": 0.38,
+      "cooldownSec": 65,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/courier",
+          "addressee": "player",
+          "variants": [
+            "О, привет! На ступенях не поскользнись.",
+            "Тихой ночи. Мне бы ещё два пакета отдать."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aneut_roan",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "archive_orrery",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.48,
+      "cooldownSec": 85,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/keeper",
+          "addressee": "player",
+          "variants": [
+            "Осматривайся спокойно.",
+            "Всё на своих местах."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aneut_marta",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "archive_worktop",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.46,
+      "cooldownSec": 80,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/scribe",
+          "addressee": "player",
+          "variants": [
+            "Угу, я только строку допишу.",
+            "Листы не перепутай, ладно?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aneut_ida",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "archive_vitrines_n",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.45,
+      "cooldownSec": 75,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/assessor",
+          "addressee": "player",
+          "variants": [
+            "Сейчас бирки доклею.",
+            "Если что — всё подписано."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aneut_foma",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "archive_reliquary_east",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.5,
+      "cooldownSec": 85,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/visitor",
+          "addressee": "player",
+          "variants": [
+            "Просто читаю. Не мешаю?",
+            "Ещё минутку посижу и пойду."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aneut_lev",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "moon_terrace_stair",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.42,
+      "cooldownSec": 70,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/courier",
+          "addressee": "player",
+          "variants": [
+            "Мне дальше по делу.",
+            "На ходу не разговоришься."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aignore_quiet_reading",
+      "category": "player_ignore",
+      "trigger": "player_near<=4.2 && (in_dialogue || busy_reading || roll<=noReactionChance)",
+      "zone": "archive_orrery",
+      "priority": 0,
+      "weight": 1.0,
+      "noReactionChance": 0.45,
+      "cooldownSec": 16,
+      "repeatLimit": "unlimited",
+      "note": "Тихое молчание в архиве: без облачка и без поворота головы.",
+      "turns": []
+    },
+    {
+      "id": "aunfr_marta_ink",
+      "category": "player_unfriendly",
+      "trigger": "player_near_inkwell<1.4 && duration>=2s",
+      "zone": "archive_worktop",
+      "priority": 2,
+      "weight": 0.22,
+      "cooldownSec": 150,
+      "repeatLimit": "no_consecutive_same_variant",
+      "hostile": false,
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/scribe",
+          "addressee": "player",
+          "variants": [
+            "Тише, локтём чернила снесёшь.",
+            "Не дыши на свежий лист, смажется."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aunfr_roan_vitrine",
+      "category": "player_unfriendly",
+      "trigger": "player_near_vitrine_glass<1.2 && duration>=3s",
+      "zone": "archive_vitrines_n",
+      "priority": 2,
+      "weight": 0.22,
+      "cooldownSec": 170,
+      "repeatLimit": "no_consecutive_same_variant",
+      "hostile": false,
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/keeper",
+          "addressee": "player",
+          "variants": [
+            "Стекло не трогай. Потом следы оттирать.",
+            "Шаг назад — и видно лучше."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aunfr_ida_table",
+      "category": "player_unfriendly",
+      "trigger": "player_blocks_worktop_aisle>=4s",
+      "zone": "archive_worktop",
+      "priority": 2,
+      "weight": 0.22,
+      "cooldownSec": 160,
+      "repeatLimit": "no_consecutive_same_variant",
+      "hostile": false,
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/assessor",
+          "addressee": "player",
+          "variants": [
+            "Дай обойти со стопкой. Не стой в щели.",
+            "Проход узкий. Посторонись чуток."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aunfr_lev_stairs",
+      "category": "player_unfriendly",
+      "trigger": "player_blocks_west_door>=3s",
+      "zone": "archive_west_bridge",
+      "priority": 2,
+      "weight": 0.22,
+      "cooldownSec": 180,
+      "repeatLimit": "no_consecutive_same_variant",
+      "hostile": false,
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/courier",
+          "addressee": "player",
+          "variants": [
+            "Мне с пакетом пройти. Дверь не подпорка.",
+            "Отойди от порога, опять застряну."
+          ]
+        }
+      ]
+    }
+  ]
+}

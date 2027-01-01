@@ -1,8 +1,44 @@
 # LastCitadel · Агент F (сценарист NPC)
 
+## F-R02.3 · Архив и район Хранителя реликвий
+
+**Статус:** `WAITING_FOR_APPROVAL` · **01.01.2027** · **Ветка:** `feature/npc-narrative` (от `dcac913`; сверено с `origin/main` `439a594` ТЗ **R1.4** и `docs/contracts.md`, `origin/feature/gameplay-content` `67db985` / карта `B-R01` `4941b54`, **`origin/feature/npc-art` `cc58b7e`** — **`D-R02` и `D-R03` `APPROVED`**)
+
+### Артефакты
+- Обновлённый индекс: [docs/npc-narrative/README.md](../npc-narrative/README.md)
+- Сценарий спокойной ночной жизни архива: [docs/npc-narrative/archive-reliquary-scene.md](../npc-narrative/archive-reliquary-scene.md)
+- Каталог `F-R02.3` (`schema: 1`, `extendsScenes`, `bindings`): [docs/npc-narrative/archive-reliquary-catalog.json](../npc-narrative/archive-reliquary-catalog.json)
+
+### Что сделано (только архив и реликварий; `F-R01`, `F-R02.1` и `F-R02.2` не изменялись!)
+- **Переиспользован существующий житель (без двойника):** **Роан** (`Residents.java#keeper`, `NPC/keeper`, готовый **`lastcitadel:npc/keeper`**).
+- **4 новых жителя** (без пересечений со всеми 23 существующими именами `Residents.java`, `F-R01`, `F-R02.1`, `F-R02.2`):
+  - **Марта** (`archive/scribe`, **`lastcitadel:npc/keeper/scribe`**) — переписчица и хранительница описи;
+  - **Ида** (`archive/assessor`, **`lastcitadel:npc/merchant/factor`**) — приёмщица и сортировщица вещей (без экономики и наград);
+  - **Фома** (`archive/visitor`, **`lastcitadel:npc/traveler/pilgrim`**) — странник-читатель после забега;
+  - **Лев** (`archive/courier`, **`lastcitadel:npc/herald/courier`**) — посыльный со сводками.
+- **Мосты к трём утверждённым районам:** **Тим** (`F-R02.1`, сухой воск и бумага на рыночной лестнице), **Грета** (`F-R02.2`, старая пряжка с западного моста), **Даль** (`F-R01`, пара строк куплета без пафоса у реликвария).
+- **Реальные зоны `B-R01` (8 зон):** сверены по `art/tidewatch/manifest.json` (`RELICS/relics` `[114, 13, 56]` / мир `[42, 87, -87]`, `NPC/keeper` `[114, 13, 53]` / мир `[42, 87, -90]`), `16_moon_steps.draw` и `17_archive.draw` (`archive_worktop`, `archive_orrery`, `archive_vitrines_n`, `archive_vitrines_s`, `archive_reliquary_east`, `moon_terrace_stair`, `archive_west_bridge`, `seaward_walk`).
+- **Атмосфера, антиспам и асинхронность:** живые короткие реплики о чернилах, закладках, бирках и забегах без лекций по лору; `schedule.mode = "independent_per_npc_jittered"`, `defaultNoReactionChance: 0.45` (`0.88` в диалоге/чтении), `player_ignore`, по 5 тёплых и 5 нейтральных реакций, 4 редких ситуативных ворчливых (`weight: 0.22`, `cooldownSec: 150–180`, `hostile: false`), `protectRelicKeeper: true`, `protectEconomy: true`.
+
+### Конкретные запросы к `D` и `B`
+- **К `D` (`D-R02`/`D-R03 APPROVED`, `cc58b7e`):** **новых моделей не требуется** — все 5 ролей и 3 гостя привязаны к готовым `figureId` в `catalog.json`. Опционально (не блокер, на будущее): жесты письма пером/перелистывания свитков вне текущих 13 клипов `household.json`.
+- **К `B` (`B-R03`):**
+  1. Поддержать `independent_per_npc_jittered`, `branchRoutes` и привязки `bindings` из `archive-reliquary-catalog.json`, не перекрывая `RELICS/relics`, `NPC/keeper` и `Court.TROPHY` (`45 90 -85`).
+  2. По правилу `d-to-b.md` для посадки на скамьи/табуреты (`archive_reliquary_east`, `archive_worktop`) скрывать `back/ledger` (**Марта**) и `back/postbag` (**Фома**, **Лев**) либо пропускать посадку.
+  3. Не изменять функционал Хранителя, экономику и `J`-реплики **Роана** в `Residents.java`.
+
+### Проверки
+- Совместная валидация **4 каталогов** (`copper-star`, `harbour-market`, `garrison-quarter`, `archive-reliquary`) со сверкой по **`D-R02` (28 внешностей)** и **`D-R03` (13 клипов `household.json`)** на `cc58b7e`: **`F-R02.3`** — `5` карточек (`1` переиспользованный **Роан** + `4` новых: **Марта**, **Ида**, **Фома**, **Лев**), `8` зон, `28` записей (`npc_dialogue=9`, `ambient_monologue=2`, `chore_reaction=2`, `player_greeting=5`, `player_neutral=5`, `player_ignore=1`, `player_unfriendly=4`), `84` варианта, макс. длина **45 символов**. Совместно по 4 каталогам: **`25` NPC, `31` зона, `116` записей, `339` вариантов, `maxLen=47` (лимит `≤ 64`), `PASS (0 errors)`** (уникальность ID/имён/зон, совпадение всех `figureId`/`hideInNeutral`/`approvedMotionClips` с `D`, корректность весов `branchRoutes`, диапазонов таймеров, строгий UTF-8 без BOM).
+- Игровая логика, функционал Хранителя, экономика, карта, модели, AI и **остальные районы** не затрагивались.
+- **Context Mode:** локальный `context-mode` установлен для Codex, но в текущей сессии Antigravity MCP `ctx_*` не подключены; все ветки читались локально без передачи кода/логов во внешние сервисы.
+
+**Остановка:** `WAITING_FOR_APPROVAL`. Остальные районы до одобрения не начинать.
+
+---
+
 ## F-R02 (подзадача 2) · Военный квартал цитадели
 
-**Статус:** `WAITING_FOR_APPROVAL` · **01.01.2027** · **Ветка:** `feature/npc-narrative` (от `50472f9`; сверено с `origin/main` `439a594` ТЗ **R1.4**, `origin/feature/gameplay-content` `944dfd0` / карта `B-R01` `4941b54`, `origin/feature/npc-art` `df2bab3` **`D-R02`** `WAITING_FOR_APPROVAL`)
+**Статус:** `APPROVED` (фиксация [`dcac913`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/dcac913)) · **01.01.2027** · **Ветка:** `feature/npc-narrative` (от `50472f9`; сверено с `origin/main` `439a594` ТЗ **R1.4**, `origin/feature/gameplay-content` `944dfd0` / карта `B-R01` `4941b54`, `origin/feature/npc-art` `df2bab3` **`D-R02`** `WAITING_FOR_APPROVAL`). Все 5 новых и 3 переиспользованных персонажа, маршруты и диалоги сохранены без изменений.
 
 ### Артефакты
 - Обновлённый индекс: [docs/npc-narrative/README.md](../npc-narrative/README.md)
@@ -33,7 +69,7 @@
 - Игровая логика, карта, модели, манекены, сборка модов и **остальные районы** не затрагивались.
 - **Context Mode:** локальный `context-mode` установлен для Codex, но в текущей сессии Antigravity MCP `ctx_*` не подключены; все ветки читались локально без отправки кода/логов во внешние сервисы.
 
-**Остановка:** `WAITING_FOR_APPROVAL`. Остальные районы до одобрения не начинать.
+**Решение владельца:** `APPROVED` (фиксация `dcac913`). Все персонажи, асинхронный график и диалоги военного квартала сохранены без изменений.
 
 ---
 
