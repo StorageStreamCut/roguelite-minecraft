@@ -1,0 +1,6 @@
+*.webp binary
+*.js text eol=lf
+*.py text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.sha256 text eol=lf

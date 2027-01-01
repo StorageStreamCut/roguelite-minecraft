@@ -2,6 +2,8 @@
 
 Эталонный район B-R02 для оценки масштаба, детализации и проходов. Шесть частей занимают 165 × 110 блоков. Путь от соляной заставы до часовой башни поднимается с отметки 84 до 88. Внизу проходит второе русло на отметке 79. Пять стыков открыты на семь блоков в ширину и четыре в высоту.
 
+[Альбом из Minecraft](../../docs/handoff/knell/README.md) · [Вид сверху](../../docs/handoff/knell/frames/atlas_district.webp) · [Вид с улицы](../../docs/handoff/knell/frames/avenue.webp)
+
 ## Как открыть
 
 1. Для вида как на снимках нужны Minecraft Java 1.21.1, Java 21, NeoForge 21.1.269 и один JAR LastCitadel из этой ветки. Сборка из корня проекта — `./gradlew assemble` или `.\gradlew.bat assemble`. В отдельном профиле поместите `build/libs/lastcitadel-0.1.0.jar` в `mods`.

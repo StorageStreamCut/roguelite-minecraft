@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Разрушенные улицы · Last Citadel</title>
+<link rel="stylesheet" href="album.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="next" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6-14v16"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h5l2-3h4l2 3h5v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="mark" viewBox="0 0 52 60">
+    <path d="M26 2l4 15 13-5-3 13 10 5-10 5 3 13-13-5-4 15-4-15-13 5 3-13-10-5 10-5-3-13 13 5z"/>
+    <circle cx="26" cy="30" r="18"/><circle cx="26" cy="30" r="13"/>
+    <path d="M18 37V26l3 3 5-11 5 11 3-3v11zm8-12v12m-5-5v5m10-5v5"/>
+  </symbol>
+</svg>
+<header>
+  <div class="brand"><svg aria-hidden="true"><use href="#mark"/></svg>
+    <div><small>Last Citadel</small><span>Проклятое королевство</span></div>
+  </div>
+  <div class="edition">Minecraft Java 1.21.1 <i>◆</i> <span>NeoForge 21.1.269 <i>◆</i></span> B-R02</div>
+</header>
+<main>
+  <div class="titlebar">
+    <h1>Разрушенные улицы</h1>
+    <div class="tools">
+      <button id="plan"><svg><use href="#map"/></svg>План района</button>
+      <button id="details" aria-expanded="false" aria-controls="data" title="Позиция камеры"><svg><use href="#camera"/></svg><span>Камера</span></button>
+      <button id="full" aria-label="Увеличить кадр" title="Увеличить кадр (F)"><svg><use href="#expand"/></svg></button>
+    </div>
+  </div>
+  <div class="exhibit">
+    <div id="view">
+      <div class="stage">
+        <div id="plate">
+          <img id="photo" alt="Вид на район сверху" draggable="false">
+          <div id="pins"></div>
+        </div>
+        <div id="data" hidden></div>
+        <button id="unpin" aria-pressed="true">Скрыть метки</button>
+        <button id="shrink" aria-label="Вернуться в альбом" title="Вернуться в альбом (Esc)"><svg><use href="#close"/></svg></button>
+      </div>
+      <div class="captionbar">
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="caption"></h2>
+          <p id="description"></p>
+        </div>
+        <div class="buttons">
+          <button id="prev" aria-label="Предыдущий кадр" title="Предыдущий кадр (←)"><svg class="left"><use href="#next"/></svg></button>
+          <output id="num"></output>
+          <button id="forward" aria-label="Следующий кадр" title="Следующий кадр (→)"><svg><use href="#next"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <aside>
+      <div class="rule"><span>Маршрут</span><i>◆</i></div>
+      <nav id="route" aria-label="Выбрать часть района"></nav>
+      <div class="legend"><strong>165 × 110</strong> блоков в плане<br>6 шаблонов <i>·</i> 5 стыков <i>·</i> подъём 4 блока</div>
+    </aside>
+  </div>
+  <div id="strip" role="group" aria-label="Все кадры"></div>
+  <footer>
+    <span>Кадры из Minecraft <i>·</i> Creative <i>·</i> 01.01.2027</span>
+    <span class="keys">← → Листать &nbsp; · &nbsp; M План &nbsp; · &nbsp; F Увеличить &nbsp; · &nbsp; Esc Назад</span>
+  </footer>
+</main>
+<noscript>Чтобы листать альбом, включите JavaScript. Кадры также доступны в каталоге frames.</noscript>
+<script src="cameras.js"></script>
+<script src="album.js"></script>
+</body>
+</html>
