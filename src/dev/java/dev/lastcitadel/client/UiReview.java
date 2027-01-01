@@ -22,7 +22,8 @@ import static dev.lastcitadel.api.Contract.*;
 /** Small opt-in screenshot tour. No injected views, direct awards, or bypass of the native screen buttons. */
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class UiReview {
-    private static final boolean ENABLED = "ui-review".equals(System.getProperty("lastcitadel.probe"));
+    private static final boolean EVENT_TOUR = "ui-event".equals(System.getProperty("lastcitadel.probe"));
+    private static final boolean ENABLED = EVENT_TOUR || "ui-review".equals(System.getProperty("lastcitadel.probe"));
     private static UiReview review;
     private final Minecraft mc;
     private final ProbeControls input;
@@ -30,6 +31,8 @@ public final class UiReview {
     private Screen frame;
     private int frames, tick, step, resume, shop, before, cost;
     private boolean triedAbility, bought, chose, closed;
+    private boolean challengeSent, declineFocused;
+    private int eventBalance = -1;
     private int stage, claimedStage, previewIndex, station, stationSince;
     private ChoiceKey folded;
     private static final String[] PREVIEWS = {"warrior", "ranger", "mage", "priest"};
@@ -80,7 +83,7 @@ public final class UiReview {
         switch (step) {
             case 0 -> {
                 // Wait for the offline server's vanilla chat warning to clear the theme switch.
-                if (mc.screen != null || tick < 320 || !input.canOpenMenu()) return;
+                if (mc.screen != null || tick < 370 || !input.canOpenMenu()) return;
                 input.menu();
             }
             case 1 -> {
@@ -129,6 +132,18 @@ public final class UiReview {
             }
             case 7 -> {
                 if (station < STATIONS.length) { station(view); return; }
+                // Choosing a challenge clears readiness. Reconfirm through the party screen.
+                if (EVENT_TOUR && r.phase() != Phase.READY) {
+                    if (mc.screen == null && view.panel() == Panel.NONE && input.canOpenMenu()) input.menu();
+                    else if (view.panel() == Panel.PARTY) input.click("Я готов");
+                    delay(9);
+                    return;
+                }
+                if (view.panel() == Panel.PARTY) {
+                    input.click("В лобби");
+                    delay(9);
+                    return;
+                }
                 if (!input.interact("Начать забег")) return;
             }
             case 8 -> {
@@ -163,6 +178,18 @@ public final class UiReview {
         if (view.panel() == next && mc.screen instanceof CitadelScreen) {
             input.stop();
             if (!pair(next.name().toLowerCase(java.util.Locale.ROOT))) return;
+            if (EVENT_TOUR && next == Panel.CHALLENGES) {
+                var goal = view.options().stream().filter(o -> o.id().equals(id("no_deaths"))).findFirst().orElseThrow();
+                if (!challengeSent) {
+                    if (!goal.enabled() || !input.click(goal.name())) throw new IllegalStateException("Select challenge");
+                    challengeSent = true;
+                    delay(10);
+                    return;
+                }
+                if (goal.enabled() || view.run().phase() != Phase.LOBBY) return;
+                if (!pair("challenge-on")) return;
+                LastCitadel.LOG.info("LC_UI selected={} ready={}", goal.id(), view.party().players().getFirst().ready());
+            }
             key(GLFW.GLFW_KEY_ESCAPE);
         } else if (tick - stationSince < 230) {
             if (input.interact(Words.title(next))) { input.stop(); delay(9); }
@@ -180,8 +207,22 @@ public final class UiReview {
         var run = v.run();
         if (stage != run.stage()) { input.stop(); stage = run.stage(); delay(8); return; }
         if (v.panel() == Panel.ROUTE) {
+            if (EVENT_TOUR && eventBalance >= 0) {
+                if (run.wallet() != eventBalance || run.phase() != Phase.ROUTE_SELECTION || stage != 2)
+                    throw new IllegalStateException("Unexpected state after declining the event");
+                if (!pair("event-return")) return;
+                LastCitadel.LOG.info("LC_UI event finished wallet={} phase={} stage={}", run.wallet(), run.phase(), stage);
+                step = 12;
+                mc.stop();
+                return;
+            }
             var next = run.route().stream().filter(RouteNode::available)
                     .min(Comparator.comparingInt(n -> priority(n.type()))).orElseThrow();
+            if (EVENT_TOUR && next.type() != NodeType.EVENT) {
+                LastCitadel.LOG.error("LC_UI ui-event needs EVENT at the first fork. Check the review data pack.");
+                mc.stop();
+                return;
+            }
             var map = (RouteScreen)mc.screen;
             if (!seen.contains("route-" + stage)) {
                 map.focus(next.id());
@@ -217,6 +258,7 @@ public final class UiReview {
             }
             delay(10);
         } else if (v.panel() == Panel.EVENT) {
+            if (EVENT_TOUR) { reviewEvent(v); return; }
             if (!pair("event-" + stage)) return;
             v.options().stream().filter(o -> o.enabled() && o.id().getPath().endsWith("_decline"))
                     .findFirst().ifPresent(o -> input.click(o.name()));
@@ -271,7 +313,28 @@ public final class UiReview {
         }
     }
 
+    private void reviewEvent(View view) {
+        if (eventBalance >= 0 || !pair("event")) return;
+        var skip = view.options().stream().filter(o -> o.enabled() && o.id().getPath().endsWith("_decline"))
+                .findFirst().orElseThrow();
+        if (!declineFocused) {
+            if (!input.tabAndRefresh(b -> b.getMessage().getString().equals(skip.name())))
+                throw new IllegalStateException("Cannot focus the decline option");
+            declineFocused = true;
+            delay(24);
+            return;
+        }
+        if (!pair("decline")) return;
+        var objective = view.run().objective();
+        eventBalance = view.run().wallet();
+        LastCitadel.LOG.info("LC_UI event={} options={} remaining={} wallet={} decision={}",
+                objective.id(), view.options().size(), objective.ticksLeft(), eventBalance, skip.id());
+        key(GLFW.GLFW_KEY_ENTER);
+        delay(10);
+    }
+
     private int priority(NodeType type) {
+        if (EVENT_TOUR && type == NodeType.EVENT) return -1;
         if (!bought && type == NodeType.MERCHANT) return 0;
         if (!chose && type.chest()) return 1;
         if (type == NodeType.EVENT) return 2;
