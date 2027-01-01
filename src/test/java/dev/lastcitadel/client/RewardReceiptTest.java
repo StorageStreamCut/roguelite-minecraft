@@ -17,6 +17,20 @@ class RewardReceiptTest {
                 "", panel == Panel.REWARD ? List.of(gift) : List.of());
     }
 
+    @Test void collapseKeepsTheChoiceInTheSameRoomOnly() {
+        var offer = snapshot(NONE, Panel.REWARD, Phase.NODE_CLEARED, 3, Result.OK);
+        var selected = ChoiceKey.of(gift);
+        receipt.receive(offer);
+        receipt.fold(selected);
+        receipt.receive(snapshot(UUID.randomUUID(), Panel.NONE, Phase.NODE_CLEARED, 3, Result.OK));
+        receipt.receive(offer);
+        assertEquals(selected, receipt.reopen());
+        assertNull(receipt.reopen());
+        receipt.fold(selected);
+        receipt.receive(snapshot(NONE, Panel.REWARD, Phase.NODE_CLEARED, 4, Result.OK));
+        assertNull(receipt.reopen());
+    }
+
     @Test void onlyTheServerReplyToTheSelectedCardMayShowTheGrant() {
         var offer = snapshot(NONE, Panel.REWARD, Phase.NODE_CLEARED, 3, Result.OK);
         receipt.receive(offer);

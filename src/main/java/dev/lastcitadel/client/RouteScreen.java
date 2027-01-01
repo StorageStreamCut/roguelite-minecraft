@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Map;
 import org.lwjgl.glfw.GLFW;
 import static dev.lastcitadel.api.Contract.*;
-import static dev.lastcitadel.client.V3.*;
+import static dev.lastcitadel.client.CitadelUi.*;
 
 /** The client never reconstructs node types or a seed. Only the server marks the available exits. */
 final class RouteScreen extends CitadelScreen {
@@ -73,7 +73,7 @@ final class RouteScreen extends CitadelScreen {
     }
 
     private static Art symbol(NodeType type) {
-        if (type == null) return Art.ROSE;
+        if (type == null) return Art.STAR;
         return switch (type) {
             case BATTLE -> Art.BATTLE;
             case CHEST_BRONZE -> Art.BRONZE;
@@ -100,81 +100,79 @@ final class RouteScreen extends CitadelScreen {
         };
     }
 
-    @Override protected void content(V3 ui) {
+    @Override protected void content(CitadelUi ui) {
         ui.header(Art.ROSE, Words.name(view.party().worldId()), title.getString());
         ui.wallet(view.run().wallet());
-        if (!view.message().isBlank()) ui.right(view.message(), 1518, 48, 18, 535, GOLD);
+        if (!view.message().isBlank()) ui.center(view.message(), 877, 94, 18, 431, ui.theme.key);
         int prev = -1;
         for (var star : stars.values()) {
             int layer = star.node().layer();
             if (layer == prev) continue;
             prev = layer;
             String name = layer >= 0 && layer < NUMERALS.length ? NUMERALS[layer] : String.valueOf(layer + 1);
-            ui.heading(name, star.x(), 176, 26, 74, layer <= view.run().stage() ? GOLD : MUTED);
+            ui.heading(name, star.x(), 176, 26, 74, layer <= view.run().stage() ? ui.theme.key : ui.theme.label);
         }
         // A resize or a newly opened map can put a different exit under a stationary cursor.
         inspect(pointedKey());
         links(ui, false);
         links(ui, true);
         for (var star : stars.values()) drawStar(ui, star);
-        ui.rule(60, 686, 1480);
+
         var target = stars.get(inspected());
         if (confirm != null) confirm.visible = target != null && target.node().available();
         if (target != null) {
             var n = target.node();
             boolean current = n.id() == view.run().current();
             boolean closed = !n.visited() && !n.available() && n.layer() < view.run().stage();
-            ui.medal(current ? Art.BANNER : symbol(n.type()), Art.BRASS, 125, 756, 81);
+            ui.art(current ? Art.BANNER : symbol(n.type()), 125, 756, n.type() == null ? 42 : 87);
             String name = current ? "Вы здесь" : closed ? "Ветка закрыта" : Words.node(n.type());
-            ui.title(name, 200, 735, 42, 470, IVORY);
+            ui.title(name, 200, 735, 42, 470, ui.theme.paper);
             ui.eyebrow("Этап " + (n.layer() + 1) + " / " + stages,
                     224 + Math.min(470, ui.titleWidth(name, 42)), 738, 320);
             String tip = current ? "Следующие доступные узлы соединены с вашей позицией."
                     : n.visited() ? "Группа уже прошла этот участок пути."
                     : closed ? "Отряд прошёл этот этап другим путём."
                     : detail(n.type());
-            ui.label(tip, 201, 778, 20, 966, IVORY);
+            ui.label(tip, 201, 778, 20, 966, ui.theme.label);
         }
-        if (!choose) ui.right("Маршрут выбирает лидер", 1518, 756, 20, 330, GOLD);
-        else if (confirm == null || !confirm.visible) ui.right("Осмотр маршрута", 1518, 756, 20, 330, GOLD);
-        ui.rule(0, 822, 1600);
+        if (!choose) ui.right("Маршрут выбирает лидер", 1518, 756, 20, 330, ui.theme.key);
+        else if (confirm == null || !confirm.visible) ui.right("Осмотр маршрута", 1518, 756, 20, 330, ui.theme.key);
+
         ui.key("Tab", 80, 861, 46);
-        ui.label("Осмотр узлов", 139, 861, 18, 129, IVORY);
+        ui.label("Осмотр узлов", 139, 861, 18, 129, ui.theme.paper);
         ui.right((choose ? "Лидер группы" : "Только просмотр") + "    ·    Этап " + view.run().stage() + " из " + stages,
-                1518, 861, 18, 590, PALE);
+                1518, 861, 18, 590, ui.theme.highlight);
     }
 
-    private void drawStar(V3 ui, Star star) {
+    private int size(Star star) {
+        var node = star.node();
+        int r = star.radius();
+        if (node.type() == null) return Math.min(25, 2 * r);
+        if (node.type() == NodeType.FINAL_BOSS && stages <= 10) return 132;
+        if (node.id() == view.run().current() || node.available() && node.id() == preview) return 2 * r;
+        return node.available() ? r * 17 / 10 : r * 13 / 10;
+    }
+
+    private void drawStar(CitadelUi ui, Star star) {
         var n = star.node();
-        int x = star.x(), y = star.y(), r = star.radius();
+        int x = star.x(), y = star.y(), size = size(star);
         boolean current = n.id() == view.run().current();
         boolean boss = n.type() == NodeType.FINAL_BOSS;
         if (n.type() == null) {
-            ui.art(Art.PATINA, x, y, 27);
-            ui.diamond(x, y, 6, 0xff7d98a9);
-            ui.diamond(x, y, 4, INK);
+            // A closed branch and an unrevealed exit share a neutral shape. No inferred type.
+            ui.art(Art.STAR, x, y, size, n.layer() < view.run().stage() ? .34f : .76f);
             return;
         }
         boolean chosen = n.available() && preview == n.id();
-        int size = boss && stages <= 10 ? 134 : current || n.available() ? 2 * r : r * 13 / 10;
-        if (chosen || current) ui.art(Art.GLOW, x, y, size * 2);
-        ui.medal(current ? Art.BANNER : symbol(n.type()),
-                current || chosen ? Art.COMPASS : boss ? Art.THORNS : n.visited() ? Art.PATINA : Art.BRASS, x, y, size);
-        if (chosen) {
-            ui.art(Art.BRASS, x, y, Math.round(size * 1.55f));
-            ui.focus(x, y - size * 57 / 100, 12);
-        }
-        if (current) ui.center("Вы здесь", x, y + r + 22, 18, 110, PALE);
-        else if (boss) ui.heading("Король", x, y + size / 2 + 31, 26, 151, PALE);
-        else if (n.visited()) {
-            int tx = x + size / 3, ty = y + size / 3;
-            ui.diamond(tx, ty, 15, 0xff15302a);
-            ui.line(tx - 7, ty, tx - 2, ty + 5, 3, GREEN);
-            ui.line(tx - 2, ty + 5, tx + 8, ty - 6, 3, GREEN);
-        }
+        ui.art(current ? Art.BANNER : symbol(n.type()), x, y, size,
+                current || chosen || boss ? 1f : n.available() ? .9f : .74f);
+        if (chosen) ui.art(Art.POINTER, x, y - size / 2 - 11, 23);
+        if (current) ui.center("Вы здесь", x, y + size / 2 + 18, 18, 109, ui.theme.highlight);
+        else if (boss) ui.heading("Король", x, y + size / 2 + 24, 26, 151, ui.theme.highlight);
+        else if (n.visited()) ui.art(Art.TICK, x + size / 3, y + size / 3, 21);
     }
 
-    private void links(V3 ui, boolean foreground) {
+    private void links(CitadelUi ui, boolean foreground) {
         for (var src : stars.values()) for (int id : src.node().edges()) {
             var dst = stars.get(id);
             if (dst == null) continue;
@@ -182,10 +180,17 @@ final class RouteScreen extends CitadelScreen {
             boolean next = src.node().id() == view.run().current() && dst.node().available();
             if ((visited || next) != foreground) continue;
             boolean selected = next && id == preview;
-            if (selected || visited) ui.line(src.x(), src.y(), dst.x(), dst.y(), selected ? 11 : 7, 0x3e9b6424);
-            ui.line(src.x(), src.y(), dst.x(), dst.y(), foreground ? 3 : 2,
-                    selected ? PALE : foreground ? GOLD : dst.node().layer() < view.run().stage() ? 0x443e657b : 0x99779aad,
-                    next && !selected);
+            // Stop the connection just before the painted silhouette, including on diagonal paths.
+            double dx = dst.x() - src.x(), dy = dst.y() - src.y();
+            double length = Math.hypot(dx, dy);
+            if (length == 0) continue;
+            double from = Math.min(.43, size(src) * .49 / length);
+            double to = Math.min(.43, size(dst) * .49 / length);
+            int color = selected ? ui.theme.highlight : next ? ui.theme.key : visited ? ui.theme.label
+                    : (ui.theme.steel & 0x00ffffff) | (dst.node().layer() < view.run().stage() ? 0x58000000 : 0xba000000);
+            ui.line(src.x() + (int)Math.round(dx * from), src.y() + (int)Math.round(dy * from),
+                    dst.x() - (int)Math.round(dx * to), dst.y() - (int)Math.round(dy * to),
+                    selected ? 4 : foreground ? 3 : 2, color, next && !selected);
         }
     }
 }

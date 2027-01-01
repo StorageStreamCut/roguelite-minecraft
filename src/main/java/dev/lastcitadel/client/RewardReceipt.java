@@ -9,6 +9,14 @@ final class RewardReceipt {
     private int node = -1, remaining;
     private boolean timedChoice;
     private Option submitted, granted;
+    private ChoiceKey folded;
+
+    void fold(ChoiceKey selected) { folded = selected; }
+    ChoiceKey reopen() {
+        var selected = folded;
+        folded = null;
+        return selected;
+    }
 
     void sent(View view, Intent intent) {
         if (intent.verb() != Verb.REWARD || !run.equals(intent.runId()) || node != intent.nodeId()) return;
@@ -26,6 +34,7 @@ final class RewardReceipt {
         if (run.equals(NONE)) return;
         if (!request.equals(NONE) && request.equals(view.requestId())) {
             if (view.result() == Result.OK && submitted != null) {
+                folded = null;
                 granted = submitted;
                 remaining = 70;
                 timedChoice = false;
@@ -36,6 +45,7 @@ final class RewardReceipt {
         if (next.phase() == Phase.NODE_CLEARED && view.panel() == Panel.REWARD) timedChoice = true;
         if (timedChoice && next.phase() == Phase.ROUTE_SELECTION) {
             // Esc only hides the picker. The server advances when the deadline has actually passed.
+            folded = null;
             granted = null;
             remaining = 70;
             timedChoice = false;
@@ -50,6 +60,7 @@ final class RewardReceipt {
         node = -1;
         remaining = 0;
         submitted = granted = null;
+        folded = null;
         timedChoice = false;
     }
 }

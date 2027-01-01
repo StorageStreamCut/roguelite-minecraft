@@ -14,33 +14,41 @@ import net.neoforged.neoforge.client.NeoForgeRenderTypes;
 import org.joml.Quaternionf;
 import static dev.lastcitadel.api.Contract.*;
 
-/** Original A-R01 artwork. Coordinates are in the design grid, text positions refer to line centres. */
-public final class V3 implements AutoCloseable {
-    public static final int IVORY = 0xfff6efdb, GOLD = 0xffdfbe82, PALE = 0xffffeabe,
-            MUTED = 0xffc7c8c3, GREEN = 0xffb5dfbf, RED = 0xffffa698, INK = 0xff060b0e,
-            DIM = 0xff9f9e96, LINE = 0x7db0986a;
+/** Native design grid shared by Minecraft screens, widgets and the HUD. Text positions are line centres. */
+public final class CitadelUi implements AutoCloseable {
     private static final Style BODY = Style.EMPTY.withFont(id("body")), TITLE = Style.EMPTY.withFont(id("title"));
-    public static final ResourceLocation SKY = texture("sky"), KEEP = texture("citadel"),
-            SHOP = texture("merchant"), VEIL = texture("veil");
-    private static final ResourceLocation ATLAS = texture("atlas"), RULE = texture("rule"), WASH = texture("wash");
+    private static final ResourceLocation SHADE = texture("shade");
 
-    // Same order as docs/mockups/A-R01/v3/paint.js and tools/ui/export.cjs.
+    public enum Scene {
+        SKY("sky"), KEEP("citadel"), SHOP("merchant"), CLIFF("cliff"), ATLAS("atlas");
+        private final ResourceLocation graphite, night;
+
+        Scene(String name) {
+            graphite = texture(UiTheme.GRAPHITE.id + "/" + name);
+            night = texture(UiTheme.NIGHT.id + "/" + name);
+        }
+
+        ResourceLocation forTheme(UiTheme theme) { return theme == UiTheme.GRAPHITE ? graphite : night; }
+    }
+
+    // tools/ui/export.cjs reads this order to build both texture atlases.
     public enum Art {
-        CLEAR, SIEGE, RITUAL, RIFT, BRONZE, SILVER, GOLDEN, MERCHANT,
-        REST, EVENT, MINI, KING, RAM, BASTION, BATTLE, BANNER,
-        WARRIOR, RANGER, MAGE, PRIEST, SWORD_SHIELD, BATTLE_AXE, COIN, HARD,
-        STRENGTH, BLEED, BRASS, COMPASS, PATINA, THORNS, ARBALEST, SWIFT_BOW,
-        JUDGE, GLASS, ARROWS, DASH, HUNT, METEOR, ICE, CHARGE,
-        SMITE, SANCTIFY, GRACE, GUARD, REBOUND, ORDER, CHILL, WOUND,
-        BREATH, MIGHT, STRIDE, VITAL, ROSE, GLOW, CROWN, GROUP,
-        CREST, TICK, SAND, WARNING, LOCK
+        WARRIOR, RANGER, MAGE, PRIEST, SWORD, BOW, STAFF, BOOK,
+        RAM, BASTION, HARD, ARROWS, DASH, HUNT, METEOR, ICE,
+        CHARGE, SMITE, SANCTIFY, GRACE, DAGGER, WAND, COIN, ROSE,
+        BRONZE, SILVER, GOLDEN, MERCHANT, REST, EVENT, MINI, KING,
+        BATTLE, BANNER, SWORD_SHIELD, BATTLE_AXE, ARBALEST, SWIFT_BOW, JUDGE, GLASS,
+        GUARD, REBOUND, ORDER, CHILL, WOUND, BREATH, MIGHT, STRIDE,
+        VITAL, RIFT, BLEED, GROUP, CROWN, CREST, SAND, TICK,
+        WARNING, LOCK, LEFT, RIGHT, STAR, POINTER
     }
 
     public final GuiGraphics g;
+    public final UiTheme theme = ThemeSettings.current();
     private final Font font;
     private final UiViewport area;
 
-    public V3(GuiGraphics graphics, UiViewport area) {
+    public CitadelUi(GuiGraphics graphics, UiViewport area) {
         this.g = graphics;
         this.area = area;
         this.font = Minecraft.getInstance().font;
@@ -54,7 +62,7 @@ public final class V3 implements AutoCloseable {
         RenderSystem.disableBlend();
     }
 
-    private static ResourceLocation texture(String name) { return id("textures/gui/v3/" + name + ".png"); }
+    public static ResourceLocation texture(String name) { return id("textures/gui/themes/" + name + ".png"); }
 
     public void image(ResourceLocation path, int x, int y, int w, int h) {
         RenderSystem.enableBlend();
@@ -62,28 +70,40 @@ public final class V3 implements AutoCloseable {
         g.blit(path, x, y, w, h, 0, 0, 1, 1, 1, 1);
     }
 
-    public void background(ResourceLocation path) {
+    public void background(Scene scene) {
+        // Extend beyond the letterbox without stretching the image under the weapon or controls.
         int padX = (int)Math.ceil(area.left() / area.scale());
         int padY = (int)Math.ceil(area.top() / area.scale());
-        image(path, -padX, -padY, 1600 + 2 * padX, 900 + 2 * padY);
+        g.fill(-padX, -padY, 1600 + padX, 900 + padY, theme.base);
+        image(scene.forTheme(theme), 0, 0, 1600, 900);
     }
 
-    public void art(Art symbol, int x, int y, int size) {
-        if (symbol == null) return;
+    public void art(Art symbol, int x, int y, int size) { art(symbol, x, y, size, 1); }
+
+    public void art(Art symbol, int x, int y, int size, float opacity) {
+        if (symbol == null || opacity <= 0) return;
         int cell = symbol.ordinal();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        g.blit(ATLAS, x - size / 2, y - size / 2, size, size, cell % 8 * 256f, cell / 8 * 256f, 256, 256, 2048, 2048);
+        if (opacity < 1) g.setColor(1, 1, 1, opacity);
+        try {
+            g.blit(Scene.ATLAS.forTheme(theme), x - size / 2, y - size / 2, size, size,
+                    cell % 8 * 192f, cell / 8 * 192f, 192, 192, 1536, 1536);
+        } finally {
+            if (opacity < 1) g.setColor(1, 1, 1, 1);
+        }
     }
 
-    public void medal(Art picture, Art rim, int x, int y, int size) {
-        art(picture, x, y, size);
-        art(rim, x, y, Math.round(size * (rim == Art.COMPASS ? 1.37f : rim == Art.BRASS ? 1.32f : 1.26f)));
+    /** Local feathered contrast, measured by centre and radii on the same grid as the text. */
+    public void shade(int cx, int cy, int rx, int ry, float alpha) {
+        feather(cx, cy, rx, ry, theme.base, alpha);
     }
 
-    public void portrait(ResourceLocation hero, int x, int y, int width, int height) {
-        if (crest(hero) != null)
-            image(id("textures/gui/classes/" + hero.getPath() + ".png"), x, y, width, height);
+    public void feather(int cx, int cy, int rx, int ry, int rgb, float alpha) {
+        g.setColor((rgb >> 16 & 255) / 255f, (rgb >> 8 & 255) / 255f, (rgb & 255) / 255f, alpha);
+        try {
+            image(SHADE, cx - rx, cy - ry, rx * 2, ry * 2);
+        } finally { g.setColor(1, 1, 1, 1); }
     }
 
     public static Art crest(ResourceLocation role) {
@@ -95,13 +115,6 @@ public final class V3 implements AutoCloseable {
             case "priest" -> Art.PRIEST;
             default -> null;
         };
-    }
-
-    public void rule(int x, int y, int width) { image(RULE, x, y, width, 2); }
-    public void wash(int x, int y, int w, int h) { image(WASH, x, y, w, h); }
-
-    public void line(int x, int y, int x2, int y2, int thickness, int color) {
-        line(x, y, x2, y2, thickness, color, false);
     }
 
     void line(int x, int y, int x2, int y2, int thickness, int color, boolean dashed) {
@@ -116,27 +129,7 @@ public final class V3 implements AutoCloseable {
         g.pose().popPose();
     }
 
-    public void diamond(int x, int y, int r, int color) {
-        g.pose().pushPose();
-        g.pose().translate(x, y, 0);
-        g.pose().mulPose(new Quaternionf().rotateZ((float)Math.PI / 4));
-        int a = Math.max(1, Math.round(r * .707f));
-        g.fill(-a, -a, a, a, color);
-        g.pose().popPose();
-    }
-
-    public void focus(int x, int y, int r) {
-        diamond(x, y, r, GOLD);
-        diamond(x, y, r - 2, INK);
-        diamond(x, y, r - 5, PALE);
-    }
-
-    public void border(int x, int y, int w, int h, int color) {
-        g.fill(x, y, x + w, y + 2, color);
-        g.fill(x, y + h - 2, x + w, y + h, color);
-        g.fill(x, y + 2, x + 2, y + h - 2, color);
-        g.fill(x + w - 2, y + 2, x + w, y + h - 2, color);
-    }
+    public void focus(int x, int y) { art(Art.RIGHT, x, y, 27); }
 
     public int titleWidth(String s, int px) {
         return (int)Math.ceil(font.width(Component.literal(s).setStyle(TITLE)) * px / 40f);
@@ -158,11 +151,14 @@ public final class V3 implements AutoCloseable {
     public void title(String s, int x, int y, int px, int max, int color) {
         text(s, x, y, px, max, color, TITLE, 0);
     }
+    public void rightTitle(String s, int x, int y, int px, int max, int color) {
+        text(s, x, y, px, max, color, TITLE, 1);
+    }
     public void heading(String s, int x, int y, int px, int max, int color) {
         text(s, x, y, px, max, color, TITLE, .5f);
     }
     public void eyebrow(String s, int x, int y, int max) {
-        label(s.toUpperCase(Locale.ROOT), x, y, 18, max, GOLD);
+        label(s.toUpperCase(Locale.ROOT), x, y, 18, max, theme.key);
     }
 
     private void text(String s, int x, int y, int px, int max, int color, Style style, float anchor) {
@@ -205,38 +201,33 @@ public final class V3 implements AutoCloseable {
     }
 
     public void key(String s, int x, int y, int width) {
-        g.fill(x, y - 16, x + width, y + 16, 0x9905090b);
-        border(x, y - 16, width, 32, LINE);
-        center(s, x + width / 2, y, 17, width - 10, PALE);
+        center(s, x + width / 2, y, 19, width, theme.key);
     }
 
     public void wallet(int coins) {
-        right("Общий кошелёк", 1420, 89, 19, 250, PALE);
-        art(Art.COIN, 1455, 89, 40);
-        title(String.valueOf(coins), 1481, 89, 36, 90, PALE);
+        String balance = String.valueOf(coins);
+        int start = 1518 - Math.min(179, titleWidth(balance, 34));
+        right("Общий кошелёк", start - 53, 105, 18, 220, theme.label);
+        art(Art.COIN, start - 27, 105, 32);
+        rightTitle(balance, 1518, 104, 34, 179, theme.paper);
     }
 
     public void header(Art art, String world, String title) {
-        if (art == Art.ROSE) art(art, 120, 88, 85);
-        else medal(art, Art.COMPASS, 120, 88, 75);
-        eyebrow(world, 193, 54, 700);
-        title(title, 190, 100, 58, 900, IVORY);
+        art(art, 117, 91, 73);
+        eyebrow(world, 183, 54, 700);
+        title(title, 180, 103, 58, 875, theme.paper);
     }
 
     public void banner(String context, String title) {
-        rule(300, 85, 250);
-        rule(1050, 85, 250);
-        center(context.toUpperCase(Locale.ROOT), 800, 40, 18, 780, GOLD);
-        heading(title, 800, 85, 54, 580, IVORY);
+        center(context.toUpperCase(Locale.ROOT), 800, 44, 18, 770, theme.key);
+        heading(title, 800, 91, 56, 642, theme.paper);
     }
 
     public void footer(String tab, String esc, String note) {
-        g.fill(-1, 822, 1601, 901, 0x8c030506);
-        rule(0, 822, 1600);
-        key("Tab", 80, 861, 47);
-        label(tab, 139, 861, 19, 265, IVORY);
-        key("Esc", 418, 861, 49);
-        label(esc, 480, 861, 19, 275, IVORY);
-        right(note, 1517, 861, 18, 730, PALE);
+        key("Tab", 76, 856, 47);
+        label(tab, 133, 856, 19, 269, theme.label);
+        key("Esc", 418, 856, 49);
+        label(esc, 477, 856, 19, 274, theme.label);
+        right(note, 1517, 856, 18, 728, theme.label);
     }
 }

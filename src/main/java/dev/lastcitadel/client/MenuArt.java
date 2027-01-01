@@ -1,17 +1,32 @@
 package dev.lastcitadel.client;
 
+import dev.lastcitadel.gameplay.Hero;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import static dev.lastcitadel.api.Contract.*;
-import static dev.lastcitadel.client.V3.*;
+import static dev.lastcitadel.client.CitadelUi.*;
 
 /** Visual aliases only. Equipment, benefits, rarity, names and availability come from the game. */
 public final class MenuArt {
     private MenuArt() {}
 
+    /** The same silhouette on the class screen, hotkeys and passive indicator. */
+    public static Art skill(Hero hero, int index) {
+        return switch (hero) {
+            case WARRIOR -> index == 0 ? Art.RAM : index == 1 ? Art.BASTION : Art.HARD;
+            case RANGER -> index == 0 ? Art.ARROWS : index == 1 ? Art.DASH : Art.HUNT;
+            case MAGE -> index == 0 ? Art.METEOR : index == 1 ? Art.ICE : Art.CHARGE;
+            case PRIEST -> index == 0 ? Art.SMITE : index == 1 ? Art.SANCTIFY : Art.GRACE;
+        };
+    }
+
     public static Art icon(ResourceLocation key) {
         if (!key.getNamespace().equals(MOD_ID)) return null;
         return switch (key.getPath()) {
+            case "short_bow" -> Art.BOW;
+            case "dagger" -> Art.DAGGER;
+            case "staff" -> Art.STAFF;
+            case "wand" -> Art.WAND;
             case "sword_shield" -> Art.SWORD_SHIELD;
             case "battle_axe" -> Art.BATTLE_AXE;
             case "arbalest" -> Art.ARBALEST;
@@ -33,6 +48,9 @@ public final class MenuArt {
             case "stride" -> Art.STRIDE;
             case "focus" -> Art.GLASS;
             case "bleed" -> Art.WOUND;
+            case "weakness", "curse", "sacrifice" -> Art.WARNING;
+            case "mirror_first", "mirror_second" -> Art.STAR;
+            case "marked" -> Art.ORDER;
             case "bastion" -> Art.BASTION;
             case "ram_wave" -> Art.RAM;
             case "dodge" -> Art.DASH;
@@ -44,7 +62,7 @@ public final class MenuArt {
         };
     }
 
-    public static void option(V3 ui, Option o, int x, int y, int size) {
+    public static void option(CitadelUi ui, Option o, int x, int y, int size) {
         var art = icon(o.id());
         if (art != null) ui.art(art, x, y, size);
         else if (!o.icon().equals(EMPTY) && Minecraft.getInstance().getResourceManager().getResource(o.icon()).isPresent())

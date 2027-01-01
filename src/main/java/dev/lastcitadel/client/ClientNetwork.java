@@ -21,19 +21,23 @@ import static dev.lastcitadel.api.Contract.*;
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class ClientNetwork {
     private static final KeyMapping MENU = new KeyMapping("Цитадель · вход и группа", GLFW.GLFW_KEY_G, "Last Citadel");
-    private static boolean menuDown;
+    static final KeyMapping THEME = new KeyMapping("key.lastcitadel.theme", GLFW.GLFW_KEY_F8, "Last Citadel");
+    private static boolean menuDown, themeDown;
     private static final RewardReceipt REWARDS = new RewardReceipt();
     private ClientNetwork() {}
 
     @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
     public static final class Bindings {
-        @SubscribeEvent public static void register(RegisterKeyMappingsEvent e) { e.register(MENU); }
+        @SubscribeEvent public static void register(RegisterKeyMappingsEvent e) {
+            e.register(MENU);
+            e.register(THEME);
+        }
     }
 
     @SubscribeEvent public static void login(ClientPlayerNetworkEvent.LoggingIn event) {
         ClientBridge.clear();
         REWARDS.clear();
-        menuDown = false;
+        menuDown = themeDown = false;
         Intent hello = Intent.sync();
         ClientBridge.install(view -> {
             if (view.requestId().equals(hello.requestId())) {
@@ -55,6 +59,12 @@ public final class ClientNetwork {
         boolean repeat = menuDown && MENU.isDown();
         menuDown = MENU.isDown();
         if (press && !repeat && mc.isWindowActive() && !mc.isPaused()) openMenu(mc);
+        boolean toggle = false;
+        while (THEME.consumeClick()) toggle = true;
+        if (toggle && !themeDown && mc.screen == null && mc.isWindowActive() && !mc.isPaused()
+                && ClientBridge.current().filter(v -> !NONE.equals(v.party().partyId())).isPresent())
+            ThemeSettings.toggle();
+        themeDown = THEME.isDown();
     }
 
     static void openMenu(Minecraft mc) {
@@ -71,21 +81,19 @@ public final class ClientNetwork {
     public static String menuKey() { return MENU.getTranslatedKeyMessage().getString(); }
 
     /** Short, non-modal feedback. Don't block the next interaction with the portal. */
-    public static void rewardNotice(V3 ui) {
+    public static void rewardNotice(CitadelUi ui) {
         if (!REWARDS.visible()) return;
         var item = REWARDS.granted();
-        ui.g.fillGradient(505, 629, 1095, 720, 0x9a030609, 0xd3030609);
-        ui.rule(490, 629, 620);
-        ui.rule(490, 719, 620);
+        ui.shade(800, 675, 406, 85, .74f);
         if (item != null) MenuArt.option(ui, item, 571, 674, 63);
-        else ui.art(V3.Art.GLASS, 571, 674, 60);
+        else ui.art(CitadelUi.Art.GLASS, 571, 674, 60);
         ui.eyebrow(item != null ? "Награда получена" : "Время вышло", 625, 655, 427);
-        ui.title(item != null ? item.name() : "Личная награда не выбрана", 624, 690, 32, 427, V3.IVORY);
+        ui.title(item != null ? item.name() : "Личная награда не выбрана", 624, 690, 32, 427, ui.theme.paper);
     }
 
     private static void hint(String text) {
         var player = Minecraft.getInstance().player;
-        if (player != null) player.displayClientMessage(Component.literal(text).withColor(0xF6D595), true);
+        if (player != null) player.displayClientMessage(Component.literal(text).withColor(ThemeSettings.current().key & 0xffffff), true);
     }
 
     static void receive(View view) {
@@ -114,7 +122,7 @@ public final class ClientNetwork {
             case PARTY, PORTAL, DIRECTORY -> new PartyScreen(view);
             case TRAINING, TAVERN -> new StationScreen(view);
             case ROUTE -> new RouteScreen(view);
-            case REWARD -> new RewardScreen(view);
+            case REWARD -> new RewardScreen(view, REWARDS);
             case RESULT, TRAVEL -> new OutcomeScreen(view);
             default -> new ChoicesScreen(view);
         });

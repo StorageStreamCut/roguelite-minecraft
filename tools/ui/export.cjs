@@ -1,17 +1,49 @@
-// Export the unlabelled, non-interactive layers of our A-R01 V3. No sample game data.
+// Export the original, unlabelled illustrations used by the native screens.
+// No mock player, offer, label, clock, selection, route or HUD screenshot enters the JAR.
 const { chromium } = require('playwright')
-const { mkdirSync, writeFileSync } = require('node:fs')
-const { resolve } = require('node:path')
-const { extname, sep } = require('node:path')
+const { mkdirSync, writeFileSync, readFileSync } = require('node:fs')
+const { resolve, extname, sep } = require('node:path')
+const source = resolve(__dirname, '../../docs/mockups')
+const target = resolve(__dirname, '../../src/main/resources/assets/lastcitadel/textures/gui/themes')
+const tones = ['graphite', 'night']
+const symbols = require('./symbols.cjs')
 
-const root = resolve(__dirname, '../..')
-const target = resolve(root, 'src/main/resources/assets/lastcitadel/textures/gui/v3')
-const source = resolve(root, 'docs/mockups/A-R01')
-mkdirSync(target, {recursive:true})
+function save(name, bytes) {
+  const dst = resolve(target, name + '.png')
+  mkdirSync(resolve(dst, '..'), {recursive:true})
+  writeFileSync(dst, bytes)
+  writeFileSync(dst+'.mcmeta','{"texture":{"blur":true,"clamp":true}}\n')
+  console.log(name, bytes.length)
+}
+async function layer(page, name, clip) {
+  await page.evaluate(async () => {
+    await Promise.all([...document.images].filter(el=>el.offsetWidth).map(el=>el.decode()))
+    const assets = [...document.querySelectorAll('body *')].flatMap(e =>
+      [...getComputedStyle(e).backgroundImage.matchAll(/url\("([^"]+)"\)/g)].map(m=>m[1]))
+    await Promise.all([...new Set(assets)].map(src => {
+      const img = new Image()
+      img.src = src
+      return img.decode()
+    }))
+    if (document.body.innerText.trim()) throw Error('A texture contains a label')
+  })
+  const bytes = await page.screenshot({clip,omitBackground:true})
+  const valid = await page.evaluate(async b64 => {
+    const img = new Image()
+    img.src='data:image/png;base64,'+b64
+    await img.decode()
+    const ctx = new OffscreenCanvas(img.width,img.height).getContext('2d')
+    ctx.drawImage(img,0,0)
+    const p = ctx.getImageData(0,0,img.width,img.height).data
+    for (let i=3;i<p.length;i+=4) if (p[i]>120) return true
+    return false
+  },bytes.toString('base64'))
+  if (!valid) throw Error('Empty UI layer: '+name)
+  save(name,bytes)
+}
 
 async function exportLayers(browser) {
   const page = await browser.newPage({viewport:{width:1600,height:900},reducedMotion:'reduce'})
-  // Fulfil only local mockup files. No live web server or outside connections.
   await page.route('**/*', route => {
     const url = new URL(route.request().url())
     const file = resolve(source, '.' + url.pathname)
@@ -19,67 +51,105 @@ async function exportLayers(browser) {
         || !['.html','.webp','.png','.woff2','.css','.js'].includes(extname(file))) return route.abort()
     return route.fulfill({path:file})
   })
-  await page.goto('http://localhost/index.html?frame#map/leader')
+  await page.goto('http://localhost/A-R01/index.html?frame#map/leader')
   await page.waitForSelector('.chart')
-  await page.evaluate(() => {
+  // Reuse the painted landscape, merchant and sky, without the brass orbits.
+  const art = await page.evaluate(() => {
+    const icons = {}
+    for (const [k,v] of cells) icons[k]=paint(k)
+    const sky = '<section class="scene sky chart">'+starDust()+'</section>'
     document.body.replaceChildren()
-    const style = document.createElement('style')
-    style.textContent = 'html,body{background:transparent!important} body{overflow:hidden}'
-    document.head.append(style)
+    return {icons,sky}
   })
-  async function save(name, width, height, html) {
-    await page.setViewportSize({width,height})
-    await page.evaluate(async content => {
-      document.body.innerHTML = content
-      const assets = [...document.querySelectorAll('body *')].flatMap(e =>
-        [...getComputedStyle(e).backgroundImage.matchAll(/url\("([^"]+)"\)/g)].map(m=>m[1]))
-      await Promise.all([...new Set(assets)].map(src => {
-        const image = new Image()
-        image.src = src
-        return image.decode()
-      }))
-      if (document.body.innerText.trim()) throw Error('A texture contains a label')
-    },html)
-    const png = await page.screenshot({path:target+'/'+name+'.png',omitBackground:true})
-    // A percentage height on a body without a fixed height can yield a valid but empty PNG.
-    const empty = await page.evaluate(async data => {
-      const source = new Image()
-      source.src = 'data:image/png;base64,' + data
-      await source.decode()
-      const canvas = new OffscreenCanvas(source.width, source.height)
-      const context = canvas.getContext('2d')
-      context.drawImage(source,0,0)
-      const pixels = context.getImageData(0,0,source.width,source.height).data
-      for (let i=3;i<pixels.length;i+=4) if (pixels[i]) return false
-      return true
-    },png.toString('base64'))
-    if (empty) throw Error('Empty UI layer: '+name)
-    writeFileSync(target+'/'+name+'.png.mcmeta','{"texture":{"blur":true,"clamp":true}}\n')
-  }
-  await save('sky',1600,900,'<section class="scene sky chart">'+await page.evaluate(()=>heavens())+'</section>')
-  await save('citadel',1600,900,'<section class="scene sky menu company"></section>')
-  await save('merchant',1600,900,'<section class="scene sky menu exchange"><i class="trader"></i></section>')
-  await save('veil',800,450,'<section class="scene"><i class="veil"></i></section>')
-  // The runtime has independent control over the symbol, rim and focus.
-  const glyphs = await page.evaluate(() => {
-    const flat = ['warrior','ranger','mage','priest','sword_shield','battle_axe','coin','arbalest',
-      'swift_bow','judge','glass','brass','compass','patina','thorns','strength','bleed','hard']
-    let parts = Array.from(cells.keys(),key=>[key,flat.includes(key) ? paint(key)
-      : '<i class="medal"><i class="picture">'+paint(key)+'</i></i>'])
-    parts.push(['rose',compass()],['glow','<i style="position:absolute;inset:0;background:radial-gradient(closest-side,#eab46594,transparent)"></i>'])
-    for (const name of ['crown','group','crest','tick','sand','warning','lock']) {
-      const color = name === 'tick' ? '#b5dfbf' : name === 'warning' ? '#ffa698' : '#dfbe82'
-      parts.push([name,'<div style="color:'+color+'">'+icon(name,254)+'</div>'])
+  await page.addStyleTag({content:'html,body{background:transparent!important;overflow:hidden}'})
+  const backdrops = {sky:art.sky, citadel:'<section class="scene sky menu company"></section>',
+    merchant:'<section class="scene sky menu exchange"><i class="trader"></i></section>'}
+  for (const [name,markup] of Object.entries(backdrops)) {
+    await page.evaluate(html=>{document.body.innerHTML=html},markup)
+    for (const tone of tones) {
+      // A gradient map gives the darkest shades a blue cast without losing silver highlights.
+      await page.evaluate(tone=>{
+        const night = tone==='night'
+        const colors=night ? ['030a18','091a32','16365a','31587d','547fa6','7da6c9','a8cbe3','d8edfb','f8fcff']
+          : ['06080b','171c22','343b42','565c61','757c80','979da1','bfc2c4','e1e3e3','fafaf5']
+        const channel=n=>colors.map(rgb=>parseInt(rgb.slice(n,n+2),16)/255).join(' ')
+        const svg='<svg width="0" height="0"><filter id="grade" color-interpolation-filters="sRGB">'+
+          '<feColorMatrix type="saturate" values="0"/><feComponentTransfer>'+
+          ['R','G','B'].map((c,i)=>'<feFunc'+c+' type="table" tableValues="'+channel(i*2)+'"/>').join('')+
+          '</feComponentTransfer></filter></svg>'
+        document.querySelector('#grade')?.parentElement.remove()
+        document.body.insertAdjacentHTML('beforeend',svg)
+        document.querySelector('section').style.filter='url(#grade)'
+      },tone)
+      await layer(page,tone+'/'+name)
     }
-    return parts.map(([key,markup],index)=>({key,html:
-      '<div style="width:254px;height:254px;--d:254px;position:absolute;left:'+(1+index%8*256)+'px;top:'+
-      (1+Math.floor(index/8)*256)+'px">'+markup+'</div>'}))
+  }
+  // Rasterise the approved masks at their original proportions. The weapon is its own
+  // transparent layer so the preview renderer can be replaced without editing the scene.
+  await page.setViewportSize({width:1920,height:1080})
+  await page.goto('http://localhost/A-R02/index.html?hero=warrior')
+  const pigments=await page.locator('#pigments').evaluate(node=>node.outerHTML)
+  await page.evaluate(()=>{
+    document.querySelectorAll('#combat,#review,.reading,#select,.hints,.foothold').forEach(e=>e.remove())
+    document.querySelector('#object').hidden=true
   })
-  if (glyphs.length>64) throw Error('Expand the art grid before adding more symbols')
-  await save('atlas',2048,2048,glyphs.map(g=>g.html).join(''))
-  console.log('Cells in V3.atlas order:',glyphs.map(g=>g.key).join(' '))
-  await save('wash',512,64,'<div style="position:absolute;inset:0;background:linear-gradient(to right,transparent,#a579407d 18%,#8158316e 68%,transparent)"></div>')
-  await save('rule',512,8,'<div style="position:absolute;inset:0;background:linear-gradient(to right,transparent,#dbba7bab 15%,#bd9b5b88 80%,transparent)"></div>')
+  await page.addStyleTag({content:'html,body{background:transparent!important}'})
+  for (const tone of tones) {
+    await page.evaluate(t=>{document.documentElement.dataset.tone=t},tone)
+    await layer(page,tone+'/cliff')
+  }
+  await page.addStyleTag({content:'#classes{background:transparent}#classes::after,.sky,.mist,#landscape{display:none} .relic{filter:saturate(.9) contrast(1.07)}'})
+  for (const key of ['sword','bow','staff','book']) {
+    await page.evaluate(key=>{
+      document.querySelector('#object').hidden=false
+      for (const img of document.querySelectorAll('.relic')) img.hidden=!img.classList.contains(key)
+    },key)
+    await layer(page,'weapons/'+key,{x:864,y:0,width:864,height:888})
+  }
+
+  // Match the Java order directly. In particular there are no rim, glow or button cells.
+  const java=readFileSync(resolve(__dirname,'../../src/main/java/dev/lastcitadel/client/CitadelUi.java'),'utf8')
+  const order=java.match(/public enum Art \{([^}]+)\}/)[1].split(',').map(k=>k.trim().toLowerCase())
+  if (order.length>64 || new Set(order).size!==order.length) throw Error('Invalid atlas')
+  await page.setViewportSize({width:1536,height:1536})
+  await page.addStyleTag({content:'.paint{display:block;position:absolute;inset:0;background-repeat:no-repeat}'+
+    '.mark{filter:url(#etched) brightness(1.1)} .piece{position:absolute;inset:0}'+
+    '.soft{mask-image:radial-gradient(closest-side,black 65%,#000c 80%,transparent 100%)}'})
+  await page.addStyleTag({url:'http://localhost/A-R01/v3/design.css'})
+  await page.addStyleTag({url:'http://localhost/A-R01/v3/menus.css'})
+  await page.addStyleTag({url:'http://localhost/A-R02/stage.css'})
+  for (const tone of tones) {
+    await page.evaluate(({order,base,pigments,symbols,tone})=>{
+      document.documentElement.dataset.tone=tone
+      document.body.innerHTML=pigments
+      const events=['battle','banner','bronze','silver','golden','merchant','event','rest','mini','king']
+      const transparent=['arbalest','swift_bow','judge','glass','battle_axe','sword_shield','strength','bleed']
+      const tint=tone==='night'?'grayscale(1) sepia(.65) hue-rotate(164deg) saturate(1.8) brightness(1.4)':'grayscale(1) brightness(1.25)'
+      const markup=order.map((key,i)=>{
+        const id=symbols.alias[key]||key
+        let svg
+        if (symbols.paths[id]) {
+          svg=Marks('sword',186).replace(/(<svg[^>]+>).*<\/svg>/,'$1'+symbols.paths[id]+'</svg>')
+        } else if (symbols.painted.includes(key)) {
+          if (!base[id]) throw Error('Missing artwork: '+id)
+          const filter=events.includes(key)?'saturate(1.3) brightness(1.35)':tint
+          svg='<div style="filter:'+filter+'" class="piece '+(transparent.includes(key)?'':'soft')+'">'+base[id]+'</div>'
+        } else {
+          svg=Marks(id,186)
+          if (svg.includes('undefined')) throw Error('No symbol for '+key)
+        }
+        return '<div style="position:absolute;width:186px;height:186px;left:'+(i%8*192+3)+'px;top:'+
+          (Math.floor(i/8)*192+3)+'px">'+svg+'</div>'
+      })
+      document.body.insertAdjacentHTML('beforeend',markup.join(''))
+    },{order,base:art.icons,pigments,symbols,tone})
+    await layer(page,tone+'/atlas')
+  }
+  await page.setViewportSize({width:256,height:128})
+  await page.evaluate(()=>{
+    document.body.innerHTML='<div style="position:absolute;inset:0;background:radial-gradient(closest-side,white 0%,#fffffff2 46%,#ffffff66 73%,transparent 100%)"></div>'
+  })
+  await layer(page,'shade')
   await page.close()
 }
 ;(async()=>{

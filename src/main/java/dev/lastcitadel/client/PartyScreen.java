@@ -1,8 +1,7 @@
 package dev.lastcitadel.client;
 
-import net.minecraft.resources.ResourceLocation;
 import static dev.lastcitadel.api.Contract.*;
-import static dev.lastcitadel.client.V3.*;
+import static dev.lastcitadel.client.CitadelUi.*;
 
 /** Entry, roster, invitation directory and launch portal use one server party snapshot. */
 final class PartyScreen extends CitadelScreen {
@@ -10,7 +9,7 @@ final class PartyScreen extends CitadelScreen {
     private static final int PAGE = 5;
 
     PartyScreen(View view) { super(view); }
-    @Override protected ResourceLocation background() { return KEEP; }
+    @Override protected Scene background() { return Scene.KEEP; }
 
     @Override protected void build() {
         if (panel() == Panel.NONE) {
@@ -95,13 +94,13 @@ final class PartyScreen extends CitadelScreen {
         return true;
     }
 
-    @Override protected void status(V3 ui, String message, int color) {
+    @Override protected void status(CitadelUi ui, String message, int color) {
         if (panel() != Panel.PARTY && panel() != Panel.PORTAL) {
             super.status(ui, message, color);
             return;
         }
         // The right side of the footer contains two real exit buttons.
-        ui.g.fill(136, 764, 883, 805, 0xff05090b);
+        ui.g.fill(136, 764, 883, 805, ui.theme.base);
         ui.label(message, 144, 780, 19, 728, color);
     }
 
@@ -122,23 +121,23 @@ final class PartyScreen extends CitadelScreen {
         else super.onClose();
     }
 
-    @Override protected void content(V3 ui) {
+    @Override protected void content(CitadelUi ui) {
         if (panel() == Panel.NONE) {
             ui.eyebrow("Проклятое королевство", 104, 237, 680);
-            ui.title("Последняя цитадель", 99, 314, 75, 720, IVORY);
-            ui.rule(87, 382, 595);
-            ui.label("От 1 до 4 игроков", 105, 432, 25, 490, PALE);
-            ui.label("Ваши вещи вернутся при выходе.", 105, 478, 21, 570, MUTED);
+            ui.title("Последняя цитадель", 99, 314, 75, 720, ui.theme.paper);
+
+            ui.label("От 1 до 4 игроков", 105, 432, 25, 490, ui.theme.highlight);
+            ui.label("Ваши вещи вернутся при выходе.", 105, 478, 21, 570, ui.theme.label);
             footer(ui, "Перейти", "Назад", "");
             return;
         }
         var party = view.party();
         if (panel() == Panel.DIRECTORY) {
-            ui.header(Art.BANNER, "Последняя цитадель", "Игроки в цитадели");
+            ui.header(Art.GROUP, "Последняя цитадель", "Игроки в цитадели");
             int total = party.contacts().size();
             ui.eyebrow("Игроки  ·  " + total, 84, 199, 390);
-            ui.right((page + 1) + " / " + Math.max(1, (total + PAGE - 1) / PAGE), 685, 199, 18, 200, IVORY);
-            if (total == 0) ui.title("Нет свободных игроков и приглашений", 84, 380, 34, 647, MUTED);
+            ui.right((page + 1) + " / " + Math.max(1, (total + PAGE - 1) / PAGE), 685, 199, 18, 200, ui.theme.paper);
+            if (total == 0) ui.title("Нет свободных игроков и приглашений", 84, 380, 34, 647, ui.theme.label);
             var incoming = party.contacts().stream().filter(Contact::invitedMe).count();
             footer(ui, "Перейти", "К группе", incoming > 0 ? "Входящие приглашения  ·  " + incoming
                     : !leader() ? "Приглашать может лидер" : party.players().size() == 4 ? "Отряд в полном составе"
@@ -147,57 +146,52 @@ final class PartyScreen extends CitadelScreen {
             return;
         }
 
-        ui.header(Art.BANNER, "Последняя цитадель", "Сбор группы");
+        ui.header(Art.GROUP, "Последняя цитадель", "Сбор группы");
         int count = party.players().size();
         long ready = party.players().stream().filter(m -> m.ready() && m.connected()).count();
         ui.eyebrow("Состав  ·  " + count + " / 4", 84, 194, 320);
-        ui.right("ГОТОВЫ  ·  " + ready + " / " + count, 680, 194, 18, 290, IVORY);
+        ui.right("ГОТОВЫ  ·  " + ready + " / " + count, 680, 194, 18, 290, ui.theme.paper);
         for (int i = 0; i < 4; i++) {
             int y = 221 + i * 95;
-            ui.rule(61, y, 663);
+
             if (i >= count) {
-                ui.diamond(128, y + 48, 9, LINE);
-                ui.label("Свободное место", 187, y + 48, 19, 278, DIM);
+                ui.art(Art.STAR, 128, y + 48, 17, .46f);
+                ui.label("Свободное место", 187, y + 48, 19, 278, ui.theme.subtle);
                 continue;
             }
             var m = party.players().get(i);
             boolean captain = m.id().equals(party.leaderId());
             boolean mine = m.id().equals(self().id());
-            if (mine) ui.wash(58, y + 2, 650, 91);
-            ui.art(Art.GLOW, 128, y + 48, 107);
-            if (m.classId().equals(EMPTY)) ui.art(Art.ROSE, 128, y + 48, 65);
-            else ui.portrait(m.classId(), 87, y + 13, 83, 92);
-            ui.art(Art.BRASS, 128, y + 48, 101);
-            ui.title(m.name(), 186, y + 34, 34, 254, IVORY);
+            ui.art(m.classId().equals(EMPTY) ? Art.ROSE : crest(m.classId()), 128, y + 48, 64);
+            ui.title(m.name(), 186, y + 34, 34, 254, ui.theme.paper);
             int afterName = 202 + Math.min(254, ui.titleWidth(m.name(), 34));
             if (captain) ui.art(Art.CROWN, afterName + 12, y + 36, 31);
-            if (mine) ui.label("Вы", afterName + (captain ? 38 : 0), y + 35, 18, 42, GOLD);
-            ui.art(crest(m.classId()), 196, y + 69, 26);
-            ui.label(Words.name(m.classId()), 219, y + 69, 18, 270, MUTED);
+            if (mine) ui.label("Вы", afterName + (captain ? 38 : 0), y + 35, 18, 42, ui.theme.key);
+            ui.label(Words.name(m.classId()), 187, y + 69, 18, 270, ui.theme.label);
             String state = !m.connected() ? "Нет связи" : m.ready() ? "Готов" : "Не готов";
             ui.art(!m.connected() ? Art.WARNING : m.ready() ? Art.TICK : Art.SAND,
                     663 - ui.labelWidth(state, 19), y + 48, 24);
-            ui.right(state, 680, y + 48, 19, 132, !m.connected() ? RED : m.ready() ? GREEN : GOLD);
+            ui.right(state, 680, y + 48, 19, 132, !m.connected() ? UiTheme.DANGER : m.ready() ? UiTheme.SUCCESS : ui.theme.key);
         }
-        ui.rule(62, 601, 670);
-        ui.right("МИР ЗАБЕГА", 1517, 471, 18, 330, GOLD);
+
+        ui.shade(1253, 566, 495, 149, .58f);
+        ui.right("МИР ЗАБЕГА", 1517, 471, 18, 330, ui.theme.key);
         if (!leader() || view.options().size() <= 1)
-            ui.heading(Words.name(party.worldId()), 1254, 519, 53, 555, IVORY);
-        ui.rule(874, 560, 679);
-        ui.label("Сложность", 937, 593, 22, 305, IVORY);
-        ui.wash(1250, 568, 281, 49);
-        ui.center(Words.difficulty(party.difficulty()), 1391, 593, 21, 145, PALE);
+            ui.rightTitle(Words.name(party.worldId()), 1517, 519, 53, 625, ui.theme.paper);
+
+        ui.label("Сложность", 937, 593, 22, 305, ui.theme.paper);
+        ui.center(Words.difficulty(party.difficulty()), 1391, 593, 21, 145, ui.theme.highlight);
         String captain = party.players().stream().filter(m -> m.id().equals(party.leaderId()))
                 .map(Member::name).findFirst().orElse("лидер");
         ui.right(leader() ? "Смена сложности сбросит готовность всех игроков." : "Сложность выбирает лидер  ·  " + captain,
-                1516, 641, 18, 630, MUTED);
-        if (!view.message().isBlank()) ui.right("Цель  ·  " + view.message(), 1516, 677, 18, 625, GOLD);
-        ui.rule(0, 697, 1600);
-        ui.art(ready == count ? Art.BANNER : Art.GLASS, 103, 758, 49);
-        ui.title(ready == count ? "Все готовы" : "Ждём готовности", 143, 746, 34, 640, IVORY);
-        ui.label(launchHint(), 144, 780, 19, 728, MUTED);
-        ui.rule(0, 822, 1600);
+                1516, 641, 18, 630, ui.theme.label);
+        if (!view.message().isBlank()) ui.right("Цель  ·  " + view.message(), 1516, 677, 18, 625, ui.theme.key);
+
+        ui.art(ready == count ? Art.TICK : Art.GLASS, 103, 758, 49);
+        ui.title(ready == count ? "Все готовы" : "Ждём готовности", 143, 746, 34, 640, ui.theme.paper);
+        ui.label(launchHint(), 144, 780, 19, 728, ui.theme.label);
+
         ui.key("Tab", 80, 861, 46);
-        ui.label("Перейти", 139, 861, 18, 216, IVORY);
+        ui.label("Перейти", 139, 861, 18, 216, ui.theme.paper);
     }
 }

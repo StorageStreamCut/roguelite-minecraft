@@ -5,17 +5,16 @@ import dev.lastcitadel.gameplay.Hero;
 import dev.lastcitadel.client.ClientNetwork;
 import dev.lastcitadel.client.MenuArt;
 import dev.lastcitadel.client.UiViewport;
-import dev.lastcitadel.client.V3;
-import net.minecraft.client.renderer.RenderType;
+import dev.lastcitadel.client.CitadelUi;
+import dev.lastcitadel.client.UiTheme;
 import net.minecraft.core.registries.BuiltInRegistries;
-import static dev.lastcitadel.client.V3.*;
+import static dev.lastcitadel.client.CitadelUi.*;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.toasts.Toast;
 import net.minecraft.client.gui.components.toasts.TutorialToast;
@@ -31,7 +30,6 @@ import static net.neoforged.neoforge.client.gui.VanillaGuiLayers.*;
 
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class CombatHud {
-    private static final int TEXT = IVORY, MINT = GREEN;
     private static final ResourceLocation ARENA=id("arena");
     private static final Set<ResourceLocation> HIDDEN = Set.of(HOTBAR, EXPERIENCE_BAR, EXPERIENCE_LEVEL,
             PLAYER_HEALTH, ARMOR_LEVEL, FOOD_LEVEL, VEHICLE_HEALTH, AIR_LEVEL, SELECTED_ITEM_NAME,
@@ -204,68 +202,46 @@ public final class CombatHud {
         var member = self(view);
         if (member == null || mc.screen != null || mc.options.hideGui) return;
         paint(event.getGuiGraphics(),view,member);
-        if (member.life() == Life.ALIVE && mc.options.getCameraType().isFirstPerson())
-            reticle(event.getGuiGraphics(),mc,member);
-    }
-
-    private static void reticle(GuiGraphics g, Minecraft mc, Member me) {
-        int x=g.guiWidth()/2, y=g.guiHeight()/2;
-        boolean enemy = mc.crosshairPickEntity instanceof dev.lastcitadel.gameplay.Revenant;
-        boolean station = mc.crosshairPickEntity instanceof net.minecraft.world.entity.Interaction;
-        int color=enemy ? RED : station ? GOLD : TEXT;
-        int gap=enemy ? 3 : 4;
-        for (int sign : new int[]{-1,1}) {
-            int dx=x+sign*gap, dy=y+sign*gap;
-            g.fill(dx-2,y-1,dx+3,y+2,0xa5111022);
-            g.fill(x-1,dy-2,x+2,dy+3,0xa5111022);
-            g.fill(dx-1,y,dx+2,y+1,color);
-            g.fill(x,dy-1,x+1,dy+2,color);
-        }
-        g.fill(x,y,x+1,y+1,color);
-        if (station) {
-            String key=fit(mc.font,mc.options.keyUse.getTranslatedKeyMessage().getString(),74);
-            int half=mc.font.width(key)/2+5;
-            g.fill(x-half,y+10,x+half,y+23,INK);
-            g.drawCenteredString(mc.font,key,x,y+12,GOLD);
-        } else if (mc.player.isUsingItem() && mc.player.getUseItem().getItem()
-                instanceof dev.lastcitadel.gameplay.VolleyItem weapon) {
-            int interval=weapon.shotInterval();
-            int age=mc.player.getTicksUsingItem();
-            boolean single=me.combat().weaponId().equals(id("arbalest"));
-            float progress=single ? Math.min(1f,(float)age/interval) : (float)(age%interval)/interval;
-            g.fill(x-9,y+9,x+9,y+12,INK);
-            g.fill(x-8,y+10,x-8+Math.round(16*progress),y+11,single && progress==1 ? GOLD : MINT);
-        } else if (Hero.find(me.classId())==Hero.WARRIOR || me.combat().weaponId().equals(id("dagger"))) {
-            float strength=mc.player.getAttackStrengthScale(.5f);
-            if (strength < 1) {
-                g.fill(x-9,y+9,x+9,y+12,INK);
-                g.fill(x-8,y+10,x-8+Math.round(16*strength),y+11,GOLD);
+        if (member.life() == Life.ALIVE && mc.options.getCameraType().isFirstPerson()) {
+            var g = event.getGuiGraphics();
+            try (var ui = new CitadelUi(g, UiViewport.fit(g.guiWidth(), g.guiHeight()))) {
+                reticle(ui, mc, member);
             }
         }
     }
 
-    private static String fit(Font font, String text, int width) {
-        return font.width(text)<=width ? text : font.plainSubstrByWidth(text,Math.max(0,width-font.width("…")))+"…";
+    private static void reticle(CitadelUi ui, Minecraft mc, Member me) {
+        boolean enemy = mc.crosshairPickEntity instanceof dev.lastcitadel.gameplay.Revenant;
+        boolean station = mc.crosshairPickEntity instanceof net.minecraft.world.entity.Interaction;
+        int color = enemy ? UiTheme.DANGER : station ? ui.theme.key : ui.theme.paper;
+        int radius = enemy || station ? 3 : 2;
+        ui.g.fill(800 - radius, 450 - radius, 800 + radius, 450 + radius, color);
+        if (station) {
+            String key = mc.options.keyUse.getTranslatedKeyMessage().getString();
+            ui.shade(800, 480, Math.min(163, ui.labelWidth(key, 17) + 35), 25, .6f);
+            ui.center(key, 800, 480, 17, 162, ui.theme.key);
+        } else if (mc.player.isUsingItem() && mc.player.getUseItem().getItem()
+                instanceof dev.lastcitadel.gameplay.VolleyItem weapon) {
+            int interval = weapon.shotInterval();
+            int age = mc.player.getTicksUsingItem();
+            boolean single = me.combat().weaponId().equals(id("arbalest"));
+            float progress = single ? Math.min(1f, (float)age / interval) : (float)(age % interval) / interval;
+            charge(ui, progress, single && progress == 1 ? ui.theme.key : UiTheme.SUCCESS);
+        } else if (Hero.find(me.classId()) == Hero.WARRIOR || me.combat().weaponId().equals(id("dagger"))) {
+            float strength = mc.player.getAttackStrengthScale(.5f);
+            if (strength < 1) charge(ui, strength, ui.theme.key);
+        }
+    }
+
+    private static void charge(CitadelUi ui, float progress, int color) {
+        ui.g.fill(777, 469, 823, 472, 0x77233244);
+        ui.g.fill(777, 469, 777 + Math.round(46 * progress), 472, color);
     }
 
     private static String effect(ResourceLocation id) {
         if (id.getPath().startsWith("hunter_"))
             return Component.translatable("effect.lastcitadel.hunter", id.getPath().substring(7)).getString();
         return Component.translatableWithFallback("effect."+id.getNamespace()+"."+id.getPath(),id.getPath()).getString();
-    }
-
-    private static ResourceLocation effectIcon(ResourceLocation effect) {
-        if (!MOD_ID.equals(effect.getNamespace())) return null;
-        String name = switch (effect.getPath()) {
-            case "bastion" -> "warrior_2";
-            case "dodge" -> "ranger_2";
-            case "weakness", "curse", "sacrifice", "mirror_first", "mirror_second", "tempered",
-                    "overload_1", "overload_2", "marked", "hardened", "vitality", "stride", "might",
-                    "focus", "bleed", "momentum", "chill", "ram_wave", "ricochet", "wildfire",
-                    "consecration", "royal_guard", "execution" -> effect.getPath();
-            default -> effect.getPath().startsWith("hunter_") ? "hunter" : null;
-        };
-        return name == null ? null : id("textures/gui/"+name+".png");
     }
 
     public static void paint(GuiGraphics g, View view, Member member) {
@@ -275,66 +251,69 @@ public final class CombatHud {
     public static void paint(GuiGraphics g, View view, Member member, boolean expanded) {
         var hero = Hero.find(member.classId());
         if (hero == null) return;
-        try (var ui = new V3(g, UiViewport.fit(g.guiWidth(), g.guiHeight()))) {
-            ui.background(VEIL);
+        try (var ui = new CitadelUi(g, UiViewport.fit(g.guiWidth(), g.guiHeight()))) {
             roster(ui, view, member, hero);
             mission(ui, view, member);
             if (member.life() != Life.ALIVE) {
+                ui.shade(800, 811, 477, 103, .65f);
                 ui.heading(member.life() == Life.REVIVING ? "Возрождение" : "Вы погибли · Наблюдение",
-                        800, 789, 41, 840, PALE);
+                        800, 789, 41, 840, ui.theme.highlight);
                 if (member.life() != Life.REVIVING)
-                    ui.center("Возврат через носителя души или торговца", 800, 845, 22, 810, IVORY);
+                    ui.center("Возврат через носителя души или торговца", 800, 845, 22, 810, ui.theme.paper);
                 return;
             }
-            if (returned(view, member))
-                ui.center("Вы вернулись в бой", 800, 690, 23, 581, GREEN);
-            else ClientNetwork.rewardNotice(ui);
+            if (returned(view, member)) {
+                ui.shade(800, 690, 236, 43, .58f);
+                ui.center("Вы вернулись в бой", 800, 690, 23, 581, UiTheme.SUCCESS);
+            } else ClientNetwork.rewardNotice(ui);
             equipment(ui, member);
-            ability(ui, hero, 0, member.combat().firstCooldown(), 746);
-            ability(ui, hero, 1, member.combat().secondCooldown(), 854);
+            ability(ui, hero, 0, member.combat().firstCooldown(), 744);
+            ability(ui, hero, 1, member.combat().secondCooldown(), 856);
             effects(ui, member.combat(), expanded);
         }
     }
 
-    private static void bar(V3 ui, int x, int y, int width, int height, float health) {
-        int end = Math.round((width - 4) * Math.clamp(health, 0f, 1f));
-        ui.g.fill(x - 1, y - 1, x + width + 1, y + height + 1, 0xff241811);
-        ui.border(x, y, width, height, 0xff977e52);
-        ui.g.fill(x + 2, y + 2, x + width - 2, y + height - 2, 0xff272021);
-        if (end > 0) ui.g.fillGradient(x + 2, y + 2, x + 2 + end, y + height - 2, 0xffe66548, 0xff830f0c);
-        ui.diamond(x + width, y + height / 2, height / 2 + 1, GOLD);
-        ui.diamond(x + width, y + height / 2, height / 2 - 2, 0xff543e26);
+    private static void bar(CitadelUi ui, int x, int y, int width, int height, float health, boolean ally) {
+        int length = Math.round(width * Math.clamp(health, 0f, 1f));
+        ui.g.fill(x, y, x + width, y + height, 0x72667489);
+        if (length == 0) return;
+        var t = ui.theme;
+        if (ally) ui.g.fillGradient(x, y, x + length, y + height, t.allyLight, t.ally);
+        else {
+            ui.g.fillGradient(x, y, x + length, y + height / 2, t.healthLight, t.health);
+            ui.g.fillGradient(x, y + height / 2, x + length, y + height, t.health, t.healthDark);
+        }
     }
 
     private static String hp(CombatSnapshot c) {
         return (int)Math.ceil(c.hp()) + " / " + (int)Math.ceil(c.maxHp());
     }
 
-    private static void roster(V3 ui, View view, Member me, Hero hero) {
-        var c = me.combat();
-        ui.art(crest(me.classId()), 68, 64, 77);
-        ui.title(me.name(), 113, 44, 32, 164, IVORY);
-        ui.right(hp(c), 352, 48, 18, 83, PALE);
-        bar(ui, 113, 63, 238, 13, c.maxHp() == 0 ? 0 : c.hp() / c.maxHp());
-        var passive = switch (hero) {
-            case WARRIOR -> Art.HARD;
-            case RANGER -> Art.HUNT;
-            case MAGE -> Art.CHARGE;
-            case PRIEST -> Art.GRACE;
-        };
-        ui.art(passive, 124, 92, 24);
-        String passiveText = hero.passive;
-        for (var e : c.effects()) {
-            String id = e.getPath();
-            if (id.startsWith("hunter_") || id.startsWith("overload_") || id.equals("hardened")) passiveText = effect(e);
-        }
-        ui.label(passiveText, 142, 92, 16, 133, PALE);
-        for (int i = 0; i < Math.min(c.effects().size(), 3); i++) {
-            if (i == 2 && c.effects().size() > 3) ui.label("+" + (c.effects().size() - 2), 340, 92, 16, 42, GOLD);
-            else statusIcon(ui, c.effects().get(i), 292 + i * 27, 92, 24);
-        }
+    private static boolean passive(ResourceLocation effect) {
+        String id = effect.getPath();
+        return id.startsWith("hunter_") || id.startsWith("overload_") || id.equals("hardened");
+    }
 
-        int y = 132;
+    private static void roster(CitadelUi ui, View view, Member me, Hero hero) {
+        var c = me.combat();
+        // Keep the unoccupied space below a solo player completely clear.
+        ui.shade(205, 65, 318, 106, .63f);
+        ui.art(crest(me.classId()), 71, 66, 68);
+        ui.title(me.name(), 123, 51, 32, 169, ui.theme.paper);
+        ui.right(hp(c), 386, 53, 18, 88, ui.theme.paper);
+        bar(ui, 123, 75, 263, 9, c.maxHp() == 0 ? 0 : c.hp() / c.maxHp(), false);
+
+        ui.art(MenuArt.skill(hero, 2), 134, 103, 23);
+        String passiveText = hero.passive;
+        int effects = 0;
+        for (var e : c.effects()) {
+            if (passive(e)) passiveText = effect(e);
+            else if (++effects <= 2) statusIcon(ui, e, 320 + (effects - 1) * 27, 103, 23);
+        }
+        ui.label(passiveText, 153, 103, 17, 151, ui.theme.label);
+        if (effects > 2) ui.label("+" + (effects - 2), 363, 103, 16, 36, ui.theme.key);
+
+        int y = 154;
         for (var ally : view.party().players()) {
             if (ally.id().equals(me.id())) continue;
             boolean alive = ally.connected() && ally.life() == Life.ALIVE;
@@ -343,75 +322,75 @@ public final class CombatHud {
                 case REVIVING -> "Возрождение";
                 case ALIVE -> returned(view, ally) ? "Вернулся" : hp(ally.combat());
             };
-            ui.art(crest(ally.classId()), 65, y + 4, 42);
-            ui.title(ally.name(), 96, y - 4, 24, 117, IVORY);
-            ui.right(state, 300, y - 2, 16, 85, alive ? returned(view, ally) ? GREEN : PALE : RED);
+            ui.shade(164, y + 7, 235, 63, .58f);
+            ui.art(crest(ally.classId()), 66, y + 7, 40);
+            int length = Math.min(102, ui.labelWidth(state, 16));
+            ui.title(ally.name(), 98, y - 2, 26, 176 - length, ui.theme.paper);
+            ui.right(state, 282, y, 16, 102, alive ? returned(view, ally) ? UiTheme.SUCCESS : ui.theme.paper : UiTheme.DANGER);
             if (alive && ally.combat().maxHp() > 0)
-                bar(ui, 96, y + 12, 204, 9, ally.combat().hp() / ally.combat().maxHp());
-            else ui.rule(91, y + 13, 209);
-            y += 52;
+                bar(ui, 98, y + 16, 184, 6, ally.combat().hp() / ally.combat().maxHp(), true);
+            y += 56;
         }
     }
 
-    private static void mission(V3 ui, View view, Member me) {
+    private static void mission(CitadelUi ui, View view, Member me) {
         var run = view.run();
         var o = run.objective();
-        ui.right("Этап " + run.stage(), 1446, 48, 19, 212, IVORY);
-        ui.art(Art.COIN, 1491, 46, 34);
-        ui.title(String.valueOf(run.wallet()), 1519, 47, 31, 74, PALE);
-        ui.rule(1296, 72, 274);
+        String money = String.valueOf(run.wallet());
+        int coin = 1530 - Math.min(163, ui.titleWidth(money, 29));
+        ui.shade(1421, 84, 337, 124, .62f);
+        ui.right("Этап " + run.stage(), coin - 42, 54, 18, 147, ui.theme.label);
+        ui.art(Art.COIN, coin, 53, 27);
+        ui.rightTitle(money, 1553, 52, 29, 163, ui.theme.paper);
         var mc = Minecraft.getInstance();
-        String timer = o.ticksLeft() >= 1200 ? V3.clock(Math.ceilDiv(o.ticksLeft(), 20))
+        String timer = o.ticksLeft() >= 1200 ? CitadelUi.clock(Math.ceilDiv(o.ticksLeft(), 20))
                 : o.ticksLeft() > 0 ? seconds(o.ticksLeft()) : "";
         if (run.phase() == Phase.ROUTE_SELECTION) {
-            ui.heading("Выбор маршрута", 1432, 101, 28, 265, PALE);
+            ui.rightTitle("Выбор маршрута", 1553, 99, 29, 349, ui.theme.paper);
             String key = me.life() != Life.ALIVE ? ClientNetwork.menuKey()
                     : mc.options.keyUse.getTranslatedKeyMessage().getString() + " по порталу";
-            ui.right(key, 1553, 137, 19, 334, IVORY);
+            ui.right(key, 1553, 137, 19, 334, ui.theme.paper);
         } else if (run.phase() == Phase.NODE_CLEARED || !view.message().isEmpty()) {
             ui.right(view.message().isBlank() ? "Отряд выбирает награды" : ClientNetwork.menuKey() + "  ·  " + view.message(),
-                    1554, 112, 20, 461, PALE);
+                    1554, 112, 20, 461, ui.theme.highlight);
         } else if (o.bossPhase() > 0) {
             String[] cue = o.title().split(" · ", 2);
             boolean king = o.id().equals(id("king"));
-            ui.heading(cue[0], 800, 40, 35, 598, IVORY);
-            bar(ui, 566, 67, 468, 14, o.bossFraction());
-            ui.diamond(566, 74, 8, GOLD);
+            ui.shade(800, 67, 392, 98, .62f);
+            ui.heading(cue[0], 800, 38, 35, 598, ui.theme.paper);
+            bar(ui, 566, 65, 468, 9, o.bossFraction(), false);
             String status = "Фаза " + o.bossPhase() + (cue.length > 1 ? "   ·   " + cue[1] : "");
-            ui.center(status + (timer.isBlank() ? "" : "    " + timer), 800, 101, 19, 575, PALE);
-            ui.heading(king ? "Одолейте короля" : "Одолейте рыцаря", 1433, 100, 28, 272, IVORY);
+            ui.center(status + (timer.isBlank() ? "" : "    " + timer), 800, 101, 19, 575, ui.theme.highlight);
+            ui.rightTitle(king ? "Одолейте короля" : "Одолейте рыцаря", 1553, 99, 29, 340, ui.theme.paper);
         } else if (!o.title().isBlank()) {
-            ui.heading(o.title(), 1372, 102, 29, 370, IVORY);
+            ui.rightTitle(o.title(), 1553, 97, 29, 390, ui.theme.paper);
             String counts = o.goal() > 0 ? o.progress() + " / " + o.goal() : "";
-            ui.right(counts + (counts.isBlank() || timer.isBlank() ? "" : "     ·     ") + timer, 1552, 138, 19, 345, PALE);
+            ui.right(counts + (counts.isBlank() || timer.isBlank() ? "" : "     ·     ") + timer, 1553, 133, 18, 345, ui.theme.label);
             if (o.id().equals(id("siege")) && o.goal() > 0)
-                bar(ui, 1302, 160, 247, 10, o.progress() / (float)o.goal());
+                bar(ui, 1306, 156, 247, 6, o.progress() / (float)o.goal(), true);
         }
     }
 
-    private static void equipment(V3 ui, Member me) {
+    private static void equipment(CitadelUi ui, Member me) {
         var actor = Minecraft.getInstance().player;
         boolean known = actor != null && actor.getUUID().equals(me.id());
         var active = me.combat().weaponId();
         if (active.equals(EMPTY)) return;
         String name = Component.translatableWithFallback("item.lastcitadel." + active.getPath(), active.getPath()).getString();
-        ui.heading(name, 141, 736, 26, 265, IVORY);
+        ui.shade(142, 801, 223, 141, .61f);
+        ui.title(name, 52, 739, 27, 269, ui.theme.paper);
         for (int slot = 0; slot < 2; slot++) {
-            int x = 86 + slot * 90;
+            int x = 91 + slot * 90;
             var weapon = known ? BuiltInRegistries.ITEM.getKey(actor.getInventory().getItem(slot).getItem())
                     : slot == 0 ? active : EMPTY;
+            if (EMPTY.equals(weapon) || !MOD_ID.equals(weapon.getNamespace())) continue;
             boolean selected = active.equals(weapon) && (!known || actor.getInventory().selected == slot);
-            int size = selected ? 78 : 57;
-            if (selected) {
-                ui.art(Art.GLOW, x, 808, 132);
-                ui.rule(x - 53, 848, 106);
-            }
+            int size = selected ? 73 : 55;
             var art = MenuArt.icon(weapon);
-            if (art != null) ui.art(art, x, 803, size);
-            else if (MOD_ID.equals(weapon.getNamespace()) && !weapon.equals(EMPTY)) {
-                ui.image(id("textures/item/" + weapon.getPath() + ".png"), x - size / 2, 803 - size / 2, size, size);
-            } else ui.diamond(x, 806, 6, LINE);
-            ui.center(abilityKey(slot + 2), x, 869, 18, 77, selected ? PALE : DIM);
+            if (art != null) ui.art(art, x, 801, size, selected ? 1f : .57f);
+            else ui.image(id("textures/item/" + weapon.getPath() + ".png"),
+                    x - size / 2, 801 - size / 2, size, size);
+            ui.center(abilityKey(slot + 2), x, 856, 18, 79, selected ? ui.theme.key : ui.theme.subtle);
         }
     }
 
@@ -420,67 +399,37 @@ public final class CombatHud {
         return tenths / 10 + (tenths % 10 == 0 ? "" : "," + tenths % 10) + " с";
     }
 
-    private static void ability(V3 ui, Hero hero, int slot, int ticks, int x) {
-        var skill = switch (hero) {
-            case WARRIOR -> slot == 0 ? Art.RAM : Art.BASTION;
-            case RANGER -> slot == 0 ? Art.ARROWS : Art.DASH;
-            case MAGE -> slot == 0 ? Art.METEOR : Art.ICE;
-            case PRIEST -> slot == 0 ? Art.SMITE : Art.SANCTIFY;
-        };
-        if (ticks == 0) ui.art(Art.GLOW, x, 802, 132);
-        ui.medal(skill, ticks == 0 ? Art.BRASS : Art.PATINA, x, 802, 76);
-        if (ticks > 0) {
-            float remaining = Math.min(1f, (float)ticks / hero.baseCooldown(slot));
-            arc(ui, x, 802, 0, 37, remaining, 0xbd03090f);
-            arc(ui, x, 802, 37, 41, 1f - remaining, 0xffcee2e8);
-            ui.center(seconds(ticks), x, 802, 22, 66, IVORY);
-        }
-        ui.center(abilityKey(slot), x, 865, 19, 97, PALE);
+    private static void ability(CitadelUi ui, Hero hero, int slot, int ticks, int x) {
+        // Use the server's ticks directly, including any class-specific cooldown reduction.
+        ui.shade(x, 819, 99, 114, .57f);
+        ui.art(MenuArt.skill(hero, slot), x, 801, 74, ticks > 0 ? .27f : 1f);
+        if (ticks > 0) ui.center(seconds(ticks), x, 801, 24, 92, ui.theme.highlight);
+        ui.center(abilityKey(slot), x, 856, 18, 103, ui.theme.key);
     }
 
-    // One batch per sector. Remaining ticks are from the server, no local ability timer.
-    private static void arc(V3 ui, int x, int y, int inner, int outer, float fraction, int color) {
-        if (fraction <= 0) return;
-        int n = (int)Math.ceil(64 * fraction);
-        var matrix = ui.g.pose().last().pose();
-        var b = ui.g.bufferSource().getBuffer(RenderType.gui());
-        float dx = 0, dy = -1;
-        for (int i = 1; i <= n; i++) {
-            double theta = 2 * Math.PI * fraction * i / n;
-            float nextX = (float)Math.sin(theta), nextY = -(float)Math.cos(theta);
-            b.addVertex(matrix, x + dx * inner, y + dy * inner, 0).setColor(color);
-            b.addVertex(matrix, x + nextX * inner, y + nextY * inner, 0).setColor(color);
-            b.addVertex(matrix, x + nextX * outer, y + nextY * outer, 0).setColor(color);
-            b.addVertex(matrix, x + dx * outer, y + dy * outer, 0).setColor(color);
-            dx = nextX;
-            dy = nextY;
-        }
-        ui.g.flush();
-    }
-
-    private static void statusIcon(V3 ui, ResourceLocation effect, int x, int y, int size) {
+    private static void statusIcon(CitadelUi ui, ResourceLocation effect, int x, int y, int size) {
         var symbol = MenuArt.icon(effect);
-        if (symbol != null) ui.art(symbol, x, y, size);
-        else if (effectIcon(effect) != null)
-            ui.image(effectIcon(effect), x - size / 2, y - size / 2, size, size);
-        else ui.diamond(x, y, 6, GOLD);
+        ui.art(symbol == null ? Art.STAR : symbol, x, y, size);
     }
 
-    private static void effects(V3 ui, CombatSnapshot c, boolean expanded) {
+    private static void effects(CitadelUi ui, CombatSnapshot c, boolean expanded) {
         var list = c.effects();
         String key = DETAILS.getTranslatedKeyMessage().getString();
-        ui.right(key + "     Эффекты", 1555, 858, 18, 266, IVORY);
+        ui.shade(1494, 852, 170, 53, .58f);
+        ui.right(key, 1539 - ui.labelWidth("Эффекты", 18), 853, 18, 134, ui.theme.key);
+        ui.right("Эффекты", 1555, 853, 18, 157, ui.theme.label);
         if (!expanded) return;
         int rows = Math.min(16, Math.max(1, list.size()));
         int top = 807 - rows * 34;
-        ui.g.fill(list.size() > 16 ? 912 : 1221, top - 8, 1566, 818, 0xe50a0e10);
-        if (list.isEmpty()) ui.right("Нет активных эффектов", 1540, top + 16, 19, 310, MUTED);
+        // The extra contrast only appears while the details binding is held.
+        ui.g.fill(list.size() > 16 ? 912 : 1221, top - 8, 1566, 818, ui.theme.base & 0xceffffff);
+        if (list.isEmpty()) ui.right("Нет активных эффектов", 1540, top + 16, 19, 310, ui.theme.label);
         for (int i = 0; i < list.size(); i++) {
             var id = list.get(i);
             int x = 1260 - i / rows * 313, y = top + (i % rows) * 34 + 16;
             int color = switch (id.getPath()) {
-                case "weakness", "curse", "sacrifice" -> RED;
-                default -> GREEN;
+                case "weakness", "curse", "sacrifice" -> UiTheme.DANGER;
+                default -> UiTheme.SUCCESS;
             };
             statusIcon(ui, id, x, y, 28);
             ui.label(effect(id), x + 26, y, 18, 261, color);

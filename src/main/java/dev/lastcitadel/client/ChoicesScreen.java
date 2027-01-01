@@ -1,10 +1,9 @@
 package dev.lastcitadel.client;
 
 import java.util.List;
-import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.glfw.GLFW;
 import static dev.lastcitadel.api.Contract.*;
-import static dev.lastcitadel.client.V3.*;
+import static dev.lastcitadel.client.CitadelUi.*;
 
 /** The merchant, events and lobby catalogues share a browsable list and a separate inspection area. */
 final class ChoicesScreen extends CitadelScreen {
@@ -24,7 +23,7 @@ final class ChoicesScreen extends CitadelScreen {
     private boolean merchant() { return panel() == Panel.SHOP; }
     private boolean wallet() { return merchant() || panel() == Panel.EVENT; }
     private boolean readOnly() { return panel() == Panel.RELICS || panel() == Panel.ARMORY; }
-    @Override protected ResourceLocation background() { return merchant() ? SHOP : SKY; }
+    @Override protected Scene background() { return merchant() ? Scene.SHOP : Scene.SKY; }
 
     @Override protected void acknowledged(View reply) {
         if (!purchase.isEmpty() && reply.result() == Result.OK) {
@@ -234,10 +233,10 @@ final class ChoicesScreen extends CitadelScreen {
         send(verb, o.target(), o.id(), 0);
     }
 
-    @Override protected void content(V3 ui) {
+    @Override protected void content(CitadelUi ui) {
         if (quote != null) { confirmation(ui); return; }
         Art mark = switch (panel()) {
-            case SHOP -> Art.MERCHANT;
+            case SHOP -> Art.COIN;
             case EVENT -> Art.EVENT;
             case CHALLENGES -> Art.BANNER;
             case ARMORY -> Art.BATTLE;
@@ -248,7 +247,7 @@ final class ChoicesScreen extends CitadelScreen {
         if (wallet()) ui.wallet(view.run().wallet());
         int x = merchant() ? 77 : 110, w = merchant() ? 450 : 612;
         if (stock.isEmpty()) ui.title(merchant() ? "Предложений больше нет" : "Нет доступных вариантов",
-                x, 322, 30, w, MUTED);
+                x, 322, 30, w, ui.theme.label);
         for (int i = page * PAGE; i < Math.min(stock.size(), (page + 1) * PAGE); i++) {
             Option o = stock.get(i);
             boolean selected = ChoiceKey.of(o).equals(preview);
@@ -258,59 +257,50 @@ final class ChoicesScreen extends CitadelScreen {
                         : readOnly() ? "Только просмотр" : "Варианты";
                 ui.eyebrow(group, x + 5, y - 25, w - 10);
             }
-            if (selected) {
-                ui.wash(x - 20, y, w + 35, rowHeight());
-                ui.focus(x - 5, cy, 11);
-            } else if (ChoiceKey.of(o).equals(pointedKey())) ui.diamond(x - 5, cy, 7, GOLD);
-            ui.rule(x, y, w);
-            picture(ui, o, x + 45, cy, 61);
+            boolean hover = ChoiceKey.of(o).equals(pointedKey());
+            if (selected) ui.focus(x - 5, cy);
+            picture(ui, o, x + 45, cy, selected || hover ? 62 : 54);
             Member member = revive(o) ? target(o) : null;
-            if (member != null) ui.label(Words.name(member.classId()), x + 91, cy + 14, 17, w - 208, MUTED);
+            if (member != null) ui.label(Words.name(member.classId()), x + 91, cy + 14, 17, w - 208, ui.theme.label);
             ui.label(revive(o) ? recipient(o) : o.name(), x + 91, cy - (member == null ? 0 : 11), 21, w - (o.price() > 0 ? 208 : 108),
-                    selected ? PALE : o.enabled() || readOnly() ? IVORY : DIM);
+                    selected || hover ? ui.theme.highlight : o.enabled() || readOnly() ? ui.theme.label : ui.theme.subtle);
             if (o.price() > 0) {
                 ui.art(Art.COIN, x + w - 79, cy, 33);
-                ui.title("" + o.price(), x + w - 55, cy, 30, 55, o.enabled() ? GOLD : MUTED);
+                ui.title("" + o.price(), x + w - 55, cy, 30, 55, o.enabled() ? ui.theme.key : ui.theme.label);
             }
-            ui.rule(x, y + rowHeight(), w);
         }
-        if (pages > 1) ui.center((page + 1) + " / " + pages, x + w / 2, 652, 18, 220, PALE);
+        if (pages > 1) ui.center((page + 1) + " / " + pages, x + w / 2, 652, 18, 220, ui.theme.highlight);
         if (merchant()) {
             ui.center(leader() ? "Порталы откроются для всей группы." : "Покупки завершает лидер.",
-                    300, 766, 18, 472, MUTED);
+                    300, 766, 18, 472, ui.theme.label);
         }
         if (current() != null) details(ui, current());
-        if (ticks < feedbackUntil) ui.center(feedback, 1305, 638, 19, 425, error ? RED : GREEN);
+        if (ticks < feedbackUntil) ui.center(feedback, 1305, 638, 19, 425, error ? UiTheme.DANGER : UiTheme.SUCCESS);
         if (wallet()) stageHint(ui, "Осмотреть");
         else footer(ui, "Осмотреть", "Закрыть", readOnly() ? "Только просмотр" : "");
     }
 
-    private void picture(V3 ui, Option o, int x, int y, int size) {
+    private void picture(CitadelUi ui, Option o, int x, int y, int size) {
         var m = revive(o) ? target(o) : null;
         if (m == null) MenuArt.option(ui, o, x, y, size);
-        else {
-            ui.portrait(m.classId(), x - size / 2, y - size * 4 / 10, size, size * 10 / 9);
-            ui.art(Art.BRASS, x, y, size * 13 / 10);
-        }
+        else ui.art(crest(m.classId()), x, y, size);
     }
 
     // The v1 display field already contains server-calculated ranged stats. Keep other formats verbatim.
     private static final java.util.regex.Pattern RANGED = java.util.regex.Pattern.compile(
             "Урон ([0-9.,]+), дальность ([0-9.,]+ бл\\.), интервал ([0-9.,]+ с)\\. (.+)");
 
-    private void attribute(V3 ui, int y, String name, String value) {
-        ui.rule(1095, y - 16, 426);
-        ui.label(name, 1103, y, 18, 245, MUTED);
-        ui.right(value, 1508, y, 19, 152, IVORY);
+    private void attribute(CitadelUi ui, int y, String name, String value) {
+        ui.label(name, 1103, y, 18, 245, ui.theme.label);
+        ui.right(value, 1508, y, 19, 152, ui.theme.paper);
     }
 
-    private void details(V3 ui, Option o) {
+    private void details(CitadelUi ui, Option o) {
         int cx = merchant() ? 1306 : 1165, w = merchant() ? 411 : 635;
-        ui.art(Art.GLOW, cx, 250, 306);
         picture(ui, o, cx, 246, 187);
         String kind = merchant() ? revive(o) ? "Возрождение" : "Оружие" : title.getString();
-        ui.center(kind.toUpperCase(java.util.Locale.ROOT), cx, 369, 17, w, GOLD);
-        ui.heading(revive(o) ? recipient(o) : o.name(), cx, 411, 41, w, IVORY);
+        ui.center(kind.toUpperCase(java.util.Locale.ROOT), cx, 369, 17, w, ui.theme.key);
+        ui.heading(revive(o) ? recipient(o) : o.name(), cx, 411, 41, w, ui.theme.paper);
         var stats = RANGED.matcher(o.description());
         var lines = ui.wrap(o.description(), 20, w);
         if (merchant() && !revive(o) && stats.matches()) {
@@ -326,33 +316,33 @@ final class ChoicesScreen extends CitadelScreen {
         detailPages = Math.max(1, Math.ceilDiv(lines.size(), limit));
         detailPage = Math.min(detailPage, detailPages - 1);
         int start = detailPage * limit;
-        ui.lines(lines.subList(start, Math.min(start + limit, lines.size())), cx, 459, 20, 26, true, MUTED);
+        ui.lines(lines.subList(start, Math.min(start + limit, lines.size())), cx, 459, 20, 26, true, ui.theme.label);
         if (detailPages > 1)
-            ui.center("PgUp / PgDn   ·   " + (detailPage + 1) + " / " + detailPages, cx, 589, 17, w, GOLD);
+            ui.center("PgUp / PgDn   ·   " + (detailPage + 1) + " / " + detailPages, cx, 589, 17, w, ui.theme.key);
         if (wallet()) {
             int left = view.run().wallet() - o.price();
-            ui.rule(1088, 661, 432);
+
             String text = left < 0 ? "Не хватает монет  ·  " + -left
                     : !o.enabled() ? "Действие сейчас недоступно" : o.price() == 0 ? "Без оплаты" : "Останется у группы  ·  " + left;
-            ui.center(text, 1302, 693, 21, 414, left < 0 || !o.enabled() ? RED : IVORY);
+            ui.center(text, 1302, 693, 21, 414, left < 0 || !o.enabled() ? UiTheme.DANGER : ui.theme.paper);
         }
     }
 
-    private void confirmation(V3 ui) {
+    private void confirmation(CitadelUi ui) {
         var o = quote.offer();
-        ui.g.fill(0, 0, 1600, 900, 0xb304090e);
-        ui.g.fillGradient(340, 143, 1260, 695, 0xf910171b, 0xff080c10);
-        ui.rule(332, 143, 936);
-        ui.rule(332, 695, 936);
+        ui.g.fill(0, 0, 1600, 900, ui.theme.base & 0x9fffffff);
+        ui.shade(800, 446, 746, 488, .92f);
+
+
         picture(ui, o, 800, 237, 140);
         String title = revive(o) ? "Возродить " + recipient(o) + "?" : verbLabel(o) + " «" + o.name() + "»?";
-        ui.heading(title, 800, 357, 49, 812, IVORY);
-        ui.center("Общий кошелёк", 800, 417, 21, 744, GOLD);
+        ui.heading(title, 800, 357, 49, 812, ui.theme.paper);
+        ui.center("Общий кошелёк", 800, 417, 21, 744, ui.theme.key);
         ui.art(Art.COIN, 593, 465, 45);
         ui.heading(quote.wallet() + "   −   " + o.price() + "   =   " + (quote.wallet() - o.price()),
-                822, 466, 44, 384, PALE);
+                822, 466, 44, 384, ui.theme.highlight);
         ui.center(revive(o) ? o.description() : merchant() ? "Оружие получит ваш персонаж." : "Общая трата отряда",
-                800, 519, 21, 740, MUTED);
+                800, 519, 21, 740, ui.theme.label);
         footer(ui, "Перейти", "Отмена", "Подтверждает покупатель");
     }
 }

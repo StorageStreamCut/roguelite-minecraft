@@ -30,7 +30,9 @@ public final class UiReview {
     private Screen frame;
     private int frames, tick, step, resume, shop, before, cost;
     private boolean triedAbility, bought, chose, closed;
-    private int stage, claimedStage;
+    private int stage, claimedStage, previewIndex;
+    private ChoiceKey folded;
+    private static final String[] PREVIEWS = {"warrior", "ranger", "mage", "priest"};
 
     private UiReview(Minecraft mc) {
         this.mc = mc;
@@ -71,7 +73,7 @@ public final class UiReview {
             return;
         }
         switch (step) {
-            case 0 -> { if (mc.screen != null || tick < 172 || !input.canOpenMenu()) return; input.menu(); }
+            case 0 -> { if (mc.screen != null || tick < 200 || !input.canOpenMenu()) return; input.menu(); }
             case 1 -> { if (!input.click("Войти в цитадель")) return; }
             case 2 -> {
                 if (view.panel() != Panel.PARTY) return;
@@ -80,13 +82,19 @@ public final class UiReview {
             }
             case 3 -> {
                 if (view.panel() != Panel.CLASS || !input.click("Воин")) return;
-                key(GLFW.GLFW_KEY_RIGHT);
             }
             case 4 -> {
                 // A pointer leaving the selected class across the other cards must not re-select them.
                 var screen = (ClassScreen)mc.screen;
                 screen.mouseMoved(screen.width * .86, screen.height * .4);
-                shot("class");
+                if (previewIndex < PREVIEWS.length) {
+                    if (!pair("class-" + PREVIEWS[previewIndex])) return;
+                    previewIndex++;
+                    key(GLFW.GLFW_KEY_RIGHT);
+                    if (previewIndex == PREVIEWS.length) key(GLFW.GLFW_KEY_RIGHT);
+                    delay(5);
+                    return;
+                }
                 if (!input.click("Подтвердить")) return;
             }
             case 5 -> {
@@ -97,13 +105,13 @@ public final class UiReview {
             }
             case 6 -> {
                 if (r.phase() != Phase.READY) return;
-                shot("party");
+                if (!pair("party")) return;
                 if (!input.click("В лобби")) return;
             }
             case 7 -> { if (!input.interact("Начать забег")) return; }
             case 8 -> {
                 if (view.panel() != Panel.PORTAL) return;
-                shot("portal");
+                if (!pair("portal")) return;
                 if (!input.click("Начать")) return;
             }
             case 9 -> {
@@ -140,7 +148,7 @@ public final class UiReview {
                 delay(6);
                 return;
             }
-            shot("path-" + stage);
+            if (!pair("path-" + stage)) return;
             key(GLFW.GLFW_KEY_ENTER);
             delay(10);
         } else if (v.panel() == Panel.REWARD) {
@@ -150,11 +158,18 @@ public final class UiReview {
                 delay(8);
                 return;
             }
-            shot("pick-" + stage);
+            var reward = (RewardScreen) mc.screen;
+            if (reward.selected() == null) return;
             if (!closed) {
+                if (!pair("pick-" + stage)) return;
+                folded = ChoiceKey.of(reward.selected());
                 closed = true;
                 key(GLFW.GLFW_KEY_ESCAPE);
             } else {
+                if (folded != null && !folded.equals(ChoiceKey.of(reward.selected())))
+                    throw new IllegalStateException("Esc and G changed the preview");
+                LastCitadel.LOG.info("LC_UI reward={} restored={}", reward.selected().id(), folded != null);
+                folded = null;
                 if (!input.click("Принять награду")) throw new IllegalStateException("Reward unavailable");
                 chose = true;
                 claimedStage = run.stage();
@@ -191,7 +206,7 @@ public final class UiReview {
                     var player = mc.player;
                     if (!mc.levelRenderer.isSectionCompiled(player.blockPosition()) || frames < 5) return;
                     boolean boss = obj.bossPhase() > 0;
-                    shot((boss ? "boss-" : "hud-") + stage);
+                    if ((stage == 1 || boss) && !pair((boss ? "boss-" : "hud-") + stage)) return;
                     String close = "encounter-" + stage;
                     if ((stage == 1 || boss) && !seen.contains(close)) {
                         var foe = mc.level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(72))
@@ -228,10 +243,10 @@ public final class UiReview {
             cost = item.price();
             if (!input.click(item.name())) return;
         } else if (shop == 1) {
-            shot("shop");
+            if (!pair("shop")) return;
             key(GLFW.GLFW_KEY_ENTER);
         } else if (shop == 2) {
-            shot("confirm");
+            if (!pair("confirm")) return;
             key(GLFW.GLFW_KEY_ESCAPE);
         } else if (shop == 3) {
             if (view.run().wallet() != before || !input.click("Купить"))
@@ -247,6 +262,23 @@ public final class UiReview {
         }
         shop++;
         delay(8);
+    }
+
+    /** Capture only completed Minecraft frames. Let clocks and server updates continue between shots. */
+    private boolean pair(String label) {
+        var theme = ThemeSettings.current();
+        String id = label + "-" + theme.id;
+        boolean fresh = !seen.contains(id);
+        shot(id);
+        if (seen.contains(label + "-" + theme.other().id)) return true;
+        if (fresh) {
+            if (mc.screen == null) input.key(GLFW.GLFW_KEY_F8);
+            else if (label.equals("class-warrior")) {
+                if (!input.click("Сменить тему")) throw new IllegalStateException("Missing theme control");
+            } else key(GLFW.GLFW_KEY_F8);
+            delay(4);
+        }
+        return false;
     }
 
     private void key(int code) {
