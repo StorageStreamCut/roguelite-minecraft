@@ -107,3 +107,54 @@ body.zoom{overflow:hidden}
   .move{width:100%}
   .move button{flex:1 1 auto}
 }
+
+/* Paired captures. Keep the archived V3 viewer and its colours intact. */
+body[data-palette]{
+  --paper:#f1f0eb;
+  --gold:#d5dde0;
+  --rule:#8a919658;
+  --tint:#151b22;
+  --base:#080b0f;
+  --muted:#afb5b9;
+  background:radial-gradient(ellipse at 68% 0%,var(--tint),transparent 72%),var(--base);
+}
+body[data-palette=night]{
+  --paper:#eef5fb;
+  --gold:#a6d8ff;
+  --rule:#507fa880;
+  --tint:#092343;
+  --base:#040c1b;
+  --muted:#9db6cc;
+}
+.palettes{display:flex;align-items:center;margin-left:auto;gap:6px}
+.palettes button{padding:9px 14px;color:var(--muted);font-size:14px;white-space:nowrap}
+.palettes button[aria-pressed=true]{color:var(--paper);background:var(--rule);box-shadow:inset 0 -2px var(--gold)}
+.palettes kbd{font:500 12px Golos,Arial,sans-serif;color:var(--gold);margin-right:8px}
+[data-palette] .edition{border-color:var(--rule)}
+[data-palette] :is(.bar,nav a::before,p){color:var(--muted)}
+[data-palette] #stage{outline-color:var(--rule)}
+[data-palette] :is(.move button,dialog,dialog button){border-color:var(--rule)}
+[data-palette] :is(dialog,select){background:var(--base)}
+[data-palette] :is(nav a:hover,button:hover,nav a[aria-current]){background:var(--tint);color:var(--paper)}
+[data-palette] nav a[aria-current]{background:linear-gradient(90deg,var(--rule),transparent);border-image:none}
+[data-palette] nav a[aria-current]::before{color:var(--gold)}
+[data-palette] nav a{color:var(--paper)}
+@media(min-width:981px) and (min-height:641px){
+  [data-palette] nav{
+    height:min(1040px,calc(100dvh - clamp(58px,8vh,84px) - clamp(18px,3.8vh,52px) - 58px));
+    display:grid;
+    grid-auto-rows:minmax(25px,1fr);
+    overflow-y:auto;
+    scrollbar-width:thin;
+  }
+  [data-palette] nav a{min-height:0;padding-block:0;line-height:1.15}
+}
+@media(max-width:980px),(max-height:640px){
+  [data-palette] #info{margin-left:0}
+}
+@media(max-width:700px){
+  [data-palette] header{height:auto;flex-wrap:wrap;gap:6px 12px;padding:12px 0 0}
+  [data-palette] #info{margin-left:auto}
+  .palettes{order:1;width:100%;margin:0}
+  .palettes button{flex:1;padding:9px 5px}
+}
