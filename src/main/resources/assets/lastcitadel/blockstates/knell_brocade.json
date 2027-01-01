@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/brocade0"
+      },
+      {
+        "model": "lastcitadel:block/knell/brocade1"
+      }
+    ]
+  }
+}

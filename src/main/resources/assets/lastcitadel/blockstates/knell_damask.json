@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/damask0"
+      },
+      {
+        "model": "lastcitadel:block/knell/damask1"
+      }
+    ]
+  }
+}

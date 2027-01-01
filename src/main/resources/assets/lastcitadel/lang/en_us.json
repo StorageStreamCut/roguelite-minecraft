@@ -353,5 +353,13 @@
   "block.lastcitadel.knell_waylight": "Opal grate",
   "block.lastcitadel.knell_crack": "Whispering crack",
   "block.lastcitadel.knell_rift": "Violet fault",
-  "block.lastcitadel.knell_dial": "Clock of the last toll"
+  "block.lastcitadel.knell_dial": "Clock of the last toll",
+  "block.lastcitadel.knell_ruby": "Flashed ruby",
+  "block.lastcitadel.knell_azure": "Blue pot metal",
+  "block.lastcitadel.knell_ice": "Crown glass",
+  "block.lastcitadel.knell_kiln": "Firebrick",
+  "block.lastcitadel.knell_verdigris": "Battered copper",
+  "block.lastcitadel.knell_damask": "Damask of the vanished court",
+  "block.lastcitadel.knell_brocade": "Peacock brocade",
+  "block.lastcitadel.knell_iris": "Eclipse rose"
 }

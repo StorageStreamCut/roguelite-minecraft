@@ -24,5 +24,13 @@
   "knell_waylight": "sea_lantern",
   "knell_crack": "cracked_deepslate_bricks",
   "knell_rift": "crying_obsidian",
-  "knell_dial": "chiseled_tuff_bricks"
+  "knell_ruby": "red_stained_glass",
+  "knell_azure": "blue_stained_glass",
+  "knell_ice": "cyan_stained_glass",
+  "knell_kiln": "bricks",
+  "knell_verdigris": "waxed_weathered_cut_copper",
+  "knell_damask": "purple_wool",
+  "knell_brocade": "cyan_wool",
+  "knell_dial": "chiseled_tuff_bricks",
+  "knell_iris": "cyan_stained_glass"
 }

@@ -353,5 +353,13 @@
   "block.lastcitadel.knell_waylight": "Световая решётка",
   "block.lastcitadel.knell_crack": "Шепчущая трещина",
   "block.lastcitadel.knell_rift": "Жила проклятия",
-  "block.lastcitadel.knell_dial": "Часы Глухого звона"
+  "block.lastcitadel.knell_dial": "Часы Глухого звона",
+  "block.lastcitadel.knell_ruby": "Стекло медного рубина",
+  "block.lastcitadel.knell_azure": "Кобальтовый витраж",
+  "block.lastcitadel.knell_ice": "Диск лунного стекла",
+  "block.lastcitadel.knell_kiln": "Огнеупорный кирпич",
+  "block.lastcitadel.knell_verdigris": "Чешуя старой меди",
+  "block.lastcitadel.knell_damask": "Камка исчезнувшего двора",
+  "block.lastcitadel.knell_brocade": "Павлинья парча",
+  "block.lastcitadel.knell_iris": "Роза затмения"
 }

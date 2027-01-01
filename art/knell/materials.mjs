@@ -7,6 +7,7 @@ import {assets, png} from '../copper_star/pixels.mjs'
 import {grain as g, tone, mod} from '../tidewatch/paint.mjs'
 import {mix} from '../tidewatch/finishes/tiles.mjs'
 import {clock} from './clock.mjs'
+import {rose} from './rose.mjs'
 
 const {sin,cos,abs,min,max,round,floor,hypot,PI}=Math
 const n=(x,y,k=0)=>g(x,y,k)*16+g(x>>1,y>>1,k+3)*11+g(x>>2,y>>2,k+9)*9
@@ -235,17 +236,63 @@ function fracture(strong){
 tile('crack','Whispering crack','Шепчущая трещина','cracked_deepslate_bricks',fracture(false),4,7,10)
 tile('rift','Violet fault','Жила проклятия','crying_obsidian',fracture(true),4,13,9)
 
-name('dial','Clock of the last toll','Часы Глухого звона','chiseled_tuff_bricks')
-const variants={},rows=['# Centre square at the origin. Face points north, so screen-right is west.']
-for(let j=0;j<7;j++)for(let i=0;i<7;i++){
-  const id=i+7*j,key='dial_'+id
-  model(key,(x,y)=>clock(32*i+x,32*j+y),10,0,true)
-  rows.push('k:dial[n,tile='+id+'] '+(3-i)+' '+(3-j)+' 0')
-  faces.slice(0,4).forEach((side,f)=>variants['facing='+side+',tile='+id]={model:loc(key),y:90*f})
+// The high street. Cobalt and flashed red from the glass furnace, with traces of silver stain.
+function lancet(dark,light) {
+  return (x,y,k,p)=>{
+    const u=x-15.5,v=y-15.5
+    const a=abs(u),b=abs(v)
+    const r=abs(hypot(a+5,b*.7)-13)
+    const c=abs(a+b*.68-9)
+    const t=.5+.3*cos(x*.3+y*.23)+g(x>>2,y>>2,k)*.53+.12*sin(p+y*.26)
+    if (border(x,y)===0||r<.88||c<.82) return tone(black,n(x,y)*.3)
+    if (border(x,y)===1||r<1.6) return tone(0x736158,n(x,y)*.5)
+    if (hypot(a,b)<3.2)return a<1||b<1?0xfff0cc:0xb1744f
+    if (c<1.7)return 0xada593
+    const base=a+b*.68<9?mix(dark,light,.77):dark
+    return tone(mix(base,light,t*.69),n(x,y,k)*.46)
+  }
 }
-json('blockstates/knell_dial',{variants})
-json('models/item/knell_dial',{parent:loc('dial_24')})
-save(fileURLToPath(new URL('./paper/cuts/dial.draw',import.meta.url)),rows.join('\n')+'\n')
+tile('ruby','Flashed ruby','Стекло медного рубина','red_stained_glass',lancet(0x551e38,0xe55a66),1,9,16)
+tile('azure','Blue pot metal','Кобальтовый витраж','blue_stained_glass',lancet(0x1e284d,0x6799e9),1,9,17)
+tile('ice','Crown glass','Диск лунного стекла','cyan_stained_glass',lancet(0x20515a,0x9debd9),1,10,19)
+tile('kiln','Firebrick','Огнеупорный кирпич','bricks',courses(0x824e46,4,wallWidths,.86),3)
+tile('verdigris','Battered copper','Чешуя старой меди','waxed_weathered_cut_copper',(x,y,k)=>{
+  const v=(y+1)%8, u=mod(x+(floor((y+1)/8)%2)*8,16)
+  const r=hypot(u-7.5,v)
+  const ox=.49+g(x>>2,y>>2,k)*.8+g(x>>3,y>>3,k+3)*.52+.17*cos(x*.61+y*.28)
+  const color=mix(0x4c4946,0x4d817b,ox)
+  if (r>8.6) return tone(0x263336,n(x,y)*.71)
+  if (r<2&&v===1) return 0x988369
+  return tone(color,n(x,y,k)*.8+(r>7?-17:r>6?11:0)+(u<2?8:0))
+},3)
+function woven(c,thread){
+  const dyed=cloth(c)
+  return (x,y,k)=>{
+    const a=abs(15.5-x),b=abs(15.5-y),d=min(a,b)
+    const k1=abs(a+b-13),k2=abs(hypot(a,b)-7)
+    if (k1<.8||k2<.6||a+b<2||d>12) return tone(thread,n(x,y)*.5-12*cos(x*.46))
+    return tone(dyed(x,y,k),cos(x*.39+y*.12)*7)
+  }
+}
+tile('damask','Damask of the vanished court','Камка исчезнувшего двора','purple_wool',woven(0x632f52,0xbd7375),2)
+tile('brocade','Peacock brocade','Павлинья парча','cyan_wool',woven(0x274551,0x629a92),2)
+
+function panel(kind,paint,level){
+  const variants={},rows=['# Centre square at the origin. Face points north, so screen-right is west.']
+  for(let j=0;j<7;j++)for(let i=0;i<7;i++){
+    const id=i+7*j,key=kind+'_'+id
+    model(key,(x,y)=>paint(32*i+x,32*j+y),level,0,true)
+    rows.push('k:'+kind+'[n,tile='+id+'] '+(3-i)+' '+(3-j)+' 0')
+    faces.slice(0,4).forEach((side,f)=>variants['facing='+side+',tile='+id]={model:loc(key),y:90*f})
+  }
+  json('blockstates/knell_'+kind,{variants})
+  json('models/item/knell_'+kind,{parent:loc(kind+'_24')})
+  save(fileURLToPath(new URL('./paper/cuts/'+kind+'.draw',import.meta.url)),rows.join('\n')+'\n')
+}
+name('dial','Clock of the last toll','Часы Глухого звона','chiseled_tuff_bricks')
+panel('dial',clock,10)
+name('iris','Eclipse rose','Роза затмения','cyan_stained_glass')
+panel('iris',rose,12)
 save(fileURLToPath(new URL('./layout.json',import.meta.url)),JSON.stringify(plain,null,2)+'\n')
 save(fileURLToPath(new URL('./pack/pack.png',import.meta.url)),png(112,112,(x,y)=>clock(x*2+1,y*2+1)))
 langs.forEach((v,i)=>json('lang/'+['en_us','ru_ru'][i],v))

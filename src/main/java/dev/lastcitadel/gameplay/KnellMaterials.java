@@ -24,13 +24,18 @@ final class KnellMaterials {
         blocks(Blocks.TUFF_BRICKS, 0, "sett", "stone", "pale", "soot", "coping", "plaster",
                 "vermilion", "moss", "mud", "drain", "rosette");
         blocks(Blocks.DARK_OAK_PLANKS, 0, "oak", "stud", "herringbone", "shutter", "shingles");
-        blocks(Blocks.RED_WOOL, 0, "madder", "indigo", "canvas");
+        blocks(Blocks.RED_WOOL, 0, "madder", "indigo", "canvas", "damask", "brocade");
+        blocks(Blocks.BRICKS, 0, "kiln");
+        blocks(Blocks.WAXED_WEATHERED_CUT_COPPER, 0, "verdigris");
+        blocks(Blocks.STONE_BRICKS, 7, "ruby", "azure", "ice");
         blocks(Blocks.STONE_BRICKS, 0, "blind");
         blocks(Blocks.STONE_BRICKS, 5, "crack");
         blocks(Blocks.STONE_BRICKS, 8, "window");
         blocks(Blocks.STONE_BRICKS, 9, "hearth");
         blocks(Blocks.STONE_BRICKS, 12, "rift", "waylight");
-        ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("knell_dial", Dial::new,
+        ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("knell_iris", Panel::new,
+                Properties.ofFullCopy(Blocks.STONE_BRICKS).lightLevel(state -> 9).noLootTable()));
+        ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("knell_dial", Panel::new,
                 Properties.ofFullCopy(Blocks.CUT_COPPER).sound(SoundType.COPPER).noLootTable()));
         BLOCKS.register(bus);
         ITEMS.register(bus);
@@ -44,10 +49,10 @@ final class KnellMaterials {
     }
 
     /** A single inlaid square. Rotation is the same as the standard glazed terracotta facing. */
-    private static final class Dial extends GlazedTerracottaBlock {
+    private static final class Panel extends GlazedTerracottaBlock {
         private static final IntegerProperty TILE = IntegerProperty.create("tile", 0, 48);
 
-        private Dial(Properties properties) {
+        private Panel(Properties properties) {
             super(properties);
             registerDefaultState(defaultBlockState().setValue(TILE, 24));
         }

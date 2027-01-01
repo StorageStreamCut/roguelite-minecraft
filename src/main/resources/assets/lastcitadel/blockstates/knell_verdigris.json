@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/verdigris0"
+      },
+      {
+        "model": "lastcitadel:block/knell/verdigris1"
+      },
+      {
+        "model": "lastcitadel:block/knell/verdigris2"
+      }
+    ]
+  }
+}
