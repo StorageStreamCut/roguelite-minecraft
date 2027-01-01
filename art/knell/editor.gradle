@@ -1,0 +1,40 @@
+// Development only. No listener or editing commands are compiled into the playable jar.
+gradle.beforeProject { project ->
+    if (project.parent == null) project.afterEvaluate {
+        def dir = project.file(project.findProperty('clientDir') ?: 'run-client').canonicalFile
+        def name = project.findProperty('sessionName') ?: ''
+        if (dir.parentFile != project.file('.tools/br02').canonicalFile || dir.name != name ||
+                !(name ==~ /[a-z0-9_-]+/) || project.findProperty('probe') != 'knell') {
+            throw new GradleException('Use a prepared .tools/br02/<sessionName> directory')
+        }
+        project.sourceSets.dev.java.srcDir(project.file('art/knell/editor'))
+        project.neoForge.runs.client.programArguments.addAll '--width','960','--height','540'
+        project.tasks.named('runClient').configure {
+            doFirst {
+                if (new File(dir,'options.txt').exists() || new File(dir,'tiles').exists()) {
+                    throw new GradleException('Open a fresh session. Never overwrite an earlier one.')
+                }
+                for (String file in ['paper.mcfunction','views.shots','exports.txt',
+                                     'saves/LastCitadel-BR02-Streets/level.dat']) {
+                    if (!new File(dir, file).isFile()) throw new GradleException("Prepare $file in $dir")
+                }
+                def pack = new File(dir, 'resourcepacks/LastCitadel-BR02-Streets-1.0.zip')
+                new File(dir,'options.txt').text = '''version:3955
+onboardAccessibility:false
+pauseOnLostFocus:false
+renderDistance:19
+simulationDistance:5
+entityDistanceScaling:1.0
+gamma:0.38
+fovEffectScale:0.0
+bobView:false
+soundCategory_master:0.0
+showAutosaveIndicator:false
+'''
+                if (pack.isFile()) {
+                    new File(dir,'options.txt') << 'resourcePacks:["vanilla","mod_resources","file/' + pack.name + '"]\n'
+                }
+            }
+        }
+    }
+}

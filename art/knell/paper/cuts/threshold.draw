@@ -1,0 +1,10 @@
+# Seven level stones abreast. Facing out of the room.
+k:sett -3..3 -1 0..2
+k:pale -3..3 -1 0
+k:drain 0 -1 0
+k:soot -5..-4 0..1 0..1;4..5 0..1 0..1
+k:coping -5..-4 2 0..1;4..5 2 0..1
+tuff_brick_slab -4 3 0..1;4 3 0..1
+k:waylight -4 1 1;4 1 1
+tuff_brick_stairs[e] -5 3 1
+tuff_brick_stairs[w] 5 3 0

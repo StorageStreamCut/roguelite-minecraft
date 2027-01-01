@@ -1,0 +1,48 @@
+# Last tax gate. A parapet walk crosses the ruins of the weighing house.
+k:stone -10..-6 0..14 -2..2;6..10 0..14 -2..2
+k:soot -10..-6 0..1 -2..2;6..10 0..1 -2..2
+k:stone -5..5 10 -2..2;-5..5 11..15 -2;-5..5 11..15 2
+k:stone -5..-4 7..9 -2..2;4..5 7..9 -2..2;-3 8..9 -2..2;3 8..9 -2..2;-2 9 -2..2;2 9 -2..2
+k:soot -5 5..6 -1..1;5 5..6 -1..1; -4 7 -1..1;4 7 -1..1; -3 8 -1..1;3 8 -1..1;-2 9 -1..1;2 9 -1..1
+deepslate_brick_stairs[w,half=top] -4 6 -1..1;-3 7 -1..1;-2 8 -1..1;-1 9 -1..1
+deepslate_brick_stairs[e,half=top] 4 6 -1..1;3 7 -1..1;2 8 -1..1;1 9 -1..1
+chain 0 8..9 0
+soul_lantern[hanging=true] 0 7 0
+@ogive 0 0 -2;0 0 2 S
+@flute -8 0 3 S;8 0 3 S;-8 0 -3;8 0 -3
+air -9..9 11..15 -1..1
+k:pale -10..10 15 -2;-10..10 15 2
+air -7..-5 11..13 -2..2;-3..-1 11..13 -2..2;1..3 11..13 -2..2;5..7 11..13 -2..2
+air -6 14 -2..2;-2 14 -2..2;2 14 -2..2;6 14 -2..2
+stone_brick_stairs[w,half=top] -7 14 -2; -3 14 -2;1 14 -2;5 14 -2;-7 14 2;-3 14 2;1 14 2;5 14 2
+stone_brick_stairs[e,half=top] -5 14 -2; -1 14 -2;3 14 -2;7 14 -2;-5 14 2;-1 14 2;3 14 2;7 14 2
+k:coping -10..10 15 -3;-10..10 15 3
+k:shingles -10..-2 16 -2..2
+deepslate_tile_stairs[s] -10..-2 16 -3
+deepslate_tile_stairs[n] -10..-2 16 3
+deepslate_tile_stairs[s] -10..-3 17 -2;-10..-4 18 -1
+deepslate_tile_stairs[n] -10..-2 17 2;-10..-2 18 1
+k:oak -10..-3 17..18 0
+deepslate_tile_slab -10..-3 19 0
+dark_oak_log[axis=x] -4..4 16 1;-4..2 16 -1; 6..10 16 -1
+dark_oak_log[axis=z] 0 16 -3..3;4 16 -2..3; 9 16 -3..3
+dark_oak_fence 0 17..18 2;4 17 2;9 17..18 -2
+air 5..7 14..16 2..3;4 14..15 3;6..8 14..16 -3..-2
+k:crack 4 13..14 2;5 13 3; 4 14 -2; 4 12 2;3 14 2
+air 5 13 3
+tuff_brick_slab 4 15 2;7 15 -2
+iron_bars -7..-6 11 2; -2..-1 11 -2;5..7 11 2;6..7 11 -2
+# The last red pennant still hanging by the portcullis.
+dark_oak_fence -5 16..21 1
+iron_bars -5 22 1
+k:madder -4..0 20 1; -4..-1 19 1;-4 18 1;-2..0 18 1;1 19 2
+dark_oak_fence -4..-1 21 1
+k:canvas -3 19..20 1
+air 1 19 2
+k:madder 0 19 1;0 19 2;1..2 19 2;1 18 2
+chain -4 8..11 4
+!gibbet -4 5 4 S
+dark_oak_log[axis=z] -4 12 2..4
+chain 4 8..10 4
+!fetters 4 6 4 S
+dark_oak_log[axis=z] 4 11 2..4

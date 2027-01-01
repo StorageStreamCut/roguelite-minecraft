@@ -1,0 +1,5 @@
+# name ticks x feetY z yaw pitch fov
+pier 11950 -54.5 84 47.5 180 -13 67
+approach 12550 -51.5 84 32.5 169 -17 74
+reverse 9400 -57.5 84 2.5 -9 -19 78
+roof_west 10980 -28.5 117 58 147 32 63

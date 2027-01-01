@@ -1,0 +1,20 @@
+# South-west. From the salt pier to the toll and the scales.
+@island 0 0 0
+@threshold 0 0 -27
+# Double wheel tracks and rain drains on the north road.
+k:stone -5..5 -1 -26..24
+k:sett -3..3 -1 -27..25
+k:soot -4 -1 -27..-6;4 -1 -27..-6;-4 -1 -2..13;4 -1 -3..18
+k:drain -4 -1 -25..-23;4 -1 -25..-23;-4 -1 -6..-5;4 -1 -6..-5;-4 -1 9..11;4 -1 9..11
+k:stone -2 -1 -21..-4;2 -1 -22..-2;-2 -1 2..12;2 -1 4..15
+k:pale -5..5 -1 -16;-5..5 -1 -10;-3..3 -1 18;-3..3 -1 22
+k:rosette 0 -1 -16;0 -1 -10;-2 -1 18;2 -1 18
+k:mud -3..0 -1 14..15;-2 -1 16..18;-4 -1 13;1..2 -1 6..8;3 -1 5..7;-1..0 -1 -3..-2;-1 -1 -1;5..8 -1 -1..1
+k:moss -3..-1 -1 13;0 -1 16;4..6 -1 2;-5..-3 -1 7;5 -1 5
+# The broken salt gate
+@toll 0 0 -13
+!barricade -4 0 -3 S
+!scrap -3 0 -2
+!wagon 6 0 3 W
+!chips 6 0 4;8 0 1
+!helm 4 0 5

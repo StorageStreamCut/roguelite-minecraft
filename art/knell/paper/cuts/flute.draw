@@ -1,0 +1,14 @@
+# Broad gate buttress, N-facing. Depth 3.
+k:soot -1..1 0..1 -2..0
+k:stone -1..1 2..6 -1..0
+polished_tuff_stairs[s] -1..1 2 -2
+k:pale 0 2..6 -2
+k:coping -1..1 6 -1;0 6 -2
+tuff_brick_stairs[s] 0 7 -2
+k:pale 0 7..11 -1
+tuff_brick_stairs[s] -1 7 -1;1 7 -1
+k:rosette 0 5 -2
+k:coping 0 11 -1
+tuff_brick_wall 0 12..13 -1
+polished_blackstone_brick_wall 0 14 -1
+!banner_crown 0 2 -3
