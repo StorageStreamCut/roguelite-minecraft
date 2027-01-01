@@ -10,3 +10,5 @@
 *.gradle text eol=lf
 *.mcmeta text eol=lf
 *.json text eol=lf
+*.zip binary
+SHA256SUMS text eol=lf

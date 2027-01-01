@@ -95,7 +95,9 @@ def prepare(args):
     path=root/'saves'/NAME
     root.mkdir(exist_ok=False,parents=True)
     if args.mode=='photos':
-        shutil.copytree(WORLD,path)
+        # The published world has its own resources.zip. Select the pack once via the
+        # studio profile so --still can also photograph just the static JAR materials.
+        shutil.copytree(WORLD, path, ignore=shutil.ignore_patterns('resources.zip'))
     else:
         new_world(path)
     if not args.still:

@@ -1,0 +1,754 @@
+{
+  "schema": 1,
+  "worldId": "lastcitadel:cursed_kingdom",
+  "rooms": [
+    {
+      "structure": "lastcitadel:kingdom/knell_customs",
+      "role": "START",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [
+        {
+          "socket": "hall",
+          "face": "NORTH",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 0
+          }
+        }
+      ],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 47
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 18
+          },
+          "tag": ""
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell"
+      ]
+    },
+    {
+      "structure": "lastcitadel:kingdom/knell_scales",
+      "role": "BATTLE",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [
+        {
+          "socket": "hall",
+          "face": "SOUTH",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 54
+          }
+        },
+        {
+          "socket": "hall",
+          "face": "EAST",
+          "at": {
+            "x": 54,
+            "y": 8,
+            "z": 27
+          }
+        }
+      ],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 45
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 45,
+            "y": 8,
+            "z": 27
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 22,
+            "y": 8,
+            "z": 18
+          },
+          "tag": ""
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 33,
+            "y": 8,
+            "z": 36
+          },
+          "tag": ""
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 27
+          },
+          "tag": "centre"
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell"
+      ]
+    },
+    {
+      "structure": "lastcitadel:kingdom/knell_spillway",
+      "role": "CONNECTOR",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [
+        {
+          "socket": "hall",
+          "face": "WEST",
+          "at": {
+            "x": 0,
+            "y": 8,
+            "z": 27
+          }
+        },
+        {
+          "socket": "hall",
+          "face": "EAST",
+          "at": {
+            "x": 54,
+            "y": 12,
+            "z": 27
+          }
+        }
+      ],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 5,
+            "y": 8,
+            "z": 27
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 39,
+            "y": 12,
+            "z": 27
+          },
+          "tag": ""
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell"
+      ]
+    },
+    {
+      "structure": "lastcitadel:kingdom/knell_glass",
+      "role": "BATTLE",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [
+        {
+          "socket": "hall",
+          "face": "WEST",
+          "at": {
+            "x": 0,
+            "y": 8,
+            "z": 27
+          }
+        },
+        {
+          "socket": "hall",
+          "face": "SOUTH",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 54
+          }
+        }
+      ],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 8,
+            "y": 8,
+            "z": 28
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 45
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 33,
+            "y": 8,
+            "z": 24
+          },
+          "tag": ""
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 23,
+            "y": 8,
+            "z": 33
+          },
+          "tag": ""
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 27
+          },
+          "tag": "centre"
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell"
+      ]
+    },
+    {
+      "structure": "lastcitadel:kingdom/knell_dyers",
+      "role": "BATTLE",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [
+        {
+          "socket": "hall",
+          "face": "NORTH",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 0
+          }
+        },
+        {
+          "socket": "hall",
+          "face": "WEST",
+          "at": {
+            "x": 0,
+            "y": 8,
+            "z": 27
+          }
+        }
+      ],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 9
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 15,
+            "y": 8,
+            "z": 25
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 29,
+            "y": 8,
+            "z": 34
+          },
+          "tag": ""
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 21,
+            "y": 8,
+            "z": 25
+          },
+          "tag": ""
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 27,
+            "y": 8,
+            "z": 26
+          },
+          "tag": "centre"
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell"
+      ]
+    },
+    {
+      "structure": "lastcitadel:kingdom/knell_belfry",
+      "role": "OBJECTIVE",
+      "size": {
+        "x": 55,
+        "y": 48,
+        "z": 55
+      },
+      "doors": [
+        {
+          "socket": "hall",
+          "face": "EAST",
+          "at": {
+            "x": 54,
+            "y": 8,
+            "z": 27
+          }
+        }
+      ],
+      "markers": [
+        {
+          "type": "SPAWN",
+          "at": {
+            "x": 48,
+            "y": 8,
+            "z": 27
+          },
+          "tag": ""
+        },
+        {
+          "type": "PORTAL",
+          "at": {
+            "x": 14,
+            "y": 10,
+            "z": 27
+          },
+          "tag": ""
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 22,
+            "y": 8,
+            "z": 27
+          },
+          "tag": ""
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 30,
+            "y": 8,
+            "z": 18
+          },
+          "tag": ""
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 30,
+            "y": 8,
+            "z": 36
+          },
+          "tag": ""
+        },
+        {
+          "type": "SOUL",
+          "at": {
+            "x": 42,
+            "y": 8,
+            "z": 27
+          },
+          "tag": ""
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 30,
+            "y": 8,
+            "z": 27
+          },
+          "tag": "centre"
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 24,
+            "y": 8,
+            "z": 32
+          },
+          "tag": "west"
+        },
+        {
+          "type": "OBJECTIVE",
+          "at": {
+            "x": 36,
+            "y": 8,
+            "z": 22
+          },
+          "tag": "east"
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 23,
+            "y": 8,
+            "z": 19
+          },
+          "tag": "reserve"
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 25,
+            "y": 8,
+            "z": 37
+          },
+          "tag": "reserve"
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 37,
+            "y": 8,
+            "z": 36
+          },
+          "tag": "reserve"
+        },
+        {
+          "type": "ENEMY",
+          "at": {
+            "x": 37,
+            "y": 8,
+            "z": 17
+          },
+          "tag": "reserve"
+        }
+      ],
+      "tags": [
+        "kingdom",
+        "knell"
+      ]
+    }
+  ],
+  "workshop": {
+    "level": "LastCitadel-BR02-Streets",
+    "dataVersion": 3955,
+    "origin": {
+      "x": -82,
+      "y": 76,
+      "z": -55
+    },
+    "size": {
+      "x": 165,
+      "y": 52,
+      "z": 110
+    },
+    "maxInclusive": {
+      "x": 82,
+      "y": 127,
+      "z": 54
+    },
+    "spawn": {
+      "x": -55,
+      "y": 84,
+      "z": 47
+    },
+    "facing": "NORTH",
+    "clipboard": "schematics/knell.schem",
+    "roomAnchor": {
+      "x": 27,
+      "y": 8,
+      "z": 27
+    },
+    "resourcePack": "world/LastCitadel-BR02-Streets/resources.zip",
+    "sourceBlocks": 110277,
+    "savedBlocks": 110151,
+    "propsCR03": 1305,
+    "changesAfterPlacement": {
+      "absent": {
+        "lastcitadel:inn_oaths": 20,
+        "minecraft:dead_bush": 11,
+        "minecraft:glow_lichen": 20,
+        "minecraft:hanging_roots": 61,
+        "minecraft:ladder": 2,
+        "minecraft:vine": 12
+      },
+      "changedStates": {
+        "minecraft:dark_oak_fence": 6,
+        "minecraft:iron_bars": 49,
+        "minecraft:tuff_brick_wall": 13
+      }
+    },
+    "placements": [
+      {
+        "key": "customs",
+        "title": "Застава солеваров",
+        "structure": "lastcitadel:kingdom/knell_customs",
+        "min": {
+          "x": -82,
+          "y": 76,
+          "z": 0
+        },
+        "rotation": 0,
+        "markerFacing": [
+          "NORTH",
+          "NORTH"
+        ],
+        "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_customs.nbt",
+        "sha256": "4a093e37639449641dcf3000cb442877c315f699a3231277ebe033e939f435b6",
+        "blocks": 16308,
+        "clipboard": "schematics/knell_customs.schem"
+      },
+      {
+        "key": "scales",
+        "title": "Площадь весов",
+        "structure": "lastcitadel:kingdom/knell_scales",
+        "min": {
+          "x": -82,
+          "y": 76,
+          "z": -55
+        },
+        "rotation": 0,
+        "markerFacing": [
+          "NORTH",
+          "EAST",
+          "SOUTH",
+          "WEST",
+          "SOUTH"
+        ],
+        "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_scales.nbt",
+        "sha256": "27359db90aebcb45978459b633c95e3bb29ee582c715bc27a632180e29f8eaa2",
+        "blocks": 16703,
+        "clipboard": "schematics/knell_scales.schem"
+      },
+      {
+        "key": "spillway",
+        "title": "Сухой водосброс",
+        "structure": "lastcitadel:kingdom/knell_spillway",
+        "min": {
+          "x": -27,
+          "y": 76,
+          "z": -55
+        },
+        "rotation": 0,
+        "markerFacing": [
+          "EAST",
+          "EAST"
+        ],
+        "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_spillway.nbt",
+        "sha256": "7e50a9708152daba60f9e6956992e0828ed57a1d4f375a14ac1a112c12703ce8",
+        "blocks": 21803,
+        "clipboard": "schematics/knell_spillway.schem"
+      },
+      {
+        "key": "glass",
+        "title": "Стекольный ряд",
+        "structure": "lastcitadel:kingdom/knell_glass",
+        "min": {
+          "x": 28,
+          "y": 80,
+          "z": -55
+        },
+        "rotation": 0,
+        "markerFacing": [
+          "EAST",
+          "SOUTH",
+          "WEST",
+          "NORTH",
+          "WEST"
+        ],
+        "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_glass.nbt",
+        "sha256": "1417c0cce66d17ac22958dc6b95fdb7b37f2642d88f92e1610ef178264471b82",
+        "blocks": 18296,
+        "clipboard": "schematics/knell_glass.schem"
+      },
+      {
+        "key": "dyers",
+        "title": "Двор красильщиков",
+        "structure": "lastcitadel:kingdom/knell_dyers",
+        "min": {
+          "x": 28,
+          "y": 80,
+          "z": 0
+        },
+        "rotation": 0,
+        "markerFacing": [
+          "SOUTH",
+          "WEST",
+          "NORTH",
+          "EAST",
+          "NORTH"
+        ],
+        "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_dyers.nbt",
+        "sha256": "eae9d9f6a12072e79d5417eda5905045811afb81d0dbb33512493b58e304828d",
+        "blocks": 18319,
+        "clipboard": "schematics/knell_dyers.schem"
+      },
+      {
+        "key": "belfry",
+        "title": "Площадь Глухого звона",
+        "structure": "lastcitadel:kingdom/knell_belfry",
+        "min": {
+          "x": -27,
+          "y": 80,
+          "z": 0
+        },
+        "rotation": 0,
+        "markerFacing": [
+          "WEST",
+          "WEST",
+          "EAST",
+          "SOUTH",
+          "NORTH",
+          "WEST",
+          "EAST",
+          "EAST",
+          "WEST",
+          "EAST",
+          "NORTH",
+          "NORTH",
+          "SOUTH"
+        ],
+        "nbt": "src/main/resources/data/lastcitadel/structure/kingdom/knell_belfry.nbt",
+        "sha256": "7d9953624713f457381bf63d9fe7d69e9fa6a1605d3b817dfde0a54cdf6adb50",
+        "blocks": 18848,
+        "clipboard": "schematics/knell_belfry.schem"
+      }
+    ],
+    "joins": [
+      {
+        "start": "customs",
+        "end": "scales",
+        "feetWorld": [
+          {
+            "x": -55,
+            "y": 84,
+            "z": 0
+          },
+          {
+            "x": -55,
+            "y": 84,
+            "z": -1
+          }
+        ]
+      },
+      {
+        "start": "scales",
+        "end": "spillway",
+        "feetWorld": [
+          {
+            "x": -28,
+            "y": 84,
+            "z": -28
+          },
+          {
+            "x": -27,
+            "y": 84,
+            "z": -28
+          }
+        ]
+      },
+      {
+        "start": "spillway",
+        "end": "glass",
+        "feetWorld": [
+          {
+            "x": 27,
+            "y": 88,
+            "z": -28
+          },
+          {
+            "x": 28,
+            "y": 88,
+            "z": -28
+          }
+        ]
+      },
+      {
+        "start": "glass",
+        "end": "dyers",
+        "feetWorld": [
+          {
+            "x": 55,
+            "y": 88,
+            "z": -1
+          },
+          {
+            "x": 55,
+            "y": 88,
+            "z": 0
+          }
+        ]
+      },
+      {
+        "start": "dyers",
+        "end": "belfry",
+        "feetWorld": [
+          {
+            "x": 28,
+            "y": 88,
+            "z": 27
+          },
+          {
+            "x": 27,
+            "y": 88,
+            "z": 27
+          }
+        ]
+      }
+    ]
+  }
+}
