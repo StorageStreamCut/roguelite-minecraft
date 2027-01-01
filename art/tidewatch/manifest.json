@@ -93,7 +93,7 @@
           "y": 0,
           "z": 96
         },
-        "blocks": 15415
+        "blocks": 16567
       },
       {
         "file": "tiles/1_0_3.nbt",
@@ -103,6 +103,15 @@
           "z": 144
         },
         "blocks": 18078
+      },
+      {
+        "file": "tiles/2_0_3.nbt",
+        "offset": {
+          "x": 96,
+          "y": 0,
+          "z": 144
+        },
+        "blocks": 1673
       },
       {
         "file": "tiles/1_1_0.nbt",
