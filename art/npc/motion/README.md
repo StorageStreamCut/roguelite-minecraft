@@ -4,6 +4,8 @@
 
 В зале Орик подходит к Хольту и поднимает руку. Хольт отвечает тостом. Феб садится на высокий табурет, делает глоток, слушает Орика и встаёт. Длительность действия 14 с. Это постановка для проверки пластики. Текст, выбор реплики, реакцию на игрока и маршрут задают F и B.
 
+Откройте [локальный плеер](../../../docs/handoff/npc/motion/index.html) из рабочей копии вместе с обоими MP4. На шкале всегда показано время действия в секундах. Переключатель меняет скорость с сохранением позиции. Клавиши 1–8 выбирают момент, пробел запускает или останавливает воспроизведение, стрелки перемещают на один кадр выбранного файла. Для покадровой проверки всех отсчётов используйте 0,25×.
+
 ## Персонажи
 
 ID получены из [bindings в каталоге D-R02](../../../src/main/resources/assets/lastcitadel/figures/npc/catalog.json). Префикс NPC и внешностей — `lastcitadel:npc/`. Постановочный состав использует три разных посадки одного рига `lastcitadel:npc/humanoid_v1`.
@@ -36,7 +38,7 @@ ID получены из [bindings в каталоге D-R02](../../../src/main/
 
 ## Интеграция B
 
-Сверка с [Court.feet](https://github.com/StorageStreamCut/roguelite-minecraft/blob/cf90cb343d94bfe6165bdf42f958faa00e4948f3/src/main/java/dev/lastcitadel/gameplay/Court.java) и [Residents.pose](https://github.com/StorageStreamCut/roguelite-minecraft/blob/cf90cb343d94bfe6165bdf42f958faa00e4948f3/src/main/java/dev/lastcitadel/client/combat/Residents.java). Таблица передаётся B на подтверждение. Общий протокол, код B и таблицы F остаются прежними.
+Сверка с [Court.feet](https://github.com/StorageStreamCut/roguelite-minecraft/blob/ae9d430a9e9711537b2dc8d4348d0d4afd946b1d/src/main/java/dev/lastcitadel/gameplay/Court.java) и [Residents.pose](https://github.com/StorageStreamCut/roguelite-minecraft/blob/ae9d430a9e9711537b2dc8d4348d0d4afd946b1d/src/main/java/dev/lastcitadel/client/combat/Residents.java). [Запрос подтверждения и условия переходов для B](../../../docs/handoff/d-to-b.md). Общий протокол, код B и таблицы F остаются прежними.
 
 1. Читать `lastcitadel:figures/npc/motion/household.json` один раз при загрузке ресурсов. Проверить `schema=1` и совпадение `rig` с каталогом. Собрать внешний вид по [правилам D-R02](../QUAY.md#чтение-ресурсов). Игровые модели остаются общими. При отсутствии клипа или несовместимом риге оставить штатную стойку.
 2. Отсчёт вести по прошедшим игровым тикам с долей кадра. Для цикла взять остаток по `duration`, для одноразового клипа ограничить время его концом. Умножить секунды на `rate=40`. Линейно интерполировать две соседние тройки. Массив из одной тройки постоянный. Смешивание затрагивает только перечисленные каналы. Пример чтения и сборки позы — [Household.java](../../../tools/npc/exhibit/Household.java).
@@ -87,6 +89,7 @@ git archive 4941b540f05b6a282775808e392d04c1a16eec25 \
 )
 frames="$stage/.tools/d-r03/take1/frames"
 bash tools/npc/motion/encode.sh "$frames" "$stage/review"
+cp docs/handoff/npc/motion/index.html "$stage/review/"
 blender -b --factory-startup --python-exit-code 1 --python tools/npc/motion/studio.py -- "$frames/last-round.jsonl"
 ```
 
