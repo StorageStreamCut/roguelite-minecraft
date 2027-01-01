@@ -1,0 +1,153 @@
+# The last square of the same district. Its single street comes from the dyeworks to the east.
+@island 0 0 0
+@threshold 27 0 0 E
+@wharf 27 0 -11 E;27 0 11 E;27 0 22 E
+@wattle 27 0 -22 E
+@wharf -27 0 -22 W;-27 0 -11 W;-27 0 0 W;-27 0 11 W;-27 0 22 W
+@wharf -22 0 -27;-11 0 -27;0 0 -27;11 0 -27;22 0 -27
+@wharf -22 0 27 S;0 0 27 S;11 0 27 S;22 0 27 S
+@wattle -11 0 27 S
+# The stone astrolabe. The scar passes under the hands of the stopped clock to the dry pump.
+k:stone -10..26 -1 -4..4;-8..14 -1 -13..13
+k:sett -8..26 -1 -3..3;-7..13 -1 -12..12
+k:mud -22..-10 -1 -16..-12;-24..-15 -1 11..15
+k:soot -13..17 -1 -13;-13..17 -1 13;-10 -1 -11..11;16 -1 -10..10;17..27 -1 -4;17..27 -1 4
+k:drain 18..20 -1 -4;18..20 -1 4;23..24 -1 -4;23..24 -1 4;-10 -1 -13..-8;-10 -1 8..13
+k:coping 15..18 -1 -5;15..18 -1 5;22 -1 -4..4;-10..-9 -1 6..7;-10..-9 -1 -7..-6
+@shale -18 -1 -12;-20 -1 11 E;-12 -1 15;-1 -1 14;15 -1 14;20 -1 -8 E;19 -1 6
+@ray 3 -1 0;3 -1 0 E;3 -1 0 S;3 -1 0 W
+k:soot 2..4 -1 -1..1
+k:waylight 2 -1 -1;4 -1 1
+k:verdigris 2 -1 1;4 -1 -1
+k:rosette 3 -1 0
+k:crack -9 -1 -2;-8 -1 -2;-8 -1 -3;-7 -1 -3;-7 -1 -4;-6 -1 -4;-5 -1 -4;-5 -1 -3;-4 -1 -3;-4 -1 -2;-3 -1 -2;-2 -1 -2;-2 -1 -1;-1 -1 -1
+k:rift -8 -1 -3;-5 -1 -4;-2 -1 -1
+k:crack 0 -1 -1;0 -1 0;1 -1 0;1 -1 1;1 -1 2;2 -1 2;2 -1 3;3 -1 3;4 -1 3;4 -1 4;5 -1 4;6 -1 4;6 -1 5;7 -1 5;7 -1 6;8 -1 6
+k:rift 0 -1 0;2 -1 3;6 -1 4
+@worm 11 -1 7 S
+k:crack 8 -1 7;9 -1 7;13 -1 8;14 -1 8;15 -1 9;16 -1 9;16 -1 10;17 -1 10;18 -1 10
+k:rift 9 -1 7;14 -1 8;16 -1 10
+k:stone 12 -1 -4;10 -1 -2;9 -1 -7;-3 -1 5;5 -1 7;9 -1 10
+k:moss -3 -1 4;-4 -1 4;-4 -1 5;-6 -1 5;-5 -1 6;12 -1 -5;13 -1 -6;14 -1 -6;11 -1 -8;8 -1 9;8 -1 8;10 -1 10;11 -1 10
+cracked_stone_bricks -5 -1 4;13 -1 -5;6 -1 -9;13 -1 6;13 -1 5;9 -1 9;6 -1 -10
+# The steps are broken short of each corner so the three entrances read separately.
+@horloge -18 0 0 E
+k:stone -10 0 -5..5;-23..-13 0 -8;-23..-13 0 8
+tuff_brick_stairs[w] -9 0 -3..3;-10 1 -3..3
+tuff_brick_stairs[n] -21..-15 0 9;-21..-15 1 8
+tuff_brick_stairs[s] -21..-15 0 -9;-21..-15 1 -8
+k:coping -10 1 -5..-4;-10 1 4..5;-9 0 -5..-4;-9 0 4..5
+k:soot -9 1 -5..-4;-9 1 4..5
+k:waylight -9 1 -4;-9 1 4
+!obelisk -9 2 -5 E
+!splinter -9 2 5 E
+!votive -9 2 -4 E;-9 2 4 E
+k:pale -23..-22 1 -8;-14..-13 1 -8;-23..-22 1 8;-14..-13 1 8
+!oath -14 2 8 S;-14 2 -8
+!tomb -23 2 7 E;-23 2 -8 W
+k:crack -10 1 -2;-11 1 -2;-11 1 -1;-12 1 -1;-13 1 -1;-13 1 0
+k:rift -12 1 -1
+# Low witnesses in the north-west. The broken branches stop short of the great dial.
+@copse -19 0 -18 E
+@bank -21 0 -17 W
+@bank -23 0 -25
+!cloister -19 0 -24
+!oath -15 0 -22 S
+!votive -16 0 -22 S
+!cross -22 0 -21 E
+!tomb -24 0 -19 E
+k:soot -13..-12 0 -17..-16;-12 1 -17..-16
+k:moss -14 0 -16;-13 1 -17
+!drum -14 1 -16 E
+!stump -12 2 -17
+@debris -13 0 -13
+@ash -21 0 -11
+@branched -8 0 -9 W
+!chips -8 0 -6;-9 0 -13
+!pillar -5 0 -12
+# Raised stone court. A pass at the west end gives a view through all six ribs.
+@assize 3 0 -16
+!chips -4 0 -11;7 0 -12
+!scrap 10 0 -12
+!blades -7 0 -14 S
+k:stone -9..-7 0 -16..-15
+k:coping -9..-7 1 -15
+!tomb -8 2 -15 S
+!helm -9 2 -15
+# A collapsed customs office on the corner, just beyond the arch of the court.
+@halfhouse 19 0 -20 W
+@coal 19 0 -10 W
+k:shutter 26 0..2 -22..-21;26 0..2 -12..-11
+@ivy 18 7 -20 W
+@bank 23 0 -24
+@debris 17 0 -16 E
+!epitaph 16 0 -19 W
+!wagon 21 0 -5 E
+!scrap 18 0 -5
+@ash 13 0 -7
+!stump 14 0 -8
+!drum 13 0 -9 W
+!mantlet 15 0 -7 W
+!votive 15 0 -8
+# South side of the square. A narrow street runs between ruined timber-fronted houses and the stone ribs.
+@croft -3 0 19
+@jetty -3 0 19
+@split -3 10 19
+@ridge -3 5 19
+@ledge -3 0 19
+k:vermilion -6..-4 5 18;-2..0 5 18;-3..-2 13 18
+k:damask -6..-5 10 18;-1..0 10 18
+k:madder -5 11..12 18;-2 8 18
+k:ice -5 6..7 18
+!banner_crown -3 6 16
+dark_oak_log[axis=z] -3 8 16..19
+@ivy -7 9 18
+@fall -13 0 19
+@halfhouse 7 0 19
+k:shutter -12..-11 0..2 26;-2..-1 0..2 26;8..9 0..2 26
+@clamp 19 0 21 W
+@fall 19 0 11 W
+k:shutter 26 0..2 9..10;26 0..2 19..20
+@bank 17 0 26
+@debris 14 0 20
+@ash 13 0 17
+!pikes -5 0 18
+!barricade -2 0 14
+!blades -3 0 14
+!scrap 1 0 15
+!chips 7 0 14;9 0 15
+@bank -11 0 15
+!handcart -14 0 14
+!drum -14 0 15
+# The west wall of an older hall runs into the drowned alley. Keep a way through the middle.
+!cloister -24 0 12 E
+!breach -23 0 24
+!pillar -19 0 18
+!tomb -19 0 19 E
+!votive -18 0 19 E
+!cross -20 0 23
+@bank -22 0 21
+@ivy -17 6 22 W
+@branched -8 0 10 S
+!chips -5 0 10;-11 0 10
+!obelisk -11 0 8
+# Water pump over the fault. The bucket remains dry and the brass chain is snapped.
+k:soot 15..17 0 9..11
+k:stone 14 0 9..11;18 0 9..11;15..17 0 8;15..17 0 12
+k:coping 15 1 9..11;17 1 9..11;16 1 9;16 1 11
+k:rift 16 0 10
+k:crack 15 0 9;16 1 9;14 0 9
+k:oak 14 1..6 10;18 1..7 10
+dark_oak_log[axis=x] 13..19 6 10;16..17 5 10
+spruce_slab 13..15 6 9;14..15 6 11;16 7 10
+chain 16 3..4 10;14 4..5 9
+soul_lantern[hanging=true] 14 3 9
+t:sea_rope 15 6 10
+!stump 13 0 10
+!chips 13 0 11;16 0 7;18 0 12
+@bank 15 0 13
+!barricade 17 0 5
+!helm 18 0 6
+!scrap 16 0 5
+@shale 22 -1 1
+air 17 22 21
