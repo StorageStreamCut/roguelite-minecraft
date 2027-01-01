@@ -135,8 +135,8 @@ final class PartyScreen extends CitadelScreen {
         if (panel() == Panel.DIRECTORY) {
             ui.header(Art.GROUP, "Последняя цитадель", "Игроки в цитадели");
             int total = party.contacts().size();
-            ui.eyebrow("Игроки  ·  " + total, 84, 199, 390);
-            ui.right((page + 1) + " / " + Math.max(1, (total + PAGE - 1) / PAGE), 685, 199, 18, 200, ui.theme.paper);
+            if (total > 0) ui.eyebrow("Другие игроки  ·  " + total, 84, 199, 390);
+            if (total > PAGE) ui.right((page + 1) + " / " + Math.ceilDiv(total, PAGE), 685, 199, 18, 200, ui.theme.paper);
             if (total == 0) ui.title("Нет свободных игроков и приглашений", 84, 380, 34, 647, ui.theme.label);
             var incoming = party.contacts().stream().filter(Contact::invitedMe).count();
             footer(ui, "Перейти", "К группе", incoming > 0 ? "Входящие приглашения  ·  " + incoming

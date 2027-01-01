@@ -36,7 +36,7 @@ final class StationScreen extends CitadelScreen {
         }
         var party = view.party();
         int count = party.players().size();
-        long ready = party.players().stream().filter(Member::ready).count();
+        long ready = party.players().stream().filter(m -> m.connected() && m.ready()).count();
         ui.title("Ваш отряд", 104, 314, 54, 634, ui.theme.paper);
         ui.label("В отряде  " + count + " / 4    ·    Готовы  " + ready + " / " + count, 104, 406, 24, 654, ui.theme.highlight);
         String captain = party.players().stream().filter(m -> m.id().equals(party.leaderId()))
