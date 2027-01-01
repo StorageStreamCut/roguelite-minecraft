@@ -1,0 +1,60 @@
+# The western lists. Stone apron, scuffed sparring circle and separate archery line.
+i:clinker -53..-33 82 -39..-23
+t:walk -51..-33 82 -38..-24
+i:boards -55..-53 82 -37..-22
+t:seam -52 82 -37..-22
+coarse_dirt -51..-49 82 -36..-23
+packed_mud -50 82 -34..-23
+mud_bricks -51 82 -29..-25;-49 82 -32..-30;-49 82 -35
+i:flagstone -48 82 -37..-22
+@earth -40 82 -30
+%tide_quintain -44 83 -30 E;-41 83 -34 S;-41 83 -26
+t:seam -37..-32 82 -30
+i:star -35 82 -30
+t:lamp -35 82 -29;-35 82 -31
+# Archer's lee. The easels stand clear of the archery line.
+i:brace -55 83..86 -37..-23
+i:boards -55 84..85 -36..-24
+i:carving -55 85 -35;-55 85 -30;-55 85 -25
+@red_awning -54 83 -35 E;-54 83 -30 E;-54 83 -25 E
+@red_end -54 83 -22 E
+%tide_buckler -54 83 -35 E;-54 83 -30 E;-54 83 -25 E
+hay_block -54 83 -37;-54 83 -28;-54 83..84 -27;-54 83 -24
+t:lamp -52 82 -35;-52 82 -30;-52 82 -25
+dark_oak_fence -48 83 -36..-32;-48 83 -28..-24
+@stake -48 83 -37;-48 83 -31;-48 83 -29;-48 83 -23
+# Seats face the ring and are protected from sea spray by the clapboard back.
+i:boards -47..-32 82 -20..-18
+i:brace -47..-32 83..84 -18
+i:beam[axis=x] -47..-32 85 -18
+@red_awning -45 83 -19;-40 83 -19;-35 83 -19
+@red_end -32 83 -19
+@stall_seat -45 83 -20;-40 83 -20;-35 83 -20
+t:seam -48..-32 82 -21
+%bar_stool -42 83 -20;-37 83 -20
+%ale_tankards -42 85 -18
+@pennant -46 83 -17; -37 83 -17
+# A roofed gate between the lists and the square. Clear width five.
+@red_post -31 83 -33 E;-31 83 -27 E
+i:beam[axis=z] -31 88 -32..-28
+dark_oak_stairs[n,half=top] -31 87 -32
+dark_oak_stairs[s,half=top] -31 87 -28
+i:carving -31 88 -30
+i:slate -31 89 -33..-27
+i:patina_stairs[w] -30 89 -33..-27
+i:patina_stairs[e] -32 89 -33..-27
+i:patina_slab -31 90 -32..-28
+&arms_dawn -30 88 -30 E
+&arms_dusk -32 88 -30 W
+%cross_chandelier -31 87 -30
+@fern -32 83 -25
+%polearm_rack -32 83 -36 E
+%sword_rack -32 83 -35 E
+%polearm_rack -32 83 -24 E
+i:cask -35 83 -39;-36 83 -39;-35 84 -39
+hay_block -45 83 -39;-46 83 -39;-46 84 -39
+%polearm_rack -44 83 -39 S
+%sword_rack -37 83 -39 S
+t:lamp -45 82 -38;-37 82 -38
+# Low flags at the two entries to the transverse street.
+@pennant -47 83 -39; -34 83 -39 S

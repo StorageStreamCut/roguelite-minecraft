@@ -1,0 +1,95 @@
+# The bronze hammers. Footprint x=-53..-35, z=-59..-45.
+i:ashlar -53..-35 82 -59..-45
+i:boards -52..-36 82 -58..-46
+i:clinker -52..-44 82 -57..-47
+i:flagstone -49..-36 82 -54..-50
+i:kiln -44..-40 82 -53..-46
+t:seam -48..-36 82 -55;-48..-36 82 -49;-43 82 -48..-46;-41 82 -48..-46
+i:star -42 82 -52;-45 82 -52
+t:lamp -47 82 -55;-47 82 -49;-37 82 -55;-37 82 -49
+i:clinker -53..-35 83..88 -45;-53..-35 83..88 -59;-53 83..88 -59..-45;-35 83..88 -59..-45
+i:beam[axis=x] -53..-35 89 -45;-53..-35 89 -59
+i:beam[axis=z] -53 89 -59..-45;-35 89 -59..-45
+@smith_bay -50 83 -59;-46 83 -59;-42 83 -59;-38 83 -59
+@smith_bay -50 83 -45 S;-46 83 -45 S;-38 83 -45 S
+@smith_door -42 83 -45 S
+@smith_bay -35 83 -57 E
+@smith_hatch -35 83 -47 E
+@smith_door -35 83 -52 E
+@oak_stud -54 83 -58 W;-54 83 -54 W;-54 83 -50 W;-54 83 -46 W
+t:seam -53 84 -59..-45
+i:kiln -53 87 -59..-45
+i:beam -35 83..89 -45;-35 83..89 -59;-53 83..89 -59;-53 83..89 -45
+i:strap -35 84 -45;-35 84 -59;-53 84 -59;-53 84 -45
+i:strap -35 88 -45;-35 88 -59;-53 88 -59;-53 88 -45
+@red_truss -48 83 -52 E;-44 83 -52 E;-39 83 -52 E
+# A broad charcoal roof with bright ridge and twin dormers.
+i:slate -54..-34 90 -59;-54..-34 90 -45
+i:patina_stairs[s] -54..-34 90 -60
+i:patina_stairs[n] -54..-34 90 -44
+i:slate_stairs[s] -54..-34 91 -59;-54..-34 92 -58;-54..-34 93 -57;-54..-34 94 -56;-54..-34 95 -55;-54..-34 96 -54;-54..-34 97 -53
+i:slate_stairs[n] -54..-34 91 -45;-54..-34 92 -46;-54..-34 93 -47;-54..-34 94 -48;-54..-34 95 -49;-54..-34 96 -50;-54..-34 97 -51
+i:beam[axis=x] -54..-34 97 -52
+i:patina -54..-34 98 -52
+i:patina_slab -54..-34 99 -52
+@iron_gable -53 83 -52 W;-35 83 -52 E
+@lucarne -39 91 -45 S;-46 91 -45 S;-39 91 -59
+# Two working flues. The greater fire is inside the main hall.
+@forge -50 83 -52 E
+@chimney_cap -47 93 -56
+i:clinker -48..-46 83..92 -57;-47 83..92 -58..-56
+t:seam -48..-46 86 -57;-47 86 -58..-56
+i:embers -47 84..85 -56
+i:fret -47 84..85 -55
+@coals -47 83 -47
+@coals -51 83 -57 E
+i:beam -49 83..85 -56
+anvil[w] -46 83 -52
+chipped_anvil[s] -45 83 -54
+smithing_table -45 83 -50
+grindstone[n,face=floor] -46 83 -50
+water_cauldron[level=3] -45 83 -48
+i:beam[axis=z] -46 88 -55..-49
+i:strap -46 88 -53;-46 88 -51
+chain -46 85..87 -53;-46 86..87 -51
+lantern[hanging=true] -46 85 -51
+# Hall of arms. Three displays, a fitted workbench and the smith's clear standing place.
+i:cupboard -43..-36 83 -58
+i:wainscot -43..-36 84..85 -59
+i:carving -42 83 -58;-37 83 -58
+%sword_rack -42 84 -58 S;-37 84 -58 S
+%polearm_rack -41 84 -58 S;-38 84 -58 S
+&banner_dawn -43 86 -58 S;-36 86 -58 S
+&arms_dusk -40 85 -58 S
+i:brace -42..-37 83 -56
+i:carving -42 83 -56;-37 83 -56
+%ale_tankards -38 84 -56 S
+%candle_dish -42 84 -56 S
+i:beam[axis=x] -43..-36 87 -58
+i:strap -40 87 -58;-38 87 -58
+chain -40 86 -58
+t:seam -42..-37 82 -56
+%armory_sign -35 87 -54 E
+%armory_sign -44 86 -43 S
+%polearm_rack -36 83 -54 W;-36 83 -50 W
+%sword_rack -36 83 -55 W;-36 83 -49 W
+%bar_stool -38 83 -47 W;-36 83 -48 W
+i:cupboard -40..-37 83 -46
+i:carving -39 83 -46
+%sword_rack -39 84 -46
+%candle_dish -37 84 -46
+i:cask -51 83 -46;-50 83..84 -46
+i:cupboard -52 83..85 -46..-48
+&arms_dawn -51 84 -47 E
+# Work spilling onto the lane.
+i:cask -33 83 -58;-33 83 -59;-33 84 -59
+i:brace -33 83 -46
+%polearm_rack -33 83 -55 E
+%sword_rack -33 83 -49 E
+i:kiln -33..-30 82 -53..-51
+t:lamp -33 82 -53;-33 82 -51
+i:star -31 82 -52
+i:cask -49 83 -43;-50 83 -43;-50 84 -43
+i:carving -33 83 -46
+@fern -34 83 -44
+@fern -34 83 -60

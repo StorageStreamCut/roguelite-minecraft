@@ -1,0 +1,14 @@
+# Red and gold weather canopy over a five-block bay. North is open.
+i:beam[axis=x] -2..2 4 -1;-2..2 5 1
+i:hearthrug -2..2 5 -2..-1;-2..2 6 0..1
+i:selvedge -2 5 -2..-1;-2 6 0..1
+i:hearthrug -1 4 -2;1 4 -2
+i:selvedge 0 4 -2
+i:strap -2 4 -1
+i:beam -2 0..4 -1;-2 0..5 1
+i:strap -2 1 -1;-2 1 1;-2 4 -1
+i:ashlar -2 0 -1;-2 0 1
+dark_oak_stairs[s,half=top] -2 4 -2
+&sun_cresset -2 2 -2
+chain 0 4 0
+lantern[hanging=true] 0 3 0

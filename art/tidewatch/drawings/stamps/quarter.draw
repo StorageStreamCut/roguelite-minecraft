@@ -1,0 +1,20 @@
+# Narrow berth, locker and reading lamp. Open to the north.
+i:boards -1..1 -1 0..3
+i:beam -1 0..4 3
+i:strap -1 1 3;-1 4 3
+i:beam[axis=z] -1 5 0..3
+i:cupboard -1 0..1 1..2
+i:carving -1 1 1
+%candle_dish -1 2 1
+i:wainscot 0..1 0 3
+i:beam[axis=x] 0..1 1 3
+i:carving 0 1 3
+dark_oak_slab[type=top] 0 0 1..2
+white_carpet 0 1 2
+red_carpet 0 1 1
+dark_oak_trapdoor[s,half=top,open=true] 1 0 2;1 0 1
+dark_oak_stairs[n] 0 0 0
+i:hearthrug 0 -1 -1
+&arms_dusk 0 2 3
+chain 0 5 2
+lantern[hanging=true] 0 4 2

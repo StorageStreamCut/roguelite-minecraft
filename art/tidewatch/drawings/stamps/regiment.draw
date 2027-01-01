@@ -1,0 +1,8 @@
+# A cloth rally mark almost two storeys long, fixed to the stone rail.
+i:beam[axis=x] -1..1 6 0
+i:strap 0 6 0
+red_wool -1..1 1..5 0;0 0 0
+i:hearthrug 0 1..4 0
+i:selvedge -1 1 0;1 1 0;-1 5 0;1 5 0
+i:star 0 3 0
+lightning_rod[facing=down] 0 -1 0

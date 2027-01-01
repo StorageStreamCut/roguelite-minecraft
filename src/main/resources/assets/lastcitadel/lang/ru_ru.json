@@ -198,5 +198,11 @@
   "block.lastcitadel.tide_dial_30": "Звёздный круг · 30",
   "block.lastcitadel.tide_dial_31": "Звёздный круг · 31",
   "block.lastcitadel.tide_eclipse": "Затмение · роза",
-  "block.lastcitadel.tide_kingdom": "За переправой · портал"
+  "block.lastcitadel.tide_kingdom": "За переправой · портал",
+  "block.lastcitadel.tide_warrior": "Основатель · Воин",
+  "block.lastcitadel.tide_mage": "Основатель · Маг",
+  "block.lastcitadel.tide_ranger": "Основатель · Следопыт",
+  "block.lastcitadel.tide_priest": "Основатель · Жрец",
+  "block.lastcitadel.tide_quintain": "Ристалищное чучело",
+  "block.lastcitadel.tide_buckler": "Щит лучника"
 }

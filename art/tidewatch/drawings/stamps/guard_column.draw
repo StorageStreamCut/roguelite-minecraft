@@ -1,0 +1,11 @@
+# Carved red-and-bronze standard with paired side lights.
+t:walk 0 0..6 0
+i:ashlar 0 0..2 -1
+t:arc 0 1 -1
+i:clinker 0 3..6 -1
+t:seam 0 6 -1
+&banner_dawn 0 3 -2
+i:patina_stairs[s,half=top] 0 6 -2
+i:star 0 7 -1
+i:patina_slab 0 8 -1
+&sun_cresset 0 5 -2

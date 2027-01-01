@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "lastcitadel:models/block/tide/mage.obj",
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "flip_v": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "lastcitadel:entity/classes/mage",
+    "enamel": "lastcitadel:entity/classes/mage"
+  }
+}

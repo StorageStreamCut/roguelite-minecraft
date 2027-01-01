@@ -198,5 +198,11 @@
   "block.lastcitadel.tide_dial_30": "Tidal dial 30",
   "block.lastcitadel.tide_dial_31": "Tidal dial 31",
   "block.lastcitadel.tide_eclipse": "The eclipse • rose window",
-  "block.lastcitadel.tide_kingdom": "Beyond the ford • portal"
+  "block.lastcitadel.tide_kingdom": "Beyond the ford • portal",
+  "block.lastcitadel.tide_warrior": "Founder • Warrior",
+  "block.lastcitadel.tide_mage": "Founder • Mage",
+  "block.lastcitadel.tide_ranger": "Founder • Ranger",
+  "block.lastcitadel.tide_priest": "Founder • Priest",
+  "block.lastcitadel.tide_quintain": "Quintain",
+  "block.lastcitadel.tide_buckler": "Bowyer’s mark"
 }

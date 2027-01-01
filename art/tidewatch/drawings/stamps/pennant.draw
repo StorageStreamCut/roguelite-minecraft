@@ -1,0 +1,11 @@
+# Faded madder cloth with stepped tails, fastened to a pine pole.
+i:ashlar 0 0 0
+t:seam 0 1 0
+dark_oak_fence 0 2..9 0
+i:star 0 10 0
+lightning_rod 0 11 0
+red_wool 1..2 7..9 0;3 6..8 0;4 7..8 0;4 5 0
+i:hearthrug 1 8 0;3 6 0;4 8 0
+orange_wool 2 7 0
+i:selvedge 1 7 0;4 6 0
+lantern 0 2 -1

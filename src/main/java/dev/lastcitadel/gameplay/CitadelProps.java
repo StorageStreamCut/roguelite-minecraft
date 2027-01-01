@@ -81,6 +81,15 @@ final class CitadelProps {
                 Shapes.or(box(.5,0,5,15.5,4,10),box(2,4,5,14,10,7)));
         add("polearm_rack", Mount.FLOOR, 0, box(.5,0,2,15.5,16,13.5),
                 Shapes.or(box(.5,0,4,15.5,5,10),box(2,5,5,6,14.5,7),box(8,5,5,16,12,7)));
+        // B-R01 static displays. The four C-R04 bind trees have no controller or animation data.
+        for (String id : new String[]{"warrior", "mage", "ranger", "priest"}) {
+            add("tide_" + id, Mount.FLOOR, 0, box(2,0,2,14,16,14),
+                    Shapes.or(box(1,0,1.5,15,9,14.5),box(3,9,3,13,16,13)));
+        }
+        add("tide_quintain", Mount.FLOOR, 0, Shapes.or(box(1,0,1,15,3,15),box(5,3,5,11,16,11)),
+                Shapes.or(box(0,0,4,16,7,12),box(4,7,4,12,15,12)));
+        add("tide_buckler", Mount.FLOOR, 0, Shapes.or(box(1,0,2,15,3,15),box(5,3,5,11,16,11)),
+                box(1,0,3,15,13,12));
         BLOCKS.register(bus);
         ITEMS.register(bus);
     }

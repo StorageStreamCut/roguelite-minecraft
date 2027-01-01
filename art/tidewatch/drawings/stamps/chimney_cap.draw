@@ -1,0 +1,7 @@
+i:clinker -1..1 0..6 0;0 0..6 -1..1
+polished_blackstone 0 1 -1..1;-1..1 1 0
+t:seam 0 5 -1..1;-1..1 5 0
+i:ashlar -1..1 7 -1..1
+i:fret -1..1 8 -1..1
+campfire 0 8 0
+i:patina_slab -1..1 9 -1..1

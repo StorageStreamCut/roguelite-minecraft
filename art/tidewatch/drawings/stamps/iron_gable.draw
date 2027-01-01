@@ -1,0 +1,20 @@
+# Lozenge window and hammer truss at the end of the armoury.
+i:boards -6..6 7..8 0;-5..5 9 0;-4..4 10 0;-3..3 11 0;-2..2 12 0;-1..1 13 0;0 14 0
+i:beam[axis=x] -6..6 7 0
+i:beam -4 7..10 0;4 7..10 0;-2 7..12 0;2 7..12 0;0 12..14 0
+i:strap -4 7 0;4 7 0;-2 7 0;2 7 0
+i:carving -2 10 0;2 10 0;0 12 0
+i:lens -1..1 8..11 0;-3 8..10 0;3 8..10 0
+&sunrose -1 8 0
+i:patina_stairs[e] -7 8 -1;-6 9 -1;-5 10 -1;-4 11 -1;-3 12 -1;-2 13 -1;-1 14 -1
+i:patina_stairs[w] 7 8 -1;6 9 -1;5 10 -1;4 11 -1;3 12 -1;2 13 -1;1 14 -1
+i:brace -4 10 -1;4 10 -1;-5 9 -1;5 9 -1;-6 8 -1;6 8 -1
+i:beam -2 9..12 -1;2 9..12 -1
+i:carving -2 10 -1;2 10 -1
+i:beam[axis=x] -3..3 8 -1
+i:beam[axis=x] -3..3 11 -1
+i:star 0 11 -1
+&moon_cresset -4 10 -2;4 10 -2
+i:kiln 0 14 -1
+i:patina 0 15 -1
+lightning_rod 0 16 -1

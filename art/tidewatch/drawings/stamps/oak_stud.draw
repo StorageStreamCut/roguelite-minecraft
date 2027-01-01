@@ -1,0 +1,9 @@
+# Wall rib, one block proud of a timber-and-plaster bay.
+i:ashlar 0 0..1 0
+i:beam 0 2..6 0
+i:strap 0 2 0;0 6 0
+i:carving 0 5 0
+dark_oak_stairs[s,half=top] 0 5 -1
+i:beam[axis=z] 0 6 -1
+i:strap 0 6 -1
+%wall_lantern 0 3 -1

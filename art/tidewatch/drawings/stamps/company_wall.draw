@@ -1,0 +1,22 @@
+# Red standards in a roofed walk above the main doors.
+i:boards -6..6 6..8 0;-5..5 9..10 0;-4..4 11 0;-3..3 12 0;-2..2 13 0;-1..1 14 0
+i:beam[axis=x] -6..6 6 0;-5..5 10 0
+i:strap -4 6 0;4 6 0
+i:beam -4 7..10 0;4 7..10 0;-2 7..12 0;2 7..12 0;0 10..14 0
+i:lens -3 7..9 0;3 7..9 0;-1..1 7..9 0;-1 11..12 0;1 11..12 0
+i:carving -2 10 0;2 10 0;0 13 0
+i:patina_stairs[e] -6 9 -1;-5 10 -1;-4 11 -1;-3 12 -1;-2 13 -1;-1 14 -1
+i:patina_stairs[w] 6 9 -1;5 10 -1;4 11 -1;3 12 -1;2 13 -1;1 14 -1
+i:beam -3 9..11 -1;3 9..11 -1
+i:beam[axis=x] -2..2 10 -1
+&arms_dawn 0 10 -2
+i:star 0 14 -1
+i:patina 0 15 -1
+i:brace -4..4 6 -1..-2
+i:beam[axis=x] -4..4 6 -3
+i:carving -4 6 -3;0 6 -3;4 6 -3
+dark_oak_fence -4..4 7 -3;-4 7 -2..-1;4 7 -2..-1
+i:strap -4 7 -3;0 7 -3;4 7 -3
+lantern -4 8 -3;4 8 -3
+&banner_dawn -4 5 -4;4 5 -4;0 5 -4
+i:patina_stairs[s,half=top] -4..4 5 -3

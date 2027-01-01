@@ -1,0 +1,18 @@
+# Four small bays receive the four enamel founders. Panel faces south.
+i:ashlar -2..2 0..7 0
+t:guilloche -2..2 1 0;-2..2 6 0
+i:kiln -1..1 2..5 0
+i:leaded 0 2..5 0
+&vesper_arch 2 0 1 S
+i:ashlar_stairs[n,half=top] -2..2 6 1
+t:guilloche -2..2 7 1
+i:ashlar -1..1 0 2
+i:ashlar_stairs[e] -1 0 2
+i:ashlar_stairs[w] 1 0 2
+i:star 0 0 2
+t:lamp 0 0 1
+i:kiln -1..1 -1 2..3
+t:lamp 0 -1 3
+i:star 0 6 1
+&sun_cresset 0 6 2 S
+&banner_dawn -1 3 1 S;1 3 1 S

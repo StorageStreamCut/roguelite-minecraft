@@ -1,0 +1,6 @@
+i:brace -1..1 0 0
+i:strap -1 0 0;1 0 0
+coal_block -1..1 1 0
+polished_blackstone_slab 0 2 0
+dark_oak_trapdoor[s,open=true] -1..1 1 -1
+i:embers 1 0 0

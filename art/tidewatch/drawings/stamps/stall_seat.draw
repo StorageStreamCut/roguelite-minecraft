@@ -1,0 +1,7 @@
+# Small tier of two seats.
+i:boards -1..1 0 1
+i:brace -1..1 1 1
+dark_oak_stairs[s] -1..1 0 0
+dark_oak_trapdoor[n,open=true] -1..1 1 0
+i:carving 0 1 1
+&arms_dawn 0 2 0

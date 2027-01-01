@@ -1,0 +1,6 @@
+i:beam 0 0..4 -1;0 0..5 1
+i:strap 0 1 -1;0 1 1;0 4 -1
+i:ashlar 0 0 -1;0 0 1
+dark_oak_stairs[s,half=top] 0 4 -2
+&sun_cresset 0 2 -2
+i:selvedge 0 5 -2..-1;0 6 0..1

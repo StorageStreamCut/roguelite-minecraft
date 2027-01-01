@@ -1,0 +1,9 @@
+# Counter and hood at an open yard window.
+i:wainscot -1..1 0 0
+i:carving 0 0 0
+air -1..1 1..3 0
+dark_oak_slab[type=top] -1..1 0 -1
+i:beam[axis=x] -2..2 4 0
+i:patina_stairs[s] -2..2 4 -1
+@oak_stud -2 0 -1;2 0 -1
+lantern[hanging=true] -1 3 -1;1 3 -1

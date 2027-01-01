@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,half=lower": {
+      "model": "lastcitadel:block/tide/warrior",
+      "y": 0
+    },
+    "facing=east,half=lower": {
+      "model": "lastcitadel:block/tide/warrior",
+      "y": 90
+    },
+    "facing=south,half=lower": {
+      "model": "lastcitadel:block/tide/warrior",
+      "y": 180
+    },
+    "facing=west,half=lower": {
+      "model": "lastcitadel:block/tide/warrior",
+      "y": 270
+    },
+    "facing=north,half=upper": {
+      "model": "lastcitadel:block/tide/empty",
+      "y": 0
+    },
+    "facing=east,half=upper": {
+      "model": "lastcitadel:block/tide/empty",
+      "y": 90
+    },
+    "facing=south,half=upper": {
+      "model": "lastcitadel:block/tide/empty",
+      "y": 180
+    },
+    "facing=west,half=upper": {
+      "model": "lastcitadel:block/tide/empty",
+      "y": 270
+    }
+  }
+}

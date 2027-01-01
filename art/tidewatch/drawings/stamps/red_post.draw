@@ -1,0 +1,15 @@
+# Gatepost with a rolled banner and an iron boss.
+i:ashlar 0 0..1 0
+t:arc 0 1 0
+i:beam 0 2..6 0
+i:strap 0 2 0;0 5 0
+i:carving 0 6 0
+&banner_dawn 0 3 -1
+&arms_dawn 0 3 1 S
+dark_oak_stairs[s,half=top] 0 5 -1
+dark_oak_stairs[n,half=top] 0 5 1
+i:slate 0 6 -1..1
+i:patina_slab 0 7 -1..1
+i:star 0 7 0
+lightning_rod 0 8 0
+%wall_lantern 0 2 -1
