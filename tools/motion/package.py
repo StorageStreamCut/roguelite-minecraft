@@ -68,14 +68,14 @@ def table(rows):
 def start(revision, jar_hash):
     return f"""# LastCitadel · Передача C → A и B
 
-**C-R05 · WAITING_FOR_APPROVAL** · Minecraft 1.21.1 · NeoForge 21.1.269 · Java 21
+**C-R05 · APPROVED** · Minecraft 1.21.1 · NeoForge 21.1.269 · Java 21
 
 [Точный коммит {revision}]({GITHUB}{revision}) в ветке `feature/remaster-3d-props`.
 
 1. Полностью распакуйте ZIP. Откройте [START.html](START.html) в браузере или отдельные [MP4](docs/handoff/motion/). Для обеих скоростей оставьте скорость плеера 1×. Времена планов приведены в [справочнике](art/motion/README.md).
 2. Прочитайте [инструкцию для A и B](docs/handoff/c-to-ab-classes.md) перед переносом в свои ветки. Там перечислены исходники C-R01–C-R05, зависимости, команды сборки и границы интеграции.
 3. [Таблица клипов](reference/clips.csv) содержит ключи загрузчика и локальное время в мс. [Таблица креплений](reference/anchors.csv) даёт иерархию и исходные локальные преобразования. Для положения в текущем кадре нужен `ClassFigure.toBone` после `pose`.
-4. [Журнал C](docs/handoff/agent-c.md) фиксирует объём проверки. Решение владельца по C-R05 ещё не записано. Анимации воспроизведены в клиенте отдельно от боевой логики.
+4. [Журнал C](docs/handoff/agent-c.md) фиксирует объём проверки. Владелец одобрил C-R05. Работа C завершена. Анимации воспроизведены в клиенте отдельно от боевой логики.
 
 Для сборки из корня выполните `.\\gradlew.bat assemble` на Windows или `./gradlew assemble` на Linux и macOS. Требуется JDK 21. Сборка C в `reference/lastcitadel-0.1.0.jar` нужна для сверки. В ветках A/B используйте собственный итоговый JAR. Одновременно два варианта `lastcitadel` устанавливать нельзя.
 

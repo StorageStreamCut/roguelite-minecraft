@@ -1,6 +1,6 @@
 # «Четыре клятвы» · Риги и движения C-R05
 
-**WAITING_FOR_APPROVAL** · 01.01.2027 · [Передача A и B](../../docs/handoff/c-to-ab-classes.md) · [Состояние и проверки](../../docs/handoff/agent-c.md) · [Просмотр после распаковки](../../docs/handoff/motion/index.html).
+**APPROVED** · 01.01.2027 · [Передача A и B](../../docs/handoff/c-to-ab-classes.md) · [Состояние и проверки](../../docs/handoff/agent-c.md) · [Просмотр после распаковки](../../docs/handoff/motion/index.html).
 
 [Коммит с исходниками, экспортами и шестью записями](https://github.com/StorageStreamCut/roguelite-minecraft/commit/f377c867accbe8ca8f10db991cb1915cc15340f6). В нём 4 рига и 37 клипов. Геометрия и атласы [C-R04](../classes/README.md) сохранены. Для движения используются отдельные риги с подвижными частями. Привязка событий матча остаётся у B.
 
