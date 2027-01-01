@@ -1,0 +1,12 @@
+*.nbt binary
+*.schem binary
+*.mca binary
+*.dat binary
+*.draw text eol=lf
+*.shots text eol=lf
+*.mjs text eol=lf
+*.py text eol=lf
+*.java text eol=lf
+*.gradle text eol=lf
+*.mcmeta text eol=lf
+*.json text eol=lf

@@ -1,0 +1,8 @@
+[
+  {"key":"customs","title":"Застава солеваров","role":"START","centre":[-55,84,27],"doors":{"NORTH":0}},
+  {"key":"scales","title":"Площадь весов","role":"BATTLE","centre":[-55,84,-28],"doors":{"SOUTH":0,"EAST":0}},
+  {"key":"spillway","title":"Сухой водосброс","role":"CONNECTOR","centre":[0,84,-28],"doors":{"WEST":0,"EAST":4}},
+  {"key":"glass","title":"Стекольный ряд","role":"BATTLE","centre":[55,88,-28],"doors":{"WEST":0,"SOUTH":0}},
+  {"key":"dyers","title":"Двор красильщиков","role":"BATTLE","centre":[55,88,27],"doors":{"NORTH":0,"WEST":0}},
+  {"key":"belfry","title":"Площадь Глухого звона","role":"OBJECTIVE","centre":[0,88,27],"doors":{"EAST":0}}
+]
