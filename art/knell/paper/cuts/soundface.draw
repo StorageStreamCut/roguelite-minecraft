@@ -1,0 +1,33 @@
+# Two tiers of open tracery, the sound chamber deeper than the lower loggia.
+# The great clock only covers the face towards the dyers, to preserve daylight through the shell.
+k:stone -5..-4 0..28 -6;4..5 0..28 -6
+k:soot -5..5 0..1 -6
+k:stone -5..5 8 -6;-5..5 18..19 -6;-5..5 27..28 -6
+k:coping -5..5 8 -7;-5..5 18 -7;-5..5 28 -7
+k:moss -5..-4 0..1 -7;4..5 0..1 -7
+k:pale -4 2..6 -7;4 2..6 -7;-4 9..14 -7;4 9..14 -7
+k:coping -5..-4 6 -7;4..5 6 -7;-5..-4 14 -7;4..5 14 -7
+k:soot -3 6..7 -6;3 6..7 -6;-2 7 -6;2 7 -6
+k:stone -3 14..17 -6;3 14..17 -6;-2 15..17 -6;2 15..17 -6;-1 16..17 -6;1 16..17 -6;0 17 -6
+k:pale -3 6 -7;3 6 -7;-2 7 -7;2 7 -7;-3 14 -7;3 14 -7;-2 15 -7;2 15 -7;-1 16 -7;1 16 -7;0 17 -7
+stone_brick_stairs[w,half=top] -3 5 -6;-2 6 -6;-1 7 -6;-3 13 -6;-2 14 -6;-1 15 -6
+stone_brick_stairs[e,half=top] 3 5 -6;2 6 -6;1 7 -6;3 13 -6;2 14 -6;1 15 -6
+tuff_brick_stairs[n,half=top] 0 7 -6;0 16 -6
+k:rosette 0 8 -8;0 18 -8
+k:soot -5 9..17 -6;5 9..17 -6
+k:coping -5..-4 19 -7;4..5 19 -7
+k:pale -4 20..26 -7;4 20..26 -7
+k:soot -3 20..26 -6;3 20..26 -6;0 20..26 -6
+k:window -3 21..23 -6;3 21..23 -6
+tuff_brick_wall 0 20..25 -7;-3 20..24 -7;3 20..24 -7
+k:stone -2 25..26 -6;2 25..26 -6;-1 26 -6;1 26 -6
+tuff_brick_stairs[w,half=top] -2 24 -6;1 25 -6
+tuff_brick_stairs[e,half=top] 2 24 -6;-1 25 -6
+k:coping -4..4 27 -7
+k:rosette -3 26 -7;3 26 -7;0 26 -7
+k:pale -4 15..17 -6;4 15..17 -6
+tuff_brick_wall -5 3..6 -7;5 3..6 -7;-5 9..13 -7;5 9..13 -7
+k:waylight -4 4 -7;4 4 -7;-4 13 -7;4 13 -7
+tuff_brick_stairs[s,half=top] -5 17 -7;5 17 -7
+dark_oak_log[axis=x] -5..5 19 -6
+iron_bars -1..1 9 -6

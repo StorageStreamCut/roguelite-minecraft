@@ -1,0 +1,27 @@
+# Bronze bell, cast before the covenant. Mouth at +1. One lip split, clapper motionless.
+# Lower ring on an octagon. Empty inside, visible from the street below.
+waxed_exposed_cut_copper -1..1 1 -3;-1..1 1 3;-3 1 -1..1;3 1 -1..1
+waxed_weathered_cut_copper -2 1 -2;2 1 -2;-2 1 2;2 1 2
+waxed_exposed_cut_copper_stairs[s] -1..1 2 -3
+waxed_exposed_cut_copper_stairs[n] -1..1 2 3
+waxed_exposed_cut_copper_stairs[e] -3 2 -1..1
+waxed_exposed_cut_copper_stairs[w] 3 2 -1..1
+waxed_weathered_cut_copper -2..2 2 -2;-2..2 2 2;-2 2 -1..1;2 2 -1..1
+waxed_exposed_copper -1..1 3..4 -2;-1..1 3..4 2;-2 3..4 -1..1;2 3..4 -1..1
+waxed_cut_copper -1 3..4 -1;1 3..4 -1;-1 3..4 1;1 3..4 1
+waxed_weathered_cut_copper_stairs[s] -1..1 5 -2
+waxed_weathered_cut_copper_stairs[n] -1..1 5 2
+waxed_weathered_cut_copper_stairs[e] -2 5 -1..1
+waxed_weathered_cut_copper_stairs[w] 2 5 -1..1
+k:verdigris -1..1 5 -1..1
+waxed_cut_copper -1..1 6 -1..1
+waxed_exposed_cut_copper_slab -1..1 7 0
+polished_blackstone_brick_wall 0 7 0
+chain 0 0..4 0
+k:soot 0 -1 0
+waxed_cut_copper_slab 0 -2 0
+k:waylight 0 3 -2;0 3 2;2 3 0;-2 3 0
+k:crack -2 2 -2;-2 3 -1;-2 4 -1;-1 4 -1
+k:rift -2 3 -1
+air -2 1 -2;-1 1 -3
+waxed_oxidized_cut_copper_slab[type=top] -1 1 -3
