@@ -37,11 +37,11 @@ class PurchaseQuoteTest {
 
     @Test void graphicsAndWidgetEdgesDifferByAtMostHalfAGuiPixel() {
         for (int w : new int[]{320, 427, 480, 640, 853, 1280, 1920}) for (int h : new int[]{240, 270, 360, 720, 1080}) {
-            var viewport = UiViewport.fit(w, h);
-            assertEquals(w / 2f, viewport.x(800), .5001f);
-            assertEquals(h / 2f, viewport.y(450), .5001f);
-            assertTrue(viewport.x(0) >= 0 && viewport.x(1600) <= w);
-            assertTrue(viewport.y(0) >= 0 && viewport.y(900) <= h);
+            var viewport = UiViewport.panel(w, h, 262, 140);
+            assertEquals(w / 2f, viewport.x(131), .5001f);
+            assertEquals(h / 2f, viewport.y(70), .5001f);
+            assertTrue(viewport.x(0) >= 0 && viewport.x(262) <= w);
+            assertTrue(viewport.y(0) >= 0 && viewport.y(140) <= h);
         }
     }
 }

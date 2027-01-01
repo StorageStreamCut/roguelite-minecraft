@@ -1,6 +1,5 @@
 package dev.lastcitadel.client;
 
-import java.util.Locale;
 import org.lwjgl.glfw.GLFW;
 import static dev.lastcitadel.api.Contract.*;
 import static dev.lastcitadel.client.CitadelUi.*;
@@ -28,8 +27,11 @@ final class RewardScreen extends CitadelScreen {
         return null;
     }
 
-    private int step() { return Math.min(488, 1464 / Math.max(1, view.options().size())); }
-    private int start() { return 800 - step() * view.options().size() / 2; }
+    @Override protected int panelWidth() { return 354; }
+    @Override protected int panelHeight() { return 192; }
+
+    private int step() { return Math.min(146, 339 / Math.max(1, view.options().size())); }
+    private int start() { return 177 - step() * view.options().size() / 2; }
 
     @Override protected void build() {
         if (view.options().isEmpty()) return;
@@ -40,11 +42,11 @@ final class RewardScreen extends CitadelScreen {
         int i = 0;
         for (var item : view.options()) {
             var key = ChoiceKey.of(item);
-            control(start() + i++ * step() + 8, 151, step() - 16, 522, key, item.name(), true,
+            control(start() + i++ * step() + 1, 42, step() - 3, 104, key, item.name(), true,
                     "", () -> inspect(key)).custom();
         }
-        confirm = button(1153, 726, 367, 67, "Принять награду", selected().enabled(), true, "",
-                this::acceptPreview).keycap("Enter");
+        confirm = button(190, 152, 155, 19, "Принять награду", selected().enabled(), true, "",
+                this::acceptPreview);
     }
 
     @Override protected void inspect(Object key) {
@@ -82,41 +84,27 @@ final class RewardScreen extends CitadelScreen {
     @Override protected void content(CitadelUi ui) {
         var objective = view.run().objective();
         boolean chest = objective.id().equals(id("treasure"));
-        String source = chest ? objective.title().split(" · ", 2)[0] : "";
-        ui.banner(source.isEmpty() ? "Личная награда" : source + "  ·  Личная награда", "Выберите награду");
+        String source = chest ? objective.title().split(" · ", 2)[0] : "Личная награда";
+        ui.header(source);
         String[] parts = view.message().split("  ·  ");
         String time = parts[parts.length - 1];
         if (time.matches("[0-9]{1,6} с")) {
             int seconds = Integer.parseInt(time.substring(0, time.length() - 2));
-            ui.art(Art.GLASS, 1388, 106, 39);
-            ui.center(CitadelUi.clock(seconds), 1465, 106, 25, 115, seconds <= 5 ? UiTheme.DANGER : ui.theme.highlight);
-        }
-        if (chest) {
-            Art mark = source.startsWith("Золот") ? Art.GOLDEN : source.startsWith("Серебр") ? Art.SILVER
-                    : source.startsWith("Бронз") ? Art.BRONZE : Art.COIN;
-            ui.art(mark, 115, 77, 74);
+            ui.label(clock(seconds), 10, 32, 54, seconds <= 5 ? UiTheme.DANGER : ui.theme.key);
         }
         String balance = parts.length >= 3 && parts[1].startsWith("+") ? parts[1] : "Общий кошелёк";
-        ui.art(Art.COIN, 187, 67, 33);
-        ui.title(String.valueOf(view.run().wallet()), 211, 65, 34, 162, ui.theme.highlight);
-        ui.label(balance, 168, 102, 17, 245, ui.theme.label);
-        if (view.options().isEmpty()) ui.heading("Выбор завершён", 800, 415, 46, 850, ui.theme.key);
+        ui.right(balance, ui.width - 30 - ui.measure(String.valueOf(view.run().wallet())), 32, 155, ui.theme.label);
+        ui.wallet(view.run().wallet());
+        if (view.options().isEmpty()) ui.center("Выбор завершён", ui.width / 2, 91, 220, ui.theme.key);
         int i = 0;
         for (var item : view.options()) card(ui, item, start() + step() / 2 + i++ * step());
-
-        ui.art(crest(self().classId()), 110, 759, 62);
-        String kind = view.options().size() == 1 ? "Личная награда" : "Одна на выбор";
-        ui.eyebrow(kind + "  ·  " + Words.name(self().classId()), 164, 742, 844);
-        var item = selected();
-        String duration = item == null ? "" : item.description().startsWith("Уникальная · ")
-                ? "Открытая реликвия на этот забег" : item.description().contains(" · Оружие\n")
-                ? "Оружие до конца забега" : "Усиление до конца забега";
-        ui.title(duration, 162, 778, 33, 792, ui.theme.paper);
-        footer(ui, "Сравнить награды", "Закрыть", ClientNetwork.menuKey() + "     Вернуться к выбору, пока есть время");
+        ui.label("Одна на выбор  ·  " + Words.name(self().classId()), 10, 162, 175, ui.theme.label);
+        footer("← →  Осмотр     Esc  Закрыть     " + ClientNetwork.menuKey() + "  Вернуться к выбору");
     }
 
     private void card(CitadelUi ui, Option item, int cx) {
-        boolean hot = ChoiceKey.of(item).equals(preview);
+        var key = ChoiceKey.of(item);
+        boolean selected = key.equals(preview);
         var text = item.description().split("\n", 2);
         String[] caption = text[0].split(" · ", 2);
         boolean hasLabel = text.length == 2 && caption.length == 2;
@@ -127,24 +115,28 @@ final class RewardScreen extends CitadelScreen {
             case "Бронзовая" -> 0xffe3bba4;
             default -> ui.theme.key;
         };
-        int width = step() - 56;
-        var lines = ui.wrap(hasLabel ? text[1] : item.description(), 20, width);
-        boolean dense = lines.size() > 5;
-        int y = dense ? 255 : 300;
-        boolean hover = ChoiceKey.of(item).equals(pointedKey());
-        int size = dense ? 151 : 205;
-        MenuArt.option(ui, item, cx, y, hot ? size : hover ? size - 13 : size - 29);
-        if (hot) ui.art(Art.POINTER, cx, y - size / 2 - 18, 26);
-        int row = dense ? 356 : 435;
-        ui.center(grade.toUpperCase(Locale.ROOT), cx, row, 17, width, color);
-        ui.heading(item.name(), cx, row + 41, hot ? 40 : 36, width, hot ? ui.theme.highlight : ui.theme.paper);
-        int limit = dense ? 7 : 5;
-        int pages = Math.max(1, Math.ceilDiv(lines.size(), limit));
-        if (hot) { detailPages = pages; detailPage = Math.min(detailPage, pages - 1); }
-        int first = hot ? detailPage * limit : 0;
-        ui.lines(lines.subList(first, Math.min(first + limit, lines.size())), cx, row + 83, 20, 26, true, hot ? ui.theme.paper : ui.theme.label);
-        String note = pages > 1 ? "PgUp / PgDn   ·   " + (first / limit + 1) + " / " + pages
-                : hasLabel ? caption[1] + "   ·   " + Words.name(self().classId()) : Words.name(self().classId());
-        ui.center(note, cx, 655, 18, width, hot ? ui.theme.key : ui.theme.subtle);
+        int w = step() - 11;
+        ui.row(cx - step() / 2 + 1, 42, step() - 3, 104, selected, key.equals(pointedKey()));
+        // One line for icon + rarity leaves seven full text lines in the same card.
+        int captionWidth = Math.min(w, 23 + ui.measure(grade));
+        int left = cx - captionWidth / 2;
+        MenuArt.option(ui, item, left + 10, 55, 20);
+        ui.label(grade, left + 23, 55, w - 23, color);
+        var name = ui.wrap(item.name(), w);
+        var description = ui.wrap(hasLabel ? text[1] : item.description(), w);
+        int count = name.size() + description.size();
+        int limit = count > 7 ? 6 : 7;
+        int pages = Math.max(1, Math.ceilDiv(count, limit));
+        if (selected) {
+            detailPages = pages;
+            detailPage = Math.min(detailPage, pages - 1);
+        }
+        int page = selected ? detailPage : 0;
+        int from = page * limit, to = Math.min(count, from + limit);
+        int titles = Math.max(0, Math.min(to, name.size()) - from);
+        if (titles > 0) ui.lines(name.subList(from, from + titles), cx, 72, true, ui.theme.paper);
+        if (to > name.size()) ui.lines(description.subList(Math.max(0, from - name.size()), to - name.size()),
+                cx, 72 + titles * 11, true, ui.theme.label);
+        if (pages > 1) ui.center("PgUp/Dn " + (page + 1) + "/" + pages, cx, 138, w, ui.theme.key);
     }
 }

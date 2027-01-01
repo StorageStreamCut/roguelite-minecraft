@@ -1,5 +1,6 @@
 package dev.lastcitadel.client;
 
+import dev.lastcitadel.client.classselect.WeaponPreview;
 import java.util.List;
 import org.lwjgl.glfw.GLFW;
 import static dev.lastcitadel.api.Contract.*;
@@ -23,11 +24,6 @@ final class ChoicesScreen extends CitadelScreen {
     private boolean merchant() { return panel() == Panel.SHOP; }
     private boolean wallet() { return merchant() || panel() == Panel.EVENT; }
     private boolean readOnly() { return panel() == Panel.RELICS || panel() == Panel.ARMORY; }
-    @Override protected Scene background() {
-        if (panel() == Panel.TAILOR && stock.isEmpty()) return Scene.KEEP;
-        return merchant() ? Scene.SHOP : Scene.SKY;
-    }
-
     // Profiles.options only lists unlocked items. In these two panels the disabled row is the current setting.
     static boolean applied(Panel panel, Option item) {
         return (panel == Panel.CHALLENGES || panel == Panel.TAILOR) && !item.enabled();
@@ -69,17 +65,27 @@ final class ChoicesScreen extends CitadelScreen {
         return merchant() && item.target().equals(view.run().runId()) && item.id().equals(id("leave_market"));
     }
 
+    private boolean wardrobeHint() { return emptyWardrobe(panel(), view.options()); }
+
+    @Override protected int panelWidth() { return quote != null ? 262 : wardrobeHint() ? 254 : 350; }
+    @Override protected int panelHeight() { return quote != null ? 140 : wardrobeHint() ? 110 : 196; }
+
     @Override protected void build() {
         if (quote != null) {
-            button(458, 565, 326, 69, "Отмена", true, false, "", this::cancel).keycap("Esc");
-            button(817, 565, 326, 69, "Подтвердить", true, true, "", this::confirm)
-                    .caption(verbLabel(quote.offer())).keycap("Enter");
+            button(9, 100, 118, 19, "Отмена", true, false, "", this::cancel);
+            button(135, 100, 118, 19, "Подтвердить", true, true, "", this::confirm);
             return;
         }
         boolean opening = stock.isEmpty();
         finish = view.options().stream().filter(this::isFinish).findFirst().orElse(null);
         stock = view.options().stream().filter(o -> !isFinish(o)).toList();
-        if (emptyWardrobe(panel(), stock)) stock = List.of();
+        if (wardrobeHint()) {
+            stock = List.of();
+            preview = null;
+            accept = null;
+            button(71, 68, 112, 19, "Закрыть", true, false, "", this::onClose);
+            return;
+        }
         pages = Math.max(1, Math.ceilDiv(stock.size(), PAGE));
         page = Math.min(page, pages - 1);
         var selected = current();
@@ -87,28 +93,28 @@ final class ChoicesScreen extends CitadelScreen {
         if (selected == null && !stock.isEmpty()) selected = stock.get(page * PAGE);
         preview = selected == null ? null : ChoiceKey.of(selected);
         if (selected != null) page = stock.indexOf(selected) / PAGE;
-        int x = merchant() ? 77 : 110, w = merchant() ? 450 : 612;
         for (int i = page * PAGE; i < Math.min(stock.size(), (page + 1) * PAGE); i++) {
             var o = stock.get(i);
             ChoiceKey key = ChoiceKey.of(o);
-            control(x, row(i), w, rowHeight(), key, name(o), true, "",
+            control(8, row(i), 155, stride() - 1, key, name(o), true, "",
                     () -> {
                         select(key);
                         if (!merchant() && !readOnly()) acceptPreview();
                     }).custom();
         }
+        if (panel() == Panel.ARMORY && selected != null) rotateModel(198, 33, 116, 59);
         if (pages > 1) {
-            button(x, 630, 67, 45, "<", page > 0, false, "Назад", () -> turn(-1));
-            button(x + w - 67, 630, 67, 45, ">", page + 1 < pages, false, "Далее", () -> turn(1));
+            button(8, 136, 28, 16, "<", page > 0, false, "Назад", () -> turn(-1));
+            button(135, 136, 28, 16, ">", page + 1 < pages, false, "Далее", () -> turn(1));
         }
-        if (finish != null && leader())
-            button(76, 681, 449, 60, finish.name(), finish.enabled(), false,
-                    "Порталы откроются для всей группы.", () -> perform(finish)).badge(Art.CROWN);
-        if (!merchant()) button(110, 726, 296, 64, "Закрыть", true, false, "", this::onClose);
-        if (!readOnly() && !stock.isEmpty()) {
-            accept = button(1084, 727, 429, 65, merchant() ? "Купить" : "Выбрать", false, true,
-                    "", this::acceptPreview);
-        } else accept = null;
+        if (finish != null)
+            button(8, 156, 155, 19, finish.name(), leader() && finish.enabled(), false,
+                    leader() ? "Порталы откроются для всей группы" : "Покупки завершает лидер",
+                    () -> perform(finish));
+        else button(8, 156, 155, 19, "Закрыть", true, false, "", this::onClose);
+        accept = !readOnly() && !stock.isEmpty()
+                ? button(171, 156, 171, 19, merchant() ? "Купить" : "Выбрать", false, true, "", this::acceptPreview)
+                : null;
         updateAction();
     }
 
@@ -117,14 +123,12 @@ final class ChoicesScreen extends CitadelScreen {
         if (accept == null || item == null) return;
         accept.active = item.enabled() && (!wallet() || view.run().wallet() >= item.price());
         if (applied(panel(), item)) {
-            String state = panel() == Panel.CHALLENGES ? "Выбрано" : item.id().equals(EMPTY) ? "Снято" : "Надето";
-            accept.keycap(null).badge(Art.TICK).caption(state);
+            accept.caption(panel() == Panel.CHALLENGES ? "Выбрано" : item.id().equals(EMPTY) ? "Снято" : "Надето");
             return;
         }
-        String label = verbLabel(item) + (revive(item) ? " " + recipient(item) : "");
-        accept.keycap(accept.active ? "Enter" : null).badge(accept.active ? null : Art.LOCK);
-        accept.caption(accept.active ? label + (item.price() > 0 ? "   ·   " + item.price() : "")
-                : wallet() && view.run().wallet() < item.price() ? "Недостаточно монет" : "Недоступно");
+        String label = verbLabel(item) + (item.price() > 0 ? "  ·  " + item.price() : "");
+        accept.caption(accept.active ? label : wallet() && view.run().wallet() < item.price()
+                ? "Недостаточно монет" : "Недоступно");
     }
 
     private boolean revive(Option o) {
@@ -148,14 +152,8 @@ final class ChoicesScreen extends CitadelScreen {
         return o.price() > 0 ? "Оплатить" : "Выбрать";
     }
 
-    private int rowHeight() { return merchant() && pages > 1 ? 66 : 75; }
-
-    private int row(int index) {
-        int base = 214 + index % PAGE * (rowHeight() + 4);
-        if (!merchant()) return base;
-        int first = page * PAGE;
-        return revive(stock.get(index)) && !revive(stock.get(first)) ? base + 48 : base;
-    }
+    private int stride() { return pages > 1 ? 19 : 22; }
+    private int row(int index) { return 40 + index % PAGE * stride(); }
 
     private Option current() {
         if (preview == null) return null;
@@ -171,7 +169,10 @@ final class ChoicesScreen extends CitadelScreen {
     }
 
     private void select(ChoiceKey key) {
-        if (!key.equals(preview)) detailPage = 0;
+        if (!key.equals(preview)) {
+            detailPage = 0;
+            previewAngle = 0;
+        }
         preview = key;
         updateAction();
     }
@@ -264,144 +265,118 @@ final class ChoicesScreen extends CitadelScreen {
 
     @Override protected void content(CitadelUi ui) {
         if (quote != null) { confirmation(ui); return; }
-        Art mark = switch (panel()) {
-            case SHOP -> Art.COIN;
-            case EVENT -> Art.EVENT;
-            case CHALLENGES -> Art.BANNER;
-            case TAILOR -> Art.CROWN;
-            case ARMORY -> Art.BATTLE;
-            case RELICS -> Art.GOLDEN;
-            default -> Art.ROSE;
-        };
         String event = panel() == Panel.EVENT ? view.run().objective().title() : "";
-        ui.header(mark, wallet() ? Words.name(view.party().worldId()) : "Последняя цитадель",
-                event.isBlank() ? title.getString() : event);
-        if (wallet()) ui.wallet(view.run().wallet());
-        if (panel() == Panel.TAILOR && stock.isEmpty()) {
-            ui.title("Украшений пока нет", 104, 314, 54, 680, ui.theme.paper);
-            ui.label("Выберите испытание на доске в цитадели.", 104, 406, 23, 680, ui.theme.label);
-            ui.label("Выполните его в забеге, чтобы получить украшение.", 104, 450, 23, 680, ui.theme.label);
-            footer(ui, "Перейти", "Закрыть", "");
+        ui.header(event.isBlank() ? title.getString() : event);
+        if (wardrobeHint()) {
+            ui.label("Украшений пока нет", 10, 32, 234, ui.theme.key);
+            ui.label("Выберите испытание на доске в цитадели.", 10, 44, 234, ui.theme.paper);
+            ui.label("Выполните его, чтобы получить украшение.", 10, 56, 234, ui.theme.label);
+            footer("Esc  ·  Вернуться в лобби");
             return;
         }
-        if (panel() == Panel.EVENT) eventClock(ui, 716, 189);
-        int x = merchant() ? 77 : 110, w = merchant() ? 450 : 612;
-        if (stock.isEmpty()) ui.title(merchant() ? "Предложений больше нет" : "Нет доступных вариантов",
-                x, 322, 30, w, ui.theme.label);
+        if (wallet()) ui.wallet(view.run().wallet());
+        if (panel() == Panel.EVENT) eventClock(ui, 10, 32);
+        else if (!stock.isEmpty()) {
+            String label = merchant() ? "Для класса  ·  " + Words.name(self().classId())
+                    : readOnly() ? "Только просмотр" : "Варианты";
+            ui.label(label, 10, 32, 222, ui.theme.key);
+        }
+        if (stock.isEmpty()) {
+            String message = merchant() ? "Предложений больше нет" : "Нет доступных вариантов";
+            ui.center(message, 175, 78, 325, ui.theme.paper);
+        }
         for (int i = page * PAGE; i < Math.min(stock.size(), (page + 1) * PAGE); i++) {
             Option o = stock.get(i);
-            boolean selected = ChoiceKey.of(o).equals(preview);
-            int y = row(i), cy = y + rowHeight() / 2;
-            if (i % PAGE == 0 || merchant() && revive(o) && !revive(stock.get(i - 1))) {
-                String group = merchant() ? revive(o) ? "Возродить союзника" : "Оружие  ·  " + Words.name(self().classId())
-                        : readOnly() ? "Только просмотр" : "Варианты";
-                ui.eyebrow(group, x + 5, y - 25, w - 10);
-            }
-            boolean hover = ChoiceKey.of(o).equals(pointedKey());
-            if (selected) ui.focus(x - 5, cy);
-            picture(ui, o, x + 45, cy, selected || hover ? 62 : 54);
-            Member member = revive(o) ? target(o) : null;
-            if (member != null) ui.label(Words.name(member.classId()), x + 91, cy + 14, 17, w - 208, ui.theme.label);
-            boolean inUse = applied(panel(), o);
-            if (inUse) ui.art(Art.TICK, x + w - 24, cy, 27);
-            ui.label(revive(o) ? recipient(o) : name(o), x + 91, cy - (member == null ? 0 : 11), 21,
-                    w - (o.price() > 0 ? 208 : inUse ? 143 : 108),
-                    selected || hover ? ui.theme.highlight : o.enabled() || readOnly() ? ui.theme.label : ui.theme.subtle);
-            if (o.price() > 0) {
-                ui.art(Art.COIN, x + w - 79, cy, 33);
-                ui.title("" + o.price(), x + w - 55, cy, 30, 55, o.enabled() ? ui.theme.key : ui.theme.label);
-            }
+            ChoiceKey key = ChoiceKey.of(o);
+            int y = row(i), cy = y + (stride() - 1) / 2;
+            boolean selected = key.equals(preview);
+            ui.row(8, y, 155, stride() - 1, selected, key.equals(pointedKey()));
+            picture(ui, o, 22, cy, panel() == Panel.ARMORY ? 14 : 16, 0);
+            String suffix = o.price() > 0 ? Integer.toString(o.price()) : applied(panel(), o) ? "✓" : "";
+            int color = selected ? ui.theme.highlight : o.enabled() || readOnly() ? ui.theme.paper : ui.theme.label;
+            ui.label(revive(o) ? recipient(o) : name(o), 36, cy, 120 - ui.measure(suffix), color);
+            ui.right(suffix, 159, cy, 57, applied(panel(), o) ? UiTheme.SUCCESS : ui.theme.key);
         }
-        if (pages > 1) ui.center((page + 1) + " / " + pages, x + w / 2, 652, 18, 220, ui.theme.highlight);
-        if (merchant()) {
-            ui.center(leader() ? "Порталы откроются для всей группы." : "Покупки завершает лидер.",
-                    300, 766, 18, 472, ui.theme.label);
-        }
+        if (pages > 1) ui.center((page + 1) + " / " + pages, 85, 144, 90, ui.theme.label);
         if (current() != null) details(ui, current());
-        if (ticks < feedbackUntil) ui.center(feedback, 1305, 638, 19, 425, error ? UiTheme.DANGER : UiTheme.SUCCESS);
-        if (wallet()) stageHint(ui, "Осмотреть");
-        else footer(ui, "Осмотреть", "Закрыть", readOnly() ? "Только просмотр"
-                : panel() == Panel.CHALLENGES ? "Смена испытания сбросит вашу готовность" : "");
+        String hint = switch (panel()) {
+            case SHOP -> leader() ? "Покупки оплачиваются из общего кошелька" : "Покупки завершает лидер     Esc  Закрыть";
+            case ARMORY -> "↑ ↓  Оружие     Мышью  Поворот     Esc  Закрыть";
+            case EVENT -> (leader() ? "Лидер группы" : "Участник группы") + "  ·  Этап " + view.run().stage();
+            case CHALLENGES -> "Смена испытания сбросит вашу готовность";
+            default -> "↑ ↓  Осмотр     Tab  Далее     Esc  Закрыть";
+        };
+        footer(hint);
+        if (ticks < feedbackUntil) feedback(feedback, error ? UiTheme.DANGER : UiTheme.SUCCESS);
     }
 
     static String decisionTime(int ticksLeft) {
         return ticksLeft > 0 ? "На выбор  ·  " + clock(Math.ceilDiv(ticksLeft, 20)) : "";
     }
 
-    private void eventClock(CitadelUi ui, int right, int y) {
+    private void eventClock(CitadelUi ui, int x, int y) {
         int ticksLeft = view.run().objective().ticksLeft();
-        ui.right(decisionTime(ticksLeft), right, y, 19, 300, ticksLeft <= 100 ? UiTheme.DANGER : ui.theme.key);
+        ui.label(decisionTime(ticksLeft), x, y, 145, ticksLeft <= 100 ? UiTheme.DANGER : ui.theme.key);
     }
 
-    private void picture(CitadelUi ui, Option o, int x, int y, int size) {
+    private void picture(CitadelUi ui, Option o, int x, int y, int size, float angle) {
+        if (panel() == Panel.ARMORY) {
+            WeaponPreview.equipment(ui, o.id(), x, y, size, angle);
+            return;
+        }
         var m = revive(o) ? target(o) : null;
         if (m == null) MenuArt.option(ui, o, x, y, size);
         else ui.art(crest(m.classId()), x, y, size);
     }
 
-    // The v1 display field already contains server-calculated ranged stats. Keep other formats verbatim.
-    private static final java.util.regex.Pattern RANGED = java.util.regex.Pattern.compile(
-            "Урон ([0-9.,]+), дальность ([0-9.,]+ бл\\.), интервал ([0-9.,]+ с)\\. (.+)");
-
-    private void attribute(CitadelUi ui, int y, String name, String value) {
-        ui.label(name, 1103, y, 18, 245, ui.theme.label);
-        ui.right(value, 1508, y, 19, 152, ui.theme.paper);
-    }
-
     private void details(CitadelUi ui, Option o) {
-        int cx = merchant() ? 1306 : 1165, w = merchant() ? 411 : 635;
-        picture(ui, o, cx, 246, 187);
-        String kind = merchant() ? revive(o) ? "Возрождение" : "Оружие" : title.getString();
-        ui.center(kind.toUpperCase(java.util.Locale.ROOT), cx, 369, 17, w, ui.theme.key);
-        ui.heading(revive(o) ? recipient(o) : name(o), cx, 411, 41, w, ui.theme.paper);
-        var stats = RANGED.matcher(o.description());
+        final int cx = 256, w = 170;
+        int size = panel() == Panel.ARMORY ? 55 : 37;
+        picture(ui, o, cx, 63, size, previewAngle);
+        String heading = revive(o) ? "Возродить · " + recipient(o) : name(o);
         String text = o.description();
         if (o.id().equals(EMPTY) && text.isBlank()) {
             if (panel() == Panel.CHALLENGES) text = "Забег без дополнительной цели и награды за испытание.";
             if (panel() == Panel.TAILOR) text = o.enabled() ? "Украшение останется в коллекции." : "Выберите украшение из коллекции.";
         }
-        var lines = ui.wrap(text, 20, w);
-        if (merchant() && !revive(o) && stats.matches()) {
-            var effect = ui.wrap(stats.group(4), 20, w);
-            if (effect.size() <= 3) {
-                lines = effect;
-                attribute(ui, 545, "Урон", stats.group(1));
-                attribute(ui, 576, "Дальность", stats.group(2));
-                attribute(ui, 607, "Между выстрелами", stats.group(3));
-            }
-        }
-        int limit = 5;
+        // Keep the full v1 name and server-computed stats readable even on narrow viewports.
+        int y = panel() == Panel.ARMORY ? 98 : 90;
+        boolean longName = ui.measure(heading) > w;
+        if (!longName) {
+            ui.center(heading, cx, y, w, ui.theme.key);
+            y += 14;
+        } else text = heading + "\n" + text;
+        var lines = ui.wrap(text, w);
+        // Keep the last line clear of the balance, the action button or the footer.
+        int lastLine = wallet() ? 137 : readOnly() ? 164 : 148;
+        int limit = (lastLine - y) / 11 + 1;
         detailPages = Math.max(1, Math.ceilDiv(lines.size(), limit));
         detailPage = Math.min(detailPage, detailPages - 1);
         int start = detailPage * limit;
-        ui.lines(lines.subList(start, Math.min(start + limit, lines.size())), cx, 459, 20, 26, true, ui.theme.label);
+        ui.lines(lines.subList(start, Math.min(start + limit, lines.size())), cx, y, true, ui.theme.label);
         if (detailPages > 1)
-            ui.center("PgUp / PgDn   ·   " + (detailPage + 1) + " / " + detailPages, cx, 589, 17, w, ui.theme.key);
+            ui.right("PgUp/PgDn " + (detailPage + 1) + "/" + detailPages, 265, 32, 94, ui.theme.key);
         if (wallet()) {
             int left = view.run().wallet() - o.price();
-
             String balance = left < 0 ? "Не хватает монет  ·  " + -left
-                    : !o.enabled() ? "Действие сейчас недоступно" : o.price() == 0 ? "Монеты не списываются" : "Останется у группы  ·  " + left;
-            ui.center(balance, 1302, 693, 21, 414, left < 0 || !o.enabled() ? UiTheme.DANGER : ui.theme.paper);
+                    : !o.enabled() ? "Недоступно" : o.price() == 0 ? "Без оплаты" : "Останется у группы  ·  " + left;
+            ui.center(balance, cx, 148, w, left < 0 || !o.enabled() ? UiTheme.DANGER : ui.theme.paper);
         }
     }
 
     private void confirmation(CitadelUi ui) {
         var o = quote.offer();
-        ui.g.fill(0, 0, 1600, 900, ui.theme.base & 0x9fffffff);
-        ui.shade(800, 446, 746, 488, .92f);
-
-
-        picture(ui, o, 800, 237, 140);
+        ui.header(revive(o) ? "Возрождение" : merchant() ? "Покупка" : "Общая трата");
         String title = revive(o) ? "Возродить " + recipient(o) + "?" : verbLabel(o) + " «" + o.name() + "»?";
-        ui.heading(title, 800, 357, 49, 812, ui.theme.paper);
-        ui.center("Общий кошелёк", 800, 417, 21, 744, ui.theme.key);
-        ui.art(Art.COIN, 593, 465, 45);
-        ui.heading(quote.wallet() + "   −   " + o.price() + "   =   " + (quote.wallet() - o.price()),
-                822, 466, 44, 384, ui.theme.highlight);
-        ui.center(revive(o) ? o.description() : merchant() ? "Оружие получит ваш персонаж." : "Общая трата отряда",
-                800, 519, 21, 740, ui.theme.label);
-        if (panel() == Panel.EVENT) eventClock(ui, 950, 690);
-        footer(ui, "Перейти", "Отмена", "Подтверждает покупатель");
+        var question = ui.wrap(title, 244);
+        ui.lines(question.subList(0, Math.min(3, question.size())), 131, 32, true, ui.theme.paper);
+        ui.center("Общий кошелёк", 131, 69, 244, ui.theme.label);
+        ui.center(quote.wallet() + "  −  " + o.price() + "  =  " + (quote.wallet() - o.price()),
+                131, 84, 244, ui.theme.key);
+        if (panel() == Panel.EVENT) {
+            int left = view.run().objective().ticksLeft();
+            footer(decisionTime(left) + "     Esc  ·  Отмена");
+        }
+        else footer("Enter  ·  Подтвердить     Esc  ·  Отмена");
     }
 }

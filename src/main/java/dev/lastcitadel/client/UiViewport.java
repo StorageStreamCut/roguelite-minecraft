@@ -1,12 +1,19 @@
 package dev.lastcitadel.client;
 
-/** The approved 1600 × 900 composition and native widgets share this transform, including on resize. */
-public record UiViewport(float scale, float left, float top) {
-    public static final int WIDTH = 1600, HEIGHT = 900;
+/** The panel, native mouse targets and keyboard focus use the same local pixel coordinates. */
+public record UiViewport(int width, int height, float scale, float left, float top) {
+    public static UiViewport panel(int guiWidth, int guiHeight, int width, int height) {
+        // Default Auto can give just 427×240 GUI units at 720p. Leave the world in view
+        // and keep a 2 px / 3 px glyph grid at 720p / 1080p, even after a live resize.
+        float s = Math.min(1f, Math.min(guiWidth / 640f, guiHeight / 360f));
+        s = Math.min(s, Math.min((guiWidth - 10f) / width, (guiHeight - 10f) / height));
+        return new UiViewport(width, height, s, (guiWidth - width * s) / 2, (guiHeight - height * s) / 2);
+    }
 
-    public static UiViewport fit(int width, int height) {
-        float s = Math.min(width / (float) WIDTH, height / (float) HEIGHT);
-        return new UiViewport(s, (width - WIDTH * s) / 2, (height - HEIGHT * s) / 2);
+    /** At 720p and 1080p one HUD pixel is exactly two and three physical pixels respectively. */
+    public static UiViewport hud(int guiWidth, int guiHeight) {
+        float s = Math.min(guiWidth / 640f, guiHeight / 360f);
+        return new UiViewport(Math.round(guiWidth / s), Math.round(guiHeight / s), s, 0, 0);
     }
 
     public int x(int x) { return Math.round(left + scale * x); }

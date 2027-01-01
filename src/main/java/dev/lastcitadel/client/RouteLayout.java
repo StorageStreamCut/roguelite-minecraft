@@ -11,21 +11,21 @@ final class RouteLayout {
 
     static List<Star> place(List<RouteNode> route, int width, int height) {
         if (route.isEmpty()) return List.of();
-        var viewport = UiViewport.fit(width, height);
+        int span = width - 46;
+        int rows = height - 122;
         var columns = new LinkedHashMap<Integer, List<RouteNode>>();
         for (var n : route) columns.computeIfAbsent(n.layer(), unused -> new ArrayList<>()).add(n);
         int count = columns.size();
-        int columnGap = 1360 / Math.max(1, count - 1);
+        int columnGap = span / Math.max(1, count - 1);
         List<Star> result = new ArrayList<>();
         int col = 0;
         for (var column : columns.values()) {
-            int x = count == 1 ? 800 : 120 + 1360 * col++ / (count - 1);
-            int rowGap = 456 / column.size();
-            int radius = Math.max(4, Math.min(51, Math.min(columnGap, rowGap) / 2 - 11));
+            int x = count == 1 ? width / 2 : 23 + span * col++ / (count - 1);
+            int rowGap = rows / column.size();
+            int radius = Math.max(4, Math.min(11, Math.min(columnGap, rowGap) / 2 - 2));
             for (int i = 0; i < column.size(); i++) {
-                int y = 206 + (2 * i + 1) * 456 / (2 * column.size());
-                result.add(new Star(column.get(i), viewport.x(x), viewport.y(y),
-                        Math.max(1, Math.round(radius * viewport.scale()))));
+                int y = 55 + (2 * i + 1) * rows / (2 * column.size());
+                result.add(new Star(column.get(i), x, y, radius));
             }
         }
         return List.copyOf(result);

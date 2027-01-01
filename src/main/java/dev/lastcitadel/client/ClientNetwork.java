@@ -5,6 +5,8 @@ import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.core.net.Payloads;
 import dev.lastcitadel.client.classselect.ClassScreen;
 import dev.lastcitadel.gameplay.Hero;
+import com.mojang.blaze3d.platform.InputConstants;
+import net.minecraft.Util;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -14,15 +16,22 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
+import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.network.PacketDistributor;
 import org.lwjgl.glfw.GLFW;
 import static dev.lastcitadel.api.Contract.*;
 
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class ClientNetwork {
-    private static final KeyMapping MENU = new KeyMapping("Цитадель · вход и группа", GLFW.GLFW_KEY_G, "Last Citadel");
+    static final KeyMapping MENU = new KeyMapping("key.lastcitadel.menu", KeyConflictContext.IN_GAME,
+            InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_TAB, "Last Citadel");
+    private static final MenuPress PRESS = new MenuPress();
     static final KeyMapping THEME = new KeyMapping("key.lastcitadel.theme", GLFW.GLFW_KEY_F8, "Last Citadel");
-    private static boolean menuDown, themeDown;
+    private static boolean themeDown;
+    private static String combatHint = "";
+    private static int hintTicks;
     private static final RewardReceipt REWARDS = new RewardReceipt();
     private ClientNetwork() {}
 
@@ -37,14 +46,17 @@ public final class ClientNetwork {
     @SubscribeEvent public static void login(ClientPlayerNetworkEvent.LoggingIn event) {
         ClientBridge.clear();
         REWARDS.clear();
-        menuDown = themeDown = false;
+        PRESS.reset();
+        themeDown = false;
+        hintTicks = 0;
         Intent hello = Intent.sync();
         ClientBridge.install(view -> {
             if (view.requestId().equals(hello.requestId())) {
                 LastCitadel.LOG.info("Last Citadel snapshot ACK protocol={} result={} partySize={}",
                         PROTOCOL, view.result(), view.party().players().size());
                 if (view.party().partyId().equals(NONE))
-                    hint("Последняя цитадель  ·  " + MENU.getTranslatedKeyMessage().getString());
+                    hint(menuKey() + " · Последняя цитадель" + (sharedListKey(Minecraft.getInstance())
+                            ? "   /   Удерживайте для списка игроков" : ""));
             }
             receive(view);
         }, ClientNetwork::send);
@@ -53,12 +65,14 @@ public final class ClientNetwork {
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
         var mc = Minecraft.getInstance();
-        if (mc.screen == null && !mc.isPaused()) REWARDS.tick();
+        if (mc.screen == null && !mc.isPaused()) {
+            REWARDS.tick();
+            if (hintTicks > 0) hintTicks--;
+        }
         boolean press = false;
         while (MENU.consumeClick()) press = true;
-        boolean repeat = menuDown && MENU.isDown();
-        menuDown = MENU.isDown();
-        if (press && !repeat && mc.isWindowActive() && !mc.isPaused()) openMenu(mc);
+        if (PRESS.update(press, MENU.isDown(), sharedListKey(mc), canOpen(mc), Util.getMillis()))
+            openMenu(mc);
         boolean toggle = false;
         while (THEME.consumeClick()) toggle = true;
         if (toggle && !themeDown && mc.screen == null && mc.isWindowActive() && !mc.isPaused()
@@ -67,40 +81,84 @@ public final class ClientNetwork {
         themeDown = THEME.isDown();
     }
 
+    private static boolean sharedListKey(Minecraft mc) {
+        var list = mc.options.keyPlayerList;
+        return !MENU.isUnbound() && MENU.getKey().equals(list.getKey())
+                && MENU.getKeyModifier() == list.getKeyModifier();
+    }
+
+    private static boolean canOpen(Minecraft mc) {
+        if (mc.player == null || mc.screen != null || mc.getOverlay() != null || !mc.isWindowActive()
+                || mc.isPaused() || MENU.isUnbound()) return false;
+        View view = ClientBridge.current().orElse(null);
+        return view != null && menuPanel(view) != null;
+    }
+
+    /** Never rewrite the user's vanilla binding. No interception outside an actionable Citadel snapshot. */
+    @SubscribeEvent public static void playerList(RenderGuiLayerEvent.Pre event) {
+        if (!VanillaGuiLayers.TAB_LIST.equals(event.getName())) return;
+        var mc = Minecraft.getInstance();
+        if (sharedListKey(mc) && MENU.isDown() && canOpen(mc) && PRESS.waiting(Util.getMillis()))
+            event.setCanceled(true);
+    }
+
+    private static Panel menuPanel(View view) {
+        if (view.party().partyId().equals(NONE)) return Panel.NONE;
+        var phase = view.run().phase();
+        if (phase.lobby()) return Panel.PARTY;
+        if (phase == Phase.ROUTE_SELECTION) return Panel.ROUTE;
+        if ((phase == Phase.NODE_CLEARED || phase == Phase.ACTIVE_NODE) && !view.message().isBlank())
+            return Panel.REWARD;
+        return null;
+    }
+
     static void openMenu(Minecraft mc) {
         if (mc.player == null || mc.screen != null) return;
         var view = ClientBridge.current().orElse(null);
         if (view == null) return;
-        if (view.party().partyId().equals(NONE)) mc.setScreen(new PartyScreen(view));
-        else if (view.run().phase().lobby()) ClientBridge.send(Verb.OPEN, NONE, EMPTY, Panel.PARTY.ordinal());
-        else if (view.run().phase() == Phase.ROUTE_SELECTION) ClientBridge.send(Verb.OPEN, NONE, EMPTY, Panel.ROUTE.ordinal());
-        else if ((view.run().phase() == Phase.NODE_CLEARED || view.run().phase() == Phase.ACTIVE_NODE)
-                && !view.message().isBlank()) ClientBridge.send(Verb.OPEN, NONE, EMPTY, Panel.REWARD.ordinal());
+        var panel = menuPanel(view);
+        if (panel == Panel.NONE) mc.setScreen(new PartyScreen(view));
+        else if (panel != null) ClientBridge.send(Verb.OPEN, NONE, EMPTY, panel.ordinal());
     }
 
     public static String menuKey() { return MENU.getTranslatedKeyMessage().getString(); }
 
-    /** Short, non-modal feedback. Don't block the next interaction with the portal. */
+    /** Feedback shares one position, including late denials after a successful reward. */
     public static void rewardNotice(CitadelUi ui) {
-        if (!REWARDS.visible()) return;
-        var item = REWARDS.granted();
-        ui.shade(800, 675, 406, 85, .74f);
-        if (item != null) MenuArt.option(ui, item, 571, 674, 63);
-        else ui.art(CitadelUi.Art.GLASS, 571, 674, 60);
-        ui.eyebrow(item != null ? "Награда получена" : "Время вышло", 625, 655, 427);
-        ui.title(item != null ? item.name() : "Личная награда не выбрана", 624, 690, 32, 427, ui.theme.paper);
+        int cx = ui.width / 2, cy = ui.height - 70;
+        if (hintTicks > 0) {
+            ui.center(combatHint, cx, cy, 296, UiTheme.DANGER);
+        } else if (REWARDS.visible()) {
+            var item = REWARDS.granted();
+            String text = item != null ? "Получено · " + item.name() : "Время выбора истекло";
+            if (item != null) MenuArt.option(ui, item, cx - Math.min(115, ui.measure(text) / 2) - 13, cy, 18);
+            ui.center(text, cx, cy, 230, ui.theme.paper);
+        }
     }
 
     private static void hint(String text) {
         var player = Minecraft.getInstance().player;
-        if (player != null) player.displayClientMessage(Component.literal(text).withColor(ThemeSettings.current().key & 0xffffff), true);
+        if (ClientBridge.current().filter(v -> !NONE.equals(v.run().runId())).isPresent()) {
+            combatHint = text;
+            hintTicks = 55;
+        } else if (player != null) {
+            player.displayClientMessage(Component.literal(text).withColor(ThemeSettings.current().key & 0xffffff), true);
+        }
     }
 
     static void receive(View view) {
         var mc = Minecraft.getInstance();
         if (mc.player == null) return;
         REWARDS.receive(view);
+        if (view.run().phase().lobby()) hintTicks = 0;
         var current = mc.screen instanceof CitadelScreen screen ? screen : null;
+        // The legacy station still sends TAVERN. Acknowledge it once without opening a party or services UI.
+        if (view.panel() == Panel.TAVERN) {
+            if (current != null) mc.setScreen(null);
+            if (view.result() == Result.OK) send(view.intent(Verb.CLOSE, NONE, EMPTY, 0));
+            else hint(Words.result(view.result()));
+            return;
+        }
         if (view.panel() == Panel.NONE) {
             if (current instanceof OutcomeScreen travel && travel.awaitTerrain(view)) return;
             if (current != null && current.panel() == Panel.NONE && view.result() != Result.OK) current.update(view);
@@ -124,7 +182,7 @@ public final class ClientNetwork {
             case CLASS -> view.options().stream().anyMatch(o -> Hero.find(o.id()) != null)
                     ? new ClassScreen(view) : new ChoicesScreen(view);
             case PARTY, PORTAL, DIRECTORY -> new PartyScreen(view);
-            case TRAINING, TAVERN -> new StationScreen(view);
+            case TRAINING -> new StationScreen(view);
             case ROUTE -> new RouteScreen(view);
             case REWARD -> new RewardScreen(view, REWARDS);
             case RESULT, TRAVEL -> new OutcomeScreen(view);
@@ -137,6 +195,7 @@ public final class ClientNetwork {
         PacketDistributor.sendToServer(new Payloads.Command(intent));
     }
     @SubscribeEvent public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+        PRESS.reset();
         REWARDS.clear();
         ClientBridge.clear();
     }

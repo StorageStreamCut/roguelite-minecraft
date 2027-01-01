@@ -2,7 +2,6 @@ package dev.lastcitadel.client;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import java.util.List;
-import java.util.Locale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -10,27 +9,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
-import net.neoforged.neoforge.client.NeoForgeRenderTypes;
 import org.joml.Quaternionf;
 import static dev.lastcitadel.api.Contract.*;
 
-/** Native design grid shared by Minecraft screens, widgets and the HUD. Text positions are line centres. */
+/** Small local panels, Minecraft's pixel font and the existing icon atlas. Coordinates use line centres. */
 public final class CitadelUi implements AutoCloseable {
-    private static final Style BODY = Style.EMPTY.withFont(id("body")), TITLE = Style.EMPTY.withFont(id("title"));
-    private static final ResourceLocation SHADE = texture("shade");
-
-    public enum Scene {
-        SKY("sky"), KEEP("citadel"), SHOP("merchant"), CLIFF("cliff"), ATLAS("atlas");
-        private final ResourceLocation graphite, night;
-
-        Scene(String name) {
-            graphite = texture(UiTheme.GRAPHITE.id + "/" + name);
-            night = texture(UiTheme.NIGHT.id + "/" + name);
-        }
-
-        ResourceLocation forTheme(UiTheme theme) { return theme == UiTheme.GRAPHITE ? graphite : night; }
-    }
-
     // tools/ui/export.cjs reads this order to build both texture atlases.
     public enum Art {
         WARRIOR, RANGER, MAGE, PRIEST, SWORD, BOW, STAFF, BOOK,
@@ -45,13 +28,26 @@ public final class CitadelUi implements AutoCloseable {
 
     public final GuiGraphics g;
     public final UiTheme theme = ThemeSettings.current();
-    private final Font font;
-    private final UiViewport area;
+    public final int width, height;
+    private final Font font = Minecraft.getInstance().font;
+    private final ResourceLocation atlas;
+
+    @FunctionalInterface
+    public interface Contrast {
+        int luma(int x, int y, int width, int height, int span);
+    }
+    private final Contrast contrast;
 
     public CitadelUi(GuiGraphics graphics, UiViewport area) {
-        this.g = graphics;
-        this.area = area;
-        this.font = Minecraft.getInstance().font;
+        this(graphics, area, null);
+    }
+
+    public CitadelUi(GuiGraphics graphics, UiViewport area, Contrast contrast) {
+        this.contrast = contrast;
+        g = graphics;
+        width = area.width();
+        height = area.height();
+        atlas = id("textures/gui/themes/" + theme.id + "/atlas.png");
         g.pose().pushPose();
         g.pose().translate(area.left(), area.top(), 0);
         g.pose().scale(area.scale(), area.scale(), 1);
@@ -62,20 +58,19 @@ public final class CitadelUi implements AutoCloseable {
         RenderSystem.disableBlend();
     }
 
-    public static ResourceLocation texture(String name) { return id("textures/gui/themes/" + name + ".png"); }
+    void panel() {
+        g.fill(0, 0, width, height, 0xe5000000 | theme.tint & 0x00ffffff);
+    }
+
+    public void row(int x, int y, int w, int h, boolean selected, boolean hot) {
+        if (selected || hot)
+            g.fill(x, y, x + w, y + h, selected ? theme.selection + (hot ? 0x20000000 : 0) : 0x38ffffff);
+    }
 
     public void image(ResourceLocation path, int x, int y, int w, int h) {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         g.blit(path, x, y, w, h, 0, 0, 1, 1, 1, 1);
-    }
-
-    public void background(Scene scene) {
-        // Extend beyond the letterbox without stretching the image under the weapon or controls.
-        int padX = (int)Math.ceil(area.left() / area.scale());
-        int padY = (int)Math.ceil(area.top() / area.scale());
-        g.fill(-padX, -padY, 1600 + padX, 900 + padY, theme.base);
-        image(scene.forTheme(theme), 0, 0, 1600, 900);
     }
 
     public void art(Art symbol, int x, int y, int size) { art(symbol, x, y, size, 1); }
@@ -85,36 +80,29 @@ public final class CitadelUi implements AutoCloseable {
         int cell = symbol.ordinal();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        if (opacity < 1) g.setColor(1, 1, 1, opacity);
+        boolean dark = bright(x, y, size);
+        if (dark) g.setColor(.16f, .18f, .2f, opacity);
+        else if (opacity < 1) g.setColor(1, 1, 1, opacity);
         try {
-            g.blit(Scene.ATLAS.forTheme(theme), x - size / 2, y - size / 2, size, size,
+            g.blit(atlas, x - size / 2, y - size / 2, size, size,
                     cell % 8 * 192f, cell / 8 * 192f, 192, 192, 1536, 1536);
         } finally {
-            if (opacity < 1) g.setColor(1, 1, 1, 1);
+            if (dark || opacity < 1) g.setColor(1, 1, 1, 1);
         }
     }
 
-    /** Local feathered contrast, measured by centre and radii on the same grid as the text. */
-    public void shade(int cx, int cy, int rx, int ry, float alpha) {
-        feather(cx, cy, rx, ry, theme.base, alpha);
-    }
-
-    /** In-world lobby prompts use the same local contrast and client palette as the combat HUD. */
+    /** Retain the anchor passed by the lobby renderer without changing its dialogue or input. */
     public static void lobbyHint(GuiGraphics g, int y, String heading, String detail) {
-        try (var ui = new CitadelUi(g, UiViewport.fit(g.guiWidth(), g.guiHeight()))) {
-            int width = Math.min(960, Math.max(ui.labelWidth(heading, 22), ui.labelWidth(detail, 23)));
-            int gap = detail.isEmpty() ? 0 : 17;
-            ui.shade(800, y, width * 3 / 4 + 30, 43 + gap * 2, .58f);
-            ui.center(heading, 800, y - gap, 22, 960, ui.theme.key);
-            ui.center(detail, 800, y + gap, 23, 960, ui.theme.paper);
+        int max = Math.min(320, g.guiWidth() - 24);
+        Font font = Minecraft.getInstance().font;
+        int w = Math.min(max, Math.max(font.width(heading), font.width(detail))) + 12;
+        int h = detail.isEmpty() ? 17 : 30;
+        int top = Math.clamp(Math.round(g.guiHeight() * y / 900f) - h / 2, 4, g.guiHeight() - h - 4);
+        try (var ui = new CitadelUi(g, new UiViewport(w, h, 1, (g.guiWidth() - w) / 2, top))) {
+            ui.panel();
+            ui.center(heading, w / 2, 8, max, ui.theme.key);
+            if (!detail.isEmpty()) ui.center(detail, w / 2, 21, max, ui.theme.paper);
         }
-    }
-
-    public void feather(int cx, int cy, int rx, int ry, int rgb, float alpha) {
-        g.setColor((rgb >> 16 & 255) / 255f, (rgb >> 8 & 255) / 255f, (rgb & 255) / 255f, alpha);
-        try {
-            image(SHADE, cx - rx, cy - ry, rx * 2, ry * 2);
-        } finally { g.setColor(1, 1, 1, 1); }
     }
 
     public static Art crest(ResourceLocation role) {
@@ -134,75 +122,81 @@ public final class CitadelUi implements AutoCloseable {
         g.pose().translate(x, y, 0);
         g.pose().mulPose(new Quaternionf().rotateZ((float)Math.atan2(y2 - y, x2 - x)));
         int length = (int)Math.round(Math.hypot(x2 - x, y2 - y));
-        int dash = dashed ? 7 : length;
+        int dash = dashed ? 2 : length;
         for (int i = 0; i < length; i += 2 * dash)
             g.fill(i, -thickness / 2, Math.min(i + dash, length), (thickness + 1) / 2, color);
         g.pose().popPose();
     }
 
-    public void focus(int x, int y) { art(Art.RIGHT, x, y, 27); }
+    public int measure(String s) { return font.width(s); }
 
-    public int titleWidth(String s, int px) {
-        return (int)Math.ceil(font.width(Component.literal(s).setStyle(TITLE)) * px / 40f);
-    }
+    public void label(String s, int x, int y, int max, int color) { text(s, x, y, max, color, 0); }
+    public void right(String s, int x, int y, int max, int color) { text(s, x, y, max, color, 2); }
+    public void center(String s, int x, int y, int max, int color) { text(s, x, y, max, color, 1); }
 
-    public int labelWidth(String s, int px) {
-        return (int)Math.ceil(font.width(Component.literal(s).setStyle(BODY)) * px / 40f);
-    }
-
-    public void label(String s, int x, int y, int px, int max, int color) {
-        text(s, x, y, px, max, color, BODY, 0);
-    }
-    public void right(String s, int x, int y, int px, int max, int color) {
-        text(s, x, y, px, max, color, BODY, 1);
-    }
-    public void center(String s, int x, int y, int px, int max, int color) {
-        text(s, x, y, px, max, color, BODY, .5f);
-    }
-    public void title(String s, int x, int y, int px, int max, int color) {
-        text(s, x, y, px, max, color, TITLE, 0);
-    }
-    public void rightTitle(String s, int x, int y, int px, int max, int color) {
-        text(s, x, y, px, max, color, TITLE, 1);
-    }
-    public void heading(String s, int x, int y, int px, int max, int color) {
-        text(s, x, y, px, max, color, TITLE, .5f);
-    }
-    public void eyebrow(String s, int x, int y, int max) {
-        label(s.toUpperCase(Locale.ROOT), x, y, 18, max, theme.key);
-    }
-
-    private void text(String s, int x, int y, int px, int max, int color, Style style, float anchor) {
+    private void text(String s, int x, int y, int max, int color, int anchor) {
         if (s.isEmpty() || max <= 0) return;
-        var line = Component.literal(s).setStyle(style).getVisualOrderText();
-        int w = font.width(line);
-        float scale = Math.min(px / 40f, max / (float)Math.max(1, w));
-        draw(line, x - anchor * w * scale, y, scale, color);
+        if (font.width(s) > max) s = font.plainSubstrByWidth(s, Math.max(0, max - font.width("…"))) + "…";
+        int span = font.width(s);
+        int left = x - span * anchor / 2;
+        if (contrast == null) g.drawString(font, s, left, y - 4, color, false);
+        else drawLine(Component.literal(s).getVisualOrderText(), left, y, span, color);
     }
 
-    private void draw(FormattedCharSequence line, float x, float y, float scale, int color) {
-        // Only filter our downscaled TTF glyphs. Vanilla and other mods keep their chosen setting.
-        boolean previous = NeoForgeRenderTypes.enableTextTextureLinearFiltering;
-        g.pose().pushPose();
-        try {
-            NeoForgeRenderTypes.enableTextTextureLinearFiltering = true;
-            g.pose().translate(x, y + 6 * scale, 0); // FreeType baseline in MC is y + 7, our em is 40.
-            g.pose().scale(scale, scale, 1);
-            g.drawString(font, line, 0, 0, color, false);
-        } finally {
-            NeoForgeRenderTypes.enableTextTextureLinearFiltering = previous;
-            g.pose().popPose();
+    /** Where a label crosses a bright object, switch the ink of just those glyphs.
+     * Midtones follow the line so small texture changes do not alternate colours. */
+    private void drawLine(FormattedCharSequence text, int x, int y, int span, int color) {
+        if (contrast == null) {
+            g.drawString(font, text, x, y - 4, color, false);
+            return;
+        }
+        int threshold = bright(x + span / 2, y, span) ? 112 : 130;
+        var dark = Style.EMPTY.withColor(darkInk(color) & 0x00ffffff);
+        FormattedCharSequence adaptive = sink -> {
+            int[] cursor = {x};
+            return text.accept((index, style, code) -> {
+                int advance = font.width(FormattedCharSequence.codepoint(code, style));
+                int center = cursor[0] + advance / 2;
+                cursor[0] += advance;
+                boolean useDark = contrast.luma(center, y, width, height, advance) > threshold;
+                return sink.accept(index, useDark ? dark : style, code);
+            });
+        };
+        g.drawString(font, adaptive, x, y - 4, color, false);
+    }
+
+    public boolean bright(int x, int y, int span) {
+        return contrast != null && contrast.luma(x, y, width, height, span) > 120;
+    }
+
+    public int ink(int x, int y, int span, int color) {
+        return bright(x, y, span) ? darkInk(color) : color;
+    }
+
+    private static int darkInk(int color) {
+        if (color == UiTheme.DANGER) return 0xff480505;
+        if (color == UiTheme.SUCCESS) return 0xff002a16;
+        return 0xff080b0f;
+    }
+
+    public List<FormattedCharSequence> wrap(String s, int max) {
+        return font.split(Component.literal(s), max);
+    }
+
+    public void lines(List<FormattedCharSequence> lines, int x, int y, boolean centered, int color) {
+        for (var line : lines) {
+            int span = font.width(line);
+            int left = centered ? x - span / 2 : x;
+            drawLine(line, left, y, span, color);
+            y += 11;
         }
     }
 
-    public List<FormattedCharSequence> wrap(String s, int pixels, int width) {
-        return font.split(Component.literal(s).setStyle(BODY), width * 40 / pixels);
-    }
-
-    public void lines(List<FormattedCharSequence> lines, int x, int y, int px, int gap, boolean centered, int color) {
+    public void rightLines(List<FormattedCharSequence> lines, int x, int y, int color) {
         for (var line : lines) {
-            draw(line, centered ? x - font.width(line) * px / 80f : x, y, px / 40f, color);
-            y += gap;
+            int span = font.width(line);
+            drawLine(line, x - span, y, span, color);
+            y += 11;
         }
     }
 
@@ -211,34 +205,14 @@ public final class CitadelUi implements AutoCloseable {
         return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
     }
 
-    public void key(String s, int x, int y, int width) {
-        center(s, x + width / 2, y, 19, width, theme.key);
+    public void header(String text) {
+        label(text, 10, 13, width - 123, theme.paper);
     }
 
-    public void wallet(int coins) {
-        String balance = String.valueOf(coins);
-        int start = 1518 - Math.min(179, titleWidth(balance, 34));
-        right("Общий кошелёк", start - 53, 105, 18, 220, theme.label);
-        art(Art.COIN, start - 27, 105, 32);
-        rightTitle(balance, 1518, 104, 34, 179, theme.paper);
-    }
-
-    public void header(Art art, String world, String title) {
-        art(art, 117, 91, 73);
-        eyebrow(world, 183, 54, 700);
-        title(title, 180, 103, 58, 875, theme.paper);
-    }
-
-    public void banner(String context, String title) {
-        center(context.toUpperCase(Locale.ROOT), 800, 44, 18, 770, theme.key);
-        heading(title, 800, 91, 56, 642, theme.paper);
-    }
-
-    public void footer(String tab, String esc, String note) {
-        key("Tab", 76, 856, 47);
-        label(tab, 133, 856, 19, 269, theme.label);
-        key("Esc", 418, 856, 49);
-        label(esc, 477, 856, 19, 274, theme.label);
-        right(note, 1517, 856, 18, 728, theme.label);
+    void wallet(int coins) {
+        String balance = Integer.toString(coins);
+        int x = width - 10;
+        art(Art.COIN, x - measure(balance) - 9, 32, 13);
+        right(balance, x, 32, 70, theme.paper);
     }
 }

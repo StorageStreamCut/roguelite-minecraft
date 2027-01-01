@@ -3,7 +3,6 @@ package dev.lastcitadel.client;
 import dev.lastcitadel.LastCitadel;
 import net.minecraft.Util;
 import static dev.lastcitadel.api.Contract.*;
-import static dev.lastcitadel.client.CitadelUi.*;
 
 final class OutcomeScreen extends CitadelScreen {
     private final TerrainWait terrain = new TerrainWait();
@@ -55,39 +54,38 @@ final class OutcomeScreen extends CitadelScreen {
         else super.onClose();
     }
 
+    @Override protected int panelWidth() { return panel() == Panel.TRAVEL ? 224 : 282; }
+    @Override protected int panelHeight() { return panel() == Panel.TRAVEL ? 62 : 148; }
+
     @Override protected void build() {
         if (panel() == Panel.TRAVEL) return;
-        button(424, 704, 356, 70, "В свой мир", true, false, "", () -> send(Verb.EXIT));
-        button(820, 704, 356, 70, "К группе", true, true, "", () -> open(Panel.PARTY));
+        button(9, 108, 128, 19, "В свой мир", true, false, "", () -> send(Verb.EXIT));
+        button(145, 108, 128, 19, "К группе", true, true, "", () -> open(Panel.PARTY));
     }
 
     @Override protected void content(CitadelUi ui) {
         if (panel() == Panel.TRAVEL) {
-            ui.art(Art.ROSE, 800, 370, 220);
-            for (int i = 0; i < 5; i++)
-                ui.art(Art.STAR, 800 + (i - 2) * 35, 686, 17, (ticks / 4) % 5 == i ? 1f : .38f);
-            ui.heading(terrain.active() ? "Загружаем местность" : view.run().phase() == Phase.RETURNING
-                    ? "Возвращение в цитадель" : "Готовим следующий зал", 800, 550, 56, 1200, ui.theme.paper);
-            ui.center(view.message(), 800, 625, 23, 1216, ui.theme.highlight);
-            ui.center(terrain.active() ? "Esc     Скрыть экран загрузки" : "Ожидаем группу", 800, 854, 19, 840, ui.theme.label);
+            String state = terrain.active() ? "Загружаем местность" : view.run().phase() == Phase.RETURNING
+                    ? "Возвращение в цитадель" : "Готовим следующий зал";
+            ui.center(state, 112, 14, 208, ui.theme.paper);
+            ui.center(view.message().isBlank() ? "· · ·" : view.message(), 112, 31, 208, ui.theme.key);
+            footer(terrain.active() ? "Esc  ·  Скрыть экран загрузки" : "Ожидаем группу");
             return;
         }
         boolean victory = view.result() == Result.VICTORY;
-        ui.banner(Words.name(view.party().worldId()) + "  ·  " + Words.difficulty(view.party().difficulty()), "Итог забега");
-        ui.art(victory ? Art.BANNER : Art.KING, 800, 261, 191);
-        ui.heading(Words.result(view.result()), 800, 421, 76, 1100, victory ? ui.theme.key : UiTheme.DANGER);
-        if (victory && !view.message().isBlank()) {
-            ui.center("Реликвия в коллекции", 800, 496, 19, 840, ui.theme.label);
-            ui.heading(view.message(), 800, 540, 39, 1140, ui.theme.highlight);
-        } else if (view.result() == Result.DISCONNECTED) {
-            ui.center("Время возвращения истекло", 800, 496, 23, 1000, ui.theme.label);
-            ui.center("Награда за этот забег недоступна", 800, 540, 23, 1000, ui.theme.paper);
-        } else ui.center("Отряд вернулся в цитадель", 800, 516, 25, 1000, ui.theme.paper);
+        ui.header(title.getString());
+        ui.center(Words.name(view.party().worldId()) + "  ·  " + Words.difficulty(view.party().difficulty()),
+                141, 33, 263, ui.theme.label);
+        ui.center(Words.result(view.result()), 141, 50, 263, victory ? UiTheme.SUCCESS : UiTheme.DANGER);
+        String message = victory && !view.message().isBlank() ? "Реликвия  ·  " + view.message()
+                : view.result() == Result.DISCONNECTED ? "Время возвращения истекло. Награда недоступна."
+                : "Отряд вернулся в цитадель";
+        ui.center(message, 141, 64, 263, ui.theme.paper);
         if (!view.options().isEmpty()) {
             var report = view.options().getFirst();
-            ui.center("Испытание «" + report.name() + "»", 800, 607, 22, 1112, ui.theme.key);
-            ui.center(report.description(), 800, 643, 22, 1128, ui.theme.paper);
+            ui.center("Испытание «" + report.name() + "»", 141, 82, 263, ui.theme.key);
+            ui.center(report.description(), 141, 95, 263, ui.theme.paper);
         }
-        footer(ui, "Перейти", "Закрыть", "Новый забег начнётся с нуля");
+        footer("Новый забег начнётся с нуля");
     }
 }

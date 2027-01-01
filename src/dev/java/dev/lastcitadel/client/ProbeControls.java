@@ -39,7 +39,7 @@ final class ProbeControls {
         KeyMapping.click(InputConstants.Type.KEYSYM.getOrCreate(code));
     }
 
-    // Only the foreground window consumes G and X. Other test JVMs use the same
+    // Only the foreground window consumes the menu and ability keys. Other test JVMs use the same
     // menu action and ability request, without activating a window or changing OS focus.
     private boolean background() {
         var server = mc.getCurrentServer();
@@ -50,7 +50,7 @@ final class ProbeControls {
     boolean canOpenMenu() { return mc.isWindowActive() || background(); }
 
     void menu() {
-        if (!background()) key(GLFW.GLFW_KEY_G);
+        if (!background()) KeyMapping.click(ClientNetwork.MENU.getKey());
         else {
             LastCitadel.LOG.info("LC_TEST background menu");
             ClientNetwork.openMenu(mc);

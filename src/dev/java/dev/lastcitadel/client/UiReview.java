@@ -36,7 +36,7 @@ public final class UiReview {
     private int stage, claimedStage, previewIndex, station, stationSince;
     private ChoiceKey folded;
     private static final String[] PREVIEWS = {"warrior", "ranger", "mage", "priest"};
-    private static final Panel[] STATIONS = {Panel.ARMORY, Panel.TRAINING, Panel.TAVERN,
+    private static final Panel[] STATIONS = {Panel.ARMORY, Panel.TRAINING,
             Panel.CHALLENGES, Panel.TAILOR, Panel.RELICS};
 
     private UiReview(Minecraft mc) {
@@ -249,7 +249,7 @@ public final class UiReview {
                 key(GLFW.GLFW_KEY_ESCAPE);
             } else {
                 if (folded != null && !folded.equals(ChoiceKey.of(reward.selected())))
-                    throw new IllegalStateException("Esc and G changed the preview");
+                    throw new IllegalStateException("Esc and reopen changed the preview");
                 LastCitadel.LOG.info("LC_UI reward={} restored={}", reward.selected().id(), folded != null);
                 folded = null;
                 if (!input.click("Принять награду")) throw new IllegalStateException("Reward unavailable");

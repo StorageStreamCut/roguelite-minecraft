@@ -73,7 +73,7 @@ public final class HudProbe {
                 cast.setKey(com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM.getOrCreate(org.lwjgl.glfw.GLFW.GLFW_KEY_J));
                 KeyMapping.resetMapping();
             }
-            var id = UUID.randomUUID();
+            var id = mc.getUser().getProfileId();
             var self = new Member(id,"CitadelB",id(width==1280 ? "warrior" : "mage"),true,true,Life.ALIVE,
                     new CombatSnapshot(14,20,id(width==1280 ? "sword_shield" : "frost_staff"),143,0,
                             width==1280 ? List.of(id("hardened"),id("bastion")) :

@@ -1,6 +1,5 @@
 package dev.lastcitadel.client;
 
-import com.mojang.blaze3d.platform.InputConstants;
 import dev.lastcitadel.LastCitadel;
 import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.core.instance.MinecraftPlatform;
@@ -19,10 +18,9 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import org.lwjgl.glfw.GLFW;
 import static dev.lastcitadel.api.Contract.*;
 
-/** -Pprobe=journey on a fresh client with the default G binding, connected to a short FixtureGameplay run. */
+/** -Pprobe=journey on a fresh client with the default Tab binding, connected to a short FixtureGameplay run. */
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class JourneyProbe {
     private static int ticks, step, next, due, diamonds, xp;
@@ -51,7 +49,7 @@ public final class JourneyProbe {
                 if (!home || !v.party().partyId().equals(NONE) || mc.screen != null || !mc.isWindowActive()) return;
                 diamonds = p.getInventory().countItem(Items.DIAMOND);
                 xp = p.experienceLevel;
-                KeyMapping.click(InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_G));
+                KeyMapping.click(ClientNetwork.MENU.getKey());
             }
             case 1 -> { if (!click(mc, "Войти в цитадель")) return; }
             case 2 -> {
