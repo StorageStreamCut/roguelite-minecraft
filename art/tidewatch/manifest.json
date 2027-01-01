@@ -21,7 +21,7 @@
           "y": 0,
           "z": 0
         },
-        "blocks": 56
+        "blocks": 753
       },
       {
         "file": "tiles/1_0_0.nbt",
@@ -30,7 +30,7 @@
           "y": 0,
           "z": 0
         },
-        "blocks": 21797
+        "blocks": 21815
       },
       {
         "file": "tiles/2_0_0.nbt",
@@ -48,7 +48,7 @@
           "y": 0,
           "z": 48
         },
-        "blocks": 828
+        "blocks": 23719
       },
       {
         "file": "tiles/1_0_1.nbt",
@@ -57,7 +57,7 @@
           "y": 0,
           "z": 48
         },
-        "blocks": 38505
+        "blocks": 38737
       },
       {
         "file": "tiles/2_0_1.nbt",
@@ -75,7 +75,7 @@
           "y": 0,
           "z": 96
         },
-        "blocks": 1161
+        "blocks": 10726
       },
       {
         "file": "tiles/1_0_2.nbt",
@@ -84,7 +84,7 @@
           "y": 0,
           "z": 96
         },
-        "blocks": 16962
+        "blocks": 17001
       },
       {
         "file": "tiles/2_0_2.nbt",
@@ -187,6 +187,42 @@
           "z": 39
         },
         "tag": "kingdom"
+      },
+      {
+        "type": "TRAINING",
+        "at": {
+          "x": 35,
+          "y": 9,
+          "z": 113
+        },
+        "tag": "training"
+      },
+      {
+        "type": "ARMORY",
+        "at": {
+          "x": 32,
+          "y": 9,
+          "z": 89
+        },
+        "tag": "armory"
+      },
+      {
+        "type": "NPC",
+        "at": {
+          "x": 32,
+          "y": 9,
+          "z": 86
+        },
+        "tag": "smith"
+      },
+      {
+        "type": "BARRACKS",
+        "at": {
+          "x": 31,
+          "y": 13,
+          "z": 64
+        },
+        "tag": "barracks"
       },
       {
         "type": "TAVERN",
