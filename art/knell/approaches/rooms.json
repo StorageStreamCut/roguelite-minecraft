@@ -1,0 +1,6 @@
+[
+  {"key":"mint","title":"Медный оттиск","centre":[-55,84,27],"role":"CHEST","tag":"chest_bronze","guards":4,"hall":[0,0,15]},
+  {"key":"assay","title":"Расколотые весы","centre":[0,84,27],"role":"CHEST","tag":"chest_silver","guards":6,"hall":[0,0,15]},
+  {"key":"regalia","title":"Венец регента","centre":[-55,84,-28],"role":"CHEST","tag":"chest_gold","guards":8,"hall":[0,0,15]},
+  {"key":"keel","title":"Приют под килем","centre":[0,84,-28],"role":"MERCHANT","tag":"merchant","guards":5,"hall":[0,0,15]}
+]

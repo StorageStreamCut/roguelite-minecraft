@@ -1,5 +1,7 @@
 # Передача B
 
+**B-R02 · Боевые подходы · IN_PROGRESS** · [Текущий этап](#b-r02-боевые-подходы) · [Ответ A по A-R06](../../art/knell/approaches/README.md#ответ-a-по-a-r06).
+
 **B-R02 · IN_PROGRESS** · Эталонный район «Разрушенные улицы» · **[APPROVED](#b-r02-одобрение-разрушенных-улиц)**. [Серый полдень · до и после](knell/noon/README.md) · [Мир и экспорт](../../art/knell/noon/README.md) · [Манифест v1 для A](../../art/knell/noon/manifest.json) · [Первый показ](knell/README.md) · [B-R01 одобрен](#b-r01-одобрение-цитадели).
 
 ## M1 · состояние Воина от bd1d403
@@ -676,3 +678,9 @@ d653a30 отправлен в origin. В art/armory/warrior.json теперь е
 **Проверки и границы решения.** При фиксации сверены SHA-256 альбома и комплекта, состав JAR показа, `git status` и `git diff --check`. Новая съёмка не проводилась. Ограничения размещения блоков и [расхождение метаданных Iris](../../art/knell/noon/README.md#профиль-света-для-e) остаются в силе. Совместимость проверяет E. Показ не закрывает отдельную приёмку общих паков B-R05A и B-R05B.
 
 **Дальше.** B-R02 в целом остаётся `IN_PROGRESS` по [ТЗ R1.4](https://github.com/StorageStreamCut/roguelite-minecraft/blob/439a594ec6246e86ff1bbddf647bb127deea1125/docs/spec/TZ_03_Remaster_After_Playtest.md). Следующая подзадача B-R02 пока не выбрана. В игровой пул район не включён, основной профиль и зависимости A/B не менялись. Другие районы и B-R03 не начаты.
+
+## B-R02 Боевые подходы
+
+**IN_PROGRESS · 01.01.2027 UTC** · Владелец отдельно разрешил два типа локаций в «Сером полдне». Исходная [ветка B на 944dfd093c5e820306674d253a4982602d99a996](https://github.com/StorageStreamCut/roguelite-minecraft/commit/944dfd093c5e820306674d253a4982602d99a996) чистая после fetch. Сверены сохранения, архив одобренного района, альбом, оба JAR, [ТЗ R1.4](https://github.com/StorageStreamCut/roguelite-minecraft/blob/439a594ec6246e86ff1bbddf647bb127deea1125/docs/spec/TZ_03_Remaster_After_Playtest.md) и [A-R06 на 332ad64d8eeb845fa62f815e7c89253410d36016](https://github.com/StorageStreamCut/roguelite-minecraft/tree/332ad64d8eeb845fa62f815e7c89253410d36016). Context Mode включён. Git Bash и doctor на ПК прошли. ТЗ и обе передачи проиндексированы локально.
+
+**A.** [Схема четырёх сцен](../../art/knell/approaches/README.md) и [положения ног](../../art/knell/approaches/markers.txt) согласуются с одним боем на той же арене. По одной станции, без резервов. Пул до отдельной приёмки не менять. Далее построить сцены в отдельных Creative-сессиях, сохранить экспорт и показать его владельцу. Остальные районы, NPC и B-R03 вне разрешения.

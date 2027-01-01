@@ -1,0 +1,48 @@
+# Offsets from the courtyard centre at street level. The v1 manifest adds (27,8,27) once.
+# room    type       tag         x    y    z   view in the editor
+mint      SPAWN      -           0    0   20   NORTH
+mint      ENEMY      -          -4    0    8   SOUTH
+mint      ENEMY      -           6    0    5   SOUTH
+mint      ENEMY      -          -9    0   -3   EAST
+mint      ENEMY      -           2    0   -7   SOUTH
+mint      OBJECTIVE  centre      0    0    0   NORTH
+mint      SOUL       -          10    0   10   WEST
+mint      CHEST      -           0    2  -17   SOUTH
+mint      PORTAL     -           7    2  -15   SOUTH
+
+assay     SPAWN      -           0    0   20   NORTH
+assay     ENEMY      -           4    0    9   SOUTH
+assay     ENEMY      -          -6    0    6   SOUTH
+assay     ENEMY      -          10    0    1   WEST
+assay     ENEMY      -         -11    0   -3   EAST
+assay     ENEMY      -          -4    0   -7   SOUTH
+assay     ENEMY      -           5    0   -6   SOUTH
+assay     OBJECTIVE  centre      0    0    5   NORTH
+assay     SOUL       -          -9    0   10   EAST
+assay     CHEST      -           0    3  -17   SOUTH
+assay     PORTAL     -          -7    3  -15   SOUTH
+
+regalia   SPAWN      -           0    0   20   NORTH
+regalia   ENEMY      -          -5    0   10   SOUTH
+regalia   ENEMY      -           4    0    8   SOUTH
+regalia   ENEMY      -         -11    0    4   EAST
+regalia   ENEMY      -          11    0    2   WEST
+regalia   ENEMY      -          -3    0    1   SOUTH
+regalia   ENEMY      -           5    0   -3   SOUTH
+regalia   ENEMY      -          -8    0   -6   EAST
+regalia   ENEMY      -           0    0   -7   SOUTH
+regalia   OBJECTIVE  centre      0    0   -3   SOUTH
+regalia   SOUL       -          10    0   10   WEST
+regalia   CHEST      -           0    4  -17   SOUTH
+regalia   PORTAL     -           7    4  -16   SOUTH
+
+keel      SPAWN      -           0    0   20   NORTH
+keel      ENEMY      -          -4    0    9   SOUTH
+keel      ENEMY      -           5    0    6   SOUTH
+keel      ENEMY      -         -10    0    1   EAST
+keel      ENEMY      -           9    0   -3   SOUTH
+keel      ENEMY      -          -1    0   -7   SOUTH
+keel      OBJECTIVE  centre     -4    0   -2   NORTH
+keel      SOUL       -          11    0   10   WEST
+keel      MERCHANT   -           6    2  -18   SOUTH
+keel      PORTAL     -          -3    2  -15   SOUTH
