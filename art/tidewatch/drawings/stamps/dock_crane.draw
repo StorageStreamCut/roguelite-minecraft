@@ -1,0 +1,32 @@
+# Timber treadwheel crane and a sling of cargo, manually posed over the edge.
+i:beam -1 0..8 0;1 0..8 0
+i:beam[axis=x] -1..1 8 0
+i:strap -1 1 0;1 1 0;-1 6 0;1 6 0
+i:carving -1 8 0;1 8 0
+i:beam[axis=z] 0 7 -5..2
+i:strap 0 7 -5;0 7 2
+i:beam[axis=z] 0 8 -7..1
+i:carving 0 8 -7
+i:strap 0 8 -5;0 8 -2;0 8 1
+dark_oak_stairs[n] 0 3 -1;0 4 -2;0 5 -3;0 6 -4
+i:beam 0 2 0
+i:strap 0 1 0
+dark_oak_fence 0 3..6 0
+chain 0 5..6 2
+i:cask 0 4 2
+i:beam[axis=x] -1..1 4 2
+i:strap 0 4 2
+chain 0 3..7 -7
+i:carving 0 2 -7
+i:brace -1..1 1 -7
+i:strap -1 1 -7;1 1 -7
+i:beam[axis=x] -1..1 0 -7
+chain -1 2 -7;1 2 -7
+i:patina_slab -1..1 9 -1..1
+%wall_lantern -1 4 -1;1 4 -1
+# One winch wheel is sunk into each cheek of the wooden frame.
+i:kiln -2 2 0;2 2 0
+i:carving -2 2 -1;-2 2 1;2 2 -1;2 2 1
+i:carving -2 1 0;-2 3 0;2 1 0;2 3 0
+dark_oak_trapdoor[w,open=true] -3 2 0
+dark_oak_trapdoor[e,open=true] 3 2 0

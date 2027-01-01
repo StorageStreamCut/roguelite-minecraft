@@ -1,0 +1,41 @@
+# South stair to the weaver's jetty. The tea pavilion and stalls keep their own access.
+air 36..38 83 -15
+i:ashlar_stairs[n] 36..38 82 -15;36..38 81 -14;36..38 80 -13
+tuff_bricks 36..38 74..80 -14;36..38 74..79 -13
+i:ashlar 35 76..82 -14;39 76..82 -14;35 76..81 -13;39 76..81 -13
+t:seam 35 81 -14;39 81 -14;35 80 -13;39 80 -13
+i:ashlar_slab 35 83 -14;39 83 -14;35 82 -13;39 82 -13
+i:tidemark 35..39 76..77 -14..-13
+i:boards 35..39 79 -12..-8
+i:beam[axis=z] 35 79 -12..-8;39 79 -12..-8
+@quay_rope 35 74 -12;39 74 -12
+i:beam[axis=x] 35..39 78 -10
+# Hoist at the east arm. An anchor for the cutter on the outside of the dock.
+i:boards 30..58 79 -10..-6
+i:beam[axis=x] 30..58 79 -6;30..58 79 -10;30..58 78 -9;30..58 78 -7
+@jetty_bent 30 74 -8;34 74 -8;40 74 -8;45 74 -8;51 74 -8;57 74 -8
+i:beam[axis=x] 35..39 79 -10
+i:strap 35 79 -10;39 79 -10
+i:carving 37 79 -8;48 79 -8
+@bollard_pair 31 80 -10;41 80 -10;52 80 -6
+i:cask 32 80..81 -6;33 80 -6;42 80 -6;43 80..81 -6
+i:brace 43 80 -10;44 80..81 -10;44 80 -9
+i:boards 51..57 79 -15..-11
+i:beam[axis=z] 51 79 -15..-11;57 79 -15..-11
+i:beam[axis=x] 51..57 79 -15
+@quay_rope 51 74 -15;57 74 -15
+i:beam[axis=x] 51..57 78 -13
+@dock_crane 54 80 -13 E
+i:brace 52..53 80 -15
+i:cask 56 80..81 -14;56 80 -13;55 80 -14
+# Lanterns at the top and the short gangplank at the bottom.
+@stake 36 83 -16;39 83 -16
+i:beam[axis=z] 46..50 79 -5..-2
+dark_oak_stairs[s] 47..49 80 -4
+i:boards 47..49 80 -3..-2
+dark_oak_fence 46 80 -5..-4;50 80 -5..-4
+i:beam 46 80 -3..-2;50 80 -3..-2
+dark_oak_fence 46 81 -3..-2;50 81 -3..-2
+@rocks 28 74 -8 S;47 74 -13 W
+@brine 48 74 -18 W
+@skerry 51 74 -20 E
