@@ -1,8 +1,23 @@
 # Передача от E (подбор и проверка технических модов)
 
-## E-R01 · Минимальный профиль (7 клиент / 3 сервер), разбор `GL_INVALID_OPERATION` и совместный вход 2 клиентов
+## E-R02 · Подбор группы погружения и качества игры (поверх одобренной базы E-R01)
 
 **Статус:** `WAITING_FOR_APPROVAL` · **01.01.2027** · **Ветка:** `feature/modpack-research`
+
+- **Список кандидатов и приоритеты (`взять` / `опционально` / `не нужен`):** [docs/modpack/immersion-candidates.md](../modpack/immersion-candidates.md)
+- **Одобренная база (`E-R01` → `APPROVED`, шейдеры выключены по умолчанию):** [docs/modpack/profile/README.md](../modpack/profile/README.md), [manifest.json](../modpack/profile/manifest.json)
+- **Проверены через официальный Modrinth API v2** (без загрузки JAR и без повторения прошлых тестов):
+  - **Взять:** `ItemPhysic Lite 1.6.13` (+ `CreativeCore 2.13.59`, **клиент-онли** — безопаснее `ItemPhysic Full 1.8.19`), `Sodium Dynamic Lights neoforge-1.21.1-1.0.10` (+ `Sodium Options API 1.0.10`, `TxniLib 1.0.24` — ветка под `Sodium 0.6.13`!), `Sound Physics Remastered neoforge-1.21.1-1.5.5` (beta), `[ETF] Entity Texture Features 7.2.11-neoforge-1.21`.
+  - **Опционально:** `Sodium Extra 0.6.0`, `Fusion (Connected Textures) 1.3.20` (нативный NeoForge, `All Rights Reserved`), `[EMF] 3.3.17`, `Reese's Sodium Options 1.8.0-beta.4`, `Crash Assistant 1.11.12` (только QA), `spark 1.10.124` (только QA).
+  - **Не нужен:** `ItemPhysic Full 1.8.19`, `Presence Footsteps` (нет NeoForge 1.21.1), `AmbientSounds 6`, `RyoamicLights`, `Sodium Dynamic Lights 2.0.2` (под новую ветку/`TxniLib 2.x`).
+- **Context Mode:** локальный `context-mode` установлен в системе для Codex, но в текущей сессии Antigravity MCP `ctx_*` недоступны; чтение файлов и проверка метаданных выполнены локально без передачи кода/логов во внешние сервисы анализа.
+- **Остановка:** `WAITING_FOR_APPROVAL`. Никакие новые моды не устанавливались до одобрения владельца.
+
+---
+
+## E-R01 · Минимальный профиль (7 клиент / 3 сервер), разбор `GL_INVALID_OPERATION` и совместный вход 2 клиентов
+
+**Статус:** `APPROVED` (шейдеры выключены по умолчанию — воспроизводимая база v1) · **01.01.2027** · **Ветка:** `feature/modpack-research`
 
 ### Артефакты и ссылки
 - Подбор и таблица кандидатов: [docs/modpack/candidates.md](../modpack/candidates.md) (`6ecd2e1`)

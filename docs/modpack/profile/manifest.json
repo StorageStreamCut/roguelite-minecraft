@@ -1,6 +1,6 @@
 ﻿{
     "profile_name":  "lastcitadel-minimal-test-profile-v1",
-    "status":  "WAITING_FOR_APPROVAL",
+    "status":  "APPROVED_BASELINE (shaders OFF by default)",
     "date":  "2027-01-01",
     "minecraft":  "1.21.1",
     "neoforge":  {
