@@ -1,8 +1,10 @@
 # LastCitadel · Агент F (сценарист NPC)
 
+> **ИТОГОВЫЙ СТАТУС: `APPROVED / ЗАВЕРШЕНО` (`01.01.2027`).** Владелец одобрил все 6 сценарных каталогов (`F-R01` `76d1418`, `F-R02.1` `50472f9`, `F-R02.2` `dcac913`, `F-R02.3` `d717520`, `F-R02.4` `451226c`, `F-R02.5` `5821b22`) и сводный handoff `F→B` ([f-to-b.md](f-to-b.md)). Все 6 `*-catalog.json` и `*-scene.md` сохранены без изменений.
+
 ## F-R02.5 · Квартал портной и ремесленников (финальный район F) + итоговый handoff `F→B`
 
-**Статус:** `WAITING_FOR_APPROVAL` · **01.01.2027** · **Ветка:** `feature/npc-narrative` (от `451226c`; сверено с `origin/main` `439a594` ТЗ **R1.4** и `docs/contracts.md`, `origin/feature/gameplay-content` `f13b4af` / карта `B-R01` `4941b54`, **`origin/feature/npc-art` `e16d6b1`** — `D-R02`/`D-R03` `APPROVED`, `D-R04` `IN_PROGRESS`)
+**Статус:** `APPROVED` (фиксация [`5821b22`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/5821b22)) · **01.01.2027** · **Ветка:** `feature/npc-narrative` (от `451226c`; сверено с `origin/main` `439a594` ТЗ **R1.4** и `docs/contracts.md`, `origin/feature/gameplay-content` `f13b4af` / карта `B-R01` `4941b54`, **`origin/feature/npc-art` `e16d6b1` / `a976ad1`** — `D-R02`/`D-R03` `APPROVED`, `D-R04` `IN_PROGRESS`)
 
 ### Артефакты
 - Единый итоговый handoff `F→B` для `B-R03`: [docs/handoff/f-to-b.md](f-to-b.md)
@@ -25,7 +27,7 @@
 - Игровой код, косметика, экономика, UI, карта, модели и чужие ветки не изменялись.
 - **Context Mode:** локальный `context-mode` установлен для Codex, но в текущей сессии Antigravity MCP `ctx_*` не подключены; все ветки читались локально без отправки кода/логов во внешние сервисы.
 
-**Остановка:** `WAITING_FOR_APPROVAL`. После одобрения `F-R02.5` и `f-to-b.md` сценарная работа агента F полностью завершена.
+**Решение владельца:** **`APPROVED`** (`01.01.2027`, фиксация `5821b22`). Сценарная работа агента F полностью завершена и передана в `B-R03` через [f-to-b.md](f-to-b.md).
 
 ---
 

@@ -1,8 +1,8 @@
 # Единый итоговый handoff F → B (для реализации `B-R03`)
 
-**Статус:** `F-R01`…`F-R02.4` — **`APPROVED`**, `F-R02.5` (финальный район) и этот документ — **`WAITING_FOR_APPROVAL`**.
+**Статус:** **`APPROVED`** — все **6** каталогов (`F-R01`…`F-R02.5`) и этот итоговый handoff полностью одобрены владельцем `01.01.2027` (финальная версия `5821b22`). Сценарная работа агента F завершена.
 **Ветка F:** `feature/npc-narrative` · **Дата:** `01.01.2027`.
-**Проверенные опорные SHA:** `origin/main` `439a594` (ТЗ R1.4, `docs/contracts.md`), `origin/feature/gameplay-content` `f13b4af` (карта `B-R01` `4941b54`, `Residents.java`, `Court.java`), `origin/feature/npc-art` `e16d6b1` (`D-R01` `cf38e06` `APPROVED`, `D-R02`/`D-R03` `cc58b7e` `APPROVED`, `D-R04` `e16d6b1` `IN_PROGRESS`).
+**Проверенные опорные SHA:** `origin/main` `439a594` (ТЗ R1.4, `docs/contracts.md`), `origin/feature/gameplay-content` `f13b4af` (карта `B-R01` `4941b54`, `Residents.java`, `Court.java`), `origin/feature/npc-art` `e16d6b1` (обновлён до `a976ad1`: `D-R01` `cf38e06` `APPROVED`, `D-R02`/`D-R03` `cc58b7e` `APPROVED`, `D-R04` `a976ad1` `IN_PROGRESS`, каталог и `household.json` без изменений).
 
 Этот документ собирает **все 6 сценарных каталогов Последней цитадели** в одну точку входа для `B-R03` (живые NPC, расписания, маршруты, надголовные облачка). Код, карты, модели, UI и экономика здесь не изменяются.
 
@@ -17,7 +17,7 @@
 | `F-R02.2` | Военный квартал | [scene](../npc-narrative/garrison-quarter-scene.md) · [catalog](../npc-narrative/garrison-quarter-catalog.json) | `dcac913` | `APPROVED` | `8` / `9` / `35` |
 | `F-R02.3` | Архив и Хранитель реликвий | [scene](../npc-narrative/archive-reliquary-scene.md) · [catalog](../npc-narrative/archive-reliquary-catalog.json) | `d717520` | `APPROVED` | `5` / `8` / `28` |
 | `F-R02.4` | Зал порталов и площадь | [scene](../npc-narrative/portal-hall-scene.md) · [catalog](../npc-narrative/portal-hall-catalog.json) | `451226c` | `APPROVED` | `4` / `7` / `26` |
-| `F-R02.5` | Квартал портной и ремесленников | [scene](../npc-narrative/tailor-quarter-scene.md) · [catalog](../npc-narrative/tailor-quarter-catalog.json) | *текущий коммит* | `WAITING_FOR_APPROVAL` | `3` / `6` / `22` |
+| `F-R02.5` | Квартал портной и ремесленников | [scene](../npc-narrative/tailor-quarter-scene.md) · [catalog](../npc-narrative/tailor-quarter-catalog.json) | `5821b22` | `APPROVED` | `3` / `6` / `22` |
 
 **Итого:** **32 NPC** (`26` новых + `6` переиспользованных жителей `Residents.java` — **все 11/11 маркеров `NPC/*` из `B-R01` закрыты без двойников!**), **44 зоны**, **164 записи**.
 
