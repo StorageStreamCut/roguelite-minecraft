@@ -1,0 +1,19 @@
+# Double counter under a striped awning. North-facing. Feet of front posts at z=0.
+k:oak -3 0..3 0;3 0..3 0;-3 0..4 3;3 0..4 3
+dark_oak_log[axis=x] -3..3 3 0;-3..3 4 3
+dark_oak_log[axis=z] -3 3 0..3;3 3 0..3
+k:madder -3..3 4 1..3;-3..3 3 -1
+k:canvas -2 3 -1;-2 4 1..3;0 3 -1;0 4 1..3;2 3 -1;2 4 1..3
+red_carpet -3..3 4 -1..0
+white_carpet -2 4 -1..0;0 4 -1..0;2 4 -1..0
+k:madder -3 2 -1;1 2 -1;3 2 -1
+dark_oak_fence -3 5 3;3 5 3
+spruce_slab[type=top] -2..2 0 0
+spruce_trapdoor[open=true,n] -2..2 0 -1
+i:cask -2 0 2;2 0 2;2 1 2
+%ale_tankards 1 1 0
+%wine_service -2 1 0
+!cage 2 1 0
+%bar_stool 0 0 2
+chain -2 3 2
+lantern[hanging=true] -2 2 2

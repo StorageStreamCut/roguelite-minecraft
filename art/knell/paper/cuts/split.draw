@@ -1,0 +1,19 @@
+# Additional floor of a crooked block of rental flats. Linen dries below the lintels.
+k:oak -4 0..5 -1;-4 0..5 7;4 0..5 -1;4 0..5 7
+k:vermilion -3..3 0..3 -1;-3..3 0..3 7;-4 0..3 0..6;4 0..3 0..6
+k:oak -1 0..3 -1;2 0..3 -1;0 0..3 7;-4 0..3 3;4 0..3 3
+k:stud -3..-2 0 -1;0..1 0 -1;3 0 -1;4 0 0..2;4 0 4..6;-4 0 0..2;-4 0 4..6
+k:shutter -3 1..2 -1;3 1..2 -1;-4 1..2 2;4 1..2 2
+k:blind -2 1..2 -1;0..1 1..2 -1;4 1..2 4..5;-4 1..2 5
+k:hearth 0 1 -1;-2 1 7
+air -3 2 7;3 1..2 7
+dark_oak_log[axis=x] -4..4 4 -1;-4..4 4 7
+dark_oak_log[axis=z] -4 4 -2..7;4 4 -2..7
+spruce_planks -3..3 4 0..6
+dark_oak_trapdoor[half=top] -3..-2 0 -2;0..1 0 -2;3 0 -2
+dark_oak_log[axis=z] -3 2 -3..-1;3 2 -3..-1
+chain[axis=x] -2..2 2 -3
+k:canvas -2 1 -3;0 1 -3;1 0..1 -3
+k:madder -1 0..1 -3
+k:indigo 2 1 -3
+k:oak -3 0..4 6

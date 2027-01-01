@@ -1,0 +1,11 @@
+@docket 0 0 0;0 0 0 E;0 0 0 S;0 0 0 W
+k:rosette 0 0 0
+# A few punches are gone. The southern cart track cuts right through it.
+k:mud 3..4 0 8;2..3 0 9;3 0 10;-4..-3 0 9;-4 0 10;-5 0 8
+k:moss -3 0 7;-2 0 6;-2 0 9;3 0 7;2 0 6;2 0 10;5 0 9
+k:sett 2..3 0 5;2 0 8;3..4 0 6;-5..-4 0 7;-4 0 8
+k:stone 2 0 9;3 0 8;-3 0 8
+@worm -8 0 -4 E
+k:crack -9 0 0;-8 0 0;-8 0 1;-7 0 1;-6 0 2;-7 0 2
+k:soot -8 0 2;-7 0 3
+k:moss -6 0 1;-6 0 -1;-6 0 3;-8 0 -5

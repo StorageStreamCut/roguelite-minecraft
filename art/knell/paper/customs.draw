@@ -35,7 +35,7 @@ air -14 0 -16;-14 0 -10
 !arms_stag -14 5 -18
 !gibbet -16 6 -8 S
 dark_oak_log[axis=z] -16 9 -9..-8
-!chips -12 0 -6;-10 0 -7;8 0 -7
+!chips -11 0 -6;-10 0 -7;8 0 -7
 @debris 13 0 -7
 !pillar 10 0 -6 S
 @debris 18 0 -7
@@ -79,7 +79,7 @@ k:rift 24 3 -11
 @shale -10 -1 -22 S;13 -1 -22;22 -1 -21
 @sharp 10 0 -20 S
 !pikes -7 0 -20 S
-!chips -6 0 -22;12 0 -22;16 0 -24
+!chips -7 0 -22;12 0 -22;16 0 -24
 !cage -9 0 -24
 @debris -22 0 -12 W
 @sharp -23 0 -6 E
@@ -174,3 +174,47 @@ t:sea_rope 24 2 11
 !scrap 20 0 -3
 !barricade 23 0 -4
 @debris 22 0 -24 S
+
+# The street was abandoned long enough ago for ivy to climb the outer wall.
+@ivy -16 12 -9 S
+@ivy -17 5 -9 S
+@ivy -13 8 17
+@ivy 11 8 9
+@bank -14 0 -7 S
+@bank -6 0 -20 E
+@bank 5 0 -23 W
+@bank -22 0 25
+@bank -20 0 9 W
+@bank 22 0 7
+@bank 23 0 -19 S
+@bank 15 0 8
+@ash -8 0 -5 W
+@ash 3 0 3 S
+@ash 3 0 -17 E
+@ash -5 0 11 W
+@branched 8 0 -3
+k:crack 10 0 -4;10 1 -4;10 2 -4
+k:crack 11 1 -5;11 1 -6
+k:soot 11 0 -5
+k:crack 11 0 -6;10 -1 -6
+k:rift 12 0 -6
+@worm -6 -1 3
+k:crack -3 -1 2;-2 -1 2;-2 -1 3;-1 -1 3;-1 -1 4;0 -1 4;0 -1 5
+k:soot -2 -1 4;1 -1 4
+k:mud 0 -1 3;1 -1 5;2 -1 5
+@shale -1 -1 12 W
+@shale 1 -1 -19
+!votive -7 0 4 E
+dark_oak_leaves[persistent=true] -9 1 7;-9 2 7;-8 2 7;-10 1 6;-10 2 6
+brown_carpet -5 0 5;-4 0 7;-3 0 6;-3 0 8;2 0 -1;3 0 -3
+glow_lichen[down=true] -1 0 3;-3 0 2
+# The last red flag was cut loose. Its line sags across the salt lane.
+dark_oak_log[axis=x] -10..-7 9 16;8..11 9 16
+chain[axis=x] -7..-5 9 16;-5..-3 8 16;-3..4 7 16;4..6 8 16;6..8 9 16
+k:madder -6 7..8 16;-4 7 16;5 6..7 16;6 7..8 16
+k:canvas -3 6 16;2 6 16;7 8 16
+k:indigo -2 5..6 16;3 6 16
+chain -5 7 16
+k:madder -5 6 16
+chain 0 6 16
+soul_lantern[hanging=true] 0 5 16

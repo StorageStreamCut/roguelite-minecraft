@@ -1,0 +1,18 @@
+# Mason's pump, cracked reservoir, empty trough
+k:moss -2..2 0 -1..1;-1..1 0 -2..2
+k:drain -1..1 0 -1..1
+k:coping -1..1 0 -2;-1..1 0 2
+stone_brick_slab -1..1 1 2;-1..1 1 -2;-2 1 -1..1;2 1 -1..1
+k:stone 0 0..2 0
+k:rosette 0 3 0
+k:waylight 0 4 0
+tuff_brick_wall 0 5..6 0
+iron_bars 0 7 0
+waxed_weathered_cut_copper_stairs[s,half=top] 0 2 -1
+waxed_weathered_cut_copper_stairs[n,half=top] 0 2 1
+!chips -3 0 0;0 0 3
+k:crack -1 0 2;-1 0 1;0 0 1;0 1 0
+air -1 1 2
+moss_carpet -2 0 2;2 0 -2;-2 0 -2
+tuff_slab 1 0 3
+k:mud -3..3 -1 -1..1;-2..2 -1 2..3;-1..1 -1 -3..-2

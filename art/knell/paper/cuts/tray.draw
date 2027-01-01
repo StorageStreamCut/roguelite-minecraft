@@ -1,0 +1,6 @@
+# Pan and three pendant chains, cap at y+4.
+waxed_oxidized_cut_copper_slab[type=top] -1..1 0 -1..1
+waxed_weathered_cut_copper_slab 0 1 -1;0 1 1;-1 1 0;1 1 0
+chain -1 1..2 -1;1 1..2 -1;-1 1..2 1;1 1..2 1
+iron_bars -1..1 3 -1;-1..1 3 1;0 3 0
+chain 0 4 0

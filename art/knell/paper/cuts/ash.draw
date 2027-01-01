@@ -1,0 +1,7 @@
+# Flakes of coal and pale mortar along a wheel track.
+gray_carpet -1 0 0;0 0 1;2 0 0
+brown_carpet 1 0 0;3 0 -1
+light_gray_carpet 2 0 -1
+!chips 0 0 0
+k:mud -1 -1 0;1 -1 0;2 -1 -1
+k:soot 1 -1 1;0 -1 -1

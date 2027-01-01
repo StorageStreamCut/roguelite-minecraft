@@ -1,0 +1,180 @@
+# Market. South to the salt gate, east to the old spillway. 3/4/3 arch profile inside each join.
+@island 0 0 0
+@threshold 0 0 27 S;27 0 0 E
+k:stone -3..3 -1 8..26;8..26 -1 -3..3
+k:soot -4 -1 8..27;4 -1 8..27;9..27 -1 -4;9..27 -1 4
+k:sett -2..2 -1 9..26;9..26 -1 -2..2
+k:drain -4 -1 12;4 -1 12;-4 -1 20..21;4 -1 20..21;11 -1 -4;11 -1 4;21..22 -1 -4;21..22 -1 4
+k:pale -5..5 -1 15;18 -1 -5..5
+k:stone -15..-14 -1 -12..14;14..15 -1 -12..14;-16..15 -1 -12..-11;-16..15 -1 11..12
+@shale -12 -1 6 E;11 -1 -8 S;-2 -1 21;18 -1 3 S;23 -1 -2 E;14 -1 6
+@seal 0 -1 0
+@clothhall 0 0 0
+@balance 0 0 -12
+k:crack -5 -1 -11;-6 -1 -11;-6 -1 -10;-7 -1 -10;-7 -1 -9;-7 -1 -8
+k:soot -6 -1 -9;-8 -1 -9
+# Goods were abandoned where the procession would have gone.
+@booth -12 0 -7 E
+@woad -14 0 3 E
+@booth 12 0 9 W
+@woad 14 0 -9 W
+@sharp 10 0 -4 W
+@debris 9 0 6 S
+!handcart -10 0 6 E
+!chips -8 0 7
+!stump -9 0 -7
+!drum -10 0 -6 W
+!chips -9 0 -4;11 0 0;7 0 7
+!helm 7 0 -6
+!scrap 6 0 -8
+@ash 6 0 -4 E
+@ash -9 0 4 W
+@ash -3 0 13 E
+@ash 15 0 3
+!barricade -2 0 -9
+!barricade -7 0 8 S
+!stakes 4 0 12
+@bank -18 0 -10 S
+@bank 13 0 -13
+@bank 22 0 14
+
+# The west walls are the backs of shops. Broken balconies run along their upper floors.
+@wharf -22 0 -27;-11 0 -27;0 0 -27;11 0 -27
+@wattle 22 0 -27
+@wharf -27 0 -22 W;-27 0 -11 W;-27 0 0 W
+@wattle -27 0 11 W;-27 0 22 W
+@wharf -22 0 27 S;-11 0 27 S;11 0 27 S;22 0 27 S
+@wattle 27 0 22 E
+@wharf 27 0 11 E;27 0 -11 E;27 0 -22 E
+@mercer -19 0 -20 E
+k:shutter -26 0..2 -19..-18
+air -25..-17 17..23 -24..-21;-25..-19 13..16 -24..-22
+k:oak -18 13..17 -21
+dark_oak_log[axis=x] -25..-16 17 -21
+@halfhouse -19 0 -9 E
+k:shutter -26 0..2 -8..-7
+k:oak -20 0..9 -14
+dark_oak_log[axis=z] -20 9 -17..-11
+@ivy -19 7 -8 E
+@shale -18 -1 -3 E
+# The money changer's exchange. Broken arcade forms a second wide lane.
+k:stone -26..-21 0 -4..10
+k:soot -26..-25 1..8 -4..10
+k:stone -24..-20 1..5 -4;-24..-20 1..6 10
+k:coping -26..-20 6 -4;-26..-19 7 10
+k:stone -26 8..11 -4..10
+k:rosette -25 4 -2;-25 4 2;-25 4 6
+k:pale -25 2..6 0;-25 2..6 4;-25 2..6 8
+k:window -25 3..4 1;-25 3..4 7
+dark_oak_log[axis=x] -25..-19 6 -4;-26..-19 6 0;-26..-18 6 4;-26..-18 6 8
+k:oak -20 1..6 0;-20 1..6 4;-20 1..6 8
+dark_oak_log[axis=z] -19 6 -4..9;-22 6 -4..9
+spruce_planks -25..-20 7 -4..1;-25..-22 7 2..3;-23..-20 7 7..9
+dark_oak_fence -19 7 -4..0;-19 7 8..9
+chain -23 4..5 4
+!gibbet -23 1 4 E
+!cloister -19 0 -4 E
+!breach -19 0 5 E
+tuff_brick_stairs[w] -20 0 1..3;-20 0 5..7;-20 0 -3..-1
+%trestle_table -24 1 0 E
+%on_table/candle_dish -24 2 0
+%bar_stool -23 1 0
+!mantlet -24 1 6 E
+!blades -24 1 7 E
+@ivy -26 9 2 E
+# Burned roof, a dead elm, and a covered lane behind its crown.
+@coal -19 0 16 E
+k:shutter -26 0..2 17..18
+@shale -16 -1 13 W
+@copse -19 0 23
+k:stone -26..-24 0..2 21..26
+k:coping -24 3 21..26
+!oath -24 4 24 E
+!tomb -23 0 22 S
+!epitaph -22 0 24
+!cross -22 0 25
+@bank -11 0 25
+# A low pillared colonnade opens on the gate, with a second route between stalls.
+!cloister -16 0 17
+!banner_stag -8 2 15
+!handcart -8 0 14 E
+!votive -8 0 19
+!votive -9 0 19
+@bath -12 0 12
+@debris -6 0 23 W
+@worm -8 -1 20
+!arch -14 0 22
+# The far side of the entrance still has the tall roofs of the cooperage.
+@croft 12 0 18
+@jetty 12 0 18
+@ridge 12 0 18
+@sconce 16 4 18
+@bench 12 0 21
+@ivy 15 8 17
+k:herringbone 13..15 5 17
+k:oak 13 5 17
+k:shutter 10 6..7 17
+k:window 12 11 17
+k:vermilion 12 10..11 17;9 6..7 17
+k:oak 12 10..12 17
+air 8..10 8..17 20..24;7 9 20..25;11..12 11..15 22..25
+dark_oak_log[axis=z] 9 8 17..24
+!breach 6 0 21 E
+!cage 7 0 21
+@ash 6 0 16
+@bank 13 0 15
+@debris 19 0 21
+@woad 22 0 17 W
+!handcart 21 0 25
+@salt 24 0 23 W
+@shale 22 -1 12
+@croft 19 0 8 W
+@jetty 19 0 8 W
+@split 19 10 8 W
+@ridge 19 5 8 W
+air 20..26 15..24 10..13;18..19 17..21 11..13;23..24 13..14 11..12
+k:moss 19 2..3 5
+k:shutter 26 0..2 6..7
+k:hearth 18 7 5..6
+@bench 22 0 9 W
+# Long archway across the road to the dry canal. Soft blue lamps mark the side bearings.
+k:oak 22 0..8 -5;22 0..8 5
+k:coping 22 1 -5;22 1 5
+dark_oak_log[axis=z] 22 8 -8..7
+dark_oak_stairs[n,half=top] 22 5 -4;22 6 -3;22 7 -2
+dark_oak_stairs[s,half=top] 22 5 4;22 6 3;22 7 2
+k:oak 22 6..7 -4;22 7 -3;22 6..7 4;22 7 3
+k:waylight 22 2 5;22 2 -5
+chain 22 6..7 0
+soul_lantern[hanging=true] 22 5 0
+k:indigo 21 6..8 -4;21 7..8 -3;21 6..8 4;21 8 3;21 8 2;21 5 4
+k:canvas 21 7 -4;21 7 4
+!arms_stag 21 3 5 W
+# A lane through the broken east façade turns up to the back of the exchange.
+@coal 19 0 -9 W
+k:oak 22 0..8 -5
+k:waylight 22 2 -5
+!arms_stag 22 3 -4 S
+k:shutter 26 0..2 -11..-10
+@debris 21 0 -16
+@branched 21 0 -20 W
+!splinter 23 0 -17 W
+!pillar 25 0 -15 W
+@shale 19 -1 -24
+!cloister 24 0 -25 S
+!cross 26 0 -23 W
+!tomb 24 0 -24 W
+!scrap 18 0 -18
+!votive 19 0 -20
+!barricade 17 0 -15 E
+@ash 17 0 -8 E
+!chips 17 0 -4
+@bank 23 0 -6 W
+# Laundry between the upper flats and the scorched walls.
+chain[axis=x] -17..-14 8 16;-14..-10 7 16;-10..-8 6 16
+k:oak -8 0..7 16
+dark_oak_log[axis=z] -8 7 16..18
+k:canvas -12..-11 5..6 16;-16 7 16
+k:madder -15 6..7 16;-14 6 16;-9 5 16
+k:indigo -13 5..6 16
+dark_oak_log[axis=x] -20..-17 8 16
