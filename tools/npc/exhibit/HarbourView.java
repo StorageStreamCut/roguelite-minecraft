@@ -19,7 +19,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
 import org.joml.Vector3f;
 
-/** Static, local client-only proof. Box conventions from C-R04's OathsView (e86e9d0). */
+/** Local client-only proof. Box conventions from C-R04's OathsView (e86e9d0). */
 @EventBusSubscriber(modid="lastcitadel", value=Dist.CLIENT)
 public final class HarbourView {
     private static final String SAVE="LastCitadel-BR01";
@@ -28,8 +28,14 @@ public final class HarbourView {
                         int fov, double range, int actor, float turn) {
         boolean group() { return actor < 0; }
     }
+    private static final boolean MOTION = "npc-motion".equals(System.getProperty("lastcitadel.probe"));
+    private static final int STEP = Math.max(1,Integer.getInteger("lastcitadel.motionStep",1));
+    private static LastRound take;
+    private static int filmed, drawn = -1;
     private static final boolean EXPANDED = "npc-quay".equals(System.getProperty("lastcitadel.probe"));
-    private static final Shot[] SHOTS = EXPANDED ? quayShots() : new Shot[] {
+    private static final Shot[] SHOTS = MOTION
+        ? new Shot[]{new Shot("last-round",1.55,81,30,90,8.0f,33,4.75,-1,0)}
+        : EXPANDED ? quayShots() : new Shot[] {
         new Shot("front", .5,83,-39.25,180,5.4f,31,5.10,-1,0),
         new Shot("rear", .5,83,-39.25,180,5.4f,31,5.10,-1,180),
         new Shot("watch", -40.5,83,-61.32,180,7.8f,47,3.38,0,19),
@@ -90,12 +96,14 @@ public final class HarbourView {
         p.popPose();
     }
     private static void part(PoseStack p, VertexConsumer out, JsonObject model,
-                             JsonObject pose, int light, String name) {
+                             JsonObject pose, Household.Pose motion, int light, String name) {
+        if (motion != null && motion.hidden.contains(name)) return;
         var nodes = model.getAsJsonObject("nodes");
         var node = nodes.getAsJsonObject(name);
         p.pushPose();
-        transform(p, node.getAsJsonArray("offset"),
-                pose.getAsJsonArray(name));
+        var bind = node.getAsJsonArray("offset");
+        if (motion == null) transform(p, bind, pose.getAsJsonArray(name));
+        else transform(p, motion.offset(name, bind), Household.vector(motion.at(name)));
         for (var b : node.getAsJsonArray("boxes")) {
             box(p, out, b.getAsJsonObject(), model.getAsJsonArray("atlas"), light);
         }
@@ -103,7 +111,7 @@ public final class HarbourView {
             var link = nodes.getAsJsonObject(child);
             var parent = link.get("parent");
             if (!parent.isJsonNull() && name.equals(parent.getAsString())) {
-                part(p, out, model, pose, light, child);
+                part(p, out, model, pose, motion, light, child);
             }
         }
         p.popPose();
@@ -137,7 +145,7 @@ public final class HarbourView {
         var buffers=mc.renderBuffers().bufferSource();
         Shot shot=SHOTS[view];
         var ground=RenderType.entityShadow(ResourceLocation.withDefaultNamespace("textures/misc/shadow.png"));
-        var actors = cast(shot);
+        var actors = MOTION ? LastRound.ROLES : cast(shot);
         double[] x={-2.05,-.55,.90,2.25};
         float[] angle={12,6,-9,-18};
         if (EXPANDED) {
@@ -155,15 +163,18 @@ public final class HarbourView {
         for (int i=0;i<actors.length;i++) {
             if (!shot.group() && i!=shot.actor) continue;
             stack.pushPose();
-            if (shot.group()) stack.translate(x[i],0,0);
+            var actor = MOTION ? take.actor(i,filmed) : null;
+            double lateral = MOTION ? actor.x() : shot.group() ? x[i] : 0;
+            double depth = MOTION ? actor.z() : 0;
+            stack.translate(lateral,0,depth);
             shadow(stack,buffers.getBuffer(ground));
             buffers.endBatch(ground);
-            stack.mulPose(Axis.YP.rotationDegrees(shot.turn+(shot.group()?angle[i]:0)));
+            stack.mulPose(Axis.YP.rotationDegrees(MOTION ? actor.facing() : shot.turn+(shot.group()?angle[i]:0)));
             double yaw=Math.toRadians(shot.yaw);
-            double off=shot.group()?x[i]:0;
+            double range=shot.range-depth;
             int light=LevelRenderer.getLightColor(mc.level,BlockPos.containing(
-                shot.x-shot.range*Math.sin(yaw)-off*Math.cos(yaw), shot.y+1.55,
-                shot.z+shot.range*Math.cos(yaw)-off*Math.sin(yaw)));
+                shot.x-range*Math.sin(yaw)-lateral*Math.cos(yaw), shot.y+1.55,
+                shot.z+range*Math.cos(yaw)-lateral*Math.sin(yaw)));
             if (actors[i].equals("player")) {
                 // Render the live local player at native scale. No skin or player model in the pack.
                 stack.mulPose(Axis.YP.rotationDegrees(mc.player.yBodyRot));
@@ -171,35 +182,40 @@ public final class HarbourView {
                     .render(mc.player,mc.player.getYRot(),1,stack,buffers,light);
                 buffers.endBatch();
             } else {
-                var model=models.get(actors[i]);
+                var model=models.get(MOTION ? actor.key() : actors[i]);
                 var type=RenderType.entityCutoutNoCull(ResourceLocation.parse(model.get("texture").getAsString()));
                 float unit = (model.has("scale") ? model.get("scale").getAsFloat() : 1f) / 16;
                 stack.scale(unit, unit, -unit);
                 part(stack,buffers.getBuffer(type),model,
-                    model.getAsJsonObject("poses").getAsJsonObject("presentation"),light,"root");
+                    model.getAsJsonObject("poses").getAsJsonObject("presentation"),MOTION ? actor.pose() : null,light,"root");
                 buffers.endBatch(type);
             }
             stack.popPose();
         }
         stack.popPose();
+        if (MOTION) drawn = filmed;
     }
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
-        if (finished || (!EXPANDED && !"npc-art".equals(System.getProperty("lastcitadel.probe")))) return;
+        if (finished || (!MOTION && !EXPANDED && !"npc-art".equals(System.getProperty("lastcitadel.probe")))) return;
         var mc=Minecraft.getInstance();
         try {
             if (failure!=null) throw failure;
-            if (++ticks>12000) throw new IllegalStateException("Frame timeout: "+view);
+            if (++ticks>(MOTION ? 72000 : 12000)) throw new IllegalStateException("Frame timeout: "+view);
             if (!opened) {
                 if (mc.getOverlay()!=null || !(mc.screen instanceof TitleScreen) || !mc.isGameLoadFinished()) return;
                 root=mc.gameDirectory.toPath().toAbsolutePath().normalize();
-                if (!root.getParent().endsWith(EXPANDED ? "d-r02" : "d-r01")) throw new IllegalStateException("Use private profile");
-                if (EXPANDED) Quay.load(models);
+                if (!root.getParent().endsWith(MOTION ? "d-r03" : EXPANDED ? "d-r02" : "d-r01")) throw new IllegalStateException("Use private profile");
+                if (EXPANDED || MOTION) Quay.load(models);
                 else for (String key: IDS) {
                     try (var in=mc.getResourceManager().openAsReader(id("figures/npc/"+key+".json"))) {
                         models.put(key,JsonParser.parseReader(in).getAsJsonObject());
                     }
+                }
+                if (MOTION) {
+                    take = new LastRound(models);
+                    Files.createDirectory(root.resolve("frames"));
                 }
                 opened=true;
                 mc.createWorldOpenFlows().openWorld(SAVE,()->failure=new IllegalStateException("Open failed"));
@@ -215,7 +231,7 @@ public final class HarbourView {
                     try {
                         var player=server.getPlayerList().getPlayer(playerId);
                         if (!SAVE.equals(server.getWorldData().getLevelName())) throw new IllegalStateException("Wrong save");
-                        player.serverLevel().setDayTime(5400);
+                        player.serverLevel().setDayTime(MOTION ? 18000 : 5400);
                         player.teleportTo(player.serverLevel(),shot.x,shot.y,shot.z,shot.yaw,shot.pitch);
                         ready=true;
                     } catch (Exception ex) { failure=ex; }
@@ -231,6 +247,10 @@ public final class HarbourView {
             mc.player.setYHeadRot(shot.yaw);
             mc.player.yBodyRot=shot.yaw;
             int w=shot.group()?3072:1600, h=shot.group()?1344:1440;
+            if (MOTION) {
+                w = STEP == 1 ? 1440 : 960;
+                h = w*9/16;
+            }
             if (EXPANDED && cast(shot) == Quay.ALL) {
                 w = 7168;
                 h = 1040;
@@ -239,6 +259,22 @@ public final class HarbourView {
                 mc.getWindow().setWidth(w);
                 mc.getWindow().setHeight(h);
                 mc.resizeDisplay();
+            }
+            if (MOTION) {
+                if (++frames < 145 || (frames < 280 && !mc.levelRenderer.hasRenderedAllSections())) return;
+                // The client may execute several ticks per render. Accept one completed draw per frame.
+                if (drawn != filmed) return;
+                try (var image=Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+                    image.writeToFile(root.resolve("frames/%05d.png".formatted(filmed)));
+                }
+                if (filmed % LastRound.HZ == 0) System.out.println("D-R03 frame "+filmed);
+                filmed += STEP;
+                if (filmed >= LastRound.COUNT) {
+                    finished=true;
+                    System.out.println("D-R03 complete, "+LastRound.HZ+" samples/s, step "+STEP);
+                    mc.stop();
+                }
+                return;
             }
             if (++frames<(view==0?300:22) || (!mc.levelRenderer.hasRenderedAllSections() && frames<175)) return;
             try (var image=Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
