@@ -2,7 +2,7 @@
 
 ## D-R01 · Жители Прилива
 
-**WAITING_FOR_APPROVAL** · 01.01.2027 · `feature/npc-art` от [de1750b](https://github.com/StorageStreamCut/roguelite-minecraft/commit/de1750b9943ea4043008de279d73b45c3b9a3af7)
+**APPROVED** · 01.01.2027 · `feature/npc-art` от [de1750b](https://github.com/StorageStreamCut/roguelite-minecraft/commit/de1750b9943ea4043008de279d73b45c3b9a3af7)
 
 [Коммит эталона и игровых кадров `03d1a45`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/03d1a45b0a8fe6793afb81d7698e7beb91267356) · [Мастерская и контракт B](../../art/npc/README.md) · [Манифест](../../src/main/resources/assets/lastcitadel/figures/npc/manifest.json) · [Риг Blender](../../art/npc/tidewatch.blend)
 
@@ -36,6 +36,6 @@
 
 Локальный Context Mode 2.2.26. Прочитаны AGENTS, исходные ТЗ, ремастер R1.3, ADR, контракт и передачи B и C из их профильных веток. В Blockbench 5.2.4 открыты все три проекта. В Blender 4.3.2 сверены положения костей с JSON и уровень подошв. `jar` собран в ветке D. Все пять ресурсов совпали с файлами на диске. В JAR нет кода стенда, Blender и Blockbench. Выполнены `git diff --check` и [съёмка через runClient](../../art/npc/README.md#повторить-съёмку).
 
-Полный QA, производительность толпы и движение одежды не проверялись. Набор из 8–12 архетипов, массовые варианты и бытовые анимации не начаты.
+Полный QA, производительность толпы и движение одежды не проверялись. В D-R01 набор из 8–12 архетипов, массовые варианты и бытовые анимации не входили.
 
-**Решение владельца ожидается.** При замечаниях править только D-R01. До явного одобрения не переходить к следующему пункту.
+**Решение владельца от 01.01.2027** — полностью одобрены стражник, тавернщик и ремесленница (ткачиха) из демонстрации [cf38e06](https://github.com/StorageStreamCut/roguelite-minecraft/commit/cf38e0658d1aa95e5f9a559b802ff7ec2d414d4f). Сохранить эталоны без правок. Разрешено только расширение D-R02.
