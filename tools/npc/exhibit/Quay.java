@@ -28,7 +28,7 @@ final class Quay {
         GROUPS.put("neighbors", new String[]{"citizen", "citizen/sunday", "citizen/minstrel", "player"});
     }
 
-    private static JsonObject read(String path) throws IOException {
+    static JsonObject read(String path) throws IOException {
         var resources = Minecraft.getInstance().getResourceManager();
         try (var in = resources.openAsReader(ResourceLocation.parse(path))) {
             return JsonParser.parseReader(in).getAsJsonObject();

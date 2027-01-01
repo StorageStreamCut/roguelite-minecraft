@@ -24,16 +24,18 @@ import org.joml.Vector3f;
 public final class HarbourView {
     private static final String SAVE="LastCitadel-BR01";
     private static final String[] IDS={"guard","innkeeper","weaver"};
-    private record Shot(String name, double x, int y, double z, float yaw, float pitch,
+    record Shot(String name, double x, double y, double z, float yaw, float pitch,
                         int fov, double range, int actor, float turn) {
         boolean group() { return actor < 0; }
     }
     private static final boolean MOTION = "npc-motion".equals(System.getProperty("lastcitadel.probe"));
     private static final int STEP = Math.max(1,Integer.getInteger("lastcitadel.motionStep",1));
     private static LastRound take;
+    private static final boolean HARBOUR = "npc-harbour".equals(System.getProperty("lastcitadel.probe"));
+    private static HarbourShift shift;
     private static int filmed, drawn = -1;
     private static final boolean EXPANDED = "npc-quay".equals(System.getProperty("lastcitadel.probe"));
-    private static final Shot[] SHOTS = MOTION
+    private static final Shot[] SHOTS = HARBOUR ? HarbourShift.SHOTS : MOTION
         ? new Shot[]{new Shot("last-round",1.55,81,30,90,8.0f,33,4.75,-1,0)}
         : EXPANDED ? quayShots() : new Shot[] {
         new Shot("front", .5,83,-39.25,180,5.4f,31,5.10,-1,0),
@@ -78,7 +80,7 @@ public final class HarbourView {
     private static Vector3f axis(int code,JsonArray size){
         int k=Math.abs(code)-1;return new Vector3f().setComponent(k,Math.signum(code)*f(size,k)*.5f);
     }
-    private static void box(PoseStack p,VertexConsumer out,JsonObject box,JsonArray atlas,int light){
+    static void box(PoseStack p,VertexConsumer out,JsonObject box,JsonArray atlas,int light){
         p.pushPose();transform(p,box.getAsJsonArray("center"),box.getAsJsonArray("rotation"));
         var size=box.getAsJsonArray("size");
         for(int i=0;i<6;i++){
@@ -131,6 +133,9 @@ public final class HarbourView {
     // A longer lens avoids stretching people at the ends of the thirteen-person row.
     @SubscribeEvent
     public static void lens(ViewportEvent.ComputeFov event) {
+        if (HARBOUR && !finished && ready && event.usedConfiguredFov()) {
+            event.setFOV(HarbourShift.fieldOfView(view,filmed));
+        }
         if (MOTION && !finished && ready && event.usedConfiguredFov()) {
             event.setFOV(LastRound.fieldOfView(filmed));
         }
@@ -148,7 +153,9 @@ public final class HarbourView {
         var buffers=mc.renderBuffers().bufferSource();
         Shot shot=SHOTS[view];
         var ground=RenderType.entityShadow(ResourceLocation.withDefaultNamespace("textures/misc/shadow.png"));
-        var actors = MOTION ? LastRound.ROLES : cast(shot);
+        var company = HARBOUR ? shift.actors(view,filmed) : null;
+        var actors = HARBOUR ? Arrays.stream(company).map(HarbourShift.Actor::key).toArray(String[]::new)
+                : MOTION ? LastRound.ROLES : cast(shot);
         double[] x={-2.05,-.55,.90,2.25};
         float[] angle={12,6,-9,-18};
         if (EXPANDED) {
@@ -160,22 +167,27 @@ public final class HarbourView {
             }
         }
         stack.pushPose();
-        stack.translate(shot.x-cam.x,shot.y+.01-cam.y,shot.z-cam.z);
-        stack.mulPose(Axis.YP.rotationDegrees(180-shot.yaw));
-        stack.translate(0,0,-shot.range);
+        if (!HARBOUR) {
+            stack.translate(shot.x-cam.x,shot.y+.01-cam.y,shot.z-cam.z);
+            stack.mulPose(Axis.YP.rotationDegrees(180-shot.yaw));
+            stack.translate(0,0,-shot.range);
+        }
         for (int i=0;i<actors.length;i++) {
             if (!shot.group() && i!=shot.actor) continue;
             stack.pushPose();
             var actor = MOTION ? take.actor(i,filmed) : null;
+            var worker = HARBOUR ? company[i] : null;
             double lateral = MOTION ? actor.x() : shot.group() ? x[i] : 0;
             double depth = MOTION ? actor.z() : 0;
-            stack.translate(lateral,0,depth);
+            if (HARBOUR) stack.translate(worker.x()-cam.x,worker.y()+.01-cam.y,worker.z()-cam.z);
+            else stack.translate(lateral,0,depth);
             shadow(stack,buffers.getBuffer(ground));
             buffers.endBatch(ground);
-            stack.mulPose(Axis.YP.rotationDegrees(MOTION ? actor.facing() : shot.turn+(shot.group()?angle[i]:0)));
+            stack.mulPose(Axis.YP.rotationDegrees(HARBOUR ? worker.facing() : MOTION ? actor.facing() : shot.turn+(shot.group()?angle[i]:0)));
             double yaw=Math.toRadians(shot.yaw);
             double range=shot.range-depth;
-            int light=LevelRenderer.getLightColor(mc.level,BlockPos.containing(
+            int light=LevelRenderer.getLightColor(mc.level,HARBOUR
+                ? BlockPos.containing(worker.x(),worker.y()+1.55,worker.z()) : BlockPos.containing(
                 shot.x-range*Math.sin(yaw)-lateral*Math.cos(yaw), shot.y+1.55,
                 shot.z+range*Math.cos(yaw)-lateral*Math.sin(yaw)));
             if (actors[i].equals("player")) {
@@ -190,27 +202,28 @@ public final class HarbourView {
                 float unit = (model.has("scale") ? model.get("scale").getAsFloat() : 1f) / 16;
                 stack.scale(unit, unit, -unit);
                 part(stack,buffers.getBuffer(type),model,
-                    model.getAsJsonObject("poses").getAsJsonObject("presentation"),MOTION ? actor.pose() : null,light,"root");
+                    model.getAsJsonObject("poses").getAsJsonObject("presentation"),HARBOUR ? worker.pose() : MOTION ? actor.pose() : null,light,"root");
                 buffers.endBatch(type);
+                if (HARBOUR) shift.goods.draw(stack,buffers,worker.pose(),light);
             }
             stack.popPose();
         }
         stack.popPose();
-        if (MOTION) drawn = filmed;
+        if (HARBOUR || MOTION) drawn = filmed;
     }
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
-        if (finished || (!MOTION && !EXPANDED && !"npc-art".equals(System.getProperty("lastcitadel.probe")))) return;
+        if (finished || (!HARBOUR && !MOTION && !EXPANDED && !"npc-art".equals(System.getProperty("lastcitadel.probe")))) return;
         var mc=Minecraft.getInstance();
         try {
             if (failure!=null) throw failure;
-            if (++ticks>(MOTION ? 72000 : 12000)) throw new IllegalStateException("Frame timeout: "+view);
+            if (++ticks>(HARBOUR || MOTION ? 72000 : 12000)) throw new IllegalStateException("Frame timeout: "+view);
             if (!opened) {
                 if (mc.getOverlay()!=null || !(mc.screen instanceof TitleScreen) || !mc.isGameLoadFinished()) return;
                 root=mc.gameDirectory.toPath().toAbsolutePath().normalize();
-                if (!root.getParent().endsWith(MOTION ? "d-r03" : EXPANDED ? "d-r02" : "d-r01")) throw new IllegalStateException("Use private profile");
-                if (EXPANDED || MOTION) Quay.load(models);
+                if (!root.getParent().endsWith(HARBOUR ? "d-r04" : MOTION ? "d-r03" : EXPANDED ? "d-r02" : "d-r01")) throw new IllegalStateException("Use private profile");
+                if (HARBOUR || EXPANDED || MOTION) Quay.load(models);
                 else for (String key: IDS) {
                     try (var in=mc.getResourceManager().openAsReader(id("figures/npc/"+key+".json"))) {
                         models.put(key,JsonParser.parseReader(in).getAsJsonObject());
@@ -220,6 +233,10 @@ public final class HarbourView {
                     take = new LastRound(models);
                     Files.createDirectory(root.resolve("frames"));
                     take.saveKeys(root.resolve("frames/last-round.jsonl"));
+                }
+                if (HARBOUR) {
+                    shift = new HarbourShift(models);
+                    Files.createDirectory(root.resolve("frames"));
                 }
                 opened=true;
                 mc.createWorldOpenFlows().openWorld(SAVE,()->failure=new IllegalStateException("Open failed"));
@@ -235,7 +252,8 @@ public final class HarbourView {
                     try {
                         var player=server.getPlayerList().getPlayer(playerId);
                         if (!SAVE.equals(server.getWorldData().getLevelName())) throw new IllegalStateException("Wrong save");
-                        player.serverLevel().setDayTime(MOTION ? 18000 : 5400);
+                        if (HARBOUR) player.setGameMode(net.minecraft.world.level.GameType.SPECTATOR);
+                        player.serverLevel().setDayTime(HARBOUR || MOTION ? 18000 : 5400);
                         player.teleportTo(player.serverLevel(),shot.x,shot.y,shot.z,shot.yaw,shot.pitch);
                         ready=true;
                     } catch (Exception ex) { failure=ex; }
@@ -251,8 +269,8 @@ public final class HarbourView {
             mc.player.setYHeadRot(shot.yaw);
             mc.player.yBodyRot=shot.yaw;
             int w=shot.group()?3072:1600, h=shot.group()?1344:1440;
-            if (MOTION) {
-                w = STEP == 1 ? 1440 : 960;
+            if (HARBOUR || MOTION) {
+                w = STEP == 1 ? (HARBOUR ? 1280 : 1440) : 960;
                 h = w*9/16;
             }
             if (EXPANDED && cast(shot) == Quay.ALL) {
@@ -263,6 +281,25 @@ public final class HarbourView {
                 mc.getWindow().setWidth(w);
                 mc.getWindow().setHeight(h);
                 mc.resizeDisplay();
+            }
+            if (HARBOUR) {
+                if (++frames<(view==0?130:38) || (frames<245 && !mc.levelRenderer.hasRenderedAllSections())) return;
+                if (drawn!=filmed) return;
+                try (var image=Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+                    image.writeToFile(root.resolve("frames/%05d.png".formatted(filmed)));
+                }
+                if (filmed%HarbourShift.HZ==0) System.out.println("D-R04 frame "+filmed+" "+shot.name);
+                filmed+=STEP;
+                if (filmed>=HarbourShift.CUT[view+1]) {
+                    ready=false;
+                    frames=0;
+                    if (++view==SHOTS.length) {
+                        finished=true;
+                        System.out.println("D-R04 complete, "+HarbourShift.HZ+" samples/s, step "+STEP);
+                        mc.stop();
+                    }
+                }
+                return;
             }
             if (MOTION) {
                 if (++frames < 145 || (frames < 280 && !mc.levelRenderer.hasRenderedAllSections())) return;
