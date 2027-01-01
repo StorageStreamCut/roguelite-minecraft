@@ -226,5 +226,11 @@
   "block.lastcitadel.tide_way_guard": "Enamel sign · Barracks",
   "block.lastcitadel.tide_way_relics": "Enamel sign · Relics",
   "block.lastcitadel.tide_way_inn": "Enamel sign · Tavern",
-  "block.lastcitadel.tide_way_pier": "Enamel sign · Wharf"
+  "block.lastcitadel.tide_way_pier": "Enamel sign · Wharf",
+  "block.lastcitadel.tide_way_portals": "Enamel sign · Portal hall",
+  "block.lastcitadel.tide_way_square": "Enamel sign · Square",
+  "block.lastcitadel.tide_way_pier_turn": "Enamel sign · Wharf (right)",
+  "block.lastcitadel.tide_way_arms_turn": "Enamel sign · Armoury (right)",
+  "block.lastcitadel.tide_bearing": "Compass point",
+  "block.lastcitadel.tide_trail": "Brass waymark"
 }

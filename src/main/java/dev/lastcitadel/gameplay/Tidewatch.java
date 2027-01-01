@@ -36,6 +36,12 @@ final class Tidewatch {
             ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("tide_dial_" + i, GlazedTerracottaBlock::new,
                     Properties.ofFullCopy(Blocks.STONE).sound(SoundType.COPPER).noLootTable()));
         }
+        // Flush inlays. Rotation follows the paving, including when a structure is turned.
+        for (String id : new String[]{"bearing", "trail"}) {
+            ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("tide_" + id, GlazedTerracottaBlock::new,
+                    Properties.ofFullCopy(Blocks.STONE).sound(SoundType.COPPER)
+                            .lightLevel(state -> 10).noLootTable()));
+        }
         BLOCKS.register(bus);
         ITEMS.register(bus);
     }

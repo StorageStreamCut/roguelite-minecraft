@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lastcitadel:block/tide/trail",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "lastcitadel:block/tide/trail",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lastcitadel:block/tide/trail",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lastcitadel:block/tide/trail",
+      "y": 270
+    }
+  }
+}

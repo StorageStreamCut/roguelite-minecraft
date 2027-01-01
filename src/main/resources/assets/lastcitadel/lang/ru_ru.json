@@ -226,5 +226,11 @@
   "block.lastcitadel.tide_way_guard": "Указатель · Казармы",
   "block.lastcitadel.tide_way_relics": "Указатель · Реликвии",
   "block.lastcitadel.tide_way_inn": "Указатель · Таверна",
-  "block.lastcitadel.tide_way_pier": "Указатель · Причал"
+  "block.lastcitadel.tide_way_pier": "Указатель · Причал",
+  "block.lastcitadel.tide_way_portals": "Указатель · Порталы",
+  "block.lastcitadel.tide_way_square": "Указатель · Площадь",
+  "block.lastcitadel.tide_way_pier_turn": "Указатель · Причал направо",
+  "block.lastcitadel.tide_way_arms_turn": "Указатель · Оружейная направо",
+  "block.lastcitadel.tide_bearing": "Сторона света",
+  "block.lastcitadel.tide_trail": "Латунная стрелка"
 }

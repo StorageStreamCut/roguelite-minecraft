@@ -97,7 +97,8 @@ final class CitadelProps {
         for (int i = 0; i < 6; i++) {
             add("tide_call_" + i, Mount.WALL, 0, box(.6,0,13.4,15.25,15.9,16));
         }
-        for (String id : new String[]{"yard", "board", "arms", "tailor", "guard", "relics", "inn", "pier"}) {
+        for (String id : new String[]{"yard", "board", "arms", "tailor", "guard", "relics", "inn", "pier",
+                "portals", "square", "pier_turn", "arms_turn"}) {
             add("tide_way_" + id, Mount.WALL, 8, box(-15,1,13,31,15,16));
         }
         BLOCKS.register(bus);

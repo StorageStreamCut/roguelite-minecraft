@@ -1,0 +1,35 @@
+# Read the pavement with the hall to the north. Keep the 11 x 11 dial and its four lamps.
+t:bearing[n] 0 82 -52
+t:bearing[e] 7 82 -45
+t:bearing[s] 0 82 -38
+t:bearing[w] -7 82 -45
+# Two faces on the lintel, above the sightline to the royal window.
+i:beam[axis=z] 0 95 -76..-74
+t:way_portals[s] 0 95 -73
+t:way_square[n] 0 95 -77
+# The cross street back to the dial. Reuse the outside of the two existing lamp posts.
+t:way_square[w] -24 85 -41
+t:way_square[e] 24 85 -41
+# Foundry shutter and the actual door seven blocks around the corner.
+t:way_arms_turn[e] -33 85 -45
+t:trail[n] -30 82 -46
+t:trail[w] -32 82 -52
+# South of the notices the way to the wharf bends around a maple.
+t:way_pier_turn[w] 20 85 -26
+t:trail[s] 22 82 -24;28 82 -20;37 82 -18
+t:trail[e] 22 82 -20;26 82 -20;29 82 -18;34 82 -18
+# At the end of the pier, take the three-block gangway on the right.
+t:trail[e] 37 79 -9
+t:trail[s] 48 79 -7
+# Two short turns past the west planter. The east walk goes straight to the dome.
+t:trail[n] -25 82 -60;-41 82 -65;42 82 -62
+t:trail[w] -28 82 -62
+# Lead up the central stair and mark its landing. All risers remain full width.
+t:trail[n] 0 82 -62;0 87 -71
+t:lamp -2 82 -63;2 82 -63;-2 87 -69;2 87 -69
+# The last fork, between the fountains and the retaining wall.
+t:lamp -21 82 -59;-21 82 -61;21 82 -59;21 82 -61
+t:lamp -25 82 -63;25 82 -63
+# Smaller pools of light between the arch and the first landing on the bridge.
+t:lamp -2 82 -14;2 82 -14
+t:lamp -2 82 -29;2 82 -29

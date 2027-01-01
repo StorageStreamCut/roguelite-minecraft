@@ -19,6 +19,21 @@ ORIGIN = (-72, 74, -143)
 ENTRY = (0, 83, -24)
 DVERSION = 3955
 
+# These are editing notes, outside the v1 RoomTemplate. Faces are before rotation.
+FACING = {
+    'SPAWN':'NORTH', 'EXIT/home':'SOUTH', 'PORTAL/kingdom':'NORTH',
+    'TRAINING/training':'WEST', 'ARMORY/armory':'NORTH', 'BARRACKS/barracks':'NORTH',
+    'CHALLENGES/challenges':'EAST', 'TAILOR/tailor':'EAST', 'RELICS/relics':'NORTH',
+    'TAVERN/tavern':'WEST', 'NPC/herald':'SOUTH', 'NPC/guard_w':'NORTH',
+    'NPC/guard_e':'NORTH', 'NPC/smith':'SOUTH', 'NPC/tailor':'WEST', 'NPC/keeper':'SOUTH',
+    'NPC/innkeeper':'EAST', 'NPC/cook':'NORTH', 'NPC/guest':'NORTH',
+    'NPC/minstrel':'SOUTH', 'NPC/watchman':'SOUTH'
+}
+LANDMARKS = {
+    'compass': (0,83,-45), 'quay': (37,80,-8), 'deck': (48,81,0),
+    'westWall': (-60,90,-34), 'lighthouse': (0,88,-120)
+}
+
 
 def local(pt):
     return tuple(int(v-b) for v,b in zip(pt,ORIGIN))
@@ -157,7 +172,7 @@ def markers():
             yield {**marker,'at':triple(local(pt))}
 
 
-def schematic(cells, palette, entities, points):
+def schematic(cells, palette, entities, points, *, vanilla=False):
     w,h,length = SIZE
     for marker in points:
         x,y,z = marker['at'].values()
@@ -172,7 +187,9 @@ def schematic(cells, palette, entities, points):
         stream.append(v)
     content = n.Compound(Palette=n.Compound({k:n.Int(v) for k,v in palette.items()}),
                          Data=n.ByteArray(stream),BlockEntities=entities)
-    metadata = n.Compound(Name=n.String(NAME),RequiredMods=n.List[n.String](['lastcitadel']))
+    metadata = n.Compound(Name=n.String(NAME+'-Layout' if vanilla else NAME))
+    if not vanilla:
+        metadata['RequiredMods'] = n.List[n.String](['lastcitadel'])
     return pack(n.File({'Schematic': n.Compound(
         Version=n.Int(3),DataVersion=n.Int(DVERSION),Metadata=metadata,Width=n.Short(w),Height=n.Short(h),
         Length=n.Short(length),Offset=n.IntArray([-i for i in local(ENTRY)]),Blocks=content)}))
@@ -186,11 +203,16 @@ def publish(path):
         check_regions(regions)
         cells, palette, entities, tiles, parts = sheets(z,expected)
     points = list(markers())
+    if {m['type']+('/'+m['tag'] if m['tag'] else '') for m in points} != FACING.keys():
+        raise ValueError('Check marker orientations')
     paste = schematic(cells,palette,entities,points)
     book = dict(schema=1,worldId='lastcitadel:cursed_kingdom',
         workshop=dict(level=NAME,origin=triple(ORIGIN),facing='NORTH',waterSurfaceY=77,dataVersion=DVERSION,
                       clipboard='tidewatch.schem',tileSize=48,parts=parts,
-                      structureNbt='tidewatch.nbt', seaLayers=[74,75,76], spawn=triple(ENTRY)),
+                      structureNbt='../../src/main/resources/data/lastcitadel/structure/citadel/tidewatch.nbt',
+                      seaLayers=[74,75,76], spawn=triple(ENTRY), markerFacing=FACING,
+                      maxInclusive=triple([a+b-1 for a,b in zip(ORIGIN,SIZE)]),
+                      landmarksWorld={key:triple(p) for key,p in LANDMARKS.items()}),
         template=dict(structure='lastcitadel:citadel/tidewatch',role='LOBBY',size=triple(SIZE),
                       doors=[],markers=points,tags=['workshop','tidewatch']))
     # Only update the export once all checks have succeeded. These are copies of in-game data.

@@ -1,0 +1,14 @@
+{
+  "yard": {"ru": "ТРЕНИРОВКА", "en": "Training yard", "arrow": "L", "enamel": "542632"},
+  "board": {"ru": "ИСПЫТАНИЯ", "en": "Challenges", "arrow": "R", "enamel": "0c2432"},
+  "arms": {"ru": "ОРУЖЕЙНАЯ", "en": "Armoury", "arrow": "L", "enamel": "542632"},
+  "tailor": {"ru": "ПОРТНОЙ", "en": "Tailor", "arrow": "R", "enamel": "0c2432"},
+  "guard": {"ru": "КАЗАРМЫ", "en": "Barracks", "arrow": "L", "enamel": "542632"},
+  "relics": {"ru": "РЕЛИКВИИ", "en": "Relics", "arrow": "R", "enamel": "0c2432"},
+  "inn": {"ru": "ТАВЕРНА", "en": "Tavern", "arrow": "U", "enamel": "40314d"},
+  "pier": {"ru": "ПРИЧАЛ", "en": "Wharf", "arrow": "L", "enamel": "40314d"},
+  "portals": {"ru": "ПОРТАЛЫ", "en": "Portal hall", "arrow": "U", "enamel": "144444"},
+  "square": {"ru": "ПЛОЩАДЬ", "en": "Square", "arrow": "U", "enamel": "144444"},
+  "pier_turn": {"ru": "ПРИЧАЛ", "en": "Wharf (right)", "arrow": "R", "enamel": "40314d"},
+  "arms_turn": {"ru": "ОРУЖЕЙНАЯ", "en": "Armoury (right)", "arrow": "R", "enamel": "542632"}
+}

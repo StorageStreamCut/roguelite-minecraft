@@ -1,3 +1,9 @@
+// Resolve the source and Gradle service before runClient. Its action must not capture Project.
+abstract class TidewatchFiles {
+    @javax.inject.Inject
+    abstract org.gradle.api.file.FileSystemOperations getFiles()
+}
+
 // Optional Creative desk. Only a fresh, isolated development profile may write a map.
 gradle.beforeProject { project ->
     if (project.parent == null) project.afterEvaluate {
@@ -9,25 +15,27 @@ gradle.beforeProject { project ->
         }
         def base = project.hasProperty('fromInn') ?
             'art/copper_star/world/Copper-Star-BR01' : 'art/tidewatch/world/LastCitadel-BR01'
+        def sourceWorld = project.file(base)
+        def fileOps = project.objects.newInstance(TidewatchFiles).files
         project.sourceSets.dev.java.srcDir(project.file('art/tidewatch/editor'))
         project.neoForge.runs.client.programArguments.addAll '--width','960','--height','540'
         project.tasks.named('runClient').configure {
             doFirst {
                 def save = new File(dir, 'saves/LastCitadel-BR01')
-                if (save.exists() || new File(dir,'options.txt').exists() || !project.file(base+'/level.dat').isFile()) {
+                if (save.exists() || new File(dir,'options.txt').exists() || !new File(sourceWorld, 'level.dat').isFile()) {
                     throw new GradleException('Missing source or existing target. Start with a new session.')
                 }
                 for (String file in ['paper.mcfunction','views.shots']) {
                     if (!new File(dir, file).isFile()) throw new GradleException("Prepare $file in $dir")
                 }
-                project.copy {
-                    from project.file(base)
+                fileOps.copy {
+                    from sourceWorld
                     into save
                 }
                 new File(dir,'options.txt').text = '''version:3955
 onboardAccessibility:false
 pauseOnLostFocus:false
-renderDistance:14
+renderDistance:19
 simulationDistance:5
 gamma:0.45
 fovEffectScale:0.0

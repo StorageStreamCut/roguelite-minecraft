@@ -159,15 +159,24 @@ public final class TidewatchDesk {
             game.player.setXRot(shot.pitch);
             game.player.setYRot(shot.yaw);
             boolean overhead=shot.id.startsWith("atlas_");
-            game.options.cloudStatus().set(overhead ? CloudStatus.OFF : CloudStatus.FANCY);
-            int height=overhead ? 2160 : 1080;
-            int width=overhead || shot.id.startsWith("pano_") ? height : 1920;
+            boolean panorama=shot.id.startsWith("pano_");
+            boolean distant=overhead || shot.id.startsWith("sea_");
+            // From high above the walls, aggressive occlusion can skip entire sections of the quay.
+            if (game.smartCull == distant) {
+                game.smartCull = !distant;
+                game.levelRenderer.allChanged();
+            }
+            game.options.cloudStatus().set(distant || panorama ? CloudStatus.OFF : CloudStatus.FANCY);
+            int height=overhead ? 2560 : panorama ? 1280 : 1080;
+            int width=overhead || panorama ? height : 1920;
             if (game.getWindow().getHeight()!=height || game.getWindow().getWidth()!=width) {
                 game.getWindow().setWidth(width);
                 game.getWindow().setHeight(height);
                 game.resizeDisplay();
             }
-            if (++frames<(view==0 ? 110 : 28) || (!game.levelRenderer.hasRenderedAllSections() && frames<175)) return;
+            // Let the client receive the new chunk ring after long moves above the water.
+            int settle=overhead ? 125 : view==0 ? 110 : distant ? 85 : 28;
+            if (++frames<settle || (!game.levelRenderer.hasRenderedAllSections() && frames<210)) return;
             try (var image=Screenshot.takeScreenshot(game.getMainRenderTarget())) {
                 image.writeToFile(root.resolve(shot.id+".png"));
             }

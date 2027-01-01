@@ -1,12 +1,14 @@
 """Make a second, vanilla-compatible construction copy. Never write into the original workshop."""
 import argparse
+from collections import defaultdict
 import io
+import json
 from pathlib import Path
 import zlib
 
 import nbtlib as n
 
-from save import NAME, WORLD, pack, state
+from save import HERE, NAME, ORIGIN, SIZE, VANILLA, WORLD, pack, state, schematic, check_entities
 
 # A deliberately different local palette for unmodded editing. All originals stay in the main save.
 STONE = {'ashlar':'stone_brick', 'slate':'deepslate_tile', 'patina':'dark_prismarine'}
@@ -36,6 +38,7 @@ MATERIALS = {
     'tide_mage':'purple_terracotta','sword_rack':'dark_oak_fence','polearm_rack':'spruce_fence'
 }
 CLOTH = ['red','cyan','purple','orange','blue','magenta']
+LEGEND = json.loads((HERE/'enamel.json').read_text(encoding='utf-8'))
 
 
 def vanilla(v, props=None):
@@ -71,9 +74,13 @@ def substitute(block):
         return vanilla('orange_glazed_terracotta',p)
     if key.startswith('tide_dial_'):
         return vanilla('cyan_glazed_terracotta' if key!='tide_dial_31' else 'yellow_glazed_terracotta',p)
+    if key in ('tide_bearing','tide_trail'):
+        return vanilla('magenta_glazed_terracotta',p)
     if key.startswith('tide_cloth_'):
         return vanilla(CLOTH[int(key[-1])]+'_wool')
-    if key.startswith(('tide_call_', 'tide_way_')):
+    if key.startswith('tide_way_'):
+        return vanilla('dark_oak_wall_sign',dict(facing=p['facing'],waterlogged='false'))
+    if key.startswith('tide_call_'):
         return vanilla('bamboo_trapdoor',dict(facing=p['facing'],open='true'))
     if key in ('tide_kingdom','tide_eclipse'):
         i = int(p['tile'])
@@ -123,7 +130,52 @@ def palette(section):
     section['data'] = n.LongArray([x if x<1<<63 else x-(1<<64) for x in after])
 
 
-def region(data):
+def sign_text(key):
+    entry = LEGEND[key]
+    arrow = {'L':'←', 'R':'→', 'U':'↑'}[entry['arrow']]
+    lines = ['',entry['ru'],arrow,'']
+    face = n.Compound(messages=n.List[n.String]([json.dumps(t,ensure_ascii=False) for t in lines]),
+                      color=n.String('yellow'),has_glowing_text=n.Byte(1))
+    return n.Compound(front_text=face,is_waxed=n.Byte(0))
+
+
+def clipboard(manifest):
+    # Read the same sparse structure as the mod. Sign positions are derived, never hand-copied.
+    template = n.load(VANILLA/'tidewatch.nbt')
+    if tuple(template['size']) != SIZE or len(template['blocks']) != sum(
+            part['blocks'] for part in manifest['workshop']['parts']):
+        raise ValueError('Run join.py on this save before exporting the layout')
+    w,h,length = SIZE
+    cells = [0]*(w*length*h)
+    colors = {'minecraft:air':0}
+    ids, labels = [], {}
+    for i, item in enumerate(template['palette']):
+        name = state(substitute(item))
+        ids.append(colors.setdefault(name,len(colors)))
+        if item['Name'].startswith('lastcitadel:tide_way_'):
+            labels[i] = item['Name'].removeprefix('lastcitadel:tide_way_')
+    entities = n.List[n.Compound]()
+    signs = defaultdict(list)
+    for obj in template['blocks']:
+        x,y,z = map(int,obj['pos'])
+        index = obj['state']
+        cells[x+w*(z+length*y)] = ids[index]
+        if index in labels:
+            data = sign_text(labels[index])
+            ident = n.String('minecraft:sign')
+            a,b,c = (v+origin for v,origin in zip((x,y,z),ORIGIN))
+            signs[a//16,c//16].append(n.Compound(data,id=ident,x=n.Int(a),y=n.Int(b),z=n.Int(c)))
+        elif 'nbt' in obj:
+            data = n.Compound(obj['nbt'])
+            ident = data.pop('id')
+            check_entities([data])
+        else:
+            continue
+        entities.append(n.Compound(Pos=n.IntArray([x,y,z]),Id=ident,Data=data))
+    return schematic(cells,colors,entities,manifest['template']['markers'],vanilla=True), signs
+
+
+def region(data, signs):
     out = bytearray(8192)
     for index in range(0,4096,4):
         offset = int.from_bytes(data[index:index+3],'big')*4096
@@ -133,6 +185,9 @@ def region(data):
         if data[offset+4]!=2:
             raise ValueError('Expected zlib')
         chunk = n.File.parse(io.BytesIO(zlib.decompress(data[offset+5:offset+4+size])))
+        additions = signs.pop((int(chunk['xPos']),int(chunk['zPos'])),[])
+        if additions:
+            chunk['block_entities'] = n.List[n.Compound]([*chunk['block_entities'], *additions])
         for sec in chunk['sections']:
             if 'block_states' in sec:
                 palette(sec['block_states'])
@@ -157,20 +212,28 @@ def region(data):
 
 def layout(parent):
     target = parent/(NAME+'-Layout')
-    if target.exists():
-        raise ValueError(f'Choose a new export directory, {target} already exists.')
+    board = parent/'tidewatch-layout.schem'
+    if target.exists() or board.exists():
+        raise ValueError(f'Choose a new export directory under {parent.parent}')
     level = n.load(WORLD/'level.dat')
     data = level['Data']
     data['DataPacks']['Enabled']=n.List[n.String](['vanilla'])
     data['LevelName']=n.String(target.name)
     for key in ('forgeLifecycle','neoDayTimeFraction','neoDayTimePerTick','confirmedExperimentalSettings'):
         data.pop(key,None)
-    regions = {p.name: region(p.read_bytes()) for p in (WORLD/'region').glob('*.mca')}
+    manifest = json.loads((HERE/'manifest.json').read_text(encoding='utf-8'))
+    paste, signs = clipboard(manifest)
+    count = sum(map(len,signs.values()))
+    regions = {p.name: region(p.read_bytes(),signs) for p in (WORLD/'region').glob('*.mca')}
+    if signs:
+        raise ValueError('Missing sign chunks')
     (target/'region').mkdir(parents=True)
     for name,payload in regions.items():
         (target/'region'/name).write_bytes(payload)
     (target/'level.dat').write_bytes(pack(level))
-    print(f'{len(regions)} regions in {target}')
+    (target/'icon.png').write_bytes((WORLD/'icon.png').read_bytes())
+    board.write_bytes(paste)
+    print(f'{len(regions)} regions, {count} signs in {target} and {board}')
 
 
 if __name__ == '__main__':

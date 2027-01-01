@@ -57,7 +57,7 @@
           "y": 0,
           "z": 48
         },
-        "blocks": 38831
+        "blocks": 38848
       },
       {
         "file": "tiles/2_0_1.nbt",
@@ -75,7 +75,7 @@
           "y": 0,
           "z": 96
         },
-        "blocks": 15631
+        "blocks": 15632
       },
       {
         "file": "tiles/1_0_2.nbt",
@@ -84,7 +84,7 @@
           "y": 0,
           "z": 96
         },
-        "blocks": 17699
+        "blocks": 17713
       },
       {
         "file": "tiles/2_0_2.nbt",
@@ -93,7 +93,7 @@
           "y": 0,
           "z": 96
         },
-        "blocks": 16567
+        "blocks": 16568
       },
       {
         "file": "tiles/1_0_3.nbt",
@@ -140,7 +140,73 @@
         },
         "blocks": 139
       }
-    ]
+    ],
+    "structureNbt": "../../src/main/resources/data/lastcitadel/structure/citadel/tidewatch.nbt",
+    "seaLayers": [
+      74,
+      75,
+      76
+    ],
+    "spawn": {
+      "x": 0,
+      "y": 83,
+      "z": -24
+    },
+    "markerFacing": {
+      "SPAWN": "NORTH",
+      "EXIT/home": "SOUTH",
+      "PORTAL/kingdom": "NORTH",
+      "TRAINING/training": "WEST",
+      "ARMORY/armory": "NORTH",
+      "BARRACKS/barracks": "NORTH",
+      "CHALLENGES/challenges": "EAST",
+      "TAILOR/tailor": "EAST",
+      "RELICS/relics": "NORTH",
+      "TAVERN/tavern": "WEST",
+      "NPC/herald": "SOUTH",
+      "NPC/guard_w": "NORTH",
+      "NPC/guard_e": "NORTH",
+      "NPC/smith": "SOUTH",
+      "NPC/tailor": "WEST",
+      "NPC/keeper": "SOUTH",
+      "NPC/innkeeper": "EAST",
+      "NPC/cook": "NORTH",
+      "NPC/guest": "NORTH",
+      "NPC/minstrel": "SOUTH",
+      "NPC/watchman": "SOUTH"
+    },
+    "maxInclusive": {
+      "x": 71,
+      "y": 169,
+      "z": 48
+    },
+    "landmarksWorld": {
+      "compass": {
+        "x": 0,
+        "y": 83,
+        "z": -45
+      },
+      "quay": {
+        "x": 37,
+        "y": 80,
+        "z": -8
+      },
+      "deck": {
+        "x": 48,
+        "y": 81,
+        "z": 0
+      },
+      "westWall": {
+        "x": -60,
+        "y": 90,
+        "z": -34
+      },
+      "lighthouse": {
+        "x": 0,
+        "y": 88,
+        "z": -120
+      }
+    }
   },
   "template": {
     "structure": "lastcitadel:citadel/tidewatch",
