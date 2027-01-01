@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "rig": "lastcitadel:npc/humanoid_v1",
+  "unitsPerBlock": 16,
+  "poses": [
+    "neutral",
+    "presentation"
+  ],
+  "sockets": [
+    "grip_r",
+    "grip_l",
+    "back",
+    "belt"
+  ],
+  "texture": "lastcitadel:textures/entity/npc/tidewatch.png",
+  "atlas": [
+    512,
+    512
+  ],
+  "figures": [
+    {
+      "id": "lastcitadel:npc/guard",
+      "title": "Стражник цитадели",
+      "fit": "broad",
+      "suggestedMarkers": [
+        "guard_w",
+        "guard_e"
+      ],
+      "geometry": "lastcitadel:figures/npc/guard.json",
+      "boxes": 116,
+      "components": {
+        "portrait": [
+          "face",
+          "hair",
+          "headwear"
+        ],
+        "clothing": [
+          "coat",
+          "sleeve_r",
+          "sleeve_l",
+          "cuff_r",
+          "cuff_l",
+          "waist",
+          "skirt_r",
+          "skirt_l"
+        ],
+        "shoes": [
+          "shoe_r",
+          "shoe_l"
+        ],
+        "accessories": [
+          "watch_spear"
+        ]
+      },
+      "mounts": {
+        "watch_spear": "grip_r"
+      },
+      "hideInNeutral": [
+        "watch_spear"
+      ]
+    },
+    {
+      "id": "lastcitadel:npc/innkeeper",
+      "title": "Тавернщик «Медной звезды»",
+      "fit": "stocky",
+      "suggestedMarkers": [
+        "innkeeper"
+      ],
+      "geometry": "lastcitadel:figures/npc/innkeeper.json",
+      "boxes": 113,
+      "components": {
+        "portrait": [
+          "face",
+          "hair"
+        ],
+        "clothing": [
+          "coat",
+          "sleeve_r",
+          "sleeve_l",
+          "cuff_r",
+          "bib",
+          "waist",
+          "apron"
+        ],
+        "shoes": [
+          "shoe_r",
+          "shoe_l"
+        ],
+        "accessories": [
+          "tankard"
+        ]
+      },
+      "mounts": {
+        "tankard": "grip_l"
+      },
+      "hideInNeutral": [
+        "tankard"
+      ]
+    },
+    {
+      "id": "lastcitadel:npc/weaver",
+      "title": "Ткачиха",
+      "fit": "slender",
+      "suggestedMarkers": [],
+      "geometry": "lastcitadel:figures/npc/weaver.json",
+      "boxes": 130,
+      "components": {
+        "portrait": [
+          "face",
+          "hair",
+          "headwear",
+          "braid"
+        ],
+        "clothing": [
+          "coat",
+          "sleeve_r",
+          "sleeve_l",
+          "cuff_r",
+          "cuff_l",
+          "waist",
+          "skirt_r",
+          "skirt_l"
+        ],
+        "shoes": [
+          "shoe_r",
+          "shoe_l"
+        ],
+        "accessories": [
+          "bolt",
+          "pouch"
+        ]
+      },
+      "mounts": {
+        "bolt": "back",
+        "pouch": "belt"
+      },
+      "hideInNeutral": []
+    }
+  ]
+}

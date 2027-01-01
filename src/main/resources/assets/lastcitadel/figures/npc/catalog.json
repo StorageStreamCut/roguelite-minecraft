@@ -1,0 +1,1644 @@
+{
+  "schema": 1,
+  "rig": "lastcitadel:npc/humanoid_v1",
+  "unitsPerBlock": 16,
+  "sockets": [
+    "grip_r",
+    "grip_l",
+    "back",
+    "belt"
+  ],
+  "poses": [
+    "neutral",
+    "presentation"
+  ],
+  "legacyManifest": "lastcitadel:figures/npc/manifest.json",
+  "library": "lastcitadel:figures/npc/quay.json",
+  "fit": "quay",
+  "slots": [
+    "face",
+    "hair",
+    "headwear",
+    "outfit",
+    "shoes",
+    "back",
+    "belt",
+    "grip_r",
+    "grip_l"
+  ],
+  "figures": [
+    {
+      "id": "lastcitadel:npc/guard",
+      "title": "Стражник цитадели",
+      "geometry": "lastcitadel:figures/npc/guard.json",
+      "suggestedMarkers": [
+        "guard_w",
+        "guard_e"
+      ]
+    },
+    {
+      "id": "lastcitadel:npc/innkeeper",
+      "title": "Тавернщик «Медной звезды»",
+      "geometry": "lastcitadel:figures/npc/innkeeper.json",
+      "suggestedMarkers": [
+        "innkeeper"
+      ]
+    },
+    {
+      "id": "lastcitadel:npc/weaver",
+      "title": "Ткачиха",
+      "geometry": "lastcitadel:figures/npc/weaver.json",
+      "suggestedMarkers": []
+    },
+    {
+      "id": "lastcitadel:npc/merchant",
+      "title": "Торговец",
+      "suggestedMarkers": [],
+      "variants": [
+        {
+          "key": "default",
+          "figureId": "lastcitadel:npc/merchant",
+          "scale": 0.955,
+          "parts": {
+            "face": "face/amber",
+            "hair": "hair/van_dyke",
+            "headwear": "headwear/chaperon",
+            "outfit": "outfit/broker",
+            "shoes": "shoes/pumps",
+            "back": "back/ledger",
+            "belt": "belt/purse",
+            "grip_r": "grip_r/scales"
+          },
+          "presentation": {
+            "head": [
+              2,
+              -7,
+              3
+            ],
+            "upper_r": [
+              13,
+              0,
+              -9
+            ],
+            "lower_r": [
+              49,
+              0,
+              0
+            ],
+            "grip_r": [
+              -62,
+              0,
+              0
+            ],
+            "scales": [
+              0,
+              0,
+              9
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ],
+            "ledger": [
+              0,
+              0,
+              -15
+            ]
+          },
+          "hideInNeutral": [
+            "scales"
+          ],
+          "boxes": 103,
+          "suggestedMarkers": []
+        },
+        {
+          "key": "monger",
+          "figureId": "lastcitadel:npc/merchant/monger",
+          "scale": 0.94,
+          "parts": {
+            "face": "face/sable",
+            "hair": "hair/bob",
+            "headwear": "headwear/coif",
+            "outfit": "outfit/oilcloth",
+            "shoes": "shoes/clogs",
+            "grip_r": "grip_r/scales"
+          },
+          "presentation": {
+            "head": [
+              3,
+              -6,
+              4
+            ],
+            "upper_r": [
+              13,
+              0,
+              -9
+            ],
+            "lower_r": [
+              49,
+              0,
+              0
+            ],
+            "grip_r": [
+              -62,
+              0,
+              0
+            ],
+            "scales": [
+              0,
+              0,
+              9
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [
+            "scales"
+          ],
+          "boxes": 97,
+          "suggestedMarkers": []
+        },
+        {
+          "key": "buyer",
+          "figureId": "lastcitadel:npc/merchant/buyer",
+          "scale": 0.96,
+          "parts": {
+            "face": "face/rain",
+            "hair": "hair/crop",
+            "headwear": "headwear/band",
+            "outfit": "outfit/clerk",
+            "shoes": "shoes/slip",
+            "back": "back/postbag",
+            "belt": "belt/purse",
+            "grip_l": "grip_l/slate"
+          },
+          "presentation": {
+            "head": [
+              2,
+              8,
+              -3
+            ],
+            "upper_r": [
+              1,
+              0,
+              -7
+            ],
+            "lower_r": [
+              24,
+              0,
+              0
+            ],
+            "upper_l": [
+              8,
+              0,
+              2
+            ],
+            "lower_l": [
+              52,
+              0,
+              0
+            ],
+            "grip_l": [
+              -60,
+              0,
+              0
+            ],
+            "slate": [
+              0,
+              0,
+              7
+            ]
+          },
+          "hideInNeutral": [
+            "slate"
+          ],
+          "boxes": 97,
+          "suggestedMarkers": []
+        },
+        {
+          "key": "factor",
+          "figureId": "lastcitadel:npc/merchant/factor",
+          "scale": 0.92,
+          "parts": {
+            "face": "face/pearl",
+            "hair": "hair/bob",
+            "headwear": "headwear/bonnet",
+            "outfit": "outfit/factor",
+            "shoes": "shoes/slip",
+            "belt": "belt/purse",
+            "grip_l": "grip_l/volume"
+          },
+          "presentation": {
+            "head": [
+              -2,
+              6,
+              -4
+            ],
+            "upper_r": [
+              1,
+              0,
+              -7
+            ],
+            "lower_r": [
+              24,
+              0,
+              0
+            ],
+            "upper_l": [
+              10,
+              0,
+              1
+            ],
+            "lower_l": [
+              55,
+              0,
+              0
+            ],
+            "grip_l": [
+              -65,
+              0,
+              0
+            ],
+            "volume": [
+              0,
+              0,
+              11
+            ]
+          },
+          "hideInNeutral": [
+            "volume"
+          ],
+          "boxes": 87,
+          "suggestedMarkers": []
+        }
+      ]
+    },
+    {
+      "id": "lastcitadel:npc/smith",
+      "title": "Кузнец",
+      "suggestedMarkers": [
+        "smith"
+      ],
+      "variants": [
+        {
+          "key": "default",
+          "figureId": "lastcitadel:npc/smith",
+          "scale": 1.012,
+          "parts": {
+            "face": "face/ember",
+            "hair": "hair/fork",
+            "headwear": "headwear/band",
+            "outfit": "outfit/forge",
+            "shoes": "shoes/iron",
+            "belt": "belt/tongs",
+            "grip_r": "grip_r/hammer"
+          },
+          "presentation": {
+            "head": [
+              5,
+              6,
+              -2
+            ],
+            "upper_r": [
+              8,
+              0,
+              -10
+            ],
+            "lower_r": [
+              45,
+              0,
+              0
+            ],
+            "grip_r": [
+              -53,
+              0,
+              0
+            ],
+            "hammer": [
+              0,
+              0,
+              22
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [
+            "hammer"
+          ],
+          "boxes": 116,
+          "suggestedMarkers": [
+            "smith"
+          ]
+        },
+        {
+          "key": "apprentice",
+          "figureId": "lastcitadel:npc/smith/apprentice",
+          "scale": 0.93,
+          "parts": {
+            "face": "face/rain",
+            "hair": "hair/queue",
+            "headwear": "headwear/kerchief",
+            "outfit": "outfit/apprentice",
+            "shoes": "shoes/fold",
+            "belt": "belt/tongs",
+            "grip_r": "grip_r/mallet"
+          },
+          "presentation": {
+            "head": [
+              1,
+              -8,
+              3
+            ],
+            "upper_r": [
+              6,
+              0,
+              -9
+            ],
+            "lower_r": [
+              41,
+              0,
+              0
+            ],
+            "grip_r": [
+              -47,
+              0,
+              0
+            ],
+            "mallet": [
+              0,
+              0,
+              17
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [
+            "mallet"
+          ],
+          "boxes": 106,
+          "suggestedMarkers": []
+        }
+      ]
+    },
+    {
+      "id": "lastcitadel:npc/traveler",
+      "title": "Путешественница",
+      "suggestedMarkers": [],
+      "variants": [
+        {
+          "key": "default",
+          "figureId": "lastcitadel:npc/traveler",
+          "scale": 0.936,
+          "parts": {
+            "face": "face/wind",
+            "hair": "hair/bob",
+            "headwear": "headwear/ranger",
+            "outfit": "outfit/wayfarer",
+            "shoes": "shoes/gaiters",
+            "back": "back/pack",
+            "belt": "belt/bottle",
+            "grip_r": "grip_r/staff"
+          },
+          "presentation": {
+            "head": [
+              1,
+              6,
+              -3
+            ],
+            "upper_r": [
+              7,
+              0,
+              -8
+            ],
+            "lower_r": [
+              34,
+              0,
+              0
+            ],
+            "grip_r": [
+              -41,
+              0,
+              0
+            ],
+            "staff": [
+              0,
+              0,
+              8
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [
+            "staff"
+          ],
+          "boxes": 118,
+          "suggestedMarkers": []
+        },
+        {
+          "key": "pilgrim",
+          "figureId": "lastcitadel:npc/traveler/pilgrim",
+          "scale": 0.964,
+          "parts": {
+            "face": "face/stone",
+            "hair": "hair/silver",
+            "headwear": "headwear/hood",
+            "outfit": "outfit/pilgrim",
+            "shoes": "shoes/fold",
+            "back": "back/postbag",
+            "belt": "belt/purse",
+            "grip_l": "grip_l/lantern"
+          },
+          "presentation": {
+            "head": [
+              4,
+              -7,
+              2
+            ],
+            "upper_r": [
+              1,
+              0,
+              -7
+            ],
+            "lower_r": [
+              24,
+              0,
+              0
+            ],
+            "upper_l": [
+              10,
+              0,
+              9
+            ],
+            "lower_l": [
+              35,
+              0,
+              0
+            ],
+            "grip_l": [
+              -45,
+              0,
+              0
+            ],
+            "lantern": [
+              0,
+              0,
+              -9
+            ]
+          },
+          "hideInNeutral": [
+            "lantern"
+          ],
+          "boxes": 122,
+          "suggestedMarkers": []
+        }
+      ]
+    },
+    {
+      "id": "lastcitadel:npc/keeper",
+      "title": "Служитель реликвария",
+      "suggestedMarkers": [
+        "keeper"
+      ],
+      "variants": [
+        {
+          "key": "default",
+          "figureId": "lastcitadel:npc/keeper",
+          "scale": 0.968,
+          "parts": {
+            "face": "face/salt",
+            "hair": "hair/sage",
+            "headwear": "headwear/hood",
+            "outfit": "outfit/vigil",
+            "shoes": "shoes/slip",
+            "belt": "belt/keys",
+            "grip_r": "grip_r/lantern",
+            "grip_l": "grip_l/volume"
+          },
+          "presentation": {
+            "head": [
+              4,
+              -5,
+              1
+            ],
+            "upper_r": [
+              10,
+              0,
+              -9
+            ],
+            "lower_r": [
+              35,
+              0,
+              0
+            ],
+            "grip_r": [
+              -45,
+              0,
+              0
+            ],
+            "lantern": [
+              0,
+              0,
+              9
+            ],
+            "upper_l": [
+              10,
+              0,
+              1
+            ],
+            "lower_l": [
+              55,
+              0,
+              0
+            ],
+            "grip_l": [
+              -65,
+              0,
+              0
+            ],
+            "volume": [
+              0,
+              0,
+              11
+            ]
+          },
+          "hideInNeutral": [
+            "lantern",
+            "volume"
+          ],
+          "boxes": 111,
+          "suggestedMarkers": [
+            "keeper"
+          ]
+        },
+        {
+          "key": "scribe",
+          "figureId": "lastcitadel:npc/keeper/scribe",
+          "scale": 0.934,
+          "parts": {
+            "face": "face/honey",
+            "hair": "hair/bun",
+            "headwear": "headwear/pins",
+            "outfit": "outfit/vigil",
+            "shoes": "shoes/pumps",
+            "back": "back/ledger",
+            "belt": "belt/keys",
+            "grip_l": "grip_l/volume"
+          },
+          "presentation": {
+            "head": [
+              3,
+              5,
+              -4
+            ],
+            "upper_r": [
+              1,
+              0,
+              -7
+            ],
+            "lower_r": [
+              24,
+              0,
+              0
+            ],
+            "upper_l": [
+              10,
+              0,
+              1
+            ],
+            "lower_l": [
+              55,
+              0,
+              0
+            ],
+            "grip_l": [
+              -65,
+              0,
+              0
+            ],
+            "volume": [
+              0,
+              0,
+              11
+            ],
+            "ledger": [
+              0,
+              0,
+              -15
+            ]
+          },
+          "hideInNeutral": [
+            "volume"
+          ],
+          "boxes": 107,
+          "suggestedMarkers": []
+        }
+      ]
+    },
+    {
+      "id": "lastcitadel:npc/dockworker",
+      "title": "Портовый рабочий",
+      "suggestedMarkers": [],
+      "variants": [
+        {
+          "key": "default",
+          "figureId": "lastcitadel:npc/dockworker",
+          "scale": 0.972,
+          "parts": {
+            "face": "face/tide",
+            "hair": "hair/crop",
+            "headwear": "headwear/watchcap",
+            "outfit": "outfit/wharf",
+            "shoes": "shoes/clogs",
+            "back": "back/hawser",
+            "grip_r": "grip_r/hook"
+          },
+          "presentation": {
+            "head": [
+              -3,
+              -8,
+              4
+            ],
+            "upper_r": [
+              5,
+              0,
+              -8
+            ],
+            "lower_r": [
+              24,
+              0,
+              0
+            ],
+            "grip_r": [
+              -29,
+              0,
+              0
+            ],
+            "hook": [
+              0,
+              0,
+              -1
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [
+            "hook"
+          ],
+          "boxes": 108,
+          "suggestedMarkers": []
+        },
+        {
+          "key": "stevedore",
+          "figureId": "lastcitadel:npc/dockworker/stevedore",
+          "scale": 0.987,
+          "parts": {
+            "face": "face/rain",
+            "hair": "hair/queue",
+            "headwear": "headwear/band",
+            "outfit": "outfit/canvas",
+            "shoes": "shoes/fold",
+            "back": "back/hawser",
+            "grip_r": "grip_r/hook"
+          },
+          "presentation": {
+            "head": [
+              -2,
+              6,
+              2
+            ],
+            "upper_r": [
+              5,
+              0,
+              -8
+            ],
+            "lower_r": [
+              24,
+              0,
+              0
+            ],
+            "grip_r": [
+              -29,
+              0,
+              0
+            ],
+            "hook": [
+              0,
+              0,
+              -1
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [
+            "hook"
+          ],
+          "boxes": 128,
+          "suggestedMarkers": []
+        },
+        {
+          "key": "skipper",
+          "figureId": "lastcitadel:npc/dockworker/skipper",
+          "scale": 0.966,
+          "parts": {
+            "face": "face/salt",
+            "hair": "hair/silver",
+            "headwear": "headwear/mariner",
+            "outfit": "outfit/tarcoat",
+            "shoes": "shoes/iron",
+            "belt": "belt/keys",
+            "grip_l": "grip_l/lantern"
+          },
+          "presentation": {
+            "head": [
+              4,
+              -7,
+              -2
+            ],
+            "upper_r": [
+              1,
+              0,
+              -7
+            ],
+            "lower_r": [
+              24,
+              0,
+              0
+            ],
+            "upper_l": [
+              10,
+              0,
+              9
+            ],
+            "lower_l": [
+              35,
+              0,
+              0
+            ],
+            "grip_l": [
+              -45,
+              0,
+              0
+            ],
+            "lantern": [
+              0,
+              0,
+              -9
+            ]
+          },
+          "hideInNeutral": [
+            "lantern"
+          ],
+          "boxes": 120,
+          "suggestedMarkers": []
+        },
+        {
+          "key": "barge",
+          "figureId": "lastcitadel:npc/dockworker/barge",
+          "scale": 0.951,
+          "parts": {
+            "face": "face/ember",
+            "hair": "hair/shag",
+            "headwear": "headwear/band",
+            "outfit": "outfit/barge",
+            "shoes": "shoes/iron",
+            "belt": "belt/bottle",
+            "grip_r": "grip_r/hook",
+            "grip_l": "grip_l/lantern"
+          },
+          "presentation": {
+            "head": [
+              2,
+              4,
+              -3
+            ],
+            "upper_r": [
+              5,
+              0,
+              -8
+            ],
+            "lower_r": [
+              24,
+              0,
+              0
+            ],
+            "grip_r": [
+              -29,
+              0,
+              0
+            ],
+            "hook": [
+              0,
+              0,
+              -1
+            ],
+            "upper_l": [
+              10,
+              0,
+              9
+            ],
+            "lower_l": [
+              35,
+              0,
+              0
+            ],
+            "grip_l": [
+              -45,
+              0,
+              0
+            ],
+            "lantern": [
+              0,
+              0,
+              -9
+            ]
+          },
+          "hideInNeutral": [
+            "hook",
+            "lantern"
+          ],
+          "boxes": 101,
+          "suggestedMarkers": []
+        },
+        {
+          "key": "carpenter",
+          "figureId": "lastcitadel:npc/dockworker/carpenter",
+          "scale": 0.973,
+          "parts": {
+            "face": "face/amber",
+            "hair": "hair/silver",
+            "headwear": "headwear/watchcap",
+            "outfit": "outfit/joiner",
+            "shoes": "shoes/iron",
+            "belt": "belt/wedges",
+            "grip_l": "grip_l/stein"
+          },
+          "presentation": {
+            "head": [
+              1,
+              6,
+              3
+            ],
+            "upper_r": [
+              1,
+              0,
+              -7
+            ],
+            "lower_r": [
+              24,
+              0,
+              0
+            ],
+            "upper_l": [
+              10,
+              0,
+              3
+            ],
+            "lower_l": [
+              52,
+              0,
+              0
+            ],
+            "grip_l": [
+              -62,
+              0,
+              0
+            ],
+            "stein": [
+              0,
+              0,
+              -3
+            ]
+          },
+          "hideInNeutral": [
+            "stein"
+          ],
+          "boxes": 120,
+          "suggestedMarkers": [
+            "guest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lastcitadel:npc/citizen",
+      "title": "Горожанка",
+      "suggestedMarkers": [],
+      "variants": [
+        {
+          "key": "default",
+          "figureId": "lastcitadel:npc/citizen",
+          "scale": 0.924,
+          "parts": {
+            "face": "face/rose",
+            "hair": "hair/bun",
+            "headwear": "headwear/wreath",
+            "outfit": "outfit/garden",
+            "shoes": "shoes/pumps",
+            "grip_r": "grip_r/basket"
+          },
+          "presentation": {
+            "head": [
+              -2,
+              7,
+              4
+            ],
+            "upper_r": [
+              8,
+              0,
+              -12
+            ],
+            "lower_r": [
+              33,
+              0,
+              0
+            ],
+            "grip_r": [
+              -41,
+              0,
+              0
+            ],
+            "basket": [
+              0,
+              0,
+              12
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [
+            "basket"
+          ],
+          "boxes": 104,
+          "suggestedMarkers": []
+        },
+        {
+          "key": "sunday",
+          "figureId": "lastcitadel:npc/citizen/sunday",
+          "scale": 0.96,
+          "parts": {
+            "face": "face/sable",
+            "hair": "hair/page",
+            "headwear": "headwear/bonnet",
+            "outfit": "outfit/guest",
+            "shoes": "shoes/slip",
+            "belt": "belt/purse"
+          },
+          "presentation": {
+            "head": [
+              1,
+              -7,
+              -3
+            ],
+            "upper_r": [
+              1,
+              0,
+              -7
+            ],
+            "lower_r": [
+              24,
+              0,
+              0
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [],
+          "boxes": 83,
+          "suggestedMarkers": []
+        },
+        {
+          "key": "minstrel",
+          "figureId": "lastcitadel:npc/citizen/minstrel",
+          "scale": 0.939,
+          "parts": {
+            "face": "face/reed",
+            "hair": "hair/shag",
+            "headwear": "headwear/bonnet",
+            "outfit": "outfit/song",
+            "shoes": "shoes/fold",
+            "back": "back/lute",
+            "belt": "belt/bottle"
+          },
+          "presentation": {
+            "head": [
+              -3,
+              8,
+              5
+            ],
+            "upper_r": [
+              1,
+              0,
+              -7
+            ],
+            "lower_r": [
+              24,
+              0,
+              0
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ],
+            "lute": [
+              0,
+              0,
+              -31
+            ]
+          },
+          "hideInNeutral": [],
+          "boxes": 97,
+          "suggestedMarkers": [
+            "minstrel"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lastcitadel:npc/herald",
+      "title": "Глашатай",
+      "suggestedMarkers": [
+        "herald"
+      ],
+      "variants": [
+        {
+          "key": "default",
+          "figureId": "lastcitadel:npc/herald",
+          "scale": 0.922,
+          "parts": {
+            "face": "face/reed",
+            "hair": "hair/page",
+            "headwear": "headwear/plumes",
+            "outfit": "outfit/crier",
+            "shoes": "shoes/fold",
+            "grip_r": "grip_r/decree",
+            "grip_l": "grip_l/horn"
+          },
+          "presentation": {
+            "head": [
+              -4,
+              -4,
+              2
+            ],
+            "upper_r": [
+              12,
+              0,
+              -2
+            ],
+            "lower_r": [
+              57,
+              0,
+              0
+            ],
+            "grip_r": [
+              -69,
+              0,
+              0
+            ],
+            "decree": [
+              0,
+              0,
+              -6
+            ],
+            "upper_l": [
+              6,
+              0,
+              6
+            ],
+            "lower_l": [
+              24,
+              0,
+              0
+            ],
+            "grip_l": [
+              -30,
+              0,
+              0
+            ],
+            "horn": [
+              0,
+              0,
+              -6
+            ]
+          },
+          "hideInNeutral": [
+            "decree",
+            "horn"
+          ],
+          "boxes": 105,
+          "suggestedMarkers": [
+            "herald"
+          ]
+        },
+        {
+          "key": "courier",
+          "figureId": "lastcitadel:npc/herald/courier",
+          "scale": 0.948,
+          "parts": {
+            "face": "face/sable",
+            "hair": "hair/crop",
+            "headwear": "headwear/band",
+            "outfit": "outfit/crier",
+            "shoes": "shoes/gaiters",
+            "back": "back/postbag",
+            "belt": "belt/purse",
+            "grip_r": "grip_r/decree"
+          },
+          "presentation": {
+            "head": [
+              1,
+              6,
+              -3
+            ],
+            "upper_r": [
+              12,
+              0,
+              -2
+            ],
+            "lower_r": [
+              57,
+              0,
+              0
+            ],
+            "grip_r": [
+              -69,
+              0,
+              0
+            ],
+            "decree": [
+              0,
+              0,
+              -6
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [
+            "decree"
+          ],
+          "boxes": 110,
+          "suggestedMarkers": []
+        }
+      ]
+    },
+    {
+      "id": "lastcitadel:npc/tailor",
+      "title": "Портная",
+      "suggestedMarkers": [
+        "tailor"
+      ],
+      "variants": [
+        {
+          "key": "default",
+          "figureId": "lastcitadel:npc/tailor",
+          "scale": 0.928,
+          "parts": {
+            "face": "face/pearl",
+            "hair": "hair/loop",
+            "headwear": "headwear/pins",
+            "outfit": "outfit/stitch",
+            "shoes": "shoes/pumps",
+            "back": "back/shears_case",
+            "belt": "belt/cushion",
+            "grip_r": "grip_r/shears"
+          },
+          "presentation": {
+            "head": [
+              3,
+              7,
+              -4
+            ],
+            "upper_r": [
+              10,
+              0,
+              -6
+            ],
+            "lower_r": [
+              54,
+              0,
+              0
+            ],
+            "grip_r": [
+              -64,
+              0,
+              0
+            ],
+            "shears": [
+              0,
+              0,
+              -3
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [
+            "shears"
+          ],
+          "boxes": 141,
+          "suggestedMarkers": [
+            "tailor"
+          ]
+        },
+        {
+          "key": "cutter",
+          "figureId": "lastcitadel:npc/tailor/cutter",
+          "scale": 0.962,
+          "parts": {
+            "face": "face/stone",
+            "hair": "hair/silver",
+            "headwear": "headwear/kerchief",
+            "outfit": "outfit/stitch",
+            "shoes": "shoes/clogs",
+            "belt": "belt/cushion",
+            "grip_r": "grip_r/shears"
+          },
+          "presentation": {
+            "head": [
+              1,
+              -8,
+              2
+            ],
+            "upper_r": [
+              10,
+              0,
+              -6
+            ],
+            "lower_r": [
+              54,
+              0,
+              0
+            ],
+            "grip_r": [
+              -64,
+              0,
+              0
+            ],
+            "shears": [
+              0,
+              0,
+              -3
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [
+            "shears"
+          ],
+          "boxes": 121,
+          "suggestedMarkers": []
+        }
+      ]
+    },
+    {
+      "id": "lastcitadel:npc/cook",
+      "title": "Кухарка",
+      "suggestedMarkers": [
+        "cook"
+      ],
+      "variants": [
+        {
+          "key": "default",
+          "figureId": "lastcitadel:npc/cook",
+          "scale": 0.949,
+          "parts": {
+            "face": "face/honey",
+            "hair": "hair/curls",
+            "headwear": "headwear/coif",
+            "outfit": "outfit/kitchen",
+            "shoes": "shoes/clogs",
+            "grip_r": "grip_r/ladle"
+          },
+          "presentation": {
+            "head": [
+              -3,
+              -6,
+              3
+            ],
+            "upper_r": [
+              8,
+              0,
+              -9
+            ],
+            "lower_r": [
+              38,
+              0,
+              0
+            ],
+            "grip_r": [
+              -46,
+              0,
+              0
+            ],
+            "ladle": [
+              0,
+              0,
+              22
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [
+            "ladle"
+          ],
+          "boxes": 97,
+          "suggestedMarkers": [
+            "cook"
+          ]
+        },
+        {
+          "key": "tea_host",
+          "figureId": "lastcitadel:npc/cook/tea_host",
+          "scale": 0.956,
+          "parts": {
+            "face": "face/stone",
+            "hair": "hair/van_dyke",
+            "headwear": "headwear/kerchief",
+            "outfit": "outfit/tea",
+            "shoes": "shoes/slip",
+            "grip_r": "grip_r/teapot"
+          },
+          "presentation": {
+            "head": [
+              1,
+              5,
+              2
+            ],
+            "upper_r": [
+              11,
+              0,
+              -5
+            ],
+            "lower_r": [
+              45,
+              0,
+              0
+            ],
+            "grip_r": [
+              -56,
+              0,
+              0
+            ],
+            "teapot": [
+              0,
+              0,
+              5
+            ],
+            "upper_l": [
+              -5,
+              0,
+              7
+            ],
+            "lower_l": [
+              18,
+              0,
+              0
+            ]
+          },
+          "hideInNeutral": [
+            "teapot"
+          ],
+          "boxes": 92,
+          "suggestedMarkers": []
+        },
+        {
+          "key": "baker",
+          "figureId": "lastcitadel:npc/cook/baker",
+          "scale": 0.922,
+          "parts": {
+            "face": "face/rose",
+            "hair": "hair/queue",
+            "headwear": "headwear/toque",
+            "outfit": "outfit/kitchen",
+            "shoes": "shoes/slip",
+            "grip_r": "grip_r/basket",
+            "grip_l": "grip_l/pan"
+          },
+          "presentation": {
+            "head": [
+              2,
+              8,
+              -4
+            ],
+            "upper_r": [
+              8,
+              0,
+              -12
+            ],
+            "lower_r": [
+              33,
+              0,
+              0
+            ],
+            "grip_r": [
+              -41,
+              0,
+              0
+            ],
+            "basket": [
+              0,
+              0,
+              12
+            ],
+            "upper_l": [
+              12,
+              0,
+              -10
+            ],
+            "lower_l": [
+              49,
+              0,
+              0
+            ],
+            "grip_l": [
+              -61,
+              0,
+              0
+            ],
+            "pan": [
+              0,
+              0,
+              5
+            ]
+          },
+          "hideInNeutral": [
+            "basket",
+            "pan"
+          ],
+          "boxes": 101,
+          "suggestedMarkers": []
+        }
+      ]
+    }
+  ],
+  "bindings": [
+    {
+      "npcId": "lastcitadel:npc/copper_star/innkeeper",
+      "markerTag": "innkeeper",
+      "figureId": "lastcitadel:npc/innkeeper"
+    },
+    {
+      "npcId": "lastcitadel:npc/copper_star/cook",
+      "markerTag": "cook",
+      "figureId": "lastcitadel:npc/cook"
+    },
+    {
+      "npcId": "lastcitadel:npc/copper_star/guest",
+      "markerTag": "guest",
+      "figureId": "lastcitadel:npc/dockworker/carpenter"
+    },
+    {
+      "npcId": "lastcitadel:npc/copper_star/minstrel",
+      "markerTag": "minstrel",
+      "figureId": "lastcitadel:npc/citizen/minstrel"
+    },
+    {
+      "npcId": "lastcitadel:npc/copper_star/watchman",
+      "markerTag": "watchman",
+      "figureId": "lastcitadel:npc/guard"
+    },
+    {
+      "npcId": "lastcitadel:npc/copper_star/weaver",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/weaver"
+    }
+  ],
+  "proposedBindings": [
+    {
+      "npcId": "lastcitadel:npc/harbour/stevedore",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/dockworker/stevedore"
+    },
+    {
+      "npcId": "lastcitadel:npc/harbour/skipper",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/dockworker/skipper"
+    },
+    {
+      "npcId": "lastcitadel:npc/harbour/monger",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/merchant/monger"
+    },
+    {
+      "npcId": "lastcitadel:npc/harbour/buyer",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/merchant/buyer"
+    },
+    {
+      "npcId": "lastcitadel:npc/harbour/tea_host",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/cook/tea_host"
+    },
+    {
+      "npcId": "lastcitadel:npc/harbour/patrol",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/guard"
+    }
+  ]
+}
