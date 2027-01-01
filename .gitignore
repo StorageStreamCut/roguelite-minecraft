@@ -45,3 +45,28 @@ repo/
 .env
 
 /logs/
+
+### Editor Backups & Temp Files ###
+*.blend1
+*.blend2
+*.bbmodel.bak
+*.bak
+*.tmp
+*.swp
+
+### Review Videos & Raw Frame Dumps (use GitHub Release Assets) ###
+docs/**/*.mp4
+docs/**/*.webm
+docs/**/*.mov
+docs/**/*.avi
+*.frames/
+raw-frames/
+video-frames/
+
+### Local Build & Distribution Packages Outside build/ ###
+*.zip.sha256
+LastCitadel-Coop-Test-*.zip
+LastCitadel-C-to-AB-*.zip
+BR031-to-A.zip
+BR02-Approaches.zip
+*.part

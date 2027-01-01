@@ -1,7 +1,7 @@
 # Аудит размера и чистоты GitHub (`QA-I02`)
 
-**Статус:** `WAITING_FOR_APPROVAL` · **Дата:** `02.01.2027` · **Ветка:** `feature/integration-audit` (база: `QA-I01` `ee4cf64`)
-**Тип работы:** строго **read-only** аудит. Ни один файл, ветка, коммит или тег не удалены; `force-push`, `git gc` с удалением объектов и переписывание истории **не** выполнялись; чужие ветки и рабочие копии A/B/D/E/F не затрагивались.
+**Статус:** `QA-I02: APPROVED` · `QA-I03: WAITING_FOR_APPROVAL` · **Дата:** `02.01.2027` · **Ветка:** `feature/integration-audit` (база `QA-I02`: `985497a`, `QA-I01`: `ee4cf64`)
+**Режим:** `QA-I02` — строго **read-only** аудит. `QA-I03` — только добавление безопасных правил хранения в `.gitignore`, `README.md`, `AGENTS.md` и обновление этого handoff. Ни один существующий файл, ветка, коммит или тег не удалены и не перенесены; `temp/a-r03-tidewatch` сохранена; `force-push`, `git gc --prune` и переписывание истории **не** выполнялись; чужие ветки и рабочие копии A/B/D/E/F не затрагивались.
 **Context Mode:** локальный `context-mode` установлен для Codex; в текущей сессии Antigravity MCP `ctx_*` не подключены, весь разбор выполнен локально через `git rev-list`, `git cat-file --batch-check`, `git ls-tree` и `git grep`.
 
 ---
@@ -78,9 +78,9 @@
 
 ---
 
-## 4. Предлагаемый безопасный `.gitignore` (только предложение; файл не изменён!)
+## 4. Предлагаемый безопасный `.gitignore` *(применено в `QA-I03` с уточнением по `frames/`)*
 
-Текущий `.gitignore` уже хорошо защищает `.gradle`, `build/`, `.tools/`, `run/`, `logs/`, `*.log`, `.env`. Стоит **дополнить** (не блокируя `art/**/*.blend`, `art/**/*.bbmodel`, `src/main/resources/**/*.nbt`, `art/**/*.schem`, `gradle/wrapper/gradle-wrapper.jar` и нужные `resources.zip`):
+Текущий `.gitignore` уже хорошо защищает `.gradle`, `build/`, `.tools/`, `run/`, `logs/`, `*.log`, `.env`. Первоначальная рекомендация `QA-I02` (применена в `QA-I03` — см. раздел 7 с заменой общего `frames/` на `raw-frames/` и `video-frames/` и расширением `docs/handoff/` → `docs/`):
 
 ```gitignore
 # Временные резервные копии редакторов
@@ -128,8 +128,32 @@ BR02-Approaches.zip
 
 - Ни один файл, ветка, коммит или тег не удалены; `temp/a-r03-tidewatch` сохранена.
 - `git filter-repo`, `git gc --prune`, `force-push` не выполнялись.
-- `.gitignore` в репозитории не редактировался.
 - Чужие ветки (`main`, `A`, `B`, `C`, `D`, `E`, `F`) и рабочие копии не затрагивались.
-- **Очистка не начинается** до явного решения владельца по конкретным строкам таблицы раздела 3 (и отдельного решения, нужна ли когда-нибудь перезапись истории после финального релиза).
+- Старые отслеженные медиа-файлы и дубли не переносились и не удалялись.
+- Очистка старых артефактов из раздела 3 остаётся отдельным решением владельца.
 
-**Остановка:** `WAITING_FOR_APPROVAL`.
+---
+
+## 7. `QA-I03` — Безопасные правила хранения и итоговый handoff временного аудитора
+
+**База:** `985497a` (`QA-I02`, одобрен владельцем `02.01.2027`).
+
+### Изменённые файлы (только ветка `feature/integration-audit`)
+- `.gitignore` — добавлены группы исключений:
+  - временные копии редакторов (`*.blend1`, `*.blend2`, `*.bbmodel.bak`, `*.bak`, `*.tmp`, `*.swp`);
+  - новые видео ревью в документации (`docs/**/*.{mp4,webm,mov,avi}`) и сырые дампы кадров (`*.frames/`, `raw-frames/`, `video-frames/`);
+  - локальные пакеты сборок вне `build/` (`*.zip.sha256`, `LastCitadel-Coop-Test-*.zip`, `LastCitadel-C-to-AB-*.zip`, `BR031-to-A.zip`, `BR02-Approaches.zip`, `*.part`).
+- `AGENTS.md` — добавлено краткое обязательное правило для всех агентов: новые видео → **GitHub Release Assets**, в Git → ссылки, `SHA256SUMS`/`*.sha256` и компактные скриншоты; исходники/ресурсы/карты/манифесты остаются в репозитории.
+- `README.md` — добавлен раздел «Хранение артефактов и видео ревью» (профиль сжатия `H.264, CRF 26–28, 1280×720, 30 fps`, не полагаться на бесплатный Git LFS, старые коммиты не трогаются).
+
+### Важное уточнение при проверке всех веток
+Скан `git ls-tree` по `origin/{main,feature/*}` выявил реальные каталоги компактных скриншотов `docs/handoff/a-r02/frames/*.png` (`A`) и `docs/handoff/knell/**/frames/*.webp` (`B`). Поэтому вместо широкого шаблона `frames/` из черновика `QA-I02` в `.gitignore` внесены узкие `*.frames/`, `raw-frames/` и `video-frames/`, чтобы **не** скрывать будущие компактные скриншоты приёмки.
+
+### Проверка `git check-ignore --no-index`
+- **Должны игнорироваться — 23/23 OK:** `docs/handoff/motion/test-review.mp4`, `docs/handoff/npc/harbour/harbour-1x.mp4`, `docs/mockups/A-R02/demo.webm`, `docs/handoff/demo.{mov,avi}`, `*.frames/`, `raw-frames/`, `video-frames/`, `*.blend1`, `*.blend2`, `*.bbmodel.bak`, `*.bak`, `*.tmp`, `*.swp`, `LastCitadel-Coop-Test-*.zip`, `*.zip.sha256`, `LastCitadel-C-to-AB-*.zip`, `BR031-to-A.zip`, `BR02-Approaches.zip`, `*.part`, а также существующие `build/`, `run/`, `.tools/`.
+- **Должны сохраняться — 22/22 OK (не игнорируются):** `.blend`, `.bbmodel`, `art/npc/motion/last-round.jsonl.gz`, `src/main/resources/**` (`.nbt`, `.png`, `.json`), `src/main/java/**`, `.mca`, `.schem`, `art/tidewatch/manifest.json`, `art/knell/*/resources.zip`, `LastCitadel-GreyNoon-0.2.zip`, `docs/handoff/a-r02/frames/01-class.png`, `docs/handoff/knell/approaches/frames/assay_gate.webp`, `originals.sha256`, `runtime.sha256`, `SHA256SUMS`, `elden-ring-hud-reference.png`, `docs/modpack/profile/manifest.json`, `docs/npc-narrative/f-r01-catalog.json`, `gradle/wrapper/gradle-wrapper.jar` *(явное исключение `!gradle/wrapper/gradle-wrapper.jar`)*.
+
+### Handoff и завершение работы временного аудитора
+- Отчёт интеграции `QA-I01` ([integration-audit.md](integration-audit.md), `ee4cf64`), аудит чистоты `QA-I02` (`985497a`, `APPROVED`) и правила `QA-I03` подготовлены в `feature/integration-audit`.
+- После одобрения владельца правила `QA-I03` можно перенести в `main` (и далее подлить в активные ветки); удаление старых MP4/`temp/a-r03-tidewatch` и любая перезапись истории остаются отдельными будущими решениями.
+- **Остановка:** `WAITING_FOR_APPROVAL`. После этого работа временного агента-аудитора завершена.
