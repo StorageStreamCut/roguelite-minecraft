@@ -3,9 +3,9 @@ gradle.beforeProject { project ->
     if (project.parent == null) project.afterEvaluate {
         def tools = new File(project.property('npcTools').toString()).canonicalFile
         def dir = project.file(project.property('clientDir')).canonicalFile
-        if (dir.parentFile != project.file('.tools/d-r01').canonicalFile ||
-            project.findProperty('probe') != 'npc-art' || dir.exists()) {
-            throw new GradleException('Choose a new .tools/d-r01/<session> and -Pprobe=npc-art')
+        def session = ['npc-art':'d-r01', 'npc-quay':'d-r02'][project.findProperty('probe')]
+        if (!session || dir.parentFile != project.file(".tools/$session").canonicalFile || dir.exists()) {
+            throw new GradleException('Choose a fresh .tools/d-r01/<session> (npc-art) or .tools/d-r02/<session> (npc-quay)')
         }
         project.sourceSets.dev.java.srcDir(new File(tools, 'exhibit'))
         project.sourceSets.dev.resources.srcDir(new File(tools, '../../src/main/resources'))

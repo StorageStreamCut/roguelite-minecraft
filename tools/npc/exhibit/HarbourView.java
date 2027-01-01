@@ -28,13 +28,31 @@ public final class HarbourView {
                         int fov, double range, int actor, float turn) {
         boolean group() { return actor < 0; }
     }
-    private static final Shot[] SHOTS = {
+    private static final boolean EXPANDED = "npc-quay".equals(System.getProperty("lastcitadel.probe"));
+    private static final Shot[] SHOTS = EXPANDED ? quayShots() : new Shot[] {
         new Shot("front", .5,83,-39.25,180,5.4f,31,5.10,-1,0),
         new Shot("rear", .5,83,-39.25,180,5.4f,31,5.10,-1,180),
         new Shot("watch", -40.5,83,-61.32,180,7.8f,47,3.38,0,19),
         new Shot("copper-star", .75,81,29.52,90,10,35,3.98,1,12),
         new Shot("looms", 17.4,83,-44.5,-90,8.75f,32,4.32,2,24)
     };
+    private static Shot[] quayShots() {
+        var shots = new ArrayList<Shot>();
+        for (var group : Quay.GROUPS.keySet()) {
+            for (int turn : new int[]{0, 180}) {
+                boolean panorama = group.equals("all");
+                double range = panorama ? 14.5 : 5.10;
+                shots.add(new Shot(group + (turn == 0 ? "-front" : "-rear"),
+                        .5, 83, -44.35 + range, 180, panorama ? 1.94f : 5.4f, 31, range, -1, turn));
+            }
+        }
+        return shots.toArray(Shot[]::new);
+    }
+
+    private static String[] cast(Shot shot) {
+        return EXPANDED ? Quay.GROUPS.get(shot.name.split("-")[0]) : new String[]{"guard","innkeeper","weaver","player"};
+    }
+
     private static final String[] SIDES={"north","south","east","west","up","down"};
     private static final int[][] AXES={{-3,1,-2},{3,-1,-2},{1,3,-2},{-1,-3,-2},{2,1,-3},{-2,1,3}};
     private static final Map<String,JsonObject> models=new LinkedHashMap<>();
@@ -102,6 +120,14 @@ public final class HarbourView {
         }
     }
 
+    // A longer lens avoids stretching people at the ends of the thirteen-person row.
+    @SubscribeEvent
+    public static void lens(ViewportEvent.ComputeFov event) {
+        if (EXPANDED && !finished && ready && event.usedConfiguredFov() && cast(SHOTS[view]) == Quay.ALL) {
+            event.setFOV(12.1);
+        }
+    }
+
     @SubscribeEvent
     public static void render(RenderLevelStageEvent event) {
         if (!ready || finished || event.getStage()!=RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;
@@ -111,13 +137,22 @@ public final class HarbourView {
         var buffers=mc.renderBuffers().bufferSource();
         Shot shot=SHOTS[view];
         var ground=RenderType.entityShadow(ResourceLocation.withDefaultNamespace("textures/misc/shadow.png"));
+        var actors = cast(shot);
         double[] x={-2.05,-.55,.90,2.25};
         float[] angle={12,6,-9,-18};
+        if (EXPANDED) {
+            x = new double[actors.length];
+            angle = new float[actors.length];
+            for (int i = 0; i < actors.length; i++) {
+                x[i] = (i - (actors.length - 1) * .5) * (actors == Quay.ALL ? 1.54 : 1.46);
+                angle[i] = (float) Math.toDegrees(Math.atan2(-x[i], shot.range)) * .72f;
+            }
+        }
         stack.pushPose();
         stack.translate(shot.x-cam.x,shot.y+.01-cam.y,shot.z-cam.z);
         stack.mulPose(Axis.YP.rotationDegrees(180-shot.yaw));
         stack.translate(0,0,-shot.range);
-        for (int i=0;i<4;i++) {
+        for (int i=0;i<actors.length;i++) {
             if (!shot.group() && i!=shot.actor) continue;
             stack.pushPose();
             if (shot.group()) stack.translate(x[i],0,0);
@@ -129,16 +164,17 @@ public final class HarbourView {
             int light=LevelRenderer.getLightColor(mc.level,BlockPos.containing(
                 shot.x-shot.range*Math.sin(yaw)-off*Math.cos(yaw), shot.y+1.55,
                 shot.z+shot.range*Math.cos(yaw)-off*Math.sin(yaw)));
-            if (i==3) {
+            if (actors[i].equals("player")) {
                 // Render the live local player at native scale. No skin or player model in the pack.
                 stack.mulPose(Axis.YP.rotationDegrees(mc.player.yBodyRot));
                 mc.getEntityRenderDispatcher().getRenderer(mc.player)
                     .render(mc.player,mc.player.getYRot(),1,stack,buffers,light);
                 buffers.endBatch();
             } else {
-                var model=models.get(IDS[i]);
+                var model=models.get(actors[i]);
                 var type=RenderType.entityCutoutNoCull(ResourceLocation.parse(model.get("texture").getAsString()));
-                stack.scale(.0625f,.0625f,-.0625f);
+                float unit = (model.has("scale") ? model.get("scale").getAsFloat() : 1f) / 16;
+                stack.scale(unit, unit, -unit);
                 part(stack,buffers.getBuffer(type),model,
                     model.getAsJsonObject("poses").getAsJsonObject("presentation"),light,"root");
                 buffers.endBatch(type);
@@ -150,7 +186,7 @@ public final class HarbourView {
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
-        if (finished || !"npc-art".equals(System.getProperty("lastcitadel.probe"))) return;
+        if (finished || (!EXPANDED && !"npc-art".equals(System.getProperty("lastcitadel.probe")))) return;
         var mc=Minecraft.getInstance();
         try {
             if (failure!=null) throw failure;
@@ -158,8 +194,9 @@ public final class HarbourView {
             if (!opened) {
                 if (mc.getOverlay()!=null || !(mc.screen instanceof TitleScreen) || !mc.isGameLoadFinished()) return;
                 root=mc.gameDirectory.toPath().toAbsolutePath().normalize();
-                if (!root.getParent().endsWith("d-r01")) throw new IllegalStateException("Use private profile");
-                for (String key: IDS) {
+                if (!root.getParent().endsWith(EXPANDED ? "d-r02" : "d-r01")) throw new IllegalStateException("Use private profile");
+                if (EXPANDED) Quay.load(models);
+                else for (String key: IDS) {
                     try (var in=mc.getResourceManager().openAsReader(id("figures/npc/"+key+".json"))) {
                         models.put(key,JsonParser.parseReader(in).getAsJsonObject());
                     }
@@ -194,6 +231,10 @@ public final class HarbourView {
             mc.player.setYHeadRot(shot.yaw);
             mc.player.yBodyRot=shot.yaw;
             int w=shot.group()?3072:1600, h=shot.group()?1344:1440;
+            if (EXPANDED && cast(shot) == Quay.ALL) {
+                w = 7168;
+                h = 1040;
+            }
             if (mc.getWindow().getHeight()!=h || mc.getWindow().getWidth()!=w) {
                 mc.getWindow().setWidth(w);
                 mc.getWindow().setHeight(h);
@@ -203,7 +244,7 @@ public final class HarbourView {
             try (var image=Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
                 image.writeToFile(root.resolve(shot.name+".png"));
             }
-            System.out.println("D-R01 "+shot.name+" "+mc.player.position());
+            System.out.println((EXPANDED ? "D-R02 " : "D-R01 ")+shot.name+" "+mc.player.position());
             ready=false;
             frames=0;
             if (++view==SHOTS.length) {

@@ -95,6 +95,9 @@ class Figure:
             ),
         )
 
+        self.blockbench(atlas, ATLAS, ("watch_spear", "tankard"))
+
+    def blockbench(self, atlas, texture, hidden):
         def uid(key):
             return str(uuid.uuid5(uuid.NAMESPACE_URL, "lastcitadel/npc/" + self.name + "/" + key))
 
@@ -108,7 +111,7 @@ class Figure:
                 rotation=ZERO,
                 export=True,
                 isOpen=False,
-                visibility=name not in ("watch_spear", "tankard"),
+                visibility=name not in hidden,
             )
             tree[name] = group
             if node["parent"]:
@@ -131,13 +134,13 @@ class Figure:
                     "box_uv": False,
                     "origin": center,
                     "rotation": box["rotation"],
-                    "visibility": name not in ("watch_spear", "tankard"),
+                    "visibility": name not in hidden,
                     "from": sub(center, half),
                     "to": sub(center, [-a for a in half]),
                     "faces": faces,
                 }
             )
-        encoded = base64.b64encode((TEX / ATLAS).read_bytes()).decode()
+        encoded = base64.b64encode((TEX / texture).read_bytes()).decode()
         write(
             ART / (self.name + ".bbmodel"),
             dict(
@@ -148,7 +151,7 @@ class Figure:
                 elements=elements,
                 textures=[
                     dict(
-                        name=ATLAS,
+                        name=texture,
                         id="0",
                         uuid=uid("cloth"),
                         mode="bitmap",
@@ -160,7 +163,7 @@ class Figure:
         print(self.name, len(elements), "boxes")
 
 
-def paint(figures):
+def paint(figures, texture=ATLAS, size=(512, 512), painter=pigment):
     patches = {}
     for model in figures:
         for _, _, _, color, motifs, box in model.parts:
@@ -172,7 +175,7 @@ def paint(figures):
                     w = h = 32
                 key = (w, h, color, side if side in ("down", "up") else "wall", motif)
                 patches.setdefault(key, []).append((box["uv"], side))
-    atlas = Image.new("RGB", (512, 512), "#29232a")
+    atlas = Image.new("RGB", size, "#29232a")
     x = y = row = 0
     for key in sorted(patches, key=lambda a: (-a[1], -a[0])):
         w, h, color, side, motif = key
@@ -180,7 +183,7 @@ def paint(figures):
             x, y, row = 0, y + row, 0
         row = max(row, h + 2)
         assert y + row <= atlas.height, ("atlas overflow", y, row)
-        tile = pigment(color, w, h, side, str(key), motif)
+        tile = painter(color, w, h, side, str(key), motif)
         # One pixel of bleed to avoid sampling the background at grazing angles.
         for dx, dy in [(i, j) for i in range(3) for j in range(3) if (i, j) != (1, 1)] + [(1, 1)]:
             atlas.paste(tile, (x + dx, y + dy))
@@ -189,5 +192,5 @@ def paint(figures):
         x += w + 2
     print(len(patches), "UV islands,", y + row, "rows")
     TEX.mkdir(parents=True, exist_ok=True)
-    atlas.save(TEX / ATLAS)
+    atlas.save(TEX / texture)
     return atlas

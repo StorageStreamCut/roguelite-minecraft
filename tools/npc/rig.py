@@ -56,8 +56,9 @@ def mesh(part, node, atlas):
     return data
 
 
-def build(key, position, material):
-    model = json.loads((RES / "figures/npc" / (key + ".json")).read_text())
+def build(key, position, material, model=None):
+    if model is None:
+        model = json.loads((RES / "figures/npc" / (key + ".json")).read_text())
     collection = bpy.data.collections.new(key)
     bpy.context.scene.collection.children.link(collection)
     arm = bpy.data.armatures.new(key)
@@ -100,31 +101,36 @@ def build(key, position, material):
     bpy.context.view_layer.update()
 
 
-bpy.ops.wm.read_factory_settings(use_empty=True)
-mat = bpy.data.materials.new("Tidewatch | nearest")
-mat.use_nodes = True
-nodes = mat.node_tree.nodes
-tex = nodes.new("ShaderNodeTexImage")
-tex.image = bpy.data.images.load(str(RES / "textures/entity/npc/tidewatch.png"))
-tex.image.pack()
-tex.image.filepath = "//../../src/main/resources/assets/lastcitadel/textures/entity/npc/tidewatch.png"
-tex.interpolation = "Closest"
-tex.location = (-450, 300)
-mat.node_tree.links.new(tex.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
-for i, key in enumerate(ORDER):
-    build(key, (i - 1) * 1.61, mat)
-for area in bpy.context.screen.areas:
-    if area.type == "VIEW_3D":
-        space = area.spaces.active
-        space.shading.type = "SOLID"
-        space.shading.color_type = "TEXTURE"
-        space.shading.light = "FLAT"
-        space.overlay.show_overlays = False
-        view = space.region_3d
-        view.view_perspective = "ORTHO"
-        view.view_location = (0, 0, 1.14)
-        view.view_rotation = Euler((radians(87), 0, 0)).to_quaternion()
-        view.view_distance = 4.6
-bpy.context.scene.view_settings.view_transform = "Standard"
-bpy.context.preferences.filepaths.save_version = 0
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "art/npc/tidewatch.blend"), compress=True)
+def studio(order, texture, file_name, distance, load=None):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    mat = bpy.data.materials.new("Tidewatch | nearest")
+    mat.use_nodes = True
+    nodes = mat.node_tree.nodes
+    tex = nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(str(RES / "textures/entity/npc" / texture))
+    tex.image.pack()
+    tex.image.filepath = "//../../src/main/resources/assets/lastcitadel/textures/entity/npc/" + texture
+    tex.interpolation = "Closest"
+    tex.location = (-450, 300)
+    mat.node_tree.links.new(tex.outputs["Color"], nodes["Principled BSDF"].inputs["Base Color"])
+    for i, key in enumerate(order):
+        build(key, (i - (len(order) - 1) / 2) * 1.61, mat, load(key) if load else None)
+    for area in bpy.context.screen.areas:
+        if area.type == "VIEW_3D":
+            space = area.spaces.active
+            space.shading.type = "SOLID"
+            space.shading.color_type = "TEXTURE"
+            space.shading.light = "FLAT"
+            space.overlay.show_overlays = False
+            view = space.region_3d
+            view.view_perspective = "ORTHO"
+            view.view_location = (0, 0, 1.14)
+            view.view_rotation = Euler((radians(87), 0, 0)).to_quaternion()
+            view.view_distance = distance
+    bpy.context.scene.view_settings.view_transform = "Standard"
+    bpy.context.preferences.filepaths.save_version = 0
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "art/npc" / file_name), compress=True)
+
+
+if __name__ == "__main__":
+    studio(ORDER, "tidewatch.png", "tidewatch.blend", 4.6)
