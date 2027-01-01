@@ -1,8 +1,37 @@
 # LastCitadel · Агент F (сценарист NPC)
 
+## F-R02.5 · Квартал портной и ремесленников (финальный район F) + итоговый handoff `F→B`
+
+**Статус:** `WAITING_FOR_APPROVAL` · **01.01.2027** · **Ветка:** `feature/npc-narrative` (от `451226c`; сверено с `origin/main` `439a594` ТЗ **R1.4** и `docs/contracts.md`, `origin/feature/gameplay-content` `f13b4af` / карта `B-R01` `4941b54`, **`origin/feature/npc-art` `e16d6b1`** — `D-R02`/`D-R03` `APPROVED`, `D-R04` `IN_PROGRESS`)
+
+### Артефакты
+- Единый итоговый handoff `F→B` для `B-R03`: [docs/handoff/f-to-b.md](f-to-b.md)
+- Обновлённый индекс: [docs/npc-narrative/README.md](../npc-narrative/README.md)
+- Сценарий квартала портной: [docs/npc-narrative/tailor-quarter-scene.md](../npc-narrative/tailor-quarter-scene.md)
+- Каталог `F-R02.5` (`schema: 1`, `extendsScenes`, `bindings`): [docs/npc-narrative/tailor-quarter-catalog.json](../npc-narrative/tailor-quarter-catalog.json)
+
+### Что сделано (только финальный квартал портной; все 5 утверждённых каталогов сохранены без изменений!)
+- **Переиспользована существующая жительница (без двойника):** **Лея** (`Residents.java#tailor`, `NPC/tailor` мир `[43, 83, -45]`, **`lastcitadel:npc/tailor`** `D-R02_APPROVED`). Все **11/11** маркеров `NPC/*` в `B-R01` теперь закрыты.
+- **Всего 2 новых жителя** (без пересечений с 29 существующими именами):
+  - **Поля** (`tailor/cutter`, **`lastcitadel:npc/tailor/cutter`** `D-R02_APPROVED`) — закройщица и подмастерье на верхних станках и у красильных чанов;
+  - **Осип** (`tailor/supplier`, **`lastcitadel:npc/merchant`** `D-R02_APPROVED`) — лавщик шёлка и поставщик материалов (без экономики в игре).
+- **Мосты к соседним утверждённым районам:** **Стефа** (`F-R01`, сухое сукно с пристани), **Тим** (`F-R02.1`, счёт на ленты), **Зоя** и **Инга** (`F-R02.4`, починка платка и рукава).
+- **Реальные зоны `B-R01` (6 зон):** `tailor_shop_floor`, `tailor_fitting_corner`, `tailor_upper_loft`, `tailor_dye_yard`, `weavers_guild_street`, `silk_stall_court` — сверены по `art/tidewatch/manifest.json` и `13`–`15_*.draw`.
+- **Защита и асинхронность:** `protectTailorStation: true`, `protectChallengesBoard: true`, `protectCosmeticsAndEconomy: true`, `noUiReplacement: true`; `independent_per_npc_jittered`, `defaultNoReactionChance: 0.42` (`0.86` в диалоге/работе), `player_ignore`, по 3 тёплых и 3 нейтральных, 3 редких ситуативных ворчливых (`weight: 0.22`, `cooldownSec: 150–180`, `hostile: false`).
+- **Сводный handoff `F→B` ([f-to-b.md](f-to-b.md)):** собраны все 6 каталогов и SHA, полная таблица всех 32 NPC и привязок к `D`, маршруты и охранные зоны, единые правила расписаний и антиспама, требования к анимациям `D`, нерешённые вопросы и порядок внедрения в `B-R03` (1 — живая таверна, 2 — порт/рынок, 3 — архив/порталы, 4 — портная, 5 — военный квартал).
+
+### Проверки
+- Совместная валидация **6 каталогов** со сверкой по **`B-R01` (`11/11` маркеров `NPC/*`)** и **`D` (`e16d6b1`: 28 внешностей `D-R02`, 13 клипов `D-R03`)**: **`F-R02.5`** — `3` карточки (`1` переиспользованная **Лея** + `2` новых: **Поля**, **Осип**), `6` зон, `22` записи (`npc_dialogue=8`, `ambient_monologue=2`, `chore_reaction=2`, `player_greeting=3`, `player_neutral=3`, `player_ignore=1`, `player_unfriendly=3`), `64` варианта, макс. длина **49 символов**. Совместно по 6 каталогам: **`32` NPC, `44` зоны, `164` записи, `481` вариант, `maxLen=49` (лимит `≤ 64`), `11/11` маркеров `NPC/*`, `PASS (0 errors)`**, строгий UTF-8 без BOM.
+- Игровой код, косметика, экономика, UI, карта, модели и чужие ветки не изменялись.
+- **Context Mode:** локальный `context-mode` установлен для Codex, но в текущей сессии Antigravity MCP `ctx_*` не подключены; все ветки читались локально без отправки кода/логов во внешние сервисы.
+
+**Остановка:** `WAITING_FOR_APPROVAL`. После одобрения `F-R02.5` и `f-to-b.md` сценарная работа агента F полностью завершена.
+
+---
+
 ## F-R02.4 · Зал порталов и прилегающая площадь
 
-**Статус:** `WAITING_FOR_APPROVAL` · **01.01.2027** · **Ветка:** `feature/npc-narrative` (от `d717520`; сверено с `origin/main` `439a594` ТЗ **R1.4** и `docs/contracts.md`, `origin/feature/gameplay-content` `67db985` / карта `B-R01` `4941b54`, **`origin/feature/npc-art` `70a2b0e`** — `D-R02`/`D-R03` `APPROVED`, `D-R04` `IN_PROGRESS`)
+**Статус:** `APPROVED` (фиксация [`451226c`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/451226c)) · **01.01.2027** · **Ветка:** `feature/npc-narrative` (от `d717520`; сверено с `origin/main` `439a594` ТЗ **R1.4** и `docs/contracts.md`, `origin/feature/gameplay-content` `67db985` / карта `B-R01` `4941b54`, **`origin/feature/npc-art` `70a2b0e`**). Все 4 персонажа, маршруты и диалоги сохранены без изменений.
 
 ### Артефакты
 - Обновлённый индекс: [docs/npc-narrative/README.md](../npc-narrative/README.md)
@@ -32,7 +61,7 @@
 - Игровой код, карта, модели, UI и чужие ветки не изменялись.
 - **Context Mode:** локальный `context-mode` установлен для Codex, но в текущей сессии Antigravity MCP `ctx_*` не подключены; все ветки читались локально без отправки кода/логов во внешние сервисы.
 
-**Остановка:** `WAITING_FOR_APPROVAL`. Остальные районы до одобрения не начинать.
+**Решение владельца:** `APPROVED` (фиксация `451226c`). Все персонажи, маршруты и диалоги зала порталов сохранены без изменений.
 
 ---
 

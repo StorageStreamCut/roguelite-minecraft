@@ -1,0 +1,730 @@
+{
+  "schema": 1,
+  "sceneId": "lastcitadel:scene/tailor_quarter_night",
+  "extendsScenes": [
+    "lastcitadel:scene/copper_star_evening",
+    "lastcitadel:scene/harbour_market_night",
+    "lastcitadel:scene/garrison_quarter_night",
+    "lastcitadel:scene/archive_reliquary_night",
+    "lastcitadel:scene/portal_hall_night"
+  ],
+  "title": "Квартал портной и ремесленников · асинхронный ночной цикл (F-R02.5)",
+  "status": "WAITING_FOR_APPROVAL",
+  "locale": "ru_RU",
+  "schedule": {
+    "mode": "independent_per_npc_jittered",
+    "lobbyLighting": "permanent_night_R1_4",
+    "independentOfMcTime": true,
+    "synchronousLoopForbidden": true,
+    "notes": "Независимые таймеры с разными стартовыми смещениями, стоянками, джиттером и вероятностным ветвлением маршрутов. Без привязки к времени суток Minecraft и без принудительных кат-сцен."
+  },
+  "rules": {
+    "maxCharsPerLine": 64,
+    "displayDurationSec": [2.8, 4.0],
+    "dialogueTurnGapSec": [1.4, 2.5],
+    "listenRadiusBlocks": 7.5,
+    "playerGreetRadiusBlocks": 4.2,
+    "requireLineOfSight": true,
+    "maxConcurrentBubblesInRadius": 2,
+    "bubbleCapRadiusBlocks": 10,
+    "npcGlobalCooldownSec": 8,
+    "noImmediateRepeatVariant": true,
+    "defaultNoReactionChance": 0.42,
+    "noReactionDuringDialogueChance": 0.86,
+    "grumpySituationOnly": true,
+    "hostileInSafeLobby": false,
+    "interruptPolicy": "may_ignore_or_yield_briefly_then_resume",
+    "protectTailorStation": true,
+    "protectChallengesBoard": true,
+    "protectCosmeticsAndEconomy": true,
+    "noUiReplacement": true
+  },
+  "zones": [
+    {
+      "id": "tailor_shop_floor",
+      "label": "Зал и прилавок «Дома Прилива»",
+      "markerRefs": ["TAILOR/tailor", "NPC/tailor"],
+      "tidewatchAt": [[113, 9, 98], [115, 9, 98]],
+      "worldAt": [[41, 83, -45], [43, 83, -45]],
+      "sourceRef": "art/tidewatch/drawings/15_tailor.draw",
+      "safetyNote": "Не перекрывать TAILOR/tailor (41,83,-45), NPC/tailor (43,83,-45) и западную входную арку (34,83,-46..-44)."
+    },
+    {
+      "id": "tailor_fitting_corner",
+      "label": "Примерочный угол и круглый стол",
+      "worldApprox": [45, 83, -43],
+      "sourceRef": "art/tidewatch/drawings/15_tailor.draw",
+      "safetyNote": "Оставлять свободным обход к дубовой лестнице (x=47..48, z=-48)."
+    },
+    {
+      "id": "tailor_upper_loft",
+      "label": "Верхняя мастерская со станками и столами кроя",
+      "worldApprox": [41, 89, -45],
+      "sourceRef": "art/tidewatch/drawings/15_tailor.draw"
+    },
+    {
+      "id": "tailor_dye_yard",
+      "label": "Задний красильный дворик и сушилки",
+      "worldApprox": [52, 83, -44],
+      "sourceRef": "art/tidewatch/drawings/15_tailor.draw",
+      "safetyNote": "Не загораживать заднюю дверь (50..51, 83, -48..-47) и проход вдоль чанов."
+    },
+    {
+      "id": "weavers_guild_street",
+      "label": "Улица гильдии ткачей и западный подход",
+      "worldApprox": [30, 82, -45],
+      "sourceRef": "art/tidewatch/drawings/13_weavers_quay.draw"
+    },
+    {
+      "id": "silk_stall_court",
+      "label": "Шёлковая лавка и дворик с медным дубом",
+      "worldApprox": [45, 83, -27],
+      "sourceRef": "art/tidewatch/drawings/14_commissions.draw",
+      "safetyNote": "Не перекрывать подход к CHALLENGES/challenges (22,83,-28)."
+    }
+  ],
+  "externalCharactersReferenced": [
+    "lastcitadel:npc/copper_star/weaver",
+    "lastcitadel:npc/harbour/buyer",
+    "lastcitadel:npc/portal/townswoman",
+    "lastcitadel:npc/portal/scout"
+  ],
+  "bindings": [
+    {
+      "npcId": "lastcitadel:npc/tailor/master",
+      "markerTag": "tailor",
+      "figureId": "lastcitadel:npc/tailor",
+      "figureStatus": "D-R02_APPROVED",
+      "hideInNeutral": ["shears"],
+      "sitRule": "hide_back_shears_case_or_skip_sit",
+      "approvedMotionClips": ["idle", "walk", "stop", "turn", "greet", "talk", "listen", "sit_down", "seated", "stand_up"]
+    },
+    {
+      "npcId": "lastcitadel:npc/tailor/cutter",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/tailor/cutter",
+      "figureStatus": "D-R02_APPROVED",
+      "hideInNeutral": ["shears"],
+      "sitRule": "hands_free_without_shears_can_sit",
+      "approvedMotionClips": ["idle", "walk", "stop", "turn", "greet", "talk", "listen", "sit_down", "seated", "stand_up"]
+    },
+    {
+      "npcId": "lastcitadel:npc/tailor/supplier",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/merchant",
+      "figureStatus": "D-R02_APPROVED",
+      "hideInNeutral": ["scales"],
+      "sitRule": "hide_back_ledger_or_skip_sit",
+      "approvedMotionClips": ["idle", "walk", "stop", "turn", "greet", "talk", "listen", "sit_down", "seated", "stand_up"]
+    }
+  ],
+  "characters": [
+    {
+      "id": "lastcitadel:npc/tailor/master",
+      "name": "Лея",
+      "profession": "Портная (существующий житель B-R01)",
+      "reusedFrom": "Residents.java#tailor",
+      "markerTag": "tailor",
+      "figureId": "lastcitadel:npc/tailor",
+      "figureStatus": "D-R02_APPROVED",
+      "homeZone": "tailor_shop_floor",
+      "routine": ["tailor_shop_floor", "tailor_fitting_corner", "tailor_upper_loft"],
+      "initialOffsetSecRange": [0, 31],
+      "dwellSecRange": [40, 83],
+      "jitterSecRange": [-7, 13],
+      "branchRoutes": {
+        "tailor_shop_floor": [
+          { "to": "tailor_shop_floor", "weight": 0.55 },
+          { "to": "tailor_fitting_corner", "weight": 0.25 },
+          { "to": "tailor_upper_loft", "weight": 0.2 }
+        ],
+        "tailor_fitting_corner": [
+          { "to": "tailor_shop_floor", "weight": 0.7 },
+          { "to": "tailor_upper_loft", "weight": 0.3 }
+        ]
+      },
+      "personality": "Точная, с мягким юмором и строгим глазом к швам; не любит суету вокруг булавок.",
+      "alignmentNote": "Переиспользована без создания двойника. Косметика, UI, экономика и J-реплики в Residents.java не меняются."
+    },
+    {
+      "id": "lastcitadel:npc/tailor/cutter",
+      "name": "Поля",
+      "profession": "Закройщица и подмастерье",
+      "figureId": "lastcitadel:npc/tailor/cutter",
+      "figureStatus": "D-R02_APPROVED",
+      "homeZone": "tailor_upper_loft",
+      "routine": ["tailor_upper_loft", "tailor_fitting_corner", "tailor_dye_yard", "tailor_shop_floor"],
+      "initialOffsetSecRange": [16, 59],
+      "dwellSecRange": [25, 56],
+      "jitterSecRange": [-9, 15],
+      "branchRoutes": {
+        "tailor_upper_loft": [
+          { "to": "tailor_fitting_corner", "weight": 0.35 },
+          { "to": "tailor_dye_yard", "weight": 0.35 },
+          { "to": "tailor_shop_floor", "weight": 0.3 }
+        ],
+        "tailor_dye_yard": [
+          { "to": "tailor_shop_floor", "weight": 0.5 },
+          { "to": "tailor_upper_loft", "weight": 0.5 }
+        ]
+      },
+      "personality": "Шустрая и тёплая подмастерье: споро кроит, смеётся над спутанными мотками и бегает к чанам."
+    },
+    {
+      "id": "lastcitadel:npc/tailor/supplier",
+      "name": "Осип",
+      "profession": "Лавщик шёлка и поставщик материалов",
+      "figureId": "lastcitadel:npc/merchant",
+      "figureStatus": "D-R02_APPROVED",
+      "homeZone": "silk_stall_court",
+      "routine": ["silk_stall_court", "tailor_dye_yard", "weavers_guild_street", "tailor_shop_floor"],
+      "initialOffsetSecRange": [24, 68],
+      "dwellSecRange": [32, 69],
+      "jitterSecRange": [-8, 14],
+      "branchRoutes": {
+        "silk_stall_court": [
+          { "to": "tailor_dye_yard", "weight": 0.4 },
+          { "to": "weavers_guild_street", "weight": 0.35 },
+          { "to": "tailor_shop_floor", "weight": 0.25 }
+        ],
+        "tailor_dye_yard": [
+          { "to": "silk_stall_court", "weight": 0.65 },
+          { "to": "weavers_guild_street", "weight": 0.35 }
+        ]
+      },
+      "personality": "Хозяйственный и неторопливый, бережёт сухие нитки и гирьки от сырого ветра."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "tdlg_fitting_hem",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:master+cutter@tailor_fitting_corner",
+      "zone": "tailor_fitting_corner",
+      "priority": 3,
+      "weight": 1.0,
+      "cooldownSec": 175,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/master",
+          "addressee": "lastcitadel:npc/tailor/cutter",
+          "variants": [
+            "Поля, левый рукав на палец длиннее.",
+            "Перекинь булавки сюда — край тянет."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/tailor/cutter",
+          "addressee": "lastcitadel:npc/tailor/master",
+          "variants": [
+            "Вижу, сейчас перехвачу. Сукно плотное.",
+            "Вот же упрямый шов. Зато ровно ляжет."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/tailor/master",
+          "addressee": "lastcitadel:npc/tailor/cutter",
+          "variants": [
+            "Не спеши. На ветру кривизну сразу видно.",
+            "Хорошо. И мел со стола потом смахни."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tdlg_loft_looms",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:cutter+master@tailor_upper_loft",
+      "zone": "tailor_upper_loft",
+      "priority": 2,
+      "weight": 0.9,
+      "cooldownSec": 215,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/cutter",
+          "addressee": "lastcitadel:npc/tailor/master",
+          "variants": [
+            "На крайнем станке нить туго села.",
+            "Лея, под этой люстрой кроить одно удовольствие."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/tailor/master",
+          "addressee": "lastcitadel:npc/tailor/cutter",
+          "variants": [
+            "Ослабь на оборот, иначе порвёшь край.",
+            "Только не оставляй ножницы у перил."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tdlg_dye_yard",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:cutter+supplier@tailor_dye_yard",
+      "zone": "tailor_dye_yard",
+      "priority": 3,
+      "weight": 0.95,
+      "cooldownSec": 190,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/supplier",
+          "addressee": "lastcitadel:npc/tailor/cutter",
+          "variants": [
+            "Синий чан ещё тёплый. Сюда мокрый тюк.",
+            "Принёс сухой корень для краски. Ставить?"
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/tailor/cutter",
+          "addressee": "lastcitadel:npc/tailor/supplier",
+          "variants": [
+            "Клади к двери, пока с верёвки капает.",
+            "Осип, только рукав не опусти — не отмоешь."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/tailor/supplier",
+          "addressee": "lastcitadel:npc/tailor/cutter",
+          "variants": [
+            "Сам знаю. Вчера весь палец синий был.",
+            "Договорились. Пусть сперва стечёт."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tdlg_silk_weights",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:supplier+master@silk_stall_court",
+      "zone": "silk_stall_court",
+      "priority": 2,
+      "weight": 0.85,
+      "cooldownSec": 225,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/supplier",
+          "addressee": "lastcitadel:npc/tailor/master",
+          "variants": [
+            "Катушки сухие. Взвесил дважды, как просила.",
+            "Шёлк дошёл без пятен. Хоть ночь и сырая."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/tailor/master",
+          "addressee": "lastcitadel:npc/tailor/supplier",
+          "variants": [
+            "Спасибо, Осип. Убирай под верхнюю полку.",
+            "Вот за это люблю тебя без лишних слов."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tdlg_stefa_bolt_bridge",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:weaver@tailor_shop_floor && near:master",
+      "zone": "tailor_shop_floor",
+      "priority": 3,
+      "weight": 0.9,
+      "cooldownSec": 240,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/weaver",
+          "addressee": "lastcitadel:npc/tailor/master",
+          "variants": [
+            "Лея, сухое сукно. Даже рыбой не тянет.",
+            "Занесла синий рулон — у «Звезды» досушила."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/tailor/master",
+          "addressee": "lastcitadel:npc/copper_star/weaver",
+          "variants": [
+            "Кромка ровная, как всегда. Клади на край.",
+            "Умница, Стефа. Поля сразу пустит в крой."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/copper_star/weaver",
+          "addressee": "lastcitadel:npc/tailor/master",
+          "variants": [
+            "Я обратно к пристани, пока туман не сел.",
+            "Отлично. Следующий принесу после пересменки."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tdlg_tim_ribbon_bridge",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:buyer@silk_stall_court && near:supplier",
+      "zone": "silk_stall_court",
+      "priority": 2,
+      "weight": 0.8,
+      "cooldownSec": 255,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/buyer",
+          "addressee": "lastcitadel:npc/tailor/supplier",
+          "variants": [
+            "Осип, счёт за ленты я ещё раз сверил.",
+            "Проверил мотки — двух ярлыков не хватало."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/tailor/supplier",
+          "addressee": "lastcitadel:npc/harbour/buyer",
+          "variants": [
+            "Спокойно, Тим. Вот они, под гирькой лежат.",
+            "Любишь ты считать. Перевешу при тебе."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tdlg_zoya_scarf_bridge",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:townswoman@tailor_fitting_corner && near:master",
+      "zone": "tailor_fitting_corner",
+      "priority": 2,
+      "weight": 0.8,
+      "cooldownSec": 265,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/townswoman",
+          "addressee": "lastcitadel:npc/tailor/master",
+          "variants": [
+            "Лея, край платка о камень зацепила.",
+            "Подхватишь стежок? Дует на площади."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/tailor/master",
+          "addressee": "lastcitadel:npc/portal/townswoman",
+          "variants": [
+            "Пустяк. Садись, через минуту будет цел.",
+            "Давай сюда. Ещё долго прослужит."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tdlg_inga_sleeve_bridge",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:scout@tailor_fitting_corner && near:cutter",
+      "zone": "tailor_fitting_corner",
+      "priority": 2,
+      "weight": 0.75,
+      "cooldownSec": 270,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/scout",
+          "addressee": "lastcitadel:npc/tailor/cutter",
+          "variants": [
+            "Рукав у локтя порвала. Заплатка найдётся?",
+            "Успеешь прихватить до следующего сбора?"
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/tailor/cutter",
+          "addressee": "lastcitadel:npc/portal/scout",
+          "variants": [
+            "Конечно. Ставлю двойной шов, крепче будет.",
+            "Садись. Только ремень от плеча расстегни."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tamb_leya_pins",
+      "category": "ambient_monologue",
+      "trigger": "idle@tailor_shop_floor",
+      "zone": "tailor_shop_floor",
+      "priority": 1,
+      "weight": 0.5,
+      "cooldownSec": 140,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/master",
+          "addressee": "self",
+          "variants": [
+            "Куда делась медная булавка? Вот же была.",
+            "Хорошая ткань любит терпение."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tamb_osip_spools",
+      "category": "ambient_monologue",
+      "trigger": "idle@silk_stall_court",
+      "zone": "silk_stall_court",
+      "priority": 1,
+      "weight": 0.5,
+      "cooldownSec": 145,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/supplier",
+          "addressee": "self",
+          "variants": [
+            "Гирьки ровно лежат. И то хорошо.",
+            "Две катушки под навес, чтоб не отсырели."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tchore_polya_shears",
+      "category": "chore_reaction",
+      "trigger": "chore@tailor_upper_loft",
+      "zone": "tailor_upper_loft",
+      "priority": 1,
+      "weight": 0.55,
+      "cooldownSec": 130,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/cutter",
+          "addressee": "self",
+          "variants": [
+            "Хрясь — и ровно по меловому следу.",
+            "Опять обрезки под стол улетели."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tchore_polya_line",
+      "category": "chore_reaction",
+      "trigger": "chore@tailor_dye_yard",
+      "zone": "tailor_dye_yard",
+      "priority": 1,
+      "weight": 0.5,
+      "cooldownSec": 135,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/cutter",
+          "addressee": "self",
+          "variants": [
+            "На ветру к утру почти подсохнет.",
+            "Ещё один край прищепить — и порядок."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tgreet_leya",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "tailor_shop_floor",
+      "priority": 2,
+      "weight": 0.85,
+      "noReactionChance": 0.42,
+      "cooldownSec": 80,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/master",
+          "addressee": "player",
+          "variants": [
+            "Доброй ночи. Осторожнее с булавками на краю.",
+            "Заходи. У нас светло и без сквозняка."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tgreet_polya",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "tailor_upper_loft",
+      "priority": 2,
+      "weight": 0.9,
+      "noReactionChance": 0.36,
+      "cooldownSec": 65,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/cutter",
+          "addressee": "player",
+          "variants": [
+            "Привет! Поднимись посмотреть, как ткачи работают.",
+            "Доброй ночи. У чанов сегодня красиво."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tgreet_osip",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "silk_stall_court",
+      "priority": 2,
+      "weight": 0.8,
+      "noReactionChance": 0.42,
+      "cooldownSec": 75,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/supplier",
+          "addressee": "player",
+          "variants": [
+            "Привет. У дуба тихо и сухо.",
+            "Доброй ночи. Лавка на месте, проходи."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tneut_leya",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "tailor_shop_floor",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.45,
+      "cooldownSec": 80,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/master",
+          "addressee": "player",
+          "variants": [
+            "Осматривайся. Я сейчас шов закончу.",
+            "Угу, руки пока заняты."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tneut_polya",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "tailor_fitting_corner",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.4,
+      "cooldownSec": 70,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/cutter",
+          "addressee": "player",
+          "variants": [
+            "Минутку, нить вправлю.",
+            "Хорошо, не мешаешь."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tneut_osip",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "silk_stall_court",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.44,
+      "cooldownSec": 80,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/supplier",
+          "addressee": "player",
+          "variants": [
+            "Сейчас тюк подвяжу.",
+            "Всё ровно. Проходи."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tignore_focused_stitch",
+      "category": "player_ignore",
+      "trigger": "player_near<=4.2 && (in_dialogue || busy_craft || roll<=noReactionChance)",
+      "zone": "tailor_shop_floor",
+      "priority": 0,
+      "weight": 1.0,
+      "noReactionChance": 0.42,
+      "cooldownSec": 15,
+      "repeatLimit": "unlimited",
+      "note": "Штатное молчание за работой: без облачка и без поворота головы.",
+      "turns": []
+    },
+    {
+      "id": "tunfr_leya_pins",
+      "category": "player_unfriendly",
+      "trigger": "player_crowds_counter<1.2 && duration>=3s",
+      "zone": "tailor_shop_floor",
+      "priority": 2,
+      "weight": 0.22,
+      "cooldownSec": 165,
+      "repeatLimit": "no_consecutive_same_variant",
+      "hostile": false,
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/master",
+          "addressee": "player",
+          "variants": [
+            "Осторожнее, на полу булавки рассыпаны.",
+            "Не облокачивайся — крой сместишь."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tunfr_polya_dyes",
+      "category": "player_unfriendly",
+      "trigger": "player_near_dye_vat<1.3 && duration>=2s",
+      "zone": "tailor_dye_yard",
+      "priority": 2,
+      "weight": 0.22,
+      "cooldownSec": 150,
+      "repeatLimit": "no_consecutive_same_variant",
+      "hostile": false,
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/cutter",
+          "addressee": "player",
+          "variants": [
+            "Отойди от чана, штаны покрасишь.",
+            "Не задевай сукно — ещё капает."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tunfr_osip_scales",
+      "category": "player_unfriendly",
+      "trigger": "player_crowds_silk_scales<1.3 && duration>=3s",
+      "zone": "silk_stall_court",
+      "priority": 2,
+      "weight": 0.22,
+      "cooldownSec": 180,
+      "repeatLimit": "no_consecutive_same_variant",
+      "hostile": false,
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/tailor/supplier",
+          "addressee": "player",
+          "variants": [
+            "Не толкай весы, гирьки собьются.",
+            "Шаг вбок, дай тюк переложить."
+          ]
+        }
+      ]
+    }
+  ]
+}
