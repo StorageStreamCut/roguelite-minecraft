@@ -12,16 +12,17 @@ HAND = 2.92, -8.67, -4.48, 34, -14, 8
 
 
 def offer(p, hand, book, close=0):
-    # Anchor the codex over the palm, not the sleeve or chest. Its mass lags
-    # changes in direction. Its elevation can vary without stretching the arm.
+    # Keep both wrists outside the page edges. The book follows the chest independently.
     x, y, z, pitch, yaw, roll = hand
     palm = rotation([pitch, yaw, roll])
-    point = p.frame("upper_r")[1] + [x, y, z]
+    point = p.frame("upper_r")[1] + [.63 * x, y, .83 * z]
     arm(p, "r", point, [-.78, -1.02, 1.31])
     p.orient("palm_r", palm)
     dx, dy, dz, pitch, yaw, roll = book
-    p.place("book_float", point + palm @ [-1.72, .35, 0] + [dx, dy, dz])
-    p.orient("book_float", rotation([pitch, yaw, roll]))
+    chest = p.frame("torso")[1]
+    p.place("book_float", chest + [.38 * (dx - BOOK[0]), 7.4 + .8 * (dy - BOOK[1]),
+                                   -12 + .5 * (dz - BOOK[2])])
+    p.orient("book_float", rotation([pitch, .45 * (yaw - BOOK[4]), .45 * (roll - BOOK[5])]))
     for side, sign in (("l", -1), ("r", 1)):
         p.add("cover_" + side, [0, sign * close, 0])
         p.add("leaf_" + side, [0, sign * close, 0])
@@ -30,10 +31,10 @@ def offer(p, hand, book, close=0):
 
 def gesture(p, shape):
     x, y, z, pitch, yaw, roll = shape
-    arm(p, "l", p.frame("upper_l")[1] + [x, y, z], [1.31, -.61, .93])
+    arm(p, "l", p.frame("upper_l")[1] + [max(x, 1.1), y, .82 * z], [1.31, -.61, .93])
     p.orient("palm_l", rotation([pitch, yaw, roll]))
     base, wrist = p.frame("grip_l")
-    p.place("palm_l", wrist - .26 * base[:, 1])
+    p.place("palm_l", wrist + .55 * base[:, 1])
 
 
 def carry(p, m):
@@ -70,6 +71,13 @@ def hover(hero, rig, t):
         p.add("cover_" + side, [0, 1.46 * sign * sin(wave), 0])
         p.add("leaf_" + side, [0, 1.46 * sign * sin(wave - .17), 0])
     p.add("folio", [0, 1.46 * sin(2 * a - 1.14), 0])
+    # One independent page turn per hover cycle. The hidden return stays inside the binding.
+    leaf = turn(hero, rig, min(1, max(0, (t * 3.62 - 1.15) / 1.24)))
+    for name in ("folio", "leaf_r", "leaf_l", "cover_l", "cover_r", "book_float",
+                 *(f"paper_{i}" for i in range(PAGE_STRIPS))):
+        p.add(name, leaf.r[name] - rig[name]["rotation"])
+    p.p.update(leaf.p)
+    p.s.update(leaf.s)
     return p
 
 

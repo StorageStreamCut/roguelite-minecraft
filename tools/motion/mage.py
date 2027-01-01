@@ -14,7 +14,9 @@ def crystal(p, elbow, angles):
     # through the middle of the fist, butt below the cuff even at full extension.
     chest = p.frame("torso")[0]
     p.orient("upper_r", align(-chest[:, 1], elbow) @ chest)
-    pitch, lean, twist, bend = angles
+    # Reduce the sweep around the ready pose while retaining the elbow timing.
+    pitch, lean, twist, bend = (base + .57 * (angle - base)
+                                for angle, base in zip(angles, ROD))
     hand = rotation([pitch, 0, lean]) @ rotation([0, twist, 0])
     p.orient("lower_r", hand @ rotation([90 + bend, 0, 0]))
     p.orient("grip_r", hand)

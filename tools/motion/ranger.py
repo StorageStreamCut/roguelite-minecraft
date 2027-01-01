@@ -1,10 +1,11 @@
-"""Ranger • quick left-hand thrust, arrow stowed, bow carried in the right hand."""
-from scipy.spatial.transform import Rotation
+"""Ranger • quick left-hand thrust, arrow stowed, belt draw and return."""
+import numpy as np
+from scipy.spatial.transform import Rotation, Slerp
 
 from archery import DROP
 from contacts import arm, track
 from locomotion import HOME, accent, body, cloth, plant, rise
-from rig import Pose
+from rig import Pose, rotation
 
 REST = HOME["ranger"]
 BOW = -4.64, -5.68, -5.75, -61, 43, 3
@@ -48,11 +49,48 @@ def carry(p, m):
            -22 + 13 * look + 6.4 * follow - 14 * air, 56 - 4.1 * breath - 8 * follow + 32 * dip
            + 18 * air - 15 * up, 54 - 5 * lift + 4 * follow + 15 * air)
     p.orient("belt", p.frame("root")[0])
+    holster(p)
     cloth("ranger", p, 2 * breath + 8.2 * pace + 6 * lift + 12 * air + 8 * dip + 6 * m.settle,
           m.drift + .81 * follow - .48 * lift + 1.5 * air)
 
 
+def holster(p):
+    p.orient("dagger", rotation([4, 8, -137]), "root")
+    p.place("dagger", [6.49, 12.55, -3.85], "root")
+
+
+def exchange(p, seconds):
+    # The right hand releases before the left closes. Reverse on recovery.
+    rack = rise(seconds, 0, .44) - rise(seconds, .48, .87)
+    draw = rise(seconds, .24, .52) - rise(seconds, .56, .94)
+    root, origin = p.frame("root")
+    for side, item, weight, socket, angles, pole, twist in (
+        ("r", "short_bow", rack, [-7.35, 16, 3.8], [5, -90, -8], [-.42, -.89, 1.69], 41),
+        ("l", "dagger", draw, [6.49, 12.55, -3.85], [4, 8, -137], [2.45, -.88, .54], -22),
+    ):
+        grip = "grip_" + side
+        target = origin + root @ socket
+        facing = root @ rotation(angles)
+        if weight:
+            current, point = p.frame(grip)
+            end = facing @ rotation(p.r[item]).T
+            destination = target - end @ p.p[item]
+            wrist = point + weight * (destination - point)
+            wrist[0] += (-1 if side == "r" else 1) * 5 * weight * (1 - weight)
+            arm(p, side, wrist, pole, twist)
+            if side == "l":
+                # Recompute the cuff offset in the new forearm frame, keeping the wrist fixed.
+                p.move("lower_l", 1.28 * p.frame("lower_l", "upper_l")[0][:, 1])
+            p.orient(grip, Slerp([0, 1], Rotation.from_matrix([current, end]))(weight).as_matrix())
+        if (side == "r" and seconds >= .44) or (side == "l" and seconds <= .56):
+            p.place(item, target)
+            p.orient(item, facing)
+
+
 def stab(hero, rig, t):
+    # Preserve the original 940 ms thrust between the two changes of grip.
+    seconds = min(t, 1 - t) * 2.82
+    t = min(1, max(0, (t * 2.82 - .94) / .94))
     p = Pose(rig)
     # Compress, push off the ball of the rear foot and brake on a flexed front knee.
     step = rise(t, .199, .415) - rise(t, .666, .945)
@@ -95,4 +133,5 @@ def stab(hero, rig, t):
     drag, wave = track(t, (0, 0, 0), (.19, 5, -1), (.335, 11, -.54), (.495, 24, 1.3),
                        (.609, 12, 1.53), (.79, -1, -1.6), (.93, 2, .28), (1, 0, 0))
     cloth(hero, p, drag, wave)
+    exchange(p, seconds)
     return p

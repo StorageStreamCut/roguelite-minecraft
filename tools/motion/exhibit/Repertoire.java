@@ -41,7 +41,7 @@ record Repertoire(String hero, String filename, String title, int tint, double w
             cut("run", "Бег", .60, v(71, 4, 45, -3, 17, -7), v(-42, 6, 44, 2, 16, 0)),
             cut("jump", "Прыжок", 1.04, v(-23, 5, 60, 2, 24, 1), v(66, 4, 63, -3, 24, -3)),
             cut("hurt", "Получение урона", .54, v(18, 6, 44, -2, 16, 1), v(-36, 6, 42, 1, 16, 1)),
-            cut("stab", "Выпад с кинжалом", .94, v(51, 4, 45, -5, 16, -7), v(88, 5, 44, -2, 16, -10)))),
+            cut("stab", "Лук / кинжал", 2.82, v(-24, 6, 48, 0, 16, -4), v(34, 8, 48, 0, 16, -4)))),
         new Repertoire("mage", "mage-classes", "МАГ", 0xFFCAB2FF, 13.2, 22.2, List.of(
             cut("idle", "Стойка", 3.80, v(-9, 6, 57, -3, 22, 3), v(-17, 7, 33, -2, 23, -3)),
             cut("walk", "Шаг", 1.10, v(52, 6, 57, -4, 21, -2), v(-81, 4, 58, 2, 23, -5)),
@@ -52,7 +52,7 @@ record Repertoire(String hero, String filename, String title, int tint, double w
             cut("cast", "Заклинание", 2.43, v(-16, 6, 60, -4, 23, 3), v(19, 7, 28, .5, 23, -8)))),
         new Repertoire("priest", "priest-classes", "ЖРЕЦ", 0xFFFFDA85, 12.6, 21.6, List.of(
             cut("idle", "Стойка и парение книги", 4.40, v(-9, 9, 43, -4, 16, 3), v(-9, 12, 31, -7, 20, -5)),
-            cut("turn", "Перелистывание", 1.24, v(-2, 26, 20, -14, 23, -8), v(-5, 31, 16, -15, 23, -9)),
+            cut("turn", "Перелистывание", 1.24, v(-2, 26, 20, 0, 19, -12), v(-5, 31, 16, 0, 19, -12)),
             cut("walk", "Шаг", 1.26, v(44, 5, 43, -4, 16, -3), v(-67, 5, 43, 2, 16, 0)),
             cut("run", "Бег", .80, v(-79, 4, 42, 2, 16, -4), v(28, 4, 43, -5, 16, -2)),
             cut("jump", "Прыжок", 1.34, v(-44, 6, 62, 1, 24, 3), v(53, 5, 62, -4, 24, -3)),
@@ -62,8 +62,8 @@ record Repertoire(String hero, String filename, String title, int tint, double w
         // Isolate the two additive book clips on the neutral stance, then show
         // the complete path of the codex through each spell with a fixed lens.
         new Repertoire("priest", "priest-book", "ЖРЕЦ  /  Книга", 0xFFFFDA85, 0, 0, List.of(
-            cut("hover", "Парение", 3.62, v(-34, 13, 19.5, -14, 22.4, -8), v(23, 11, 20, -14, 22.5, -8)),
-            cut("turn", "Перелистывание", 1.24, v(12, 36, 15, -15, 24, -10), v(-27, 29, 16.3, -15, 24, -10)),
+            cut("hover", "Парение", 3.62, v(-34, 13, 19.5, 0, 19, -12), v(23, 11, 20, 0, 19, -12)),
+            cut("turn", "Перелистывание", 1.24, v(12, 36, 15, 0, 19, -12), v(-27, 29, 16.3, 0, 19, -12)),
             cut("invoke", "Призыв", 1.48, v(-25, 13, 26, -11, 23.5, -10), v(26, 16, 26, -11, 23.5, -8)),
             cut("blessing", "Благословение", 2.53, v(-15, 8, 35, -12, 26, -8), v(28, 15, 35, -12, 26, -8))))
     };
