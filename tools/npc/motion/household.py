@@ -69,6 +69,8 @@ def legs(drop, sway, right, left, aft=0):
     for side, data in (('r', right), ('l', left)):
         for bone, value in zip(('thigh_', 'shin_', 'shoe_'), leg(data[0],data[1],drop,data[2])):
             result[bone+side] = value
+        # Keep planted soles still while the pelvis moves sideways.
+        result['shift_thigh_'+side]=(-sway,0,0)
     return result
 
 
@@ -133,7 +135,7 @@ def turn(t):
         rel=52*(a-phase)
         # Place the complete leg under the pivoting hip. Cancel yaw at a planted foot.
         offset=rotation((0,rel,0)) @ [sign*2.34,0,0]-[sign*2.34,0,0]
-        result['shift_thigh_'+side]=offset
+        result['shift_thigh_'+side]+=offset
         ankle=result['shoe_'+side][0]
         result['shoe_'+side]=Rotation.from_matrix(rotation((ankle,0,0))@rotation((0,rel,0))).as_euler('xyz',degrees=True)
     return dict(**result,heading=(0,52*a,0),torso=(-2,-12*reach,3*sin(2*pi*t)),
@@ -141,27 +143,37 @@ def turn(t):
                 upper_l=(-3+12*reach,0,9+4*reach))
 
 
-# Seated contact at 11.58. The skirt hem follows the thigh, tools fold up away from the lap.
+# Seated contact at 11.58. Belt tools tuck up when knees rise.
 seat_keys=curve(
-    (0, [0,0,0,0,0,0,0]),
-    (.16, [0,.16,0,0,0,-7,4]),
+    (0, [0,REST_DROP,0,0,0,0,0]),
+    (.16, [0,-.045,0,0,0,-7,4]),
     (.37, [.08,-.32,.68,0,.14,-20,11]),
-    (.62, [.39,.07,2.01,.71,1.46,-24,14]),
-    (.84, [.76,1.62,4.23,2.95,3.54,-16,11]),
-    (1.03, [1,1.76,5.72,5.19,4.85,-9,4]),
-    (1.14, [1,1.43,5.72,5.35,5.26,-6,3]),
-    (1.29, [1,1.53,5.72,5.19,5.18,1,-1]),
-    (1.5, [1,1.50,5.72,5.19,5.18,-2,1]))
+    (.62, [.39,.07,1.64,.71,1.46,-24,14]),
+    (.84, [.76,1.62,3.36,4.51,4.88,-16,11]),
+    (1.03, [1,1.82,4.1,7.99,7.92,-9,4]),
+    (1.14, [1,1.43,4.1,7.69,7.74,-6,3]),
+    (1.29, [1,1.53,4.1,7.80,7.82,1,-1]),
+    (1.5, [1,1.50,4.1,7.78,7.79,-2,1]))
 
 
 def seated(t):
     w,dy,aft,lift_r,lift_l,pitch,nod=seat_keys(t)
-    dr=dy if w>.01 else min(dy,REST_DROP)
     # A high stool leaves the feet hanging. Transfer support from boots to the seat.
-    result=legs(dr,0,(-aft-.55*w,lift_r,-7*w),(-aft-.88*w,lift_l,-10*w),aft)
+    result=legs(dy,0,(-aft-1.57*w,lift_r,-8*w),(-aft-2.67*w,lift_l,-11*w),aft)
     return dict(**result,torso=(pitch,0,-2*sin(pi*t/1.5)),head=(nod,0,0),
                 upper_r=(5+21*w-14*sin(pi*t/1.5),0,-9-14*sin(pi*t/1.5)),
-                lower_r=(21+21*w,0,5),wedges=(-58*w,0,0))
+                lower_r=(21+21*w,0,5),wedges=(21*w,0,0),seat_weight=(w,0,0))
+
+
+def at_bar(t):
+    # A quiet breath and settling feet. Both thighs stay on the seat.
+    result=seated(1.5)
+    sway=sin(2*pi*t/3.25)
+    settle=sin(2*pi*t/3.25)**2
+    result.update(torso=(-2+1.6*sway,.8*sway,-.9*sway),head=(1-sway,.7*sway,0))
+    for k,pitch in [('shin_r',4*sway),('shoe_r',-6*settle),('shin_l',-2.2*sway)]:
+        result[k]=np.array(result[k])+[pitch,0,0]
+    return result
 
 
 def rise(t):
@@ -174,12 +186,12 @@ def rise(t):
     return out
 
 
-def gesture(name, length, keys, **kw):
+def gesture(name, length, keys, twist=lambda t: 0, **kw):
     sampler=curve(*keys)
     def channels(t):
         hx,hy,hz,tx,ty,tz,arm,spread,elbow,across=sampler(t)
         return dict(head=(hx,hy,hz),torso=(tx,ty,tz),
-                    upper_r=(arm,0,spread),lower_r=(elbow,0,across))
+                    upper_r=(arm,twist(t),spread),lower_r=(elbow,0,across))
     clip(name,length,channels,**kw)
 
 
@@ -188,13 +200,14 @@ def gestures():
     gesture("greet",1.65,[
         (0, [0,0,0,-1,0,0,-5,-8,17,1]),
         (.18, [-7,6,2,-6,4,0,2,-19,37,-3]),
-        (.43, [1,3,-4,-1,7,2,53,-55,85,-8]),
-        (.61, [3,0,-3,1,7,2,64,-68,96,5]),
-        (.81, [-2,-3,1,0,5,1,57,-47,98,-2]),
-        (1.01, [2,0,-2,-2,4,0,62,-62,91,5]),
-        (1.18, [0,3,-2,-2,2,0,58,-52,92,0]),
+        (.43, [1,3,-4,-1,7,2,42,-40,83,-2]),
+        (.61, [3,0,-3,1,7,2,45,-52,111,1]),
+        (.81, [-2,-3,1,0,5,1,44,-45,72,-2]),
+        (1.01, [2,0,-2,-2,4,0,45,-48,113,1]),
+        (1.18, [0,3,-2,-2,2,0,44,-37,90,0]),
         (1.47, [-4,1,2,-4,1,0,9,-21,48,1]),
         (1.65, [0,0,0,-1,0,0,-5,-8,17,1])],
+        twist=curve((0,0),(.18,5),(.43,54),(.61,58),(1.18,54),(1.47,8),(1.65,0)),
         events=[(.43,'grip_r/free'),(1.18,'wave_end')],requires=['grip_r/free'])
     gesture("talk",3,[
         (0, [0,0,0,-2,0,0,-5,-8,17,1]),
@@ -224,7 +237,6 @@ def cup_solver(model, mug):
     shoulder=local('upper_l')
     arm, hand=local('lower_l'),local('grip_l')
     upper, lower=np.linalg.norm(arm),np.linalg.norm(hand)
-    rim=np.array([0,2.351,-2.555]) if mug=='tankard' else np.array([3.89,2.59,-2.705])
     # Pick the point on the *near* lip after turning the handle outwards.
     centre=np.array([0,2.351,-4.522]) if mug=='tankard' else np.array([3.89,2.59,-.45])
     radius=1.966 if mug=='tankard' else 2.255
@@ -306,12 +318,14 @@ def build():
     clip('stop',.65,stop,events=[(0,'sole_r'),(.45,'sole_l'),(.65,'settled')])
     clip('turn',1,turn,events=[(.09,'lift_l'),(.41,'sole_l'),(.45,'lift_r'),(.82,'sole_r')])
     gestures()
-    clip('sit_down',1.5,seated,events=[(.37,'unweight'),(1.14,'seat_on')],requires=['seat/free'])
-    clip('seated',1,lambda t:seated(1.5),loop=True,requires=['seat/occupied'])
-    clip('stand_up',1.5,rise,events=[(.36,'seat_off'),(1.13,'soles_down')],requires=['seat/occupied'])
+    clip('sit_down',1.5,seated,events=[(.37,'unweight'),(1.14,'seat_on')],requires=['seat/free','back/clear'])
+    clip('seated',3.25,at_bar,loop=True,requires=['seat/occupied','back/clear'])
+    clip('stand_up',1.5,rise,events=[(.36,'seat_off'),(1.13,'soles_down')],requires=['seat/occupied','back/clear'])
     mounts=cups(catalog,library)
     output=dict(schema=1,rig=catalog['rig'],rate=RATE,unitsPerBlock=16,referenceHip=12.35,
-                sockets=catalog['sockets'],mounts=mounts,seatHeight=11.58,clips=CLIPS)
+                sockets=catalog['sockets'],mounts=mounts,seatHeight=11.58,
+                seatFit=dict(scale=.973,backset=4.1,stow=['back'],fold=['belt/wedges']),
+                clips=CLIPS)
     OUT.mkdir(exist_ok=True)
     (OUT/'household.json').write_text(json.dumps(output,separators=(',',':'),allow_nan=False)+'\n',encoding='utf-8')
     print(len(CLIPS),'clips,',len(mounts),'mug fits,',RATE,'Hz')

@@ -131,6 +131,9 @@ public final class HarbourView {
     // A longer lens avoids stretching people at the ends of the thirteen-person row.
     @SubscribeEvent
     public static void lens(ViewportEvent.ComputeFov event) {
+        if (MOTION && !finished && ready && event.usedConfiguredFov()) {
+            event.setFOV(LastRound.fieldOfView(filmed));
+        }
         if (EXPANDED && !finished && ready && event.usedConfiguredFov() && cast(SHOTS[view]) == Quay.ALL) {
             event.setFOV(12.1);
         }
@@ -216,6 +219,7 @@ public final class HarbourView {
                 if (MOTION) {
                     take = new LastRound(models);
                     Files.createDirectory(root.resolve("frames"));
+                    take.saveKeys(root.resolve("frames/last-round.jsonl"));
                 }
                 opened=true;
                 mc.createWorldOpenFlows().openWorld(SAVE,()->failure=new IllegalStateException("Open failed"));

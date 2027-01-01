@@ -7,13 +7,14 @@ import java.io.IOException;
 import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
+import org.joml.Quaternionf;
 import org.joml.Vector3f;
 
 /** Reference sampler for B. Produces a local pose only, with no rendering or entity logic. */
 final class Household {
     private static final String PREFIX = "lastcitadel:npc/motion/";
     private final JsonObject clips;
-    private final float rate, referenceHip;
+    private final float rate, referenceHip, seatHeight, seatScale;
     final Map<String, String> cast = new HashMap<>();
 
     private static JsonObject load(String path) throws IOException {
@@ -34,6 +35,8 @@ final class Household {
         }
         rate = data.get("rate").getAsFloat();
         referenceHip = data.get("referenceHip").getAsFloat();
+        seatHeight = data.get("seatHeight").getAsFloat();
+        seatScale = data.getAsJsonObject("seatFit").get("scale").getAsFloat();
         clips = data.getAsJsonObject("clips");
     }
 
@@ -50,22 +53,46 @@ final class Household {
     static final class Pose {
         final Map<String, Vector3f> channels = new HashMap<>();
         final Set<String> hidden = new HashSet<>();
-        final float hipRatio, scale;
+        final Set<String> pack = new HashSet<>();
+        final float hipRatio, scale, seatCorrection;
         final String cup;
+        float sipWeight;
 
-        Pose(JsonObject model, float referenceHip) {
+        Pose(JsonObject model, float referenceHip, float seatHeight, float seatScale) {
             var nodes = model.getAsJsonObject("nodes");
             scale = model.has("scale") ? model.get("scale").getAsFloat() : 1;
             hipRatio = nodes.getAsJsonObject("torso").getAsJsonArray("offset").get(1).getAsFloat() / referenceHip;
+            // Preserve a physical seat height under different scales and bind leg lengths.
+            seatCorrection = seatHeight * (1/scale - hipRatio/seatScale);
             cup = nodes.has("stein") ? "stein" : nodes.has("tankard") ? "tankard" : null;
             // All grip props are opt-in. The selected mug is the only hand item inside the hall.
             for (var e : nodes.entrySet()) {
                 var parent = e.getValue().getAsJsonObject().get("parent");
-                if (!parent.isJsonNull() && parent.getAsString().startsWith("grip_")) hidden.add(e.getKey());
+                if (parent.isJsonNull()) continue;
+                if (parent.getAsString().startsWith("grip_")) hidden.add(e.getKey());
+                if (parent.getAsString().equals("back")) pack.add(e.getKey());
             }
         }
 
         Vector3f at(String key) { return channels.computeIfAbsent(key, k -> new Vector3f()); }
+
+        private Quaternionf rotation(String name) {
+            var v = at(name);
+            float rad = (float)Math.PI / 180;
+            return new Quaternionf().rotateZYX(rad*v.z,rad*v.y,rad*v.x);
+        }
+
+        // Compensate for lean through the wrist. Lip contact follows the head instead.
+        void steadyMug() {
+            if (cup == null || hidden.contains(cup) || sipWeight >= 1) return;
+            var arm = rotation("upper_l").mul(rotation("lower_l"));
+            var parent = rotation("torso").mul(arm);
+            var grip = rotation("grip_l");
+            var upright = new Quaternionf().rotationY((float)Math.toRadians(at("torso").y))
+                    .mul(arm).mul(grip);
+            var corrected = parent.invert().mul(upright).slerp(grip,sipWeight);
+            corrected.getEulerAnglesZYX(at("grip_l")).mul(180f/(float)Math.PI);
+        }
 
         JsonArray offset(String key, JsonArray bind) {
             var shift = channels.get(key.equals("root") ? "move" : "shift_" + key);
@@ -74,7 +101,7 @@ final class Household {
     }
 
     Pose start(JsonObject model, double seconds) {
-        var pose = new Pose(model, referenceHip);
+        var pose = new Pose(model, referenceHip, seatHeight, seatScale);
         layer(pose, "idle", seconds, 1);
         return pose;
     }
@@ -99,8 +126,14 @@ final class Household {
         if (variants != null) {
             if (pose.cup == null || !variants.has(pose.cup)) return;
             pose.hidden.remove(pose.cup);
+            if ("mug_sip".equals(name)) pose.sipWeight = weight;
             blend(variants.getAsJsonObject(pose.cup), pose, frame, weight);
         }
-        blend(clip.getAsJsonObject("tracks"), pose, frame, weight);
+        var tracks = clip.getAsJsonObject("tracks");
+        blend(tracks, pose, frame, weight);
+        if (tracks.has("seat_weight")) {
+            pose.hidden.addAll(pose.pack);
+            pose.at("move").y += pose.at("seat_weight").x * pose.seatCorrection / pose.hipRatio;
+        }
     }
 }
