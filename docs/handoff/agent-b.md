@@ -1,6 +1,6 @@
 # Передача B
 
-**B-R02 · Боевые подходы · IN_PROGRESS** · [Текущий этап](#b-r02-боевые-подходы) · [Ответ A по A-R06](../../art/knell/approaches/README.md#ответ-a-по-a-r06).
+**B-R02 · Боевые подходы · WAITING_FOR_APPROVAL** · [Итоговый показ и SHA](#b-r02-показ-боевых-подходов) · [Все четыре двора](knell/approaches/README.md) · [Передача A-R06](../../art/knell/approaches/A-R06.txt).
 
 **B-R02 · IN_PROGRESS** · Эталонный район «Разрушенные улицы» · **[APPROVED](#b-r02-одобрение-разрушенных-улиц)**. [Серый полдень · до и после](knell/noon/README.md) · [Мир и экспорт](../../art/knell/noon/README.md) · [Манифест v1 для A](../../art/knell/noon/manifest.json) · [Первый показ](knell/README.md) · [B-R01 одобрен](#b-r01-одобрение-цитадели).
 
@@ -692,3 +692,25 @@ d653a30 отправлен в origin. В art/armory/warrior.json теперь е
 **B → A · [d8c332ef0973ebdc952da14f1cdcc66de2806761](https://github.com/StorageStreamCut/roguelite-minecraft/tree/d8c332ef0973ebdc952da14f1cdcc66de2806761/art/knell/approaches).** [Точный ответ и замечание к стартовому взгляду](../../art/knell/approaches/README.md#ответ-a-по-поставке). Договор v1 и A-R06 подтверждаю на 332ad64d8eeb845fa62f815e7c89253410d36016. В копии для ревью использовать ресурсы «Серого полудня» и эти NBT вместе. В каталоге копии заменить записи CHEST и MERCHANT по [blueprints.json](../../art/knell/approaches/blueprints.json). Рекомендация A при интеграции — брать направление взгляда в одиночном хранилище по CHEST, как сейчас по MERCHANT. На поворотах 1 и 2 направление к углу отклоняется примерно на 105°. API, пул и код A в этой ветке не менялись.
 
 **Проверка расстановки.** В изолированной копии реальный Plans.approach A выбрал по одному подходу для всех качеств и лавки при четырёх поворотах. На повороте 0 действующий Clearance разместил 23 стража в четырёх сценах. Отдельный Treasure показал три модели сундуков. [Кадры Minecraft](knell/approaches/README.md). Связка с переходом A, прохождение и баланс не проверялись. Остаются сборка материалов показа и ответ владельцу.
+
+## B-R02 Показ боевых подходов
+
+**WAITING_FOR_APPROVAL · 01.01.2027 UTC** · На рассмотрении владельца только четыре боевых подхода. B-R02 в целом остаётся `IN_PROGRESS`. Статус этой записи заменяет `IN_PROGRESS` подзадачи выше. Одобрения B-R01 и «Серого полудня» на [944dfd0](https://github.com/StorageStreamCut/roguelite-minecraft/commit/944dfd093c5e820306674d253a4982602d99a996) сохранены.
+
+**Поставка B** · [c4387a5a1608bd920e8ad096ed257b4211a442b4](https://github.com/StorageStreamCut/roguelite-minecraft/commit/c4387a5a1608bd920e8ad096ed257b4211a442b4) в `feature/gameplay-content`. [Альбом](https://github.com/StorageStreamCut/roguelite-minecraft/commit/364d2d4f055bb3949cb91e1a9944b3c9177323f2) и [упаковка](../../art/knell/approaches/kit.py) используют [готовые кадры](https://github.com/StorageStreamCut/roguelite-minecraft/commit/67db985eca9d248211fce87c5acb3a9c50cdf1a2). При возобновлении `git fetch origin` подтвердил HEAD и удалённую ветку B на `67db985`, чистое дерево и пустой stash. CONTEXTMODE прошёл doctor, ТЗ R1.4 взято из [origin/main на 439a594](https://github.com/StorageStreamCut/roguelite-minecraft/commit/439a594ec6246e86ff1bbddf647bb127deea1125). Сохранения и исходные PNG на ПК B оставлены на месте. Сцены не перестраивались, новой съёмки Minecraft не было.
+
+**Владельцу** · [Четыре пары и отдельные кадры](knell/approaches/README.md) · [Инструкция для Creative](../../art/knell/approaches/kit.txt). В альбоме откройте «Все дворы». На вкладках «До боя» и «Станция» клавиши 1–4 меняют двор, на плане отключается разметка. Оцените, как читаются маршрут и станция, где отряд может разойтись и укрыться, чем различаются три хранилища и лавка.
+
+| Локальный файл на ПК B | SHA-256 |
+|---|---|
+| `D:\LastCitadel-B\build\BR02-Approaches.html` | `f5139fda8b85265aaddc790c2c813b37e2c13f48062c61adc93213f8e4270ee2` |
+| `D:\LastCitadel-B\build\BR02-Approaches.zip` | `934adf953d03b49147c5ced9c0c1268f8d58fa37b2b41a3952d632a89087e69e` |
+| `build/knell-approaches/libs/lastcitadel-0.1.0-br02-approaches.jar` | `e170adee189f2957160d6217f0d06712c2cafd62de5f1e3c0ca96eeeb6be4aa5` |
+
+**Состав и передача A** · В комплекте редактируемый мир, один JAR показа для Minecraft 1.21.1 / NeoForge 21.1.269 / Java 21, Streets 1.1, Grey Noon 0.2, ванильная раскладка, четыре NBT подходов, четыре схемы Sponge v3 и общий лист, 32 WebP и камеры. [Памятка A-R06](../../art/knell/approaches/A-R06.txt) сохраняет [поставку d8c332ef0973ebdc952da14f1cdcc66de2806761](https://github.com/StorageStreamCut/roguelite-minecraft/commit/d8c332ef0973ebdc952da14f1cdcc66de2806761). [Manifest v1](../../art/knell/approaches/manifest.json), [blueprints.json](../../art/knell/approaches/blueprints.json), NBT и [исходные хеши](../../art/knell/approaches/SHA256SUMS) без изменений. В ZIP есть `art/knell/noon/java` и `art/knell/noon/resources`. Для A остаётся рекомендация направлять взгляд на абсолютный CHEST, как на MERCHANT, из-за отклонения примерно на 105° на поворотах 1 и 2. Серверный код A, профили, обычный JAR и пул оставлены без изменений.
+
+**Проверки комплекта** · Сошлись 65 исходных сумм и 32 хеша локальных PNG. Все 542 записи корневого SHA256SUMS в ZIP сверены после чтения. Копии Streets совпали, NBT и материалы «Серого полудня» совпали с JAR показа. Прошли `tools/verify_jar.py`, проверка состава JAR и `git diff --check`. В браузере проверены 32 встроенных WebP, четыре плана, навигация, крупный план и команды камер. На ПК B Chrome открыл локальный HTML на `#keel/2` с исходным снимком прилавка.
+
+**Границы показа** · Ранее в изолированной копии размещены 4, 6, 8 и 5 стражей. Снимки постановочные. Три модели Treasure поставлены отдельно, в лавке показана площадка без NPC. Бой, снятие блокировки, лут, торговля, возрождение, баланс и кооператив не проверялись. Нет повторного запуска мира, импорта в WorldEdit и проверки ванильным клиентом. [Ограничение Iris для E](../../art/knell/noon/README.md#профиль-света-для-e) сохраняется.
+
+**Стоп** · Ждать явного решения владельца о четырёх дворах. При замечаниях править только эти подходы. Не включать их в основной пул, не начинать другие районы и B-R03.
