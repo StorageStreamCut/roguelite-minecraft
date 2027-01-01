@@ -1,0 +1,713 @@
+{
+  "schema": 1,
+  "sceneId": "lastcitadel:scene/harbour_market_night",
+  "extendsScene": "lastcitadel:scene/copper_star_evening",
+  "title": "Портовый район и восточный рынок · ночной цикл (F-R02, подзадача 1)",
+  "status": "WAITING_FOR_APPROVAL",
+  "locale": "ru_RU",
+  "cycle": {
+    "mode": "internal_timer_independent_of_mc_time",
+    "lobbyLighting": "permanent_night_R1_4",
+    "approxDurationSec": 300,
+    "phases": ["unloading", "market_bustle", "tea_and_checks", "mole_handoff"]
+  },
+  "rules": {
+    "maxCharsPerLine": 64,
+    "displayDurationSec": [2.8, 4.0],
+    "dialogueTurnGapSec": [1.4, 2.4],
+    "listenRadiusBlocks": 8,
+    "playerGreetRadiusBlocks": 4.5,
+    "requireLineOfSight": true,
+    "maxConcurrentBubblesInRadius": 2,
+    "bubbleCapRadiusBlocks": 10,
+    "npcGlobalCooldownSec": 8,
+    "noImmediateRepeatVariant": true,
+    "defaultNoReactionChance": 0.35,
+    "noReactionDuringDialogueChance": 0.85,
+    "grumpySituationOnly": true,
+    "hostileInSafeLobby": false,
+    "interruptPolicy": "may_ignore_or_yield_briefly_then_resume"
+  },
+  "zones": [
+    { "id": "harbour_mole", "label": "Деревянный мол и мост к таверне", "sourceRef": "art/tidewatch/drawings/01_mole.draw" },
+    { "id": "pier_stair", "label": "Южная лестница к причалу", "sourceRef": "art/tidewatch/drawings/23_jetty.draw" },
+    { "id": "east_market", "label": "Лавки восточного рынка (перламутровые огни)", "sourceRef": "art/tidewatch/drawings/23_jetty.draw" },
+    { "id": "tea_pavilion", "label": "Чайный павильон", "sourceRef": "art/tidewatch/drawings/23_jetty.draw" },
+    { "id": "pier_hoist", "label": "Кран-подъёмник на восточном плече", "sourceRef": "art/tidewatch/drawings/23_jetty.draw" },
+    { "id": "cutter_berth", "label": "Сходни и парусник «Серебряная стрела»", "sourceRef": "art/tidewatch/drawings/24_cutter.draw" },
+    { "id": "weavers_quay", "label": "Двухуровневая набережная ткачей", "sourceRef": "art/tidewatch/drawings/13_weavers_quay.draw" }
+  ],
+  "externalCharactersReferenced": [
+    "lastcitadel:npc/copper_star/weaver",
+    "lastcitadel:npc/copper_star/guest",
+    "lastcitadel:npc/copper_star/watchman"
+  ],
+  "characters": [
+    {
+      "id": "lastcitadel:npc/harbour/stevedore",
+      "name": "Клим",
+      "profession": "Портовый грузчик",
+      "figureId": "lastcitadel:npc/harbour_stevedore_tbd",
+      "figureStatus": "NEEDS_MODEL_FROM_D",
+      "homeZone": "pier_hoist",
+      "routine": ["pier_hoist", "cutter_berth", "east_market", "pier_hoist"],
+      "personality": "Добродушный здоровяк с хрипотцой, ворчит на вес бочек без злобы."
+    },
+    {
+      "id": "lastcitadel:npc/harbour/skipper",
+      "name": "Валд",
+      "profession": "Шкипер «Серебряной стрелы»",
+      "figureId": "lastcitadel:npc/harbour_skipper_tbd",
+      "figureStatus": "NEEDS_MODEL_FROM_D",
+      "homeZone": "cutter_berth",
+      "routine": ["cutter_berth", "pier_hoist", "harbour_mole", "cutter_berth"],
+      "personality": "Практичный, чуть упрямый моряк; говорит коротко про узлы, соль и туман."
+    },
+    {
+      "id": "lastcitadel:npc/harbour/monger",
+      "name": "Нора",
+      "profession": "Торговка рыбой и солью",
+      "figureId": "lastcitadel:npc/harbour_monger_tbd",
+      "figureStatus": "NEEDS_MODEL_FROM_D",
+      "homeZone": "east_market",
+      "routine": ["east_market", "cutter_berth", "east_market", "tea_pavilion", "east_market"],
+      "personality": "Бойкая и живая, торгуется с улыбкой, бережёт сухие бочки с солью."
+    },
+    {
+      "id": "lastcitadel:npc/harbour/buyer",
+      "name": "Тим",
+      "profession": "Купеческий приказчик",
+      "figureId": "lastcitadel:npc/harbour_buyer_tbd",
+      "figureStatus": "NEEDS_MODEL_FROM_D",
+      "homeZone": "east_market",
+      "routine": ["pier_stair", "east_market", "weavers_quay", "tea_pavilion", "east_market"],
+      "personality": "Аккуратный, дважды считает медяки, любит горячий чай после споров."
+    },
+    {
+      "id": "lastcitadel:npc/harbour/tea_host",
+      "name": "Сава",
+      "profession": "Хозяин чайного павильона",
+      "figureId": "lastcitadel:npc/harbour_tea_host_tbd",
+      "figureStatus": "NEEDS_MODEL_FROM_D",
+      "homeZone": "tea_pavilion",
+      "routine": ["tea_pavilion", "east_market", "tea_pavilion"],
+      "personality": "Спокойный и неторопливый, согревает ночную смену без лишней болтовни."
+    },
+    {
+      "id": "lastcitadel:npc/harbour/patrol",
+      "name": "Кая",
+      "profession": "Ночная патрульная причала",
+      "figureId": "lastcitadel:npc/guard",
+      "figureStatus": "D-R01_APPROVED",
+      "homeZone": "pier_stair",
+      "routine": ["pier_stair", "east_market", "pier_hoist", "tea_pavilion", "harbour_mole"],
+      "personality": "Собранная и сухо-вежливая; следит за порядком у воды и фонарями.",
+      "alignmentNote": "Использует готовый D-R01 guard; под навесами/сходнями скрывать watch_spear (hideInNeutral)."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "hdlg_heavy_barrel",
+      "category": "npc_dialogue",
+      "trigger": "phase:unloading && zone_pair:stevedore+skipper@pier_hoist",
+      "zone": "pier_hoist",
+      "priority": 3,
+      "cooldownSec": 180,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/stevedore",
+          "addressee": "lastcitadel:npc/harbour/skipper",
+          "variants": [
+            "Валд, в этой бочке точно соль? Будто камни.",
+            "Чем вы её набили? Спина уже гудит."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/harbour/skipper",
+          "addressee": "lastcitadel:npc/harbour/stevedore",
+          "variants": [
+            "Натяни канат ровнее. Рыба и то легче.",
+            "Не качай кран. Там два обода треснули."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/harbour/stevedore",
+          "addressee": "lastcitadel:npc/harbour/skipper",
+          "variants": [
+            "Тогда следующую сам по сходням кати.",
+            "Ладно, держу. Только без брызг сверху."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hdlg_market_haggle",
+      "category": "npc_dialogue",
+      "trigger": "phase:market_bustle && zone_pair:buyer+monger@east_market",
+      "zone": "east_market",
+      "priority": 3,
+      "cooldownSec": 170,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/buyer",
+          "addressee": "lastcitadel:npc/harbour/monger",
+          "variants": [
+            "Две меры соли, только чтобы не комьями.",
+            "Почём сегодня? Только честно, Нора."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/harbour/monger",
+          "addressee": "lastcitadel:npc/harbour/buyer",
+          "variants": [
+            "Сухая как зола. Пощупай верхний мешок.",
+            "Свежий привоз. Для тебя без наценки."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/harbour/buyer",
+          "addressee": "lastcitadel:npc/harbour/monger",
+          "variants": [
+            "Прошлый раз край тоже был сухой, а дно…",
+            "Счёт твой помню. Дважды пересчитаю."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/harbour/monger",
+          "addressee": "lastcitadel:npc/harbour/buyer",
+          "variants": [
+            "Был дождь косой. Скину грош за ворчание.",
+            "Считай на здоровье. Гирьки ровные."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hdlg_stefa_and_tim",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:weaver@east_market && near:buyer",
+      "zone": "east_market",
+      "priority": 3,
+      "cooldownSec": 210,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/buyer",
+          "addressee": "lastcitadel:npc/copper_star/weaver",
+          "variants": [
+            "Стефа, синее сукно к утру подсохнет?",
+            "Хороший цвет. Ещё не разобрали?"
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/copper_star/weaver",
+          "addressee": "lastcitadel:npc/harbour/buyer",
+          "variants": [
+            "Понесу в «Звезду» к огню. Там быстрее.",
+            "Доткано ровно, да туман опять сел."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/harbour/buyer",
+          "addressee": "lastcitadel:npc/copper_star/weaver",
+          "variants": [
+            "Подержи два локтя. Даже без скидки.",
+            "Загляну к тебе, как лавку закроют."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hdlg_tea_break",
+      "category": "npc_dialogue",
+      "trigger": "phase:tea_and_checks && near:tea_host@tea_pavilion",
+      "zone": "tea_pavilion",
+      "priority": 2,
+      "cooldownSec": 180,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/tea_host",
+          "addressee": "lastcitadel:npc/harbour/monger",
+          "variants": [
+            "Опять пальцы в рассоле? Держи горячий.",
+            "Погрейся минутку, пока ветер стих."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/harbour/monger",
+          "addressee": "lastcitadel:npc/harbour/tea_host",
+          "variants": [
+            "Ты б ещё мяты кинул — жила б тут.",
+            "Хороший отвар. Ноги сразу отходят."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/harbour/patrol",
+          "addressee": "lastcitadel:npc/harbour/tea_host",
+          "variants": [
+            "Мне просто тёплой воды. Смена длинная.",
+            "И мне полкружки. Без мёда."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hdlg_feb_gangplank",
+      "category": "npc_dialogue",
+      "trigger": "phase:tea_and_checks && zone_pair:guest+skipper@cutter_berth",
+      "zone": "cutter_berth",
+      "priority": 2,
+      "cooldownSec": 220,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/guest",
+          "addressee": "lastcitadel:npc/harbour/skipper",
+          "variants": [
+            "Валд, третья доска от края скоро хряпнет.",
+            "У тебя сходни ходят, как колыбель."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/harbour/skipper",
+          "addressee": "lastcitadel:npc/copper_star/guest",
+          "variants": [
+            "До утра дотянет. А потом гвоздей дам.",
+            "Держат пока. Не прыгай на них просто."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/copper_star/guest",
+          "addressee": "lastcitadel:npc/harbour/skipper",
+          "variants": [
+            "Тут вечно не светает. Так и тянешь?",
+            "Как скажешь. Но я предупредил."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hdlg_mole_watch",
+      "category": "npc_dialogue",
+      "trigger": "phase:mole_handoff && zone_pair:patrol+watchman@harbour_mole",
+      "zone": "harbour_mole",
+      "priority": 2,
+      "cooldownSec": 200,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/patrol",
+          "addressee": "lastcitadel:npc/copper_star/watchman",
+          "variants": [
+            "У крана всё ровно. Лавка Норы закрыта.",
+            "Сходни тихие. Никого лишнего нет."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/copper_star/watchman",
+          "addressee": "lastcitadel:npc/harbour/patrol",
+          "variants": [
+            "И мост спокоен. Только ветер крепчает.",
+            "В таверне тихо. Хольт уже столы трёт."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/harbour/patrol",
+          "addressee": "lastcitadel:npc/copper_star/watchman",
+          "variants": [
+            "Ладно. Пойду проверю фонарь у лестницы.",
+            "Понял. Увидимся на следующем обходе."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hamb_skipper_tavern_look",
+      "category": "ambient_monologue",
+      "trigger": "npc_arrived:skipper@harbour_mole",
+      "zone": "harbour_mole",
+      "priority": 1,
+      "cooldownSec": 150,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/skipper",
+          "addressee": "self",
+          "variants": [
+            "Окна горят. Хоть кто-то в тепле сидит.",
+            "Огонь в «Звезде» хороший. Видно с воды."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hamb_tea_lantern",
+      "category": "ambient_monologue",
+      "trigger": "idle:tea_host@tea_pavilion",
+      "zone": "tea_pavilion",
+      "priority": 0,
+      "cooldownSec": 140,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/tea_host",
+          "addressee": "self",
+          "variants": [
+            "Фонарь не мигает — и ладно.",
+            "Ещё щепоть тимьяна. Надо к утру успеть."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_stevedore_friendly",
+      "category": "player_greeting",
+      "trigger": "player_approach:stevedore (not_carrying_under_hoist)",
+      "zone": "pier_hoist",
+      "priority": 2,
+      "weight": 0.55,
+      "noReactionChance": 0.35,
+      "cooldownSec": 50,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/stevedore",
+          "addressee": "player",
+          "variants": [
+            "Осторожнее у края — доски скользкие.",
+            "Доброй ночи. У чая теплее, чем здесь."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_stevedore_neutral",
+      "category": "player_neutral",
+      "trigger": "player_approach:stevedore",
+      "zone": "pier_hoist",
+      "priority": 1,
+      "weight": 0.45,
+      "noReactionChance": 0.45,
+      "cooldownSec": 55,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/stevedore",
+          "addressee": "player",
+          "variants": [
+            "Угу. Сейчас бочку дотащу.",
+            "Привет. Руки заняты."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_stevedore_grumpy",
+      "category": "player_unfriendly",
+      "trigger": "player_under_hoist:pier_hoist (during_unloading)",
+      "zone": "pier_hoist",
+      "priority": 2,
+      "weight": 0.25,
+      "noReactionChance": 0.2,
+      "cooldownSec": 120,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/stevedore",
+          "addressee": "player",
+          "variants": [
+            "Эй, поберегись! Не вставай под канат.",
+            "Шаг в сторону, дружище. Уроню ведь."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_skipper_friendly",
+      "category": "player_greeting",
+      "trigger": "player_approach:skipper (not_blocking_gangplank)",
+      "zone": "cutter_berth",
+      "priority": 2,
+      "weight": 0.5,
+      "noReactionChance": 0.4,
+      "cooldownSec": 55,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/skipper",
+          "addressee": "player",
+          "variants": [
+            "Хороший ветер сегодня. Для стоянки.",
+            "Загляденьем на «Стрелу»? Не скользни."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_skipper_neutral",
+      "category": "player_neutral",
+      "trigger": "player_approach:skipper",
+      "zone": "cutter_berth",
+      "priority": 1,
+      "weight": 0.5,
+      "noReactionChance": 0.5,
+      "cooldownSec": 60,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/skipper",
+          "addressee": "player",
+          "variants": [
+            "Швартовы держат.",
+            "Вода спокойная пока."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_skipper_grumpy",
+      "category": "player_unfriendly",
+      "trigger": "player_blocking:gangplank (duration >= 3s)",
+      "zone": "cutter_berth",
+      "priority": 2,
+      "weight": 0.25,
+      "noReactionChance": 0.2,
+      "cooldownSec": 120,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/skipper",
+          "addressee": "player",
+          "variants": [
+            "Сходни узкие. Дай с грузом пройти.",
+            "Отойди с трапа. Тут и так тесно."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_monger_friendly",
+      "category": "player_greeting",
+      "trigger": "player_approach:monger (visitCount < 3)",
+      "zone": "east_market",
+      "priority": 2,
+      "weight": 0.6,
+      "noReactionChance": 0.3,
+      "cooldownSec": 45,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/monger",
+          "addressee": "player",
+          "variants": [
+            "Свежая рыба под перламутром — глянь!",
+            "Доброй ночи. Соль сухая, не сырая."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_monger_neutral",
+      "category": "player_neutral",
+      "trigger": "player_approach:monger (visitCount < 3)",
+      "zone": "east_market",
+      "priority": 1,
+      "weight": 0.4,
+      "noReactionChance": 0.45,
+      "cooldownSec": 50,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/monger",
+          "addressee": "player",
+          "variants": [
+            "Гирьки на месте. Выбирай, коли надо.",
+            "Угу, я здесь."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_monger_grumpy",
+      "category": "player_unfriendly",
+      "trigger": "player_approach:monger (visitCount >= 3 in 60s)",
+      "zone": "east_market",
+      "priority": 2,
+      "weight": 0.25,
+      "noReactionChance": 0.3,
+      "cooldownSec": 120,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/monger",
+          "addressee": "player",
+          "variants": [
+            "Покупаешь или смотришь? Не толпись.",
+            "Не мешай покупателям, а то рыба остынет."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_buyer_friendly",
+      "category": "player_greeting",
+      "trigger": "player_approach:buyer",
+      "zone": "east_market",
+      "priority": 2,
+      "weight": 0.55,
+      "noReactionChance": 0.35,
+      "cooldownSec": 55,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/buyer",
+          "addressee": "player",
+          "variants": [
+            "Ночи доброй. Торг тут бойкий.",
+            "У Савы чай отличный, советую."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_buyer_neutral",
+      "category": "player_neutral",
+      "trigger": "player_approach:buyer (during_chore)",
+      "zone": "east_market",
+      "priority": 1,
+      "weight": 0.45,
+      "noReactionChance": 0.45,
+      "cooldownSec": 60,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/buyer",
+          "addressee": "player",
+          "variants": [
+            "Минутку, медяки пересчитаю.",
+            "Сукно нынче в цене."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_tea_friendly",
+      "category": "player_greeting",
+      "trigger": "player_approach:tea_host",
+      "zone": "tea_pavilion",
+      "priority": 2,
+      "weight": 0.65,
+      "noReactionChance": 0.3,
+      "cooldownSec": 50,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/tea_host",
+          "addressee": "player",
+          "variants": [
+            "Чай свежий, как раз заварил.",
+            "Посиди под навесом. Тут без ветра."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_tea_neutral",
+      "category": "player_neutral",
+      "trigger": "player_approach:tea_host",
+      "zone": "tea_pavilion",
+      "priority": 1,
+      "weight": 0.35,
+      "noReactionChance": 0.45,
+      "cooldownSec": 60,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/tea_host",
+          "addressee": "player",
+          "variants": [
+            "Тепло держится.",
+            "Заглядывай, коли замёрзнешь."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_patrol_friendly",
+      "category": "player_greeting",
+      "trigger": "player_approach:patrol (safe_distance)",
+      "zone": "pier_stair",
+      "priority": 2,
+      "weight": 0.5,
+      "noReactionChance": 0.4,
+      "cooldownSec": 55,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/patrol",
+          "addressee": "player",
+          "variants": [
+            "Сухо и спокойно. Проходи.",
+            "Ступени подсвечены — не оступись."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_patrol_neutral",
+      "category": "player_neutral",
+      "trigger": "player_approach:patrol",
+      "zone": "pier_stair",
+      "priority": 1,
+      "weight": 0.5,
+      "noReactionChance": 0.5,
+      "cooldownSec": 60,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/patrol",
+          "addressee": "player",
+          "variants": [
+            "Всё тихо.",
+            "Иду дальше по причалу."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgreet_patrol_grumpy",
+      "category": "player_unfriendly",
+      "trigger": "player_near_water_edge:pier (distance < 1.2)",
+      "zone": "pier_hoist",
+      "priority": 2,
+      "weight": 0.25,
+      "noReactionChance": 0.2,
+      "cooldownSec": 120,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/patrol",
+          "addressee": "player",
+          "variants": [
+            "Ближе к краю не жмись. Вода ледяная.",
+            "Отойди от воды. В темноте не видно плит."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harbour_player_no_reaction",
+      "category": "player_ignore",
+      "trigger": "player_approach:any (roll < noReactionChance || active_npc_dialogue)",
+      "zone": "east_market",
+      "priority": 0,
+      "weight": 1.0,
+      "cooldownSec": 15,
+      "repeatLimit": "unlimited",
+      "turns": []
+    }
+  ]
+}
