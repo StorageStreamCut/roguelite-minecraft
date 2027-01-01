@@ -1,0 +1,126 @@
+LastCitadel / A-R05 / 01.01.2027 / UTC+5 / Minecraft 1.21.1 / NeoForge 21.1.269
+Core 3fdd8a8e16163937b44529e13f89dfdb7f4a2f75
+Gameplay 4941b540f05b6a282775808e392d04c1a16eec25
+JAR SHA-256 73dd15fb798410920e9c629e51c16fa4ddd7fc5e3c03595c11596a2d55e1d67a
+Resource pack SHA-256 329bfbd77d6ae645a75c0fe1734debc337ff94eec94373438786d70c2209eb3b
+
+Выдержки из журналов и результаты JUnit XML. Время в квадратных скобках указано на ПК.
+Проверки запускались на Windows с Temurin 21.0.13.1+2. Полный плейтест не проводился.
+
+1. Адресная проверка
+
+Первый запуск остановился в тесте перехода через серебряный сундук. Тест ожидал
+ROUTE_SELECTION до выбора награды в NODE_CLEARED. В повторном запуске каждый
+участник в тесте выбирает свою награду. Приведены результаты повторного запуска.
+gradlew.bat --offline --console=plain --no-configuration-cache assemble test --tests "dev.lastcitadel.core.GeometryTest.allPathsGetBothOpportunitiesAndReachBoss" --tests "dev.lastcitadel.core.GeometryTest.noFutureOrRejectedKindInClientView" --tests "dev.lastcitadel.core.GeometryTest.narrowLayersKeepEveryRestReachableWithoutChainingThem" --tests "dev.lastcitadel.core.GeometryTest.explicitRoutesRejectConsecutiveRests" --tests "dev.lastcitadel.core.run.CoopTest.forgedRouteAndSecondPortalCannotStartTwoTransitions" --tests "dev.lastcitadel.core.run.CoopTest.repeatRestIsHiddenAndRejectedButReachableViaAnotherBranch" --tests "dev.lastcitadel.client.RouteLayoutTest.allStarsAndHitAreasFitAtBothResolutions"
+> Task :assemble UP-TO-DATE
+> Task :test
+BUILD SUCCESSFUL in 20s
+dev.lastcitadel.client.RouteLayoutTest.allStarsAndHitAreasFitAtBothResolutions()    PASS
+dev.lastcitadel.core.GeometryTest.noFutureOrRejectedKindInClientView()    PASS
+dev.lastcitadel.core.GeometryTest.narrowLayersKeepEveryRestReachableWithoutChainingThem()    PASS
+dev.lastcitadel.core.GeometryTest.allPathsGetBothOpportunitiesAndReachBoss()    PASS
+dev.lastcitadel.core.GeometryTest.explicitRoutesRejectConsecutiveRests()    PASS
+dev.lastcitadel.core.run.CoopTest.forgedRouteAndSecondPortalCannotStartTwoTransitions()    PASS
+dev.lastcitadel.core.run.CoopTest.repeatRestIsHiddenAndRejectedButReachableViaAnotherBranch()    PASS
+
+gradlew.bat --offline --console=plain --no-configuration-cache -PcoreCommit=3fdd8a8e16163937b44529e13f89dfdb7f4a2f75 -PgameplayCommit=4941b540f05b6a282775808e392d04c1a16eec25 build -x test
+> Task :jar
+> Task :build
+BUILD SUCCESSFUL in 18s
+tools/verify_jar.py    PASS    276 классов, dev-ресурсы исключены
+
+2. Генератор из JAR, обычные правила из src/main/resources/data/lastcitadel/run/rules.json
+
+Для каждого seed от 0 до 1999 вызывался RouteGraph.generate(seed, rules).
+Подсчитаны все рёбра, в том числе у невыбранных развилок. single_parent_conflicts
+считает случаи, когда запрещённое ребро было единственным входом в узел.
+single_exits_before_final исключает обязательный переход к Королю.
+
+A-R04 / JAR SHA-256 c193198cd77f204c47cb321c9b50d9086d1b3417758fae87d18d570c3345d4a0
+seed=0 blocked pair 21->25 stages 6->7 old exits=[24, 25]
+seed=1 blocked pair 3->7 stages 2->3 old exits=[6, 7]
+only parent seed=1 parent=7 child=10
+seeds=2000 nodes=60003 edges=112401 REST=7581 graphs_with_repeat=1306 REST_to_REST=2035 single_parent_conflicts=232 single_exits_before_final=0
+seed=0 REST exits [5->[10, 11], 21->[24, 25], 25->[28, 29]]
+seed=1 REST exits [3->[6, 7], 7->[9, 10], 10->[12, 13], 11->[14, 15], 22->[23]]
+seed=2 REST exits [3->[7, 8], 9->[13, 14], 11->[15, 16], 30->[35]]
+
+A-R05 / JAR SHA-256 73dd15fb798410920e9c629e51c16fa4ddd7fc5e3c03595c11596a2d55e1d67a
+seeds=2000 nodes=60003 edges=112593 REST=7581 graphs_with_repeat=0 REST_to_REST=0 single_parent_conflicts=0 single_exits_before_final=0
+seed=0 REST exits [5->[10, 11], 21->[24, 26], 25->[28, 29]]
+seed=1 REST exits [3->[5, 6], 7->[8, 9], 10->[12, 13], 11->[14, 15], 22->[23]]
+seed=2 REST exits [3->[7, 8], 9->[13, 14], 11->[15, 16], 30->[35]]
+
+Последовательность узлов совпала побайтово. Для каждого узла записаны
+id-layer-kind и пробел, после каждой карты — вертикальная черта.
+SHA-256 5672af57d813d3b64f9714a9f78829361cf2859d38f0ed3572bf29a15f9f05fa
+
+Фрагмент seed 1. В строке указаны слой с нуля, ID, тип, доступные выходы.
+A-R04
+0 0 BATTLE [1, 2, 3, 4]
+1 1 CHEST_BRONZE [5, 6]
+1 2 BATTLE [5, 6]
+1 3 REST [6, 7]
+1 4 MINIBOSS [6, 7]
+2 5 CHEST_BRONZE [8, 9]
+2 6 CHEST_SILVER [8, 9]
+2 7 REST [9, 10]
+3 8 BATTLE [11, 12]
+3 9 MINIBOSS [11, 12]
+3 10 REST [12, 13]
+
+A-R05
+0 0 BATTLE [1, 2, 3, 4]
+1 1 CHEST_BRONZE [5, 6]
+1 2 BATTLE [5, 6]
+1 3 REST [5, 6]
+1 4 MINIBOSS [6, 7]
+2 5 CHEST_BRONZE [8, 9]
+2 6 CHEST_SILVER [8, 9, 10]
+2 7 REST [8, 9]
+3 8 BATTLE [11, 12]
+3 9 MINIBOSS [11, 12]
+3 10 REST [12, 13]
+
+3. Короткий показ на отдельном локальном сервере и одном клиенте из исходников
+
+Мир для съёмки содержал пакет данных ar05-review. Изменены только minWidth=3,
+maxWidth=3 и список весов MERCHANT=14, REST=13, EVENT=12. Сценарий ui-event
+ускорил первый бой и выдал 36 монет. Сервер выполнил damage CitadelA 4 minecraft:generic.
+После каждого кадра сервер читал data get entity CitadelA Health.
+REST завершается при входе, поэтому в строках LC_UI активны только BATTLE и EVENT.
+Переход через REST зафиксирован в снимках сервера, полученных клиентом.
+
+Сервер / runServer / -Pfixture=false -Pprobe=ui-event
+[17:48:06] [Server thread/INFO] [de.la.LastCitadel/]: Last Citadel protocol 1 gameplay dev.lastcitadel.gameplay.KingdomGameplay shortRun=false
+[17:48:18] [Server thread/INFO] [de.la.co.in.MinecraftPlatform$Space/]: Last Citadel lobby ready structure=lastcitadel:citadel/tidewatch dimension=lastcitadel:tidewatch spawn=Point[x=0, y=83, z=-24] markers=21 chunks=130
+[17:48:18] [Server thread/INFO] [minecraft/MinecraftServer]: There are 3 data pack(s) enabled: [vanilla (built-in)], [mod_data], [file/ar05-review (world)]
+[17:49:53] [Server thread/INFO] [de.la.LastCitadel/]: LC_UI stage=1 type=BATTLE run=3f5edbc4-025e-42b8-81cc-1a9e447eecda wallet=36
+[17:49:53] [Server thread/INFO] [minecraft/MinecraftServer]: Applied 4.0 damage to CitadelA
+[17:50:04] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 16.0f
+[17:50:09] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20.0f
+[17:50:10] [Server thread/INFO] [de.la.LastCitadel/]: LC_UI stage=3 type=EVENT run=3f5edbc4-025e-42b8-81cc-1a9e447eecda wallet=36
+[17:50:16] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20.0f
+[17:50:18] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[17:50:33] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 3m 16s
+
+Клиент / runClient / -Pfixture=false -Pprobe=ar05 -PjoinLocal -PclientSize=1600x900
+Локальный сценарий управлял персонажем и снимал экран. MAP фиксирует поля
+серверного снимка и выбранный узел. Поле stage в строках map-N — номер кадра карты.
+[17:49:53] [Render thread/INFO] [de.la.LastCitadel/]: AR05 battle tick=587 hp=20.0 max=20.0 stage=0
+[17:50:03] [Render thread/INFO] [de.la.LastCitadel/]: AR05 MAP stage=1 current=0:BATTLE available=[1:REST, 2:EVENT, 3:MERCHANT] focus=1:REST visited=[0:BATTLE] hp=16.0 wallet=36
+[17:50:04] [Render thread/INFO] [de.la.LastCitadel/]: AR05 map-1 tick=804 hp=16.0 max=20.0 stage=1
+[17:50:07] [Render thread/INFO] [de.la.LastCitadel/]: AR05 MAP stage=2 current=1:REST available=[5:MERCHANT, 6:EVENT] focus=6:EVENT visited=[0:BATTLE, 1:REST] hp=20.0 wallet=36
+[17:50:08] [Render thread/INFO] [de.la.LastCitadel/]: AR05 map-2 tick=892 hp=20.0 max=20.0 stage=2
+[17:50:13] [Render thread/INFO] [de.la.LastCitadel/]: AR05 declined tick=982 hp=20.0 max=20.0 stage=2
+[17:50:15] [Render thread/INFO] [de.la.LastCitadel/]: AR05 MAP stage=3 current=6:EVENT available=[8:REST, 9:EVENT] focus=8:REST visited=[0:BATTLE, 1:REST, 6:EVENT] hp=20.0 wallet=36
+[17:50:15] [Render thread/INFO] [de.la.LastCitadel/]: AR05 map-3 tick=1034 hp=20.0 max=20.0 stage=3
+[17:50:16] [Render thread/INFO] [de.la.LastCitadel/]: AR05 PASS tick=1052 hp=20.0 max=20.0 stage=3
+BUILD SUCCESSFUL in 1m 59s
+
+Снимки Minecraft / SHA-256
+6d299744b6744933dc40bd5c5e4faa15444b6b2d73ff179d1419df9139089938  ar05-map-1.png
+663087bab296f68c7856c3ac093143f63cf899d2fee62184d7cd16b9bfacf40b  ar05-map-2.png
+4409cebb516a948b6014656b046c9de0d78cbab3f2269ec4a38f17ec43efd48b  ar05-map-3.png
