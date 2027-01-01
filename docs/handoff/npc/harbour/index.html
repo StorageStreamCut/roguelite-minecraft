@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ночная смена · Last Citadel · D-R04</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f6ead3;--dim:#b3beb8;--gold:#edbd7e;--line:#364242}
+body{margin:0;background:#101718;color:var(--ink);font:15px/1.45 system-ui,sans-serif}
+main{width:min(95%,1730px);margin:auto;padding:2.5vh 0}
+header,footer,.controls,.group{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,footer,.controls{justify-content:space-between}
+header{margin-bottom:18px}
+h1{font:400 clamp(30px,3vw,48px)/1.2 Georgia,serif;margin:3px 0}
+.small{color:var(--gold);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+p,footer{margin:0;color:var(--dim)}
+article{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,24vw,345px);gap:22px}
+video{width:100%;aspect-ratio:16/9;background:#080e0f;display:block}
+[hidden]{display:none}
+button{color:inherit;background:#182324;border:1px solid var(--line);font:inherit;border-radius:4px;padding:8px 13px;cursor:pointer}
+a{color:var(--gold);text-underline-offset:4px}
+button:hover,button:focus-visible{border-color:var(--gold)}
+button[aria-pressed=true],#play{background:var(--gold);color:#152021;border-color:var(--gold)}
+#play{min-width:105px}
+#progress{width:100%;accent-color:var(--gold);margin:10px 0;cursor:pointer}
+output,time{font:14px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+nav{display:grid;grid-template-rows:repeat(8,1fr);gap:5px}
+nav button{text-align:left;display:grid;grid-template-columns:54px auto;align-content:center;align-items:baseline;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:7px 9px}
+nav button[aria-current=true]{background:#29312c;box-shadow:inset 3px 0 var(--gold)}
+time{color:var(--gold)}
+nav span{grid-column:2;font-size:13px;color:var(--dim)}
+.hint{font-size:13px;margin-top:12px}
+footer{margin-top:20px;font-size:13px}
+@media(min-width:981px) and (max-height:820px){
+ main{padding:10px 0}
+ h1{font-size:32px}
+ header,footer{margin:0 0 10px}
+ footer{margin:12px 0 0}
+ nav button{padding:6px 9px}
+}
+@media(max-width:980px){article{display:block}nav{margin-top:18px;grid-template-columns:1fr 1fr;grid-template-rows:auto}}
+@media(max-width:580px){nav{grid-template-columns:1fr}.controls{justify-content:center}header p{font-size:13px}output{font-size:13px}button{padding:9px}}
+</style>
+<main>
+<header>
+<div><div class="small">Last Citadel &nbsp; / &nbsp; Порт и рынок &nbsp; · &nbsp; D-R04</div>
+<h1>Ночная смена</h1></div>
+<p>Причал &nbsp; / &nbsp; Восточный рынок &nbsp; / &nbsp; Чайный павильон</p>
+</header>
+<article>
+<section aria-label="Запись Minecraft">
+<video src="harbour-1x.mp4" preload="auto" muted playsinline controls></video>
+<video src="harbour-025x.mp4" preload="auto" muted playsinline hidden></video>
+<input type="range" min="0" max="2543" step="1" value="0" id="progress" aria-label="Время сцены">
+<div class="controls">
+<div class="group">
+<button id="prev" aria-label="Предыдущий кадр">‹ Кадр</button>
+<button id="play">Смотреть</button>
+<button id="next" aria-label="Следующий кадр">Кадр ›</button>
+</div>
+<output id="clock">0,00 / 26,50 с</output>
+<div class="group">
+<button id="normal" aria-pressed="true">1×</button><button id="slow" aria-pressed="false">0,25×</button>
+<button id="full" aria-label="На весь экран">⛶</button>
+</div>
+</div>
+<p class="hint">Шкала показывает время действия при 1×. На 0,25× видны все 2 544 кадра.</p>
+<p id="error" role="alert" hidden>Откройте плеер рядом с обоими MP4 или выберите запись внизу.</p>
+</section>
+<nav aria-label="Метки сцены"></nav>
+</article>
+<footer>
+<p>Minecraft Java 1.21.1 &nbsp; · &nbsp; Пробел — пуск и пауза &nbsp; · &nbsp; ← → — один кадр &nbsp; · &nbsp; 1–8 — метки</p>
+<div class="group"><a href="harbour-1x.mp4">1× · 26,5 с</a> &nbsp; <a href="harbour-025x.mp4">0,25× · 106 с</a></div>
+</footer>
+</main>
+<script>
+const cues = [
+ [0,'Захват','Клим приседает и берётся за скобы'],
+ [2.20,'Перенос','Короткие шаги под нагрузкой'],
+ [5,'На настил','Клим ставит бочонок и разжимает руки'],
+ [7.50,'Швартов','Валд выбирает слабину у кнехта'],
+ [11.75,'Разворот на 180°','Кая меняет опору и возвращается'],
+ [15.50,'Весы и плата','Нора взвешивает соль. Тим передаёт монету'],
+ [20.75,'Чай','Сава наклоняет чайник над кружкой'],
+ [24.25,'Передача','Кая поддерживает кружку за донышко']
+]
+const $ = id => document.getElementById(id)
+const videos = [...document.querySelectorAll('video')]
+const nav = document.querySelector('nav')
+const stamp = t => t.toFixed(2).replace('.',',')
+let active = 0
+const video = () => videos[active]
+const factor = () => active ? 4 : 1
+const now = () => video().currentTime / factor()
+function display(){
+ const t = now()
+ $('progress').value = Math.min(2543,Math.floor(t*96+0.00015))
+ $('clock').value = stamp(t)+' / 26,50 с'
+ $('play').textContent = video().ended ? 'Сначала' : video().paused ? 'Смотреть' : 'Пауза'
+ cues.forEach(([at],i) => nav.children[i].setAttribute('aria-current',t>=at && (i===cues.length-1 || t<cues[i+1][0])))
+}
+function seek(t){
+ video().currentTime = Math.max(0,Math.min(26.5,t))*factor()
+ display()
+}
+function run(){
+ video().play().catch(e=>{if(e.name!=='AbortError') $('error').hidden=false})
+}
+function toggle(){ if(video().paused) run(); else video().pause() }
+function speed(index){
+ if(index===active) return
+ const t=now(), playing=!video().paused
+ video().pause()
+ video().hidden=true
+ active=index
+ video().hidden=false
+ $('normal').setAttribute('aria-pressed',active===0)
+ $('slow').setAttribute('aria-pressed',active===1)
+ seek(t)
+ if(playing) run()
+}
+function step(delta){
+ video().pause()
+ const fps=active ? 96 : 48
+ const frame=Math.min(26.5*fps-1,Math.floor(now()*fps+0.00015))+delta
+ seek(Math.min(26.5*fps-1,Math.max(0,frame))/fps)
+}
+cues.forEach(([time,label,detail])=>{
+ const b=document.createElement('button')
+ b.innerHTML='<time>'+stamp(time)+'</time>'+label+'<span>'+detail+'</span>'
+ b.onclick=()=>seek(time)
+ nav.append(b)
+})
+for(const v of videos){
+ v.controls=false
+ v.onclick=toggle
+ v.onplay=v.onpause=v.onended=v.onseeked=v.ontimeupdate=display
+ v.onerror=()=>{$('error').hidden=false}
+}
+$('progress').oninput=e=>seek(e.target.valueAsNumber/96)
+$('play').onclick=toggle
+$('prev').onclick=()=>step(-1)
+$('next').onclick=()=>step(1)
+$('normal').onclick=()=>speed(0)
+$('slow').onclick=()=>speed(1)
+$('full').onclick=()=>{if(video().requestFullscreen) video().requestFullscreen(); else video().webkitEnterFullscreen?.()}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey) return
+ if(e.code==='Space') toggle()
+ else if(e.key==='ArrowLeft'||e.key==='ArrowRight') step(e.key==='ArrowLeft'?-1:1)
+ else if(/^[1-8]$/.test(e.key)) seek(cues[Number(e.key)-1][0])
+ else return
+ e.preventDefault()
+})
+display()
+</script>
+</html>
