@@ -21,7 +21,7 @@
           "y": 0,
           "z": 0
         },
-        "blocks": 753
+        "blocks": 7001
       },
       {
         "file": "tiles/1_0_0.nbt",
@@ -30,7 +30,7 @@
           "y": 0,
           "z": 0
         },
-        "blocks": 21824
+        "blocks": 22838
       },
       {
         "file": "tiles/2_0_0.nbt",
@@ -39,7 +39,7 @@
           "y": 0,
           "z": 0
         },
-        "blocks": 2157
+        "blocks": 7820
       },
       {
         "file": "tiles/0_0_1.nbt",
@@ -48,7 +48,7 @@
           "y": 0,
           "z": 48
         },
-        "blocks": 23739
+        "blocks": 28223
       },
       {
         "file": "tiles/1_0_1.nbt",
@@ -66,7 +66,7 @@
           "y": 0,
           "z": 48
         },
-        "blocks": 23954
+        "blocks": 28548
       },
       {
         "file": "tiles/0_0_2.nbt",
@@ -75,7 +75,7 @@
           "y": 0,
           "z": 96
         },
-        "blocks": 10727
+        "blocks": 13912
       },
       {
         "file": "tiles/1_0_2.nbt",
@@ -93,7 +93,7 @@
           "y": 0,
           "z": 96
         },
-        "blocks": 11255
+        "blocks": 14770
       },
       {
         "file": "tiles/1_0_3.nbt",
