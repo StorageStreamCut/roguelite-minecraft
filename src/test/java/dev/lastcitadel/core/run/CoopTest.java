@@ -316,6 +316,39 @@ class CoopTest {
         }
     }
 
+    @Test void repeatRestIsHiddenAndRejectedButReachableViaAnotherBranch() {
+        // Seed 1 previously had REST 3 -> REST 7 -> REST 10, with no other entrance to 10.
+        var run = new EngineHarness(false);
+        run.seed = 1;
+        run.start(2);
+        run.clear(run.a);
+        run.open(run.a, Panel.ROUTE);
+        run.choose(run.a, 3);
+        assertEquals(NodeType.REST, run.ctx(run.a).type());
+        run.clear(run.a);
+        run.open(run.a, Panel.ROUTE);
+        run.open(run.b, Panel.ROUTE);
+        var route = run.v(run.a).run().route();
+        assertEquals(route, run.v(run.b).run().route());
+        assertFalse(route.get(7).available());
+        assertNull(route.get(7).type());
+        assertTrue(route.get(4).edges().contains(7));
+        assertEquals(Result.INVALID, run.act(run.a, Verb.SELECT_NODE, 7));
+        assertEquals(2, run.arenas.size());
+        run.choose(run.a, 6);
+        assertEquals(NodeType.CHEST_SILVER, run.ctx(run.a).type());
+        assertTrue(run.ctx(run.a).complete());
+        run.engine.tick();
+        for (var player : List.of(run.a, run.b)) {
+            var reward = run.v(player).options().getFirst().id();
+            assertEquals(Result.OK, run.act(player, Verb.REWARD, NONE, reward, 0));
+        }
+        run.engine.tick();
+        run.open(run.a, Panel.ROUTE);
+        run.choose(run.a, 10);
+        assertEquals(NodeType.REST, run.ctx(run.b).type());
+    }
+
     @Test void forgedRouteAndSecondPortalCannotStartTwoTransitions() {
         h.start(2);
         var room = h.arenas.getFirst();

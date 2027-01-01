@@ -1,5 +1,6 @@
 package dev.lastcitadel.core;
 
+import com.google.gson.JsonParser;
 import dev.lastcitadel.api.WorldContentManifest;
 import dev.lastcitadel.core.instance.Plans;
 import dev.lastcitadel.core.route.RouteGraph;
@@ -37,6 +38,8 @@ class GeometryTest {
                 for (int id : n.edges()) {
                     var next = graph.node(id);
                     assertEquals(n.layer() + 1, next.layer());
+                    assertFalse(n.kind() == NodeType.REST && next.kind() == NodeType.REST,
+                            "seed " + seed + ", edge " + n.id() + " -> " + id);
                     assertTrue(graph.allows(n.id(), id));
                     assertFalse(graph.allows(id, n.id()));
                     reached.add(id);
@@ -44,6 +47,7 @@ class GeometryTest {
                     if (next.kind() == NodeType.REST) offer |= 2;
                 }
                 for (int id : n.edges()) guaranteed[id] &= guaranteed[n.id()] | offer;
+                if (n.layer() < config.stages() - 2) assertTrue(n.edges().size() >= 2);
                 if (n.kind() != NodeType.FINAL_BOSS) assertFalse(n.edges().isEmpty());
             }
             assertEquals(size, reached.size());
@@ -54,6 +58,28 @@ class GeometryTest {
         }
         assertEquals(EnumSet.allOf(NodeType.class), seen);
         assertTrue(distinct.size() > 1990);
+    }
+
+    @Test void narrowLayersKeepEveryRestReachableWithoutChainingThem() {
+        var json = JsonParser.parseString(RulesFixture.json()).getAsJsonObject();
+        json.addProperty("minWidth", 2);
+        json.addProperty("maxWidth", 2);
+        json.addProperty("stages", 16);
+        json.getAsJsonObject("weights").keySet().retainAll(Set.of("REST", "MERCHANT"));
+        var rules = Rules.read(new StringReader(json.toString()));
+        var graph = RouteGraph.generate(1, rules);
+        assertEquals(14, graph.nodes().stream().filter(n -> n.kind() == NodeType.REST).count());
+        for (var n : graph.nodes()) {
+            if (n.layer() >= rules.stages() - 2) continue;
+            var choices = n.edges().stream().map(graph::node).map(RouteGraph.Node::kind).toList();
+            if (n.kind() == NodeType.REST) assertEquals(List.of(NodeType.MERCHANT), choices);
+            else assertEquals(Set.of(NodeType.REST, NodeType.MERCHANT), Set.copyOf(choices));
+        }
+    }
+
+    @Test void explicitRoutesRejectConsecutiveRests() {
+        assertThrows(IllegalArgumentException.class, () -> RouteGraph.linear(
+                List.of(NodeType.BATTLE, NodeType.REST, NodeType.REST, NodeType.FINAL_BOSS)));
     }
 
     @Test void noFutureOrRejectedKindInClientView() {
