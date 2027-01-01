@@ -89,7 +89,12 @@ public final class CourtRenderer {
 
     @SubscribeEvent public static void hint(RenderGuiEvent.Post event) {
         var mc = Minecraft.getInstance();
-        if (origin == null || !lobby(mc) || mc.screen != null || mc.options.hideGui) return;
+        if (mc.screen != null || mc.options.hideGui) return;
+        if (mc.level != null && id("tidewatch").equals(mc.level.dimension().location())) {
+            RESIDENTS.dialogue(mc, event.getGuiGraphics(), false);
+            return;
+        }
+        if (origin == null || !lobby(mc)) return;
         RESIDENTS.dialogue(mc, event.getGuiGraphics(), trophy);
         if (!(mc.hitResult instanceof BlockHitResult hit) || hit.getType() != HitResult.Type.BLOCK
                 || mc.player.isSpectator() || !mc.player.getMainHandItem().isEmpty()
