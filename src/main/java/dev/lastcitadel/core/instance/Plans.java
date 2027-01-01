@@ -37,6 +37,20 @@ public final class Plans {
                     .findFirst().orElseThrow();
         }
         public Point spawn() { return spawnMarker().at(); }
+
+        /** Markers here already include both the room rotation and the arena offset. */
+        public Point entryTarget() {
+            if (rooms.size() > 1) return rooms.get(1).min();
+            var first = rooms.getFirst();
+            var target = switch (first.template().role()) {
+                case LOBBY -> MarkerType.PORTAL;
+                case CHEST -> MarkerType.CHEST;
+                default -> MarkerType.MERCHANT;
+            };
+            return first.markers().stream().filter(m -> m.type() == target)
+                    .findFirst().map(Marker::at).orElse(first.min());
+        }
+
         public boolean contains(Point p) { return rooms.stream().anyMatch(r -> bounds(r).contains(p)); }
     }
 

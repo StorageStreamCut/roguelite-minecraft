@@ -282,10 +282,7 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
         }
 
         private float facing(BlockPos from) {
-            var first = rooms().getFirst();
-            Point target = rooms().size() > 1 ? rooms().get(1).min() :
-                    first.markers().stream().filter(m -> m.type() == (address.equals(LOBBY) ?
-                            MarkerType.PORTAL : MarkerType.MERCHANT)).findFirst().map(Marker::at).orElse(first.min());
+            Point target = area.plan().entryTarget();
             return (float) Math.toDegrees(Math.atan2(from.getX() - target.x(), target.z() - from.getZ()));
         }
 
