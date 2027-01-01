@@ -10,7 +10,9 @@ import java.util.concurrent.TimeUnit;
 
 /** Consume unmodified Minecraft framebuffer captures. No audio, tweening or offline rendering. */
 final class Movie implements AutoCloseable {
-    static final int WIDTH = 1600, HEIGHT = 900, FPS = 48;
+    static final int WIDTH = Review.ENABLED ? 1920 : 1600;
+    static final int HEIGHT = Review.ENABLED ? 1080 : 900;
+    static final int FPS = Review.ENABLED ? 60 : 48;
     private final ByteBuffer pixels = ByteBuffer.allocate(WIDTH * HEIGHT * 4).order(ByteOrder.LITTLE_ENDIAN);
     private final Process encoder;
     private final OutputStream pipe;
@@ -19,7 +21,7 @@ final class Movie implements AutoCloseable {
         var command = new ProcessBuilder(System.getenv("LC_FFMPEG"), "-nostdin", "-loglevel", "error",
                 "-f", "rawvideo", "-pixel_format", "rgba", "-video_size", WIDTH + "x" + HEIGHT,
                 "-framerate", String.valueOf(FPS), "-i", "pipe:0", "-an", "-c:v", "libx264",
-                "-threads", "4", "-preset", "fast", "-crf", "18", "-pix_fmt", "yuv420p",
+                "-threads", "4", "-preset", "fast", "-crf", Review.ENABLED ? "16" : "18", "-pix_fmt", "yuv420p",
                 "-movflags", "+faststart", "-n", root.resolve(hero + ".mp4").toString());
         command.redirectError(root.resolve(hero + "-encoder.log").toFile());
         encoder = command.start();

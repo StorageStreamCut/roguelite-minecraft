@@ -3,10 +3,12 @@ from functools import lru_cache
 from math import cos, sin
 import numpy as np
 from scipy.interpolate import PchipInterpolator
-from scipy.spatial.transform import Rotation, Slerp
+from scipy.spatial.transform import Rotation
 
+from archery import DRAW, LOOSE, archery
 from locomotion import TAU, accent, cloth, legs, rise
 from rig import Pose, rotation
+from sweep import sweep
 
 
 @lru_cache(maxsize=64)
@@ -19,50 +21,27 @@ def path(t, *knots):
     return curve(knots)(t)
 
 
-def sword(hero, rig, t, high):
+def cleave(hero, rig, t):
     p = Pose(rig)
-    # A two-beat overhead cut and a low descending sweep have different preparation,
-    # contact and recovery. Blade heading, inclination from upright, and edge roll.
     rest = (74.45444, 31.09436, -82.65973)
-    if high:
-        yaw, tilt, roll = path(t, (0, *rest), (.20, 98, 36, -82), (.37, 117, 19, -96),
-                               (.47, 166, 25, -124), (.535, 135, 9, -98), (.58, 24, 21, -25),
-                               (.652, 6, 90, -11), (.70, -5, 100.15, -20), (.75, -7, 98, -25),
-                               (.85, 32, 75, -53), (.95, 63, 34, -76), (1, *rest))
-        knee, sway, slide, lean, spin, bank = path(t,
-            (0, 0, 0, 0, 0, 0, 0), (.19, -.94, -.7, -.4, -5, 19, 3),
-            (.42, -.14, -.68, -1.2, 13, 30, 3), (.51, -.18, -.4, -.7, 9, 18, 1),
-            (.65, -1.67, .78, 2.45, -19, -24, -6), (.71, -2.37, 1.14, 2.76, -25, -28, -5),
-            (.81, -1.49, .85, 1.9, -16, -24, -3), (1, 0, 0, 0, 0, 0, 0))
-        arm = path(t, (0, 4, 0, -10, 31), (.18, 22, 12, -32, 57), (.4, 127, 6, -34, 39),
-                   (.47, 137, 4, -26, 34), (.55, 119, -8, -23, 26),
-                   (.648, 64, -28, -11, 14), (.705, 33, -26, -10, 10),
-                   (.78, 30, -15, -12, 14), (.91, 10, 8, -21, 22), (1, 4, 0, -10, 31))
-        brace = accent(t, .14, .44, .68)
-        recoil = accent(t, .51, .696, 1)
-        foot = rise(t, .34, .581) - rise(t, .79, .988)
-        lift = accent(t, .34, .465, .581) + accent(t, .79, .897, .988)
-        drag = accent(t, .47, .684, .95)
-    else:
-        yaw, tilt, roll = path(t, (0, *rest), (.14, 87, 42, -80), (.31, 129, 72, -90),
-                               (.39, 133, 71, -84), (.478, 81, 77, -78), (.56, 1, 88, -79),
-                               (.645, -70, 99, -72), (.712, -80, 103, -61),
-                               (.82, -34, 83, -51), (.93, 46, 45, -72), (1, *rest))
-        knee, sway, slide, lean, spin, bank = path(t,
-            (0, 0, 0, 0, 0, 0, 0), (.18, -.95, -.81, -.48, -5, 24, 4),
-            (.34, -1.81, -1.01, -.75, -9, 48, 7), (.418, -1.65, -.79, -.4, -10, 43, 6),
-            (.545, -.62, .32, 1.98, -9, -14, -3), (.648, -1.64, 1.29, 2.33, -14, -54, -7),
-            (.73, -1.66, 1.14, 1.92, -15, -55, -6), (.87, -.57, .15, .12, -5, -12, -2),
-            (1, 0, 0, 0, 0, 0, 0))
-        arm = path(t, (0, 4, 0, -10, 31), (.24, 12, 17, -45, 28),
-                   (.379, 17, 26, -66, 36), (.465, 39, 17, -53, 23), (.56, 75, -17, -7, 12),
-                   (.66, 71, -46, 3, 10), (.72, 60, -39, 3, 18), (.86, 35, -4, -19, 25),
-                   (1, 4, 0, -10, 31))
-        brace = accent(t, .08, .35, .59)
-        recoil = accent(t, .44, .67, .96)
-        foot = rise(t, .27, .49) - rise(t, .78, .974)
-        lift = accent(t, .27, .38, .49) + accent(t, .78, .872, .974)
-        drag = accent(t, .34, .585, .91)
+    yaw, tilt, roll = path(t, (0, *rest), (.20, 98, 36, -82), (.37, 117, 19, -96),
+                           (.47, 166, 25, -124), (.535, 135, 9, -98), (.58, 24, 21, -25),
+                           (.652, 6, 90, -11), (.70, -5, 100.15, -20), (.75, -7, 98, -25),
+                           (.85, 32, 75, -53), (.95, 63, 34, -76), (1, *rest))
+    knee, sway, slide, lean, spin, bank = path(t,
+        (0, 0, 0, 0, 0, 0, 0), (.19, -.94, -.7, -.4, -5, 19, 3),
+        (.42, -.14, -.68, -1.2, 13, 30, 3), (.51, -.18, -.4, -.7, 9, 18, 1),
+        (.65, -1.67, .78, 2.45, -19, -24, -6), (.71, -2.37, 1.14, 2.76, -25, -28, -5),
+        (.81, -1.49, .85, 1.9, -16, -24, -3), (1, 0, 0, 0, 0, 0, 0))
+    arm = path(t, (0, 4, 0, -10, 31), (.18, 22, 12, -32, 57), (.4, 127, 6, -34, 39),
+               (.47, 137, 4, -26, 34), (.55, 119, -8, -23, 26),
+               (.648, 64, -28, -11, 14), (.705, 33, -26, -10, 10),
+               (.78, 30, -15, -12, 14), (.91, 10, 8, -21, 22), (1, 4, 0, -10, 31))
+    brace = accent(t, .14, .44, .68)
+    recoil = accent(t, .51, .696, 1)
+    foot = rise(t, .34, .581) - rise(t, .79, .988)
+    lift = accent(t, .34, .465, .581) + accent(t, .79, .897, .988)
+    drag = accent(t, .47, .684, .95)
     legs(p, knee, [(0, 0, 0), (3.3 * foot, 1.46 * lift, 6 * lift)], sway, slide)
     p.set("torso", [lean, spin, bank])
     p.add("head", [-.66 * lean + 6 * brace - 4 * recoil, -.74 * spin, -.44 * bank])
@@ -243,99 +222,9 @@ def stab(hero, rig, t):
     return p
 
 
-def reach_hand(p, side, target, pole, weight):
-    """Two-bone solve at authoring time. The elbow pole fixes the plane of the draw."""
-    upper, lower, grip = "upper_" + side, "lower_" + side, "grip_" + side
-    a, b = -p.rig[lower]["offset"][1], -p.rig[grip]["offset"][1]
-    shoulder = p.frame(upper)[1]
-    delta = np.asarray(target) - shoulder
-    d = np.linalg.norm(delta)
-    axis = delta / d
-    d = min(d, a + b - .018)
-    pole = np.asarray(pole) - np.dot(axis, pole) * axis
-    joint = (a*a - b*b + d*d) / (2*d)
-    elbow = axis * joint + pole / np.linalg.norm(pole) * np.sqrt(max(.0001, a*a - joint*joint))
-    x = np.cross(elbow, axis)
-    x /= np.linalg.norm(x)
-    y = -elbow / a
-    frame = np.array([x, y, np.cross(x, y)]).T
-    e = np.degrees(np.arccos(np.clip((d*d - a*a - b*b) / (2*a*b), -1, 1)))
-    start = p.r[upper].copy()
-    p.orient(upper, frame)
-    local = Rotation.from_euler("xyz", [start, p.r[upper]], degrees=True)
-    p.set(upper, Slerp([0, 1], local)(weight).as_euler("xyz", degrees=True))
-    p.set(lower, np.array([e, 0, 0]) * weight + p.r[lower] * (1 - weight))
-
-
-def nock(p, pull):
-    # The upper and lower halves meet at the SAME nock. Keep both pieces at their
-    # original rest length as the limbs bend inwards under the pull.
-    from scipy.optimize import brentq
-
-    def segment(angle):
-        tip = rotation([0, 0, -angle]) @ (4.14, 13.07 - 2.72, 0)
-        return tip + [-4.14 - pull, 2.72, 0]
-
-    flex = brentq(lambda a: np.linalg.norm(segment(a)) - 13.07, 0, 31) if pull > .001 else 0
-    line = segment(flex)
-    angle = np.degrees(np.arctan2(-line[0], line[1]))
-    for side, sign in (("top", 1), ("bottom", -1)):
-        p.set("limb_" + side, (0, 0, -sign * flex))
-        p.set("string_" + side, (0, 0, sign * angle))
-        p.move("string_" + side, [pull, 0, 0])
-
-
-def archery(hero, rig, t, release):
-    p = Pose(rig)
-    if release:
-        ready = 1 - rise(t, .26, .786)
-        holster = 1 - rise(t, .697, 1)
-        draw = 1 - rise(t, .08, .765)
-        recoil = accent(t, 0, .109, .397)
-        pull = 5.73 * (1 - rise(t, .011, .092)) + .31 * accent(t, .126, .168, .23)
-        arrow = 1 - rise(t, .179, .193)
-        flight = 90 * rise(t, .011, .269)
-    else:
-        ready = rise(t, .195, .525)
-        holster = rise(t, 0, .216)
-        draw = rise(t, .531, .94)
-        recoil = flight = 0
-        pull = 5.73 * draw
-        arrow = rise(t, .396, .514)
-    weight = rise(t, 0, .38) if not release else 1 - rise(t, .651, 1)
-    legs(p, -.76 * weight - .34 * draw, [(0, 0, 0)] * 2, -.36 * draw, .08 * draw)
-    p.set("torso", [-2.7 * ready + 2.5 * draw + 3.8 * recoil, -16 * ready - 39 * draw - 3 * recoil, -1.5 * draw])
-    p.add("head", [-2 * ready + 1.5 * draw, 24 * ready + 39 * draw + 2 * recoil, -5 * draw])
-    # The free hand seats the knife before rising to the string.
-    reach_hand(p, "l", (5.6, 12.9, -4.1), (1, -.4, .45), holster * (1 - ready))
-
-    bow = np.array([-2.3 + .71 * draw - .63 * recoil, 20.25 + 2.21 * draw + .49 * recoil, -8.54 - 5.92 * draw])
-    aim = rotation([0, -90 + 2 * recoil, -5 * draw + 3 * recoil])
-    if ready:
-        reach_hand(p, "r", bow, (-1, -.75, .6), ready)
-    p.orient("short_bow", rotation([0, 25 * (1-ready) - 90 * ready + 2 * recoil,
-                                     1 - ready - 5 * draw + 3 * recoil]))
-    # Aim in world space so the supporting arm and arrow stay on the same line.
-    finger = bow + aim @ [4.14 + 5.73 * draw, 0, -1.12]
-    finger += [1.71 * recoil, .57 * recoil, 2.35 * recoil]
-    if ready:
-        reach_hand(p, "l", finger, (1, -.88 + 1.07 * draw, 1), ready)
-    nock(p, pull)
-    p.scale("arrow", [max(.001, arrow)] * 3)
-    p.move("arrow", [pull - flight, .18, 0])
-    # Keep one and only one dagger. As the hand leaves the hilt, transfer the
-    # same geometry to a waist-space transform baked relative to its grip.
-    p.orient("dagger", rotation([-9 + 12 * holster, -8 + 5 * holster, -39 - 116 * holster]), "torso")
-    hand = p.frame("grip_l", "torso")[1]
-    knife = np.array([5.51, 1.08, -3.69])
-    p.place("dagger", hand * (1 - holster) + knife * holster, "torso")
-    cloth(hero, p, 2.3 * ready + 5 * recoil, .51 * draw + recoil)
-    return p
-
-
 ACTIONS = {
-    "warrior": {"sweep": (1.54, sword, False), "cleave": (1.85, sword, True), "guard": (1.68, guard)},
-    "ranger": {"draw": (1.57, archery, False), "loose": (1.11, archery, True), "stab": (.94, stab)},
+    "warrior": {"sweep": (1.54, sweep), "cleave": (1.85, cleave), "guard": (1.68, guard)},
+    "ranger": {"draw": (DRAW, archery, False), "loose": (LOOSE, archery, True), "stab": (.94, stab)},
     "mage": {"staff": (1.47, wizard, False), "cast": (2.43, wizard, True)},
     "priest": {"hover": (3.62, hover), "turn": (1.24, turn), "invoke": (1.48, holy, False),
                "blessing": (2.53, holy, True)},

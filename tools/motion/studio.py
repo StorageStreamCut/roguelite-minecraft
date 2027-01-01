@@ -98,10 +98,17 @@ def studio(hero):
         objects[name] = obj
         coll.objects.link(obj)
     frame = 1
+    focus = None
     for clip, note in CATALOG[hero].items():
         data = json.loads((RES / f"neoforge/animations/entity/classes/{hero}/{clip}.json").read_bytes())
-        scene.timeline_markers.new(clip + ("  +" if note["additive"] else ""), frame=frame)
-        end = frame + round(data["length"] * FPS)
+        scene.timeline_markers.new(clip + ("  +" if note["additive"] else ""), frame=round(frame))
+        end = frame + data["length"] * FPS
+        if clip == "sweep":
+            focus = frame, end, frame + .56 * (end - frame)
+        if clip == "draw":
+            start_draw = frame
+        if clip == "loose":
+            focus = start_draw, end, frame
         channels = {(c["bone"], c["target"].split(":")[-1]): c["keyframes"] for c in data["animations"]}
         for name, obj in objects.items():
             for kind in ("rotation", "position", "scale"):
@@ -113,9 +120,17 @@ def studio(hero):
                     value = [(.001 if name == "arrow" else 1) if kind == "scale" else 0] * 3
                     for t in (frame, end):
                         insert(obj, nodes[name], kind, value, t)
-        frame = end + 12
-    scene.frame_end = end
-    scene.frame_set(1)
+        # A shot is one continuous performance. No separator at the nock.
+        frame = end if clip == "draw" else round(end) + 12
+    scene.frame_end = math.ceil(end)
+    if focus:
+        start, stop, key = focus
+        scene.use_preview_range = True
+        scene.frame_preview_start = round(start)
+        scene.frame_preview_end = math.floor(stop)
+        scene.frame_set(math.floor(key), subframe=key - math.floor(key))
+    else:
+        scene.frame_set(1)
     for screen in bpy.data.screens:
         for area in screen.areas:
             if area.type == "VIEW_3D":
@@ -123,9 +138,10 @@ def studio(hero):
                 space.shading.color_type = "TEXTURE"
                 space.overlay.show_overlays = False
                 view = space.region_3d
-                view.view_location = (0, 0, 24 if hero == "warrior" else 18)
-                view.view_distance = 88 if hero == "warrior" else 61
-                view.view_rotation = Euler((math.radians(84), 0, math.radians(166))).to_quaternion()
+                view.view_location = (0, 8 if focus else 0, 19 if hero == "warrior" else 18)
+                view.view_distance = 95 if hero == "warrior" else 61
+                orbit = {"warrior": 204, "ranger": 119}.get(hero, 166)
+                view.view_rotation = Euler((math.radians(84), 0, math.radians(orbit))).to_quaternion()
                 view.view_perspective = "ORTHO"
     bpy.ops.wm.save_as_mainfile(filepath=str(ART / f"{hero}.blend"), compress=True)
     print("C05", hero, len(objects), "pivots", len(scene.timeline_markers), "takes", end, "frames")

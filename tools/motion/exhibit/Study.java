@@ -7,7 +7,7 @@ import java.util.List;
 
 /** A shot list for the isolated gallery. All time codes are in seconds of film. */
 record Study(String hero, String title, int tint, int direction, double walkStride, double runStride,
-             double height, double idleAngle, double duration, List<Beat> beats) {
+             double height, double idleAngle, double duration, List<Beat> beats) implements Film {
     static final double TRACK = 2.35, RUN = 4.48, JUMP = 6.60, FRONT = 8.06, HURT = 8.34;
     static final int FOV = 31;
 
@@ -55,7 +55,7 @@ record Study(String hero, String title, int tint, int direction, double walkStri
         return new Layer(name, Math.max(0, Math.round(1000 * time)), (float) Math.clamp(weight, 0, 1));
     }
 
-    Frame pose(ClassFigure figure, double t) {
+    @Override public Frame pose(ClassFigure figure, double t) {
         List<Layer> layers = new ArrayList<>();
         String label = "Ожидание", action = "idle";
         double phase = 0, x = .5, y = 0, z = .5, facing = 0, main = 0;

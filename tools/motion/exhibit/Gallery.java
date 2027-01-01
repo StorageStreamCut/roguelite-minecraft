@@ -59,12 +59,19 @@ final class Gallery {
                 Block floor = (3 * x + z) % 7 == 0 ? Blocks.CRACKED_STONE_BRICKS : Blocks.STONE_BRICKS;
                 if (Math.abs(z) == 2) floor = x % 6 == 0 ? Blocks.CHISELED_TUFF : Blocks.POLISHED_DEEPSLATE;
                 if (Math.abs(z) > 2) floor = Blocks.TUFF_BRICKS;
+                if (Review.ENABLED) {
+                    // Keep the entire blade arc over quiet, matte slate.
+                    int ring = Math.max(Math.abs(x), Math.abs(z));
+                    floor = ring < 5 ? Blocks.CYAN_TERRACOTTA
+                            : ring == 5 ? Blocks.POLISHED_DEEPSLATE : Blocks.DEEPSLATE_BRICKS;
+                }
                 set(level, new BlockPos(x, Y - 1, z), floor);
             }
         }
         arcade(level, new BlockPos(0, Y, -9), Direction.SOUTH, 21);
-        arcade(level, new BlockPos(-21, Y, 3), Direction.EAST, 12);
-        arcade(level, new BlockPos(21, Y, 3), Direction.WEST, 12);
+        int side = Review.ENABLED ? 14 : 21;
+        arcade(level, new BlockPos(-side, Y, 3), Direction.EAST, 12);
+        arcade(level, new BlockPos(side, Y, 3), Direction.WEST, 12);
         arcade(level, new BlockPos(0, Y, 15), Direction.NORTH, 21);
         player.getAbilities().flying = true;
         player.onUpdateAbilities();

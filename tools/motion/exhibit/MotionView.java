@@ -1,5 +1,7 @@
 package dev.lastcitadel.exhibit;
 
+import com.mojang.blaze3d.platform.Lighting;
+import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
@@ -30,11 +32,13 @@ import net.neoforged.neoforge.client.event.RenderFrameEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
+import org.joml.Vector3f;
 
 /** Development-only film shoot. No hooks are shipped in the mod. */
 @EventBusSubscriber(modid = "lastcitadel", value = Dist.CLIENT)
 public final class MotionView {
     private static final boolean ENABLED = "motion".equals(System.getProperty("lastcitadel.probe"));
+    private static final Film[] FILMS = Review.ENABLED ? Review.FILMS : Study.FILMS;
     private static final int LIGHT = 15728880;
     private static final RenderType SHADOW = RenderType.entityShadow(ResourceLocation.withDefaultNamespace("textures/misc/shadow.png"));
     private static volatile boolean ready;
@@ -125,7 +129,7 @@ public final class MotionView {
         drawn = false;
         if (mc.level == null || mc.screen != null || mc.getOverlay() != null) return;
         try {
-            Study study = Study.FILMS[index];
+            Film study = FILMS[index];
             if (figure == null) figure = ClassFigure.load(mc.getResourceManager(), study.hero());
             shot = study.pose(figure, (double) frame / Movie.FPS);
             camera.setPos(shot.cameraX(), Gallery.Y + shot.cameraY() - camera.getEyeHeight(), shot.cameraZ());
@@ -143,14 +147,41 @@ public final class MotionView {
         }
     }
 
-    private static void shadow(PoseStack stack, VertexConsumer out, double y) {
+    private static void shadow(PoseStack stack, VertexConsumer out, double y, int opacity) {
         for (int j = 0; j < 4; j++) {
             float u = j >= 2 ? 1 : 0;
             float v = j == 1 || j == 2 ? 1 : 0;
             float r = 1 - (float) y * .21f;
             out.addVertex(stack.last().pose(), (u - .5f) * 1.49f * r, .003f, (v - .5f) * 1.1f * r)
-                    .setColor(255, 255, 255, (int) (164 - 76 * y)).setUv(u, v)
+                    .setColor(255, 255, 255, (int) (opacity - 76 * y)).setUv(u, v)
                     .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LIGHT).setNormal(stack.last(), 0, 1, 0);
+        }
+    }
+
+    private static void contactShadows(PoseStack stack, VertexConsumer out) {
+        var root = new PoseStack();
+        figure.toBone(root, "root");
+        var hips = root.last().pose().getTranslation(new Vector3f());
+        stack.pushPose();
+        stack.translate(hips.x, 0, hips.z);
+        shadow(stack, out, 0, 62);
+        stack.popPose();
+        // Project each sole onto the gallery floor. A lifted heel casts less shadow.
+        boolean heavy = FILMS[index].hero().equals("warrior");
+        for (String foot : List.of("foot_r", "foot_l")) {
+            var local = new PoseStack();
+            figure.toBone(local, foot);
+            for (int j = 0; j < 4; j++) {
+                float u = j >= 2 ? 1 : 0;
+                float v = j == 1 || j == 2 ? 1 : 0;
+                var p = new Vector3f((u - .5f) * (heavy ? 8 : 6), heavy ? -2.05f : -2.54f,
+                        -1 - (v - .5f) * (heavy ? 11 : 9)).div(16);
+                local.last().pose().transformPosition(p);
+                int alpha = Math.clamp(Math.round(147 - p.y * 790), 24, 147);
+                out.addVertex(stack.last().pose(), p.x, .004f, p.z)
+                        .setColor(255, 255, 255, alpha).setUv(u, v)
+                        .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LIGHT).setNormal(stack.last(), 0, 1, 0);
+            }
         }
     }
 
@@ -161,37 +192,53 @@ public final class MotionView {
         var buffers = Minecraft.getInstance().renderBuffers().bufferSource();
         stack.pushPose();
         stack.translate(shot.x() - cam.x, Gallery.Y - cam.y, shot.z() - cam.z);
-        shadow(stack, buffers.getBuffer(SHADOW), shot.y());
+        if (Review.ENABLED) contactShadows(stack, buffers.getBuffer(SHADOW));
+        else shadow(stack, buffers.getBuffer(SHADOW), shot.y(), 164);
         buffers.endBatch(SHADOW);
         stack.translate(0, .009 + shot.y(), 0);
         stack.mulPose(Axis.YP.rotationDegrees(shot.facing()));
         var type = figure.renderType(figure.texture());
-        figure.renderToBuffer(stack, buffers.getBuffer(type), LIGHT, OverlayTexture.pack(0f, shot.hit()));
-        buffers.endBatch(type);
-        Accents.draw(figure, stack, buffers, shot);
+        if (Review.ENABLED) {
+            float orbit = (float) Math.toRadians(180 - shot.cameraYaw());
+            RenderSystem.setShaderLights(new Vector3f(-.56f, .86f, .76f).normalize().rotateY(orbit),
+                    new Vector3f(.86f, .36f, .48f).normalize().rotateY(orbit));
+        }
+        try {
+            figure.renderToBuffer(stack, buffers.getBuffer(type), LIGHT, OverlayTexture.pack(0f, shot.hit()));
+            buffers.endBatch(type);
+        } finally {
+            if (Review.ENABLED) Lighting.setupLevel();
+        }
+        if (!Review.ENABLED) Accents.draw(figure, stack, buffers, shot);
         stack.popPose();
         drawn = true;
+    }
+
+    @SubscribeEvent public static void lens(ViewportEvent.ComputeFov event) {
+        if (Review.ENABLED && shot != null && !finished && event.usedConfiguredFov()) {
+            event.setFOV(Review.FOV);
+        }
     }
 
     @SubscribeEvent public static void haze(ViewportEvent.RenderFog event) {
         if (shot == null || finished) return;
         float near = (float) Math.hypot(shot.cameraX() - shot.x(), shot.cameraZ() - shot.z()) + 1.1f;
         event.setNearPlaneDistance(near);
-        event.setFarPlaneDistance(near + 13.6f);
+        event.setFarPlaneDistance(near + (Review.ENABLED ? 15.5f : 13.6f));
         event.setCanceled(true);
     }
 
     @SubscribeEvent public static void color(ViewportEvent.ComputeFogColor event) {
         if (shot == null || finished) return;
-        event.setRed(.24f);
-        event.setGreen(.285f);
-        event.setBlue(.37f);
+        event.setRed(Review.ENABLED ? .17f : .24f);
+        event.setGreen(Review.ENABLED ? .22f : .285f);
+        event.setBlue(Review.ENABLED ? .30f : .37f);
     }
 
     @SubscribeEvent public static void caption(RenderGuiEvent.Post event) {
         if (!recording || !drawn || finished) return;
         var mc = Minecraft.getInstance();
-        var study = Study.FILMS[index];
+        var study = FILMS[index];
         var g = event.getGuiGraphics();
         int w = Math.max(mc.font.width(shot.label()), mc.font.width(study.title())) + 17;
         g.fill(12, 12, 12 + w, 44, 0xAD10111A);
@@ -206,9 +253,9 @@ public final class MotionView {
         var mc = Minecraft.getInstance();
         try {
             if (mc.screen != null || mc.getOverlay() != null) return;
-            Study study = Study.FILMS[index];
+            Film study = FILMS[index];
             if (movie == null) {
-                movie = new Movie(root, study.hero());
+                movie = new Movie(root, study.filename());
                 System.out.println("C05 recording " + study.hero());
             }
             try (var image = Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
@@ -221,7 +268,7 @@ public final class MotionView {
                 frame = 0;
                 figure = null;
                 shot = null;
-                if (++index == Study.FILMS.length) stop(null);
+                if (++index == FILMS.length) stop(null);
             }
         } catch (Exception ex) {
             stop(ex);

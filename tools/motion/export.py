@@ -11,6 +11,9 @@ from rig import FIGURES, IDS, MOTIONS, ROOT, ZERO, make_rig
 LOOP = {"idle", "walk", "run", "hover"}
 OVERLAY = {"hurt", "turn", "hover"}
 SAMPLES = 60
+# Preserve the grip and string contacts through linear interpolation at 1/4 speed.
+# In particular, the end of the power stroke (35 ms) must be an actual sample.
+DETAIL = {("warrior", "sweep"): 200, ("ranger", "draw"): 200, ("ranger", "loose"): 400}
 
 
 def takes(hero):
@@ -60,7 +63,8 @@ def rounded(x):
 
 def bake(hero, rig, name, take, anchor=None):
     duration, func, *params = take
-    count = round(duration * SAMPLES)
+    rate = DETAIL.get((hero, name), SAMPLES)
+    count = round(duration * rate)
     if name in ("walk", "run"):
         count = (count + 3) // 4 * 4
     frames = [func(hero, rig, i / count, *params) for i in range(count + 1)]
@@ -81,7 +85,7 @@ def bake(hero, rig, name, take, anchor=None):
             keyframes = [
                 dict(timestamp=round(i * duration / count, 6), target=rounded(values[i]),
                      interpolation="minecraft:linear")
-                for i in thin(values, tol)
+                for i in thin(values, tol / 5 if rate > SAMPLES else tol)
             ]
             channels.append(dict(bone=bone, target="minecraft:" + kind, keyframes=keyframes))
             if kind == "rotation":

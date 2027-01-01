@@ -44,6 +44,17 @@ def make_rig(hero):
     def omit(name, indices):
         bones[name]["boxes"] = [b for i, b in enumerate(bones[name]["boxes"]) if i not in indices]
 
+    def wrist(side, indices):
+        # Give the glove the existing grip pivot. Its bind pose is identical, so
+        # clips that do not animate the wrist still move it with the forearm.
+        lower = "lower_" + side
+        grip = bones["grip_" + side]
+        for i in indices:
+            box = bones[lower]["boxes"][i]
+            box["center"] = vector(np.subtract(box["center"], grip["offset"]))
+            grip["boxes"].append(box)
+        omit(lower, indices)
+
     # Roll each boot separately. All pivots below are in the parent's unrotated space.
     for side in "rl":
         shin = "shin_" + side
@@ -73,6 +84,11 @@ def make_rig(hero):
             bones["foot_" + side]["boxes"].append(heel)
 
     if hero == "warrior":
+        wrist("r", range(2, 7))
+        bone("bracer_r", "lower_r", ZERO, [0])
+        omit("lower_r", [0])
+        bone("pauldron_r", "upper_r", ZERO, range(1, 19))
+        omit("upper_r", range(1, 19))
         bone("mantle", "back", (0, 1, 0.5), range(5, 11))
         omit("back", range(5, 11))
         bone("tabard", "torso", (0, 1, -3.95), range(58, 61))
@@ -81,6 +97,13 @@ def make_rig(hero):
         omit("torso", {*range(30, 36), *range(48, 54), *range(58, 61)})
 
     if hero == "ranger":
+        wrist("r", range(5, 13))
+        wrist("l", range(5, 13))
+        bone("bracer_r", "lower_r", ZERO, range(11))
+        omit("lower_r", range(11))
+        bone("fingers_l", "grip_l", (1.24, 0, -1.42), range(1, 4))
+        bone("thumb_l", "grip_l", (-1.29, .8, -1.31), [4])
+        omit("grip_l", range(1, 5))
         bone("mantle", "torso", (0, 10.1, 3.2), range(33, 66))
         omit("torso", range(33, 66))
         bow = bones["short_bow"]["boxes"]
