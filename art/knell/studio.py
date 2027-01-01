@@ -74,7 +74,13 @@ def prepare(args):
     scripts=[]
     exports=[]
     if args.mode=='paint':
-        scripts=record(sheets)
+        # Extend an existing Creative export without replaying the earlier building work.
+        for r in ROUTE:
+            if r['key'] in args.restore:
+                if r['key'] in sheets:
+                    raise ValueError(f"Choose either paint or restore for {r['key']}")
+                scripts.append('place template lastcitadel:kingdom/knell_'+r['key']+' '+xyz(minimum(r)))
+        scripts+=record(sheets)
         exports=['knell_'+r['key']+' '+xyz(minimum(r)) for r in rooms]
     elif args.mode=='join':
         # Read only exported NBT through the Minecraft resource loader.
@@ -106,5 +112,6 @@ if __name__=='__main__':
     cli.add_argument('views')
     cli.add_argument('--mode',choices=('paint','photos','join','turn'),default='paint')
     cli.add_argument('--sheets',nargs='+',choices=ALL)
+    cli.add_argument('--restore',nargs='+',choices=ALL,default=[],help='Place earlier exports unchanged before painting new sheets')
     cli.add_argument('--still',action='store_true')
     prepare(cli.parse_args())

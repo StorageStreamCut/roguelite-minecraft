@@ -30,9 +30,10 @@ public final class KnellDesk {
     private static List<String> commands;
     private static List<String> tiles;
     private static Path root;
-    private static int cursor, stage, tile, view, ticks, frames;
+    private static int cursor, stage, tile, view, ticks, frames, waiting, captured;
     private static boolean opened, finished;
     private static volatile boolean busy, ready;
+    private static volatile String skipped;
     private static volatile Exception failure;
 
     private record Shot(String id, int time, double x, double y, double z, float yaw, float pitch, int fov) {
@@ -116,16 +117,25 @@ public final class KnellDesk {
             tile++;
             return;
         }
+        if (stage == 22) {
+            // Keep the edits even if the user later closes the client during a long photo session.
+            player.teleportTo(level,-54.5,84,47.5,180,-6);
+            server.saveEverything(true,true,true);
+            stage++;
+            return;
+        }
         if (view == SHOTS.size()) {
             level.setDayTime(11950);
             player.teleportTo(level,-54.5,84,47.5,180,-6);
             for (int z=-4; z<=3; z++) for (int x=-6; x<=5; x++) level.setChunkForced(x,z,false);
             server.saveEverything(true,true,true);
-            System.out.println("KNELL saved. Views="+view+" tiles="+tile);
+            System.out.println("KNELL saved. Views="+captured+" tiles="+tile);
         } else {
             var shot = SHOTS.get(view);
             level.setDayTime(shot.time);
-            player.teleportTo(level,shot.x,shot.y,shot.z,shot.yaw,shot.pitch);
+            var at = player.getBoundingBox().move(shot.x-player.getX(),shot.y-player.getY(),shot.z-player.getZ());
+            if (!level.noCollision(player, at)) skipped = "blocked camera at "+shot.x+" "+shot.y+" "+shot.z;
+            else player.teleportTo(level,shot.x,shot.y,shot.z,shot.yaw,shot.pitch);
         }
         ready = true;
     }
@@ -163,6 +173,14 @@ public final class KnellDesk {
             }
             if (game.screen!=null || game.getOverlay()!=null) return;
             var shot=SHOTS.get(view);
+            if (skipped!=null || ++waiting>600) {
+                System.out.println("KNELL skipped "+shot.id+" "+(skipped!=null ? skipped : "sync timeout"));
+                ready=false;
+                skipped=null;
+                frames=waiting=0;
+                view++;
+                return;
+            }
             // The integrated server syncs its clock periodically. A busy client can render
             // the new pose while it still has the previous shot's sky and light map.
             if (Math.floorMod(game.level.getDayTime(), 24000L) != shot.time
@@ -196,9 +214,10 @@ public final class KnellDesk {
             try (var image=Screenshot.takeScreenshot(game.getMainRenderTarget())) {
                 image.writeToFile(root.resolve(shot.id+".png"));
             }
+            captured++;
             System.out.println("KNELL frame "+shot.id+" "+game.player.position()+" time="+game.level.getDayTime());
             ready=false;
-            frames=0;
+            frames=waiting=0;
             view++;
         } catch (Exception ex) {
             ex.printStackTrace();
