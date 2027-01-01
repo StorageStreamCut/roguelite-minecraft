@@ -19,6 +19,7 @@ public final class GameplayBootstrap {
         Revenant.register(modBus);
         Landmark.TYPES.register(modBus);
         SpellMark.TYPES.register(modBus);
+        dev.lastcitadel.gameplay.tavern.Patron.TYPES.register(modBus);
         return Optional.of(KingdomGameplay::new);
     }
 }
