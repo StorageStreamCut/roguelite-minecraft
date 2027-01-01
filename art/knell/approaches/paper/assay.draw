@@ -1,0 +1,129 @@
+# Silver. The scales no longer balance. A collapsed assay desk splits the fighting floor.
+@mintyard 0 0 0
+# Two counting houses have been stripped of their windows and joined with a skywalk.
+@mercer 12 0 19
+@halfhouse -12 0 19
+@coal 19 0 14 W
+@mercer -19 0 9 E
+@halfhouse -19 0 -4 E
+@copse -19 0 -15
+@watch 21 0 -20 S
+@steeple 21 20 -20
+@croft -19 0 -22 E
+@jetty -19 0 -22 E
+@ridge -19 0 -22 E
+@coal 19 0 -6 W
+@bank 17 0 18 E
+@bank -18 0 21
+@ash -10 0 16;10 0 16
+!handcart -10 0 21 W
+!arch -17 0 20
+!lectern -18 0 23
+!votive -18 0 22
+!blades -9 0 24
+!barricade -17 0 14 E
+!chips -13 0 15;12 0 18
+@dormer 12 10 19
+# A collapsed arcade above the eastern row.
+@lantern 22 3 -9 W;22 3 -2 W;22 3 5 W
+k:stone 22..26 0..3 -12..9;23..24 4..10 -11..9
+k:pale 21 0..11 -12;21 0..12 -5;21 0..10 2;21 0..8 9
+k:coping 20..25 10 -11..7
+air 21..26 6..14 5..10;22..26 9..14 2..4;20..22 8..12 -2..2
+dark_oak_log[axis=x] 17..24 10 -7;16..24 9 -3;19..25 7 4
+dark_oak_log[axis=z] 18 10 -10..-4;18 9 -4..1
+k:ruin_sticks[e] 21 10 -2;19 10 -3
+k:ruin_roots[w] 17 6..9 -6;17 7..8 -3
+k:ruin_woad 17 8..9 -9..-7;17 7 -8..-7
+k:ruin_blue[w] 17 6 -8;17 4..6 -7
+!cloister 17 0 9 W
+!arch 17 0 -2 W
+!breach 17 0 -7 W
+!banner_stag 20 4 2 W
+@booth 21 0 5 W
+@debris 13 0 -4
+@debris 15 0 2 E
+k:ruin_slick -3..3 -1 -4..3
+k:ruin_woad -2..-1 -1 -5..5;2 -1 -5..4
+# A fractured septum forces a choice of lanes. The flanks are not cul-de-sacs.
+k:soot -2..2 0 -1..1;-1..1 0 -2..2
+k:stone -2..-1 1 -1..1;0..1 1 -2..0;2 1 -1
+k:coping -2..0 2 -1;0..1 2 -2;-2 2 0
+k:ruin_woad -1 1 1;0 0..1 1;1 0..1 1
+tuff_brick_stairs[e] -3 0 -1..1
+tuff_brick_stairs[w] 3 0 -1..1
+tuff_brick_stairs[n] -1..1 0 3
+!pillar -2 3 -1
+!stump 1 3 -2
+!votive -2 2 1
+!lectern 1 2 0
+!chips 2 0 2;3 0 -2;-1 0 -3
+!drum 3 0 2 E
+!cage -1 2 0
+k:ruin_rubble[e] 1 1 2;2 1 0;0 1 2
+k:ruin_sticks[n] 2 1 1;3 0 -3
+k:ruin_spall[w] 1 0 -4;-3 0 2;0 0 -3
+# Old silver tracks turn towards two flights. There is no straight climb through the centre.
+k:pale -7..-4 -1 -9..-8;4..7 -1 -9..-8;-4 -1 -8..3;4 -1 -8..4
+k:ruin_woad -6 -1 -9..6;6 -1 -7..5;-6..-4 -1 7;4..6 -1 6
+k:ruin_lead -5 -1 -9..-7;5 -1 -9..-6
+k:soot -15..15 0 -26..-11;-14..14 1 -26..-12;-13..13 2 -26..-13
+k:stone -12..12 2 -24..-13
+k:pale -12..12 2 -13;-10..10 2 -14
+k:ruin_slick -8..-6 2 -17..-15;6..9 2 -19..-14
+k:soot -2..2 0..2 -12..-10
+k:coping -2..2 2 -12..-10
+k:pale -2 0..2 -9;2 0..2 -9
+k:ruin_woad 0 0..2 -10
+!arms_stag 0 1 -9 S
+!mourner 1 3 -11 S
+!votive -2 3 -10;2 3 -10
+tuff_brick_stairs[n] -7..-3 0 -10;-7..-3 1 -11;-7..-3 2 -12;3..7 0 -10;3..7 1 -11;3..7 2 -12
+k:soot -8 0..2 -11..-10;8 0..2 -11..-10
+k:coping -8 2 -12..-10;8 2 -12..-10
+!chalice -8 3 -10;8 3 -10
+tuff_brick_stairs[w] 16 0 -21..-17;15 1 -21..-17;14 2 -21..-17
+tuff_brick_stairs[e] -16 0 -18..-14;-15 1 -18..-14;-14 2 -18..-14
+@strongroom 0 3 -17
+@die 0 3 -17
+@ledger 0 3 -17
+@tipped 0 0 0
+# Three broken fingers of the old guild roof.
+k:stone -13..-12 13..18 -23..-20;-13..-11 13..16 -17..-14
+k:coping -13..-11 18 -23..-20;-13..-11 16 -17..-14
+tuff_brick_wall -13 19..22 -22;-12 17..20 -15
+k:ruin_rust -13 21 -22;-12 19 -15
+iron_bars -13 23..24 -22;-12 21 -15
+@pinnacle 12 0 -17 S
+air 11..13 28..39 -18..-16
+k:ruin_rubble[s] 11 28 -16
+# A lower cluster of worktables and broken trade standards on the western lane.
+!arch -15 0 -7 E
+!breach -15 0 -2 E
+!lectern -14 0 1 E
+!banner_stag -19 3 5 E
+!barricade -11 0 4 E
+!blades -11 0 7
+!votive -13 0 -3
+!helm 14 0 -1
+!handcart 11 0 5 E
+!barricade 8 0 3 S
+!stakes 12 0 5
+!scrap 10 0 6
+!stump 13 0 7
+!chips 8 0 5;12 0 7;12 0 3;-8 0 -1
+@bench -16 0 5 E
+i:cupboard -17 0 4;-17 0 5
+i:cask -13 0 2;-13 1 2;-14 0 3;14 0 8;15 0 8
+t:drawers -17 0 6
+k:ruin_thorns[n] -14 0 6;13 0 1;15 0 -9
+k:ruin_rubble[w] 12 0 5;15 0 0;13 0 -10
+# Repair the surviving upper halves where a shop window and a sail crossed the old frame.
+k:stone 25 8..9 -18
+ladder[w] 24 8..9 -18
+k:ruin_thorns[n] 20 0 -5
+air -10 1 16;-17 1 5;20 5 2
+!handcart -10 0 16
+!banner_stag 20 6 2 W
+k:stone -10 9..10 -13
+!banner_crown -10 9 -12 S

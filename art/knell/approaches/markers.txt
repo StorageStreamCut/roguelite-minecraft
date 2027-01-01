@@ -8,7 +8,7 @@ mint      ENEMY      -           2    0   -7   SOUTH
 mint      OBJECTIVE  centre      0    0    0   NORTH
 mint      SOUL       -          10    0   10   WEST
 mint      CHEST      -           0    2  -17   SOUTH
-mint      PORTAL     -           7    2  -15   SOUTH
+mint      PORTAL     -           7    2  -16   SOUTH
 
 assay     SPAWN      -           0    0   20   NORTH
 assay     ENEMY      -           4    0    9   SOUTH
@@ -20,7 +20,7 @@ assay     ENEMY      -           5    0   -6   SOUTH
 assay     OBJECTIVE  centre      0    0    5   NORTH
 assay     SOUL       -          -9    0   10   EAST
 assay     CHEST      -           0    3  -17   SOUTH
-assay     PORTAL     -          -7    3  -15   SOUTH
+assay     PORTAL     -          -7    3  -16   SOUTH
 
 regalia   SPAWN      -           0    0   20   NORTH
 regalia   ENEMY      -          -5    0   10   SOUTH

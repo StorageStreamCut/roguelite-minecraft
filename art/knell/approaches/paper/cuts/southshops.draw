@@ -1,0 +1,38 @@
+# The weighing office, the guardroom and two houses caught in the collapse.
+@halfhouse -19 0 13 E
+@coal 19 0 14 W
+@croft -11 0 19;12 0 19
+@jetty -11 0 19;12 0 19
+@ridge -11 0 19;12 0 19
+air -16..-12 11..21 18..23;-15..-14 8..12 17..21;8..11 9..15 19..24;9..12 12..17 18..21
+k:oak -12 8..12 21;-14 7..11 24;10 9..12 22
+dark_oak_log[axis=x] -16..-12 10 24;9..14 10 22
+dark_oak_log[axis=z] -12 11 18..24;10 11 21..25
+k:ruin_rafter[e] -12 12 20;-12 12 21;10 12 22
+k:ruin_rose -11..-10 6..8 17
+k:ruin_red[n] -11 5 17;-10 4..5 17
+k:ruin_shutter 11..13 6..7 18
+@bench 12 0 21
+@sconce -8 4 17;16 4 17
+k:soot -25..-17 0..1 22..26;19..25 0 22..26
+k:pale -23..-19 2 24..25
+k:stone 21..25 1..3 24..26
+k:coping 20..25 4 24..26
+!oath -21 3 24
+!banner_crown -8 6 17
+!banner_stag 15 6 17
+!pikes -8 0 18
+!mantlet 9 0 18
+!barricade -14 0 14
+!blades -7 0 20 E
+!chips -15 0 19;-15 0 15;18 0 21
+!drum 17 0 22 E
+!stump 23 1 22
+!handcart 14 0 15 W
+!chalice -7 0 23
+k:ruin_rubble[n] -16 0 22;-17 0 22;18 0 22;20 1 23
+k:ruin_sticks[s] -11 0 16;13 0 15
+k:ruin_roots[s] -10 8 20;-10 7 20;13 8 20
+i:cask -9 0 21;-10 0 21;-9 1 21;9 0 23
+t:sea_rope 15 0 21
+k:ruin_web[e] -8 2 21

@@ -1,0 +1,19 @@
+# Ten-ton die sunk into the back wall. Rings lie on different planes. Faces south.
+# Flanges and eight teeth support the central spindle. A keyway is visible at eye level.
+k:ruin_rust -2..2 0..12 -5;-4..4 1..11 -5;-5..5 2..10 -5;-6..6 4..8 -5
+k:soot -2..2 1..11 -5;-4..4 2..10 -5;-5..5 4..8 -5
+k:ruin_slick -1..1 2..10 -5;-3..3 3..9 -5;-4..4 5..7 -5
+k:ruin_drain -2..2 0 -4;-2..2 12 -4;-6 4..8 -4;6 4..8 -4
+k:ruin_rust -4..-3 1 -4;3..4 1 -4;-5 2..3 -4;5 2..3 -4;-5 9..10 -4;5 9..10 -4;-4..-3 11 -4;3..4 11 -4
+polished_blackstone_brick_stairs[e] -5 10 -3;-4 11 -3
+polished_blackstone_brick_stairs[w] 5 10 -3;4 11 -3
+k:ruin_coal -1..1 1..11 -4;-5..5 5..7 -4
+k:ruin_rust -4..4 6 -4;0 2..10 -4;-3 3 -4;3 3 -4;-3 9 -4;3 9 -4
+k:ruin_drain -2 4 -4;2 4 -4;-2 8 -4;2 8 -4
+k:ruin_slick -2..2 5..7 -3;-1..1 4..8 -3
+k:soot -1..1 5..7 -3;0 2..4 -3
+k:ruin_embers 0 4 -3;0 7 -3
+k:ruin_blight -3 9 -3;3 3 -3;-5 6 -3;5 6 -3
+k:ruin_rust -3 6 -3;3 6 -3;0 9 -3
+k:ruin_drain 0 6 -2
+!arms_crown 0 6 -1 S

@@ -1,0 +1,70 @@
+# The old mint. Front faces south (+z). The die and the worn floor beneath it share an axis.
+# Origin = centre of the station. No furniture, chain or light occupies its 3x3 pad.
+k:soot -13..13 0..10 -9..-8;-13..-12 0..9 -7..4;12..13 0..9 -7..4
+k:stone -11..11 0..4 -7;-10..10 5..10 -7;-9..9 11..15 -9..-7
+k:stone -11..-10 5..13 -8;10..11 5..13 -8
+k:coping -13..13 4 -7;-12..12 10 -7;-10..10 15 -8..-6
+k:pale -12..-11 0..11 -6;11..12 0..12 -6;-9..-8 0..15 -6;8..9 0..15 -6
+k:moss -9..-8 0..1 -6;9..11 0 -6;-11 3..4 -6
+k:soot -6..6 0..12 -6;-5..5 13 -6;-3..3 14 -6
+k:stone -7 0..10 -6;7 0..10 -6;-6 10..12 -6;6 10..12 -6
+# Long paired jambs on the inside of the vault, both with empty racks in their shadows.
+k:soot -12..-10 0..1 -5..4;10..12 0..1 -5..4
+k:stone -12..-10 0..9 2..4;10..12 0..9 2..4
+k:coping -12..-10 1 -5..4;10..12 1 -5..4;-13..-10 5 1..4;10..13 5 1..4
+@lantern -12 2 -1 E;12 2 -1 W
+k:ruin_roots[s] -9 8..10 -5;10 9..11 -5
+k:verdigris -12 6..9 4;12 6..9 4
+tuff_brick_wall -11 2..9 5;11 2..9 5;-13 0..8 5;13 0..8 5
+k:coping -13..-9 10 1..5;9..13 10 1..5
+k:pale -11 8..12 -5;11 8..12 -5
+k:stone -13..-9 11..12 2..4;9..13 11..12 2..4
+k:soot -11..-10 12 4;10..11 12 4
+!banner_crown -10 6 5 S;10 6 5 S
+!arsenal -8 0 -5 S
+!pikes 9 0 -5 S
+!oath -11 2 0 E;11 2 0 W
+!votive -10 2 1;10 2 1
+!helm 8 0 -5
+!scrap -7 0 -4
+# Two narrow side aisles flank the broad circular lock.
+k:stone -6 0..9 -4;6 0..9 -4
+k:soot -6 0..1 -4;6 0..1 -4
+k:coping -7..-5 1 -4;5..7 1 -4;-7..-5 9 -4;5..7 9 -4
+tuff_brick_wall -6 2..8 -3;6 2..8 -3
+!arms_crown -6 9 -3 S;6 9 -3 S
+# The nine-deep relieving arch spans a full hall. A hole in the roof lets the sun cross the floor.
+k:pale -6 0..10 3;6 0..10 3
+k:soot -7..-6 0..1 3..4;6..7 0..1 3..4
+k:coping -7..-6 1 3..4;6..7 1 3..4;-7..-5 8 3..4;5..7 8 3..4
+tuff_brick_wall -6 2..7 4;6 2..7 4
+k:stone -7..-5 9..11 2..3;5..7 9..11 2..3;-4 10..12 2..3;4 10..12 2..3;-3 11..13 2..3;3 11..13 2..3;-2..2 12..14 2..3
+k:pale -5 9 4;5 9 4;-4 10 4;4 10 4;-3 11 4;3 11 4;-2..-1 12 4;1..2 12 4
+polished_tuff_stairs[w,half=top] -5 8 2..3;-4 9 2..3;-3 10 2..3;-2 11 2..3
+polished_tuff_stairs[e,half=top] 5 8 2..3;4 9 2..3;3 10 2..3;2 11 2..3
+polished_tuff_stairs[n,half=top] -1..1 11 2..3
+k:coping -6..-5 11 3;5..6 11 3;-4..-3 13 3;3..4 13 3;-2..2 14 3
+k:verdigris 0 11..14 4
+!arms_crown 0 12 5 S
+k:ruin_rust_chain[s] -5 5..7 4;5 5..7 4
+k:ruin_brand[s] -5 4 4;5 4 4
+# A partly open timber ceiling, hanging lights illuminate the landing without a beacon.
+dark_oak_log[axis=z] -6 10 -6..3;6 10 -6..3;-11 10 -5..4;11 10 -5..4;-3 13 -6..3;3 13 -6..3
+dark_oak_log[axis=x] -11..-6 10 -2;6..11 10 -2;-10..10 13 -4
+k:shingles -12..-7 11 -7..-3;-10..-7 11 -2..2;7..12 11 -7..2
+k:shingles -5..-4 12 -7..-2;4..5 12 -7..0;-3..3 14 -7..-4
+deepslate_tile_stairs[e] -6 12 -7..-2
+deepslate_tile_stairs[w] 6 12 -7..1
+chain -4 5..11 -2;4 5..11 -2
+lantern[hanging=true] -4 4 -2;4 4 -2
+chain -8 5..9 -2;8 5..9 -2
+lantern[hanging=true] -8 4 -2;8 4 -2
+k:ruin_web[e] -6 9 -1;5 10 0
+# Scored rails lead to the place where a chest will appear. These are flush, solid blocks.
+k:ruin_slick -4..4 -1 -4..4
+k:coping -3..3 -1 -3..3
+k:ruin_rust -2..2 -1 -2..2;-2 -1 3..5;2 -1 3..5
+k:pale -1..1 -1 -1..1;-3 -1 -3;3 -1 -3;-3 -1 3;3 -1 3
+k:rosette 0 -1 0
+!votive -3 0 -2;3 0 -2
+!chips -5 0 1;10 0 -3

@@ -1,0 +1,14 @@
+// Apply AFTER ../noon/preview.gradle. Distinct build tree, no catalogue replacement.
+gradle.beforeProject { project ->
+    if (project.parent != null) return
+    if (project.layout.buildDirectory.get().asFile != project.file('build/knell-noon')) {
+        throw new GradleException('Apply -I art/knell/noon/preview.gradle first')
+    }
+    project.layout.buildDirectory.set(project.file('build/knell-approaches'))
+    project.afterEvaluate {
+        project.sourceSets.main.resources.srcDir(project.file('art/knell/approaches/resources'))
+        project.tasks.named('jar').configure {
+            archiveClassifier.set('br02-approaches')
+        }
+    }
+}

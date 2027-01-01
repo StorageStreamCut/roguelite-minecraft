@@ -1,0 +1,83 @@
+# Bronze. Straight cartway, single copper key, suspended iron-bound pay chest.
+@mintyard 0 0 0
+@southshops 0 0 0
+@halfhouse -19 0 -10 E
+@croft -19 0 -21 E
+@jetty -19 0 -21 E
+@ridge -19 0 -21 E
+@mercer 19 0 3 W
+@coal 19 0 -9 W
+@copse 20 0 -19
+# Two low courses and a single nine-block flight between bronze curbs.
+k:soot -14..14 0 -26..-11;-13..13 1 -26..-12
+k:stone -12..12 1 -25..-12
+k:pale -13..13 1 -12;-10..10 1 -13
+k:ruin_slick -8..-5 1 -15..-14;6..9 1 -18..-14
+k:soot -13..-6 0 -10;6..13 0 -10
+k:coping -12..-6 1 -11;6..12 1 -11
+tuff_brick_stairs[n] -4..4 0 -10;-4..4 1 -11
+k:verdigris -5 0 -10;5 0 -10;-5 1 -11;5 1 -11
+tuff_brick_stairs[e] -15 0 -18..-14;-14 1 -18..-14
+tuff_brick_stairs[w] 15 0 -18..-14;14 1 -18..-14
+@strongroom 0 2 -17
+@die 0 2 -17
+@mintroof 0 2 -17
+# Copper pressure bars and a single upright tooth on the head of the arch.
+waxed_exposed_cut_copper_stairs[w] -3 13 -20;-4 12 -20
+waxed_exposed_cut_copper_stairs[e] 3 13 -20;4 12 -20
+waxed_cut_copper -1..1 14 -20;0 13 -20;-5 8 -20;5 8 -20;0 16..19 -13
+waxed_cut_copper_stairs[e] -1 16 -13
+waxed_cut_copper_stairs[w] 1 16 -13
+lightning_rod 0 20 -13
+k:ruin_rose -8..-7 12..17 -13;7..8 14..17 -13
+k:ruin_red[s] -8 10..11 -13;-7 11 -13;7 12..13 -13;8 13 -13
+dark_oak_fence 0 28..32 -14
+iron_bars -4..0 32 -14
+k:ruin_rose -4..-1 31 -14;-3..-1 30 -14
+k:ruin_red[s] -4 30 -14;-3 29 -14;-1 29 -14
+!stump -10 2 -11
+!oath 10 2 -11 S
+!chalice -5 2 -12 S;5 2 -12 S
+!votive -4 2 -12;4 2 -12
+k:ruin_rubble[s] 11 2 -11;-11 2 -11
+# Dock trestle and the overturned guards' supplies. Pass on either side of the wagon.
+@lading -18 0 1
+!wagon -10 0 1 S
+!barricade -9 0 5
+!chips -8 0 4;-10 0 3;-14 0 0
+!scrap -6 0 5
+!helm -9 0 2
+dark_oak_log[axis=x] -22..-18 6 1
+!fetters -20 4 1
+!handcart 8 0 -2 W
+!mantlet 7 0 -3 S
+!blades 8 0 -3
+!chips 7 0 -4;9 0 -1
+!scrap 6 0 -3
+!stump 13 0 -6
+!drum 12 0 -5
+@berth 16 0 -5 W
+@booth 16 0 8 W
+@bench 21 0 5 E
+@debris 13 0 3
+!breach -15 0 -5 E
+!pillar -16 0 9
+!stump -13 0 6
+!drum -10 0 -8
+!chips -10 0 -7;16 0 2;-13 0 5
+@bank -17 0 -13 E
+@ash -16 0 4 W;14 0 -13
+!arch 21 0 -12 W
+!cross 25 0 -23 S
+!tomb 24 0 -24
+!epitaph 23 0 -22
+!votive 23 0 -23
+!mourner 20 0 -25 S
+@debris -16 0 -20 E
+!handcart -17 0 -23 E
+!blades 18 0 -7
+i:cask -14 0 1;-14 0 2;-14 1 2;14 0 2;14 0 3;15 0 2
+t:sea_rope 13 0 2;13 0 -3;-12 0 2
+k:ruin_thorns[n] 14 0 -9;-12 0 -6;-14 0 4
+k:ruin_spall[s] -11 0 -8;8 0 -4;-6 0 4
+k:ruin_sticks[e] -10 0 -1;15 0 -5;-14 0 -2

@@ -1,0 +1,44 @@
+# The old mint levy gate. Laminated stone arch between two damaged houses.
+# Inside span is at least seven wide and four high, even below the broken wooden grille.
+k:stone -8..-5 0..7 -1..1;5..8 0..8 -1..1
+k:soot -9..-5 0..1 -2..2;5..9 0..1 -2..2
+k:coping -9..-5 1 -2..2;5..9 1 -2..2
+k:stone -5..-4 5..8 -1..1;4..5 5..8 -1..1;-3..-2 7..9 -1..1;2..3 7..9 -1..1;-1..1 8..10 -1..1
+k:pale -5 2..6 -2;-5 2..6 2;5 2..6 -2;5 2..6 2
+k:coping -7..-5 5 -2..2;5..7 5 -2..2
+k:pale -4 6 -2;-4 6 2;4 6 -2;4 6 2;-3 7 -2;-3 7 2;3 7 -2;3 7 2
+k:pale -2..-1 8 -2;-2..-1 8 2;1..2 8 -2;1..2 8 2;0 8..9 -2;0 8..9 2
+tuff_brick_stairs[w,half=top] -4 4 -1..1;-3 6 -1..1;-2 7 -1..1;-1 7 -1..1
+tuff_brick_stairs[e,half=top] 4 4 -1..1;3 6 -1..1;2 7 -1..1;1 7 -1..1
+tuff_brick_wall -7 2..7 -2;-7 2..6 2;7 2..7 -2;7 2..8 2
+k:oak -9..-2 9 0;1..10 9 0
+dark_oak_log[axis=x] -10..9 8 -1;-8..10 8 1
+iron_bars -3 5..7 0;-2 6..7 0;2..3 5..7 0;0 7 0;1 6..7 0
+k:ruin_rust_chain[n] 3 4 0;-3 4 0
+!arms_crown 0 8 -3
+!arms_crown 0 8 3 S
+# The eastern upper gallery outlived its western half.
+k:oak 4 9..14 1;8 9..15 1;5 9..14 -1;9 9..13 -1
+dark_oak_log[axis=x] 4..11 13 1;4..10 13 -1
+k:herringbone 5..7 9 1;6..8 9 -1
+k:plaster 5 10..12 1;7 10..12 1;6 10..12 -1;8 10..12 -1
+k:shutter 6 11..12 1
+k:shingles 4..11 14 -1..1;6..10 15 0
+deepslate_tile_stairs[n] 4..11 14 2
+deepslate_tile_stairs[s] 5..11 14 -2
+dark_oak_fence 4 15..16 1;8 16..18 0;-7 9..12 1;-5 9..10 -1
+k:ruin_rafter[n] -6 9 1;-5 9 1
+k:ruin_spar[s] -10..-8 9 0
+k:ruin_roots[s] -5 7 2;-5 6 2
+k:ruin_red[s] 6 8 2;6 7 2;6 6 2
+chain -4 3..4 2;4 3..4 2
+dark_oak_log[axis=x] -5..-4 5 2;4..5 5 2
+lantern[hanging=true] -4 2 2;4 2 2
+!arms_stag -5 3 -3;5 3 -3
+!stakes 6 0 -3
+!scrap 5 0 -4
+!stump -6 0 -3
+k:ruin_rubble[e] -5 0 -3;-7 0 -4;7 0 -3
+k:ruin_thorns[w] 8 0 -3
+k:ruin_sticks[e] -6 0 3
+k:ruin_web[e] -5 3 3

@@ -1,0 +1,10 @@
+# Silver coin pan suspended on four chains. The curb is only a half block, with light beneath.
+k:soot -1..1 0 -1..1
+polished_andesite_slab[type=top] -2 0 -1..1;2 0 -1..1;-1..1 0 -2;-1..1 0 2
+iron_bars -2 1 -1..1;2 1 -1..1;-1..1 1 -2;-1..1 1 2
+k:ruin_rust -1 1 -1;1 1 -1;-1 1 1;1 1 1
+chain -1 2..4 -1;1 2..4 -1;-1 2..4 1;1 2..4 1
+iron_bars -1..1 5 -1;-1..1 5 1;0 5 0
+k:ruin_drain 0 5 0
+lantern[hanging=true] 0 -1 0
+!votive 0 1 0
