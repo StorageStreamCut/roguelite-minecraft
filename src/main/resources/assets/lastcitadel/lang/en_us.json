@@ -204,5 +204,19 @@
   "block.lastcitadel.tide_ranger": "Founder • Ranger",
   "block.lastcitadel.tide_priest": "Founder • Priest",
   "block.lastcitadel.tide_quintain": "Quintain",
-  "block.lastcitadel.tide_buckler": "Bowyer’s mark"
+  "block.lastcitadel.tide_buckler": "Bowyer’s mark",
+  "block.lastcitadel.tide_dress": "Tide-blue gown",
+  "block.lastcitadel.tide_orrery": "Keeper’s armillary",
+  "block.lastcitadel.tide_call_0": "Guild writ 1",
+  "block.lastcitadel.tide_cloth_0": "Brocade 1",
+  "block.lastcitadel.tide_call_1": "Guild writ 2",
+  "block.lastcitadel.tide_cloth_1": "Brocade 2",
+  "block.lastcitadel.tide_call_2": "Guild writ 3",
+  "block.lastcitadel.tide_cloth_2": "Brocade 3",
+  "block.lastcitadel.tide_call_3": "Guild writ 4",
+  "block.lastcitadel.tide_cloth_3": "Brocade 4",
+  "block.lastcitadel.tide_call_4": "Guild writ 5",
+  "block.lastcitadel.tide_cloth_4": "Brocade 5",
+  "block.lastcitadel.tide_call_5": "Guild writ 6",
+  "block.lastcitadel.tide_cloth_5": "Brocade 6"
 }

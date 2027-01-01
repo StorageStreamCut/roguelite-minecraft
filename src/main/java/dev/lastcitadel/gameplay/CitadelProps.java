@@ -90,6 +90,13 @@ final class CitadelProps {
                 Shapes.or(box(0,0,4,16,7,12),box(4,7,4,12,15,12)));
         add("tide_buckler", Mount.FLOOR, 0, Shapes.or(box(1,0,2,15,3,15),box(5,3,5,11,16,11)),
                 box(1,0,3,15,13,12));
+        add("tide_dress", Mount.FLOOR, 0, box(2,0,2,14,16,14),
+                Shapes.or(box(.5,0,4,15.5,9,12),box(5,9,5,11,14,11)));
+        add("tide_orrery", Mount.FLOOR, 10, Shapes.or(box(0,0,0,16,3,16),box(2,3,2,14,16,14)),
+                box(0,0,0,16,14,16));
+        for (int i = 0; i < 6; i++) {
+            add("tide_call_" + i, Mount.WALL, 0, box(.6,0,13.4,15.25,15.9,16));
+        }
         BLOCKS.register(bus);
         ITEMS.register(bus);
     }

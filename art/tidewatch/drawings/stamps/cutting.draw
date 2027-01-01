@@ -1,0 +1,7 @@
+%trestle_table -1 0 0;0 0 0;1 0 0
+%on_table/candle_dish -1 1 0
+%gothic_chair 0 0 1
+%bar_stool 1 0 -1
+loom[n] 2 0 0
+i:kiln -2..2 -1 0
+t:seam -1..1 -1 1

@@ -1,0 +1,34 @@
+# Carved oak case. Each of the six mounted leaves has a separate bronze pin and seal.
+i:ashlar -2..2 0 0
+i:beam -2 1..5 0;2 1..5 0
+i:brace -1..1 1..2 0
+i:beam[axis=x] -1..1 3 0
+i:strap -2 1 0;2 1 0;-2 3 0;2 3 0
+i:carving 0 3 0
+t:call_0[n] 1 2 -1
+t:call_1[n] 0 2 -1
+t:call_2[n] -1 2 -1
+t:call_3[n] 1 1 -1
+t:call_4[n] 0 1 -1
+t:call_5[n] -1 1 -1
+dark_oak_slab[type=top] -1..1 0 -1
+i:kiln -2 0 -1;2 0 -1
+dark_oak_fence -2 1 -1;2 1 -1
+lantern -2 2 -1;2 2 -1
+i:boards -1..1 4 0;0 5 0
+i:patina_stairs[e] -3 4 -1..1;-2 5 -1..1;-1 6 -1..1
+i:patina_stairs[w] 3 4 -1..1;2 5 -1..1;1 6 -1..1
+i:slate -1..1 5 -1..1;0 6 -1..1
+i:patina -3 3 0;3 3 0
+i:beam[axis=x] -2..2 4 -1
+i:carving -2 4 -1;2 4 -1
+t:guilloche -1..1 4 -1
+i:star 0 5 -1
+i:patina_slab 0 7 -1..1
+lightning_rod 0 7 0
+&arms_dawn 0 4 -2
+&arms_dusk 0 3 1 S
+&banner_dawn -2 1 1 S;2 1 1 S
+i:kiln -2..2 -1 -2..1
+t:seam -2..2 -1 -2
+t:lamp -2 -1 -2;2 -1 -2

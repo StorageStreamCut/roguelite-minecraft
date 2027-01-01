@@ -9,3 +9,6 @@ TRAINING training -37 83 -30
 ARMORY armory -40 83 -54
 NPC smith -40 83 -57
 BARRACKS barracks -41 87 -79
+CHALLENGES challenges 22 83 -28
+TAILOR tailor 41 83 -45
+NPC tailor 43 83 -45

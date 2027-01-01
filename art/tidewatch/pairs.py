@@ -15,5 +15,5 @@ def pair(key):
 
 
 if __name__ == '__main__':
-    for name in ['warrior','mage','ranger','priest','quintain','buckler']:
+    for name in ['warrior','mage','ranger','priest','quintain','buckler','dress','orrery']:
         pair(name)

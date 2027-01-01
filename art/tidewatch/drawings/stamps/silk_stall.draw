@@ -1,0 +1,26 @@
+# Counter and two-aisle awning for the spring night market.
+i:boards -3..3 -1 -1..2
+i:beam -3 0..4 -1;3 0..4 -1;-3 0..5 2;3 0..5 2
+i:strap -3 0 -1;3 0 -1;-3 0 2;3 0 2
+i:beam[axis=x] -3..3 4 -1;-3..3 5 2
+i:strap -3 4 -1;3 4 -1;-3 5 2;3 5 2
+t:cloth_1 -3..3 5 -2..-1;-3..3 6 0..2
+t:cloth_2 -2 5 -2..-1;0 5 -2..-1;2 5 -2..-1;-2 6 0..2;0 6 0..2;2 6 0..2
+t:cloth_2 -2 4 -2;0 4 -2;2 4 -2
+i:beam[axis=x] -3..3 3 2
+i:wainscot -2..2 0..2 2
+i:cupboard -2..2 0 1
+t:cloth_0 -2 1..2 1
+t:cloth_3 -1 1 1
+t:cloth_1 -1 2 1
+t:cloth_5 0 1..2 1
+t:cloth_2 1 1 1
+t:cloth_4 1 2 1;2 1..2 1
+%bar_counter -2 0 -1;-1 0 -1;0 0 -1;1 0 -1;2 0 -1
+%candle_dish -2 1 -1
+potted_cornflower 2 1 -1
+%ale_tankards 1 1 -1
+chain -2 4 0;2 4 0
+lantern[hanging=true] -2 3 0;2 3 0
+%wall_lantern -3 2 -2;3 2 -2
+t:lamp -3 -1 -2;3 -1 -2

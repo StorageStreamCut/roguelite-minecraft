@@ -1,0 +1,6 @@
+i:beam[axis=x] -1..1 0 -1
+i:carving 0 0 -1
+potted_cornflower -1 1 -1
+potted_azalea_bush 0 1 -1
+potted_lily_of_the_valley 1 1 -1
+dark_oak_trapdoor[s,open=true] -1..1 0 -2

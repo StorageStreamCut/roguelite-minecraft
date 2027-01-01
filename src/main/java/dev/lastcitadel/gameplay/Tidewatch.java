@@ -25,6 +25,9 @@ final class Tidewatch {
             cube(id, Properties.ofFullCopy(Blocks.STONE_BRICKS));
         }
         cube("lamp", Properties.ofFullCopy(Blocks.SEA_LANTERN).lightLevel(state -> 14));
+        for (int i = 0; i < 6; i++) {
+            cube("cloth_" + i, Properties.ofFullCopy(Blocks.BLUE_WOOL));
+        }
         for (String id : new String[]{"eclipse", "kingdom"}) {
             ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("tide_" + id, Medallion::new,
                     Properties.ofFullCopy(Blocks.SEA_LANTERN).lightLevel(state -> 12).noLootTable()));

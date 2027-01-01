@@ -2,8 +2,12 @@ import {stonework,finish} from './paint.mjs'
 import {glass} from './windows.mjs'
 import {wardens} from './wardens.mjs'
 import {carvings} from './carvings.mjs'
+import {arts} from './atelier.mjs'
+import {brocade} from './commissions.mjs'
 stonework()
 glass()
 wardens()
 carvings()
+arts()
+brocade()
 finish()

@@ -1,0 +1,15 @@
+# Timber frame on a single upper or lower storey.
+i:limewash -2..2 0..4 0
+i:wainscot -1..1 0 0
+i:beam[axis=x] -2..2 5 0
+i:beam -2 0..5 0;2 0..5 0
+i:strap -2 1 0;2 1 0;-2 5 0;2 5 0
+i:carving 0 5 0
+i:lens -1..1 1..3 0
+i:leaded 0 1..3 0
+i:brace -1..1 4 0
+i:carving 0 4 0
+dark_oak_stairs[s,half=top] -1..1 0 -1
+i:patina_stairs[s] -1..1 4 -1
+dark_oak_stairs[w,half=top] -1 4 1
+dark_oak_stairs[e,half=top] 1 4 1

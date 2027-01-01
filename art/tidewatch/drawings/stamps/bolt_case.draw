@@ -1,0 +1,15 @@
+# Open rolls with upright samples on a stepped cabinet.
+i:cupboard -2..2 0 0
+i:carving 0 0 0
+t:cloth_0 -2 1..2 0
+t:cloth_1 -1 1 0
+t:cloth_2 -1 2 0
+t:cloth_4 0 1..2 0
+t:cloth_3 1 1..2 0
+t:cloth_5 2 1 0
+t:cloth_2 2 2 0
+i:beam[axis=x] -2..2 3 0
+i:strap -2 3 0;2 3 0
+i:carving 0 3 0
+dark_oak_trapdoor[n,half=top] -2..2 2 -1
+&moon_cresset 0 3 -1

@@ -1,0 +1,17 @@
+# Move both signs from openwork to load-bearing timber.
+%armory_sign -33 87 -55 E;-48 87 -43 S
+i:beam[axis=z] -34 88 -55..-56
+i:strap -34 87 -55;-48 87 -44
+# Back of the raised terrace. The berth lamps hang from a transverse binding beam.
+i:beam[axis=x] -51..-31 93 -92
+i:strap -50 93 -92;-44 93 -92;-38 93 -92;-32 93 -92
+# Replace the awkward top of the eastern side ramp at the bridge.
+t:walk -27 86 -93..-91
+t:lamp -27 86 -92
+t:seam -25 87 -94;-25 87 -90
+# Two lecterns for the ceremonial way under the western gallery.
+i:beam -23 83..85 -32;-23 83..85 -26
+i:strap -23 85 -32;-23 85 -26
+i:patina_slab -23 86 -32;-23 86 -26
+&arms_dawn -22 84 -32 E;-22 84 -26 E
+%wall_lantern -23 84 -31 S;-23 84 -27

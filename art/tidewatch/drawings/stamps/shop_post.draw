@@ -1,0 +1,10 @@
+i:ashlar 0 0 0
+i:beam 0 1..11 0
+i:strap 0 1 0;0 4 0;0 6 0;0 10 0
+i:carving 0 5 0
+dark_oak_stairs[s,half=top] 0 4 -1;0 10 -1
+i:beam[axis=z] 0 5 -1;0 11 -1
+i:strap 0 5 -1;0 11 -1
+i:patina_stairs[s] 0 6 -1
+%wall_lantern 0 3 -1
+&banner_dusk 0 8 -1

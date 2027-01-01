@@ -1,0 +1,116 @@
+# House of the Tide. A shop and fitting room beneath a bright workshop.
+i:boards 34..50 82 -55..-39;34..50 88 -55..-39
+i:limewash 34 83..94 -55..-39;50 83..94 -55..-39;35..49 83..94 -55;35..49 83..94 -39
+@weaver_frame 36 83 -39 S;40 83 -39 S;44 83 -39 S;48 83 -39 S
+@weaver_frame 36 89 -39 S;40 89 -39 S;44 89 -39 S;48 89 -39 S
+@weaver_frame 36 83 -55;40 83 -55;44 83 -55;48 83 -55
+@weaver_frame 36 89 -55;40 89 -55;44 89 -55;48 89 -55
+@weaver_frame 50 83 -41 E;50 83 -45 E;50 83 -49 E;50 83 -53 E
+@weaver_frame 50 89 -41 E;50 89 -45 E;50 89 -49 E;50 89 -53 E
+@weaver_frame 34 83 -41 W;34 83 -45 W;34 83 -49 W;34 83 -53 W
+@weaver_frame 34 89 -41 W;34 89 -45 W;34 89 -49 W;34 89 -53 W
+@shop_post 34 83 -38 S;38 83 -38 S;42 83 -38 S;46 83 -38 S;50 83 -38 S
+@shop_post 38 83 -56;42 83 -56;46 83 -56;50 83 -56
+@shop_post 51 83 -43 E;51 83 -51 E;33 83 -39 W;33 83 -49 W
+@flower_ledge 36 83 -39 S;40 89 -39 S;44 83 -39 S;48 89 -39 S;34 83 -41 W;34 89 -45 W
+@flower_ledge 40 83 -55;48 83 -55;50 89 -41 E
+# West arch and canopy, and a back door opening beside the dye tubs.
+air 34 83..86 -46..-44;33 83..87 -47..-43
+i:beam 34 83..87 -47;34 83..87 -43
+i:beam[axis=z] 34 87 -46..-44
+i:carving 34 87 -45
+&vesper_arch 33 83 -43 W
+@blue_front 34 83 -45 W
+air 50..51 83..85 -48..-47
+i:beam 50 83..86 -49;50 83..86 -46
+i:carving 50 85 -48..-47
+&vesper_double 50 83 -48 E
+%wall_lantern 51 85 -49 E;51 85 -46 E
+# The main ridge runs east-west. Secondary gables shelter the window seats.
+i:slate 33..51 95 -55;33..51 95 -39
+i:patina_stairs[s] 33..51 95 -56
+i:patina_stairs[n] 33..51 95 -38
+i:slate_stairs[s] 33..51 96 -55;33..51 97 -54;33..51 98 -53;33..51 99 -52;33..51 100 -51;33..51 101 -50;33..51 102 -49;33..51 103 -48
+i:slate_stairs[n] 33..51 96 -39;33..51 97 -40;33..51 98 -41;33..51 99 -42;33..51 100 -43;33..51 101 -44;33..51 102 -45;33..51 103 -46
+i:beam[axis=x] 33..51 103 -47
+i:patina 33..51 104 -47
+i:patina_slab 33..51 105 -47
+i:boards 34 95..96 -55..-39;50 95..96 -55..-39
+i:boards 34 97..103 -47;50 97..103 -47
+@iron_gable 34 89 -47 W;50 89 -47 E
+i:patina_stairs[n] 33 96 -39;51 96 -39
+i:patina_stairs[s] 33 96 -55;51 96 -55
+@lucarne 39 96 -39 S;46 96 -39 S;43 96 -55
+@sewing_turret 35 83 -53
+# Display floor with an aisle to the fitting bench and stair.
+i:kiln 31..40 82 -47..-43
+t:cloth_4 35..40 82 -46..-44
+t:cloth_2 36..40 82 -45
+t:seam 34..40 82 -43;34..40 82 -47;40 82 -46..-44
+i:star 38 82 -45;33 82 -45
+t:lamp 32 82 -44;32 82 -46;40 82 -43;40 82 -47
+i:beam 38 83..94 -49;46 83..94 -49;38 83..94 -42;46 83..94 -42
+i:strap 38 84 -49;46 84 -49;38 84 -42;46 84 -42
+i:beam[axis=x] 35..49 87 -49;35..49 87 -42;35..49 94 -49;35..49 94 -42
+i:carving 38 87 -49;46 87 -49;38 87 -42;46 87 -42
+i:beam[axis=z] 38 94 -54..-40;46 94 -54..-40;42 94 -54..-40
+i:strap 38 94 -49;46 94 -49;38 94 -42;46 94 -42
+&sun_cresset 38 85 -48 S;38 85 -43;46 85 -48 S;46 85 -43
+i:kiln 36 83 -48;36 83 -42
+%tide_dress 36 84 -48 S;36 84 -42
+&banner_dusk 35 85 -48 E;35 85 -42 E
+@bolt_case 41 83 -54 S;42 83 -40
+i:cupboard 49 83 -45..-41
+i:carving 49 83 -43
+t:cloth_0 49 84 -45;49 84..85 -41
+t:cloth_3 49 84 -44
+t:cloth_4 49 85 -45;49 84..85 -42
+t:cloth_1 49 84..85 -43
+%bar_counter 42 83 -47 W;42 83 -46 W;42 83 -45 W;42 83 -44 W;42 83 -43 W
+%candle_dish 42 84 -47 W
+potted_lily_of_the_valley 42 84 -43
+%bar_stool 41 83 -44 E;41 83 -46 E
+i:beam[axis=z] 42 88 -49..-42
+%crown_chandelier 38 86 -45;44 86 -45
+%cross_chandelier 42 86 -49;42 86 -42
+@cutting 41 83 -51 S
+i:hearthrug 44..46 82 -44..-42
+%gothic_chair 45 83 -43 W
+%round_table 45 83 -42
+%on_table/candle_dish 45 84 -42
+# Oak stair from z=-48 to the upper landing at z=-54.
+air 47..48 87..89 -53..-49
+i:beam 47..48 83..87 -53;47..48 83..86 -52;47..48 83..85 -51;47..48 83..84 -50;47..48 83 -49
+dark_oak_stairs[n] 47..48 83 -48;47..48 84 -49;47..48 85 -50;47..48 86 -51;47..48 87 -52;47..48 88 -53
+i:strap 47 84 -51;47 84 -53
+dark_oak_fence 46 89 -52..-50;47..48 89 -48
+lantern 46 90 -52
+# Lofts. Lined cutting benches, mannequins, bolts, work lights and a cloth draped over the rail.
+@cutting 39 89 -45;44 89 -45
+@bolt_case 42 89 -54 S;42 89 -40
+loom[e] 35 89 -42;35 89 -44;35 89 -46
+%bar_stool 36 89 -42 W;36 89 -44 W;36 89 -46 W
+%tide_dress 49 89 -43 W;49 89 -45 W
+i:cask 49 89..90 -40;48 89 -40
+t:cloth_0 47 89 -40
+t:cloth_3 46 89 -40
+i:kiln 38..45 88 -51..-50
+t:seam 38..45 88 -50
+i:strap 38 90 -49;46 90 -49;38 90 -42;46 90 -42
+chain 38 93 -45;46 93 -45;42 93 -51
+%cross_chandelier 38 92 -45;46 92 -45;42 92 -51
+i:beam 38 95..102 -47;46 95..102 -47
+i:strap 38 96 -47;46 96 -47;38 101 -47;46 101 -47
+# Dye steps and drying lines outside the rear door.
+water_cauldron[level=3] 52 83 -44;52 83 -42;52 83 -40
+i:beam 53 83..87 -45;53 83..87 -39
+i:strap 53 84 -45;53 84 -39
+chain[axis=z] 53 87 -44..-40
+t:cloth_5 53 85..86 -44
+t:cloth_0 53 86 -43
+t:cloth_1 53 85..86 -41
+t:cloth_2 53 86 -40
+@fern 52 83 -53
+i:cask 52 83 -51;52 83..84 -50
+i:kiln 52 82 -49..-46
+t:lamp 52 82 -48

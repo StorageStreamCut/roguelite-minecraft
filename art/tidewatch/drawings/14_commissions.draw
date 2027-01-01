@@ -1,0 +1,16 @@
+# A flat approach from the dial ends at the leaves, with an alley to either side.
+@writs 25 83 -28 W
+@silk_stall 47 83 -27 W
+@teahouse 44 83 -20
+t:lamp 43 82 -28;43 82 -25;41 82 -20
+i:kiln 40..43 82 -29..-27
+i:star 41 82 -28
+i:cask 50 83 -31;50 83..84 -30;50 83 -29
+i:brace 50 83 -25
+potted_blue_orchid 50 84 -25
+@fern 42 83 -24;40 83 -17;24 83 -21
+i:beam 21 83..85 -32;21 83..85 -26
+i:strap 21 85 -32;21 85 -26
+i:patina_slab 21 86 -32;21 86 -26
+&arms_dusk 20 84 -32 W;20 84 -26 W
+%wall_lantern 21 84 -31 S;21 84 -27

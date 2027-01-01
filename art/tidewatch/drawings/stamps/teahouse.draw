@@ -1,0 +1,21 @@
+# Short open canopy, split gable towards the square.
+i:boards -2..2 -1 -2..2
+i:beam -2 0..4 -2;2 0..4 -2;-2 0..4 2;2 0..4 2
+i:strap -2 1 -2;2 1 -2;-2 1 2;2 1 2
+i:beam[axis=x] -2..2 4 -2;-2..2 4 2
+i:beam[axis=z] -2 4 -1..1;2 4 -1..1
+i:carving 0 4 -2;0 4 2
+t:cloth_3 -2..2 5 -2..2
+t:cloth_0 -1..1 6 -1..1;-2 4..5 -2;2 4..5 -2;-2 4..5 2;2 4..5 2
+i:patina_slab -3..3 5 -3;-3..3 5 3;-3 5 -2..2;3 5 -2..2
+i:star 0 7 0
+lightning_rod 0 8 0
+%trestle_table -1 0 0;0 0 0;1 0 0
+%on_table/supper_setting 0 1 0
+%on_table/wine_service 1 1 0
+%on_table/candle_dish -1 1 0
+%gothic_chair -1 0 1;1 0 1
+%bar_stool -1 0 -1;1 0 -1
+chain 0 4 0
+%cross_chandelier 0 3 0
+&sun_cresset -2 2 -3;2 2 -3
