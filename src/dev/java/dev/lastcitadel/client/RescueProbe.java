@@ -106,12 +106,12 @@ final class RescueProbe {
         return tick >= releaseAt && input.click("Завершить покупки");
     }
 
-    boolean carrier(View v, Member me, int tick) {
+    boolean carrier(View v, Member me, int tick, int balance) {
         if (restored) return true;
         if (mc.screen != null) return false;
         var soul = v.party().players().get(1);
         if (soul.life() == Life.ALIVE) {
-            if (!witness || v.run().wallet() != 5 || soul.combat().hp() != soul.combat().maxHp() / 2
+            if (!witness || v.run().wallet() != balance || soul.combat().hp() != soul.combat().maxHp() / 2
                     || me.id().equals(soul.id()) && !halfHealth(me)) return false;
             LastCitadel.LOG.info("LC_TEST carrier revived player={} hp={} weapon={} wallet={}", soul.name(),
                     soul.combat().hp(), soul.combat().weaponId(), v.run().wallet());

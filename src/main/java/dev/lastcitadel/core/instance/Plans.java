@@ -139,6 +139,18 @@ public final class Plans {
         validate(world);
         return new Plan(origin, List.of(place(world.lobby(), origin, 0)));
     }
+
+    /** A guarded scene is self-contained. Older reward rooms follow B's short clearance layout. */
+    public static Plan approach(WorldContentManifest world, Point origin, NodeType kind, long seed, Rules rules) {
+        if (!kind.chest() && kind != NodeType.MERCHANT) throw new IllegalArgumentException("Unexpected approach " + kind);
+        var scene = dungeon(world, origin, kind, seed, rules, false);
+        var action = kind.chest() ? MarkerType.CHEST : MarkerType.MERCHANT;
+        if (scene.markers().stream().filter(m -> m.type() == action).count() != 1)
+            throw new IllegalArgumentException("Expected one station for " + kind);
+        if (scene.markers().stream().anyMatch(m -> m.type() == MarkerType.ENEMY)) return scene;
+        return dungeon(world, origin, NodeType.BATTLE, seed, rules, true);
+    }
+
     public static Plan dungeon(WorldContentManifest world, Point origin, NodeType kind, long seed,
                                Rules rules, boolean shortRun) {
         validate(world);

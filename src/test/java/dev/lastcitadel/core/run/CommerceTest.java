@@ -233,6 +233,7 @@ class CommerceTest {
         f.open(a, Panel.ROUTE);
         var node = f.v(a).run().route().stream().filter(n -> n.type() == target).findFirst().orElseThrow();
         f.choose(a, node.id());
+        if (target.chest()) f.clearApproach(a);
     }
 
     @ParameterizedTest

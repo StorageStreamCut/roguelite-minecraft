@@ -280,7 +280,12 @@ public final class UiReview {
                 delay(10);
             } else if (run.phase() == Phase.ACTIVE_NODE) {
                 var obj = run.objective();
-                if (obj.id().equals(id("market"))) {
+                if (obj.id().equals(id("approach_chest")) || obj.id().equals(id("approach_market"))) {
+                    var player = mc.player;
+                    mc.level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(72))
+                            .stream().filter(Mob::isAlive).min(Comparator.comparingDouble(player::distanceToSqr))
+                            .ifPresentOrElse(input::melee, input::explore);
+                } else if (obj.id().equals(id("market"))) {
                     if (input.interact("Торговец")) { input.stop(); delay(10); }
                 } else if (obj.id().getPath().startsWith("evt_")) {
                     if (input.interact("Событие")) { input.stop(); delay(10); }

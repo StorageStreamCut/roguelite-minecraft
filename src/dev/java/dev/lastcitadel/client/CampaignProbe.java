@@ -93,7 +93,10 @@ final class CampaignProbe {
                 require(run.route().isEmpty(), "Map sent outside the route panel");
                 if (input.interact("Выбор маршрута")) pauseUntil = tick + 6;
             } else if (run.phase() == Phase.ACTIVE_NODE) {
-                if (kind.chest()) {
+                if (run.objective().id().equals(id("approach_chest"))
+                        || run.objective().id().equals(id("approach_market"))) {
+                    fight.run();
+                } else if (kind.chest()) {
                     if (input.interact("Сундук")) pauseUntil = tick + 6;
                 } else if (kind == NodeType.MERCHANT || kind == NodeType.EVENT) {
                     if (input.interact(Words.node(kind))) pauseUntil = tick + 6;

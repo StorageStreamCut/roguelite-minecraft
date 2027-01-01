@@ -14,6 +14,7 @@ import net.minecraft.world.entity.Entity;
 /** Minecraft operations behind one server-thread boundary. A reserved arena owns its cleanup. */
 public interface Platform {
     enum Status { PREPARING, READY, FAILED }
+    enum Entry { APPROACH, NODE }
     interface Arena {
         Status status();
         List<PlacedRoom> rooms();
@@ -22,6 +23,8 @@ public interface Platform {
         boolean bind(Entity entity);
         boolean owns(UUID entityId);
         boolean present(UUID entityId);
+        /** Living mobs bound by this arena's handler at the end of init. */
+        Set<UUID> mobs();
         void portals(Set<UUID> members);
         void closePortals();
         void release();
@@ -35,6 +38,6 @@ public interface Platform {
     void exit(UUID id);
     void spectator(UUID id);
     boolean nearLobby(UUID id, MarkerType type);
-    Optional<Arena> reserve(UUID runId, int node, long seed, NodeType kind, WorldContentManifest manifest);
+    Optional<Arena> reserve(UUID runId, int node, long seed, NodeType kind, WorldContentManifest manifest, Entry entry);
     long nextSeed();
 }

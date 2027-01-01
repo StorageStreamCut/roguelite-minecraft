@@ -350,6 +350,7 @@ public final class RunEngine {
             if (r == null || !r.id.equals(run) || r.current != node || r.context == null || !r.context.active()
                     || !r.arena.owns(entity)) continue;
             guard(p, () -> {
+                if (r.approach != null && !r.approach.death(entity)) return;
                 r.souls.killed(entity);
                 if (r.handler != null) r.handler.onDeath(entity, p.seats.containsKey(killer) ? killer : NONE);
             });

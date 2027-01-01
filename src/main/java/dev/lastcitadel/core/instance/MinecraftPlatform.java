@@ -144,12 +144,12 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
     @Override public boolean nearLobby(UUID id, MarkerType type) { return ready() && lobby.near(id, type); }
 
     @Override public Optional<Arena> reserve(UUID run, int node, long seed, NodeType kind,
-                                              WorldContentManifest manifest) {
-        var address = new Address(run, node);
+                                              WorldContentManifest manifest, Entry entry) {
+        var address = new Address(run, node, entry);
         if (run.equals(NONE) || node < 0 || spaces.containsKey(address)) return Optional.empty();
-        return pool.dungeon(manifest, kind, seed, shortRun).map(area -> {
-            LogUtils.getLogger().info("Last Citadel run={} node={} kind={} seed={} slot={} rooms={}",
-                    run, node, kind, seed, area.slot(), area.plan().rooms().size());
+        return pool.dungeon(manifest, kind, seed, shortRun, entry).map(area -> {
+            LogUtils.getLogger().info("Last Citadel run={} node={} kind={} seed={} slot={} rooms={} entry={}",
+                    run, node, kind, seed, area.slot(), area.plan().rooms().size(), entry);
             return new Space(address, area);
         });
     }
@@ -295,6 +295,7 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
         @Override public boolean bind(Entity entity) { return objects.bind(entity); }
         @Override public boolean owns(UUID id) { return objects.owns(id); }
         @Override public boolean present(UUID id) { return objects.present(id); }
+        @Override public Set<UUID> mobs() { return objects.mobs(); }
 
         @Override public void portals(Set<UUID> members) {
             if (!routing) {

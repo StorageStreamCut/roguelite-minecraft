@@ -4,9 +4,12 @@ import dev.lastcitadel.api.Gameplay;
 import dev.lastcitadel.api.ProfileStore.Profile;
 import dev.lastcitadel.api.RunContext;
 import dev.lastcitadel.api.WorldContentManifest;
+import dev.lastcitadel.api.WorldContentManifest.Marker;
 import dev.lastcitadel.api.WorldContentManifest.MarkerType;
 import dev.lastcitadel.api.WorldContentManifest.PlacedRoom;
 import dev.lastcitadel.api.WorldContentManifest.Point;
+import dev.lastcitadel.api.WorldContentManifest.Role;
+import dev.lastcitadel.api.WorldContentManifest.RoomTemplate;
 import dev.lastcitadel.core.Rules;
 import dev.lastcitadel.core.RulesFixture;
 import dev.lastcitadel.core.instance.Plans;
@@ -50,11 +53,27 @@ final class EngineHarness implements Platform {
     final RunEngine engine;
     final boolean shortRun;
     int grants, restores, cleanups, handlerCleanup;
+    int guardCredit, guardCleanup, offerCalls;
+    boolean separateRoom;
     boolean rejectGrant, failRestore, throwingTick, rejectReserve;
     Status nextStatus = Status.READY;
     long seed = 539;
     Gameplay.EncounterHandler event;
     final FixtureGameplay game = new FixtureGameplay() {
+        public Map<ResourceLocation, WorldContentManifest> worlds() {
+            if (!separateRoom) return super.worlds();
+            var w = super.worlds().get(KINGDOM);
+            var rooms = w.rooms().stream().map(t -> {
+                if (t.role() != Role.MERCHANT && t.role() != Role.CHEST) return t;
+                var markers = t.markers().stream().filter(m -> m.type() != MarkerType.ENEMY).toList();
+                return new RoomTemplate(t.structure(), t.role(), t.size(), t.doors(), markers, t.tags());
+            }).toList();
+            return Map.of(KINGDOM, new WorldContentManifest(w.schema(), w.worldId(), w.lobby(), rooms));
+        }
+        public List<OfferDef> offers(RunContext r, UUID player) {
+            offerCalls++;
+            return super.offers(r, player);
+        }
         public boolean start(RunContext r, UUID player) {
             starts.merge(player, 1, Integer::sum);
             return r.active() && r.alive(player) && super.start(r, player);
@@ -92,8 +111,39 @@ final class EngineHarness implements Platform {
         }
         public EncounterHandler encounter(RunContext r) {
             if (event != null && r.type() == NodeType.EVENT) return event;
+            var arena = space(r.runId(), r.nodeId());
+            if (r.type() == NodeType.BATTLE && arena.entry == Entry.APPROACH) return new ObjectiveHandler() {
+                final Set<UUID> guards = new HashSet<>();
+                int kills;
+                public void init(RunContext ctx) {
+                    for (var room : ctx.rooms()) for (var marker : room.markers())
+                        if (marker.type() == MarkerType.ENEMY && !marker.tag().equals("reserve"))
+                            guards.add(UUID.randomUUID());
+                    arena.entities.addAll(guards);
+                }
+                public void onDeath(UUID entity, UUID killer) {
+                    if (!guards.remove(entity)) return;
+                    kills++;
+                    if (guardCredit > 0) assertTrue(r.wallet().credit(entity, guardCredit));
+                }
+                public void tick() { if (guards.isEmpty()) r.complete(); }
+                public ObjectiveSnapshot snapshot() {
+                    return new ObjectiveSnapshot(id("clearance"), "Зачистка", kills, kills + guards.size(), 0, 0, 0);
+                }
+                public void cleanup() { guardCleanup++; }
+            };
             return new EncounterHandler() {
                 public void init(RunContext ctx) {}
+                public void onInteract(UUID player, Marker marker) {
+                    if (r.type().chest() && marker.type() == MarkerType.CHEST) r.complete();
+                }
+                public List<Choice> choices(UUID player) {
+                    return r.type() == NodeType.MERCHANT
+                            ? List.of(new Choice(label("leave_market", "Завершить покупки"), 0, true)) : List.of();
+                }
+                public boolean choose(UUID player, ResourceLocation choice) {
+                    return r.type() == NodeType.MERCHANT && choice.equals(id("leave_market")) && r.complete();
+                }
                 public void tick() { if (throwingTick) throw new IllegalStateException("Test content failure"); }
                 public ObjectiveSnapshot snapshot() { return ObjectiveSnapshot.IDLE; }
                 public void cleanup() { handlerCleanup++; }
@@ -173,7 +223,24 @@ final class EngineHarness implements Platform {
         engine.tick();
         assertEquals(Phase.ACTIVE_NODE, v(leader).run().phase());
     }
-    void progress(UUID leader) { clear(leader); choose(leader, next(leader)); }
+    void clearApproach(UUID leader) {
+        var battle = ctx(leader);
+        var space = space(battle.runId(), battle.nodeId());
+        assertEquals(Entry.APPROACH, space.entry);
+        assertFalse(space.mobs().isEmpty());
+        for (var guard : space.mobs()) kill(battle, guard, leader);
+        engine.tick();
+        assertFalse(battle.active());
+    }
+    void kill(RunContext battle, UUID entity, UUID killer) {
+        space(battle.runId(), battle.nodeId()).dead.add(entity);
+        engine.death(battle.runId(), battle.nodeId(), entity, killer);
+    }
+    void progress(UUID leader) {
+        clear(leader);
+        choose(leader, next(leader));
+        if (arenas.getLast().entry == Entry.APPROACH) clearApproach(leader);
+    }
     Space space(UUID run, int node) {
         return arenas.stream().filter(s -> !s.closed && s.run.equals(run) && s.node == node).findFirst().orElseThrow();
     }
@@ -186,10 +253,12 @@ final class EngineHarness implements Platform {
     public void spectator(UUID id) { spectators.add(id); }
     public boolean nearLobby(UUID id, MarkerType marker) { return inLobby.contains(id) && !tooFar.contains(id); }
     public long nextSeed() { return seed++; }
-    public Optional<Arena> reserve(UUID run, int node, long seed, NodeType kind, WorldContentManifest manifest) {
+    public Optional<Arena> reserve(UUID run, int node, long seed, NodeType kind, WorldContentManifest manifest, Entry entry) {
         if (rejectReserve) return Optional.empty();
         var origin = new Point(1024 * (arenas.size() + 1), 80, 0);
-        Space s = new Space(run, node, Plans.dungeon(manifest, origin, kind, seed, rules, shortRun).rooms());
+        var plan = entry == Entry.APPROACH ? Plans.approach(manifest, origin, kind, seed, rules)
+                : Plans.dungeon(manifest, origin, kind, seed, rules, shortRun);
+        Space s = new Space(run, node, plan.rooms(), entry);
         arenas.add(s);
         return Optional.of(s);
     }
@@ -199,13 +268,20 @@ final class EngineHarness implements Platform {
     final class Space implements Arena {
         final UUID run;
         final int node;
+        final Entry entry;
         final List<PlacedRoom> rooms;
         final Set<UUID> entities = new HashSet<>();
+        final Set<UUID> dead = new HashSet<>();
         final Set<UUID> portals = new HashSet<>();
         final Set<UUID> occupants = new HashSet<>();
         Status status = nextStatus;
         boolean closed;
-        Space(UUID run, int node, List<PlacedRoom> rooms) { this.run = run; this.node = node; this.rooms = rooms; }
+        Space(UUID run, int node, List<PlacedRoom> rooms, Entry entry) {
+            this.run = run;
+            this.node = node;
+            this.rooms = rooms;
+            this.entry = entry;
+        }
         public Status status() { return status; }
         public List<PlacedRoom> rooms() { return rooms; }
         public boolean move(UUID member, Life life) {
@@ -222,7 +298,10 @@ final class EngineHarness implements Platform {
         }
         public boolean bind(Entity entity) { return false; }
         public boolean owns(UUID id) { return entities.contains(id); }
-        public boolean present(UUID id) { return entities.contains(id); }
+        public boolean present(UUID id) { return entities.contains(id) && !dead.contains(id); }
+        public Set<UUID> mobs() {
+            return entities.stream().filter(this::present).collect(java.util.stream.Collectors.toUnmodifiableSet());
+        }
         public void portals(Set<UUID> members) { portals.clear(); portals.addAll(members); }
         public void closePortals() { portals.clear(); }
         public void release() {

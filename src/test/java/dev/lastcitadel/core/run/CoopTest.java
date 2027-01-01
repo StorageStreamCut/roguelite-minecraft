@@ -293,6 +293,7 @@ class CoopTest {
         assertEquals(h.v(a).run().route(), h.v(b).run().route());
         assertEquals(Result.FORBIDDEN, h.act(b, Verb.SELECT_NODE, merchant));
         h.choose(a, merchant);
+        h.clearApproach(a);
         h.open(a, Panel.SHOP);
         h.open(b, Panel.SHOP);
         var offer = id("test_offer");
@@ -336,6 +337,7 @@ class CoopTest {
         assertEquals(Result.INVALID, run.act(run.a, Verb.SELECT_NODE, 7));
         assertEquals(2, run.arenas.size());
         run.choose(run.a, 6);
+        run.clearApproach(run.a);
         assertEquals(NodeType.CHEST_SILVER, run.ctx(run.a).type());
         assertTrue(run.ctx(run.a).complete());
         run.engine.tick();

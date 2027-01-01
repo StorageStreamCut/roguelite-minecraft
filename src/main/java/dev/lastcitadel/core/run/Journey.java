@@ -5,6 +5,7 @@ import dev.lastcitadel.api.Gameplay;
 import dev.lastcitadel.api.Gameplay.EncounterHandler;
 import dev.lastcitadel.api.WorldContentManifest.Marker;
 import dev.lastcitadel.api.WorldContentManifest.MarkerType;
+import dev.lastcitadel.api.WorldContentManifest.Role;
 import dev.lastcitadel.core.Rules;
 import dev.lastcitadel.core.economy.Wallet;
 import dev.lastcitadel.core.profile.Profiles;
@@ -35,6 +36,7 @@ final class Journey {
     Platform.Arena arena;
     private Platform.Arena preparing;
     NodeContext context;
+    CombatApproach approach;
     NodeCommerce commerce;
     EncounterHandler handler;
     long now;
@@ -67,7 +69,9 @@ final class Journey {
         if (preparing != null || terminal()) return Result.BUSY;
         var manifest = game.content().worlds().get(party.world);
         if (manifest == null) return Result.NO_CONTENT;
-        var reserved = host.reserve(id, target, nodeSeed(target), graph.node(target).kind(), manifest);
+        var kind = graph.node(target).kind();
+        var entry = CombatApproach.required(kind) ? Platform.Entry.APPROACH : Platform.Entry.NODE;
+        var reserved = host.reserve(id, target, nodeSeed(target), kind, manifest, entry);
         if (reserved.isEmpty()) return Result.NO_SPACE;
         preparing = reserved.get();
         destination = target;
@@ -79,32 +83,53 @@ final class Journey {
         return Result.OK;
     }
 
-    private void activate() {
+    private void activate(Platform.Arena next) {
         Platform.Arena previous = arena;
-        arena = preparing;
+        arena = next;
         preparing = null;
+        boolean entering = current != destination;
         current = destination;
-        path.add(current);
+        if (entering) path.add(current);
         resolving = false;
         phase = Phase.ACTIVE_NODE;
         deadline = now + rules.objectiveTimeout();
+        approach = entering && CombatApproach.required(type()) ? new CombatApproach() : null;
         context = new NodeContext(this);
-        commerce = new NodeCommerce(this);
+        commerce = approach == null ? new NodeCommerce(this) : null;
         try {
             for (Seat s : party.seats.values()) {
                 s.panel = Panel.NONE;
-                if (type() == NodeType.MERCHANT && s.challenge.equals(Profiles.ASCETIC)) s.challengeFailed = true;
-                if (!s.online) continue;
+                if (entering && type() == NodeType.MERCHANT && s.challenge.equals(Profiles.ASCETIC)) s.challengeFailed = true;
+                if (!s.online || previous == arena) continue;
                 if (!arrive(s)) { end(false, Result.INVALID_ROOM); return; }
             }
         } finally {
-            if (previous != null) previous.release();
+            if (previous != null && previous != arena) previous.release();
         }
-        commerce.open();
+        if (commerce != null) commerce.open();
         souls.enter();
         handler = game.encounter(context);
         if (handler == null) { end(false, Result.NO_CONTENT); return; }
         handler.init(context);
+        if (approach != null && context.active() && !approach.arm(arena, handler.snapshot()))
+            context.fail("Состав охраны не совпадает с обязательными точками ENEMY и целью зачистки");
+        changed();
+    }
+
+    private void unlock() {
+        closeHandler();
+        approach.settle(wallet);
+        approach = null;
+        var role = type().chest() ? Role.CHEST : Role.MERCHANT;
+        if (arena.rooms().stream().anyMatch(room -> room.template().role() == role)) {
+            // Same physical room, fresh capability. Late combat callbacks cannot open the station.
+            activate(arena);
+            return;
+        }
+        // The legacy station occupies its own room. Keep the same node, path and party.
+        phase = Phase.TRANSITION;
+        party.show(Panel.TRAVEL);
+        deadline = now + rules.prepareTimeout();
         changed();
     }
 
@@ -134,13 +159,15 @@ final class Journey {
             return;
         }
         if (s.pendingRestore && context.active()) souls.restore(s);
-        s.panel = commerce.pending(s.id) && s.alive() ? Panel.REWARD : Panel.NONE;
+        s.panel = commerce != null && commerce.pending(s.id) && s.alive() ? Panel.REWARD : Panel.NONE;
         if (phase == Phase.ROUTE_SELECTION) arena.portals(party.liveOnline());
         changed();
     }
 
     boolean resolve(boolean success, String reason) {
         if (phase != Phase.ACTIVE_NODE || resolving) return false;
+        if (success && approach != null && (handler == null || !approach.cleared(arena, handler.snapshot())))
+            return false;
         resolving = true;
         resolvedSuccess = success;
         if (!success) LogUtils.getLogger().warn("Encounter failed in run {} node {}: {}", id, current, reason);
@@ -194,12 +221,23 @@ final class Journey {
         if (!present && phase != Phase.STARTING && phase != Phase.TRANSITION) return;
         switch (phase) {
             case STARTING, TRANSITION -> {
+                if (preparing == null) {
+                    // The preceding lease may still be clearing. Never fast-forward past a busy pool.
+                    var manifest = game.content().worlds().get(party.world);
+                    if (manifest == null) { end(false, Result.NO_CONTENT); return; }
+                    preparing = host.reserve(id, current, nodeSeed(current), type(), manifest, Platform.Entry.NODE)
+                            .orElse(null);
+                    if (preparing == null) {
+                        if (now >= deadline) end(false, Result.NO_SPACE);
+                        return;
+                    }
+                }
                 // Preparation keeps running without players. Once the arena is ready, only
                 // the reconnect window limits the wait for a living participant to return.
                 switch (preparing.status()) {
                     case FAILED -> end(false, Result.INVALID_ROOM);
                     case PREPARING -> { if (now >= deadline) end(false, Result.TIMEOUT); }
-                    case READY -> { if (present) activate(); }
+                    case READY -> { if (present) activate(preparing); }
                 }
             }
             case ACTIVE_NODE -> {
@@ -210,8 +248,9 @@ final class Journey {
                     if (!resolving) end(false, Result.TIMEOUT);
                 }
                 if (!terminal() && resolving) {
-                    if (resolvedSuccess && souls.anyAlive()) cleared();
-                    else end(false, Result.DEFEAT);
+                    if (!resolvedSuccess || !souls.anyAlive()) end(false, Result.DEFEAT);
+                    else if (approach != null) unlock();
+                    else cleared();
                 }
             }
             case NODE_CLEARED -> {
@@ -245,6 +284,7 @@ final class Journey {
     }
 
     Result open(Seat s, Panel panel) {
+        if (approach != null) return Result.WRONG_PHASE;
         if (panel == Panel.ROUTE && phase == Phase.ROUTE_SELECTION) {
             if (s.alive() && !arena.near(s.id, MarkerType.PORTAL)) return Result.TOO_FAR;
         } else if (panel == Panel.REWARD && commerce != null && commerce.pending(s.id) && s.alive()) {
@@ -258,6 +298,7 @@ final class Journey {
         return Result.OK;
     }
     Result interact(Seat s, Marker marker) {
+        if (approach != null) return Result.WRONG_PHASE;
         if (marker.type() == MarkerType.PORTAL) return open(s, Panel.ROUTE);
         if (!s.alive() || phase != Phase.ACTIVE_NODE || resolving || !arena.near(s.id, marker.type()))
             return Result.FORBIDDEN;
@@ -271,6 +312,8 @@ final class Journey {
 
     Result act(Seat s, Intent in) {
         if (terminal()) return Result.WRONG_PHASE;
+        if (approach != null && in.verb() != Verb.ABILITY && in.verb() != Verb.WEAPON)
+            return Result.WRONG_PHASE;
         if (in.verb() == Verb.SELECT_NODE) {
             if (phase != Phase.ROUTE_SELECTION) return Result.WRONG_PHASE;
             if (!s.alive() || !party.leader.equals(s.id)) return Result.FORBIDDEN;
@@ -297,6 +340,13 @@ final class Journey {
 
     RunSnapshot snapshot(Seat seat) {
         var objective = handler == null ? ObjectiveSnapshot.IDLE : handler.snapshot();
+        if (phase == Phase.ACTIVE_NODE && !resolving) {
+            if (approach != null) objective = approach.snapshot(type(), objective);
+            else if (CombatApproach.required(type())) {
+                var title = type().chest() ? "Сундук доступен" : "Торговец доступен";
+                objective = new ObjectiveSnapshot(objective.id(), title, 0, 0, objective.ticksLeft(), 0, 0);
+            }
+        }
         return new RunSnapshot(id, phase, 0, current, path.size(), wallet.balance(), objective,
                 phase == Phase.ROUTE_SELECTION && seat.panel == Panel.ROUTE ? graph.visible(path) : List.of());
     }
@@ -332,6 +382,7 @@ final class Journey {
         arena = null;
         preparing = null;
         context = null;
+        approach = null;
         commerce = null;
         party.run = null;
         party.elect();

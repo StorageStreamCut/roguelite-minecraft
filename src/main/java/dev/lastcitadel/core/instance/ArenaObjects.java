@@ -3,10 +3,12 @@ package dev.lastcitadel.core.instance;
 import dev.lastcitadel.api.WorldContentManifest.Marker;
 import dev.lastcitadel.api.WorldContentManifest.MarkerType;
 import dev.lastcitadel.api.WorldContentManifest.Point;
+import dev.lastcitadel.core.run.Platform.Entry;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -16,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import static dev.lastcitadel.api.Contract.NONE;
@@ -25,7 +28,9 @@ import static dev.lastcitadel.core.instance.RoomPlacement.pos;
 final class ArenaObjects implements AutoCloseable {
     private static final String OWNER = "lastcitadel:arena_object";
     private static final double REACH_SQR = 4.5 * 4.5;
-    record Address(UUID runId, int node) {}
+    record Address(UUID runId, int node, Entry entry) {
+        Address(UUID runId, int node) { this(runId, node, Entry.NODE); }
+    }
     private record Station(Marker marker, Entity hit, Entity label) {}
 
     private final ServerLevel level;
@@ -63,6 +68,10 @@ final class ArenaObjects implements AutoCloseable {
     boolean present(UUID id) {
         Entity entity = bound.get(id);
         return entity != null && entity.isAlive() && level.getEntity(id) == entity;
+    }
+    Set<UUID> mobs() {
+        return bound.values().stream().filter(Mob.class::isInstance).map(Entity::getUUID)
+                .filter(this::present).collect(java.util.stream.Collectors.toUnmodifiableSet());
     }
 
     void open(List<Marker> markers) {

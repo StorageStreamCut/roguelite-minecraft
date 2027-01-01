@@ -18,6 +18,7 @@ import static dev.lastcitadel.api.Contract.*;
 final class NodeContext implements RunContext, RunContext.WalletService, RunContext.RewardService, RunContext.RevivalService {
     private final Journey run;
     private final int node;
+    private final NodeType type;
     private final long seed;
     private final int stage;
     private final List<PlacedRoom> rooms;
@@ -27,6 +28,7 @@ final class NodeContext implements RunContext, RunContext.WalletService, RunCont
     NodeContext(Journey run) {
         this.run = run;
         node = run.current;
+        type = run.approach == null ? run.type() : NodeType.BATTLE;
         seed = run.nodeSeed(node);
         stage = run.path.size();
         rooms = List.copyOf(run.arena.rooms());
@@ -40,7 +42,7 @@ final class NodeContext implements RunContext, RunContext.WalletService, RunCont
     public Difficulty difficulty() { return run.party.difficulty; }
     public int stage() { return stage; }
     public int nodeId() { return node; }
-    public NodeType type() { return run.graph.node(node).kind(); }
+    public NodeType type() { return type; }
     public Set<UUID> members() { return participants; }
     public boolean alive(UUID player) { return current() && run.live(player); }
     public ResourceLocation classId(UUID player) {
@@ -66,17 +68,21 @@ final class NodeContext implements RunContext, RunContext.WalletService, RunCont
     public RevivalService revivals() { return this; }
     public int balance() { return current() ? run.wallet.balance() : 0; }
     public boolean credit(UUID source, int amount) {
-        if (!active() || !run.wallet.credit(source, amount)) return false;
+        if (!active()) return false;
+        if (run.approach != null) return run.approach.defer(source, amount);
+        if (!run.wallet.credit(source, amount)) return false;
         run.changed();
         return true;
     }
     public boolean purchase(UUID player, UUID source, int cost, BooleanSupplier grant) {
-        if (!active() || !run.live(player) || !run.wallet.purchase(source, cost, grant)) return false;
+        if (!active() || run.approach != null || !run.live(player) || !run.wallet.purchase(source, cost, grant))
+            return false;
         run.changed();
         return true;
     }
     public boolean offer(UUID player, UUID source, List<RewardDef> choices) {
-        return active() && !type().chest() && type() != NodeType.MINIBOSS && run.commerce.offer(player, source, choices);
+        return active() && run.approach == null && !type.chest() && type != NodeType.MINIBOSS
+                && run.commerce.offer(player, source, choices);
     }
     public boolean lethal(UUID player) { return current() && run.souls.die(player); }
     public boolean carrierKilled(UUID entity) { return active() && run.souls.killed(entity); }

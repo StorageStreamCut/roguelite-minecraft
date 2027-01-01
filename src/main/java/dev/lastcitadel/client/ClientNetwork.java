@@ -106,7 +106,11 @@ public final class ClientNetwork {
             if (current != null && current.panel() == Panel.NONE && view.result() != Result.OK) current.update(view);
             else {
                 if (current != null) mc.setScreen(null);
-                if (view.result() != Result.OK) hint(Words.result(view.result()));
+                if (view.result() == Result.WRONG_PHASE && view.run().objective().id().equals(id("approach_chest")))
+                    hint("Сундук закрыт. Зачистите область.");
+                else if (view.result() == Result.WRONG_PHASE && view.run().objective().id().equals(id("approach_market")))
+                    hint("Лавка закрыта. Зачистите область.");
+                else if (view.result() != Result.OK) hint(Words.result(view.result()));
                 else if (view.party().contacts().stream().anyMatch(Contact::invitedMe))
                     hint("Вас пригласили в группу  ·  " + MENU.getTranslatedKeyMessage().getString());
             }

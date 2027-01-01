@@ -54,7 +54,7 @@ public final class KingdomProbe {
     private final Set<Integer> explored = new LinkedHashSet<>();
     private int ticks, next, coins, price, phaseAt, homeTicks, shownPhase, arriving = -1, arrivalTick;
     private Screen shown;
-    private boolean done, cast, awaitingWipe;
+    private boolean done, cast, awaitingWipe, marketSeen;
     private String reward;
     private Intent delayed;
     private View outcome;
@@ -232,9 +232,16 @@ public final class KingdomProbe {
                 if (coop == null ? !input.click(name) : !coop.route(v, name, ticks)) return;
             }
             case SHOP -> {
+                if (active(r, 1, "approach_market")) { fight(v, me); return; }
+                if (!active(r, 1, "market")) return;
+                if (!marketSeen) {
+                    // Track the shared balance after the guard payout, before the first purchase.
+                    coins = r.wallet();
+                    marketSeen = true;
+                }
                 if (rescue != null) {
                     try {
-                        if (!active(r, 1, "market") || !rescue.shop(v, me, ticks, coins)) return;
+                        if (!rescue.shop(v, me, ticks, coins)) return;
                     } catch (IllegalStateException trouble) {
                         finish(false, trouble.getMessage(), v);
                         return;
@@ -245,8 +252,7 @@ public final class KingdomProbe {
                 }
                 // A faster buyer can spend while another client is still rendering the room.
                 // All clients independently verify the exact debit and both loadouts in LEAVE.
-                if (!active(r, 1, "market") || (coop == null || coop.buyer()) && r.wallet() != coins
-                        || !input.interact("Торговец")) return;
+                if ((coop == null || coop.buyer()) && r.wallet() != coins || !input.interact("Торговец")) return;
             }
             case BUY -> {
                 if (v.panel() != Panel.SHOP) return;
@@ -265,7 +271,7 @@ public final class KingdomProbe {
             }
             case BOSS -> {
                 if (!active(r, 2, "king") || r.wallet() != coins - price) return;
-                if (rescue == null ? !equipment(v) : !rescue.carrier(v, me, ticks)) return;
+                if (rescue == null ? !equipment(v) : !rescue.carrier(v, me, ticks, coins - price)) return;
                 if (RETRY) delayed = v.intent(Verb.ABILITY, NONE, EMPTY, 1);
             }
             case KING -> {
@@ -376,6 +382,7 @@ public final class KingdomProbe {
         defeatedRun = run;
         run = null;
         awaitingWipe = false;
+        marketSeen = false;
         cast = false;
         arriving = -1;
         coins = price = phaseAt = 0;

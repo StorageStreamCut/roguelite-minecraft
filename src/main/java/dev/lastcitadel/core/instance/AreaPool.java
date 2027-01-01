@@ -5,6 +5,7 @@ import com.mojang.logging.LogUtils;
 import dev.lastcitadel.api.Contract.NodeType;
 import dev.lastcitadel.api.WorldContentManifest;
 import dev.lastcitadel.core.Rules;
+import dev.lastcitadel.core.run.Platform.Entry;
 import dev.lastcitadel.core.run.Platform.Status;
 import java.util.ArrayDeque;
 import java.util.HashMap;
@@ -41,9 +42,15 @@ final class AreaPool {
     }
 
     Optional<Area> dungeon(WorldContentManifest world, NodeType kind, long seed, boolean shortRun) {
+        return dungeon(world, kind, seed, shortRun, Entry.NODE);
+    }
+
+    Optional<Area> dungeon(WorldContentManifest world, NodeType kind, long seed, boolean shortRun, Entry entry) {
         for (int slot = 1; slot <= rules.activeRuns() * 2; slot++) {
             if (busy.containsKey(slot)) continue;
-            var plan = Plans.dungeon(world, AreaLedger.origin(slot), kind, seed, rules, shortRun);
+            var origin = AreaLedger.origin(slot);
+            var plan = entry == Entry.APPROACH ? Plans.approach(world, origin, kind, seed, rules)
+                    : Plans.dungeon(world, origin, kind, seed, rules, shortRun);
             return Optional.of(reserve(slot, plan, seed, level));
         }
         return Optional.empty();

@@ -46,6 +46,18 @@ class TerrainWaitTest {
         assertTrue(new TerrainWait().arrive(loading, snapshot(Phase.ROUTE_SELECTION, 4), 800));
     }
 
+    @Test void aStationInANewRoomOnTheSameStarWaitsForTerrainOnce() {
+        var loading = snapshot(Phase.TRANSITION, 1);
+        for (String name : List.of("market", "treasure")) {
+            var station = new RunSnapshot(run, Phase.ACTIVE_NODE, 0, 1, 2, 20,
+                    new ObjectiveSnapshot(id(name), "", 0, 0, 0, 0, 0), List.of());
+            assertTrue(wait.arrive(loading, station, 100));
+            assertTrue(wait.arrive(loading, snapshot(Phase.ROUTE_SELECTION, 1), 200));
+            assertTrue(wait.timedOut(10_100));
+            wait.depart();
+        }
+    }
+
     @Test void oldRoomsOtherRunsAndTerminalStatesDoNotStartAWait() {
         var loading = snapshot(Phase.TRANSITION, 1);
         assertFalse(wait.arrive(loading, snapshot(Phase.ACTIVE_NODE, 1), 0));

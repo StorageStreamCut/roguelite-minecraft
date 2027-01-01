@@ -18,7 +18,13 @@ final class TerrainWait {
     boolean arrive(RunSnapshot travel, RunSnapshot next, long now) {
         if ((travel.phase() != Phase.STARTING && travel.phase() != Phase.TRANSITION)
                 || travel.runId().equals(NONE) || !travel.runId().equals(next.runId())
-                || next.current() < 0 || next.current() == travel.current()) return false;
+                || next.current() < 0) return false;
+        // A guarded station can replace the combat arena without advancing the route.
+        if (next.current() == travel.current() && !active) {
+            var objective = next.objective().id();
+            if (travel.phase() != Phase.TRANSITION || next.phase() != Phase.ACTIVE_NODE
+                    || !(objective.equals(id("treasure")) || objective.equals(id("market")))) return false;
+        }
         // A rest can resolve before the first frame in the new room.
         if (!inRoom(next.phase())) return false;
         if (!active) {
