@@ -1,0 +1,48 @@
+Last Citadel · B-R03.1 · «Медная звезда» · 02.01.2027, UTC+5
+Minecraft 1.21.1 · NeoForge 21.1.269 · Temurin 21.0.13.1+2 · forgeserver
+Core        332ad64d8eeb845fa62f815e7c89253410d36016
+Gameplay    9898d1bc021dbea41a5f4b27ff2686f69766f161
+JAR SHA-256 4ed16418504e75bb8b3fd6ea0f76ee6533c9ae6b386a50307538d0cc61044a9a
+
+Один запуск на 127.0.0.1. Отдельный тестовый мир spot01, два FakePlayer NeoForge.
+Наблюдатель работал отдельно от игрового JAR. События BR031 даны в тиках от
+начала сцены. Тики 0–1670 с посетителями. Затем проверено удаление жителей.
+Консоль сервера и наблюдателя, выборка строк по порядку из spot01.log.
+SHA-256 полного локального журнала
+f86529cd545c1d21fe8708b69f7871ef7d82da8eb16ddfae1a79ab6f29179591
+
+[01:21:20] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.269, for MC 1.21.1
+[01:21:22] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[01:21:23] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[01:21:23] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25683
+[01:21:24] [Server thread/INFO] [de.la.LastCitadel/]: Last Citadel protocol 1 gameplay dev.lastcitadel.gameplay.KingdomGameplay shortRun=false
+[01:21:32] [Server thread/INFO] [de.la.co.in.MinecraftPlatform$Space/]: Last Citadel lobby ready structure=lastcitadel:citadel/tidewatch dimension=lastcitadel:tidewatch spawn=Point[x=0, y=83, z=-24] markers=21 chunks=130
+BR031 BEGIN dedicated=true time=180 realm=lastcitadel:tidewatch visitors=2 schedule=8
+BR031 0 LINE HOLT TALK 68t Что-нибудь нужно? Нет — отдыхай.
+BR031 182 WALK ORIK ARCH->BREAD
+BR031 215 WALK STEFA PORCH->DOOR
+BR031 378 YIELD YARA STOVE moving=[ORIK/ARCH->BREAD, STEFA/PORCH->DOOR]
+BR031 443 RESUME YARA STOVE->APRON waited=65
+BR031 540 LINE HOLT TALK 71t Опять кто-то кружку в камин утащил.
+BR031 551 WALK FEB TABLE->HIGH_SEAT
+BR031 578 ARRIVE ORIK BREAD
+BR031 679 ARRIVE YARA APRON
+BR031 720 LINE YARA TALK 79t Возьми горбушку, пока Хольт не пересчитал.
+BR031 732 WALK STEFA DOOR->CLOTH
+BR031 745 FEB SIT_DOWN HIGH_SEAT reserved=FEB
+BR031 775 FEB SEATED HIGH_SEAT reserved=FEB
+BR031 829 LINE ORIK TALK 67t Вкуснее казённой корки. Заберу.
+BR031 1084 WALK YARA APRON->BOARD
+BR031 1165 WALK ORIK BREAD->LANTERN
+BR031 1218 YIELD STEFA CLOTH moving=[YARA/APRON->BOARD, ORIK/BREAD->LANTERN]
+BR031 1340 FEB STAND_UP HIGH_SEAT reserved=FEB
+BR031 1370 FEB RELEASE HIGH_SEAT
+BR031 1391 WALK FEB HIGH_SEAT->CUP
+BR031 1406 RESUME STEFA CLOTH->BENCH waited=188
+BR031 1633 ARRIVE STEFA BENCH
+BR031 PASS ticks=1671 residents=6 held=[YARA, STEFA] retries=12 resumed=[YARA, STEFA] arrived=[YARA, ORIK, STEFA] seat=745/775/1340/1370 seatMap=true speech=[HOLT@0, HOLT@540, YARA@720, ORIK@829] maxLines=1 minDistance=1.0116 pair=ORIK/STEFA@1419 emptyAfterExit=true
+[01:22:57] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[01:23:02] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+Завершение процесса из журнала запуска
+Server exited 0 fixture True
