@@ -1,0 +1,7 @@
+# Segment of rail on a narrow pier, north faces water.
+i:beam 0 0..5 0
+i:tidemark 0 2..3 0
+i:strap 0 4 0
+i:carving 0 5 0
+dark_oak_fence 0 6 0
+lantern 0 7 0

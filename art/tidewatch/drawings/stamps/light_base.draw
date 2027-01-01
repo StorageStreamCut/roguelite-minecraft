@@ -1,0 +1,40 @@
+# South and north faces of the light. The four quadrants use a different section from the carillons.
+i:ashlar -3..3 0..18 -7
+t:salt -2..2 2..6 -7;-2..2 10..15 -7
+t:arc -3..3 1 -7;-3..3 12 -7
+t:guilloche -3..3 8 -7;-3..3 17 -7
+i:kiln -2..2 2 -7;-2..2 13 -7
+i:lens -1..1 3..6 -7;-1..1 10..15 -7
+&sunrose -1 3 -7
+&nocturne -1 11 -7;1 11 -7
+&vesper_arch -2 10 -8
+t:guilloche -2..2 9 -8
+i:ashlar_stairs[s,half=top] -2..2 8 -8
+t:arc -2..2 16 -8
+i:ashlar_stairs[s,half=top] -2..2 16 -9
+t:seam -3..3 17 -9
+t:salt -3..3 18 -9
+i:patina_slab -3..3 19 -9
+i:patina -3..3 17..18 -8
+i:star 0 18 -9
+&arms_dusk 0 17 -10
+# Ridged corner, looking north-east.
+i:ashlar 4 0..18 -7..-6;5 0..18 -6..-5;6 0..18 -5..-4;7 0..18 -4
+i:tidemark 4 0 -7;5 0 -6;6 0 -5
+t:salt 4 2..16 -7;5 2..16 -6;6 2..16 -5
+t:guilloche 4 8 -7;5 8 -6;6 8 -5;7 8 -4
+t:guilloche 4 13 -7;5 13 -6;6 13 -5;7 13 -4
+t:walk 3 0..16 -8;8 0..16 -3
+t:arc 3 2 -8;8 2 -3
+t:seam 3 8 -8;8 8 -3
+&banner_dawn 3 4 -9;8 4 -3 E
+&moon_cresset 3 8 -9;9 8 -3 E
+i:ashlar 6 0..8 -6;5 0..8 -7;7 0..8 -5
+t:arc 6 1 -6
+&pier 6 9 -6
+i:star 6 14 -6
+&spire 6 15 -6
+t:lamp 6 19 -6
+lightning_rod 6 20 -6
+i:patina 4 17..18 -8;5 17..18 -7;7 17..18 -5;8 17..18 -4
+i:patina_slab 4 19 -8;5 19 -7;7 19 -5;8 19 -4

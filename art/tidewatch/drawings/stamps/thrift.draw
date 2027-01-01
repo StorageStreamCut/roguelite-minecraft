@@ -1,0 +1,6 @@
+moss_block -1..1 0 0;0 0 -1..1
+azalea_leaves[persistent=true] 0 1 -1
+flowering_azalea_leaves[persistent=true] 1 1 0
+fern 0 1 1
+pink_tulip -1 1 0
+allium 0 1 0

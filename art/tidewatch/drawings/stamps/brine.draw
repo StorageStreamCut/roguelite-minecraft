@@ -1,0 +1,15 @@
+# A taller seam of black shale with wet edges and bunches of sea thrift.
+deepslate -3..2 0..3 -2..2;-2..1 0..4 -3..3
+cobbled_deepslate -2..1 4..6 -1..1;-1..0 6..8 0
+cobbled_deepslate_stairs[n] -1..1 5 2
+cobbled_deepslate_stairs[s] -1 7 -1
+cobbled_deepslate_stairs[e] -2 7 0
+cobbled_deepslate_slab -1 9 0;0 7 1;2 4 1;1 5 -2
+i:tidemark -3 2..3 1..2;-2 2..3 3;1 2..3 3
+andesite -2..0 4 -2;1 4..5 1;0 5 2;-1..0 3..4 3
+moss_block -1 5 2;0 6 1;1 6 -1;-2 5 -2
+moss_carpet -1 6 2;1 7 -1
+azalea_leaves[persistent=true] -2 5..6 1
+flowering_azalea_leaves[persistent=true] -2 6 2
+fern -2 6 -2
+allium 0 7 1

@@ -1,0 +1,53 @@
+# Basalt fingers and shoals below the wall. Keep the centre of the harbour clear.
+@whale -52 74 -14 E
+@skerry -58 74 -16 S;-47 74 -11 E;-54 74 -9 W
+@brine -61 74 -17;-44 74 -12 E
+@rocks -60 74 -12 W;-52 74 -5 S;-46 74 -8;-40 74 -11 E
+@tidal_vine -49 81 -18 S;-36 81 -17 S;-28 81 -19 S
+@thrift -52 77 -19
+@skerry -31 74 -14 W;-25 74 -13 N
+@rocks -34 74 -10 S;-28 74 -9 E;-21 74 -12 S;-19 74 -10
+@skerry -11 74 -10
+@rocks -14 74 -11 E;-11 74 -7 W
+@tidal_vine -16 81 -15 S;16 81 -15 S
+@brine 19 74 -11 W
+@skerry 23 74 -12 E;12 74 -10 W
+@rocks 25 74 -16 E;16 74 -11 S;10 74 -7
+# Western lee. Rocks below the crenellations, with a clump of pine behind the northwest watch.
+@skerry -68 74 -28;-65 74 -34 E;-66 74 -40;-66 74 -54 W;-65 74 -82 S
+@brine -65 74 -50 S;-67 74 -70;-66 74 -90 W
+@rocks -65 74 -46 E;-66 74 -61 E;-65 74 -66 S;-68 74 -74 W;-65 74 -77 W;-68 74 -86 S
+@tidal_vine -62 85 -38 W;-62 84 -59 W;-62 86 -76 W;-62 86 -89 W
+@whale -64 74 -107
+@rocks -69 74 -108 E;-63 74 -113;-62 74 -110 W
+@brine -57 74 -108 S
+@skerry -53 74 -106 W;-42 74 -107;-32 74 -108
+@rocks -49 74 -110;-36 74 -107 E;-33 74 -114 W
+@tidal_vine -50 84 -103;-36 85 -103
+@brine -29 74 -115 E
+@skerry -25 74 -118 W;-26 74 -124 S
+@rocks -31 74 -120 W;-21 74 -127;-24 74 -128 W
+# Green terraces under the northern signal fire.
+@whale -20 74 -135 W
+@skerry -13 74 -136 E;-18 74 -140;-3 74 -140
+@rocks 1 74 -141;12 74 -140;19 74 -136 S
+@whale 23 74 -117
+@skerry 26 74 -124 S;19 74 -129 E;30 74 -110 W
+@brine 29 74 -114 S
+@rocks 24 74 -130 E;35 74 -109 W;39 74 -106;49 74 -109
+@skerry 42 74 -107 E;53 74 -108 W;60 74 -109
+@tidal_vine 32 86 -104;47 85 -104
+@brine 63 74 -108 E
+@rocks 66 74 -105;68 74 -102 W
+# The high eastern wall is in broken shade above a green reef.
+@skerry 66 74 -97 E;65 74 -88 E;65 74 -63 S;65 74 -46 E
+@whale 66 74 -77 E
+@brine 66 74 -82;66 74 -54 E;65 74 -34
+@rocks 67 74 -90;64 74 -69 E;66 74 -58 W;65 74 -50 W;65 74 -42;66 74 -37 S
+@tidal_vine 61 85 -90 E;61 84 -78 E;61 86 -60 E;61 85 -42 E
+@skerry 66 74 -28 E;61 74 -21;58 74 -19 W
+@rocks 67 74 -23;60 74 -16;56 74 -20 S
+# The beams of the west and east parapets, formerly plain, hold pots of sea flowers.
+i:kiln -58 90 -40;-58 90 -60;-58 90 -71;-58 90 -82;57 90 -42;57 90 -54;57 90 -71;57 90 -85
+potted_cornflower -58 91 -40;-58 91 -71;57 91 -42;57 91 -85
+potted_red_tulip -58 91 -60;-58 91 -82;57 91 -54;57 91 -71

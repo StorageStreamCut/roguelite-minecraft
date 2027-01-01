@@ -1,0 +1,12 @@
+# Crooked seaside pine, bent crown, dark core, lighter ends.
+spruce_log 0 0..5 0;-1 4..8 0
+spruce_wood -1 3 0;0 2 -1;-2 6 0;-1 6 1
+spruce_log[axis=x] -3..-1 3 0;1..2 4 0;-3..-2 6 0
+spruce_log[axis=z] 0 3 1..2;-1 5 -2..-1
+spruce_leaves[persistent=true] -4..-1 4 -1..1;-3..-1 3 1;-1..1 4 1..3;-1..2 5 0..2
+spruce_leaves[persistent=true] 1..3 5 -1..1;1..2 4 -2..0;-2..0 5 -2..-1;-2..0 6 -2..1
+spruce_leaves[persistent=true] -3..-1 6 -1..1;-3..-1 7 0..1;-2..0 8 -1..1;-2..-1 9 0;-1 10 0
+azalea_leaves[persistent=true] -4 3 0;-3 3 -1;2 4 -1;0 4 3;-1 6 -3;-2 7 -1;-3 7 1
+moss_block -1..1 -1 0;0 -1 -1..1
+azalea -1 0 0
+fern 0 0 1

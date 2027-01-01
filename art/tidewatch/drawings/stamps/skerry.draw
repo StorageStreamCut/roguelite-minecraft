@@ -1,0 +1,12 @@
+# A hand-cut reef. The high corner is wind-scoured and the broken edge is green.
+tuff -3..3 0..2 -1..1;-2..2 0..2 -2..2;1..3 0..2 -2
+andesite -2 1..3 -1..0;-1..1 2..3 -1;0..2 1..3 0;1..2 2 1
+tuff 0..1 3..4 0;1 3..4 -1
+tuff_stairs[n] 1..2 3 1
+tuff_stairs[w] 2 4 0
+tuff_slab -2 3 -2;-1 4 -1;0 4 -1;1 5 -1;3 3 0
+mossy_cobblestone -2 3 1;-1 3 0;-1 2 -2
+moss_carpet -1 4 0;-2 4 1
+moss_block -1 3 1
+short_grass -1 4 1
+i:tidemark 0 2 -2;-2 2 0

@@ -1,0 +1,87 @@
+# High light of the Citadel. Centre (0,-126), service entrance on the south.
+@light_base 0 88 -126;0 88 -126 E;0 88 -126 S;0 88 -126 W
+air -1..1 88..91 -120..-118
+i:beam -2 88..91 -119;2 88..91 -119
+i:beam[axis=x] -2..2 92 -119
+i:carving 0 92 -119
+&vesper_arch 2 88 -118 S
+i:ashlar_stairs[n,half=top] -2..2 94 -118
+t:guilloche -2..2 95 -118
+&moon_cresset -2 92 -117 S;2 92 -117 S
+i:flagstone -4..4 87 -131..-120;-5..5 87 -129..-123
+i:boards -1..1 87 -125..-119
+t:seam -2 87 -125..-119;2 87 -125..-119
+i:kiln -2..2 87 -128..-124
+i:star 0 87 -126
+# The watch ledger, racked chain and stores. Walking space to either side of the table.
+%trestle_table -1 88 -126;0 88 -126;1 88 -126
+%on_table/candle_dish -1 89 -126
+%on_table/wine_service 1 89 -126
+%gothic_chair 0 88 -127 S
+%bar_stool -1 88 -125;1 88 -125
+i:cask -5 88..89 -128;-5 88 -127;-5 88 -126
+i:cupboard -3..3 88 -132
+i:carving -2 88 -132;2 88 -132
+%candle_dish -2 89 -132 S;2 89 -132 S
+i:beam[axis=x] -6..6 94 -128;-6..6 94 -124
+i:beam[axis=z] 0 94 -132..-120
+i:strap 0 94 -128;0 94 -124;0 94 -126
+chain 0 93 -126
+%crown_chandelier 0 91 -126
+chain -5 90..93 -124;-4 92..93 -124;4 91..93 -128
+lantern[hanging=true] -4 91 -124;4 90 -128
+# Keeper's bunk and the open clock deck. Both galleries have a way onto the ledge.
+i:boards -5..5 96 -131..-121;-3..3 96 -132..-120;-6..6 96 -129..-123
+@quarter -2 97 -129 S;2 97 -129 S
+@cutting -1 97 -123
+i:hearthrug -2..2 96 -127..-125
+i:star 0 96 -126
+i:beam[axis=z] -4 102 -131..-121;0 102 -132..-120;4 102 -131..-121
+chain 0 101 -126
+%crown_chandelier 0 99 -126
+%wall_lantern -5 100 -123 E;5 100 -123 W
+t:walk -5..5 105 -131..-121;-3..3 105 -132..-120;-6..6 105 -129..-123
+t:walk -5..5 106 -131..-121;-3..3 106 -132..-120;-6..6 106 -129..-123
+@beacon_deck 0 106 -126
+@lantern_stage 0 107 -126;0 107 -126 E;0 107 -126 S;0 107 -126 W
+# Narrow access from a clock room to each of two exterior ledges.
+air -1..1 107..109 -121;-1..1 107..109 -131
+&lancet_arch 1 107 -120 S;-1 107 -132
+t:seam 0 106 -121..-119;0 106 -133..-131
+i:beam[axis=x] -4..4 113 -126
+chain 0 111..112 -126
+%cross_chandelier 0 110 -126
+i:cupboard -4 107 -128..-124
+i:carving -4 107 -126
+%tide_orrery -4 108 -126 E
+i:beam -3 107..113 -129;3 107..113 -129;-3 107..113 -123;3 107..113 -123
+i:strap -3 109 -129;3 109 -129;-3 109 -123;3 109 -123
+@beacon_deck 0 114 -126
+i:beam[axis=z] 0 120 -130..-122
+%crown_chandelier 0 118 -126
+@bench -3 115 -126 E
+%round_table -1 115 -126
+%on_table/candle_dish -1 116 -126
+i:cask 2 115 -129;2 115..116 -128
+# The lamp house with a double set of arcades.
+t:walk -4..4 122 -130..-122;-3..3 122 -131..-121;-5..5 122 -129..-123
+@beacon_deck 0 122 -126
+@light_arc 0 123 -126;0 123 -126 E;0 123 -126 W;0 123 -126 S
+@lamp_heart 0 123 -126
+i:slate -3..3 130 -129..-123
+i:patina -3..3 131 -130..-122;-4..4 131 -129..-123
+@needle 0 132 -126
+@star_tide 0 151 -126
+lightning_rod 0 159 -126
+# The ladder is outboard of the clock. Continuous from ground level to the lookout.
+i:beam 4 88..125 -125
+air 3 88..126 -125
+ladder[w] 3 88..125 -125
+i:strap 4 96 -125;4 106 -125;4 114 -125;4 122 -125
+i:star 4 124 -125
+t:lamp 3 87 -125
+# Ends of both parapets turn down towards the terraces.
+i:ashlar -28 90 -104;27 90 -105
+i:ashlar_slab -27..-26 90 -104;25..26 90 -105
+t:lamp -28 91 -104;27 91 -105
+i:patina_slab -28 92 -104;27 92 -105

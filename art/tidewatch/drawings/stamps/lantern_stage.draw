@@ -1,0 +1,26 @@
+# Tall recessed window between the service galleries.
+t:walk -2..2 0..14 -5
+t:seam -2..2 2 -5;-2..2 12 -5
+t:arc -2..2 1 -5
+i:leaded -1..1 3..10 -5
+i:lens 0 4..9 -5
+&nocturne -1 5 -5;1 5 -5
+&vesper_arch -2 6 -6
+i:patina_stairs[s,half=top] -2..2 4 -6
+i:kiln -2..2 5 -6
+i:star 0 5 -6
+&banner_dusk -2 2 -6;2 2 -6
+t:salt 3 0..14 -5..-4;4 0..14 -4..-3;5 0..14 -3
+i:kiln 3 2 -5;4 2 -4;5 2 -3
+i:kiln 3 12 -5;4 12 -4;5 12 -3
+&pier 4 0 -5;5 0 -4 E
+t:guilloche 4 5 -5;5 5 -4
+&pier 4 6 -5;5 6 -4 E
+i:star 4 11 -5;5 11 -4
+i:patina_stairs[s,half=top] -3..3 13 -6
+i:patina -3..3 14 -6;4 14 -5;5 14 -4
+t:guilloche -3..3 15 -6;4 15 -5;5 15 -4
+t:salt -2..2 16 -6
+i:patina_slab -2..2 17 -6
+i:star 0 16 -6
+&sun_cresset 0 16 -7
