@@ -1,0 +1,17 @@
+# The tops of the shop buttresses are hollow. Rotate around the narrow stone foot.
+k:stone -1..1 0..2 -1..0
+k:soot -1..1 0..1 -2..0
+k:pale 0 2..15 -1;0 6..19 0
+tuff_brick_wall -1 3..8 -1;1 3..8 -1;0 3..7 -2
+tuff_brick_stairs[s] 0 2 -2;-1 2 -2;1 2 -2
+k:coping 0 8 -2;-1..1 9 -1;0 12 -1
+k:soot 0 10 -1
+k:stone 0 9..11 -2
+k:ruby 0 10 -2
+polished_tuff_stairs[s] 0 12 -2
+tuff_brick_stairs[s] -1 10 -1;1 10 -1
+k:rosette 0 14 -2
+k:verdigris 0 16 -1;0 19 0
+waxed_oxidized_cut_copper_stairs[s] 0 17 -1
+polished_blackstone_brick_wall 0 20..21 0
+iron_bars 0 22..24 0

@@ -1,0 +1,27 @@
+# A long firebox. Sand, ash and necks of failed vessels have vitrified on the hearth.
+k:soot -3..3 0 0..5;-3 1..3 0..5;3 1..3 0..5
+k:kiln -2..2 1..5 0..5
+k:kiln -3 2..4 0..5;3 2..4 0..5
+k:soot -2..2 1..3 0..1;-1..1 4 0..1
+air -1..1 1..3 0..1;-2 1..2 0;2 1..2 0
+k:hearth -1..1 1 2;0 2 2
+magma_block -1..1 0 1;-1 1 1;1 1 1
+iron_bars -2..2 1 0
+deepslate_brick_stairs[w,half=top] -2 2 -1;-1 3 -1
+deepslate_brick_stairs[e,half=top] 2 2 -1;1 3 -1
+deepslate_brick_slab[type=top] 0 3 -1
+k:kiln -3 0..3 -1;3 0..3 -1
+k:soot -3 3..4 0;3 3..4 0
+polished_blackstone_brick_stairs[s] -3..3 5 -1
+k:coping -3..3 5 0
+k:verdigris -2..2 6 1..5
+waxed_oxidized_cut_copper_stairs[e] -3 5 1..5
+waxed_oxidized_cut_copper_stairs[w] 3 5 1..5
+waxed_weathered_cut_copper_stairs[s] -2..2 6 0
+chain -3 1..4 -2;3 1..4 -2
+dark_oak_log[axis=x] -3..3 5 -2
+!arms_crown 0 4 -1
+k:drain 0 0 -1
+k:soot -2..2 -1 -2..-1
+k:mud 3 -1 -2;-3 -1 -2;-1 -1 -3;2 -1 -3
+!chips -3 0 -3

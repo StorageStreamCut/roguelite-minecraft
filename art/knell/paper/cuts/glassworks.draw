@@ -1,0 +1,152 @@
+# The guild sold crown glass downstairs and hung a single great sample over the counter.
+# An open street-level exchange, a timber pattern loft and a ruined workroom to the right.
+k:moss -13..13 0 0..10
+k:stone -13..13 1 0..10
+k:coping -13..13 1 0
+k:sett -12..12 1 1..9
+k:soot -13..13 1 3;-13..13 1 8
+tuff_brick_stairs[s] -10..10 0 -2;-10..10 1 -1
+k:stone -10..10 0 -1
+k:soot -13..-11 0..1 -2..-1;11..13 0..1 -2..-1
+k:coping -13..-11 2 -2..-1;11..13 2 -2..-1
+k:stone -13..13 2..17 10;-13 2..17 1..9;13 2..17 1..9
+k:kiln -12..12 4..6 10;-13 4..6 1..9;13 4..6 1..9
+k:soot -13..13 8 10;-13 8 0..9;13 8 0..9
+k:coping -13..13 9 10;-13 9 1..9;13 9 1..9
+# Side entries and the open frames along the back of the loft.
+air -13 2..5 3..5;13 2..5 3..5;13 6 4;-13 6 4
+k:oak -13 2..6 2;-13 2..6 6;13 2..6 2;13 2..6 6
+dark_oak_log[axis=z] -13 6 2..6;13 6 2..6
+air -11..-9 11..15 10;-7..-5 11..15 10;-2..2 11..17 10;5..7 11..15 10;9..11 11..15 10
+iron_bars -11..-9 11..12 10;-7..-5 11 10;-2..2 11 10;5..7 11 10
+k:window -13 12..14 2..3;-13 12..14 7..8
+air 13 12..15 2..4;13 11..15 7..8
+# Seven street bays. The glass panes in the outside openings were sold before the siege.
+@ashspan -12 2 0;-8 2 0;-4 2 0;0 2 0;4 2 0;8 2 0
+k:pale 12 2..8 0
+k:stone -13 2..9 0;13 2..9 0
+k:coping -13..13 9 -1;12..13 9 0
+air -3..3 2..7 0;-2..2 2..6 -1;0 2..9 -1
+k:soot -3 7 0;3 7 0
+polished_tuff_stairs[w,half=top] -3 6 -1;-2 7 -1;-1 8 -1
+polished_tuff_stairs[e,half=top] 3 6 -1;2 7 -1;1 8 -1
+k:pale -3 7 -1;-2 8 -1;2 8 -1;3 7 -1
+k:rosette 0 9 -1
+k:coping -4..-3 6 -1;3..4 6 -1
+k:ice -10 8 -1;10 8 -1
+k:azure -6 8 -1;6 8 -1
+k:ruby -2 8 -1;2 8 -1
+k:oak -8 2..8 5;-4 2..8 5;4 2..8 5;8 2..8 5
+dark_oak_log[axis=z] -12 9 0..10;-8 9 0..10;-4 9 0..10;0 9 0..10;4 9 0..10;8 9 0..10;12 9 0..10
+dark_oak_log[axis=x] -12..12 8 5
+spruce_planks -11..11 9 1..9
+air 10..11 9 2..8
+spruce_stairs[s] 10..11 2 2;10..11 3 3;10..11 4 4;10..11 5 5;10..11 6 6;10..11 7 7;10..11 8 8
+spruce_planks 10..11 2 3..9;10..11 3 4..9;10..11 4 5..9;10..11 5 6..9
+spruce_planks 10..11 6 7..9;10..11 7 8..9;10..11 8 9
+dark_oak_fence 9 10 2..7;10..11 10 1
+# Two long cutting benches, a tally desk, consignment by the side lane.
+%trestle_table -10 2 3;-9 2 3;-8 2 3;6 2 6;6 2 5;6 2 4
+%on_table/candle_dish -9 3 3;6 3 5
+%bar_stool -9 2 2;5 2 5 E
+flower_pot -10 3 3
+k:azure -10 2 7;-9 2 7;-10 3 7
+k:ruby -11 2 7
+k:ice -11 2 8;-11 3 8
+spruce_trapdoor[open=true,n] -11..-9 2 6
+!lectern -3 2 8
+!chips -2 2 7;0 2 6;7 2 7
+!stump -5 2 8 W
+i:cupboard 2..5 2 9
+i:oaths 2..3 3..4 10
+t:drawers 5 3 9
+iron_bars 4..7 5..6 10
+chain -10 5..8 1;-2 6..8 5;6 5..8 2
+soul_lantern[hanging=true] -10 4 1;6 4 2
+%cross_chandelier -2 5 5
+k:damask -6..-5 1 3..7
+k:brocade -6..-5 1 1..2
+@jack -12 2 0;12 2 0;-4 2 -1;4 2 -1
+!banner_stag -4 5 -4
+!banner_crown 4 5 -4
+# Upper level. Rose framed in three rings of relief. The outer two tracery lights have fallen.
+@mould -10 10 0;-6 10 0;6 10 0;10 10 0
+k:stone -13 10..20 0;13 10..20 0;-4..4 10..21 0
+k:coping -4..4 10 -1;-4..4 20 -1
+k:soot -3..3 11..19 0
+@iris 0 15 -1
+k:pale -2..2 11 -1;-2..2 19 -1;-4 13..17 -1;4 13..17 -1
+k:coping -3 12 -2;3 12 -2;-3 18 -2;3 18 -2
+tuff_brick_stairs[w,half=top] -3 17 -2;-2 18 -2
+tuff_brick_stairs[e,half=top] 3 17 -2;2 18 -2
+tuff_brick_stairs[e] -3 13 -2;-2 12 -2
+tuff_brick_stairs[w] 3 13 -2;2 12 -2
+k:soot -4..4 21 -1
+k:stone -4..4 22 0;-3..3 23..24 0;-2..2 25 0;-1..1 26..27 0;0 28..29 0
+k:azure -2 22..23 -1;2 22..23 -1
+k:ice -1 23..24 -1;1 23..24 -1
+k:ruby 0 23..26 -1
+tuff_brick_wall 0 21..22 -1
+k:rosette 0 27 -1
+k:verdigris -1..1 28 -1;0 29..30 -1
+waxed_oxidized_cut_copper_stairs[e] -4 22 -1;-3 24 -1;-2 26 -1;-1 28 -1
+waxed_oxidized_cut_copper_stairs[w] 4 22 -1;3 24 -1;2 26 -1;1 28 -1
+dark_oak_log[axis=z] 0 29 0..9
+iron_bars 0 31..34 -1
+lightning_rod 0 35 -1
+k:brocade -3..-1 32..33 -1;-4 31..32 -1
+k:canvas -2 32..33 -1
+# The long roof has split along the ridge and slid off the right end. Three intact A-frames.
+k:stone -13 18..20 1..9;13 18..20 1..9
+k:stone -13..13 18..20 10
+k:oak -12 10..20 1;-12 10..20 9;-4 10..20 1;-4 10..20 9;4 10..20 1;4 10..20 9;12 10..20 9
+dark_oak_log[axis=x] -13..13 20 1;-13..13 20 5;-13..13 20 9
+dark_oak_log[axis=z] -12 20 0..10;-8 20 0..10;-4 20 0..10;4 20 0..10;8 20 0..10;12 20 0..10
+k:verdigris -13..-5 21 0..10;-13..-5 22 2..8;-13..-5 23 3..7;-13..-5 24 4..6
+k:shingles -14..-5 25 5
+waxed_oxidized_cut_copper_stairs[s] -14..-5 21 -1;-14..-5 22 0;-14..-5 23 1;-14..-5 24 2;-14..-5 25 3;-14..-5 26 4
+waxed_oxidized_cut_copper_stairs[n] -14..-5 21 11;-14..-5 22 10;-14..-5 23 9;-14..-5 24 8;-14..-5 25 7;-14..-5 26 6
+waxed_oxidized_cut_copper_slab -14..-5 27 5
+k:verdigris -14..-5 26 5
+k:verdigris -4 22 0..10;-3 23..24 0..10;-2 25..26 0..7;-1 27..28 0..5
+k:verdigris 4 22 0..9;3 23..24 0..8;2 25..26 0..6;1 27..28 0..4
+waxed_oxidized_cut_copper_stairs[e] -4 23 0..10;-3 25 0..10;-2 27 0..7;-1 29 0..5
+waxed_oxidized_cut_copper_stairs[w] 4 23 0..8;3 25 0..7;2 27 0..5;1 29 0..4
+k:shingles 0 30 0..8
+k:oak -4 20..22 5;-3 22..23 5;-2 24..25 5;-1 26..27 5;0 20..28 5;1 26..27 5;2 24..25 5;3 22..23 5;4 20..22 5
+# A diagonal wound exposes the bench and leaves part of the window suspended from its keystone.
+air 8..14 14..28 -3..5;10..14 11..15 -2..3;11..14 10..12 0..5
+air 7..9 17..21 -1..1;5..7 19..24 -2..5
+air 12..14 16..22 4..9;4..9 16..22 8..10;7..12 9 2..3
+air 2..3 22..28 6..9;3..4 22..24 5..7
+k:pale 8 10..17 0;8 17 -1
+k:coping 8 14 -1;8 18 0;12 11 0
+tuff_brick_wall 8 15..16 -1;8 19..20 0
+iron_bars 8 21..22 0
+dark_oak_log[axis=x] 4..11 14 2;5..13 13 6;3..8 17 2;-4..6 20 5;4..10 10 3
+dark_oak_log[axis=z] 6 14 1..7;8 13 0..10;12 12 0..9
+k:oak 8 10..14 2;6 14..17 2;12 10..14 6;10 10..13 7;11 10..12 9
+k:kiln 12 10..11 5;9..10 10 4;9 11 4
+k:crack 6 11..13 0;7 12..13 0;7 13 -1;7 14 -1;8 14 -1;8 15 -1;9 13 0;10 11..12 0
+k:rift 8 15 -1;6 11 0
+k:damask 9 11..13 6;10 11..12 6
+cobweb 7 13 1;11 11 8;-3 19 5
+@ivy -8 16 0
+@ivy 11 10 0
+!chips 7 10 5
+!splinter 6 10 6
+!scrap 6 10 4
+!stump -2 10 4
+%trestle_table -8 10 4;-7 10 4
+%on_table/candle_dish -8 11 4
+%bar_stool -8 10 5
+k:azure -10 10 2;-10 11 2;-11 10 2
+k:ice -9 10 2;-10 12 2
+chain -8 15..19 5
+soul_lantern[hanging=true] -8 14 5
+# Boarding carries the overlapping copper scales at the eaves. Expose one severed rafter.
+k:verdigris -14..-5 23 2;-14..-5 24 3;-14..-5 25 4;-14..-5 23 8;-14..-5 24 7;-14..-5 25 6
+air 8 20 6..7;4 23 8
+k:oak 8 14..18 8
+dark_oak_log[axis=z] 8 18 7..10
+k:oak 8 19 9

@@ -1,0 +1,19 @@
+# Free-standing cooler with a lid of scaled copper and a stoke-hole below.
+k:soot -1..1 0..1 -2..2;-2 0..1 -1..1;2 0..1 -1..1
+k:kiln -1..1 1..4 -2..2;-2 1..3 -1..1;2 1..3 -1..1
+k:verdigris -1..1 4 -1..1
+waxed_weathered_cut_copper_stairs[e] -2 4 -1..1
+waxed_weathered_cut_copper_stairs[w] 2 4 -1..1
+waxed_weathered_cut_copper_stairs[s] -1..1 4 -2
+waxed_weathered_cut_copper_stairs[n] -1..1 4 2
+k:soot 0 1..2 -2;0 1 2
+k:hearth 0 1 -2
+iron_bars 0 1..2 -3
+tuff_brick_stairs[s,half=top] 0 3 -3
+k:soot 0 5..6 0
+waxed_weathered_cut_copper_stairs[s] 0 5 -1
+waxed_weathered_cut_copper_stairs[n] 0 5 1
+waxed_weathered_cut_copper_stairs[w] 1 5 0
+waxed_weathered_cut_copper_stairs[e] -1 5 0
+k:coping 0 7 0
+mud_brick_wall 0 8 0

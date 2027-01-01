@@ -1,0 +1,165 @@
+# Upper glass street. Walk in from the rising bridge in the west. Turn south under the broken loft.
+@island 0 0 0
+@threshold -27 0 0 W;0 0 27 S
+@wharf -22 0 -27;-11 0 -27;0 0 -27;11 0 -27;22 0 -27
+@wattle -27 0 -22 W;-27 0 11 W;27 0 22 E
+@wharf -27 0 -11 W;-27 0 22 W
+@wharf 27 0 -22 E;27 0 -11 E;27 0 0 E;27 0 11 E
+@wharf -22 0 27 S;-11 0 27 S;11 0 27 S;22 0 27 S
+# The seam of the road has been trampled almost to gravel outside the furnaces.
+k:stone -26..12 -1 -4..4;-4..4 -1 6..26
+k:sett -26..11 -1 -3..3;-3..3 -1 6..26
+k:soot -27..-10 -1 -4;-27..-11 -1 4;4 -1 9..27;-4 -1 9..27
+k:pale -20 -1 -5..5;-14 -1 -4..4;-5..5 -1 13;-5..5 -1 22
+k:drain -23..-22 -1 4;-23..-22 -1 -4;4 -1 16..18;-4 -1 16..18
+k:stone -10..10 -1 -13..-11;9..11 -1 -13..13;-11..-9 -1 -13..12
+k:moss -6..8 -1 -14;8..12 -1 8..10
+k:soot -6..9 -1 -13;11 -1 -11..10;-14..-10 -1 11
+k:drain 10 -1 -11..-8;11 -1 -4..-2;11 -1 2..4;11 -1 8..10
+@lensbreak -1 -1 0
+@shale -18 -1 -1;1 -1 17 E;-11 -1 9;5 -1 -13;9 -1 11
+@glassworks 15 0 0 W
+!chips 10 0 -6;11 0 -10
+!splinter 9 0 -8 W
+k:stone 8 0 -9
+k:pale 9 0 -9;8 1 -9
+k:verdigris 7 0 -9
+waxed_weathered_cut_copper_stairs[w] 7 0 -8
+k:ruby 8 0 -8
+!drum 7 0 -7
+@ash 11 0 -7 E
+@debris 11 0 8 E
+!barricade 6 0 9
+!helm 8 0 7
+@worm 11 -1 -13 E
+!votive 12 0 4
+!votive 12 0 -4
+# A roofless firing shed along the north wall. Iron, heat and coloured offcuts.
+k:soot -13..11 -1 -26..-15
+k:stone -13..11 -1 -24..-21
+k:kiln -12..12 0..8 -26;-13 0..8 -25..-19;12 0..8 -25..-19
+k:soot -13..12 0..1 -26;-13 0..1 -25..-19;12 0..1 -25..-19
+k:oak -12 0..11 -25;-4 0..12 -25;4 0..10 -25;12 0..12 -25
+dark_oak_log[axis=x] -13..12 9 -26;-13..12 7 -25
+k:coping -13..12 9 -25
+air -10..-8 3..6 -26;-3..1 3..6 -26;5..7 3..6 -26
+iron_bars -10..-8 3..6 -26;5..7 3..6 -26
+@ember -7 0 -19 S;6 0 -19 S
+@flue -7 7 -22 S;6 7 -22 S
+air 5..9 16..21 -24..-20;6..7 13..16 -23..-22
+k:kiln 7 14 -21;5 16 -22;5 16..17 -23
+k:soot 5 17 -22
+cobblestone_wall 7 15 -21
+k:oak -12 0..9 -17;-3 0..10 -17;2 0..7 -17;11 0..9 -17
+dark_oak_log[axis=x] -13..2 9 -17;4..12 8 -17
+dark_oak_log[axis=z] -12 9 -26..-16;-3 9 -26..-16;2 7 -26..-16;11 8 -26..-16
+spruce_planks -12..-9 9 -24..-18;-5..-3 9 -24..-18;-8..-6 9 -20..-18
+k:verdigris -13..-10 10 -25..-18;-9..-3 10 -19..-18;-10..-3 10 -25;-5..-4 10 -24..-19
+waxed_weathered_cut_copper_stairs[n] -13..-3 10 -17
+k:oak 2 8 -18
+iron_bars -12 10..12 -17;-3 10..11 -17
+k:madder -9..-7 9 -16;-6..-5 8 -16;-8 8 -16;-6 9 -16
+k:canvas -7 8 -16
+chain 4 5..7 -17
+!cage 4 4 -17 S
+!chips -4 0 -14;5 0 -16;6 0 -14
+!handcart 2 0 -14 S
+!scrap 1 0 -16
+k:kiln 8..9 0 -17;9 1 -17;10 0 -18
+k:azure -2 0 -24;-1 0 -24;-2 1 -24
+k:ice 0 0 -24
+@bench -1 0 -22
+!arms_stag -3 3 -16 S
+@ash -10 0 -16;4 0 -13
+@bank 13 0 -22 E
+@branched 13 0 -18 E
+# North-east, shells of the two little glaziers' homes. The outer wall of the second is absent.
+@halfhouse 19 0 -19 S
+k:shutter 17..18 0..2 -26
+k:ruby 19 6 -18;20 7 -18
+@ivy 16 9 -18 S
+@debris 22 0 -15
+@bank 23 0 -24 W
+!tomb 24 0 -20
+!cross 25 0 -20
+!chips 26 0 -18
+@salt 17 0 -16
+k:oak 14 0..8 -15
+dark_oak_log[axis=x] 11..16 8 -15
+dark_oak_log[axis=z] 11 8 -17..-15;15 8 -19..-14
+k:brocade 12 6..8 -15;13 7..8 -15
+@shale 22 -1 -16
+# Two kilns and a stair up to the charcoal loft occupy the north-west lane.
+@mercer -18 0 -19 S
+air -22..-19 10..23 -27..-24;-23..-21 7..20 -24..-20
+k:shutter -20..-19 0..2 -26
+k:kiln -21..-18 5 -18;-20 6 -18
+k:window -18 6 -18
+k:azure -15 7 -18
+dark_oak_log[axis=x] -22..-15 9 -22;-21..-17 13 -24
+k:oak -21 5..12 -22
+@shale -15 -1 -13 E
+@bank -24 0 -17 E
+@muffle -19 0 -9 S
+@muffle -11 0 -9 S
+air -12..-9 4..9 -11..-8;-13..-12 3..7 -10..-8;-10..-9 2..5 -8..-7
+k:kiln -11 3..4 -10;-12 4 -10;-11 4 -9
+k:crack -12 1..3 -8;-11 2 -8;-11 3 -8
+k:rift -11 2 -8
+!drum -10 0 -7
+!chips -9 0 -6
+@ash -8 0 -10 W
+@bank -23 0 -8 E
+!barricade -17 0 -5
+!wagon -24 0 -6
+# The southern turn is framed by two different damaged houses and the crossing above it.
+@mercer -13 0 18 E
+@clamp 13 0 18 W
+@loft 0 0 19
+@halfhouse -19 0 9 E
+@coal 19 0 14 W
+k:shutter -26 0..2 10..11;26 0..2 12..13
+air -16..-12 14..24 20..23;-19..-17 16..21 21..23
+dark_oak_log[axis=x] -18..-12 14 20
+k:oak -15 10..14 20
+k:damask -12 10..12 16;-12 10 15
+k:ruby -12 6 15
+k:ice -12 11 17
+k:azure 12 11 18;12 12 18
+@ivy -12 8 20 E
+!handcart -11 0 13
+!mantlet -8 0 12
+!barricade -9 0 10 S
+!votive -7 0 13
+!splinter -5 0 17
+@ash -4 0 13 W
+@worm 6 -1 14
+!chips 6 0 14;7 0 15
+@bank 16 0 24
+@bank -15 0 24
+!cloister 24 0 24 S
+!cross 24 0 22 W
+!tomb 24 0 21 W
+!votive 24 0 19
+@shale 10 -1 22
+@debris -23 0 20
+@bank -24 0 24
+@copse -19 0 21
+@shale -15 -1 7 S
+!cage -20 0 5 S
+@branched -13 0 6 W
+k:rift -11 0 5
+k:crack -11 -1 4;-10 -1 4;-10 -1 5;-9 -1 5;-9 -1 6
+air 4 19 -23..-21;-23 14 -27..-25;11 22 18
+k:oak 21 5..8 -18
+dark_oak_log[axis=x] 19..22 8 -18
+# Crown-glass frames stacked outside the south door.
+k:oak 12 0..3 13;12 0..3 16
+dark_oak_log[axis=z] 12 3 13..16
+k:azure 12 0 14;12 1 15
+k:ice 12 1 14;12 0 15
+spruce_trapdoor[open=true,w] 11 0 14..15
+!chips 10 0 13
+k:oak 21 0..4 -18
+dark_oak_log[axis=z] 21 4 -22..-18;19 8 -21..-18
+tuff_brick_stairs[n] 21 0 -17

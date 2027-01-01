@@ -1,0 +1,18 @@
+# One screen in the glass sellers' arcade. Inset rolled panes, air behind the tracery.
+k:soot -2..2 0 0
+k:pale -2 1..11 0;2 1..11 0
+k:coping -2..2 1 0;-2..2 10 0
+k:stone -2 8..9 0;2 8..9 0;-1..1 9 0
+k:azure -1 2..6 1;1 2..6 1;0 7 1
+k:ice 0 2..6 1;-1 7 1;1 7 1
+k:ruby 0 5 1;0 8 1
+tuff_brick_wall 0 2..5 0;-2 1..7 -1;2 1..7 -1
+iron_bars -1..1 4 0
+tuff_brick_stairs[w,half=top] -1 7 0
+tuff_brick_stairs[e,half=top] 1 7 0
+k:stone -1 8 0;1 8 0
+polished_tuff_stairs[n,half=top] 0 8 0
+k:coping -2 8 -1;2 8 -1;-1..1 1 -1
+k:rosette 0 9 -1
+polished_tuff_stairs[e] -1 9 -1
+polished_tuff_stairs[w] 1 9 -1
