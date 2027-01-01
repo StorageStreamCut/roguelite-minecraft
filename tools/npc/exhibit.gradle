@@ -1,0 +1,38 @@
+// Run from a disposable archive of B-R01 (4941b54). No changes to B's sources.
+gradle.beforeProject { project ->
+    if (project.parent == null) project.afterEvaluate {
+        def tools = new File(project.property('npcTools').toString()).canonicalFile
+        def dir = project.file(project.property('clientDir')).canonicalFile
+        if (dir.parentFile != project.file('.tools/d-r01').canonicalFile ||
+            project.findProperty('probe') != 'npc-art' || dir.exists()) {
+            throw new GradleException('Choose a new .tools/d-r01/<session> and -Pprobe=npc-art')
+        }
+        project.sourceSets.dev.java.srcDir(new File(tools, 'exhibit'))
+        project.sourceSets.dev.resources.srcDir(new File(tools, '../../src/main/resources'))
+        project.neoForge.runs.client.programArguments.addAll '--width', '1280', '--height', '720'
+        project.tasks.named('runClient').configure {
+            doFirst {
+                def world = project.file('art/tidewatch/world/LastCitadel-BR01')
+                if (!new File(world,'level.dat').isFile() || dir.exists() && dir.list().length) {
+                    throw new GradleException('Missing B-R01 or non-empty session')
+                }
+                project.copy {
+                    from world
+                    into new File(dir, 'saves/LastCitadel-BR01')
+                }
+                new File(dir,'options.txt').text = '''version:3955
+onboardAccessibility:false
+pauseOnLostFocus:false
+renderDistance:7
+simulationDistance:5
+gamma:0.68
+fovEffectScale:0.0
+bobView:false
+soundCategory_master:0.0
+showAutosaveIndicator:false
+enableVsync:false
+'''
+            }
+        }
+    }
+}

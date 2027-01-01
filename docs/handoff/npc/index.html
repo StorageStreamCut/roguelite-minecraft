@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Жители Прилива · D-R01</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101719;color:#ece3cf;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1900px,96%);margin:0 auto;padding:24px 0}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:18px}
+h1,h2,p{margin:0} h1,h2{font:400 clamp(24px,3vw,44px)/1.22 Georgia,serif} h2{font-size:24px}
+.mark{color:#d8aa70;font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:4px}
+small,p{color:#bcc8c5}p{max-width:72ch;font-size:15px}
+button,a{cursor:pointer;color:inherit;background:#182225;border:1px solid #3b494a;font:inherit;font-size:14px;padding:8px 14px;border-radius:4px;text-decoration:none}
+button[aria-pressed=true]{color:#102226;background:#e1c296;border-color:#e1c296}
+button:hover,a:hover{border-color:#e1c296}
+button:focus-visible,a:focus-visible{outline:2px solid #e1c296;outline-offset:3px}
+#scene{display:flex;align-items:center;justify-content:center;overflow:auto;background:#0a0f10;border:1px solid #364445;min-height:180px;height:min(70vh,44vw);cursor:zoom-in}
+#scene img{object-fit:contain;display:block;width:100%;height:100%}
+#scene.full{align-items:flex-start;justify-content:flex-start;cursor:zoom-out}
+#scene.full img{width:auto;height:auto;max-width:none;flex:none}
+.row{margin:18px 0 22px}
+nav{gap:6px;justify-content:flex-start}
+footer{padding-top:12px;border-top:1px solid #364445;font-size:13px;color:#99aaa8}
+@media(max-width:780px){#scene{height:56vh}#scene.wide{height:44vw}main{padding-top:12px}button,a{padding:7px 10px}nav{gap:5px}}
+</style>
+<main>
+<header>
+<div><div class="mark">Last Citadel &nbsp; / &nbsp; D-R01</div><h1>Жители Прилива</h1></div>
+<nav aria-label="Ракурс" id="nav"></nav>
+</header>
+<div id="scene" class="wide"><img id="photo"></div>
+<div class="row"><div aria-live="polite"><h2 id="title"></h2><p id="caption"></p></div><nav><button id="zoom">Масштаб 1:1</button><a id="save">Скачать PNG</a></nav></div>
+<footer><span>Minecraft Java 1.21.1 · NeoForge 21.1.269 · Цитадель B-R01</span><span>← → &nbsp; сменить кадр &nbsp; · &nbsp; щелчок по кадру меняет масштаб</span></footer>
+</main>
+<script>
+const frames=[
+['front','Спереди','Площадь у розы ветров','Слева направо — стражник, тавернщик, ткачиха и игрок в обычном масштабе.'],
+['rear','Сзади','Вид со спины','Стальные пластины и кольчуга, ремни передника и узел платка с рулоном сукна.'],
+['watch','Стражник','Казармы','Широкие поля шлема, шрам под глазом, знак башни на разрезном табарде.'],
+['copper-star','Тавернщик','«Медная звезда»','Закатанные рукава, полотенце за поясом и дубовая кружка в левой руке.'],
+['looms','Ткачиха','Улица ткачей','Коса с перевязью, асимметричный подол и катушки цветной нити.']
+]
+const src=Object.fromEntries(frames.map(([key])=>[key,key+'.png']))
+const $=s=>document.getElementById(s)
+let index=0
+frames.forEach(([key,name],i)=>{
+ const btn=document.createElement('button')
+ btn.textContent=name; btn.onclick=()=>show(i); $('nav').append(btn)
+})
+function full(b){
+ $('scene').classList.toggle('full',b)
+ $('zoom').textContent=b?'Вписать в окно':'Масштаб 1:1'
+ if(b) requestAnimationFrame(()=>{let s=$('scene');s.scrollLeft=(s.scrollWidth-s.clientWidth)/2;s.scrollTop=(s.scrollHeight-s.clientHeight)/2})
+}
+function show(k){
+ index=(k+frames.length)%frames.length
+ const [key,name,title,caption]=frames[index]
+ full(false); $('scene').classList.toggle('wide',index<2)
+ $('title').textContent=title; $('caption').textContent=caption
+ $('photo').src=src[key]; $('photo').alt=name+' · '+caption
+ $('save').href=src[key]; $('save').download='D-R01-'+key+'.png'
+ Array.from($('nav').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+}
+$('zoom').onclick=$('scene').onclick=()=>full(!$('scene').classList.contains('full'))
+window.onkeydown=e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1);if(e.key==='Escape')full(false)}
+show(0)
+</script></html>

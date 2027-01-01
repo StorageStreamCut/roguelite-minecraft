@@ -1,0 +1,219 @@
+package dev.lastcitadel.exhibit;
+
+import com.google.gson.*;
+import com.mojang.blaze3d.vertex.*;
+import com.mojang.math.Axis;
+import java.nio.file.*;
+import java.util.*;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.Screenshot;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.*;
+import org.joml.Vector3f;
+
+/** Static, local client-only proof. Box conventions from C-R04's OathsView (e86e9d0). */
+@EventBusSubscriber(modid="lastcitadel", value=Dist.CLIENT)
+public final class HarbourView {
+    private static final String SAVE="LastCitadel-BR01";
+    private static final String[] IDS={"guard","innkeeper","weaver"};
+    private record Shot(String name, double x, int y, double z, float yaw, float pitch,
+                        int fov, double range, int actor, float turn) {
+        boolean group() { return actor < 0; }
+    }
+    private static final Shot[] SHOTS = {
+        new Shot("front", .5,83,-39.25,180,5.4f,31,5.10,-1,0),
+        new Shot("rear", .5,83,-39.25,180,5.4f,31,5.10,-1,180),
+        new Shot("watch", -40.5,83,-61.32,180,7.8f,47,3.38,0,19),
+        new Shot("copper-star", .75,81,29.52,90,10,35,3.98,1,12),
+        new Shot("looms", 17.4,83,-44.5,-90,8.75f,32,4.32,2,24)
+    };
+    private static final String[] SIDES={"north","south","east","west","up","down"};
+    private static final int[][] AXES={{-3,1,-2},{3,-1,-2},{1,3,-2},{-1,-3,-2},{2,1,-3},{-2,1,3}};
+    private static final Map<String,JsonObject> models=new LinkedHashMap<>();
+    private static boolean opened,finished;
+    private static volatile boolean ready,busy;
+    private static volatile Exception failure;
+    private static int ticks,frames,view;
+    private static Path root;
+    private static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath("lastcitadel",path);
+    }
+    private static float f(JsonArray a,int i){return a.get(i).getAsFloat();}
+    private static void transform(PoseStack p, JsonArray pos,JsonArray rot){
+        p.translate(f(pos,0),f(pos,1),f(pos,2));
+        p.mulPose(Axis.ZP.rotationDegrees(f(rot,2)));p.mulPose(Axis.YP.rotationDegrees(f(rot,1)));p.mulPose(Axis.XP.rotationDegrees(f(rot,0)));
+    }
+    private static Vector3f axis(int code,JsonArray size){
+        int k=Math.abs(code)-1;return new Vector3f().setComponent(k,Math.signum(code)*f(size,k)*.5f);
+    }
+    private static void box(PoseStack p,VertexConsumer out,JsonObject box,JsonArray atlas,int light){
+        p.pushPose();transform(p,box.getAsJsonArray("center"),box.getAsJsonArray("rotation"));
+        var size=box.getAsJsonArray("size");
+        for(int i=0;i<6;i++){
+            var uv=box.getAsJsonObject("uv").getAsJsonArray(SIDES[i]);
+            var n=axis(AXES[i][0],size);var u=axis(AXES[i][1],size);var v=axis(AXES[i][2],size);
+            var normal=new Vector3f(n).normalize();
+            for(int j=0;j<4;j++){
+                int a=(j==1||j==2)?1:-1,b=j>=2?1:-1;
+                var vertex=new Vector3f(n).fma(a,u).fma(b,v);
+                out.addVertex(p.last().pose(),vertex.x,vertex.y,vertex.z).setColor(255,255,255,255)
+                    .setUv(f(uv,a>0?2:0)/f(atlas,0),f(uv,b>0?3:1)/f(atlas,1))
+                    .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(p.last(),normal.x,normal.y,normal.z);
+            }
+        }
+        p.popPose();
+    }
+    private static void part(PoseStack p, VertexConsumer out, JsonObject model,
+                             JsonObject pose, int light, String name) {
+        var nodes = model.getAsJsonObject("nodes");
+        var node = nodes.getAsJsonObject(name);
+        p.pushPose();
+        transform(p, node.getAsJsonArray("offset"),
+                pose.getAsJsonArray(name));
+        for (var b : node.getAsJsonArray("boxes")) {
+            box(p, out, b.getAsJsonObject(), model.getAsJsonArray("atlas"), light);
+        }
+        for (String child : nodes.keySet()) {
+            var link = nodes.getAsJsonObject(child);
+            var parent = link.get("parent");
+            if (!parent.isJsonNull() && name.equals(parent.getAsString())) {
+                part(p, out, model, pose, light, child);
+            }
+        }
+        p.popPose();
+    }
+
+    // The stand uses meshes without entities, so draw the vanilla contact shadow explicitly.
+    private static void shadow(PoseStack p, VertexConsumer out) {
+        for (int j = 0; j < 4; j++) {
+            float u = j >= 2 ? 1 : 0;
+            float v = j == 1 || j == 2 ? 1 : 0;
+            out.addVertex(p.last().pose(), (u - .5f) * 1.58f, -.007f, (v - .5f) * 1.06f)
+                    .setColor(255,255,255,158).setUv(u,v).setOverlay(OverlayTexture.NO_OVERLAY)
+                    .setLight(15728880).setNormal(p.last(),0,1,0);
+        }
+    }
+
+    @SubscribeEvent
+    public static void render(RenderLevelStageEvent event) {
+        if (!ready || finished || event.getStage()!=RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;
+        var mc=Minecraft.getInstance();
+        var cam=event.getCamera().getPosition();
+        var stack=event.getPoseStack();
+        var buffers=mc.renderBuffers().bufferSource();
+        Shot shot=SHOTS[view];
+        var ground=RenderType.entityShadow(ResourceLocation.withDefaultNamespace("textures/misc/shadow.png"));
+        double[] x={-2.05,-.55,.90,2.25};
+        float[] angle={12,6,-9,-18};
+        stack.pushPose();
+        stack.translate(shot.x-cam.x,shot.y+.01-cam.y,shot.z-cam.z);
+        stack.mulPose(Axis.YP.rotationDegrees(180-shot.yaw));
+        stack.translate(0,0,-shot.range);
+        for (int i=0;i<4;i++) {
+            if (!shot.group() && i!=shot.actor) continue;
+            stack.pushPose();
+            if (shot.group()) stack.translate(x[i],0,0);
+            shadow(stack,buffers.getBuffer(ground));
+            buffers.endBatch(ground);
+            stack.mulPose(Axis.YP.rotationDegrees(shot.turn+(shot.group()?angle[i]:0)));
+            double yaw=Math.toRadians(shot.yaw);
+            double off=shot.group()?x[i]:0;
+            int light=LevelRenderer.getLightColor(mc.level,BlockPos.containing(
+                shot.x-shot.range*Math.sin(yaw)-off*Math.cos(yaw), shot.y+1.55,
+                shot.z+shot.range*Math.cos(yaw)-off*Math.sin(yaw)));
+            if (i==3) {
+                // Render the live local player at native scale. No skin or player model in the pack.
+                stack.mulPose(Axis.YP.rotationDegrees(mc.player.yBodyRot));
+                mc.getEntityRenderDispatcher().getRenderer(mc.player)
+                    .render(mc.player,mc.player.getYRot(),1,stack,buffers,light);
+                buffers.endBatch();
+            } else {
+                var model=models.get(IDS[i]);
+                var type=RenderType.entityCutoutNoCull(ResourceLocation.parse(model.get("texture").getAsString()));
+                stack.scale(.0625f,.0625f,-.0625f);
+                part(stack,buffers.getBuffer(type),model,
+                    model.getAsJsonObject("poses").getAsJsonObject("presentation"),light,"root");
+                buffers.endBatch(type);
+            }
+            stack.popPose();
+        }
+        stack.popPose();
+    }
+
+    @SubscribeEvent
+    public static void tick(ClientTickEvent.Post event) {
+        if (finished || !"npc-art".equals(System.getProperty("lastcitadel.probe"))) return;
+        var mc=Minecraft.getInstance();
+        try {
+            if (failure!=null) throw failure;
+            if (++ticks>12000) throw new IllegalStateException("Frame timeout: "+view);
+            if (!opened) {
+                if (mc.getOverlay()!=null || !(mc.screen instanceof TitleScreen) || !mc.isGameLoadFinished()) return;
+                root=mc.gameDirectory.toPath().toAbsolutePath().normalize();
+                if (!root.getParent().endsWith("d-r01")) throw new IllegalStateException("Use private profile");
+                for (String key: IDS) {
+                    try (var in=mc.getResourceManager().openAsReader(id("figures/npc/"+key+".json"))) {
+                        models.put(key,JsonParser.parseReader(in).getAsJsonObject());
+                    }
+                }
+                opened=true;
+                mc.createWorldOpenFlows().openWorld(SAVE,()->failure=new IllegalStateException("Open failed"));
+                return;
+            }
+            var server=mc.getSingleplayerServer();
+            if (server==null || mc.level==null || mc.player==null || busy) return;
+            var shot=SHOTS[view];
+            if (!ready) {
+                busy=true;
+                var playerId=mc.player.getUUID();
+                server.execute(()->{
+                    try {
+                        var player=server.getPlayerList().getPlayer(playerId);
+                        if (!SAVE.equals(server.getWorldData().getLevelName())) throw new IllegalStateException("Wrong save");
+                        player.serverLevel().setDayTime(5400);
+                        player.teleportTo(player.serverLevel(),shot.x,shot.y,shot.z,shot.yaw,shot.pitch);
+                        ready=true;
+                    } catch (Exception ex) { failure=ex; }
+                    finally { busy=false; }
+                });
+                return;
+            }
+            if (mc.screen!=null || mc.getOverlay()!=null || mc.player.distanceToSqr(shot.x,shot.y,shot.z)>.001) return;
+            mc.options.hideGui=true;
+            mc.options.fov().set(shot.fov);
+            mc.player.setXRot(shot.pitch);
+            mc.player.setYRot(shot.yaw);
+            mc.player.setYHeadRot(shot.yaw);
+            mc.player.yBodyRot=shot.yaw;
+            int w=shot.group()?3072:1600, h=shot.group()?1344:1440;
+            if (mc.getWindow().getHeight()!=h || mc.getWindow().getWidth()!=w) {
+                mc.getWindow().setWidth(w);
+                mc.getWindow().setHeight(h);
+                mc.resizeDisplay();
+            }
+            if (++frames<(view==0?300:22) || (!mc.levelRenderer.hasRenderedAllSections() && frames<175)) return;
+            try (var image=Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
+                image.writeToFile(root.resolve(shot.name+".png"));
+            }
+            System.out.println("D-R01 "+shot.name+" "+mc.player.position());
+            ready=false;
+            frames=0;
+            if (++view==SHOTS.length) {
+                finished=true;
+                mc.stop();
+            }
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            finished=true;
+            mc.stop();
+        }
+    }
+}
