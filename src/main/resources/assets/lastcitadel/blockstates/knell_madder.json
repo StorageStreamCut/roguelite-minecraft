@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/madder0"
+      },
+      {
+        "model": "lastcitadel:block/knell/madder1"
+      }
+    ]
+  }
+}

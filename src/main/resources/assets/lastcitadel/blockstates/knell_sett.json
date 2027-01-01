@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/sett0"
+      },
+      {
+        "model": "lastcitadel:block/knell/sett1"
+      },
+      {
+        "model": "lastcitadel:block/knell/sett2"
+      },
+      {
+        "model": "lastcitadel:block/knell/sett3"
+      },
+      {
+        "model": "lastcitadel:block/knell/sett4"
+      }
+    ]
+  }
+}

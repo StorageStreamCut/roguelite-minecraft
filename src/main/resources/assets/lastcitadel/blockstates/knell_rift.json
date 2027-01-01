@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/rift0"
+      },
+      {
+        "model": "lastcitadel:block/knell/rift1"
+      },
+      {
+        "model": "lastcitadel:block/knell/rift2"
+      },
+      {
+        "model": "lastcitadel:block/knell/rift3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/oak0"
+      },
+      {
+        "model": "lastcitadel:block/knell/oak1"
+      },
+      {
+        "model": "lastcitadel:block/knell/oak2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/shingles0"
+      },
+      {
+        "model": "lastcitadel:block/knell/shingles1"
+      },
+      {
+        "model": "lastcitadel:block/knell/shingles2"
+      }
+    ]
+  }
+}

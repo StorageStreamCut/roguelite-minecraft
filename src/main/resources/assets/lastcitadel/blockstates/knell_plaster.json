@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/plaster0"
+      },
+      {
+        "model": "lastcitadel:block/knell/plaster1"
+      },
+      {
+        "model": "lastcitadel:block/knell/plaster2"
+      },
+      {
+        "model": "lastcitadel:block/knell/plaster3"
+      }
+    ]
+  }
+}

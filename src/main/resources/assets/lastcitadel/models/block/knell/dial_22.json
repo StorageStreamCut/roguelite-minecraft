@@ -1,0 +1,52 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "face": "lastcitadel:block/knell/dial_22",
+    "wall": "lastcitadel:block/knell/soot0",
+    "particle": "#face"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#face",
+          "cullface": "north",
+          "neoforge_data": {
+            "block_light": 10,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#wall",
+          "cullface": "east"
+        },
+        "south": {
+          "texture": "#wall",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#wall",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#wall",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#wall",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

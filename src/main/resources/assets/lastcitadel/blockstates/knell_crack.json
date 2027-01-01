@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/crack0"
+      },
+      {
+        "model": "lastcitadel:block/knell/crack1"
+      },
+      {
+        "model": "lastcitadel:block/knell/crack2"
+      },
+      {
+        "model": "lastcitadel:block/knell/crack3"
+      }
+    ]
+  }
+}

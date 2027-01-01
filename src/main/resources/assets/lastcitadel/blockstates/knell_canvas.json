@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/canvas0"
+      },
+      {
+        "model": "lastcitadel:block/knell/canvas1"
+      }
+    ]
+  }
+}

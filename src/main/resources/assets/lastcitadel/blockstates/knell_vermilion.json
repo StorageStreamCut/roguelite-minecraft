@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/knell/vermilion0"
+      },
+      {
+        "model": "lastcitadel:block/knell/vermilion1"
+      },
+      {
+        "model": "lastcitadel:block/knell/vermilion2"
+      }
+    ]
+  }
+}
