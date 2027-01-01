@@ -94,6 +94,10 @@
     <div id="principles" class="principles"></div>
   </section>
   <section>
+    <h2>Все 24 прототипа в настоящем клиенте Minecraft 1.21.1 (без шейдеров)</h2>
+    <img src="../handoff/cosmetics/mc_overview_24.webp" alt="24 прототипа в Minecraft 1.21.1" style="width:100%;border-radius:6px;border:1px solid var(--line);cursor:zoom-in;display:block" onclick="zoom(this.src)">
+  </section>
+  <section>
     <h2>24 готовых 3D-прототипа (по 2 в каждой из 12 категорий)</h2>
     <div id="protos" class="proto-grid"></div>
   </section>
@@ -159,9 +163,13 @@ fetch('./concepts.json').then(r => r.json()).then(data => {
   addTab('', `Все (${data.concepts.length})`);
   data.categories.forEach(c => addTab(c.id, `${c.code} ${c.name_ru} (${c.count})`));
 
+  const REL_BASE = 'https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2';
   const pWrap = document.getElementById('protos');
   data.concepts.filter(c => c.prototype).forEach(c => {
     const el = document.createElement('div'); el.className = `proto-card ${c.rarity}`;
+    const vidLinks = c.animated
+      ? `<a href="${REL_BASE}/${c.asset_id}_1x.mp4" target="_blank" rel="noopener">Видео 1×</a><a href="${REL_BASE}/${c.asset_id}_025x.mp4" target="_blank" rel="noopener">Видео 0,25×</a>`
+      : '';
     el.innerHTML = `
       <div class="card-head"><h3>#${String(c.num).padStart(3,'0')} · ${c.name_ru}</h3><span class="tier ${c.rarity}">${RAR_RU[c.rarity]}</span></div>
       <div class="cid" style="margin-bottom:6px">${c.code} · ${c.category_ru} · ${c.animated ? 'анимированный' : 'статичный'} · socket: ${c.socket}</div>
@@ -169,6 +177,7 @@ fetch('./concepts.json').then(r => r.json()).then(data => {
       <div class="proto-links">
         <a href="#" onclick="zoom('../handoff/cosmetics/${c.asset_id}_classes.webp');return false;">4 класса / фазы</a>
         <a href="#" onclick="zoom('../handoff/cosmetics/mc_${c.asset_id}.webp');return false;">Minecraft 1.21.1</a>
+        ${vidLinks}
         <a href="../../art/cosmetics/sources/${c.asset_id}.bbmodel">.bbmodel</a>
         <a href="../../art/cosmetics/sources/${c.asset_id}.blend">.blend</a>
         <a href="../../src/main/resources/assets/lastcitadel/figures/cosmetics/${c.asset_id}.json">figure.json</a>

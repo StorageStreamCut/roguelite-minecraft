@@ -1,0 +1,207 @@
+{
+  "release_tag": "cosmetics-media-v2",
+  "release_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/cosmetics-media-v2",
+  "asset_count": 40,
+  "assets": [
+    {
+      "name": "ashen_moth_wings_025x.mp4",
+      "size": 721207,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/ashen_moth_wings_025x.mp4"
+    },
+    {
+      "name": "ashen_moth_wings_1x.mp4",
+      "size": 945401,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/ashen_moth_wings_1x.mp4"
+    },
+    {
+      "name": "ashen_watch_cloak_025x.mp4",
+      "size": 541029,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/ashen_watch_cloak_025x.mp4"
+    },
+    {
+      "name": "ashen_watch_cloak_1x.mp4",
+      "size": 696441,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/ashen_watch_cloak_1x.mp4"
+    },
+    {
+      "name": "astral_quill_tome_025x.mp4",
+      "size": 619151,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/astral_quill_tome_025x.mp4"
+    },
+    {
+      "name": "astral_quill_tome_1x.mp4",
+      "size": 834207,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/astral_quill_tome_1x.mp4"
+    },
+    {
+      "name": "citadel_kneel_salute_025x.mp4",
+      "size": 538506,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/citadel_kneel_salute_025x.mp4"
+    },
+    {
+      "name": "citadel_kneel_salute_1x.mp4",
+      "size": 770280,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/citadel_kneel_salute_1x.mp4"
+    },
+    {
+      "name": "clockwork_lantern_raven_025x.mp4",
+      "size": 802864,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/clockwork_lantern_raven_025x.mp4"
+    },
+    {
+      "name": "clockwork_lantern_raven_1x.mp4",
+      "size": 1066216,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/clockwork_lantern_raven_1x.mp4"
+    },
+    {
+      "name": "eclipse_ascension_spawn_025x.mp4",
+      "size": 576502,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/eclipse_ascension_spawn_025x.mp4"
+    },
+    {
+      "name": "eclipse_ascension_spawn_1x.mp4",
+      "size": 851349,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/eclipse_ascension_spawn_1x.mp4"
+    },
+    {
+      "name": "eclipse_chain_wrap_025x.mp4",
+      "size": 835206,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/eclipse_chain_wrap_025x.mp4"
+    },
+    {
+      "name": "eclipse_chain_wrap_1x.mp4",
+      "size": 1007905,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/eclipse_chain_wrap_1x.mp4"
+    },
+    {
+      "name": "fractured_eclipse_halo_025x.mp4",
+      "size": 783503,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/fractured_eclipse_halo_025x.mp4"
+    },
+    {
+      "name": "fractured_eclipse_halo_1x.mp4",
+      "size": 960875,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/fractured_eclipse_halo_1x.mp4"
+    },
+    {
+      "name": "frost_abyss_spires_025x.mp4",
+      "size": 817991,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/frost_abyss_spires_025x.mp4"
+    },
+    {
+      "name": "frost_abyss_spires_1x.mp4",
+      "size": 999371,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/frost_abyss_spires_1x.mp4"
+    },
+    {
+      "name": "frostbite_shard_sheath_025x.mp4",
+      "size": 649550,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/frostbite_shard_sheath_025x.mp4"
+    },
+    {
+      "name": "frostbite_shard_sheath_1x.mp4",
+      "size": 800904,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/frostbite_shard_sheath_1x.mp4"
+    },
+    {
+      "name": "glacier_pelage_cape_025x.mp4",
+      "size": 649542,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/glacier_pelage_cape_025x.mp4"
+    },
+    {
+      "name": "glacier_pelage_cape_1x.mp4",
+      "size": 797571,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/glacier_pelage_cape_1x.mp4"
+    },
+    {
+      "name": "hearth_ember_trail_025x.mp4",
+      "size": 687260,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/hearth_ember_trail_025x.mp4"
+    },
+    {
+      "name": "hearth_ember_trail_1x.mp4",
+      "size": 851167,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/hearth_ember_trail_1x.mp4"
+    },
+    {
+      "name": "lantern_jelly_drifter_025x.mp4",
+      "size": 723601,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/lantern_jelly_drifter_025x.mp4"
+    },
+    {
+      "name": "lantern_jelly_drifter_1x.mp4",
+      "size": 887125,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/lantern_jelly_drifter_1x.mp4"
+    },
+    {
+      "name": "necrotic_wisp_braziers_025x.mp4",
+      "size": 818752,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/necrotic_wisp_braziers_025x.mp4"
+    },
+    {
+      "name": "necrotic_wisp_braziers_1x.mp4",
+      "size": 1040213,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/necrotic_wisp_braziers_1x.mp4"
+    },
+    {
+      "name": "ossuary_censer_belt_025x.mp4",
+      "size": 726763,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/ossuary_censer_belt_025x.mp4"
+    },
+    {
+      "name": "ossuary_censer_belt_1x.mp4",
+      "size": 924996,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/ossuary_censer_belt_1x.mp4"
+    },
+    {
+      "name": "reliquary_lantern_pack_025x.mp4",
+      "size": 719018,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/reliquary_lantern_pack_025x.mp4"
+    },
+    {
+      "name": "reliquary_lantern_pack_1x.mp4",
+      "size": 945492,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/reliquary_lantern_pack_1x.mp4"
+    },
+    {
+      "name": "salt_crystal_wake_025x.mp4",
+      "size": 647378,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/salt_crystal_wake_025x.mp4"
+    },
+    {
+      "name": "salt_crystal_wake_1x.mp4",
+      "size": 788075,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/salt_crystal_wake_1x.mp4"
+    },
+    {
+      "name": "shattered_brass_orrery_025x.mp4",
+      "size": 768818,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/shattered_brass_orrery_025x.mp4"
+    },
+    {
+      "name": "shattered_brass_orrery_1x.mp4",
+      "size": 1027215,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/shattered_brass_orrery_1x.mp4"
+    },
+    {
+      "name": "stained_glass_pinions_025x.mp4",
+      "size": 781238,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/stained_glass_pinions_025x.mp4"
+    },
+    {
+      "name": "stained_glass_pinions_1x.mp4",
+      "size": 948046,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/stained_glass_pinions_1x.mp4"
+    },
+    {
+      "name": "wyrm_ridge_pauldron_025x.mp4",
+      "size": 632779,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/wyrm_ridge_pauldron_025x.mp4"
+    },
+    {
+      "name": "wyrm_ridge_pauldron_1x.mp4",
+      "size": 781718,
+      "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/wyrm_ridge_pauldron_1x.mp4"
+    }
+  ]
+}

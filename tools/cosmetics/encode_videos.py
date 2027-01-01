@@ -44,7 +44,7 @@ def encode(frames_dir: Path, out_mp4: Path, fps: int = 30):
     scene.render.filepath = str(out_mp4)
 
     seq = scene.sequence_editor_create()
-    strips = getattr(seq, "strips", None) or getattr(seq, "sequences")
+    strips = seq.strips if hasattr(seq, "strips") else seq.sequences
     strip = strips.new_image(
         name="Frames",
         filepath=str(frames[0]),

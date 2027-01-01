@@ -1,0 +1,35 @@
+# Handoff — Временный арт-агент косметики (`feature/cosmetic-accessories`)
+
+**Статус:** `WAITING_FOR_APPROVAL` · **Дата:** `02.01.2027`
+**База ветки:** `origin/main` (`0df3a72`, уже содержит правила `QA-I03`) · **Ветки A/B/C/D/E/F не затрагивались.**
+**Context Mode:** локальный `context-mode` установлен для Codex; в сессии Antigravity инструменты MCP `ctx_*` не подключены, вся работа и проверки выполнены локально без передачи данных во внешние сервисы.
+
+## Что выполнено
+
+| Пункт | Фактический результат |
+| --- | --- |
+| 1. Референсы и принципы | Сформулированы 5 визуальных правил коллекции «Реликвии Пепла и Клятвы» (материальная сдержанность, форма важнее VFX, асимметрия, пиксельная плотность `128×128` Nearest, совместимость с 4 классами C-R05) + 4 визуальных уровня редкости без цен и статов. |
+| 2. Каталог ≥240 концептов | **`240` оригинальных концептов** (`12` категорий × `20`, `12` тем, нумерация `#001–#240` / `C01-01..C12-20`) в [concepts.json](../cosmetics/concepts.json). Автопроверка подтвердила 0 дубликатов `asset_id` и русских названий. |
+| 3. Отдельные визуальные эскизы | **`240` индивидуальных WebP-эскизов** (`420×480`, **`3,01 MiB`** суммарно) в `docs/handoff/cosmetics/sketches/001.webp–240.webp`. *(Честная пометка: это процедурные силуэтные drafting-карточки, а не 240 отдельных 3D-рендеров или AI-картинок.)* |
+| 4. 24 3D-прототипа (≥12 анимир.) | **`24` оригинальных прототипа** (по 2 в каждой из 12 категорий): **`20` анимированных + `4` статичных скульптурных эталона** (`porcelain_half_mask`, `plague_beak_visor`, `thorns_of_vespers`, `vespers_bell_pauldron`). Каждый имеет: `.bbmodel` (Blockbench 4.10), `.blend` (Blender 5.2 LTS с упакованной текстурой), атлас `128×128` RGBA (+ `_emissive.png`), C-R05 `figures/cosmetics/<id>.json`, NeoForge `idle.json` (у анимированных; у `ashen_watch_cloak`/`reliquary_lantern_pack`/`ashen_moth_wings` также `walk.json`). |
+| 5. Проверки QA и посадки | Blender QA: **`0` вырожденных граней, `0` отрицательных масштабов, `0` ошибок UV** на всех 24 моделях. По 4-ракурсному листу и листу посадки на 4 классах C-R05 (48 WebP) + общий ряд `overview_lineup.webp`. По ходу проверки исправлены: `shattered_brass_orrery` (сомкнутые кольца, перенос ниже глаз), `ashen_moth_wings` (запас над полом `+7,01` ед., стык крыльев), `vespers_bell_pauldron` (убраны выступавшие ремни), `ashen_watch_cloak`/`reliquary_lantern_pack` (отступы от оружия), `citadel_kneel_salute`/`eclipse_ascension_spawn` (знаки `Rx` и оценка реальной Blender Action через `scene.frame_set`). |
+| 6. Minecraft 1.21.1 + видео | Изолированный dev-стенд `tools/cosmetics/exhibit.gradle` + `CosmeticsExhibit.java` (`BUILD SUCCESSFUL in 5m 6s`, **без** правок `src/main/java` и без попадания в основной JAR): сняты **все 24 скриншота** (`mc_<id>.webp` + сводный лист [mc_overview_24.webp](cosmetics/mc_overview_24.webp), `366,8 KiB`) и **40 H.264 видео (`1×` и `0,25×`, `1280×720`, `30 fps`, `30,48 MiB` суммарно)**. |
+| 7. GitHub Release Assets (`QA-I03`) | Все **40/40 MP4** загружены в пререлиз [`cosmetics-media-v2`](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/cosmetics-media-v2) (`prerelease: true`, `make_latest: false`, вне Git). Контрольные суммы: [videos.sha256](cosmetics/videos.sha256), метаданные: [release_assets.json](cosmetics/release_assets.json). |
+| 8. Интерактивный каталог | [catalog.html](../cosmetics/catalog.html) с вкладками 12 категорий, фильтрами по теме/редкости/3D/поиску, чекбоксами одобрения в `localStorage`, кнопкой копирования выбранных ID, ссылками на Minecraft-скриншоты, `1×`/`0,25×` видео и исходники. |
+
+## Контрольные точки и ограничения
+
+- **Checkpoint 1:** `dfd1e3f` (`447` файлов, `12,55 MiB` — концепты, 240 эскизов, 24 прототипа, 48 листов Blender).
+- **Checkpoint 2:** см. последний коммит ветки `feature/cosmetic-accessories` (24 Minecraft WebP + `mc_overview_24.webp`, `videos.sha256`, `release_assets.json`, `docs/cosmetics/README.md`, обновлённый `catalog.html`, этот handoff).
+- **В Git не попали:** `.mp4` (`0` файлов), `.tools/`, кэши Gradle, сторонние JAR и копии ассетов C-R05 (риги классов подгружались из локального временного каталога).
+- **Игровой код не менялся:** `src/main/java` чист; магазин, валюта, экипировка, цены и баланс отсутствуют.
+- **Проверенные ограничения / заметки для интегратора:**
+  1. На Воине/Следопыте походные ремни `sword_mount`/`bow_hook` слегка выглядят из-под плащей (`ashen_watch_cloak`, `glacier_pelage_cape`) — при интеграции скрывать/смещать походное снаряжение при надетом косметическом плаще.
+  2. `porcelain_half_mask` на Следопыте рекомендуется сдвигать на `-0.8 ед.` по `Z` относительно глубокого капюшона.
+  3. `eclipse_chain_wrap` и `frostbite_shard_sheath` отрендерены на демонстрационном клинке; в моде крепятся к кости активного оружия.
+  4. `citadel_kneel_salute` и `eclipse_ascension_spawn` показаны на самостоятельных манекенах; в игре ключи применяются напрямую к ригу класса.
+  5. Проверены без шейдеров (совместимо с профилем E v2 по умолчанию); работа под Iris/MakeUp, в мультиплеере и с полным боевым циклом не тестировалась.
+
+**Инструменты:** Python 3.12 (`Pillow 12.3.0`, `NumPy 2.5.4`), Blender `5.2.2 LTS` (EEVEE + встроенный FFmpeg H.264), JDK `21`, Minecraft `1.21.1` / NeoForge `21.1.269`.
+
+**Остановка:** `WAITING_FOR_APPROVAL`. Дальнейшее расширение коллекции и интеграция в основной мод не выполняются.
