@@ -1,0 +1,156 @@
+Last Citadel / A-R06 / 01.01.2027 / UTC+5 / Minecraft Java 1.21.1 / NeoForge 21.1.269
+Windows / Temurin 21.0.13.1+2 / Gradle 9.2.1 / modId lastcitadel
+
+Core      8c5fcc56faf70e6b97e207b60acaa4fb36bd1b05
+Gameplay  4941b540f05b6a282775808e392d04c1a16eec25
+Contract  7b37037127cbe41c967c06e46ebebd6c365c03cb
+Main R1.3 de1750b9943ea4043008de279d73b45c3b9a3af7
+A-R05     bbf714b172b27bee71d18801f2115e83cdb1c447 APPROVED
+Decision  f8fc1e4ce8f6659b821de5d4a34fe3285cf88ba0
+
+Сборка последней версии. Команды приведены из корня проекта.
+.\gradlew.bat --offline --console=plain --no-configuration-cache --max-workers=2 -Pfixture=false -PcoreCommit=8c5fcc56faf70e6b97e207b60acaa4fb36bd1b05 -PgameplayCommit=4941b540f05b6a282775808e392d04c1a16eec25 build -x test
+BUILD SUCCESSFUL in 15s
+Exit 0. Обычная конфигурация поставки, без тестового пакета данных.
+jar tf build/libs/lastcitadel-0.1.0.jar
+python tools/verify_jar.py build/libs/lastcitadel-0.1.0.jar
+1 975 записей, 278 классов. Нет fixture, Probe и ApproachReview.
+Оба SHA из META-INF/MANIFEST.MF сверены с Core и Gameplay выше.
+JAR SHA-256 4cea805eec9b794d4d5f37b75b52a89e1ac1f767b007f80d092f099d620b9df1
+HTML SHA-256 f4d67d1d581a10bf45371a272be71d9627bdeebd1f0c21c0830419f5ea3295c8
+Клиентский ресурс-пак B-R01 SHA-256 329bfbd77d6ae645a75c0fe1734debc337ff94eec94373438786d70c2209eb3b
+
+Адресная проверка в отдельной копии с теми же файлами src/main и src/test.
+.\gradlew.bat --offline --console=plain --no-configuration-cache --max-workers=2 -Pfixture=false assemble test --tests "*CombatApproachTest" --tests "*CommerceTest.chestOnceAndPersonalChoices" --tests "*CommerceTest.reviveRollbackAndNoDuplicateSpend" --tests "*CoopTest.repeatRestIsHiddenAndRejectedButReachableViaAnotherBranch" --tests "*CoopTest.merchantRaceAfterSharedRouteKeepsTwoViewsConsistent" --tests "*TerrainWaitTest"
+BUILD SUCCESSFUL in 28s
+Exit 0. Итоги JUnit XML
+CombatApproachTest   6/6   failures=0 errors=0 skipped=0
+CommerceTest         5/5   failures=0 errors=0 skipped=0
+CoopTest             2/2   failures=0 errors=0 skipped=0
+TerrainWaitTest      5/5   failures=0 errors=0 skipped=0
+В первом запуске три проверки выявили обращение к отсутствующему каталогу
+при переподключении. После исправления 12/12. С дополнительными проверками
+исчезновения врага и ожидания секции итог 18/18. Полный QA не запускался.
+
+Снимки сделаны в dev-среде. Отдельный сервер и один клиент на loopback.
+Временный серверный сценарий завершил только стартовый бой на тике 150.
+Ни одной команды на зачисление монет, зачистку охраны или выдачу наград.
+Сценарий клиента передвигался, применял умение, атаковал, взаимодействовал,
+отправлял ранний OPEN и повторял тот же пакет REWARD после получения награды.
+Пакет данных мира задавал ширину 4 и веса бронза 20, серебро 12, золото 4,
+торговец 14. Мобы, расстановка, урон, стоимость и таблицы лута штатные.
+Страховочное лечение при HP ниже 9 не сработало ни разу.
+Время в журналах по часам ПК. Ниже выборки строк из runServer и runClient.
+Метки AR06 выведены только сценарием съёмки. Не входят в JAR.
+
+I. Основной показ всех четырёх типов. Серверный код соответствует Core.
+Снимки до уточнения TerrainWait на клиенте. Процессы client 0, server 0.
+=== server ===
+[18:27:30] [Server thread/INFO] [minecraft/MinecraftServer]: There are 3 data pack(s) enabled: [vanilla (built-in)], [mod_data], [file/ar06-review (world)]
+[18:29:01] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=0 kind=BATTLE seed=8838664149514276402 slot=1 rooms=4 entry=NODE
+[18:29:03] [Server thread/INFO] [de.la.LastCitadel/]: AR06 ENTER run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 stage=1 node=0 type=BATTLE seed=8838664149514276402 wallet=0 rooms=[kingdom/gate, kingdom/hall, kingdom/bridge, kingdom/crypt] previousActive=false
+[18:29:10] [Server thread/INFO] [de.la.LastCitadel/]: AR06 INTRO fast-forward stage=1 complete=true
+[18:29:11] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=4 kind=CHEST_BRONZE seed=-7396643845863210433 slot=2 rooms=3 entry=APPROACH
+[18:29:12] [Server thread/INFO] [de.la.LastCitadel/]: AR06 ENTER run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 stage=2 node=4 type=BATTLE seed=-7396643845863210433 wallet=0 rooms=[kingdom/vestry, kingdom/chapel, kingdom/seal] previousActive=false
+[18:29:19] [Server thread/INFO] [de.la.LastCitadel/]: AR06 DEATH run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=4 guard=55d0b1bc-8c28-4716-937e-f88aeabfc378 index=1 actor=true walletBefore=0
+[18:29:26] [Server thread/INFO] [de.la.LastCitadel/]: AR06 DEATH run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=4 guard=821939c6-6efc-4756-80c0-ad2b3fcb7e80 index=2 actor=true walletBefore=0
+[18:29:26] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=4 kind=CHEST_BRONZE seed=-7396643845863210433 slot=1 rooms=1 entry=NODE
+[18:29:27] [Server thread/INFO] [de.la.LastCitadel/]: AR06 ENTER run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 stage=2 node=4 type=CHEST_BRONZE seed=-7396643845863210433 wallet=20 rooms=[kingdom/bronze] previousActive=false
+[18:29:33] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=7 kind=MERCHANT seed=7197455384295628782 slot=2 rooms=3 entry=APPROACH
+[18:29:34] [Server thread/INFO] [de.la.LastCitadel/]: AR06 ENTER run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 stage=3 node=7 type=BATTLE seed=7197455384295628782 wallet=32 rooms=[kingdom/vestry, kingdom/chapel, kingdom/choir] previousActive=false
+[18:29:41] [Server thread/INFO] [de.la.LastCitadel/]: AR06 DEATH run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=7 guard=f7136718-0f53-4e7d-8b50-76a1aef370bc index=1 actor=true walletBefore=32
+[18:29:47] [Server thread/INFO] [de.la.LastCitadel/]: AR06 DEATH run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=7 guard=1f3f5f44-2f27-496a-8d22-4b5607f326b9 index=2 actor=true walletBefore=32
+[18:29:47] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=7 kind=MERCHANT seed=7197455384295628782 slot=1 rooms=1 entry=NODE
+[18:29:47] [Server thread/INFO] [de.la.LastCitadel/]: AR06 ENTER run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 stage=3 node=7 type=MERCHANT seed=7197455384295628782 wallet=52 rooms=[kingdom/market] previousActive=false
+[18:29:54] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=12 kind=CHEST_GOLD seed=7184878965722943884 slot=2 rooms=3 entry=APPROACH
+[18:29:55] [Server thread/INFO] [de.la.LastCitadel/]: AR06 ENTER run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 stage=4 node=12 type=BATTLE seed=7184878965722943884 wallet=42 rooms=[kingdom/gate, kingdom/chapel, kingdom/choir] previousActive=false
+[18:30:00] [Server thread/INFO] [de.la.LastCitadel/]: AR06 DEATH run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=12 guard=24a44dfe-93da-4a62-933e-b1575629055d index=1 actor=true walletBefore=42
+[18:30:08] [Server thread/INFO] [de.la.LastCitadel/]: AR06 DEATH run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=12 guard=203c2f8c-68c7-4dba-90e9-f8941f2e21ea index=2 actor=true walletBefore=42
+[18:30:08] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=12 kind=CHEST_GOLD seed=7184878965722943884 slot=1 rooms=1 entry=NODE
+[18:30:09] [Server thread/INFO] [de.la.LastCitadel/]: AR06 ENTER run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 stage=4 node=12 type=CHEST_GOLD seed=7184878965722943884 wallet=62 rooms=[kingdom/gold] previousActive=false
+[18:30:15] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=15 kind=CHEST_BRONZE seed=-7834659520950871946 slot=2 rooms=3 entry=APPROACH
+[18:30:15] [Server thread/INFO] [de.la.LastCitadel/]: AR06 ENTER run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 stage=5 node=15 type=BATTLE seed=-7834659520950871946 wallet=88 rooms=[kingdom/gate, kingdom/chapel, kingdom/crypt] previousActive=false
+[18:30:22] [Server thread/INFO] [de.la.LastCitadel/]: AR06 DEATH run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=15 guard=bbdea0b7-cf59-4ac6-aeaf-ff47fda1fe3d index=1 actor=true walletBefore=88
+[18:30:28] [Server thread/INFO] [de.la.LastCitadel/]: AR06 DEATH run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=15 guard=facb0819-18f6-4cdb-bf06-5946e0af5a2e index=2 actor=true walletBefore=88
+[18:30:28] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=15 kind=CHEST_BRONZE seed=-7834659520950871946 slot=1 rooms=1 entry=NODE
+[18:30:28] [Server thread/INFO] [de.la.LastCitadel/]: AR06 ENTER run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 stage=5 node=15 type=CHEST_BRONZE seed=-7834659520950871946 wallet=108 rooms=[kingdom/bronze] previousActive=false
+[18:30:34] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=18 kind=CHEST_SILVER seed=-3665774559752576256 slot=2 rooms=3 entry=APPROACH
+[18:30:35] [Server thread/INFO] [de.la.LastCitadel/]: AR06 ENTER run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 stage=6 node=18 type=BATTLE seed=-3665774559752576256 wallet=120 rooms=[kingdom/vestry, kingdom/hall, kingdom/choir] previousActive=false
+[18:30:43] [Server thread/INFO] [de.la.LastCitadel/]: AR06 DEATH run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=18 guard=da69c34f-464b-40f2-a642-c4e9c61dcdab index=1 actor=true walletBefore=120
+[18:30:48] [Server thread/INFO] [de.la.LastCitadel/]: AR06 DEATH run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=18 guard=41838f39-d1d0-4f60-835c-616fbf754e7e index=2 actor=true walletBefore=120
+[18:30:48] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 node=18 kind=CHEST_SILVER seed=-3665774559752576256 slot=1 rooms=1 entry=NODE
+[18:30:48] [Server thread/INFO] [de.la.LastCitadel/]: AR06 ENTER run=6f1e0627-50e8-45d3-9dc2-cfacb51ee4a8 stage=6 node=18 type=CHEST_SILVER seed=-3665774559752576256 wallet=140 rooms=[kingdom/silver] previousActive=false
+[18:30:57] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[18:30:57] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+BUILD SUCCESSFUL in 4m 12s
+
+=== client ===
+[18:29:10] [Render thread/INFO] [de.la.LastCitadel/]: AR06 MAP stage=1 current=0:BATTLE available=[1:MERCHANT, 2:CHEST_SILVER, 3:REST, 4:CHEST_BRONZE] select=4:CHEST_BRONZE wallet=0
+[18:29:16] [Render thread/INFO] [de.la.LastCitadel/]: AR06 LOCK type=CHEST_BRONZE node=4 stage=2 open=REWARD result=WRONG_PHASE wallet=0 options=0 kills=0/2
+[18:29:19] [Render thread/INFO] [de.la.LastCitadel/]: AR06 PROGRESS type=CHEST_BRONZE node=4 kills=1/2 wallet=0
+[18:29:27] [Render thread/INFO] [de.la.LastCitadel/]: AR06 UNLOCK type=CHEST_BRONZE node=4 stage=2 objective=Сундук доступен wallet=20 options=0 tick=1077
+[18:29:30] [Render thread/INFO] [de.la.LastCitadel/]: AR06 OPEN chest=CHEST_BRONZE stage=2 wallet=32 credit=12 options=3 reward=lastcitadel:stride
+[18:29:31] [Render thread/INFO] [de.la.LastCitadel/]: AR06 REPLAY request=eddbb363-1d3a-444c-97ec-c07182dd1491 node=4 result=DUPLICATE wallet=32 options=0 phase=ROUTE_SELECTION
+[18:29:32] [Render thread/INFO] [de.la.LastCitadel/]: AR06 MAP stage=2 current=4:CHEST_BRONZE available=[7:MERCHANT, 8:CHEST_SILVER] select=7:MERCHANT wallet=32
+[18:29:33] [Render thread/INFO] [de.la.LastCitadel/]: AR06 2-merchant-route tick=1195 hp=20.0 max=20.0 stage=2
+[18:29:39] [Render thread/INFO] [de.la.LastCitadel/]: AR06 LOCK type=MERCHANT node=7 stage=3 open=SHOP result=WRONG_PHASE wallet=32 options=0 kills=0/2
+[18:29:39] [Render thread/INFO] [de.la.LastCitadel/]: AR06 2-merchant-locked tick=1305 hp=20.0 max=20.0 stage=2
+[18:29:42] [Render thread/INFO] [de.la.LastCitadel/]: AR06 PROGRESS type=MERCHANT node=7 kills=1/2 wallet=32
+[18:29:45] [Render thread/INFO] [de.la.LastCitadel/]: AR06 2-merchant-partial tick=1423 hp=20.0 max=20.0 stage=2
+[18:29:47] [Render thread/INFO] [de.la.LastCitadel/]: AR06 UNLOCK type=MERCHANT node=7 stage=3 objective=Торговец доступен wallet=52 options=0 tick=1465
+[18:29:49] [Render thread/INFO] [de.la.LastCitadel/]: AR06 2-merchant-available tick=1497 hp=20.0 max=20.0 stage=2
+[18:29:50] [Render thread/INFO] [de.la.LastCitadel/]: AR06 SHOP node=7 wallet=52 item=lastcitadel:battle_axe price=10 options=3
+[18:29:51] [Render thread/INFO] [de.la.LastCitadel/]: AR06 2-merchant-shop tick=1539 hp=20.0 max=20.0 stage=2
+[18:29:52] [Render thread/INFO] [de.la.LastCitadel/]: AR06 PAID node=7 debit=10 wallet=42
+[18:29:52] [Render thread/INFO] [de.la.LastCitadel/]: AR06 2-merchant-paid tick=1557 hp=20.0 max=20.0 stage=2
+[18:29:53] [Render thread/INFO] [de.la.LastCitadel/]: AR06 MAP stage=3 current=7:MERCHANT available=[11:CHEST_BRONZE, 12:CHEST_GOLD] select=12:CHEST_GOLD wallet=42
+[18:29:58] [Render thread/INFO] [de.la.LastCitadel/]: AR06 LOCK type=CHEST_GOLD node=12 stage=4 open=REWARD result=WRONG_PHASE wallet=42 options=0 kills=0/2
+[18:30:00] [Render thread/INFO] [de.la.LastCitadel/]: AR06 PROGRESS type=CHEST_GOLD node=12 kills=1/2 wallet=42
+[18:30:09] [Render thread/INFO] [de.la.LastCitadel/]: AR06 UNLOCK type=CHEST_GOLD node=12 stage=4 objective=Сундук доступен wallet=62 options=0 tick=1895
+[18:30:12] [Render thread/INFO] [de.la.LastCitadel/]: AR06 OPEN chest=CHEST_GOLD stage=4 wallet=88 credit=26 options=3 reward=lastcitadel:ram_wave
+[18:30:14] [Render thread/INFO] [de.la.LastCitadel/]: AR06 MAP stage=4 current=12:CHEST_GOLD available=[15:CHEST_BRONZE, 16:CHEST_GOLD] select=15:CHEST_BRONZE wallet=88
+[18:30:19] [Render thread/INFO] [de.la.LastCitadel/]: AR06 LOCK type=CHEST_BRONZE node=15 stage=5 open=REWARD result=WRONG_PHASE wallet=88 options=0 kills=0/2
+[18:30:22] [Render thread/INFO] [de.la.LastCitadel/]: AR06 PROGRESS type=CHEST_BRONZE node=15 kills=1/2 wallet=88
+[18:30:28] [Render thread/INFO] [de.la.LastCitadel/]: AR06 UNLOCK type=CHEST_BRONZE node=15 stage=5 objective=Сундук доступен wallet=108 options=0 tick=2286
+[18:30:31] [Render thread/INFO] [de.la.LastCitadel/]: AR06 OPEN chest=CHEST_BRONZE stage=5 wallet=120 credit=12 options=3 reward=lastcitadel:stride
+[18:30:33] [Render thread/INFO] [de.la.LastCitadel/]: AR06 MAP stage=5 current=15:CHEST_BRONZE available=[18:CHEST_SILVER, 19:CHEST_BRONZE] select=18:CHEST_SILVER wallet=120
+[18:30:38] [Render thread/INFO] [de.la.LastCitadel/]: AR06 LOCK type=CHEST_SILVER node=18 stage=6 open=REWARD result=WRONG_PHASE wallet=120 options=0 kills=0/2
+[18:30:43] [Render thread/INFO] [de.la.LastCitadel/]: AR06 PROGRESS type=CHEST_SILVER node=18 kills=1/2 wallet=120
+[18:30:48] [Render thread/INFO] [de.la.LastCitadel/]: AR06 UNLOCK type=CHEST_SILVER node=18 stage=6 objective=Сундук доступен wallet=140 options=0 tick=2678
+[18:30:51] [Render thread/INFO] [de.la.LastCitadel/]: AR06 OPEN chest=CHEST_SILVER stage=6 wallet=158 credit=18 options=3 reward=lastcitadel:bleed
+[18:30:53] [Render thread/INFO] [de.la.LastCitadel/]: AR06 END covered=[CHEST_BRONZE, CHEST_SILVER, CHEST_GOLD, MERCHANT] total=4 wallet=158 replay=true
+[18:30:54] [Render thread/INFO] [de.la.LastCitadel/]: AR06 PASS tick=2802 hp=17.5 max=20.0 stage=6
+[18:30:54] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+BUILD SUCCESSFUL in 3m 25s
+
+II. Повторный вход на бронзовый узел в новом забеге на итоговых исходниках.
+Проверка загрузки зала при неизменном nodeId и отложенного повтора пакета.
+После закрытия экрана client проверил isLoaded и isSectionCompiled.
+Процессы client 0, server 0.
+=== server ===
+[18:36:33] [Server thread/INFO] [minecraft/MinecraftServer]: There are 3 data pack(s) enabled: [vanilla (built-in)], [mod_data], [file/ar06-review (world)]
+[18:37:35] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=d84f06bc-c583-45dc-b339-f9c96d2eb9a4 node=0 kind=BATTLE seed=4681350163699342787 slot=1 rooms=4 entry=NODE
+[18:37:36] [Server thread/INFO] [de.la.LastCitadel/]: AR06 ENTER run=d84f06bc-c583-45dc-b339-f9c96d2eb9a4 stage=1 node=0 type=BATTLE seed=4681350163699342787 wallet=0 rooms=[kingdom/vestry, kingdom/prison, kingdom/chapel, kingdom/choir] previousActive=false
+[18:37:44] [Server thread/INFO] [de.la.LastCitadel/]: AR06 INTRO fast-forward stage=1 complete=true
+[18:37:45] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=d84f06bc-c583-45dc-b339-f9c96d2eb9a4 node=1 kind=CHEST_BRONZE seed=-36586667806727410 slot=2 rooms=3 entry=APPROACH
+[18:37:46] [Server thread/INFO] [de.la.LastCitadel/]: AR06 ENTER run=d84f06bc-c583-45dc-b339-f9c96d2eb9a4 stage=2 node=1 type=BATTLE seed=-36586667806727410 wallet=0 rooms=[kingdom/vestry, kingdom/barracks, kingdom/crypt] previousActive=false
+[18:37:51] [Server thread/INFO] [de.la.LastCitadel/]: AR06 DEATH run=d84f06bc-c583-45dc-b339-f9c96d2eb9a4 node=1 guard=34c40079-1354-4de3-8fb4-e76f62b84b31 index=1 actor=true walletBefore=0
+[18:37:58] [Server thread/INFO] [de.la.LastCitadel/]: AR06 DEATH run=d84f06bc-c583-45dc-b339-f9c96d2eb9a4 node=1 guard=bf4ffb22-d5ec-43d0-9941-6af61d2d93e1 index=2 actor=true walletBefore=0
+[18:37:58] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=d84f06bc-c583-45dc-b339-f9c96d2eb9a4 node=1 kind=CHEST_BRONZE seed=-36586667806727410 slot=1 rooms=1 entry=NODE
+[18:37:59] [Server thread/INFO] [de.la.LastCitadel/]: AR06 ENTER run=d84f06bc-c583-45dc-b339-f9c96d2eb9a4 stage=2 node=1 type=CHEST_BRONZE seed=-36586667806727410 wallet=20 rooms=[kingdom/bronze] previousActive=false
+[18:38:11] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[18:38:11] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+BUILD SUCCESSFUL in 2m 11s
+
+=== client ===
+[18:37:44] [Render thread/INFO] [de.la.LastCitadel/]: AR06 MAP stage=1 current=0:BATTLE available=[1:CHEST_BRONZE, 2:MERCHANT, 3:CHEST_SILVER, 4:CHEST_GOLD] select=1:CHEST_BRONZE wallet=0
+[18:37:49] [Render thread/INFO] [de.la.LastCitadel/]: AR06 LOCK type=CHEST_BRONZE node=1 stage=2 open=REWARD result=WRONG_PHASE wallet=0 options=0 kills=0/2
+[18:37:51] [Render thread/INFO] [de.la.LastCitadel/]: AR06 PROGRESS type=CHEST_BRONZE node=1 kills=1/2 wallet=0
+[18:38:00] [Render thread/INFO] [de.la.LastCitadel/]: AR06 ARRIVAL node=1 stage=2 loaded=true compiled=true pos=BlockPos{x=1034, y=81, z=6}
+[18:38:00] [Render thread/INFO] [de.la.LastCitadel/]: AR06 UNLOCK type=CHEST_BRONZE node=1 stage=2 objective=Сундук доступен wallet=20 options=0 tick=1042
+[18:38:02] [Render thread/INFO] [de.la.LastCitadel/]: AR06 OPEN chest=CHEST_BRONZE stage=2 wallet=32 credit=12 options=3 reward=lastcitadel:focus
+[18:38:08] [Render thread/INFO] [de.la.LastCitadel/]: AR06 REPLAY request=762a2c8c-4f02-4ef7-91ce-b61c07d9c0cc node=1 result=DUPLICATE wallet=32 options=0 phase=ROUTE_SELECTION
+[18:38:09] [Render thread/INFO] [de.la.LastCitadel/]: AR06 END covered=[CHEST_BRONZE] total=1 wallet=32 replay=true
+[18:38:10] [Render thread/INFO] [de.la.LastCitadel/]: AR06 PASS tick=1248 hp=20.0 max=20.0 stage=2
+[18:38:10] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+BUILD SUCCESSFUL in 1m 37s
