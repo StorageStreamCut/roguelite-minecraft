@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LastCitadel · A-R04 · Забег без голода</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11161e;color:#f6f2e9;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1190px,94%);margin:0 auto 42px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin:23px 0 12px;color:#b8c2ce;font-size:13px}header b{letter-spacing:.11em;color:#e3c18a}
+h1,h2,p{margin:0}h1{font:500 clamp(31px,4vw,47px)/1.2 Georgia,serif}h2{font-size:21px}
+p{color:#c3ccd5}a{color:#efd19f;text-decoration-thickness:1px;text-underline-offset:3px}
+.row{margin:6px 0 21px}fieldset{position:relative;margin:0;padding:0;border:0;min-width:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
+legend,input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}label{cursor:pointer;min-height:44px;background:#1f2935;padding:11px 6px;text-align:center;font-size:15px;color:#cbd4df}
+label span{font-variant-numeric:tabular-nums;font-size:12px;margin-right:8px;opacity:.8}
+input:checked+label{background:#e8c895;color:#201d18;font-weight:650}label:hover{color:white;background:#2c3846}
+input:focus-visible+label{outline:2px solid #fff;outline-offset:-4px}
+figure{margin:0;display:none;grid-column:1/-1;background:#19212b}
+#before:checked~.before,#lobby:checked~.lobby,#run:checked~.run,#home:checked~.home{display:grid;grid-template-columns:minmax(0,2.7fr) minmax(245px,1fr);align-items:center}
+img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+figcaption{padding:clamp(16px,2.3vw,30px)}
+figcaption small{font-size:12px;color:#bdc9d6;letter-spacing:.07em}
+strong{display:block;color:#efd09d;font:500 clamp(28px,3vw,40px)/1.15 Georgia,serif;margin:8px 0 14px}
+figcaption p{font-size:15px;color:#e6e9ed}figcaption p+p{margin-top:12px;color:#c0ccda}
+section{margin-top:26px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin-top:8px}
+th,td{text-align:right;border-bottom:1px solid #37434f;padding:9px 10px}th:first-child,td:first-child{text-align:left;padding-left:0}th{font-size:13px;color:#bfc9d3;font-weight:500}td:first-child{font-weight:550}
+tr.focus{color:#f2d5a5}section p,footer{margin-top:13px;font-size:14px;color:#b3bfc9}footer{border-top:1px solid #37434f;padding-top:16px;margin-top:20px;overflow-wrap:anywhere}
+code{font-size:.92em;color:#e0e6ed}details{margin-top:18px}summary{cursor:pointer;color:#ecd1a3}
+@media(max-width:860px){#before:checked~.before,#lobby:checked~.lobby,#run:checked~.run,#home:checked~.home{grid-template-columns:1fr}
+figcaption{padding:18px}figcaption p+p{margin-top:6px}strong{font-size:26px;margin:4px 0 7px}}
+@media(max-width:600px){main{width:94%}header{font-size:11px;gap:4px;margin:16px 0}label{font-size:13px;padding:12px 0}label span{display:none}.row p{font-size:14px}
+th,td{font-size:clamp(10px,3vw,12px);padding:8px 3px}th{white-space:nowrap}td:first-child,th:first-child{width:25%}section p,footer{font-size:13px}}
+@media print{body{background:white;color:#111}p,figcaption p,figcaption p+p,header,header b,th,td,section p,footer,strong,figcaption small{color:#222}
+main{width:100%}label{display:none}figure,fieldset{display:block!important;background:white}figure{break-inside:avoid}img{width:80%}figcaption{padding:5px 0 20px}strong{font-size:22px;margin:4px 0}section{break-inside:avoid}}
+</style>
+<main>
+<header><b>LASTCITADEL &nbsp; / &nbsp; A-R04</b><span>01.01.2027 &nbsp; · &nbsp; Minecraft 1.21.1 &nbsp; · &nbsp; NeoForge 21.1.269</span></header>
+<h1>Забег без голода</h1>
+<div class="row"><p>Четыре кадра одного игрока. Выберите этап, чтобы сравнить интерфейс и показания сервера.</p></div>
+<fieldset>
+<legend>Этап проверки</legend>
+<input id="before" name="shot" type="radio"><label for="before"><span>01</span>До входа</label>
+<input id="lobby" name="shot" type="radio"><label for="lobby"><span>02</span>Цитадель</label>
+<input id="run" name="shot" type="radio" checked><label for="run"><span>03</span>Забег</label>
+<input id="home" name="shot" type="radio"><label for="home"><span>04</span>Дома</label>
+<figure class="before">
+<img src="ar04-before.png" alt="Мир выживания до входа. Справа над хотбаром заполнены две с половиной иконки еды.">
+<figcaption><small>ОБЫЧНЫЙ МИР · ТИК 897</small><strong>5 из 20</strong><p>Перед входом у игрока мало еды. В Minecraft этого недостаточно для начала спринта.</p><p>Насыщение равно нулю. Истощение составляет 0,39999962.</p></figcaption>
+</figure>
+<figure class="lobby">
+<img src="ar04-lobby.png" alt="Вход в Последнюю цитадель. Полоса голода скрыта.">
+<figcaption><small>ЦИТАДЕЛЬ · ТИК 1066</small><strong>Спринт доступен</strong><p>Индикатор еды исчез. Игрок добежал до портала с прыжками. Клиент зафиксировал 272 тика спринта.</p><p>При движении истощение оставалось нулевым. Исходные 5 единиц хранятся отдельно.</p></figcaption>
+</figure>
+<figure class="run">
+<img src="ar04-run.png" alt="Боевой узел первого этапа. Интерфейс показывает 16 из 20 HP. Полосы голода нет.">
+<figcaption><small>ЗАБЕГ · ТИКИ 1458–1574</small><strong>16 из 20 HP</strong><p>После 4 единиц урона здоровье не выросло за 116 тиков. Сервер отклонил урон от голодания.</p><p>На арене нет полосы еды. Эффекты голода и насыщения не изменили показатели.</p></figcaption>
+</figure>
+<figure class="home">
+<img src="ar04-home.png" alt="Возврат в режим выживания. Снова видны две с половиной иконки еды.">
+<figcaption><small>ВОЗВРАТ · ТИК 1679</small><strong>Снова 5 из 20</strong><p>Все четыре пищевых показателя совпали с исходными. Ванильный индикатор вернулся.</p><p>Повторный эффект голода в обычном мире снизил запас до 3. Это подтвердилось в сохранении игрока.</p></figcaption>
+</figure>
+</fieldset>
+<section>
+<h2>Замеры на сервере</h2>
+<table>
+<thead><tr><th>Этап</th><th>Тик</th><th>HP</th><th>Еда</th><th>Насыщение</th><th>Истощение</th></tr></thead>
+<tbody>
+<tr><td>До входа</td><td>897</td><td>20</td><td>5</td><td>0</td><td>0,400</td></tr>
+<tr><td>Спринт</td><td>1168</td><td>20</td><td>20</td><td>0</td><td>0</td></tr>
+<tr class="focus"><td>После удара</td><td>1458</td><td>16</td><td>20</td><td>0</td><td>0</td></tr>
+<tr class="focus"><td>Через 116 тиков</td><td>1574</td><td>16</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>После поражения</td><td>1636</td><td>20</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>Дома</td><td>1679</td><td>20</td><td>5</td><td>0</td><td>0,400</td></tr>
+</tbody>
+</table>
+<p>Сервер передаёт 20 для разрешения спринта. В режиме расход и лечение от еды отключены. Таймер еды на всех замерах равен нулю. Истощение в таблице округлено до тысячных.</p>
+<details><summary>Условия проверки</summary>
+<p>Выделенный сервер с установленным JAR, один клиент из тех же исходников, лёгкая сложность. Команды задали урон, эффекты и падение для возврата после поражения. Правило <code>naturalRegeneration</code> оставалось включённым. Отдельная проверка явного лечения и восстановления данных прошла в GameTest.</p>
+<p>Проверка двух игроков, возрождений и переподключений остаётся тестировщикам. Все четыре снимка получены в Minecraft с включённым интерфейсом.</p></details>
+</section>
+<footer>Код A-R04 &nbsp; <a href="https://github.com/StorageStreamCut/roguelite-minecraft/commit/0875ac73dfb39dc99424f7384e60a3ad115b09bb">0875ac73dfb39dc99424f7384e60a3ad115b09bb</a></footer>
+</main>
+</html>

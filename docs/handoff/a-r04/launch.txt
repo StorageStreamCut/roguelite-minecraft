@@ -1,0 +1,150 @@
+LastCitadel / A-R04 / 01.01.2027 / UTC+5 / Minecraft 1.21.1 / NeoForge 21.1.269
+Core 0875ac73dfb39dc99424f7384e60a3ad115b09bb
+Gameplay 4941b540f05b6a282775808e392d04c1a16eec25
+JAR SHA-256 c193198cd77f204c47cb321c9b50d9086d1b3417758fae87d18d570c3345d4a0
+
+Выдержки из журналов. Внутри каждого раздела сохранён порядок исходных строк.
+В первом тесте Gradle загружен только ReturnGameTests. Сборка релизного JAR выполнена с build -x test.
+
+GameTest
+[16:53:11] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'defaultBatch:0' (1 tests)...
+[16:53:11] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1 GAME TESTS COMPLETE IN 823.8 ms ======================
+[16:53:11] [Server thread/INFO] [minecraft/GameTestServer]: All 1 required tests passed :)
+BUILD SUCCESSFUL in 26s
+JAR
+> Task :build
+BUILD SUCCESSFUL in 8s
+
+Выделенный сервер. Каждый замер начинается с time query gametime.
+Затем data get entity CitadelA последовательно читает следующие поля.
+Dimension, Health, foodLevel, foodSaturationLevel, foodExhaustionLevel, foodTickTimer.
+Для тиков 1066, 1574 и 1636 седьмая строка содержит NeoForgeData."lastcitadel:return".foodLevel.
+На тике 1421 после замера выполнены следующие команды.
+damage CitadelA 4 minecraft:generic
+effect give CitadelA minecraft:saturation 1 4 true
+effect give CitadelA minecraft:hunger 4 200 true
+После замера 1458 выполнено damage CitadelA 3 minecraft:starve.
+После замера 1574 игрок перемещён вниз для завершения забега.
+После замера 1679 выполнено effect give CitadelA minecraft:hunger 1 99 true.
+На тике 1767 клиент уже отключился. Последнее значение прочитано из файла сохранения ниже.
+
+[16:57:12] [main/ERROR] [minecraft/DedicatedServerProperties]: No key layers in MapLike[{}]
+[16:57:14] [Server thread/INFO] [de.la.LastCitadel/]: Last Citadel protocol 1 gameplay dev.lastcitadel.gameplay.KingdomGameplay shortRun=false
+[16:57:22] [Server thread/INFO] [de.la.co.in.MinecraftPlatform$Space/]: Last Citadel lobby ready structure=lastcitadel:citadel/tidewatch dimension=lastcitadel:tidewatch spawn=Point[x=0, y=83, z=-24] markers=21 chunks=130
+[16:57:23] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule naturalRegeneration is currently set to: true
+[16:57:48] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA joined the game
+[16:57:52] [Server thread/INFO] [minecraft/MinecraftServer]: Applied effect Hunger to CitadelA
+[16:57:59] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 897
+[16:57:59] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: "minecraft:overworld"
+[16:57:59] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20.0f
+[16:57:59] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 5
+[16:57:59] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:57:59] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.39999962f
+[16:57:59] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0
+[16:58:08] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 1066
+[16:58:08] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: "lastcitadel:tidewatch"
+[16:58:08] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20.0f
+[16:58:08] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20
+[16:58:08] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:08] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:08] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0
+[16:58:08] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 5
+[16:58:13] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 1168
+[16:58:13] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: "lastcitadel:tidewatch"
+[16:58:13] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20.0f
+[16:58:13] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20
+[16:58:13] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:13] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:13] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0
+[16:58:22] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 1351
+[16:58:22] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: "lastcitadel:tidewatch"
+[16:58:22] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20.0f
+[16:58:22] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20
+[16:58:22] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:22] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:22] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0
+[16:58:23] [Server thread/INFO] [de.la.co.in.MinecraftPlatform/]: Last Citadel run=612b9e5b-43b3-4a6f-b172-976ce07c5417 node=0 kind=BATTLE seed=8700617095763160289 slot=1 rooms=6
+[16:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 1421
+[16:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: "lastcitadel:arena"
+[16:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20.0f
+[16:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20
+[16:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0
+[16:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: Applied 4.0 damage to CitadelA
+[16:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: Applied effect Saturation to CitadelA
+[16:58:25] [Server thread/INFO] [minecraft/MinecraftServer]: Applied effect Hunger to CitadelA
+[16:58:27] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 1458
+[16:58:27] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: "lastcitadel:arena"
+[16:58:27] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 16.0f
+[16:58:27] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20
+[16:58:27] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:27] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:27] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0
+[16:58:27] [Server thread/INFO] [minecraft/MinecraftServer]: Target is invulnerable to the given damage type
+[16:58:29] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 1497
+[16:58:29] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: "lastcitadel:arena"
+[16:58:29] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 16.0f
+[16:58:29] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20
+[16:58:29] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:29] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:29] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0
+[16:58:33] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 1574
+[16:58:33] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: "lastcitadel:arena"
+[16:58:33] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 16.0f
+[16:58:33] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20
+[16:58:33] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:33] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:33] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0
+[16:58:33] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 5
+[16:58:34] [Server thread/INFO] [minecraft/MinecraftServer]: Teleported CitadelA to 1031.500000, 1.000000, 2.500000
+[16:58:36] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 1636
+[16:58:36] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: "lastcitadel:tidewatch"
+[16:58:36] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20.0f
+[16:58:36] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20
+[16:58:36] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:36] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:36] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0
+[16:58:36] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 5
+[16:58:38] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 1679
+[16:58:38] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: "minecraft:overworld"
+[16:58:38] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 20.0f
+[16:58:38] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 5
+[16:58:38] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.0f
+[16:58:38] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0.39999962f
+[16:58:38] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA has the following entity data: 0
+[16:58:40] [Server thread/INFO] [minecraft/MinecraftServer]: Applied effect Hunger to CitadelA
+[16:58:43] [Server thread/INFO] [minecraft/MinecraftServer]: CitadelA left the game
+[16:58:43] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 1767
+[16:58:43] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:58:43] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:58:43] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:58:43] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:58:43] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:58:43] [Server thread/INFO] [minecraft/MinecraftServer]: No entity was found
+[16:58:43] [Server thread/INFO] [minecraft/MinecraftServer]: Gamerule naturalRegeneration is currently set to: true
+[16:58:43] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[16:58:51] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+
+Клиент из исходников. hidden фиксирует отмену слоя FOOD_LEVEL в RenderGuiLayerEvent.Pre.
+sprint и air — накопленные отсчёты спринта и нахождения в воздухе во время движения и прыжков.
+[16:57:52] [Render thread/INFO] [de.la.LastCitadel/]: AR04 prepare tick=80 dim=minecraft:overworld hp=20.0 food=20 sat=5.0 hidden=false sprint=0 air=0 x=-3.5 z=7.5
+[16:57:59] [Render thread/INFO] [de.la.LastCitadel/]: AR04 before tick=220 dim=minecraft:overworld hp=20.0 food=5 sat=0.0 hidden=false sprint=0 air=0 x=-3.5 z=7.5
+[16:58:07] [Render thread/INFO] [de.la.LastCitadel/]: AR04 lobby tick=387 dim=lastcitadel:tidewatch hp=20.0 food=20 sat=0.0 hidden=true sprint=0 air=0 x=0.5 z=-23.5
+[16:58:12] [Render thread/INFO] [de.la.LastCitadel/]: AR04 moving tick=488 dim=lastcitadel:tidewatch hp=20.0 food=20 sat=0.0 hidden=true sprint=89 air=33 x=0.49999999999999983 z=-50.35065184824733
+[16:58:22] [Render thread/INFO] [de.la.LastCitadel/]: AR04 gate tick=672 dim=lastcitadel:tidewatch hp=20.0 food=20 sat=0.0 hidden=true sprint=272 air=33 x=0.49999999999999983 z=-101.98830606451807
+[16:58:25] [Render thread/INFO] [de.la.LastCitadel/]: AR04 RUN id=612b9e5b-43b3-4a6f-b172-976ce07c5417 stage=1 phase=ACTIVE_NODE
+[16:58:25] [Render thread/INFO] [de.la.LastCitadel/]: AR04 battle tick=741 dim=lastcitadel:arena hp=20.0 food=20 sat=0.0 hidden=true sprint=272 air=33 x=1031.5 z=2.5
+[16:58:27] [Render thread/INFO] [de.la.LastCitadel/]: AR04 hit tick=777 dim=lastcitadel:arena hp=16.0 food=20 sat=0.0 hidden=true sprint=272 air=59 x=1031.5 z=2.5
+[16:58:29] [Render thread/INFO] [de.la.LastCitadel/]: AR04 challenge tick=817 dim=lastcitadel:arena hp=16.0 food=20 sat=0.0 hidden=true sprint=272 air=88 x=1031.5 z=2.5
+[16:58:33] [Render thread/INFO] [de.la.LastCitadel/]: AR04 run tick=896 dim=lastcitadel:arena hp=16.0 food=20 sat=0.0 hidden=true sprint=272 air=88 x=1031.5 z=2.5
+[16:58:34] [Render thread/INFO] [de.la.LastCitadel/]: AR04 fall tick=920 dim=lastcitadel:arena hp=16.0 food=20 sat=0.0 hidden=true sprint=272 air=88 x=1031.5 z=2.5
+[16:58:35] [Render thread/INFO] [de.la.LastCitadel/]: AR04 returned tick=945 dim=lastcitadel:tidewatch hp=20.0 food=20 sat=0.0 hidden=true sprint=272 air=88 x=0.5 z=-23.5
+[16:58:38] [Render thread/INFO] [de.la.LastCitadel/]: AR04 home tick=1000 dim=minecraft:overworld hp=20.0 food=5 sat=0.0 hidden=false sprint=272 air=88 x=-3.5 z=7.5
+[16:58:40] [Render thread/INFO] [de.la.LastCitadel/]: AR04 outside-exhaustion tick=1036 dim=minecraft:overworld hp=20.0 food=5 sat=0.0 hidden=false sprint=272 air=88 x=-3.5 z=7.5
+[16:58:43] [Render thread/INFO] [de.la.LastCitadel/]: AR04 vanilla tick=1090 dim=minecraft:overworld hp=20.0 food=3 sat=0.0 hidden=false sprint=272 air=88 x=-3.5 z=7.5
+[16:58:43] [Render thread/INFO] [de.la.LastCitadel/]: AR04 PASS tick=1090 dim=minecraft:overworld hp=20.0 food=3 sat=0.0 hidden=false sprint=272 air=88 x=-3.5 z=7.5
+BUILD SUCCESSFUL in 1m 20s
+
+Сохранение единственного игрока после остановки. Извлечённые поля NBT и наличие ключа lastcitadel:return
+Dimension=minecraft:overworld Health=20.0 foodLevel=3 foodSaturationLevel=0.0 foodExhaustionLevel=2.3999996185302734 foodTickTimer=0 pending=False
