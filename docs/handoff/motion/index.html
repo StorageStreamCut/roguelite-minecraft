@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Четыре клятвы · C-R05 · LastCitadel</title>
+<style>
+:root{color-scheme:dark;--ink:#eeece7;--faint:#a7afbb;--accent:#f3cf86;--rule:#343945;--surface:#191d25}
+*{box-sizing:border-box}
+body{margin:0;background:#11141b;color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{width:min(1420px,94%);margin:0 auto;padding:24px 0 42px}
+h1,h2,p{margin:0}h1{font:normal clamp(31px,3.8vw,52px) Georgia,serif;letter-spacing:-.02em}
+h2,.kicker{color:var(--accent);font:bold 12px/1.4 system-ui;letter-spacing:.13em;text-transform:uppercase}
+a{color:inherit;text-underline-offset:.26em;text-decoration-color:#797d87}a:hover{color:var(--accent)}
+button{color:inherit;font:inherit;cursor:pointer;background:transparent;border:0}
+button:hover{background:#ffffff0b}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+header{margin-bottom:20px}.kicker{padding-bottom:6px}
+.details,small,footer{font-size:14px;color:var(--faint)}.details{text-align:right}
+nav{border-top:1px solid var(--rule);padding:15px 0}
+.picker{display:flex;gap:6px}.picker button{padding:9px 16px;font-weight:600;border:1px solid transparent;border-radius:4px}
+.picker [aria-pressed=true]{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 54%, transparent);background:color-mix(in srgb,var(--accent) 9%, transparent)}
+.speed{gap:0;border:1px solid var(--rule);border-radius:4px;font-variant-numeric:tabular-nums}.speed button{min-width:88px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) clamp(284px,26vw,360px);gap:18px}
+video{display:block;width:100%;aspect-ratio:16/9;background:#080b10}
+aside{display:flex;flex-direction:column;min-height:0;background:var(--surface);padding:18px 0 10px}
+aside h2{padding:0 20px 14px}#chapters{overflow:auto;min-height:0;flex:1 0 0;scrollbar-color:#454c5a transparent}
+#chapters button{display:flex;gap:14px;padding:10px 18px;font-size:15px;width:100%;text-align:left;border-left:3px solid transparent}
+#chapters [aria-current=true]{border-color:var(--accent);background:#ffffff0b;color:var(--accent)}
+time,output{font-variant-numeric:tabular-nums;color:var(--faint);font-size:14px}time{white-space:nowrap}
+.readout{padding:12px 0 0;gap:7px}.step{display:flex;align-items:center;gap:6px}
+.step button{border:1px solid var(--rule);border-radius:4px;font:18px system-ui;padding:4px 11px}
+output{min-width:118px;text-align:center}
+#cue{font-weight:600;font-size:15px}#cue span{font:14px monospace;color:var(--faint)}
+.footnote{color:var(--faint);margin:18px 0 26px;font-size:15px}
+footer{padding-top:18px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:15px 42px}
+footer p{display:flex;gap:10px 24px;flex-wrap:wrap}footer h2{color:#c3cad4;margin-bottom:8px}
+[hidden]{display:none!important}
+@media(max-width:890px){.stage{grid-template-columns:1fr}#chapters{flex:0 0 auto;max-height:270px}.details{text-align:left}main{padding-top:18px}}
+@media(max-width:590px){body{font-size:15px}.picker button{padding:7px 12px}.speed button{min-width:75px}nav.row{gap:8px}.stage{gap:12px}#cue{width:100%}.footnote{margin:13px 0}.picker{max-width:100%}.details{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header class="row">
+  <div><p class="kicker">LastCitadel &nbsp; / &nbsp; C-R05</p><h1>Четыре клятвы</h1></div>
+  <p class="details">Minecraft Java 1.21.1 · NeoForge 21.1.269<br>1920 × 1080 &nbsp;·&nbsp; 60 кадров/с &nbsp;·&nbsp; без звука</p>
+</header>
+<nav class="row" aria-label="Записи Minecraft">
+ <div class="picker" id="heroes" role="group" aria-label="Класс">
+  <button data-hero="priest-reading" aria-pressed="true">Жрец</button>
+  <button data-hero="ranger-exchange" aria-pressed="false">Следопыт</button>
+  <button data-hero="mage-staff" aria-pressed="false">Маг</button>
+ </div>
+ <div class="picker speed" role="group" aria-label="Скорость съёмки">
+  <button data-rate="" aria-pressed="true">1×</button>
+  <button data-rate="-slow" aria-pressed="false">0,25×</button>
+ </div>
+</nav>
+<div class="stage">
+ <section>
+  <video id="film" controls playsinline preload="auto" aria-label="Жрец, обычная скорость" src="priest-reading.mp4"></video>
+  <div class="row readout">
+    <strong id="cue" aria-live="polite"></strong>
+    <div class="step"><button id="back" aria-label="Предыдущий кадр">‹</button><output id="count"></output><button id="next" aria-label="Следующий кадр">›</button></div>
+    <a id="raw" href="priest-reading.mp4" download>Сохранить MP4</a>
+  </div>
+  <p id="error" hidden>Не удалось открыть MP4. Полностью распакуйте архив или откройте файл в проигрывателе H.264.</p>
+ </section>
+ <aside><h2>Планы записи</h2><div id="chapters"></div></aside>
+</div>
+<p class="footnote">В режиме 0,25× показаны отдельные планы, снятые в клиенте с шагом 1/240 секунды. Стрелки под видео перемещают на один кадр. Переключение записи возвращает к её началу.</p>
+<noscript><p>Записи лежат в папке docs/handoff/motion. Чтобы выбирать планы в браузере, включите JavaScript.</p></noscript>
+<footer>
+ <section><h2>Передача A и B</h2><p><a href="../c-to-ab-classes.md">Подключение и сборка</a><a href="../../../art/motion/README.md">Риги и правка</a><a href="../../../art/motion/clips.json">ID и длительности</a><a href="../agent-c.md">Журнал C</a></p></section>
+ <section><h2>Ранние показы</h2><p><a href="warrior-classes.mp4">Воин</a><a href="warrior-sweep.mp4">Боковой удар</a><a href="ranger-shot.mp4">Выстрел</a></p></section>
+ <section><h2>GitHub</h2><p><a id="commit" href="https://github.com/StorageStreamCut/roguelite-minecraft/commit/f377c867accbe8ca8f10db991cb1915cc15340f6">f377c867accb</a></p></section>
+</footer>
+</main>
+<script>
+'use strict';
+// Each pair of takes is sampled independently. Frame numbers are zero-based at 60 fps.
+const cuts = {
+  "priest-reading": [
+    [0, "Чтение", "idle"],
+    [435, "Через плечо", "idle"],
+    [575, "Книга и ладони сверху", "idle"],
+    [724, "Шаг", "walk"],
+    [875, "Бег", "run"],
+    [971, "Прыжок", "jump"],
+    [1052, "Реакция на удар", "hurt"],
+    [1095, "Призыв", "invoke"],
+    [1184, "Благословение", "blessing"]
+  ],
+  "priest-reading-slow": [
+    [0, "Перелистывание", "idle"],
+    [375, "Книга и ладони сверху", "idle"],
+    [1244, "Правая ладонь", "invoke"],
+    [1599, "Призыв левой рукой", "invoke"],
+    [1954, "Благословение", "blessing"]
+  ],
+  "ranger-exchange": [
+    [0, "Убрать лук и вынуть кинжал", "stab"],
+    [71, "Стойка с кинжалом", "dagger_idle"],
+    [239, "Выпад", "stab"],
+    [296, "Реакция на удар", "dagger_hurt"],
+    [328, "Повторный выпад", "stab"],
+    [384, "Убрать кинжал и снять лук", "stab"],
+    [455, "Со стороны кинжала", "stab"],
+    [653, "Со спины", "stab"],
+    [851, "Смена сверху", "stab"],
+    [1049, "Крепление лука", "stab"],
+    [1106, "Хват и ножны", "stab"],
+    [1304, "Снятие лука", "stab"],
+    [1360, "Шаг с кинжалом", "dagger_walk"],
+    [1461, "Бег с кинжалом", "dagger_run"],
+    [1533, "Прыжок с кинжалом", "dagger_jump"],
+    [1595, "Натяжение лука", "draw"],
+    [1689, "Выпуск стрелы", "loose"]
+  ],
+  "ranger-exchange-slow": [
+    [0, "Лук и кинжал", "stab"],
+    [792, "Со спины", "stab"],
+    [1584, "Лук в крепление", "stab"],
+    [1743, "Кинжал из ножен", "stab"],
+    [1961, "Кинжал в ножны", "stab"],
+    [2180, "Снятие лука", "stab"],
+    [2357, "Шаг с кинжалом", "dagger_walk"],
+    [2559, "Бег с кинжалом", "dagger_run"],
+    [2703, "Прыжок с кинжалом", "dagger_jump"]
+  ],
+  "mage-staff": [
+    [0, "Посох спереди", "staff"],
+    [89, "Профиль", "staff"],
+    [177, "Со спины", "staff"],
+    [265, "Заклинание", "cast"],
+    [411, "Свободная рука", "cast"]
+  ],
+  "mage-staff-slow": [
+    [0, "Перенос веса", "staff"],
+    [353, "Хват и возврат", "staff"],
+    [706, "Заклинание", "cast"]
+  ]
+};
+const colors = {'priest-reading':'#f3cf86','ranger-exchange':'#b8e398','mage-staff':'#cebbff'};
+const film = document.querySelector('#film');
+const list = document.querySelector('#chapters');
+const cue = document.querySelector('#cue');
+const count = document.querySelector('#count');
+const error = document.querySelector('#error');
+let hero = 'priest-reading', rate = '', current = -1;
+const total = () => Math.round(film.duration * 60) || 0;
+const frame = () => Math.min(total() - 1, Math.max(0, Math.floor(film.currentTime * 60 + .0001)));
+function redraw() {
+  if (!total()) return;
+  const n = frame(), entries = cuts[hero+rate];
+  count.textContent = 'Кадр ' + (n+1) + ' / ' + total();
+  const i = entries.findLastIndex(([start]) => start <= n);
+  if (i < 0 || current === i) return;
+  current = i;
+  for (const [j, b] of Array.from(list.children).entries()) b.setAttribute('aria-current', String(j === i));
+  const tag = document.createElement('span');
+  tag.textContent = '  /  ' + entries[i][2];
+  cue.replaceChildren(entries[i][1], tag);
+  const el = list.children[i], at = el.getBoundingClientRect(), box = list.getBoundingClientRect();
+  if (at.bottom > box.bottom || at.top < box.top) list.scrollTop += at.top - box.top - box.height / 3;
+}
+function seek(n) {
+  if (!total()) return;
+  film.currentTime = (Math.min(total()-1, Math.max(0,n)) + .05) / 60;
+  redraw();
+}
+function loadFilm() {
+  const running = !film.paused;
+  const name = hero+rate;
+  current = -1;
+  error.hidden = true;
+  film.pause();
+  film.src = name+'.mp4';
+  document.querySelector('#raw').href = name+'.mp4';
+  document.documentElement.style.setProperty('--accent',colors[hero]);
+  for (const b of document.querySelectorAll('[data-hero]')) {
+    b.setAttribute('aria-pressed',String(b.dataset.hero === hero));
+    if (b.dataset.hero === hero) film.setAttribute('aria-label',b.textContent + (rate ? ', четверть скорости' : ', обычная скорость'));
+  }
+  for (const b of document.querySelectorAll('[data-rate]')) b.setAttribute('aria-pressed',String(b.dataset.rate === rate));
+  list.replaceChildren();
+  cue.replaceChildren();
+  count.textContent = '';
+  for (const [n,title] of cuts[name]) {
+    const b = document.createElement('button'), t = document.createElement('time');
+    t.textContent = (n/60).toFixed(2).padStart(5,'0').replace('.',',');
+    b.append(t,title);
+    b.onclick = () => { seek(n); film.play().catch(() => {}); };
+    list.append(b);
+  }
+  list.scrollTop = 0;
+  if (running) film.play().catch(() => {});
+}
+document.querySelectorAll('[data-hero]').forEach(b => b.onclick = () => { hero = b.dataset.hero; loadFilm(); });
+document.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => { rate = b.dataset.rate; loadFilm(); });
+for (const [id,delta] of [['#back',-1],['#next',1]]) {
+  document.querySelector(id).onclick = () => { film.pause(); seek(frame()+delta); };
+}
+for (const key of ['loadedmetadata','timeupdate','seeked','ended']) film.addEventListener(key,redraw);
+film.addEventListener('error', () => { error.hidden = false; });
+loadFilm();
+</script>
+</body>
+</html>
