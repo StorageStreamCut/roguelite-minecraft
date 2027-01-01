@@ -1,0 +1,930 @@
+{
+  "length": 4.0,
+  "loop": true,
+  "animations": [
+    {
+      "bone": "tome_orbit",
+      "target": "minecraft:position",
+      "keyframes": [
+        {
+          "timestamp": 0.0,
+          "target": [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.16667,
+          "target": [
+            0.3106,
+            -0.9,
+            0.9659
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.33333,
+          "target": [
+            0.6,
+            -1.5588,
+            0.866
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.5,
+          "target": [
+            0.8485,
+            -1.8,
+            0.7071
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.66667,
+          "target": [
+            1.0392,
+            -1.5588,
+            0.5
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.83333,
+          "target": [
+            1.1591,
+            -0.9,
+            0.2588
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.0,
+          "target": [
+            1.2,
+            -0.0,
+            0.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.16667,
+          "target": [
+            1.1591,
+            0.9,
+            -0.2588
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.33333,
+          "target": [
+            1.0392,
+            1.5588,
+            -0.5
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.5,
+          "target": [
+            0.8485,
+            1.8,
+            -0.7071
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.66667,
+          "target": [
+            0.6,
+            1.5588,
+            -0.866
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.83333,
+          "target": [
+            0.3106,
+            0.9,
+            -0.9659
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.0,
+          "target": [
+            0.0,
+            0.0,
+            -1.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.16667,
+          "target": [
+            -0.3106,
+            -0.9,
+            -0.9659
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.33333,
+          "target": [
+            -0.6,
+            -1.5588,
+            -0.866
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.5,
+          "target": [
+            -0.8485,
+            -1.8,
+            -0.7071
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.66667,
+          "target": [
+            -1.0392,
+            -1.5588,
+            -0.5
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.83333,
+          "target": [
+            -1.1591,
+            -0.9,
+            -0.2588
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.0,
+          "target": [
+            -1.2,
+            -0.0,
+            -0.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.16667,
+          "target": [
+            -1.1591,
+            0.9,
+            0.2588
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.33333,
+          "target": [
+            -1.0392,
+            1.5588,
+            0.5
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.5,
+          "target": [
+            -0.8485,
+            1.8,
+            0.7071
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.66667,
+          "target": [
+            -0.6,
+            1.5588,
+            0.866
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.83333,
+          "target": [
+            -0.3106,
+            0.9,
+            0.9659
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 4.0,
+          "target": [
+            -0.0,
+            0.0,
+            1.0
+          ],
+          "interpolation": "minecraft:linear"
+        }
+      ]
+    },
+    {
+      "bone": "astrolabe_arc",
+      "target": "minecraft:rotation",
+      "keyframes": [
+        {
+          "timestamp": 0.0,
+          "target": [
+            22.0,
+            0.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.16667,
+          "target": [
+            22.0,
+            15.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.33333,
+          "target": [
+            22.0,
+            30.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.5,
+          "target": [
+            22.0,
+            45.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.66667,
+          "target": [
+            22.0,
+            60.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.83333,
+          "target": [
+            22.0,
+            75.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.0,
+          "target": [
+            22.0,
+            90.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.16667,
+          "target": [
+            22.0,
+            105.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.33333,
+          "target": [
+            22.0,
+            120.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.5,
+          "target": [
+            22.0,
+            135.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.66667,
+          "target": [
+            22.0,
+            150.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.83333,
+          "target": [
+            22.0,
+            165.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.0,
+          "target": [
+            22.0,
+            180.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.16667,
+          "target": [
+            22.0,
+            195.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.33333,
+          "target": [
+            22.0,
+            210.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.5,
+          "target": [
+            22.0,
+            225.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.66667,
+          "target": [
+            22.0,
+            240.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.83333,
+          "target": [
+            22.0,
+            255.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.0,
+          "target": [
+            22.0,
+            270.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.16667,
+          "target": [
+            22.0,
+            285.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.33333,
+          "target": [
+            22.0,
+            300.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.5,
+          "target": [
+            22.0,
+            315.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.66667,
+          "target": [
+            22.0,
+            330.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.83333,
+          "target": [
+            22.0,
+            345.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 4.0,
+          "target": [
+            22.0,
+            360.0,
+            -16.0
+          ],
+          "interpolation": "minecraft:linear"
+        }
+      ]
+    },
+    {
+      "bone": "quill",
+      "target": "minecraft:position",
+      "keyframes": [
+        {
+          "timestamp": 0.0,
+          "target": [
+            1.5,
+            -0.0,
+            0.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.16667,
+          "target": [
+            1.299,
+            -0.6062,
+            0.6
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.33333,
+          "target": [
+            0.75,
+            -0.6062,
+            1.0392
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.5,
+          "target": [
+            0.0,
+            -0.0,
+            1.2
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.66667,
+          "target": [
+            -0.75,
+            0.6062,
+            1.0392
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.83333,
+          "target": [
+            -1.299,
+            0.6062,
+            0.6
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.0,
+          "target": [
+            -1.5,
+            0.0,
+            0.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.16667,
+          "target": [
+            -1.299,
+            -0.6062,
+            -0.6
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.33333,
+          "target": [
+            -0.75,
+            -0.6062,
+            -1.0392
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.5,
+          "target": [
+            -0.0,
+            -0.0,
+            -1.2
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.66667,
+          "target": [
+            0.75,
+            0.6062,
+            -1.0392
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.83333,
+          "target": [
+            1.299,
+            0.6062,
+            -0.6
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.0,
+          "target": [
+            1.5,
+            0.0,
+            -0.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.16667,
+          "target": [
+            1.299,
+            -0.6062,
+            0.6
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.33333,
+          "target": [
+            0.75,
+            -0.6062,
+            1.0392
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.5,
+          "target": [
+            0.0,
+            -0.0,
+            1.2
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.66667,
+          "target": [
+            -0.75,
+            0.6062,
+            1.0392
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.83333,
+          "target": [
+            -1.299,
+            0.6062,
+            0.6
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.0,
+          "target": [
+            -1.5,
+            0.0,
+            0.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.16667,
+          "target": [
+            -1.299,
+            -0.6062,
+            -0.6
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.33333,
+          "target": [
+            -0.75,
+            -0.6062,
+            -1.0392
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.5,
+          "target": [
+            -0.0,
+            -0.0,
+            -1.2
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.66667,
+          "target": [
+            0.75,
+            0.6062,
+            -1.0392
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.83333,
+          "target": [
+            1.299,
+            0.6062,
+            -0.6
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 4.0,
+          "target": [
+            1.5,
+            0.0,
+            -0.0
+          ],
+          "interpolation": "minecraft:linear"
+        }
+      ]
+    },
+    {
+      "bone": "quill",
+      "target": "minecraft:rotation",
+      "keyframes": [
+        {
+          "timestamp": 0.0,
+          "target": [
+            -22.0,
+            38.0,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.16667,
+          "target": [
+            -17.0,
+            37.3185,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.33333,
+          "target": [
+            -13.3397,
+            35.3205,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.5,
+          "target": [
+            -12.0,
+            32.1421,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.66667,
+          "target": [
+            -13.3397,
+            28.0,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 0.83333,
+          "target": [
+            -17.0,
+            23.1764,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.0,
+          "target": [
+            -22.0,
+            18.0,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.16667,
+          "target": [
+            -27.0,
+            12.8236,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.33333,
+          "target": [
+            -30.6603,
+            8.0,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.5,
+          "target": [
+            -32.0,
+            3.8579,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.66667,
+          "target": [
+            -30.6603,
+            0.6795,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 1.83333,
+          "target": [
+            -27.0,
+            -1.3185,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.0,
+          "target": [
+            -22.0,
+            -2.0,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.16667,
+          "target": [
+            -17.0,
+            -1.3185,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.33333,
+          "target": [
+            -13.3397,
+            0.6795,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.5,
+          "target": [
+            -12.0,
+            3.8579,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.66667,
+          "target": [
+            -13.3397,
+            8.0,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 2.83333,
+          "target": [
+            -17.0,
+            12.8236,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.0,
+          "target": [
+            -22.0,
+            18.0,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.16667,
+          "target": [
+            -27.0,
+            23.1764,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.33333,
+          "target": [
+            -30.6603,
+            28.0,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.5,
+          "target": [
+            -32.0,
+            32.1421,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.66667,
+          "target": [
+            -30.6603,
+            35.3205,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 3.83333,
+          "target": [
+            -27.0,
+            37.3185,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        },
+        {
+          "timestamp": 4.0,
+          "target": [
+            -22.0,
+            38.0,
+            -28.0
+          ],
+          "interpolation": "minecraft:linear"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LastCitadel — Реликвии Пепла и Клятвы (240 концептов · 24 3D-прототипа)</title>
+<style>
+  :root {
+    --bg: #0e1117; --panel: #161a23; --panel-hi: #1d2330; --line: #2d3444;
+    --text: #e8e4da; --muted: #9da4b3;
+    --common: #6f7680; --rare: #4b8b8c; --epic: #8a5ca8; --mythic: #c8924c;
+    --ok: #4fa387;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: "Segoe UI", system-ui, sans-serif;
+    background: radial-gradient(circle at 20% 0%, #1b2230 0%, var(--bg) 52%);
+    color: var(--text); line-height: 1.48;
+  }
+  header {
+    padding: 30px 24px 20px; border-bottom: 1px solid var(--line);
+    max-width: 1480px; margin: 0 auto;
+  }
+  h1 { margin: 0 0 6px; font-size: 28px; }
+  .subtitle { color: var(--muted); max-width: 960px; margin: 0 0 14px; font-size: 14px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+  .badge { padding: 4px 10px; border-radius: 4px; background: var(--panel-hi); border: 1px solid var(--line); }
+  main { max-width: 1480px; margin: 0 auto; padding: 20px 24px 70px; }
+  section { margin-bottom: 36px; }
+  h2 { font-size: 20px; margin: 0 0 12px; border-left: 3px solid var(--mythic); padding-left: 11px; }
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+  .pcard { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; font-size: 13px; color: #d7d2c7; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .tab {
+    background: var(--panel); color: var(--text); border: 1px solid var(--line);
+    padding: 6px 11px; border-radius: 4px; font-size: 12px; cursor: pointer;
+  }
+  .tab.active { border-color: var(--mythic); background: #26201a; color: #f4d098; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; position: sticky; top: 0; z-index: 20; background: rgba(14,17,23,.94); padding: 10px 0; border-bottom: 1px solid var(--line); }
+  select, input, button {
+    background: var(--panel); color: var(--text); border: 1px solid var(--line);
+    padding: 7px 11px; border-radius: 4px; font-size: 13px;
+  }
+  button { cursor: pointer; }
+  button.primary { border-color: var(--ok); color: #8fe0c2; }
+  button.primary:hover { background: #1a2d27; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 12px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--common);
+    border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 6px;
+  }
+  .card.rare { border-top-color: var(--rare); }
+  .card.epic { border-top-color: var(--epic); }
+  .card.mythic { border-top-color: var(--mythic); }
+  .card.approved { box-shadow: 0 0 0 2px var(--ok); }
+  .sketch { width: 100%; border-radius: 4px; border: 1px solid #262d3b; cursor: zoom-in; display: block; background: #141821; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .cid { font-size: 11px; color: var(--muted); font-family: ui-monospace, monospace; }
+  .tier { font-size: 10px; padding: 2px 6px; border-radius: 3px; text-transform: uppercase; letter-spacing: .5px; }
+  .tier.common { color: #b8bec7; background: rgba(111,118,128,.2); }
+  .tier.rare { color: #7cc7c8; background: rgba(75,139,140,.22); }
+  .tier.epic { color: #c49be0; background: rgba(138,92,168,.22); }
+  .tier.mythic { color: #f0bc75; background: rgba(200,146,76,.22); }
+  .card h3 { margin: 0; font-size: 14px; }
+  .meta { font-size: 12px; color: #cbc6bc; }
+  .approve-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 6px; border-top: 1px solid #242b38; font-size: 12px; }
+  .approve-row label { display: flex; align-items: center; gap: 6px; cursor: pointer; color: #a8e0cc; }
+  .proto-links { display: flex; flex-wrap: wrap; gap: 5px; font-size: 11px; margin-top: 2px; }
+  .proto-links a { color: #8ec9c4; text-decoration: none; padding: 2px 6px; border: 1px solid #2f4b4a; border-radius: 3px; }
+  .proto-links a:hover { background: #1d2e2e; }
+  .proto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(430px, 1fr)); gap: 14px; }
+  .proto-card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+  .proto-card img { width: 100%; border-radius: 4px; border: 1px solid #262c3a; cursor: zoom-in; display: block; margin-bottom: 8px; }
+  .modal { position: fixed; inset: 0; background: rgba(5,7,11,.92); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 99; cursor: zoom-out; }
+  .modal.open { display: flex; }
+  .modal img { max-width: 96vw; max-height: 94vh; border-radius: 6px; border: 1px solid var(--line); }
+</style>
+</head>
+<body>
+<header>
+  <h1>LastCitadel · Реликвии Пепла и Клятвы</h1>
+  <p class="subtitle">Расширенный художественный каталог для будущего лобби: <b>240 оригинальных концептов</b> (12 категорий × 20), <b>12 тематических направлений</b>, индивидуальный эскиз на каждый номер <code>#001–#240</code> и <b>24 3D-прототипа</b> (20 анимированных + 4 статичных). Без цен, боевых характеристик, магазина и правок игрового кода.</p>
+  <div class="badges">
+    <span class="badge">Статус: WAITING_FOR_APPROVAL</span>
+    <span class="badge">Minecraft 1.21.1 / NeoForge 21.1.269</span>
+    <span class="badge">Классы: C-R05</span>
+    <span class="badge">Атласы: 128×128 RGBA (Nearest)</span>
+    <span class="badge">Выбрано владельцем: <b id="apCount">0</b></span>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>Визуальные принципы коллекции</h2>
+    <div id="principles" class="principles"></div>
+  </section>
+  <section>
+    <h2>24 готовых 3D-прототипа (по 2 в каждой из 12 категорий)</h2>
+    <div id="protos" class="proto-grid"></div>
+  </section>
+  <section>
+    <h2>Полный каталог #001–#240 (отмечайте галочкой для одобрения)</h2>
+    <div id="catTabs" class="tabs"></div>
+    <div class="controls">
+      <select id="fTheme"><option value="">Все темы (12)</option></select>
+      <select id="fRar"><option value="">Вся редкость</option></select>
+      <select id="fProto">
+        <option value="">Все 240</option>
+        <option value="1">Только 24 3D-прототипа</option>
+        <option value="0">Только концепты (216)</option>
+        <option value="ap">Только отмеченные мной</option>
+      </select>
+      <input id="fQ" type="search" placeholder="Поиск (#042, название, материал...)" style="min-width:240px">
+      <button id="btnCopy" class="primary">Скопировать одобренные ID</button>
+      <button id="btnClear">Сбросить выбор</button>
+      <span id="count" class="cid"></span>
+    </div>
+    <div id="grid" class="grid"></div>
+  </section>
+</main>
+<div id="modal" class="modal" onclick="this.classList.remove('open')"><img id="mImg" alt=""></div>
+<script>
+const RAR_RU = { common: "Ремесленный", rare: "Орденский", epic: "Реликтовый", mythic: "Печать Ночи" };
+const THEME_RU = {};
+const STORE = 'lc_cosmetics_approved_v2';
+let approved = new Set(JSON.parse(localStorage.getItem(STORE) || '[]'));
+let activeCat = '';
+let allData = null;
+
+function zoom(src) { document.getElementById('mImg').src = src; document.getElementById('modal').classList.add('open'); }
+function saveApproved() {
+  localStorage.setItem(STORE, JSON.stringify([...approved].sort()));
+  document.getElementById('apCount').textContent = approved.size;
+}
+
+fetch('./concepts.json').then(r => r.json()).then(data => {
+  allData = data;
+  data.themes.forEach(t => THEME_RU[t.id] = t.name_ru);
+  const pr = document.getElementById('principles');
+  data.visual_principles.forEach(p => {
+    const d = document.createElement('div'); d.className = 'pcard'; d.textContent = p; pr.appendChild(d);
+  });
+  const fTheme = document.getElementById('fTheme'), fRar = document.getElementById('fRar');
+  data.themes.forEach(t => fTheme.add(new Option(`${t.name_ru} (${t.count})`, t.id)));
+  data.rarity_tiers.forEach(t => fRar.add(new Option(t.name_ru, t.id)));
+
+  const tabs = document.getElementById('catTabs');
+  const addTab = (id, label) => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (id === '' ? ' active' : '');
+    b.textContent = label;
+    b.onclick = () => {
+      activeCat = id;
+      tabs.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      render();
+    };
+    tabs.appendChild(b);
+  };
+  addTab('', `Все (${data.concepts.length})`);
+  data.categories.forEach(c => addTab(c.id, `${c.code} ${c.name_ru} (${c.count})`));
+
+  const pWrap = document.getElementById('protos');
+  data.concepts.filter(c => c.prototype).forEach(c => {
+    const el = document.createElement('div'); el.className = `proto-card ${c.rarity}`;
+    el.innerHTML = `
+      <div class="card-head"><h3>#${String(c.num).padStart(3,'0')} · ${c.name_ru}</h3><span class="tier ${c.rarity}">${RAR_RU[c.rarity]}</span></div>
+      <div class="cid" style="margin-bottom:6px">${c.code} · ${c.category_ru} · ${c.animated ? 'анимированный' : 'статичный'} · socket: ${c.socket}</div>
+      <img loading="lazy" src="../handoff/cosmetics/${c.asset_id}_sheet.webp" alt="${c.name_ru}" onclick="zoom(this.src)">
+      <div class="proto-links">
+        <a href="#" onclick="zoom('../handoff/cosmetics/${c.asset_id}_classes.webp');return false;">4 класса / фазы</a>
+        <a href="#" onclick="zoom('../handoff/cosmetics/mc_${c.asset_id}.webp');return false;">Minecraft 1.21.1</a>
+        <a href="../../art/cosmetics/sources/${c.asset_id}.bbmodel">.bbmodel</a>
+        <a href="../../art/cosmetics/sources/${c.asset_id}.blend">.blend</a>
+        <a href="../../src/main/resources/assets/lastcitadel/figures/cosmetics/${c.asset_id}.json">figure.json</a>
+        <a href="../../src/main/resources/assets/lastcitadel/textures/entity/cosmetics/${c.asset_id}.png">atlas.png</a>
+      </div>`;
+    pWrap.appendChild(el);
+  });
+
+  function render() {
+    const th = fTheme.value, rar = fRar.value, prt = document.getElementById('fProto').value;
+    const q = document.getElementById('fQ').value.toLowerCase();
+    const list = data.concepts.filter(c =>
+      (!activeCat || c.category === activeCat) &&
+      (!th || c.theme === th) && (!rar || c.rarity === rar) &&
+      (prt === '' || (prt === '1' ? c.prototype : (prt === '0' ? !c.prototype : approved.has(c.code)))) &&
+      (!q || JSON.stringify(c).toLowerCase().includes(q) || `#${String(c.num).padStart(3,'0')}`.includes(q))
+    );
+    document.getElementById('count').textContent = `Показано: ${list.length} / ${data.concepts.length}`;
+    const g = document.getElementById('grid'); g.innerHTML = '';
+    list.forEach(c => {
+      const card = document.createElement('div');
+      card.className = `card ${c.rarity}` + (approved.has(c.code) ? ' approved' : '');
+      const numStr = `#${String(c.num).padStart(3,'0')}`;
+      card.innerHTML = `
+        <img loading="lazy" class="sketch" src="../handoff/cosmetics/${c.sketch}" alt="${c.name_ru}" onclick="zoom(this.src)">
+        <div class="card-head"><span class="cid">${numStr} · ${c.code}${c.prototype ? ' · 3D' : ''}</span><span class="tier ${c.rarity}">${RAR_RU[c.rarity]}</span></div>
+        <h3>${c.name_ru}</h3>
+        <div class="cid">${THEME_RU[c.theme] || c.theme} · ${c.name_en}</div>
+        <div class="meta">${c.description}</div>
+        <div class="meta"><b>Силуэт:</b> ${c.silhouette}</div>
+        <div class="meta"><b>Материалы:</b> ${c.materials}</div>
+        <div class="meta"><b>Анимация:</b> ${c.motion}</div>
+        ${c.prototype ? `<div class="proto-links"><a href="#" onclick="zoom('../handoff/cosmetics/${c.asset_id}_sheet.webp');return false;">3D лист</a><a href="#" onclick="zoom('../handoff/cosmetics/mc_${c.asset_id}.webp');return false;">Minecraft</a></div>` : ''}
+        <div class="approve-row">
+          <label><input type="checkbox" ${approved.has(c.code) ? 'checked' : ''} data-code="${c.code}"> Одобрить</label>
+          <span class="cid">${c.socket}</span>
+        </div>`;
+      card.querySelector('input').addEventListener('change', e => {
+        if (e.target.checked) approved.add(c.code); else approved.delete(c.code);
+        card.classList.toggle('approved', e.target.checked);
+        saveApproved();
+      });
+      g.appendChild(card);
+    });
+  }
+
+  ['fTheme','fRar','fProto','fQ'].forEach(id => document.getElementById(id).addEventListener('input', render));
+  document.getElementById('btnCopy').onclick = () => {
+    const out = [...approved].sort().map(code => {
+      const it = allData.concepts.find(x => x.code === code);
+      return it ? `#${String(it.num).padStart(3,'0')} ${it.code} ${it.asset_id} (${it.name_ru})` : code;
+    }).join('\n');
+    navigator.clipboard.writeText(out || '(пока ничего не отмечено)');
+    document.getElementById('btnCopy').textContent = `Скопировано (${approved.size})`;
+    setTimeout(() => document.getElementById('btnCopy').textContent = 'Скопировать одобренные ID', 1600);
+  };
+  document.getElementById('btnClear').onclick = () => { approved.clear(); saveApproved(); render(); };
+  saveApproved();
+  render();
+});
+</script>
+</body>
+</html>

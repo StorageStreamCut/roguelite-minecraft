@@ -1,0 +1,8 @@
+// Opt-in development-only exhibit runner for LastCitadel cosmetic prototypes.
+// Does NOT modify src/main/java or the shipped mod JAR.
+gradle.beforeProject { project ->
+    if (project.parent == null) project.afterEvaluate {
+        project.sourceSets.dev.java.srcDir(project.file('tools/cosmetics/exhibit'))
+        project.neoForge.runs.client.programArguments.addAll '--width', '1280', '--height', '720'
+    }
+}

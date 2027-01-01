@@ -1,0 +1,1609 @@
+{
+  "schema": 1,
+  "units": 16,
+  "atlas": [
+    128,
+    128
+  ],
+  "prototypes": [
+    {
+      "id": "ashen_watch_cloak",
+      "concept_id": "LC-CLK-01",
+      "name_ru": "Плащ Дозорного Шторма",
+      "category": "cloak",
+      "rarity": "rare",
+      "socket": "back",
+      "animated": true,
+      "nodes": 7,
+      "boxes": 31,
+      "tris": 372,
+      "has_emissive": false,
+      "bbox_min": [
+        -7.71,
+        0.9,
+        -5.95
+      ],
+      "bbox_max": [
+        9.35,
+        27.04,
+        7.71
+      ],
+      "dimensions_u": [
+        17.06,
+        26.14,
+        13.66
+      ],
+      "dimensions_blocks": [
+        1.066,
+        1.634,
+        0.854
+      ],
+      "animations": {
+        "idle": {
+          "length": 4.0,
+          "loop": true,
+          "channels": 5
+        },
+        "walk": {
+          "length": 1.0,
+          "loop": true,
+          "channels": 5
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.8,
+          5.2
+        ],
+        "ranger": [
+          0,
+          0.5,
+          4.0
+        ],
+        "mage": [
+          0,
+          0.3,
+          2.5
+        ],
+        "priest": [
+          0,
+          0.5,
+          2.6
+        ]
+      }
+    },
+    {
+      "id": "fractured_eclipse_halo",
+      "concept_id": "LC-HD-01",
+      "name_ru": "Корона Треснувшего Затмения",
+      "category": "head",
+      "rarity": "mythic",
+      "socket": "head",
+      "animated": true,
+      "nodes": 8,
+      "boxes": 37,
+      "tris": 444,
+      "has_emissive": true,
+      "bbox_min": [
+        -16.32,
+        19.38,
+        5.51
+      ],
+      "bbox_max": [
+        16.32,
+        51.86,
+        12.1
+      ],
+      "dimensions_u": [
+        32.64,
+        32.48,
+        6.59
+      ],
+      "dimensions_blocks": [
+        2.04,
+        2.03,
+        0.412
+      ],
+      "animations": {
+        "idle": {
+          "length": 6.0,
+          "loop": true,
+          "channels": 10
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          0.2
+        ],
+        "ranger": [
+          0,
+          0.8,
+          1.0
+        ],
+        "mage": [
+          0,
+          4.4,
+          2.0
+        ],
+        "priest": [
+          0,
+          0.6,
+          0.4
+        ]
+      }
+    },
+    {
+      "id": "reliquary_lantern_pack",
+      "concept_id": "LC-BCK-01",
+      "name_ru": "Шепчущая жаровня на цепи",
+      "category": "shoulder_back",
+      "rarity": "rare",
+      "socket": "back",
+      "animated": true,
+      "nodes": 6,
+      "boxes": 31,
+      "tris": 372,
+      "has_emissive": true,
+      "bbox_min": [
+        -5.0,
+        9.01,
+        1.19
+      ],
+      "bbox_max": [
+        5.0,
+        32.86,
+        17.71
+      ],
+      "dimensions_u": [
+        10.0,
+        23.85,
+        16.52
+      ],
+      "dimensions_blocks": [
+        0.625,
+        1.491,
+        1.032
+      ],
+      "animations": {
+        "idle": {
+          "length": 3.6,
+          "loop": true,
+          "channels": 4
+        },
+        "walk": {
+          "length": 0.96,
+          "loop": true,
+          "channels": 4
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          5.0
+        ],
+        "ranger": [
+          0,
+          0.2,
+          3.4
+        ],
+        "mage": [
+          0,
+          0.4,
+          1.8
+        ],
+        "priest": [
+          0,
+          0.4,
+          2.0
+        ]
+      }
+    },
+    {
+      "id": "vespers_bell_pauldron",
+      "concept_id": "LC-BCK-03",
+      "name_ru": "Наплечник с вечерним колоколом",
+      "category": "shoulder_back",
+      "rarity": "epic",
+      "socket": "torso",
+      "animated": false,
+      "nodes": 2,
+      "boxes": 25,
+      "tris": 300,
+      "has_emissive": false,
+      "bbox_min": [
+        4.68,
+        13.13,
+        -3.95
+      ],
+      "bbox_max": [
+        13.62,
+        31.75,
+        3.95
+      ],
+      "dimensions_u": [
+        8.94,
+        18.62,
+        7.9
+      ],
+      "dimensions_blocks": [
+        0.559,
+        1.164,
+        0.494
+      ],
+      "animations": {},
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          1.8,
+          2.0,
+          0.0
+        ],
+        "ranger": [
+          -1.4,
+          -0.2,
+          0.0
+        ],
+        "mage": [
+          -1.2,
+          -0.2,
+          0.0
+        ],
+        "priest": [
+          0.0,
+          0.4,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "ashen_moth_wings",
+      "concept_id": "LC-WNG-01",
+      "name_ru": "Крылья Пепельного Мотылька",
+      "category": "wings",
+      "rarity": "mythic",
+      "socket": "back",
+      "animated": true,
+      "nodes": 8,
+      "boxes": 32,
+      "tris": 384,
+      "has_emissive": true,
+      "bbox_min": [
+        -23.01,
+        7.74,
+        6.35
+      ],
+      "bbox_max": [
+        23.01,
+        32.47,
+        17.29
+      ],
+      "dimensions_u": [
+        46.02,
+        24.73,
+        10.94
+      ],
+      "dimensions_blocks": [
+        2.876,
+        1.546,
+        0.684
+      ],
+      "animations": {
+        "idle": {
+          "length": 4.4,
+          "loop": true,
+          "channels": 6
+        },
+        "walk": {
+          "length": 1.0,
+          "loop": true,
+          "channels": 6
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.8,
+          4.4
+        ],
+        "ranger": [
+          0,
+          0.5,
+          3.0
+        ],
+        "mage": [
+          0,
+          0.4,
+          2.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          2.0
+        ]
+      }
+    },
+    {
+      "id": "shattered_brass_orrery",
+      "concept_id": "LC-AUR-01",
+      "name_ru": "Орбитальная астролябия руин",
+      "category": "aura",
+      "rarity": "mythic",
+      "socket": "root",
+      "animated": true,
+      "nodes": 10,
+      "boxes": 39,
+      "tris": 468,
+      "has_emissive": true,
+      "bbox_min": [
+        -21.71,
+        8.19,
+        -21.41
+      ],
+      "bbox_max": [
+        21.71,
+        22.45,
+        21.41
+      ],
+      "dimensions_u": [
+        43.42,
+        14.26,
+        42.83
+      ],
+      "dimensions_blocks": [
+        2.714,
+        0.891,
+        2.677
+      ],
+      "animations": {
+        "idle": {
+          "length": 8.0,
+          "loop": true,
+          "channels": 10
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0
+        ],
+        "mage": [
+          0,
+          -0.5,
+          0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0
+        ]
+      }
+    },
+    {
+      "id": "hearth_ember_trail",
+      "concept_id": "LC-TRL-01",
+      "name_ru": "Угли угасшего очага",
+      "category": "trail",
+      "rarity": "rare",
+      "socket": "root",
+      "animated": true,
+      "nodes": 13,
+      "boxes": 41,
+      "tris": 492,
+      "has_emissive": true,
+      "bbox_min": [
+        -6.02,
+        0.01,
+        4.4
+      ],
+      "bbox_max": [
+        5.8,
+        7.08,
+        38.4
+      ],
+      "dimensions_u": [
+        11.83,
+        7.07,
+        34.01
+      ],
+      "dimensions_blocks": [
+        0.739,
+        0.442,
+        2.126
+      ],
+      "animations": {
+        "idle": {
+          "length": 2.8,
+          "loop": true,
+          "channels": 23
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0,
+          0
+        ],
+        "ranger": [
+          0,
+          0,
+          0
+        ],
+        "mage": [
+          0,
+          0,
+          0
+        ],
+        "priest": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "clockwork_lantern_raven",
+      "concept_id": "LC-CMP-01",
+      "name_ru": "Железный Ворон-Фонарщик",
+      "category": "companion",
+      "rarity": "mythic",
+      "socket": "root",
+      "animated": true,
+      "nodes": 9,
+      "boxes": 31,
+      "tris": 372,
+      "has_emissive": true,
+      "bbox_min": [
+        -28.99,
+        24.95,
+        -3.72
+      ],
+      "bbox_max": [
+        -2.56,
+        37.56,
+        11.59
+      ],
+      "dimensions_u": [
+        26.43,
+        12.61,
+        15.3
+      ],
+      "dimensions_blocks": [
+        1.652,
+        0.788,
+        0.956
+      ],
+      "animations": {
+        "idle": {
+          "length": 3.2,
+          "loop": true,
+          "channels": 9
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          -1.5,
+          0.8,
+          1.0
+        ],
+        "ranger": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "mage": [
+          -3.0,
+          4.8,
+          1.8
+        ],
+        "priest": [
+          0.0,
+          1.0,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "glacier_pelage_cape",
+      "concept_id": "C01-02",
+      "name_ru": "Пелерина Ледяного Дозора",
+      "category": "cloaks",
+      "rarity": "epic",
+      "socket": "back",
+      "animated": true,
+      "nodes": 7,
+      "boxes": 25,
+      "tris": 300,
+      "has_emissive": true,
+      "bbox_min": [
+        -8.96,
+        -0.01,
+        -5.77
+      ],
+      "bbox_max": [
+        8.96,
+        26.96,
+        7.9
+      ],
+      "dimensions_u": [
+        17.93,
+        26.97,
+        13.68
+      ],
+      "dimensions_blocks": [
+        1.121,
+        1.686,
+        0.855
+      ],
+      "animations": {
+        "idle": {
+          "length": 4.2,
+          "loop": true,
+          "channels": 5
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.8,
+          5.2
+        ],
+        "ranger": [
+          0,
+          0.5,
+          4.0
+        ],
+        "mage": [
+          0,
+          0.3,
+          2.5
+        ],
+        "priest": [
+          0,
+          0.5,
+          2.6
+        ]
+      }
+    },
+    {
+      "id": "stained_glass_pinions",
+      "concept_id": "C02-02",
+      "name_ru": "Витражные крылья часовни",
+      "category": "wings_back",
+      "rarity": "mythic",
+      "socket": "back",
+      "animated": true,
+      "nodes": 6,
+      "boxes": 25,
+      "tris": 300,
+      "has_emissive": true,
+      "bbox_min": [
+        -20.15,
+        13.74,
+        6.7
+      ],
+      "bbox_max": [
+        20.15,
+        38.04,
+        15.03
+      ],
+      "dimensions_u": [
+        40.3,
+        24.3,
+        8.33
+      ],
+      "dimensions_blocks": [
+        2.519,
+        1.519,
+        0.521
+      ],
+      "animations": {
+        "idle": {
+          "length": 4.8,
+          "loop": true,
+          "channels": 4
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.6,
+          4.6
+        ],
+        "ranger": [
+          0,
+          0.5,
+          3.2
+        ],
+        "mage": [
+          0,
+          0.4,
+          2.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          2.2
+        ]
+      }
+    },
+    {
+      "id": "porcelain_half_mask",
+      "concept_id": "C03-01",
+      "name_ru": "Полумаска фарфорового пилигрима",
+      "category": "masks",
+      "rarity": "rare",
+      "socket": "head",
+      "animated": false,
+      "nodes": 2,
+      "boxes": 15,
+      "tris": 180,
+      "has_emissive": false,
+      "bbox_min": [
+        -5.0,
+        24.96,
+        -6.48
+      ],
+      "bbox_max": [
+        5.0,
+        30.35,
+        -0.1
+      ],
+      "dimensions_u": [
+        10.0,
+        5.39,
+        6.38
+      ],
+      "dimensions_blocks": [
+        0.625,
+        0.337,
+        0.399
+      ],
+      "animations": {},
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.3,
+          -1.4
+        ],
+        "ranger": [
+          0,
+          0.0,
+          -1.2
+        ],
+        "mage": [
+          0,
+          -1.6,
+          0.4
+        ],
+        "priest": [
+          0,
+          0.4,
+          -0.8
+        ]
+      }
+    },
+    {
+      "id": "plague_beak_visor",
+      "concept_id": "C03-02",
+      "name_ru": "Латунный клюв дознавателя",
+      "category": "masks",
+      "rarity": "epic",
+      "socket": "head",
+      "animated": false,
+      "nodes": 2,
+      "boxes": 13,
+      "tris": 156,
+      "has_emissive": true,
+      "bbox_min": [
+        -4.83,
+        23.64,
+        -12.48
+      ],
+      "bbox_max": [
+        4.83,
+        29.9,
+        0.3
+      ],
+      "dimensions_u": [
+        9.65,
+        6.26,
+        12.78
+      ],
+      "dimensions_blocks": [
+        0.603,
+        0.391,
+        0.799
+      ],
+      "animations": {},
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.2,
+          -1.6
+        ],
+        "ranger": [
+          0,
+          -0.1,
+          -1.4
+        ],
+        "mage": [
+          0,
+          -1.6,
+          0.2
+        ],
+        "priest": [
+          0,
+          0.3,
+          -1.0
+        ]
+      }
+    },
+    {
+      "id": "thorns_of_vespers",
+      "concept_id": "C04-02",
+      "name_ru": "Венец железных шипов и свечей",
+      "category": "crowns",
+      "rarity": "epic",
+      "socket": "head",
+      "animated": false,
+      "nodes": 2,
+      "boxes": 24,
+      "tris": 288,
+      "has_emissive": true,
+      "bbox_min": [
+        -5.96,
+        32.88,
+        -6.35
+      ],
+      "bbox_max": [
+        6.75,
+        40.52,
+        6.35
+      ],
+      "dimensions_u": [
+        12.71,
+        7.65,
+        12.69
+      ],
+      "dimensions_blocks": [
+        0.794,
+        0.478,
+        0.793
+      ],
+      "animations": {},
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0
+        ],
+        "ranger": [
+          0,
+          0.7,
+          0
+        ],
+        "mage": [
+          0,
+          5.4,
+          0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0
+        ]
+      }
+    },
+    {
+      "id": "wyrm_ridge_pauldron",
+      "concept_id": "C05-02",
+      "name_ru": "Наплечник драконьего гребня",
+      "category": "pauldrons",
+      "rarity": "mythic",
+      "socket": "torso",
+      "animated": true,
+      "nodes": 3,
+      "boxes": 12,
+      "tris": 144,
+      "has_emissive": true,
+      "bbox_min": [
+        5.53,
+        17.13,
+        -3.9
+      ],
+      "bbox_max": [
+        13.78,
+        30.2,
+        3.9
+      ],
+      "dimensions_u": [
+        8.25,
+        13.07,
+        7.8
+      ],
+      "dimensions_blocks": [
+        0.516,
+        0.817,
+        0.487
+      ],
+      "animations": {
+        "idle": {
+          "length": 2.6,
+          "loop": true,
+          "channels": 3
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          1.8,
+          2.0,
+          0.0
+        ],
+        "ranger": [
+          -1.4,
+          -0.2,
+          0.0
+        ],
+        "mage": [
+          -1.2,
+          -0.2,
+          0.0
+        ],
+        "priest": [
+          0.0,
+          0.4,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "ossuary_censer_belt",
+      "concept_id": "C06-02",
+      "name_ru": "Поясная курильница обета",
+      "category": "relics_belt",
+      "rarity": "epic",
+      "socket": "belt",
+      "animated": true,
+      "nodes": 4,
+      "boxes": 11,
+      "tris": 132,
+      "has_emissive": true,
+      "bbox_min": [
+        -5.8,
+        4.05,
+        -4.1
+      ],
+      "bbox_max": [
+        9.6,
+        14.55,
+        4.64
+      ],
+      "dimensions_u": [
+        15.4,
+        10.5,
+        8.74
+      ],
+      "dimensions_blocks": [
+        0.963,
+        0.656,
+        0.546
+      ],
+      "animations": {
+        "idle": {
+          "length": 3.2,
+          "loop": true,
+          "channels": 2
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          1.8,
+          0.4,
+          0.0
+        ],
+        "ranger": [
+          -0.2,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0.4,
+          -0.2,
+          0.0
+        ],
+        "priest": [
+          1.4,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "astral_quill_tome",
+      "concept_id": "C07-02",
+      "name_ru": "Гримуар с пишущим пером",
+      "category": "orbitals",
+      "rarity": "mythic",
+      "socket": "root",
+      "animated": true,
+      "nodes": 5,
+      "boxes": 16,
+      "tris": 192,
+      "has_emissive": true,
+      "bbox_min": [
+        9.49,
+        22.5,
+        -7.74
+      ],
+      "bbox_max": [
+        23.2,
+        33.64,
+        3.21
+      ],
+      "dimensions_u": [
+        13.71,
+        11.14,
+        10.95
+      ],
+      "dimensions_blocks": [
+        0.857,
+        0.696,
+        0.684
+      ],
+      "animations": {
+        "idle": {
+          "length": 4.0,
+          "loop": true,
+          "channels": 4
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          2.2,
+          1.0,
+          0
+        ],
+        "ranger": [
+          0.4,
+          0.6,
+          0
+        ],
+        "mage": [
+          4.0,
+          4.0,
+          0
+        ],
+        "priest": [
+          1.8,
+          1.2,
+          1.5
+        ]
+      }
+    },
+    {
+      "id": "frost_abyss_spires",
+      "concept_id": "C08-01",
+      "name_ru": "Кольцо ледяных монолитов",
+      "category": "auras",
+      "rarity": "mythic",
+      "socket": "root",
+      "animated": true,
+      "nodes": 10,
+      "boxes": 16,
+      "tris": 192,
+      "has_emissive": true,
+      "bbox_min": [
+        -19.93,
+        -0.79,
+        -18.48
+      ],
+      "bbox_max": [
+        19.93,
+        11.61,
+        18.48
+      ],
+      "dimensions_u": [
+        39.87,
+        12.39,
+        36.96
+      ],
+      "dimensions_blocks": [
+        2.492,
+        0.774,
+        2.31
+      ],
+      "animations": {
+        "idle": {
+          "length": 7.2,
+          "loop": true,
+          "channels": 17
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0,
+          0
+        ],
+        "ranger": [
+          0,
+          0,
+          0
+        ],
+        "mage": [
+          0,
+          0,
+          0
+        ],
+        "priest": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "necrotic_wisp_braziers",
+      "concept_id": "C08-02",
+      "name_ru": "Круг железных курильниц",
+      "category": "auras",
+      "rarity": "mythic",
+      "socket": "root",
+      "animated": true,
+      "nodes": 5,
+      "boxes": 24,
+      "tris": 288,
+      "has_emissive": true,
+      "bbox_min": [
+        -11.94,
+        11.25,
+        -19.07
+      ],
+      "bbox_max": [
+        21.9,
+        22.4,
+        19.07
+      ],
+      "dimensions_u": [
+        33.84,
+        11.15,
+        38.15
+      ],
+      "dimensions_blocks": [
+        2.115,
+        0.697,
+        2.384
+      ],
+      "animations": {
+        "idle": {
+          "length": 6.0,
+          "loop": true,
+          "channels": 4
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0,
+          0
+        ],
+        "ranger": [
+          0,
+          0,
+          0
+        ],
+        "mage": [
+          0,
+          0,
+          0
+        ],
+        "priest": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "salt_crystal_wake",
+      "concept_id": "C09-02",
+      "name_ru": "Кристаллы морского отлива",
+      "category": "trails",
+      "rarity": "rare",
+      "socket": "root",
+      "animated": true,
+      "nodes": 7,
+      "boxes": 20,
+      "tris": 240,
+      "has_emissive": true,
+      "bbox_min": [
+        -6.06,
+        0.01,
+        6.14
+      ],
+      "bbox_max": [
+        6.17,
+        4.76,
+        37.49
+      ],
+      "dimensions_u": [
+        12.23,
+        4.75,
+        31.36
+      ],
+      "dimensions_blocks": [
+        0.764,
+        0.297,
+        1.96
+      ],
+      "animations": {
+        "idle": {
+          "length": 2.8,
+          "loop": true,
+          "channels": 5
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0,
+          0
+        ],
+        "ranger": [
+          0,
+          0,
+          0
+        ],
+        "mage": [
+          0,
+          0,
+          0
+        ],
+        "priest": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "lantern_jelly_drifter",
+      "concept_id": "C10-02",
+      "name_ru": "Призрачная медуза-маяк",
+      "category": "pets",
+      "rarity": "mythic",
+      "socket": "root",
+      "animated": true,
+      "nodes": 12,
+      "boxes": 15,
+      "tris": 180,
+      "has_emissive": true,
+      "bbox_min": [
+        11.5,
+        17.9,
+        0.0
+      ],
+      "bbox_max": [
+        20.5,
+        35.2,
+        9.0
+      ],
+      "dimensions_u": [
+        9.0,
+        17.3,
+        9.0
+      ],
+      "dimensions_blocks": [
+        0.562,
+        1.081,
+        0.562
+      ],
+      "animations": {
+        "idle": {
+          "length": 3.4,
+          "loop": true,
+          "channels": 12
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          2.2,
+          1.0,
+          1.0
+        ],
+        "ranger": [
+          0.5,
+          0.8,
+          1.0
+        ],
+        "mage": [
+          3.6,
+          4.4,
+          2.0
+        ],
+        "priest": [
+          1.5,
+          1.2,
+          0.5
+        ]
+      }
+    },
+    {
+      "id": "eclipse_chain_wrap",
+      "concept_id": "C11-01",
+      "name_ru": "Оковы затмения на клинке",
+      "category": "weapon_fx",
+      "rarity": "mythic",
+      "socket": "weapon",
+      "animated": true,
+      "nodes": 5,
+      "boxes": 17,
+      "tris": 204,
+      "has_emissive": true,
+      "bbox_min": [
+        -20.25,
+        8.96,
+        -14.35
+      ],
+      "bbox_max": [
+        -8.03,
+        28.55,
+        -1.1
+      ],
+      "dimensions_u": [
+        12.22,
+        19.59,
+        13.25
+      ],
+      "dimensions_blocks": [
+        0.764,
+        1.224,
+        0.828
+      ],
+      "animations": {
+        "idle": {
+          "length": 4.0,
+          "loop": true,
+          "channels": 3
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          -1.2,
+          2.0,
+          -2.0
+        ],
+        "ranger": [
+          0.8,
+          0.5,
+          -1.0
+        ],
+        "mage": [
+          0.5,
+          3.0,
+          -2.0
+        ],
+        "priest": [
+          1.0,
+          0.8,
+          -1.5
+        ]
+      }
+    },
+    {
+      "id": "frostbite_shard_sheath",
+      "concept_id": "C11-02",
+      "name_ru": "Ледяные осколки острия",
+      "category": "weapon_fx",
+      "rarity": "epic",
+      "socket": "weapon",
+      "animated": true,
+      "nodes": 9,
+      "boxes": 9,
+      "tris": 108,
+      "has_emissive": true,
+      "bbox_min": [
+        -20.25,
+        8.96,
+        -14.35
+      ],
+      "bbox_max": [
+        -7.3,
+        28.55,
+        -0.71
+      ],
+      "dimensions_u": [
+        12.95,
+        19.59,
+        13.64
+      ],
+      "dimensions_blocks": [
+        0.809,
+        1.224,
+        0.853
+      ],
+      "animations": {
+        "idle": {
+          "length": 3.2,
+          "loop": true,
+          "channels": 7
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          -1.2,
+          2.0,
+          -2.0
+        ],
+        "ranger": [
+          0.8,
+          0.5,
+          -1.0
+        ],
+        "mage": [
+          0.5,
+          3.0,
+          -2.0
+        ],
+        "priest": [
+          1.0,
+          0.8,
+          -1.5
+        ]
+      }
+    },
+    {
+      "id": "citadel_kneel_salute",
+      "concept_id": "C12-01",
+      "name_ru": "Коленопреклонённая клятва",
+      "category": "emotes_poses",
+      "rarity": "epic",
+      "socket": "root",
+      "animated": true,
+      "nodes": 9,
+      "boxes": 18,
+      "tris": 216,
+      "has_emissive": false,
+      "bbox_min": [
+        -14.55,
+        0.05,
+        -14.55
+      ],
+      "bbox_max": [
+        14.55,
+        31.4,
+        14.55
+      ],
+      "dimensions_u": [
+        29.1,
+        31.35,
+        29.1
+      ],
+      "dimensions_blocks": [
+        1.819,
+        1.959,
+        1.819
+      ],
+      "animations": {
+        "idle": {
+          "length": 4.0,
+          "loop": true,
+          "channels": 7
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0,
+          0
+        ],
+        "ranger": [
+          0,
+          0,
+          0
+        ],
+        "mage": [
+          0,
+          0,
+          0
+        ],
+        "priest": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "eclipse_ascension_spawn",
+      "concept_id": "C12-02",
+      "name_ru": "Явление из затмения",
+      "category": "emotes_poses",
+      "rarity": "mythic",
+      "socket": "root",
+      "animated": true,
+      "nodes": 9,
+      "boxes": 19,
+      "tris": 228,
+      "has_emissive": true,
+      "bbox_min": [
+        -16.18,
+        0.05,
+        -17.0
+      ],
+      "bbox_max": [
+        16.18,
+        31.4,
+        17.0
+      ],
+      "dimensions_u": [
+        32.36,
+        31.35,
+        33.99
+      ],
+      "dimensions_blocks": [
+        2.022,
+        1.959,
+        2.124
+      ],
+      "animations": {
+        "idle": {
+          "length": 4.2,
+          "loop": true,
+          "channels": 9
+        }
+      },
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0,
+          0
+        ],
+        "ranger": [
+          0,
+          0,
+          0
+        ],
+        "mage": [
+          0,
+          0,
+          0
+        ],
+        "priest": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}
