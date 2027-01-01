@@ -1,33 +1,40 @@
-# Воспроизводимый тестовый профиль LastCitadel (7 клиент / 3 сервер)
+# Р’РѕСЃРїСЂРѕРёР·РІРѕРґРёРјС‹Р№ С‚РµСЃС‚РѕРІС‹Р№ РїСЂРѕС„РёР»СЊ LastCitadel v2 (13 РєР»РёРµРЅС‚ / 3 СЃРµСЂРІРµСЂ)
 
-- **Платформа:** Minecraft `1.21.1` · NeoForge `21.1.269` · Java `21` (Eclipse Temurin `21.0.13.1+2`)
-- **Манифест версий, ссылок и `SHA-256`/`SHA-512`:** [manifest.json](manifest.json)
-- **Статус:** `APPROVED` — зафиксированная воспроизводимая база (шейдеры выключены по умолчанию; не production; чужие JAR и шейдеры в Git не хранятся)
+- **РџР»Р°С‚С„РѕСЂРјР°:** Minecraft `1.21.1` В· NeoForge `21.1.269` В· Java `21` (Eclipse Temurin `21.0.13.1+2`)
+- **РЁРµР№РґРµСЂС‹ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ:** **Р’Р«РљР›** (`enableShaders=false` РІ `config/client/iris.properties`)
+- **РњР°РЅРёС„РµСЃС‚ РІРµСЂСЃРёР№, СЃСЃС‹Р»РѕРє Рё `SHA-256`/`SHA-512`:** [manifest.json](manifest.json)
+- **РЎС‚Р°С‚СѓСЃ:** `WAITING_FOR_APPROVAL` (С„РёРЅР°Р»СЊРЅРѕРµ РїСЂРёРЅСЏС‚РёРµ РїРѕР»РЅРѕРіРѕ С‚РµСЃС‚РѕРІРѕРіРѕ РїСЂРѕС„РёР»СЏ; РЅРµ production; С‡СѓР¶РёРµ JAR Рё С€РµР№РґРµСЂС‹ РІ Git РЅРµ С…СЂР°РЅСЏС‚СЃСЏ)
 
 ---
 
-## 1. Состав профиля
+## 1. РЎРѕСЃС‚Р°РІ РїСЂРѕС„РёР»СЏ
 
-| Группа | Мод | Версия | Сторона | `SHA-256` (первые 12 символов) | Официальная ссылка |
+| Р“СЂСѓРїРїР° | РњРѕРґ | Р’РµСЂСЃРёСЏ | РЎС‚РѕСЂРѕРЅР° | `SHA-256` (РїРµСЂРІС‹Рµ 12) | РЎСЃС‹Р»РєР° |
 |---|---|---|---|---|---|
-| A | FerriteCore | `7.0.3-neoforge` | Клиент + Сервер | `d87ea2826271...` | [Modrinth](https://modrinth.com/mod/ferrite-core/version/x7kQWVju) |
-| A | ModernFix | `5.29.2+mc1.21.1` | Клиент + Сервер | `6158bb73d1bd...` | [Modrinth](https://modrinth.com/mod/modernfix/version/sKWZJdbL) |
-| A | Lithium | `mc1.21.1-0.15.4-neoforge` | Клиент + Сервер | `488f33216030...` | [Modrinth](https://modrinth.com/mod/lithium/version/DDUrRVCA) |
-| B | Sodium | `mc1.21.1-0.6.13-neoforge` | Только клиент | `7acd7af2ef75...` | [Modrinth](https://modrinth.com/mod/sodium/version/Pb3OXVqC) |
-| B | ImmediatelyFast | `1.6.16+1.21.1-neoforge` | Только клиент | `ba544000076d...` | [Modrinth](https://modrinth.com/mod/immediatelyfast/version/I578nxbz) |
-| B | Entity Culling | `1.12.3` | Только клиент | `a56939ac00f8...` | [Modrinth](https://modrinth.com/mod/entityculling/version/pp9lpd91) |
-| C | Iris Shaders | `1.8.12+1.21.1-neoforge` | Только клиент | `3e3f94d2d5cd...` | [Modrinth](https://modrinth.com/mod/iris/version/t3ruzodq) |
+| BASE_A | FerriteCore | `7.0.3-neoforge` | РљР»РёРµРЅС‚ + РЎРµСЂРІРµСЂ | `d87ea2826271...` | [Modrinth](https://modrinth.com/mod/ferrite-core/version/x7kQWVju) |
+| BASE_A | ModernFix | `5.29.2+mc1.21.1` | РљР»РёРµРЅС‚ + РЎРµСЂРІРµСЂ | `6158bb73d1bd...` | [Modrinth](https://modrinth.com/mod/modernfix/version/sKWZJdbL) |
+| BASE_A | Lithium | `mc1.21.1-0.15.4-neoforge` | РљР»РёРµРЅС‚ + РЎРµСЂРІРµСЂ | `488f33216030...` | [Modrinth](https://modrinth.com/mod/lithium/version/DDUrRVCA) |
+| BASE_B | Sodium | `mc1.21.1-0.6.13-neoforge` | РўРѕР»СЊРєРѕ РєР»РёРµРЅС‚ | `7acd7af2ef75...` | [Modrinth](https://modrinth.com/mod/sodium/version/Pb3OXVqC) |
+| BASE_B | ImmediatelyFast | `1.6.16+1.21.1-neoforge` | РўРѕР»СЊРєРѕ РєР»РёРµРЅС‚ | `ba544000076d...` | [Modrinth](https://modrinth.com/mod/immediatelyfast/version/I578nxbz) |
+| BASE_B | Entity Culling | `1.12.3` | РўРѕР»СЊРєРѕ РєР»РёРµРЅС‚ | `a56939ac00f8...` | [Modrinth](https://modrinth.com/mod/entityculling/version/pp9lpd91) |
+| BASE_C | Iris Shaders | `1.8.12+1.21.1-neoforge` | РўРѕР»СЊРєРѕ РєР»РёРµРЅС‚ | `3e3f94d2d5cd...` | [Modrinth](https://modrinth.com/mod/iris/version/t3ruzodq) |
+| I1 | ItemPhysic Lite | `1.6.13` | РўРѕР»СЊРєРѕ РєР»РёРµРЅС‚ | `6c062b12319d...` | [Modrinth](https://modrinth.com/mod/itemphysic-lite/version/KyZkwHoQ) |
+| I1 | CreativeCore | `2.13.59` | РўРѕР»СЊРєРѕ РєР»РёРµРЅС‚ | `680848c92889...` | [Modrinth](https://modrinth.com/mod/creativecore/version/Z1K0Wxbf) |
+| I1 | Sound Physics Remastered | `neoforge-1.21.1-1.5.5` (`beta`) | РўРѕР»СЊРєРѕ РєР»РёРµРЅС‚ | `b3c3e6b55b07...` | [Modrinth](https://modrinth.com/mod/sound-physics-remastered/version/FzWntP3D) |
+| SDL2 | Sodium Dynamic Lights | `2.0.2+1.21.1-neoforge` | РўРѕР»СЊРєРѕ РєР»РёРµРЅС‚ | `9a8804982bf2...` | [Modrinth](https://modrinth.com/mod/sodium-dynamic-lights/version/4cI3bWuZ) |
+| SDL2 | Sodium Options API | `2.2.1+1.21.1-neoforge` | РўРѕР»СЊРєРѕ РєР»РёРµРЅС‚ | `f7d9bf04eabb...` | [Modrinth](https://modrinth.com/mod/sodium-options-api/version/EmO1J3rE) |
+| SDL2 | TxniLib | `2.1.0+1.21.1-neoforge` | РўРѕР»СЊРєРѕ РєР»РёРµРЅС‚* | `2fd805fd2c7f...` | [Modrinth](https://modrinth.com/mod/txnilib/version/fqFbbxlH) |
 
-Полные `SHA-256`, `SHA-512`, размеры, лицензии и прямые `cdn.modrinth.com` URL находятся в [manifest.json](manifest.json).
-
-> **Жёсткая связка версий:** `Sodium 0.6.13` + `Iris 1.8.12` — **не обновлять по отдельности**.
-> `modernfix-mixins.properties` не дублируется в Git (дефолт: 87 опций, 0 оверрайдов, проверенный `SHA-256: cec9e2eefcda1c8225c9143157b9a7646630e6a70e045509172190f74b912371`).
+> **РџРѕС‡РµРјСѓ `SDL 2.0.2` РІРјРµСЃС‚Рѕ `1.0.10`:** Сѓ `sodiumoptionsapi-1.0.10` РІРЅСѓС‚СЂРё JAR РѕРєР°Р·Р°Р»Р°СЃСЊ РѕР±СЏР·Р°С‚РµР»СЊРЅР°СЏ Р·Р°РІРёСЃРёРјРѕСЃС‚СЊ РЅР° `reeses_sodium_options *`, Р° Сѓ `reeses-sodium-options-1.8.0-beta.4` Р¶С‘СЃС‚РєРёРµ РґРёР°РїР°Р·РѕРЅС‹ `minecraft [1.20.4,1.21.1)` Рё `sodium [0.6.0-beta.2,0.6.0)` (РІРµС‚РєР° `2.x` С‚СЂРµР±СѓРµС‚ `sodium >= 0.8.12`). Р’РµС‚РєР° **`SDL 2.0.2 + Sodium Options API 2.2.1 + TxniLib 2.1.0`** СѓР±СЂР°Р»Р° Р·Р°РІРёСЃРёРјРѕСЃС‚СЊ РѕС‚ `Reese's`, СѓРјРµРЅСЊС€РёР»Р° `TxniLib` (`6.28 MB в†’ 718 KB`) Рё СЃРѕРґРµСЂР¶РёС‚ РїСЂРѕРІРµСЂРµРЅРЅС‹Рµ РІ Р±Р°Р№С‚РєРѕРґРµ РјРёРєСЃРёРЅС‹ РїРѕРґ `net.caffeinemc.mods.sodium.*` (**СЂР°Р±РѕС‚Р°РµС‚ РїСЂСЏРјРѕ РЅР° `Sodium 0.6.13` Р±РµР· РѕР±РЅРѕРІР»РµРЅРёСЏ Sodium/Iris!**).
+> *\*РџСЂРёРјРµС‡Р°РЅРёРµ РїРѕ СЃРµСЂРІРµСЂСѓ:* РЅР° СЃС‚СЂР°РЅРёС†Рµ Modrinth Сѓ `TxniLib 2.1.0` СѓРєР°Р·Р°РЅ `server=required`, РѕРґРЅР°РєРѕ С„Р°РєС‚РёС‡РµСЃРєРёР№ Р·Р°РїСѓСЃРє Рё РІС…РѕРґ РЅР° С‡РёСЃС‚С‹Р№ 3-РјРѕРґРѕРІС‹Р№ СЃРµСЂРІРµСЂ РїСЂРѕС€Р»Рё Р±РµР· РѕС€РёР±РѕРє; РµСЃР»Рё РїРѕР·Р¶Рµ Р·Р°РґРµР№СЃС‚РІСѓСЋС‚СЃСЏ РєР°СЃС‚РѕРјРЅС‹Рµ server-side РїР°РєРµС‚С‹ SDL, РјРѕР¶РµС‚ РїРѕС‚СЂРµР±РѕРІР°С‚СЊСЃСЏ СѓСЃС‚Р°РЅРѕРІРєР° `TxniLib` РЅР° СЃРµСЂРІРµСЂ.
+> **РСЃРєР»СЋС‡РµРЅС‹:** `ETF` (РЅРµС‚ РїРѕС‚СЂРµР±РЅРѕСЃС‚Рё С‚РµРєСѓС‰РёРј СЂРµРЅРґРµСЂР°Рј), `ItemPhysic Full` (Р·Р°РјРµРЅС‘РЅ РЅР° `Lite`), `Reese's Sodium Options` (РЅРµ РЅСѓР¶РµРЅ).
+> `modernfix-mixins.properties` (РґРµС„РѕР»С‚, `SHA-256: cec9e2eefcda...`) Рё `sound_rates.properties` (62 KB РґРµС„РѕР»С‚, `SHA-256: 5162786fefb9...`) РЅРµ РґСѓР±Р»РёСЂСѓСЋС‚СЃСЏ РІ Git вЂ” РіРµРЅРµСЂРёСЂСѓСЋС‚СЃСЏ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё.
 
 ---
 
-## 2. Короткая инструкция запуска (PowerShell, Windows)
+## 2. РљРѕСЂРѕС‚РєР°СЏ РёРЅСЃС‚СЂСѓРєС†РёСЏ Р·Р°РїСѓСЃРєР° (PowerShell, Windows)
 
-### Шаг 1. Скачать и проверить 7 JAR по манифесту
+### РЁР°Рі 1. РЎРєР°С‡Р°С‚СЊ Рё РїСЂРѕРІРµСЂРёС‚СЊ РІСЃРµ 13 JAR РїРѕ РјР°РЅРёС„РµСЃС‚Сѓ
 
 ```powershell
 $prof = "docs\modpack\profile"
@@ -46,49 +53,36 @@ foreach ($mod in $m.mods) {
 }
 ```
 
-### Шаг 2. Выделенный сервер (только 3 мода группы A + `lastcitadel-0.1.0.jar`)
+### РЁР°Рі 2. Р’С‹РґРµР»РµРЅРЅС‹Р№ СЃРµСЂРІРµСЂ (СЃС‚СЂРѕРіРѕ 3 РјРѕРґР° `BASE_A` + `lastcitadel-0.1.0.jar`)
 
-1. Скачать официальный установщик [NeoForge 21.1.269](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.269/neoforge-21.1.269-installer.jar) (`SHA-256: 055acc0e97ab089923f47359a3d1395e11a5e571fe152ace0af1f27745d3696c`).
-2. Установить в пустую папку `C:\LC-TestProfile\server`:
-   ```powershell
-   java -jar neoforge-21.1.269-installer.jar --installServer
-   ```
-3. Скопировать в `server\mods\`:
-   - актуальный `lastcitadel-0.1.0.jar` (сборка A+B);
-   - только 3 мода группы A: `ferritecore-7.0.3-neoforge.jar`, `modernfix-neoforge-5.29.2+mc1.21.1.jar`, `lithium-neoforge-0.15.4+mc1.21.1.jar`.
-4. Скопировать [config/server](config/server) в `server\config\`, а `server.properties.example` → `server\server.properties` (для локального теста `127.0.0.1:25670` можно временно указать `online-mode=false`, **не открывать порт наружу**).
-5. Прочитать и принять [Minecraft EULA](https://aka.ms/MinecraftEULA) в `server\eula.txt` (`eula=true`).
-6. Задать в `user_jvm_args.txt`: `-Xmx2G` и `-Xms1G`, затем запустить `.\run.bat`. Остановка — командой `stop`.
+1. РЈСЃС‚Р°РЅРѕРІРёС‚СЊ [NeoForge 21.1.269](https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.269/neoforge-21.1.269-installer.jar) (`SHA-256: 055acc0e97ab089923f47359a3d1395e11a5e571fe152ace0af1f27745d3696c`) РєРѕРјР°РЅРґРѕР№ `java -jar neoforge-21.1.269-installer.jar --installServer`.
+2. РЎРєРѕРїРёСЂРѕРІР°С‚СЊ РІ `server\mods\`: `lastcitadel-0.1.0.jar` + **С‚РѕР»СЊРєРѕ 3** С„Р°Р№Р»Р° `BASE_A` (`ferritecore`, `modernfix`, `lithium`).
+3. РЎРєРѕРїРёСЂРѕРІР°С‚СЊ [config/server](config/server) в†’ `server\config\`, `server.properties.example` в†’ `server\server.properties`.
+4. РџСЂРёРЅСЏС‚СЊ [Minecraft EULA](https://aka.ms/MinecraftEULA) РІ `server\eula.txt` (`eula=true`).
+5. Р’ `user_jvm_args.txt`: `-Xmx2G`, `-Xms1G`. Р—Р°РїСѓСЃРє: `.\run.bat`, РѕСЃС‚Р°РЅРѕРІРєР°: `stop`.
 
-### Шаг 3. Клиент (все 7 модов + `lastcitadel-0.1.0.jar`)
+### РЁР°Рі 3. РљР»РёРµРЅС‚ (РІСЃРµ 13 РјРѕРґРѕРІ + `lastcitadel-0.1.0.jar`)
 
-1. Создать отдельный профиль `1.21.1 / NeoForge 21.1.269 / Java 21` в вашем лаунчере (не поверх рабочих `run-client` A/B).
-2. Скопировать в `<instance>\mods\`:
-   - **тот же** `lastcitadel-0.1.0.jar`;
-   - все **7** JAR из `C:\LC-TestProfile\mods-all`.
-3. Скопировать [config/client](config/client) в `<instance>\config\` (`iris.properties` по умолчанию: `enableShaders=false`).
-4. При чистом профиле скопировать [options.txt.template](options.txt.template) → `<instance>\options.txt` (`simulationDistance:6` — не ставить `4`, минимум клиента `[5:33]`).
-5. Для проверки шейдеров скачать временную тестовую фикстуру в `<instance>\shaderpacks\` (ссылки и хэши в `shader_fixtures_test_only` файла [manifest.json](manifest.json)) и переключить шейдер в меню `Iris` (позже заменить на собственный шейдер-пак `B-R05B`).
+1. РћС‚РґРµР»СЊРЅС‹Р№ РїСЂРѕС„РёР»СЊ `1.21.1 / NeoForge 21.1.269 / Java 21` (РЅРµ РїРѕРІРµСЂС… `run-client` A/B).
+2. Р’ `<instance>\mods\`: С‚РѕС‚ Р¶Рµ `lastcitadel-0.1.0.jar` + РІСЃРµ **13** JAR РёР· `C:\LC-TestProfile\mods-all`.
+3. Р’ `<instance>\config\`: СЃРѕРґРµСЂР¶РёРјРѕРµ [config/client](config/client) (`iris.properties`: `enableShaders=false`, `sodiumdynamiclights-client.toml`: `mode = "REALTIME"`, `self = true`, `entities = false`).
+4. Р’ `<instance>\options.txt` (РґР»СЏ С‡РёСЃС‚РѕРіРѕ РїСЂРѕС„РёР»СЏ): [options.txt.template](options.txt.template) (`simulationDistance:6`).
 
 ---
 
-## 3. Короткая проверка двумя тестировщиками (без полного плейтеста)
+## 3. РљРѕСЂРѕС‚РєР°СЏ РІРёР·СѓР°Р»СЊРЅР°СЏ Рё Р·РІСѓРєРѕРІР°СЏ РїСЂРѕРІРµСЂРєР° С‚РµСЃС‚РёСЂРѕРІС‰РёРєР°РјРё
 
-1. Оба клиента (`Игрок 1` — шейдеры **ВКЛ**, `Игрок 2` — шейдеры **ВЫКЛ**) подключаются к одному выделенному серверу.
-2. Открыть `G` → «Войти в цитадель» → проверить:
-   - отображение карты `lastcitadel:tidewatch`, 3D-декора и NPC **у обоих игроков**;
-   - отсутствие артефактов шрифтов, рамок и прозрачности в `PartyScreen` / `CombatHud` (`ImmediatelyFast`);
-   - отсутствие пропадания моделей/крупных силуэтов при повороте камеры (`Entity Culling`);
-   - поведение голода внутри Цитадели и возврат в обычный мир (`PlayerFoodMixin`);
-   - есть ли заметные визуальные дефекты при активном шейдер-паке (включая проверку после появления `GlDebug id=1282` в логе).
+1. Р’РѕР№С‚Рё РґРІСѓРјСЏ РєР»РёРµРЅС‚Р°РјРё РЅР° СЃРµСЂРІРµСЂ в†’ `G` в†’ В«Р’РѕР№С‚Рё РІ С†РёС‚Р°РґРµР»СЊВ» (`lastcitadel:tidewatch`).
+2. **Dynamic Lights (С€РµР№РґРµСЂС‹ РІС‹РєР».):** РІР·СЏС‚СЊ С„Р°РєРµР» РёР»Рё С„РѕРЅР°СЂСЊ РІ СЂСѓРєСѓ РІ С‚С‘РјРЅРѕРј РїРѕРјРµС‰РµРЅРёРё вЂ” РїСЂРѕРІРµСЂРёС‚СЊ СЃРІРµС‡РµРЅРёРµ РІРѕРєСЂСѓРі РёРіСЂРѕРєР° Рё РѕС‚СЃСѓС‚СЃС‚РІРёРµ Р±РµР»С‹С… РїРѕР»РѕСЃ/РјРµСЂС†Р°РЅРёСЏ. (РџСЂРё Р¶РµР»Р°РЅРёРё РІРєР»СЋС‡РёС‚СЊ `entities = true` РІ `sodiumdynamiclights-client.toml` РґР»СЏ СЃРІРµС‚Р° РѕС‚ РіРѕСЂСЏС‰РёС… РјРѕР±РѕРІ.)
+3. **Sound Physics Remastered:** РїСЂРѕРІРµСЂРёС‚СЊ СЌС…Рѕ/Р°РєСѓСЃС‚РёРєСѓ РІ Р·Р°РєСЂС‹С‚С‹С… Р·Р°Р»Р°С… Рё С‚Р°РІРµСЂРЅРµ, РѕС‚СЃСѓС‚СЃС‚РІРёРµ РёСЃРєР°Р¶РµРЅРёР№ РёР»Рё Р·Р°РёРєР°РЅРёР№ Р·РІСѓРєР°.
+4. **ItemPhysic Lite:** РІС‹Р±СЂРѕСЃРёС‚СЊ РїСЂРµРґРјРµС‚ вЂ” РїСЂРѕРІРµСЂРёС‚СЊ, С‡С‚Рѕ Р»РµР¶РёС‚ РµСЃС‚РµСЃС‚РІРµРЅРЅРѕ, РЅРµ РїСЂРѕРІР°Р»РёРІР°РµС‚СЃСЏ Рё РЅРµ РјРёРіР°РµС‚ СЃ `Entity Culling`, РїРѕРґР±РѕСЂ СЂР°Р±РѕС‚Р°РµС‚ С€С‚Р°С‚РЅРѕ.
+5. **Р‘Р°Р·Р°:** С‡РёС‚Р°РµРјРѕСЃС‚СЊ `PartyScreen`/`CombatHud` (`ImmediatelyFast`), РіРѕР»РѕРґ РІРЅСѓС‚СЂРё Р¦РёС‚Р°РґРµР»Рё (`PlayerFoodMixin`).
 
 ---
 
-## 4. Оставшиеся ограничения
+## 4. РР·РІРµСЃС‚РЅС‹Рµ РѕСЃРѕР±РµРЅРЅРѕСЃС‚Рё Рё РѕРіСЂР°РЅРёС‡РµРЅРёСЏ
 
-- **Однократный `GlDebug id=1282` при включённых шейдерах (`Iris 1.8.12 + Sodium 0.6.13` на NVIDIA `OpenGL 4.6.0 / 621.40`):**
-  воспроизводится **и** на `MakeUp-UltraFast-9.6c.zip`, **и** на `ComplementaryReimagined_r5.10.1.zip` (ровно 1 раз при инициализации рендера), **не** воспроизводится при `enableShaders=false`. Влияние на реальные пиксели требует визуальной проверки в интерактивном окне; также перепроверить позже на собственном шейдер-паке `B-R05B` (и при желании в отдельной итерации сравнить со связкой `Sodium 0.8.13 + Iris 1.8.14-beta.1`).
-- **Некритичный `WARN` `ModernFix` ↔ `Lithium`:** `Method overwrite conflict for getTemperature` (ModernFix сам пропускает свой дублирующий миксин в пользу Lithium).
-- **Нет пиксельных скриншотов из агентной сессии:** оболочка неинтерактивна (`CopyFromScreen`: `The handle is invalid`, синтетические `F2`/`G` не доходят до GLFW), поэтому визуальный осмотр карты, HUD, моделей и входа через `G` передаётся тестировщикам.
-- **Проверка `C-R05` отдельно от A+B:** 37 нативных анимаций подтверждены на копии JAR ветки C (`stage3_c_rigs`), но в текущем тестовом JAR A+B (`73dd15fb...`) анимаций ещё нет (`Loaded 0 entity animations`).
-- **Тестовые шейдер-паки не входят в сборку:** `ComplementaryReimagined` имеет `LicenseRef-Custom` (не перезаливать в Git); свой шейдер-пак проекта — задача `B-R05B`.
+- **Р‘РµР·РІСЂРµРґРЅС‹Рµ `WARN` `SDL 2.0.2`:** РїСЂРё СЃС‚Р°СЂС‚Рµ РІС‹РІРѕРґСЏС‚СЃСЏ `ClassNotFoundException` РґР»СЏ СЃС‚Р°СЂС‹С… РїР°РєРµС‚РѕРІ `me.jellysquid.mods.sodium.*` (Embeddium/Sodium 0.5). Р¦РµР»РµРІС‹Рµ РєР»Р°СЃСЃС‹ `net.caffeinemc.mods.sodium.*` РІ `Sodium 0.6.13` РїСЂРёСЃСѓС‚СЃС‚РІСѓСЋС‚ Рё РїРѕРґС‚РІРµСЂР¶РґРµРЅС‹.
+- **Р‘РµР·РІСЂРµРґРЅС‹Р№ `WARN` `ModernFix` в†” `Lithium`:** `Method overwrite conflict for getTemperature` (ModernFix СЃР°Рј РїСЂРѕРїСѓСЃРєР°РµС‚ РґСѓР±Р»РёСЂСѓСЋС‰РёР№ РјРёРєСЃРёРЅ).
+- **РЁРµР№РґРµСЂС‹ РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ РІС‹РєР»СЋС‡РµРЅС‹:** РїСЂРё РІРєР»СЋС‡РµРЅРёРё С€РµР№РґРµСЂРѕРІ РЅР° `Iris 1.8.12 + Sodium 0.6.13` + NVIDIA `621.40` СЂР°РЅРµРµ С„РёРєСЃРёСЂРѕРІР°Р»СЃСЏ РѕРґРЅРѕРєСЂР°С‚РЅС‹Р№ `GlDebug id=1282` (`GL_INVALID_OPERATION`) РЅР° СЃС‚РѕСЂРѕРЅРЅРёС… С€РµР№РґРµСЂ-РїР°РєР°С…; РїРµСЂРµРїСЂРѕРІРµСЂРёС‚СЊ РїРѕР·Р¶Рµ РЅР° СЃРѕР±СЃС‚РІРµРЅРЅРѕРј С€РµР№РґРµСЂ-РїР°РєРµ `B-R05B`.
+- **РРЅС‚РµСЂР°РєС‚РёРІРЅС‹Рµ РїРёРєСЃРµР»Рё Рё Р·РІСѓРє:** РІ РЅРµРёРЅС‚РµСЂР°РєС‚РёРІРЅРѕР№ Р°РіРµРЅС‚РЅРѕР№ СЃРµСЃСЃРёРё Windows РЅРµ СЃРЅРёРјР°СЋС‚СЃСЏ СЃРєСЂРёРЅС€РѕС‚С‹ (`CopyFromScreen`: `The handle is invalid`), РїРѕСЌС‚РѕРјСѓ С„РёРЅР°Р»СЊРЅС‹Р№ РІРёР·СѓР°Р»СЊРЅС‹Р№/СЃР»СѓС…РѕРІРѕР№ РѕСЃРјРѕС‚СЂ РІС‹РїРѕР»РЅСЏСЋС‚ С‚РµСЃС‚РёСЂРѕРІС‰РёРєРё.

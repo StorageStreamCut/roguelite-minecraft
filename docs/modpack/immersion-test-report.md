@@ -76,4 +76,16 @@
 3. **`Sodium Dynamic Lights 1.0.10`:** выберите один вариант:
    - **Вариант A:** разрешить добавить **`Reese's Sodium Options mc1.21.1-1.8.0-beta.4+neoforge`** (`orx6Yu4G`) только как обязательную зависимость `sodiumoptionsapi-1.0.10` и провести короткий прогон **только** `SDL + Sodium Options API + TxniLib + Reese's`.
    - **Вариант B:** **отказаться от `Sodium Dynamic Lights`** ради лёгкости сборки (без 3 доп. библиотек, beta `Reese's` и 6.28 MB `TxniLib`) и закрыть атмосферное освещение собственным шейдер-паком `B-R05B` / ванильными источниками света.
-4. **Основной одобренный профиль (`docs/modpack/profile/`) не изменялся.**
+- **Основной одобренный профиль (`docs/modpack/profile/`) не изменялся** на шаге `E-R03` (обновлён отдельно на финальном шаге `E-R04` после решения владельца).
+
+---
+
+## 4. Финальный результат варианта A (`E-R04`, без обновления `Sodium` и `Iris`)
+
+- **Почему связка `1.0.10` + `Reese's 1.8.0-beta.4` невозможна:** в `META-INF/neoforge.mods.toml` `reeses-sodium-options-1.8.0-beta.4+mc1.21.1.jar` жёстко указано `minecraft [1.20.4,1.21.1)` и `sodium [0.6.0-beta.2,0.6.0)`, а ветка `Reese's 2.x` требует `sodium >= 0.8.12`.
+- **Проверенное решение:** актуальная ветка **`Sodium Dynamic Lights 2.0.2+1.21.1-neoforge` + `Sodium Options API 2.2.1+1.21.1-neoforge` + `TxniLib 2.1.0+1.21.1-neoforge`** (718 KB вместо 6.28 MB) убрала жёсткую зависимость от `Reese's` и содержит в байткоде multi-target миксины под `net.caffeinemc.mods.sodium.*` (`ArrayLightDataCache`, `FlatLightPipeline`, `LightDataAccess` — все 3 есть в `Sodium 0.6.13`).
+- **Фактический прогон `group_SDL2_on_0613` (`13` клиент / `3` сервер, шейдеры выкл., полночь, факел и фонарь в руках):**
+  - Старт сервера `20.27 с`, пик RAM `1305.7 MB`, `20.000 TPS (9.179 ms/tick)`.
+  - Клиент вошёл (`Game took 23.442 s`), `ClientPeakMB: 1580.3 MB`, `snapshot ACK protocol=1 result=OK`, `EFX ready`, `TxniLib client ready`, `[LambDynLights] Initializing SodiumDynamicLights...`.
+  - **`0` крашей, `0` `MixinApplyError`, `0` `GL_INVALID_OPERATION`, `0` серверных ошибок** (в логе клиента только штатные `WARN` про отсутствующие `me.jellysquid.mods.sodium.*`).
+- Обновлённый профиль сохранён в [profile/README.md](profile/README.md) и [profile/manifest.json](profile/manifest.json).

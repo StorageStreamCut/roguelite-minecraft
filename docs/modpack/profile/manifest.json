@@ -1,6 +1,6 @@
 ﻿{
-    "profile_name":  "lastcitadel-minimal-test-profile-v1",
-    "status":  "APPROVED_BASELINE (shaders OFF by default)",
+    "profile_name":  "lastcitadel-test-profile-v2-final",
+    "status":  "WAITING_FOR_APPROVAL (final sign-off; baseline 7+3 + I1 + SDL2)",
     "date":  "2027-01-01",
     "minecraft":  "1.21.1",
     "neoforge":  {
@@ -9,6 +9,7 @@
                      "version":  "21.1.269"
                  },
     "java":  "21 (tested with Eclipse Temurin 21.0.13.1+2)",
+    "shaders_default":  "OFF (enableShaders=false in config/client/iris.properties)",
     "tested_lastcitadel_jars":  [
                                     {
                                         "notes":  "Core 3fdd8a8 (A-R04 PlayerFoodMixin, A-R05) + Gameplay 4941b54",
@@ -18,7 +19,7 @@
                                         "role":  "combined_AB"
                                     },
                                     {
-                                        "notes":  "C-R05 native 37 entity animations",
+                                        "notes":  "C-R05 native 37 entity animations (tested earlier with BASE 7 mods)",
                                         "size_bytes":  5334392,
                                         "sha256":  "2b4f2e453ed45f0d308a72b63dfc3914fda3da2fb623beb23804b50194af9675",
                                         "filename":  "lastcitadel-0.1.0.jar",
@@ -28,7 +29,7 @@
     "mods":  [
                  {
                      "id":  "ferrite-core",
-                     "group":  "A",
+                     "group":  "BASE_A",
                      "version":  "7.0.3-neoforge",
                      "modrinth_version_id":  "x7kQWVju",
                      "filename":  "ferritecore-7.0.3-neoforge.jar",
@@ -43,7 +44,7 @@
                  },
                  {
                      "id":  "modernfix",
-                     "group":  "A",
+                     "group":  "BASE_A",
                      "version":  "5.29.2+mc1.21.1",
                      "modrinth_version_id":  "sKWZJdbL",
                      "filename":  "modernfix-neoforge-5.29.2+mc1.21.1.jar",
@@ -58,7 +59,7 @@
                  },
                  {
                      "id":  "lithium",
-                     "group":  "A",
+                     "group":  "BASE_A",
                      "version":  "mc1.21.1-0.15.4-neoforge",
                      "modrinth_version_id":  "DDUrRVCA",
                      "filename":  "lithium-neoforge-0.15.4+mc1.21.1.jar",
@@ -73,7 +74,7 @@
                  },
                  {
                      "id":  "sodium",
-                     "group":  "B",
+                     "group":  "BASE_B",
                      "version":  "mc1.21.1-0.6.13-neoforge",
                      "modrinth_version_id":  "Pb3OXVqC",
                      "filename":  "sodium-neoforge-0.6.13+mc1.21.1.jar",
@@ -88,7 +89,7 @@
                  },
                  {
                      "id":  "immediatelyfast",
-                     "group":  "B",
+                     "group":  "BASE_B",
                      "version":  "1.6.16+1.21.1-neoforge",
                      "modrinth_version_id":  "I578nxbz",
                      "filename":  "ImmediatelyFast-NeoForge-1.6.16+1.21.1.jar",
@@ -103,7 +104,7 @@
                  },
                  {
                      "id":  "entityculling",
-                     "group":  "B",
+                     "group":  "BASE_B",
                      "version":  "1.12.3",
                      "modrinth_version_id":  "pp9lpd91",
                      "filename":  "entityculling-neoforge-1.12.3-mc1.21.1.jar",
@@ -118,7 +119,7 @@
                  },
                  {
                      "id":  "iris",
-                     "group":  "C",
+                     "group":  "BASE_C",
                      "version":  "1.8.12+1.21.1-neoforge",
                      "modrinth_version_id":  "t3ruzodq",
                      "filename":  "iris-neoforge-1.8.12+mc1.21.1.jar",
@@ -130,37 +131,117 @@
                      "license":  "LGPL-3.0-only",
                      "modrinth_page":  "https://modrinth.com/mod/iris/version/t3ruzodq",
                      "download_url":  "https://cdn.modrinth.com/data/YL57xq9U/versions/t3ruzodq/iris-neoforge-1.8.12%2Bmc1.21.1.jar"
+                 },
+                 {
+                     "id":  "itemphysic-lite",
+                     "group":  "I1",
+                     "version":  "1.6.13",
+                     "modrinth_version_id":  "KyZkwHoQ",
+                     "filename":  "ItemPhysicLite_NEOFORGE_v1.6.13_mc1.21.1.jar",
+                     "size_bytes":  20187,
+                     "sha256":  "6c062b12319daf72d156623b36b6acf4a9e0c999884b9301c7e2ffabd8d6b847",
+                     "sha512":  "85598a59ec3e4bb32a4e2d5a4df0822d0926307fad504579b8f828059f59585fa86248935bd08d61b4bf6170404949624580e1b0141f37356be4784199f6fb76",
+                     "client":  true,
+                     "server":  false,
+                     "license":  "LGPL-2.1-only",
+                     "modrinth_page":  "https://modrinth.com/mod/itemphysic-lite/version/KyZkwHoQ",
+                     "download_url":  "https://cdn.modrinth.com/data/OuyCgP8t/versions/KyZkwHoQ/ItemPhysicLite_NEOFORGE_v1.6.13_mc1.21.1.jar"
+                 },
+                 {
+                     "id":  "creativecore",
+                     "group":  "I1",
+                     "version":  "2.13.59",
+                     "modrinth_version_id":  "Z1K0Wxbf",
+                     "filename":  "CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar",
+                     "size_bytes":  1245678,
+                     "sha256":  "680848c9288935d4458524b98bff0114dd46827e0938734dcb64190bb1b204cf",
+                     "sha512":  "4e37c7729a0d01e937a61ef328a851d14d4c397f27419328a50ce5eaa110155fe72a2eb54bc03060ffe735e671b40213996dde4394338de3dfbc2673b533ed86",
+                     "client":  true,
+                     "server":  false,
+                     "license":  "LGPL-3.0-only",
+                     "modrinth_page":  "https://modrinth.com/mod/creativecore/version/Z1K0Wxbf",
+                     "download_url":  "https://cdn.modrinth.com/data/OsZiaDHq/versions/Z1K0Wxbf/CreativeCore_NEOFORGE_v2.13.59_mc1.21.1.jar"
+                 },
+                 {
+                     "id":  "sound-physics-remastered",
+                     "group":  "I1",
+                     "version":  "neoforge-1.21.1-1.5.5",
+                     "modrinth_version_id":  "FzWntP3D",
+                     "filename":  "sound-physics-remastered-neoforge-1.21.1-1.5.5.jar",
+                     "size_bytes":  207659,
+                     "sha256":  "b3c3e6b55b0783eb3f7adeabdc87c44454bf86b849fb9c0e2062952702c86b14",
+                     "sha512":  "970410d5b9eeaf2f821c5656a7ccd546c3bc8f84b914e8f502e7e71d4ee1ab4f527c12e13398508b75cdd78cf4ce457ff751651330c330e344d74c947bdf9567",
+                     "client":  true,
+                     "server":  false,
+                     "license":  "GPL-3.0-only",
+                     "modrinth_page":  "https://modrinth.com/mod/sound-physics-remastered/version/FzWntP3D",
+                     "download_url":  "https://cdn.modrinth.com/data/qyVF9oeo/versions/FzWntP3D/sound-physics-remastered-neoforge-1.21.1-1.5.5.jar"
+                 },
+                 {
+                     "id":  "sodium-dynamic-lights",
+                     "group":  "SDL2",
+                     "version":  "2.0.2+1.21.1-neoforge",
+                     "modrinth_version_id":  "4cI3bWuZ",
+                     "filename":  "sodium_dynamic_lights-2.0.2+1.21.1-neoforge.jar",
+                     "size_bytes":  510446,
+                     "sha256":  "9a8804982bf2f3e3f48b5757f1858100de7a82a5dd538c17d5e7d79d73d6813a",
+                     "sha512":  "84f8b6246d91f69f7dd8c2b4a84566a4d9873e914be13cc3a45c0728c17f70c345de54f2b13a6bbd53e706dcb39e06c825c3d914a7a915aa838f1daaa0c0ce80",
+                     "client":  true,
+                     "server":  false,
+                     "license":  "MIT",
+                     "modrinth_page":  "https://modrinth.com/mod/sodium-dynamic-lights/version/4cI3bWuZ",
+                     "download_url":  "https://cdn.modrinth.com/data/PxQSWIcD/versions/4cI3bWuZ/sodium_dynamic_lights-2.0.2%2B1.21.1-neoforge.jar"
+                 },
+                 {
+                     "id":  "sodium-options-api",
+                     "group":  "SDL2",
+                     "version":  "2.2.1+1.21.1-neoforge",
+                     "modrinth_version_id":  "EmO1J3rE",
+                     "filename":  "sodium_options_api-2.2.1+1.21.1-neoforge.jar",
+                     "size_bytes":  404902,
+                     "sha256":  "f7d9bf04eabb9f7709a47be1143cf570b95f1dfea15b3a60c94995376f59a6a0",
+                     "sha512":  "93c80491f152d12c2d9fa9dbeec74cf091664c04e9c7652297daeaff313afb8c98ce68186dfecab107cb00cee13c09a4d9d6847daa999ced80c15959ab249a2e",
+                     "client":  true,
+                     "server":  false,
+                     "license":  "GPL-3.0-only",
+                     "modrinth_page":  "https://modrinth.com/mod/sodium-options-api/version/EmO1J3rE",
+                     "download_url":  "https://cdn.modrinth.com/data/Es5v4eyq/versions/EmO1J3rE/sodium_options_api-2.2.1%2B1.21.1-neoforge.jar"
+                 },
+                 {
+                     "id":  "txnilib",
+                     "group":  "SDL2",
+                     "version":  "2.1.0+1.21.1-neoforge",
+                     "modrinth_version_id":  "fqFbbxlH",
+                     "filename":  "txnilib-2.1.0+1.21.1-neoforge.jar",
+                     "size_bytes":  718922,
+                     "sha256":  "2fd805fd2c7fcc2640b3dfc369422cf6dae5451e273d265b53658c962dcce588",
+                     "sha512":  "7aaa18856b781e50339fd407795d1b42aa2fa78308bb3db1ad7ffd259cfa2f71564372474cf9d3f07f9697d8b37a174bc838c3054728f57a99f5518dec15c413",
+                     "client":  true,
+                     "server":  false,
+                     "license":  "MIT",
+                     "modrinth_page":  "https://modrinth.com/mod/txnilib/version/fqFbbxlH",
+                     "download_url":  "https://cdn.modrinth.com/data/vBbPDuOs/versions/fqFbbxlH/txnilib-2.1.0%2B1.21.1-neoforge.jar"
                  }
              ],
-    "shader_fixtures_test_only":  [
-                                      {
-                                          "size_bytes":  407003,
-                                          "id":  "makeup-ultra-fast-shaders",
-                                          "filename":  "MakeUp-UltraFast-9.6c.zip",
-                                          "version":  "9.6c",
-                                          "notes":  "TEST ONLY (not part of modpack). Emits 1x GlDebug id=1282 GL_INVALID_OPERATION on Iris 1.8.12 + Sodium 0.6.13 + NVIDIA 621.40.",
-                                          "sha512":  "a494d1c205aea1408fec0f9e0d29af36074bc675e12d7410f8063d1e711de0dc6e23bd2239fc488ad9d5ce42fc9b60bf2edde81a4c0ddcb078df6768339a51ba",
-                                          "sha256":  "b1b83cf7a1f9ee2634c7b33da49417375fae14007bd6dd47cc51c0dae8ca23cd",
-                                          "modrinth_page":  "https://modrinth.com/shader/makeup-ultra-fast-shaders/version/ymrhTBZ7",
-                                          "download_url":  "https://cdn.modrinth.com/data/izsIPI7a/versions/ymrhTBZ7/MakeUp-UltraFast-9.6c.zip",
-                                          "license":  "LGPL-3.0-or-later"
-                                      },
-                                      {
-                                          "size_bytes":  567666,
-                                          "id":  "complementary-reimagined",
-                                          "filename":  "ComplementaryReimagined_r5.10.1.zip",
-                                          "version":  "r5.10.1",
-                                          "notes":  "TEST ONLY (not part of modpack). Emits the SAME 1x GlDebug id=1282 GL_INVALID_OPERATION on Iris 1.8.12 + Sodium 0.6.13 + NVIDIA 621.40; proves error is not MakeUp-specific.",
-                                          "sha512":  "0dd864b05e7682b7321111ffce667b7599bf61f8e99a53790a5fd6911cd16809e4b8f381b5d6b316e930e14eafafe1eb8b6e69a99c51459f931078edb224321e",
-                                          "sha256":  "f40440916515ce17ce51f86a974b3fcbf40b29a776138ab2d31d3a2a6cc5a928",
-                                          "modrinth_page":  "https://modrinth.com/shader/complementary-reimagined/version/fokAwHpM",
-                                          "download_url":  "https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip",
-                                          "license":  "LicenseRef-Custom"
-                                      }
-                                  ],
+    "excluded_or_superseded":  [
+                                   {
+                                       "id":  "entitytexturefeatures",
+                                       "reason":  "Excluded by owner decision: 0 optifine/cem/ctm/cit/.properties and 0 entity emissive textures in LastCitadel; custom RenderType.entityCutoutNoCull used directly."
+                                   },
+                                   {
+                                       "id":  "itemphysic",
+                                       "reason":  "Excluded: server=required and alters server loot pickup/fire rules. Replaced by ItemPhysic Lite (client-only)."
+                                   },
+                                   {
+                                       "id":  "sodium-dynamic-lights-1.0.10 + sodiumoptionsapi-1.0.10 + reeses-sodium-options-1.8.0-beta.4",
+                                       "reason":  "Superseded by SDL 2.0.2 + SOA 2.2.1 + TxniLib 2.1.0 because sodiumoptionsapi 1.0.10 hard-requires reeses_sodium_options, and Reese\u0027s 1.8.0-beta.4 restricts minecraft to [1.20.4,1.21.1) and sodium to [0.6.0-beta.2,0.6.0) while 2.x requires sodium \u003e= 0.8.12."
+                                   }
+                               ],
     "notes":  [
-                  "Do NOT redistribute third-party JARs or shaderpacks inside Git. Download strictly from official Modrinth/Maven URLs and verify SHA-256/SHA-512.",
-                  "Do NOT update Sodium or Iris independently (strict lock: Sodium 0.6.13 + Iris 1.8.12).",
-                  "Bundled JiJ dependencies inside JARs: transition \u0026 trender (EntityCulling), fabric_* subset (Sodium)."
+                  "Do NOT commit or redistribute third-party JARs inside Git.",
+                  "Do NOT update Sodium 0.6.13 or Iris 1.8.12 independently.",
+                  "All 10 extra client mods (BASE_B/C + I1 + SDL2) run client-only; dedicated server requires strictly the 3 BASE_A mods + lastcitadel-0.1.0.jar.",
+                  "TxniLib 2.1.0 works client-only in tested scenario (server=3 mods, no error). If future features send custom SDL packets, verify server presence separately.",
+                  "SDL 2.0.2 multi-target mixins contain both me.jellysquid (emits harmless ClassNotFoundException WARNs on Sodium 0.6.13) and net.caffeinemc (matches all 3 classes in Sodium 0.6.13)."
               ]
 }

@@ -1,8 +1,27 @@
 # Передача от E (подбор и проверка технических модов)
 
+## E-R04 · Финальная сборка тестового профиля (`BASE 7+3` + `I1` + `SDL 2.0.2`, без `ETF` и `Reese's`)
+
+**Статус:** `WAITING_FOR_APPROVAL` (финальное принятие; последняя задача по подбору модов) · **01.01.2027** · **Ветка:** `feature/modpack-research`
+
+- **Воспроизводимый профиль v2 (`13` клиент / `3` сервер, шейдеры выкл.):** [docs/modpack/profile/README.md](../modpack/profile/README.md), [manifest.json](../modpack/profile/manifest.json), [config/client](../modpack/profile/config/client), [config/server](../modpack/profile/config/server), [options.txt.template](../modpack/profile/options.txt.template).
+- **Итоговый состав:**
+  - `BASE` (7 клиент / 3 сервер): `FerriteCore 7.0.3`, `ModernFix 5.29.2`, `Lithium 0.15.4`, `Sodium 0.6.13`, `ImmediatelyFast 1.6.16`, `Entity Culling 1.12.3`, `Iris 1.8.12` (`enableShaders=false`).
+  - `I1` (принято владельцем, клиент-онли): `ItemPhysic Lite 1.6.13`, `CreativeCore 2.13.59`, `Sound Physics Remastered 1.5.5` (`beta`).
+  - `SDL2` (клиент-онли в проверенном сценарии): `Sodium Dynamic Lights 2.0.2+1.21.1-neoforge`, `Sodium Options API 2.2.1+1.21.1-neoforge`, `TxniLib 2.1.0+1.21.1-neoforge`.
+  - **Исключены:** `ETF` (по решению владельца), `ItemPhysic Full`, `Reese's Sodium Options`.
+- **Почему `SDL 2.0.2` вместо `1.0.10`:** проверка `META-INF/neoforge.mods.toml` выявила, что `1.0.10 + Reese's 1.8.0-beta.4` несовместима с `MC 1.21.1 / Sodium 0.6.13` (`minecraft [1.20.4,1.21.1)`, `sodium [0.6.0-beta.2,0.6.0)`), а `Reese's 2.x` требует `sodium >= 0.8.12`. Ветка `SDL 2.0.2 + SOA 2.2.1 + TxniLib 2.1.0` не требует `Reese's`, сохраняет `Sodium 0.6.13 + Iris 1.8.12` и содержит multi-target миксины под `net.caffeinemc.mods.sodium.*` (подтверждено по байткоду).
+- **Результат адресной проверки `group_SDL2_on_0613`:** сервер готов `20.27 с` (`1305.7 MB`, `20.000 TPS`), клиент вошёл (`Game took 23.442 s`, `1580.3 MB`), `snapshot ACK OK`, `EFX ready`, `TxniLib client ready`, `SodiumDynamicLights` инициализирован, полночь + факел и фонарь в руках, шейдеры выкл. — **`0` крашей, `0` `MixinApplyError`, `0` `GL_INVALID_OPERATION`, `0` серверных ошибок**.
+- **Отдельно отмечено по серверу:** на Modrinth у `TxniLib 2.1.0` отмечено `server=required`, но в фактическом тесте на чистом 3-модовом сервере всё загрузилось и работало без ошибок; при использовании будущих server-side пакетов SDL проверить необходимость `TxniLib` на сервере отдельно.
+- **Оставлено тестировщикам (неинтерактивная сессия):** визуальный осмотр свечения факела, звука эха, лежащих предметов, HUD и входа через `G` → «Войти в цитадель».
+- **Context Mode:** локальный `context-mode` установлен в системе для Codex, но в текущей сессии Antigravity MCP `ctx_*` не подключены; все проверки выполнялись локально без передачи кода/логов во внешние сервисы.
+- **Остановка:** `WAITING_FOR_APPROVAL`. Дальнейшие задачи по подбору модов завершены.
+
+---
+
 ## E-R03 · Проверка групп `I1` и `I2` на копии одобренной базы (без изменения `profile/`)
 
-**Статус:** `WAITING_FOR_APPROVAL` · **01.01.2027** · **Ветка:** `feature/modpack-research`
+**Статус:** `APPROVED` (`I1` принят, `ETF` исключён, для `SDL` выбран вариант A) · **01.01.2027** · **Ветка:** `feature/modpack-research`
 
 - **Отчёт и отдельный manifest:** [docs/modpack/immersion-test-report.md](../modpack/immersion-test-report.md), [docs/modpack/immersion-test-manifest.json](../modpack/immersion-test-manifest.json)
 - **Одобренная база [profile/](../modpack/profile/README.md) не изменялась.** Опциональные моды не добавлялись.
