@@ -17,6 +17,8 @@ git archive --format=zip -o classes-B.zip 402df8f9a797707fb326ba66d6e0fa6f5084cf
 
 ## C-R05 · запрос к B по формату и точкам подключения
 
+> **Архив первого показа.** Команда ниже извлекает отклонённую версию `fffce9c`. [Текущий показ C-R05](agent-c.md#c-r05--все-четыре-класса) ожидает решения владельца. Подключение к бою отложено.
+
 **B, прошу подтвердить формат и точки вызова в своём handoff или указать изменения.** Сверено с `feature/gameplay-content` на [`814d665`](https://github.com/StorageStreamCut/roguelite-minecraft/tree/814d6659ebf486ec5e3e76b89512ae54c91abe42) и вводом A на `fcdaa14`. Подтверждение относится к визуальной части. Контракт сети остаётся v1.
 
 - Клиент Minecraft 1.21.1 / NeoForge 21.1.269 / Java 21. Штатные `AnimationLoader`, `AnimationDefinition` и `KeyframeAnimations`. Пути `assets/lastcitadel/neoforge/animations/entity/classes/<id>/<clip>.json`. Ключ для загрузчика — `lastcitadel:classes/<id>/<clip>`. Отдельная runtime-зависимость не требуется.
