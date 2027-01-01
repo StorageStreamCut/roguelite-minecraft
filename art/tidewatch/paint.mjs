@@ -202,6 +202,16 @@ function instrument(X,Y) {
   return tone(c,noise*.88+seam)
 }
 function dial(){
+  // The world list uses the same compass drawn on the square, sampled at icon resolution.
+  const icon = png(64,64,(x,y)=>{
+    const rgb = [0,0,0]
+    for(let i=0;i<5;i++)for(let j=0;j<5;j++){
+      const sample=instrument(Math.floor(5.5*x+i+.5),Math.floor(5.5*y+j+.5))
+      for(let k=0;k<3;k++)rgb[k]+=sample>>(k*8)&255
+    }
+    return rgb.reduce((v,t,k)=>v|(Math.round(t/25)<<(k*8)),0)
+  })
+  writeFileSync(new URL('./world/LastCitadel-BR01/icon.png',import.meta.url),icon)
   // NW corner through the upper edge, proceeding clockwise. The origin faces north.
   const cells=new Map()
   let counter=0

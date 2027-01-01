@@ -1,0 +1,11 @@
+# West, east and home. Keep the centre of all three intersections open.
+@waypost -5 83 -31;5 83 -31;-8 83 -49;8 83 -49
+t:way_yard[s] -5 85 -30
+t:way_board[s] 5 85 -30
+t:way_inn[n] -5 85 -32
+t:way_pier[n] 5 85 -32
+t:way_arms[s] -8 85 -48
+t:way_tailor[s] 8 85 -48
+# Fix the last pair to existing stone piers on either side of the great stair.
+t:way_guard[s] -7 85 -63
+t:way_relics[s] 7 85 -63

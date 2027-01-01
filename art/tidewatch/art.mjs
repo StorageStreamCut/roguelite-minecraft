@@ -4,10 +4,12 @@ import {wardens} from './wardens.mjs'
 import {carvings} from './carvings.mjs'
 import {arts} from './atelier.mjs'
 import {brocade} from './commissions.mjs'
+import {wayfinding} from './signs.mjs'
 stonework()
 glass()
 wardens()
 carvings()
 arts()
 brocade()
+wayfinding()
 finish()

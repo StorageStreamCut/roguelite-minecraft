@@ -189,7 +189,8 @@ def publish(path):
     paste = schematic(cells,palette,entities,points)
     book = dict(schema=1,worldId='lastcitadel:cursed_kingdom',
         workshop=dict(level=NAME,origin=triple(ORIGIN),facing='NORTH',waterSurfaceY=77,dataVersion=DVERSION,
-                      clipboard='tidewatch.schem',tileSize=48,parts=parts),
+                      clipboard='tidewatch.schem',tileSize=48,parts=parts,
+                      structureNbt='tidewatch.nbt', seaLayers=[74,75,76], spawn=triple(ENTRY)),
         template=dict(structure='lastcitadel:citadel/tidewatch',role='LOBBY',size=triple(SIZE),
                       doors=[],markers=points,tags=['workshop','tidewatch']))
     # Only update the export once all checks have succeeded. These are copies of in-game data.

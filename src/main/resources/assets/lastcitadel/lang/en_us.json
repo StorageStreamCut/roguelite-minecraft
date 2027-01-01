@@ -218,5 +218,13 @@
   "block.lastcitadel.tide_call_4": "Guild writ 5",
   "block.lastcitadel.tide_cloth_4": "Brocade 5",
   "block.lastcitadel.tide_call_5": "Guild writ 6",
-  "block.lastcitadel.tide_cloth_5": "Brocade 6"
+  "block.lastcitadel.tide_cloth_5": "Brocade 6",
+  "block.lastcitadel.tide_way_yard": "Enamel sign · Training yard",
+  "block.lastcitadel.tide_way_board": "Enamel sign · Challenges",
+  "block.lastcitadel.tide_way_arms": "Enamel sign · Armoury",
+  "block.lastcitadel.tide_way_tailor": "Enamel sign · Tailor",
+  "block.lastcitadel.tide_way_guard": "Enamel sign · Barracks",
+  "block.lastcitadel.tide_way_relics": "Enamel sign · Relics",
+  "block.lastcitadel.tide_way_inn": "Enamel sign · Tavern",
+  "block.lastcitadel.tide_way_pier": "Enamel sign · Wharf"
 }

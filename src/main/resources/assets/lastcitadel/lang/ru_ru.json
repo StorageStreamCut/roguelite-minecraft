@@ -218,5 +218,13 @@
   "block.lastcitadel.tide_call_4": "Подписной лист · 5",
   "block.lastcitadel.tide_cloth_4": "Парча · 5",
   "block.lastcitadel.tide_call_5": "Подписной лист · 6",
-  "block.lastcitadel.tide_cloth_5": "Парча · 6"
+  "block.lastcitadel.tide_cloth_5": "Парча · 6",
+  "block.lastcitadel.tide_way_yard": "Указатель · Тренировка",
+  "block.lastcitadel.tide_way_board": "Указатель · Испытания",
+  "block.lastcitadel.tide_way_arms": "Указатель · Оружейная",
+  "block.lastcitadel.tide_way_tailor": "Указатель · Портной",
+  "block.lastcitadel.tide_way_guard": "Указатель · Казармы",
+  "block.lastcitadel.tide_way_relics": "Указатель · Реликвии",
+  "block.lastcitadel.tide_way_inn": "Указатель · Таверна",
+  "block.lastcitadel.tide_way_pier": "Указатель · Причал"
 }

@@ -5,6 +5,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.client.CloudStatus;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -157,10 +158,13 @@ public final class TidewatchDesk {
             game.options.fov().set(shot.fov);
             game.player.setXRot(shot.pitch);
             game.player.setYRot(shot.yaw);
-            int width=shot.id.startsWith("pano_") ? 1080 : 1920;
-            if (game.getWindow().getHeight()!=1080 || game.getWindow().getWidth()!=width) {
+            boolean overhead=shot.id.startsWith("atlas_");
+            game.options.cloudStatus().set(overhead ? CloudStatus.OFF : CloudStatus.FANCY);
+            int height=overhead ? 2160 : 1080;
+            int width=overhead || shot.id.startsWith("pano_") ? height : 1920;
+            if (game.getWindow().getHeight()!=height || game.getWindow().getWidth()!=width) {
                 game.getWindow().setWidth(width);
-                game.getWindow().setHeight(1080);
+                game.getWindow().setHeight(height);
                 game.resizeDisplay();
             }
             if (++frames<(view==0 ? 110 : 28) || (!game.levelRenderer.hasRenderedAllSections() && frames<175)) return;
