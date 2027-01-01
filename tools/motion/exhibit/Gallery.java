@@ -79,6 +79,8 @@ final class Gallery {
         arcade(level, new BlockPos(0, Y, 15), Direction.NORTH, 21);
         player.getAbilities().flying = true;
         player.onUpdateAbilities();
-        player.teleportTo(level, .5, Y + .15, 10.5, 180, 5);
+        // The rear view across the quiver looks straight towards the operator.
+        // Leave the flying client above the stage, clear of the reverse angle.
+        player.teleportTo(level, .5, Y + (Review.CLASSES ? 8.15 : .15), 10.5, 180, 5);
     }
 }

@@ -15,6 +15,10 @@ MOTIONS = ASSETS / "neoforge/animations/entity/classes"
 IDS = ("warrior", "ranger", "mage", "priest")
 ZERO = (0, 0, 0)
 PAGE_STRIPS = 5
+SCABBARD_MOUTH = (9.12, -2.0, -5.0)
+BLADE_SEAT = 3.98
+RACK = (0, 180, 83)
+GLOVE_CUT = {"r": .785, "l": .235}
 
 
 def rotation(xyz):
@@ -23,6 +27,24 @@ def rotation(xyz):
 
 def vector(v):
     return np.round(v, 5).tolist()
+
+
+def section(box, x0, x1, y0, y1, z0, z1):
+    """Cut an axis-aligned cuboid, keeping the exterior UVs in registration."""
+    low, high = np.array([x0, y0, z0]), np.array([x1, y1, z1])
+    size = np.array(box["size"])
+    piece = deepcopy(box)
+    piece["center"] = vector(box["center"] + ((low + high) / 2 - .5) * size)
+    piece["size"] = vector(size * (high - low))
+    for face, (u0, v0, u1, v1) in {
+        "north": (x0, 1-y1, x1, 1-y0), "south": (1-x1, 1-y1, 1-x0, 1-y0),
+        "west": (1-z1, 1-y1, 1-z0, 1-y0), "east": (z0, 1-y1, z1, 1-y0),
+        "up": (x0, 1-z1, x1, 1-z0), "down": (x0, z0, x1, z1)
+    }.items():
+        u, v, right, bottom = box["uv"][face]
+        piece["uv"][face] = [u + (right-u)*u0, v + (bottom-v)*v0,
+                             u + (right-u)*u1, v + (bottom-v)*v1]
+    return piece
 
 
 def make_rig(hero):
@@ -44,6 +66,21 @@ def make_rig(hero):
 
     def omit(name, indices):
         bones[name]["boxes"] = [b for i, b in enumerate(bones[name]["boxes"]) if i not in indices]
+
+    def hinge(name, parent, index, length):
+        """Split off a lower section of an upright box, preserving its UV edges."""
+        part = bones[parent]["boxes"][index]
+        distal = deepcopy(part)
+        original = part["size"][1]
+        pivot = part["center"].copy()
+        pivot[1] += length - .5 * original
+        part["size"][1] -= length
+        part["center"][1] += length * .5
+        distal["size"][1], distal["center"] = length, [0, -.5 * length, 0]
+        for face in ("north", "south", "east", "west"):
+            uv = part["uv"][face]
+            distal["uv"][face][1] = uv[3] = uv[3] - (uv[3] - uv[1]) * length / original
+        bone(name, parent, vector(pivot)).append(distal)
 
     def wrist(side, indices):
         # Give the glove the existing grip pivot. Its bind pose is identical, so
@@ -102,9 +139,61 @@ def make_rig(hero):
         wrist("l", range(5, 13))
         bone("bracer_r", "lower_r", ZERO, range(11))
         omit("lower_r", range(11))
+        # Fold the end of each existing bracer into a short flexible wrist.
+        # The unscaled parts reproduce the original bracer in the bow shot.
+        hinge("wrist_l", "lower_l", 0, .96)
+        hinge("wrist_r", "bracer_r", 0, .96)
+        # Fold the end of the leather quiver binding over the lower limb.
+        hinge("loop_top", "quiver", 47, 2.19)
+        hinge("loop_end", "loop_top", 0, 1.22)
         bone("fingers_l", "grip_l", (1.24, 0, -1.42), range(1, 4))
         bone("thumb_l", "grip_l", (-1.29, .8, -1.31), [4])
         omit("grip_l", range(1, 5))
+        bone("fingers_r", "grip_r", (-1.24, 0, -1.42), range(1, 4))
+        bone("thumb_r", "grip_r", (1.29, .8, -1.31), [4])
+        omit("grip_r", range(1, 5))
+        # Two folds of the glove surround the handle. Straightening
+        # them opens a way out for the riser. With no fold keys the
+        # pieces tile the original fist exactly, including in the shot.
+        for side, cut in GLOVE_CUT.items():
+            grip = "grip_" + side
+            studs = bones["fingers_" + side]["offset"]
+            bone("studs_" + side, grip, studs, range(1, 4))
+            glove = bones[grip]["boxes"][0]
+            bones[grip]["boxes"] = [section(glove, 0, 1, 0, 1, cut, 1)]
+            for fold, lo, hi in (("inner_", 0, .5), ("outer_", .5, 1)):
+                wall = section(glove, lo, hi, 0, 1, 0, cut)
+                pin = [1.52 if lo else -1.52, 0, round(3.31*(cut-.5), 5)]
+                wall["center"] = vector(np.subtract(wall["center"], pin))
+                bone(fold + side, grip, pin).append(wall)
+        # Fold the existing pocket into a hollow sleeve, with a continuous
+        # channel wide enough for the curved point. +Y follows the blade.
+        bone("bow_hook", "quiver", (-5.23, -6.59, 3.14), angle=RACK)
+        bone("scabbard", "belt", SCABBARD_MOUTH)
+        pocket = bones["belt"]["boxes"]
+        for index, name, centre, size, base in (
+                (10, "sleeve", 4.52, [1.84, 8.22, 3.64], .037),
+                (11, "rim", .34, [2.02, .68, 3.89], 0)):
+            part = bone("sheath_" + name, "scabbard", (0, centre, 0), angle=(0, 90, 180))
+            leather = dict(pocket[index], center=list(ZERO), rotation=list(ZERO), size=size)
+            part.extend((section(leather, 0, .11, base, 1, 0, 1),
+                         section(leather, .89, 1, base, 1, 0, 1),
+                         section(leather, .11, .89, base, 1, 0, .044),
+                         section(leather, .11, .89, base, 1, .9, 1)))
+            if base:
+                part.append(section(leather, 0, 1, 0, base, 0, 1))
+        for name, lo, hi in (("strap", 0, .55), ("link", .55, 1)):
+            tab = section(pocket[9], lo, hi, 0, 1, 0, 1)
+            tab.update(center=list(ZERO), rotation=list(ZERO))
+            bone("sheath_" + name, "belt", ZERO).append(tab)
+        pouch = bone("pouch", "belt", pocket[16]["center"], range(16, 20))
+        # Fold the belt tab forward over the end of the band.
+        pouch[2]["center"][2] -= .26
+        omit("belt", {*range(9, 12), *range(16, 20)})
+        # The blade rides with the belt even on an additive hit reaction.
+        knife = bones.pop("dagger")
+        knife.update(parent="scabbard", offset=[0, -BLADE_SEAT, 0], rotation=list(ZERO))
+        bones["dagger"] = knife
         bone("mantle", "torso", (0, 10.1, 3.2), range(33, 66))
         omit("torso", range(33, 66))
         bow = bones["short_bow"]["boxes"]
@@ -181,6 +270,41 @@ def make_rig(hero):
             omit("belt", range(10, 15))
             bone("palm_l", "lower_l", (0, -5.08, 0), range(4, 8))
             omit("lower_l", range(4, 8))
+            # Hinge the existing thumb, knuckles and fingertips independently.
+            for i in range(4):
+                first = 1 + 2*i
+                base, tip = bones["palm_r"]["boxes"][first:first+2]
+                z = base["center"][2]
+                knuckle = (-1.91, 0, z)
+                finger = f"digit_{i}"
+                bone(finger, "palm_r", knuckle, [first, first+1])
+                bone(f"tip_{i}", finger, (1.91 + tip["center"][0], .37, 0), [1])
+                omit(finger, [1])
+            bone("thumb_r", "palm_r", (-.41, .34, -1.52), [9, 10])
+            omit("palm_r", range(1, 11))
+
+            # The other glove is a closed voxel. Unfold it like the robe:
+            # partition the original box into adjoining UV regions. At bind
+            # their union is the unmodified glove. No replacement hand mesh.
+            glove = bones["palm_l"]["boxes"][0]
+
+            def panel(name, x0, x1, y0, y1, z0, z1):
+                piece = section(glove, x0, x1, y0, y1, z0, z1)
+                pivot = piece["center"]
+                pivot[1] = round(glove["center"][1] + (y1 - .5)*glove["size"][1], 5)
+                piece["center"] = [0, -.5 * piece["size"][1], 0]
+                bone(name, "palm_l", pivot).append(piece)
+
+            panel("hand_l", 0, 1, 0, 1, 0, .54)
+            panel("thumb_l", 0, 1, 0, 1, .77, 1)
+            for i in range(4):
+                finger = f"knuckle_{i}"
+                panel(finger, .75-i*.25, 1-i*.25, 0, 1, .54, .77)
+                hinge(f"pad_{i}", finger, 0, 1.05)
+            for ridge in bones["palm_l"]["boxes"][1:]:
+                ridge["center"] = vector(np.subtract(ridge["center"], bones["hand_l"]["offset"]))
+                bones["hand_l"]["boxes"].append(ridge)
+            bones["palm_l"]["boxes"].clear()
             # Hinges along one additional leaf. Its recto and verso reuse the
             # two illustrated pages. At rest it lies under the right-hand sheet.
             front = bones["leaf_r"]["boxes"][0]

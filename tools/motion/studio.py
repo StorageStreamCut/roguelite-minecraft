@@ -15,7 +15,7 @@ CATALOG = json.loads((ART / "clips.json").read_bytes())
 # Opening marker, normalized time, orbit, target and distance in model units.
 FOCUS = {
     "warrior": ("cleave", .646, 246, (-3, 10, 28), 104),
-    "ranger": ("stab", .46, 128, (0, 9, 17), 62),
+    "ranger": ("stab", .49, 128, (0, 9, 17), 62),
     "mage": ("cast", .654, 192, (-5, 6, 21), 77),
     "priest": ("blessing", .61, 166, (-1, 4, 20), 69),
 }
@@ -116,13 +116,14 @@ def studio(hero):
         if clip == focus:
             start, stop, key = frame, end, frame + phase * (end - frame)
         channels = {(c["bone"], c["target"].split(":")[-1]): c["keyframes"] for c in data["animations"]}
-        if clip == "idle":
-            idle = {k: frames[0]["target"] for k, frames in channels.items()}
+        if clip in ("idle", "dagger_idle"):
+            idle[clip] = {k: frames[0]["target"] for k, frames in channels.items()}
+        rest = idle["dagger_idle" if clip.startswith("dagger_") else "idle"]
         for name, obj in objects.items():
             for kind in ("rotation", "position", "scale"):
                 channel = name, kind
                 default = [1 if kind == "scale" else 0] * 3
-                base = idle.get(channel, default) if note["additive"] else default
+                base = rest.get(channel, default) if note["additive"] else default
                 if channel in channels:
                     for k in channels[channel]:
                         # Preserve sub-frame timing, including the draw → loose seam.

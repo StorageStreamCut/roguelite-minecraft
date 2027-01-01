@@ -5,6 +5,7 @@ import dev.lastcitadel.client.animation.ClassFigure.Layer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Stream;
 
 /** Gallery only. New class clips at two native sample rates, with the original pair left separate. */
 record Repertoire(String hero, String filename, String title, int tint, double walk, double run,
@@ -41,7 +42,7 @@ record Repertoire(String hero, String filename, String title, int tint, double w
             cut("run", "Бег", .60, v(71, 4, 45, -3, 17, -7), v(-42, 6, 44, 2, 16, 0)),
             cut("jump", "Прыжок", 1.04, v(-23, 5, 60, 2, 24, 1), v(66, 4, 63, -3, 24, -3)),
             cut("hurt", "Получение урона", .54, v(18, 6, 44, -2, 16, 1), v(-36, 6, 42, 1, 16, 1)),
-            cut("stab", "Лук / кинжал", 2.82, v(-24, 6, 48, 0, 16, -4), v(34, 8, 48, 0, 16, -4)))),
+            cut("stab", "Лук / кинжал", 3.30, v(-24, 6, 48, 0, 16, -4), v(34, 8, 48, 0, 16, -4)))),
         new Repertoire("mage", "mage-classes", "МАГ", 0xFFCAB2FF, 13.2, 22.2, List.of(
             cut("idle", "Стойка", 3.80, v(-9, 6, 57, -3, 22, 3), v(-17, 7, 33, -2, 23, -3)),
             cut("walk", "Шаг", 1.10, v(52, 6, 57, -4, 21, -2), v(-81, 4, 58, 2, 23, -5)),
@@ -74,7 +75,8 @@ record Repertoire(String hero, String filename, String title, int tint, double w
         if (selection == null || selection.isBlank()) return FILMS;
         var films = new ArrayList<Film>();
         for (String id : selection.split(",", -1)) {
-            Repertoire film = Arrays.stream(FILMS).filter(f -> f.filename.equals(id.strip())).findFirst()
+            Film film = Stream.concat(Arrays.stream(FILMS), Arrays.stream(Polish.FILMS))
+                    .filter(f -> f.filename().equals(id.strip())).findFirst()
                     .orElseThrow(() -> new IllegalArgumentException("Unknown reel: " + id));
             if (!films.contains(film)) films.add(film);
         }

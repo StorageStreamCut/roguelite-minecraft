@@ -1,4 +1,4 @@
-"""Mage • a sweeping thrust of the crystal and a spell traced with the free hand."""
+"""Mage • a measured press of the crystal and a spell traced with the free hand."""
 from contacts import align, arm, track
 from locomotion import HOME, accent, body, cloth, plant, rise
 from rig import Pose, rotation
@@ -14,9 +14,7 @@ def crystal(p, elbow, angles):
     # through the middle of the fist, butt below the cuff even at full extension.
     chest = p.frame("torso")[0]
     p.orient("upper_r", align(-chest[:, 1], elbow) @ chest)
-    # Reduce the sweep around the ready pose while retaining the elbow timing.
-    pitch, lean, twist, bend = (base + .57 * (angle - base)
-                                for angle, base in zip(angles, ROD))
+    pitch, lean, twist, bend = angles
     hand = rotation([pitch, 0, lean]) @ rotation([0, twist, 0])
     p.orient("lower_r", hand @ rotation([90 + bend, 0, 0]))
     p.orient("grip_r", hand)
@@ -47,7 +45,9 @@ def carry(p, m):
               12 + 2 * look + pace + 2.5 * lift + 6 * air - 5 * dip,
               9 - 2 * look + 4.7 * pace + 2 * follow + 9 * air,
               3 + 2.6 * breath + 4 * pace + 6 * lift + 10 * dip + 4 * air)
-    crystal(p, elbow, angles)
+    # Keep the existing gait and breathing amplitude. The two actions below
+    # use their own authored angles in degrees, without a shared gain.
+    crystal(p, elbow, [base + .57 * (angle - base) for angle, base in zip(angles, ROD)])
     hand = (3.91 + .78 * pace - .48 * swing + 2.53 * air,
             -8.07 + 1.12 * breath + 2 * pace + .94 * swing + .41 * lift + 4 * air + 2.3 * up,
             -5.24 - .38 * look + 1.54 * pace - 3.88 * swing + 2.19 * dip + 3.38 * air,
@@ -68,9 +68,9 @@ def staff(hero, rig, t):
                  (.25, 1.24, -.86, -.72, 10), (.37, .1, -.54, .87, -4),
                  (.501, -1.39, -1.4, 3.09, -18), (.585, -1.67, -2.04, 3.32, -19),
                  (.73, -.33, -1.25, 1.23, -10), (.876, .27, -.91, .21, -4), (1, *REST.hips))
-    chest = track(t, (0, *REST.chest), (.174, 13, -3, -3), (.283, 21, 7, -6),
-                  (.365, 11, 6, -6), (.447, -18, -6, -2), (.532, -43, -15, 5),
-                  (.594, -42, -17, 6), (.73, -25, -9, 3), (.861, -11, -5, .4), (1, *REST.chest))
+    chest = track(t, (0, *REST.chest), (.174, 7, -3, -2), (.269, 13, 4, -4),
+                  (.354, 4, 2, -4), (.441, -17, -6, -1), (.532, -33, -12, 4),
+                  (.594, -34, -13, 4), (.73, -23, -8, 2), (.861, -11, -4, .4), (1, *REST.chest))
     eyes = track(t, (0, *REST.eyes), (.215, 8, 8, -5), (.354, 7, 2, -4),
                  (.528, -1, -8, 3), (.635, -6, -5, 5), (.84, 2, 4, -1), (1, *REST.eyes))
     heel = accent(t, .306, .515, .824)
@@ -80,16 +80,17 @@ def staff(hero, rig, t):
     advance = accent(t, .476, .626, .735)
     p.move("upper_r", [-.35 * push, .35 * push, -1.12 * push] -
            p.frame("torso")[0].T @ [0, 0, 1.14 * advance])
-    # Lead with the elbow. The point accelerates late, overshoots, then rebounds.
-    elbow = track(t, (0, *ELBOW), (.154, -4.11, -3.06, 1.67), (.297, -4.55, .28, 2.05),
-                  (.369, -5.17, .24, -.25), (.45, -3.58, .77, -3.74),
-                  (.53, -2.69, .67, -4.6), (.59, -2.82, -.44, -4.24),
-                  (.717, -4.41, -.62, -2.36), (.853, -4.14, -3.12, .49), (1, *ELBOW))
-    angles = track(t, (0, *ROD), (.144, 9, 17, 4, 11), (.274, 27, 21, -4, 14),
-                   (.361, 25, 29, -7, 13), (.438, -5, 18, -17, 11),
-                   (.493, -48, -3, -36, 16), (.537, -68, -14, -52, 18),
-                   (.592, -64, -12, -48, 16), (.701, -47, -2, -15, 12),
-                   (.818, -18, 14, 8, 7), (.936, -3, 14, 11, 3), (1, *ROD))
+    # A short chamber by the shoulder. The elbow starts the press before the
+    # front foot lands. Dwell on the line of aim and lower the elbow first.
+    elbow = track(t, (0, *ELBOW), (.156, -4.08, -3.02, .89), (.266, -4.61, -1.32, .82),
+                  (.355, -4.74, -.72, -1.12), (.448, -3.97, -.18, -3.28),
+                  (.53, -3.27, -.16, -4.12), (.598, -3.39, -.54, -4.03),
+                  (.724, -4.22, -1.75, -2.07), (.863, -4.01, -3.46, -.05), (1, *ELBOW))
+    angles = track(t, (0, *ROD), (.15, 0, 15, 7, 6), (.255, 4, 16, 3, 8),
+                   (.345, .5, 14, -1, 8), (.426, -12, 10, -5, 7),
+                   (.49, -25, 5, -9, 9), (.54, -30, 3, -10, 10),
+                   (.596, -29, 3, -9, 10), (.714, -21, 8, -2, 7),
+                   (.852, -9, 12, 7, 4), (1, *ROD))
     crystal(p, elbow, angles)
     hand = track(t, (0, *HAND), (.186, 1.63, -5.16, -7.65, 66, 22, 17),
                  (.322, .31, -3.13, -8.34, 91, 29, 21), (.433, 4.1, -4.52, -6.69, 61, 8, 16),
@@ -121,13 +122,15 @@ def cast(hero, rig, t):
     # A small heel lift on the wind-up. Keep the toe planted as the spell leaves the palm.
     heel = 1.4 * accent(t, .042, .169, .291) + 8 * accent(t, .548, .664, .872)
     body(p, hips, plant(hero, "r"), plant(hero, "l", pitch=-heel), chest, eyes)
-    elbow = track(t, (0, *ELBOW), (.165, -3.49, -3.53, -1.88),
-                  (.317, -4.11, -1.94, -2.64), (.482, -4.64, -2.71, -.67),
-                  (.563, -4.36, -2.81, .23), (.675, -4.64, -1.73, 2.4),
-                  (.793, -4.25, -2.94, 1.82), (1, *ELBOW))
-    angles = track(t, (0, *ROD), (.216, -2, 8, 8, 6), (.371, -4, 9, 3, 8),
-                   (.552, 6, 17, 7, 5), (.673, 14, 34, 20, 7), (.788, 8, 22, 16, 5),
-                   (.913, -7, 14, 12, 3), (1, *ROD))
+    # Anchor the staff beside the right boot as the other palm traces the spell.
+    # A single small counter-tilt balances the left arm at release.
+    elbow = track(t, (0, *ELBOW), (.168, -3.58, -3.42, -1.02),
+                  (.316, -3.87, -2.94, -1.37), (.47, -4.25, -2.78, -.71),
+                  (.56, -4.21, -2.95, -.21), (.67, -4.24, -2.67, .93),
+                  (.793, -4.12, -3.24, .59), (1, *ELBOW))
+    angles = track(t, (0, *ROD), (.206, -5, 11, 8, 4), (.358, -4, 10, 6, 5),
+                   (.534, -3, 12, 7, 5), (.677, 1, 17, 12, 6),
+                   (.794, -2, 15, 11, 5), (1, *ROD))
     crystal(p, elbow, angles)
 
     # Cup the palm near the face, trace a clockwise loop and snap the wrist forward.

@@ -8,6 +8,7 @@ from scipy.spatial.transform import Rotation
 from contacts import align, arm, boot, stance, track
 from locomotion import accent, cloth, rise
 from rig import Pose, rotation
+from harness import harness
 
 # Measured from the approved short bow in local model units. X points to the
 # archer, the rest sits on the drawing side of the riser, above the bow hand.
@@ -143,7 +144,6 @@ def archery(hero, rig, t, release):
     p.place("arrow", arrow)
     p.scale("arrow", [1 if visible else .001] * 3)
 
-    # Bake the belt attachment only after both arms have reached their final frames.
-    p.orient("dagger", rotation([4, 8, -137]), "root")
-    p.place("dagger", [6.49, 12.55, -3.85], "root")
+    # The passive knife is attached to the belt, independent of the string hand.
+    harness(p)
     return p

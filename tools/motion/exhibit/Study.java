@@ -18,7 +18,7 @@ record Study(String hero, String title, int tint, int direction, double walkStri
                 new Beat(9.46, "sweep", "Боковой удар", 3, 4.34, 0),
                 new Beat(11.13, "cleave", "Удар сверху", 52, 4.45, .52),
                 new Beat(13.13, "guard", "Блок щитом", -27, 4.18, -.19))),
-        new Study("ranger", "СЛЕДОПЫТ", 0xFFA9D79A, 1, 1.05, 1.78125, 2.91, -9, 14.15, List.of(
+        new Study("ranger", "СЛЕДОПЫТ", 0xFFA9D79A, 1, 1.05, 1.78125, 2.91, -9, 16.13, List.of(
                 new Beat(9.46, "draw", "Натяжение лука", -47, 3.08, -.39),
                 new Beat(11.03, "loose", "Выстрел", -60, 3.08, -.39),
                 new Beat(12.37, "stab", "Выпад с кинжалом", -54, 3.06, -.45))),
@@ -145,11 +145,10 @@ record Study(String hero, String title, int tint, int direction, double walkStri
                 pitch = 11;
                 label = "Парящая книга";
             }
-            for (double start : new double[]{.48, 11.19, 14.26}) {
-                if (t >= start && t < start + length(figure, "turn")) {
-                    layers.add(layer("turn", t - start, 1));
-                    if (start < 1 || start > 13) label = "Перелистывание";
-                }
+            // The hover layer already contains the page turn.
+            double pageTime = t % length(figure, "hover");
+            if (pageTime >= 1.15 && pageTime < 2.39 && (t < 3 || t >= 13.97)) {
+                label = "Перелистывание";
             }
         }
         figure.pose(layers.toArray(Layer[]::new));

@@ -73,7 +73,7 @@ def cloth(hero, p, drag=0, wave=0):
             length = min(1.015, max(.73, 1 + .092 * min(0, dy) - abs(fold) * .0034 - .043 * gather))
             p.scale("robe_" + side, [1 + .042 * gather, length, 1 + .18 * gather])
             if hero == "priest":
-                p.add("cape_" + side, [-drag - 1.7 * wave * (-1)**i, -yaw * .10, -roll * .14])
+                p.add("cape_" + side, [-7.5 - drag - 1.7 * wave * (-1)**i, -yaw * .10, -roll * .14])
                 p.add("stole_" + side, [max(.56 * fold, -.8) - .91 * pitch, -yaw * .21, wave])
                 p.scale("stole_" + side, [1, min(1, 1 + dy * .041), 1])
         if hero == "mage":
@@ -279,7 +279,7 @@ def jump(hero, rig, t, carry):
     return p
 
 
-def hurt(hero, rig, t):
+def hurt(hero, rig, t, locked=False):
     """Additive recoil. Keep the primary animation's grips and foot plants intact."""
     p = Pose(rig)
     side = -1 if hero in ("warrior", "priest") else 1
@@ -301,11 +301,14 @@ def hurt(hero, rig, t):
         p.add("upper_r", [-9 * brace + 4 * rebound, -5 * shock, -7 * drag])
         p.add("mantle", [-13 * drag + 6 * rebound, -8 * drag, -3 * settle])
     elif hero == "ranger":
-        p.add("upper_r", [3 * brace, -4 * shock, -13 * drag])
-        p.add("upper_l", [-14 * brace + 8 * rebound, 7 * shock, 14 * drag])
-        p.add("lower_l", [12 * drag, 0, 0])
         p.add("mantle", [-12 * drag + 3 * settle, 0, -4 * drag])
-        p.add("quiver", [-7 * drag + 6 * rebound, 3 * drag, 3 * brace])
+        # Moving just one side of a baked contact would pull the stowed
+        # bow off the quiver or the blade out of the hand during a hit.
+        if not locked:
+            p.add("upper_r", [3 * brace, -4 * shock, -13 * drag])
+            p.add("upper_l", [-14 * brace + 8 * rebound, 7 * shock, 14 * drag])
+            p.add("lower_l", [12 * drag, 0, 0])
+            p.add("quiver", [-7 * drag + 6 * rebound, 3 * drag, 3 * brace])
     elif hero == "mage":
         p.add("upper_r", [5 * brace - 3 * settle, 0, -7 * drag])
         p.add("lower_r", [7 * drag, 0, 0])
@@ -316,11 +319,13 @@ def hurt(hero, rig, t):
         for i in range(4):
             p.add(f"finger_{i}", [27 * brace - 10 * rebound, 0, 0])
     else:
-        p.add("upper_r", [6 * brace, 4 * drag, -9 * drag])
-        p.add("upper_l", [13 * brace, 6 * drag, 15 * brace])
-        p.add("lower_l", [21 * drag, 0, 0])
-        p.move("book_float", [-1.4 * brace, 1.14 * drag - .7 * settle, -1.26 * shock])
-        p.add("book_float", [-13 * shock + 8 * drag, -11 * drag, -8 * brace + 5 * rebound])
+        # Open the reading hand on impact. Leave room for the near corner
+        # at every phase of the book's independent hover.
+        p.add("upper_r", [3 * brace, 2 * drag, -13 * drag])
+        p.add("upper_l", [8 * brace, 4 * drag, 18 * brace])
+        p.add("lower_l", [9 * drag, 0, 0])
+        p.move("book_float", [-.54 * brace, 1.14 * drag - .7 * settle, -1.26 * shock - .46 * drag])
+        p.add("book_float", [-10 * shock + 6 * drag, -6 * drag, -5 * brace + 4 * rebound])
         p.add("pendant", [-16 * drag, 3 * settle, 10 * rebound])
     if hero in ("mage", "priest"):
         for k in ("robe_r", "robe_l"):
