@@ -1,0 +1,1143 @@
+{
+  "schema": 1,
+  "sceneId": "lastcitadel:scene/garrison_quarter_night",
+  "extendsScenes": [
+    "lastcitadel:scene/copper_star_evening",
+    "lastcitadel:scene/harbour_market_night"
+  ],
+  "title": "Военный квартал цитадели · асинхронный ночной цикл (F-R02, подзадача 2)",
+  "status": "WAITING_FOR_APPROVAL",
+  "locale": "ru_RU",
+  "schedule": {
+    "mode": "independent_per_npc_jittered",
+    "lobbyLighting": "permanent_night_R1_4",
+    "independentOfMcTime": true,
+    "synchronousLoopForbidden": true,
+    "notes": "У каждого NPC собственное стартовое смещение, случайная длительность стоянки, джиттер переходов и вероятностные ветки маршрутов, чтобы квартал не повторялся синхронно каждые 5 минут."
+  },
+  "rules": {
+    "maxCharsPerLine": 64,
+    "displayDurationSec": [2.8, 4.0],
+    "dialogueTurnGapSec": [1.4, 2.4],
+    "listenRadiusBlocks": 8,
+    "playerGreetRadiusBlocks": 4.5,
+    "requireLineOfSight": true,
+    "maxConcurrentBubblesInRadius": 2,
+    "bubbleCapRadiusBlocks": 10,
+    "npcGlobalCooldownSec": 8,
+    "noImmediateRepeatVariant": true,
+    "defaultNoReactionChance": 0.4,
+    "noReactionDuringDialogueChance": 0.85,
+    "grumpySituationOnly": true,
+    "hostileInSafeLobby": false,
+    "interruptPolicy": "may_ignore_or_yield_briefly_then_resume",
+    "protectTrainingDummies": true
+  },
+  "zones": [
+    {
+      "id": "barracks_hall",
+      "label": "Зал казарм, шкафчики и стол с картой",
+      "markerRef": "BARRACKS/barracks",
+      "tidewatchAt": [31, 13, 64],
+      "worldAt": [-41, 87, -79],
+      "sourceRef": "art/tidewatch/drawings/11_barracks.draw"
+    },
+    {
+      "id": "barracks_court",
+      "label": "Верхний плац, красные столбы и лестница",
+      "worldApprox": [-41, 86, -70],
+      "sourceRef": "art/tidewatch/drawings/11_barracks.draw"
+    },
+    {
+      "id": "forge_hearth",
+      "label": "Горн, наковальни и чан закалки («Бронзовые молоты»)",
+      "markerRef": "NPC/smith",
+      "tidewatchAt": [32, 9, 86],
+      "worldAt": [-40, 83, -57],
+      "sourceRef": "art/tidewatch/drawings/10_armoury.draw"
+    },
+    {
+      "id": "armory_hall",
+      "label": "Оружейная, три стойки клинков и верстак",
+      "markerRef": "ARMORY/armory",
+      "tidewatchAt": [32, 9, 89],
+      "worldAt": [-40, 83, -54],
+      "sourceRef": "art/tidewatch/drawings/10_armoury.draw"
+    },
+    {
+      "id": "training_circle",
+      "label": "Край спарринг-круга (вне манекенов Court.TARGETS)",
+      "markerRef": "TRAINING/training",
+      "tidewatchAt": [35, 9, 113],
+      "worldAt": [-37, 83, -30],
+      "sourceRef": "art/tidewatch/drawings/09_lists.draw",
+      "safetyNote": "Не перекрывать TRAINING/training и Court.TARGETS (world x=-41, y=84, z=-32..-28)."
+    },
+    {
+      "id": "archery_line",
+      "label": "Рубеж лучников под красными навесами",
+      "worldApprox": [-50, 83, -30],
+      "sourceRef": "art/tidewatch/drawings/09_lists.draw"
+    },
+    {
+      "id": "training_benches",
+      "label": "Южная галерея скамей у двора",
+      "worldApprox": [-40, 83, -20],
+      "sourceRef": "art/tidewatch/drawings/09_lists.draw"
+    },
+    {
+      "id": "garrison_promenade",
+      "label": "Западный променад и крытые ворота к площади",
+      "worldApprox": [-30, 83, -48],
+      "sourceRef": "art/tidewatch/drawings/08_garrison.draw"
+    },
+    {
+      "id": "gate_arcade_watch",
+      "label": "Южная аркада караула (существующие посты B-R01)",
+      "markerRefs": ["NPC/guard_w", "NPC/guard_e"],
+      "tidewatchAt": [[68, 9, 126], [76, 9, 126]],
+      "worldAt": [[-4, 83, -17], [4, 83, -17]],
+      "sourceRef": "art/tidewatch/manifest.json"
+    }
+  ],
+  "externalCharactersReferenced": [
+    "lastcitadel:npc/copper_star/watchman",
+    "lastcitadel:npc/harbour/patrol"
+  ],
+  "characters": [
+    {
+      "id": "lastcitadel:npc/garrison/captain",
+      "name": "Корд",
+      "profession": "Командир караула",
+      "figureId": "lastcitadel:npc/garrison_captain_tbd",
+      "figureStatus": "NEEDS_MODEL_FROM_D",
+      "fallbackFigureId": "lastcitadel:npc/guard",
+      "homeZone": "barracks_hall",
+      "routine": ["barracks_hall", "barracks_court", "armory_hall", "garrison_promenade", "gate_arcade_watch"],
+      "initialOffsetSecRange": [0, 42],
+      "dwellSecRange": [29, 64],
+      "jitterSecRange": [-8, 15],
+      "branchRoutes": {
+        "barracks_hall": [
+          { "to": "barracks_court", "weight": 0.45 },
+          { "to": "armory_hall", "weight": 0.35 },
+          { "to": "gate_arcade_watch", "weight": 0.2 }
+        ],
+        "barracks_court": [
+          { "to": "armory_hall", "weight": 0.45 },
+          { "to": "garrison_promenade", "weight": 0.35 },
+          { "to": "barracks_hall", "weight": 0.2 }
+        ],
+        "armory_hall": [
+          { "to": "garrison_promenade", "weight": 0.5 },
+          { "to": "barracks_hall", "weight": 0.5 }
+        ]
+      },
+      "personality": "Строгий и толковый командир: ценит исправный журнал, сухое масло и живых людей выше парада."
+    },
+    {
+      "id": "lastcitadel:npc/garrison/sentry",
+      "name": "Лука",
+      "profession": "Стражник-дневальный казармы",
+      "figureId": "lastcitadel:npc/guard",
+      "figureStatus": "D-R01_APPROVED",
+      "homeZone": "barracks_court",
+      "routine": ["barracks_court", "garrison_promenade", "armory_hall", "training_benches"],
+      "initialOffsetSecRange": [17, 58],
+      "dwellSecRange": [23, 51],
+      "jitterSecRange": [-11, 13],
+      "branchRoutes": {
+        "barracks_court": [
+          { "to": "garrison_promenade", "weight": 0.4 },
+          { "to": "training_benches", "weight": 0.35 },
+          { "to": "armory_hall", "weight": 0.25 }
+        ],
+        "garrison_promenade": [
+          { "to": "barracks_court", "weight": 0.5 },
+          { "to": "training_benches", "weight": 0.3 },
+          { "to": "armory_hall", "weight": 0.2 }
+        ]
+      },
+      "personality": "Спокойный, чуть усталый стражник с сухим юмором; поддерживает порядок без крика.",
+      "alignmentNote": "Использует готовый D-R01 guard; в дверях и под навесами скрывать watch_spear (hideInNeutral)."
+    },
+    {
+      "id": "lastcitadel:npc/garrison/recruit",
+      "name": "Ян",
+      "profession": "Новобранец",
+      "figureId": "lastcitadel:npc/garrison_recruit_tbd",
+      "figureStatus": "NEEDS_MODEL_FROM_D",
+      "homeZone": "training_circle",
+      "routine": ["training_circle", "archery_line", "training_benches", "armory_hall"],
+      "initialOffsetSecRange": [9, 49],
+      "dwellSecRange": [19, 44],
+      "jitterSecRange": [-7, 16],
+      "branchRoutes": {
+        "training_circle": [
+          { "to": "archery_line", "weight": 0.35 },
+          { "to": "training_benches", "weight": 0.4 },
+          { "to": "armory_hall", "weight": 0.25 }
+        ],
+        "training_benches": [
+          { "to": "training_circle", "weight": 0.6 },
+          { "to": "armory_hall", "weight": 0.4 }
+        ]
+      },
+      "personality": "Старательный, немного торопливый новичок; смущается промахов, но не сдаётся."
+    },
+    {
+      "id": "lastcitadel:npc/garrison/armourer",
+      "name": "Грета",
+      "profession": "Оружейник",
+      "figureId": "lastcitadel:npc/smith/apprentice",
+      "figureStatus": "D-R02_WAITING_APPROVAL_CANDIDATE",
+      "homeZone": "armory_hall",
+      "routine": ["armory_hall", "forge_hearth", "garrison_promenade", "training_benches"],
+      "initialOffsetSecRange": [24, 71],
+      "dwellSecRange": [31, 68],
+      "jitterSecRange": [-10, 12],
+      "branchRoutes": {
+        "armory_hall": [
+          { "to": "forge_hearth", "weight": 0.55 },
+          { "to": "garrison_promenade", "weight": 0.25 },
+          { "to": "training_benches", "weight": 0.2 }
+        ],
+        "forge_hearth": [
+          { "to": "armory_hall", "weight": 0.8 },
+          { "to": "garrison_promenade", "weight": 0.2 }
+        ]
+      },
+      "personality": "Придирчивая к ржавчине и заклёпкам, прямолинейная и живая в разговоре.",
+      "alignmentNote": "Кандидат на переиспользование D-R02 smith/apprentice (молоток в руке, косынка). При желании D может позже добавить отдельный фартук и маслёнку."
+    },
+    {
+      "id": "lastcitadel:npc/garrison/instructor",
+      "name": "Арн",
+      "profession": "Инструктор тренировочного двора",
+      "figureId": "lastcitadel:npc/garrison_instructor_tbd",
+      "figureStatus": "NEEDS_MODEL_FROM_D",
+      "homeZone": "training_circle",
+      "routine": ["training_circle", "archery_line", "training_benches", "armory_hall"],
+      "initialOffsetSecRange": [35, 83],
+      "dwellSecRange": [26, 59],
+      "jitterSecRange": [-9, 18],
+      "branchRoutes": {
+        "training_circle": [
+          { "to": "archery_line", "weight": 0.35 },
+          { "to": "training_benches", "weight": 0.45 },
+          { "to": "armory_hall", "weight": 0.2 }
+        ],
+        "training_benches": [
+          { "to": "training_circle", "weight": 0.65 },
+          { "to": "archery_line", "weight": 0.35 }
+        ]
+      },
+      "personality": "Ворчливо-заботливый ветеран: гоняет за стойку, но первым замечает усталость."
+    },
+    {
+      "id": "lastcitadel:npc/garrison/smith",
+      "name": "Бран",
+      "profession": "Кузнец (существующий житель B-R01)",
+      "reusedFrom": "Residents.java#smith",
+      "markerTag": "smith",
+      "figureId": "lastcitadel:npc/smith",
+      "figureStatus": "D-R02_WAITING_APPROVAL",
+      "homeZone": "forge_hearth",
+      "routine": ["forge_hearth", "armory_hall"],
+      "initialOffsetSecRange": [5, 33],
+      "dwellSecRange": [42, 88],
+      "jitterSecRange": [-6, 14],
+      "branchRoutes": {
+        "forge_hearth": [
+          { "to": "forge_hearth", "weight": 0.8 },
+          { "to": "armory_hall", "weight": 0.2 }
+        ]
+      },
+      "personality": "Тяжеловесный мастер с коротким нравом, ворчит на сквозняк и зазубрины, уважает честный труд.",
+      "alignmentNote": "Переиспользован без создания двойника. Существующие J-реплики в Residents.java не меняются; надголовные фразы — бытовые."
+    },
+    {
+      "id": "lastcitadel:npc/garrison/guard_w",
+      "name": "Мира",
+      "profession": "Стражник западного дозора (существующий житель B-R01)",
+      "reusedFrom": "Residents.java#guard_w",
+      "markerTag": "guard_w",
+      "figureId": "lastcitadel:npc/guard",
+      "figureStatus": "D-R01_APPROVED",
+      "homeZone": "gate_arcade_watch",
+      "routine": ["gate_arcade_watch"],
+      "initialOffsetSecRange": [0, 14],
+      "dwellSecRange": [22, 38],
+      "jitterSecRange": [-5, 9],
+      "personality": "Собранная и внимательная, любит тишину и слышит кузню сквозь ночь.",
+      "alignmentNote": "Остаётся на своём патруле Court.feet; для B-R03 предложен сдвиг фазы относительно Торна."
+    },
+    {
+      "id": "lastcitadel:npc/garrison/guard_e",
+      "name": "Торн",
+      "profession": "Стражник восточного дозора (существующий житель B-R01)",
+      "reusedFrom": "Residents.java#guard_e",
+      "markerTag": "guard_e",
+      "figureId": "lastcitadel:npc/guard",
+      "figureStatus": "D-R01_APPROVED",
+      "homeZone": "gate_arcade_watch",
+      "routine": ["gate_arcade_watch"],
+      "initialOffsetSecRange": [11, 27],
+      "dwellSecRange": [24, 41],
+      "jitterSecRange": [-6, 10],
+      "personality": "Немногословный, ровный и наблюдательный; первым замечает новые лица у аркады.",
+      "alignmentNote": "Остаётся на своём патруле Court.feet; в B-R03 желателен асинхронный ритм с Мирой."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "gdlg_shift_change",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:captain+sentry@barracks_court",
+      "zone": "barracks_court",
+      "priority": 3,
+      "weight": 1.0,
+      "cooldownSec": 190,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/captain",
+          "addressee": "lastcitadel:npc/garrison/sentry",
+          "variants": [
+            "Лука, фонарь у восточных ступеней горит?",
+            "Смена тихая? Ключи от кладовой на месте?"
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/sentry",
+          "addressee": "lastcitadel:npc/garrison/captain",
+          "variants": [
+            "Фитиль подрезал, горит ровно. Ключи в ящике.",
+            "Всё спокойно. Только ветер в арку свистит."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/captain",
+          "addressee": "lastcitadel:npc/garrison/sentry",
+          "variants": [
+            "Добро. Допиши в журнал и отдохни на скамье.",
+            "Отлично. Как сменишься — сапоги просуши."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gdlg_gate_check",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:captain+guard_w@gate_arcade_watch",
+      "zone": "gate_arcade_watch",
+      "priority": 3,
+      "weight": 0.9,
+      "cooldownSec": 215,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/captain",
+          "addressee": "lastcitadel:npc/garrison/guard_w",
+          "variants": [
+            "Мира, у южного выхода кто-нибудь застревал?",
+            "Как аркада? Торн масло для петли взял?"
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/guard_w",
+          "addressee": "lastcitadel:npc/garrison/captain",
+          "variants": [
+            "Пусто и тихо. Только из кузни эхо доходит.",
+            "Взял. Скрежетало меньше, уже терпимо."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/guard_e",
+          "addressee": "lastcitadel:npc/garrison/captain",
+          "variants": [
+            "Дополню: ветер к утру сильнее не стал.",
+            "На моей стороне тоже всё ровно, командир."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gdlg_drill_footwork",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:instructor+recruit@training_circle",
+      "zone": "training_circle",
+      "priority": 3,
+      "weight": 1.0,
+      "cooldownSec": 155,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/instructor",
+          "addressee": "lastcitadel:npc/garrison/recruit",
+          "variants": [
+            "Не вались вперёд. Задняя пятка где?",
+            "Ниже плечи! Ты не косишь, ты бьёшь."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/recruit",
+          "addressee": "lastcitadel:npc/garrison/instructor",
+          "variants": [
+            "Понял… да ладонь уже вся в мозолях.",
+            "Сейчас переставлю. Опять поторопился."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/instructor",
+          "addressee": "lastcitadel:npc/garrison/recruit",
+          "variants": [
+            "Мозоли пройдут. А привычка останется.",
+            "Вот так лучше. Ещё три раза — и вода."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gdlg_archery_safety",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:instructor+recruit@archery_line",
+      "zone": "archery_line",
+      "priority": 2,
+      "weight": 0.85,
+      "cooldownSec": 205,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/recruit",
+          "addressee": "lastcitadel:npc/garrison/instructor",
+          "variants": [
+            "Арн, тетива отсырела или мне кажется?",
+            "Стрела чуть влево уходит — из-за ветра?"
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/instructor",
+          "addressee": "lastcitadel:npc/garrison/recruit",
+          "variants": [
+            "С моря тянет. И не лезь за загородку.",
+            "Подсохнет под навесом. Пальцы не торопи."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gdlg_forge_rivets",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:armourer+smith@forge_hearth",
+      "zone": "forge_hearth",
+      "priority": 3,
+      "weight": 1.0,
+      "cooldownSec": 165,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/armourer",
+          "addressee": "lastcitadel:npc/garrison/smith",
+          "variants": [
+            "Бран, на этом наплечнике две заклёпки гуляют.",
+            "Вода в чане уже тёплая. Подлить свежей?"
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/smith",
+          "addressee": "lastcitadel:npc/garrison/armourer",
+          "variants": [
+            "Клади на край наковальни. Сейчас перебью.",
+            "Подлей. Да уголь ближе к горну пододвинь."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/armourer",
+          "addressee": "lastcitadel:npc/garrison/smith",
+          "variants": [
+            "Сделано. Иначе ремень в смене лопнет.",
+            "Ладно, только искры на стойку не кидай."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gdlg_armory_inspect",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:captain+armourer@armory_hall",
+      "zone": "armory_hall",
+      "priority": 3,
+      "weight": 0.95,
+      "cooldownSec": 230,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/captain",
+          "addressee": "lastcitadel:npc/garrison/armourer",
+          "variants": [
+            "Грета, соль опять на гардах выступила?",
+            "Щиты на дальней стойке все с целой кожей?"
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/armourer",
+          "addressee": "lastcitadel:npc/garrison/captain",
+          "variants": [
+            "Вытерла и промазала. До смены дотянут.",
+            "На двух крайних ремень перетянула вчера."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/captain",
+          "addressee": "lastcitadel:npc/garrison/armourer",
+          "variants": [
+            "Хорошая работа. Утром ещё ветоши пришлю.",
+            "Береги руки. Спасибо за порядок."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gdlg_night_break",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:sentry+recruit@training_benches",
+      "zone": "training_benches",
+      "priority": 2,
+      "weight": 0.9,
+      "cooldownSec": 175,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/recruit",
+          "addressee": "lastcitadel:npc/garrison/sentry",
+          "variants": [
+            "Как вы вообще не путаете, какая сейчас смена?",
+            "Ноги гудят, будто я на плацу век простоял."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/sentry",
+          "addressee": "lastcitadel:npc/garrison/recruit",
+          "variants": [
+            "По кружкам у навеса. Третья — пора спать.",
+            "Привыкнешь. После смены в «Звезде» суп горячий."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/instructor",
+          "addressee": "lastcitadel:npc/garrison/recruit",
+          "variants": [
+            "Попей воды, герой. И ремень ослабь.",
+            "Пять минут сидим — потом разминка плеч."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gdlg_rare_friction",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:smith+instructor@armory_hall",
+      "zone": "armory_hall",
+      "priority": 2,
+      "weight": 0.45,
+      "cooldownSec": 285,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/smith",
+          "addressee": "lastcitadel:npc/garrison/instructor",
+          "variants": [
+            "Опять весь край в зазубринах. Камни бьёте?",
+            "Твои парни тупят клинки быстрее, чем я точу."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/instructor",
+          "addressee": "lastcitadel:npc/garrison/smith",
+          "variants": [
+            "Не камни, а сталь уставшая. Подправь, Бран.",
+            "Лучше пусть тупят здесь, чем там."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/smith",
+          "addressee": "lastcitadel:npc/garrison/instructor",
+          "variants": [
+            "Ладно, оставь у двери. К пересменке сниму.",
+            "Хм. Резонно. Неси связку к точилу."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gdlg_orik_bridge",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:watchman@garrison_promenade && near:sentry",
+      "zone": "garrison_promenade",
+      "priority": 2,
+      "weight": 0.75,
+      "cooldownSec": 245,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/watchman",
+          "addressee": "lastcitadel:npc/garrison/sentry",
+          "variants": [
+            "У «Звезды» стихло. Хольт угли притушил.",
+            "Даль снова лютню крутит — до утра, видно."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/sentry",
+          "addressee": "lastcitadel:npc/copper_star/watchman",
+          "variants": [
+            "Завидую вам. Тут только молот да топот.",
+            "Передай Яре, мы после смены зайдём."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gdlg_kaya_lantern_report",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:patrol@garrison_promenade && near:captain",
+      "zone": "garrison_promenade",
+      "priority": 3,
+      "weight": 0.8,
+      "cooldownSec": 245,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/harbour/patrol",
+          "addressee": "lastcitadel:npc/garrison/captain",
+          "variants": [
+            "У крана тихо. Только нижний фонарь моргает.",
+            "Причал пустой, но ветер сырой поднялся."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/captain",
+          "addressee": "lastcitadel:npc/harbour/patrol",
+          "variants": [
+            "Принял. Возьми масла у двери оружейной.",
+            "Занесу в журнал. Доски там не скользкие?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gamb_bran_quench",
+      "category": "ambient_monologue",
+      "trigger": "idle@forge_hearth",
+      "zone": "forge_hearth",
+      "priority": 1,
+      "weight": 0.55,
+      "cooldownSec": 135,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/smith",
+          "addressee": "self",
+          "variants": [
+            "Ш-ш… вот так, ровненько остывай.",
+            "Уголь сырой привезли. Дымит больше, чем греет."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gamb_kord_logbook",
+      "category": "ambient_monologue",
+      "trigger": "idle@barracks_hall",
+      "zone": "barracks_hall",
+      "priority": 1,
+      "weight": 0.5,
+      "cooldownSec": 145,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/captain",
+          "addressee": "self",
+          "variants": [
+            "Два фонаря, шесть смен… вроде сходится.",
+            "Кто опять чернила оставил открытыми?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gchore_greta_rack",
+      "category": "chore_reaction",
+      "trigger": "chore@armory_hall",
+      "zone": "armory_hall",
+      "priority": 1,
+      "weight": 0.55,
+      "cooldownSec": 130,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/armourer",
+          "addressee": "self",
+          "variants": [
+            "Ещё один протереть — и хватит на смену.",
+            "Откуда столько соли за одну ночь?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gchore_luka_lamp",
+      "category": "chore_reaction",
+      "trigger": "chore@barracks_court",
+      "zone": "barracks_court",
+      "priority": 1,
+      "weight": 0.5,
+      "cooldownSec": 140,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/sentry",
+          "addressee": "self",
+          "variants": [
+            "Опять фитиль сбило ветром. Ничего, горит.",
+            "Хорошо хоть дождя сегодня нет."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ggreet_kord",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "barracks_court",
+      "priority": 2,
+      "weight": 0.8,
+      "noReactionChance": 0.38,
+      "cooldownSec": 75,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/captain",
+          "addressee": "player",
+          "variants": [
+            "Тихой смены. Нужен совет по снаряге — к Грете.",
+            "Привет. В казармах сухо, заглядывай погреться."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ggreet_luka",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "barracks_court",
+      "priority": 2,
+      "weight": 0.9,
+      "noReactionChance": 0.35,
+      "cooldownSec": 65,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/sentry",
+          "addressee": "player",
+          "variants": [
+            "Доброй ночи. На дворе сейчас свободно.",
+            "О, живой человек. Устал уже с фонарём болтать."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ggreet_yan",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "training_circle",
+      "priority": 2,
+      "weight": 0.95,
+      "noReactionChance": 0.3,
+      "cooldownSec": 60,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/recruit",
+          "addressee": "player",
+          "variants": [
+            "Привет! Я вот стойку отрабатываю.",
+            "Доброй ночи. Если разомнёшься — манекены там."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ggreet_greta",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "armory_hall",
+      "priority": 2,
+      "weight": 0.85,
+      "noReactionChance": 0.35,
+      "cooldownSec": 70,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/armourer",
+          "addressee": "player",
+          "variants": [
+            "Заходи. Надо подлатать ремень — не стесняйся.",
+            "Осторожнее с порогом, там клинки сохнут."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ggreet_arn",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "training_circle",
+      "priority": 2,
+      "weight": 0.8,
+      "noReactionChance": 0.38,
+      "cooldownSec": 75,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/instructor",
+          "addressee": "player",
+          "variants": [
+            "Разминаться пришёл? Держись круга, не спеши.",
+            "Хорошая осанка. Плечи только расправь."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ggreet_bran",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "forge_hearth",
+      "priority": 2,
+      "weight": 0.75,
+      "noReactionChance": 0.42,
+      "cooldownSec": 80,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/smith",
+          "addressee": "player",
+          "variants": [
+            "Грейся у горна, пока уголь свежий.",
+            "Бывал у точила? Клинок любит чистоту."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ggreet_mira",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "gate_arcade_watch",
+      "priority": 2,
+      "weight": 0.8,
+      "noReactionChance": 0.4,
+      "cooldownSec": 80,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/guard_w",
+          "addressee": "player",
+          "variants": [
+            "Спокойной дороги. Аркада открыта.",
+            "Если в кузню — держись западной улицы."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ggreet_thorn",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "gate_arcade_watch",
+      "priority": 2,
+      "weight": 0.8,
+      "noReactionChance": 0.4,
+      "cooldownSec": 80,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/guard_e",
+          "addressee": "player",
+          "variants": [
+            "Тихой ночи. Проходи спокойно.",
+            "Все выходы чисты. Доброго пути."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gneut_kord",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "barracks_hall",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.42,
+      "cooldownSec": 75,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/captain",
+          "addressee": "player",
+          "variants": [
+            "Пост ровный. Я тут с бумагами.",
+            "Если по делу — коротко и по сути."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gneut_luka",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "garrison_promenade",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.4,
+      "cooldownSec": 70,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/sentry",
+          "addressee": "player",
+          "variants": [
+            "Угу. Проход свободен.",
+            "Пока тихо — и славно."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gneut_yan",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "training_benches",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.35,
+      "cooldownSec": 65,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/recruit",
+          "addressee": "player",
+          "variants": [
+            "Минутку передохну — и снова за стойку.",
+            "Щас только дыхание переведу."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gneut_greta",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "armory_hall",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.42,
+      "cooldownSec": 75,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/armourer",
+          "addressee": "player",
+          "variants": [
+            "Осматривайся, только стойку не задевай.",
+            "Я сейчас ремень дотяну."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gneut_arn",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "training_benches",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.42,
+      "cooldownSec": 75,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/instructor",
+          "addressee": "player",
+          "variants": [
+            "Наблюдай сколько угодно. Руки не суй.",
+            "Отдых у нас короткий, не болтай зря."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gneut_bran",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "forge_hearth",
+      "priority": 1,
+      "weight": 0.7,
+      "noReactionChance": 0.45,
+      "cooldownSec": 85,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/smith",
+          "addressee": "player",
+          "variants": [
+            "Железо стынет, не отвлекай.",
+            "Ммм. Дел ещё по уши."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gneut_mira",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "gate_arcade_watch",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.45,
+      "cooldownSec": 80,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/guard_w",
+          "addressee": "player",
+          "variants": [
+            "Дежурство идёт. Без происшествий.",
+            "Всё видно, спасибо."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gneut_thorn",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.5 && los && roll>noReactionChance",
+      "zone": "gate_arcade_watch",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.45,
+      "cooldownSec": 80,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/guard_e",
+          "addressee": "player",
+          "variants": [
+            "Твои дела, мой пост.",
+            "Хорошо. Держу глаза открытыми."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gignore_focused_duty",
+      "category": "player_ignore",
+      "trigger": "player_near<=4.5 && (in_dialogue || busy_duty || roll<=noReactionChance)",
+      "zone": "garrison_promenade",
+      "priority": 0,
+      "weight": 1.0,
+      "noReactionChance": 0.4,
+      "cooldownSec": 15,
+      "repeatLimit": "unlimited",
+      "note": "Штатное молчание на службе: без облачка и без поворота головы.",
+      "turns": []
+    },
+    {
+      "id": "gunfr_bran_sparks",
+      "category": "player_unfriendly",
+      "trigger": "player_near_anvil<1.8 && duration>=2s",
+      "zone": "forge_hearth",
+      "priority": 2,
+      "weight": 0.25,
+      "cooldownSec": 135,
+      "repeatLimit": "no_consecutive_same_variant",
+      "hostile": false,
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/smith",
+          "addressee": "player",
+          "variants": [
+            "Назад, искра в глаз попадёт.",
+            "Не лезь к огню. Остыть сначала дай."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gunfr_arn_line",
+      "category": "player_unfriendly",
+      "trigger": "player_on_drill_line && duration>=2s",
+      "zone": "archery_line",
+      "priority": 2,
+      "weight": 0.25,
+      "cooldownSec": 140,
+      "repeatLimit": "no_consecutive_same_variant",
+      "hostile": false,
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/instructor",
+          "addressee": "player",
+          "variants": [
+            "С линии отойди. Потом сам пожалеешь.",
+            "Здесь машут, а не зевают. Шаг назад."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gunfr_kord_bunks",
+      "category": "player_unfriendly",
+      "trigger": "player_blocks_door_or_map_table>=4s",
+      "zone": "barracks_hall",
+      "priority": 2,
+      "weight": 0.25,
+      "cooldownSec": 160,
+      "repeatLimit": "no_consecutive_same_variant",
+      "hostile": false,
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/captain",
+          "addressee": "player",
+          "variants": [
+            "Дай пройти. Карта не для толчеи.",
+            "Не стой в дверях. Смена заходит."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gunfr_greta_rack",
+      "category": "player_unfriendly",
+      "trigger": "player_near_weapon_rack<1.3 && duration>=3s",
+      "zone": "armory_hall",
+      "priority": 2,
+      "weight": 0.25,
+      "cooldownSec": 150,
+      "repeatLimit": "no_consecutive_same_variant",
+      "hostile": false,
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/armourer",
+          "addressee": "player",
+          "variants": [
+            "Руки убери — только что протёрла.",
+            "Осторожнее, лезвие свежее. Не лапай."
+          ]
+        }
+      ]
+    }
+  ]
+}

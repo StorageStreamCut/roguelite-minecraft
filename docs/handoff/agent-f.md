@@ -1,8 +1,45 @@
 # LastCitadel · Агент F (сценарист NPC)
 
+## F-R02 (подзадача 2) · Военный квартал цитадели
+
+**Статус:** `WAITING_FOR_APPROVAL` · **01.01.2027** · **Ветка:** `feature/npc-narrative` (от `50472f9`; сверено с `origin/main` `439a594` ТЗ **R1.4**, `origin/feature/gameplay-content` `944dfd0` / карта `B-R01` `4941b54`, `origin/feature/npc-art` `df2bab3` **`D-R02`** `WAITING_FOR_APPROVAL`)
+
+### Артефакты
+- Обновлённый индекс: [docs/npc-narrative/README.md](../npc-narrative/README.md)
+- Сценарий военного квартала (постоянная ночь, асинхронные таймеры): [docs/npc-narrative/garrison-quarter-scene.md](../npc-narrative/garrison-quarter-scene.md)
+- Структурированное дополнение к каталогам `F-R01`/`F-R02.1`: [docs/npc-narrative/garrison-quarter-catalog.json](../npc-narrative/garrison-quarter-catalog.json)
+
+### Что сделано (только военный квартал; `F-R01` и `F-R02.1` не изменялись!)
+- **5 новых персонажей** (без пересечений со всеми 18 существующими именами `Residents.java`, `F-R01` и `F-R02.1`):
+  - **Корд** (`garrison/captain`) — командир караула;
+  - **Лука** (`garrison/sentry`, **`D-R01 lastcitadel:npc/guard`**) — стражник-дневальный казарм;
+  - **Ян** (`garrison/recruit`) — новобранец на дворе и рубеже лучников;
+  - **Грета** (`garrison/armourer`, кандидат `D-R02 lastcitadel:npc/smith/apprentice`) — оружейник;
+  - **Арн** (`garrison/instructor`) — инструктор тренировочного двора.
+- **3 переиспользованных жителя `Residents.java` (без двойников!):** **Бран** (`NPC/smith`, `D-R02 lastcitadel:npc/smith`), **Мира** (`NPC/guard_w`, `D-R01 guard`), **Торн** (`NPC/guard_e`, `D-R01 guard`).
+- **Мосты к одобренным районам:** **Орик** (`F-R01`) и **Кая** (`F-R02.1`) пересекают променад с короткими сводками.
+- **Асинхронность (анти-синхронный 5-мин цикл):** `schedule.mode = "independent_per_npc_jittered"` — у каждого NPC собственные `initialOffsetSecRange`, `dwellSecRange`, `jitterSecRange` и вероятностные `branchRoutes`, а у диалогов нерегулярные `cooldownSec` (`130–285 с`). Не зависит от замороженного времени Minecraft (`R-LOBBY-NIGHT`).
+- **Безопасность тренировочных манекенов:** `training_circle` и позы `Арна`/`Яна` не перекрывают `TRAINING/training` и `Court.TARGETS` (`world x=-41, y=84, z=-32..-28`).
+- **Сценарии и баланс тона:** смена караула, осмотр аркады и стоек, стойка/рубеж лучников, ремонт заклёпок, перерыв на скамьях, редкий рабочий спор (**Бран** ↔ **Арн**, `weight: 0.45`, `cooldownSec: 285`), 8 тёплых + 8 нейтральных + `player_ignore` (`0.40` / `0.85` в диалоге) + 4 редких ситуативных ворчливых (`weight: 0.25`, без атаки).
+
+### Сверка с `D-R02` (`df2bab3`, `WAITING_FOR_APPROVAL`) и `B-R03`
+- **D-R02:** `catalog.json` в `origin/feature/npc-art` уже связал все 6 NPC `F-R01` (`bindings`) и предложил привязки для всех 6 NPC `F-R02.1` (`proposedBindings`, без правок в наших одобренных каталогах):
+  - `stevedore → dockworker/stevedore`, `skipper → dockworker/skipper`, `monger → merchant/monger`, `buyer → merchant/buyer`, `tea_host → cook/tea_host`, `patrol → guard`.
+  - Для **военного квартала**: готовы **`D-R01 guard`** (`Лука`, `Мира`, `Торн`), на согласовании в `D-R02` — **`smith`** (`Бран`) и кандидат **`smith/apprentice`** (`Грета`); потребуются **3** новых силуэта на `humanoid_v1` (`garrison_captain`, `garrison_recruit`, `garrison_instructor`).
+- **B (`B-R03`):** поддержать `independent_per_npc_jittered` и `branchRoutes`, скрывать `watch_spear` (`hideInNeutral`) под дверями/навесами, по желанию разнести фазу `Court.feet` у `guard_w` и `guard_e` (`+7–15 с`). Код `Residents.java` и манекенов F не трогает.
+
+### Проверки
+- Совместная проверка всех **3** каталогов (`copper-star`, `harbour-market`, `garrison-quarter`): **`F-R02.2`** — `8` карточек (`5` новых + `3` переиспользованных жителя `Residents.java`: **Бран**, **Мира**, **Торн**), `9` зон, `35` записей (`npc_dialogue=10`, `ambient_monologue=2`, `chore_reaction=2`, `player_greeting=8`, `player_neutral=8`, `player_ignore=1`, `player_unfriendly=4`), `102` варианта реплик, самая длинная — **47 символов** (лимит `≤ 64`). Совместно по 3 каталогам: `20` NPC, `23` зоны, `88` записей, `255` вариантов, `maxLen=47`, **`PASS (0 errors)`** (уникальность всех `npcId`/`name`/`zoneId`/`dialogueId`, отсутствие пересечений с `Роан`/`Лея`/`Глашатай`, корректность ссылок и весов `branchRoutes`, `dwellSecRange`/`initialOffsetSecRange`/`jitterSecRange`, строгий UTF-8 без BOM).
+- Игровая логика, карта, модели, манекены, сборка модов и **остальные районы** не затрагивались.
+- **Context Mode:** локальный `context-mode` установлен для Codex, но в текущей сессии Antigravity MCP `ctx_*` не подключены; все ветки читались локально без отправки кода/логов во внешние сервисы.
+
+**Остановка:** `WAITING_FOR_APPROVAL`. Остальные районы до одобрения не начинать.
+
+---
+
 ## F-R02 (подзадача 1) · Портовый район и рынок
 
-**Статус:** `WAITING_FOR_APPROVAL` · **01.01.2027** · **Ветка:** `feature/npc-narrative` (от `76d1418`; сверено с `origin/main` `439a594` ТЗ **R1.4**, `origin/feature/gameplay-content` `a3c5c3e` B-R01 и `origin/feature/npc-art` `ddafe60` D-R01)
+**Статус:** `APPROVED` (фиксация [`50472f9`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/50472f9)) · **01.01.2027** · **Ветка:** `feature/npc-narrative` (от `76d1418`; сверено с `origin/main` `439a594` ТЗ **R1.4**, `origin/feature/gameplay-content` `a3c5c3e` B-R01 и `origin/feature/npc-art` `ddafe60` D-R01). Все 6 персонажей (**Клим**, **Валд**, **Нора**, **Тим**, **Сава**, **Кая**), связи и диалоги сохранены без изменений.
 
 ### Артефакты
 - Обновлённый индекс: [docs/npc-narrative/README.md](../npc-narrative/README.md)
@@ -30,7 +67,7 @@
 - Игровая логика, карта, модели, сборка модов и **остальные районы** не затрагивались.
 - **Context Mode:** локальный `context-mode` установлен в системе для Codex, но в текущей сессии Antigravity MCP `ctx_*` не подключены; все ветки читались локально без передачи кода/логов во внешние сервисы.
 
-**Остановка:** `WAITING_FOR_APPROVAL`. Остальные районы до одобрения не начинать.
+**Решение владельца:** `APPROVED` (фиксация `50472f9`). Все 6 персонажей и разговоры сохранены без изменений.
 
 ---
 
