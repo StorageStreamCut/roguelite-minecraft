@@ -1,0 +1,10 @@
+# Cropped stack of limestone, collapsed to the left.
+k:moss -1..1 0 0;1 0 1
+tuff_brick_stairs[e] -2 0 0
+tuff_brick_stairs[n] -1 0 1
+cracked_stone_bricks 0 1 0
+cobblestone_slab -2 0 1;0 0 2;1 1 0
+k:stone -3 0 0
+cobblestone_wall -1 1 0
+!chips 2 0 1;-1 0 2;0 0 1
+!drum 1 0 2 E

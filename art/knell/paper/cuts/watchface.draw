@@ -1,0 +1,27 @@
+# Outside of a corbelled toll tower. z=-4. The central opening looks across the toll.
+k:stone -3..3 0..18 -4
+k:moss -3..3 0..1 -4
+k:soot -3..3 6 -4;-3..3 12 -4
+k:coping -3..3 5 -4;-3..3 13 -4
+k:pale -3 2..12 -4;3 2..12 -4
+tuff_brick_stairs[s] -3 2 -5;3 2 -5
+k:moss -3 0..1 -5;3 0..1 -5
+tuff_brick_wall -3 3..4 -5;3 3..4 -5
+air 0 2..3 -4;-2 8..10 -4;2 8..10 -4;0 8..11 -4
+k:blind 0 2 -4
+iron_bars -2 8..9 -4;2 8..9 -4
+k:pale 0 7 -4
+k:window 0 8..9 -4
+stone_brick_stairs[s,half=top] -2 12 -5;2 12 -5;0 12 -5
+k:coping -3..3 13 -5
+air -1..1 14..16 -4;0 17 -4
+tuff_brick_stairs[w,half=top] -1 17 -4
+tuff_brick_stairs[e,half=top] 1 17 -4
+tuff_brick_wall -2 14..16 -5;2 14..16 -5
+polished_blackstone_brick_wall -3 14..16 -5;3 14..16 -5
+k:rosette 0 18 -4
+tuff_brick_stairs[s,half=top] -3 17 -5;3 17 -5; -1..1 18 -5
+k:coping -3..3 19 -5
+k:soot -3..3 19 -4
+dark_oak_log[axis=z] -2 18 -5;2 18 -5
+k:oak -2 19 -5;2 19 -5

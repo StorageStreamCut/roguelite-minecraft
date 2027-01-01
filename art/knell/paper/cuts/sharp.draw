@@ -1,0 +1,11 @@
+# Shattered carriage spoked by an iron barricade
+!wagon 0 0 0
+!barricade -2 0 -1
+!scrap 1 0 -1
+i:cask -1 0 1
+t:sea_rope -1 1 1
+!chips 2 0 2
+coarse_dirt -1..1 -1 0;0..2 -1 1;1 -1 2
+k:mud -2..-1 -1 -1;1..2 -1 -1;2 -1 0;0 -1 2
+dark_oak_slab -2 0 0
+spruce_slab 0 0 2

@@ -18,3 +18,159 @@ k:moss -3..-1 -1 13;0 -1 16;4..6 -1 2;-5..-3 -1 7;5 -1 5
 !wagon 6 0 3 W
 !chips 6 0 4;8 0 1
 !helm 4 0 5
+
+# Twin guard towers, one cut to the rafters.
+@watch -14 0 -13
+@steeple -14 20 -13
+@severed 14 0 -13
+dark_oak_log[axis=x] 8..11 16 -14
+k:stone 9 14..15 -14
+air -10 11..13 -14..-12;10 11..13 -14..-12
+air -10 10 -14..-12;10 10 -14..-12
+k:stone -10 10 -14..-12;10 10 -14..-12
+k:soot -14 0 -16;-14 0 -10
+air -14 0 -16;-14 0 -10
+%wall_lantern -12 2 -8 S
+!arms_crown -14 4 -8 S
+!arms_stag -14 5 -18
+!gibbet -16 6 -8 S
+dark_oak_log[axis=z] -16 9 -9..-8
+!chips -12 0 -6;-10 0 -7;8 0 -7
+@debris 13 0 -7
+!pillar 10 0 -6 S
+@debris 18 0 -7
+@worm 17 -1 -4 E
+k:rift 18 2 -8;18 1 -8
+k:crack 18 0 -8;18 -1 -8;18 -1 -7;17 -1 -7;18 -1 -6
+# Side elevation above the escape stairs
+k:soot 19..27 0..2 -17..-11
+k:stone 20..26 3 -17..-11
+k:stone 19 3 -17..-11;27 3 -17..-11
+k:coping 19..27 4 -17;27 4 -16..-11
+k:soot 27 5..7 -17..-11
+tuff_brick_stairs[n] 20..24 0 -7;20..24 1 -8;20..24 2 -9;20..24 3 -10
+k:stone 20..24 0 -10..-8;20..24 1 -10..-9;20..24 2 -10
+k:coping 25..26 0 -10..-7;25..26 1 -10..-8;25..26 2 -10..-9;25..26 3 -10
+k:stone 19 0 -10..-7;19 1 -10..-8;19 2 -10..-9;19 3 -10
+!breach 24 4 -16 S
+!splinter 26 4 -13 W
+k:crack 26 3 -13;25 3 -13;25 3 -12;24 3 -12
+k:rift 24 3 -11
+# North yard and underpass. Not a second edge exit.
+@wharf -22 0 -27
+@wharf -11 0 -27
+@wharf 11 0 -27
+@wattle 22 0 -27
+@wattle 27 0 -22 E
+@wattle -27 0 -22 W
+@wharf -27 0 -11 W
+@wattle -27 0 0 W
+@wharf -27 0 11 W
+@wharf -27 0 22 W
+@wattle -22 0 27 S
+@wharf -11 0 27 S
+@wharf 0 0 27 S
+@wattle 11 0 27 S;22 0 27 S
+@wattle 27 0 22 E
+@wharf 27 0 11 E
+@wattle 27 0 0 E
+@wharf 27 0 -7 E
+@coal -19 0 -18 S
+@shale -10 -1 -22 S;13 -1 -22;22 -1 -21
+@sharp 10 0 -20 S
+!pikes -7 0 -20 S
+!chips -6 0 -22;12 0 -22;16 0 -24
+!cage -9 0 -24
+@debris -22 0 -12 W
+@sharp -23 0 -6 E
+dark_oak_log[axis=x] -25..-19 4 -14
+chain -23 3 -14
+!gibbet -23 0 -14 S
+k:oak -25 0..4 -14
+!tomb -24 0 -18 E
+!cross -23 0 -17 E
+k:mud -25..-21 -1 -19..-16
+# First occupied-looking house on the left. Someone was still eating.
+@croft -11 0 0 E
+@jetty -11 0 0 E
+@ridge -11 0 0 E
+@ledge -11 0 0 E
+@bench -14 0 0 E
+k:hearth -10 6..7 2
+!arms_stag -7 4 0 E
+!banner_stag -7 2 0 E
+@shale -10 -1 -6
+@worm -20 -1 0 E
+@coal -11 0 10 E
+@debris -8 0 7 S
+k:soot -18..-11 0 5
+k:moss -18..-14 1 5;-13 1..2 5
+@shale -8 -1 12 E
+# Dockhouse with a light in the dormer and a truncated west gable
+@croft -13 0 21 E
+@jetty -13 0 21 E
+@ridge -13 0 21 E
+k:vermilion -12 6..8 18;-12 6..8 24;-13..-15 6..7 17
+k:hearth -12 11 22;-12 6 19
+air -21..-17 10..17 18..21
+air -21..-18 9 16..18
+air -21..-19 10..16 22..24
+dark_oak_log[axis=x] -20..-14 9 19;-20..-15 11 23;-19..-16 13 21
+@sconce -13 4 17 E
+@berth -7 0 22
+@salt -11 0 23 E
+!handcart -8 0 15 E
+k:oak -20 0..6 13;-25 0..6 13
+dark_oak_log[axis=x] -26..-19 6 13
+chain -22 4..5 13
+i:cask -22 3 13
+spruce_slab[type=top] -22 2 13
+@shale -21 -1 18 W;-23 -1 8
+@salt -23 0 5
+!wagon -24 0 22
+!chips -22 0 0
+!stakes -26 0 -3
+# The tenement on the right is open from the street up to the writing desk.
+@halfhouse 12 0 1 W
+@shale 9 -1 7 S
+k:oak 13 0..5 7;19 0..5 7
+dark_oak_log[axis=x] 12..20 5 7
+chain 15 3..4 7
+soul_lantern[hanging=true] 15 2 7
+k:mud 10..19 -1 6..7
+!handcart 12 0 6
+@croft 11 0 13 W
+@jetty 11 0 13 W
+@ridge 11 0 13 W
+@sconce 11 4 17 W
+k:vermilion 10 5..7 15..16;10 8 10..16;10 10..11 11;10 10..11 15
+k:oak 10 8 12;10 8 14
+air 12..16 9..16 9..11;14..17 8 9
+k:shutter 10 6..7 10..11
+!banner_crown 9 6 13 W
+@bench 14 0 13 W
+# Long red awning over a salt counter
+k:oak 6 0..4 10;6 0..4 16
+dark_oak_log[axis=z] 6 4 10..16
+k:madder 7 4 10..16;8..9 5 10..16;10 6 15
+k:canvas 7 4 11;7 4 15;8..9 5 11;8..9 5 15
+red_carpet 6 5 10..16;7 5 10;7 5 13;7 5 16
+k:madder 6 3 12..13;6 3 15
+dark_oak_trapdoor[half=top] 8 4 10..16
+@salt 7 0 12 W
+!handcart 7 0 15 W
+i:cask 6 0 9;7 0 9;7 1 9
+!chips 5 0 8
+# A low warehouse roof beyond, the back lane and the last of the wood stock.
+@coal 16 0 19
+@shale 9 -1 22;21 -1 7 E;22 -1 -1 S;21 -1 15
+@salt 10 0 22
+@debris 23 0 21 E
+dark_oak_log[axis=z] 24..25 0 10..16;25 1 12..16;24 1 10..15;24 2 13..15
+spruce_log[axis=z] 23 0 11..16
+t:sea_rope 24 2 11
+!cage 24 3 13
+@salt 24 0 3 W
+!scrap 20 0 -3
+!barricade 23 0 -4
+@debris 22 0 -24 S

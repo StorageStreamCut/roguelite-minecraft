@@ -30,7 +30,7 @@ dark_oak_fence 0 17..18 2;4 17 2;9 17..18 -2
 air 5..7 14..16 2..3;4 14..15 3;6..8 14..16 -3..-2
 k:crack 4 13..14 2;5 13 3; 4 14 -2; 4 12 2;3 14 2
 air 5 13 3
-tuff_brick_slab 4 15 2;7 15 -2
+tuff_brick_slab 4 15 2;8 15 -1
 iron_bars -7..-6 11 2; -2..-1 11 -2;5..7 11 2;6..7 11 -2
 # The last red pennant still hanging by the portcullis.
 dark_oak_fence -5 16..21 1

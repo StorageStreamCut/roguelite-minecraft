@@ -1,0 +1,6 @@
+# A half-finished meal
+%trestle_table 0 0 0;1 0 0
+%on_table/supper_setting 0 1 0
+%on_table/ale_tankards 1 1 0 E
+%gothic_chair 0 0 1;1 0 -1 S
+%bar_stool -1 0 0 E

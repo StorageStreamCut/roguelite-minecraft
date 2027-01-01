@@ -1,0 +1,9 @@
+# Salt from the quay, white against the end-grain of the casks.
+spruce_slab[type=top] -1..1 0 0..1
+i:cask -1 1 0..1;0 1 1;1 1 1;-1 2 1
+white_wool 0..1 1 0
+calcite 0 2 1;1 2 0
+spruce_trapdoor[open=true,n] 0..1 1 -1
+spruce_trapdoor[open=true,e] 2 1 0..1
+t:sea_rope -1 2 0
+birch_slab 2 0 0

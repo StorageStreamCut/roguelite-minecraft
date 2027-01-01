@@ -1,0 +1,7 @@
+# Stepped quoin
+k:soot 0 0..19 0
+k:pale 0 2..4 0;0 6..11 0;0 14..16 0
+k:coping 0 5 0;0 13 0;0 18 0
+tuff_brick_wall 0 19..21 0
+polished_blackstone_brick_wall 0 22 0
+iron_bars 0 23 0

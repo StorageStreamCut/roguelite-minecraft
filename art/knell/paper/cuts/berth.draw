@@ -1,0 +1,24 @@
+# Canted loading gantry with a half hoisted cask. Recess away from the through road.
+k:soot -1..1 0 -1..1
+k:coping 0 1 -1;0 1 1;-1 1 0;1 1 0
+k:oak 0 1..8 0
+dark_oak_fence 0 9..10 0
+iron_bars 0 11 0
+dark_oak_log[axis=z] 0 7 -6..2
+spruce_log[axis=z] 0 6 -4..1
+dark_oak_stairs[s,half=top] 0 5 -1;0 6 -5
+dark_oak_log[axis=z] 0 5 -2..-1
+spruce_stairs[s,half=top] 0 4 -1
+iron_bars 0 8 -4..2
+chain 0 3..6 -6;0 3..6 2
+i:cask 0 2 -6
+spruce_trapdoor[half=top] 0 1 -6
+k:soot 0 2 2
+t:sea_rope 0 1 2
+!chips -1 0 2
+!handcart 2 0 -3
+k:stone 0 0 -3..-2
+t:sea_rope -1 0 -2;-2 0 -2
+i:cask -2 0 -1;-2 1 -1
+k:mud -3..2 -1 -4..0
+@shale -1 -1 -5 E

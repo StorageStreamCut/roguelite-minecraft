@@ -56,6 +56,7 @@ def new_world(path):
                              Disabled=n.List[n.String](['bundle','trade_rebalance'])),
         WorldGenSettings=n.Compound(dimensions=dims,seed=n.Long(990120712),bonus_chest=n.Byte(0),
                                     generate_features=n.Byte(0)),
+        DragonFight=n.Compound(NeedsStateScanning=n.Byte(1),DragonKilled=n.Byte(0),PreviouslyKilled=n.Byte(0)),
         GameType=n.Int(1),Difficulty=n.Byte(0),initialized=n.Byte(1),allowCommands=n.Byte(1),
         Time=n.Long(0),DayTime=n.Long(11950),SpawnX=n.Int(-55),SpawnY=n.Int(84),SpawnZ=n.Int(47),
         SpawnAngle=n.Float(180),GameRules=n.Compound(rules),confirmedExperimentalSettings=n.Byte(1),
