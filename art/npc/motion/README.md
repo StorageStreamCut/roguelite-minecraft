@@ -59,3 +59,35 @@ ID получены из [bindings в каталоге D-R02](../../../src/main/
 [Таверна F-R01](https://github.com/StorageStreamCut/roguelite-minecraft/blob/dcac9132cb59bfd3e1e4f64e1a3045b2bb5ceddb/docs/npc-narrative/copper-star-catalog.json) задаёт реплики по 2,8–4 с и паузу в 1,4–2,4 с. У Хольта и Орика здесь по 3 с с промежутком 1,45 с. При `player_ignore` продолжать занятие, без обязательного взмаха. Во время глотка отложить жест. Возвращать взгляд собеседнику после опускания кружки.
 
 [Порт F-R02.1](https://github.com/StorageStreamCut/roguelite-minecraft/blob/dcac9132cb59bfd3e1e4f64e1a3045b2bb5ceddb/docs/npc-narrative/harbour-market-catalog.json) и [гарнизон F-R02.2](https://github.com/StorageStreamCut/roguelite-minecraft/blob/dcac9132cb59bfd3e1e4f64e1a3045b2bb5ceddb/docs/npc-narrative/garrison-quarter-catalog.json) используют независимые фазы, остановки, ответвления и паузы. Запускать клипы по переходам каждого NPC. Замороженное время суток не подходит как общий таймер. Новых ролей, реплик, маршрутов и специальных рабочих циклов в D-R03 нет.
+
+## Редактирование и воспроизведение
+
+[household.py](../../../tools/npc/motion/household.py) хранит ключи, форму кривых, решение рук и ног. В [last-round.blend](last-round.blend) находятся три редактируемые арматуры с упакованными атласами, отдельными Actions и 17 метками. Нажать пробел для просмотра, включить Overlays для костей и направляющей табурета. В монтажной сцене 336 кадров при 24 кадрах/с. Окружение остаётся на карте Minecraft. [Запись поз клиента](last-round.jsonl.gz) позволяет заново собрать эту сцену без запуска игры. Обратного импорта правок из Blender в ключи Python нет. Перед пересборкой сохранять ручную редакцию отдельно.
+
+Для экспорта использованы Python 3.12, NumPy 2.3.5 и SciPy 1.17.0. Из корня D запустить нужную команду. Первая обновляет только JSON движения, вторая пересобирает сцену и CSV из сохранённого дубля.
+
+```sh
+python -B tools/npc/motion/household.py
+blender -b --factory-startup --python-exit-code 1 --python tools/npc/motion/studio.py
+```
+
+Для нового дубля нужны JDK 21, дисплей, Minecraft Java 1.21.1 с NeoForge 21.1.269 и локальный Git-объект карты B-R01 `4941b54`. Из корня репозитория в Bash создать отдельный профиль. Клиент откроет копию сохранения и закроется после съёмки. Ночное освещение выставляется только в копии.
+
+```sh
+npc_tools="$PWD/tools/npc"
+stage=$(mktemp -d)
+git archive 4941b540f05b6a282775808e392d04c1a16eec25 \
+    src art/tidewatch/world gradle gradlew build.gradle settings.gradle gradle.properties \
+    | tar -x -C "$stage"
+(
+  cd "$stage" || exit 1
+  ./gradlew --no-configuration-cache -I "$npc_tools/exhibit.gradle" \
+      -PnpcTools="$npc_tools" -PclientDir=.tools/d-r03/take1 \
+      -Pprobe=npc-motion -PmotionStep=1 -Pplayer=CitadelD -Pfixture=false runClient
+)
+frames="$stage/.tools/d-r03/take1/frames"
+bash tools/npc/motion/encode.sh "$frames" "$stage/review"
+blender -b --factory-startup --python-exit-code 1 --python tools/npc/motion/studio.py -- "$frames/last-round.jsonl"
+```
+
+В полной записи 1 344 снимка `Screenshot.takeScreenshot` размером 1440 × 810. Стенд рассчитывает позы с шагом 1/96 с независимо от скорости машины. Клипы читаются при 40 Гц с интерполяцией между ключами. [encode.sh](../../../tools/npc/motion/encode.sh) собирает с помощью FFmpeg две версии без звука. В 1× используется каждый второй кадр при 48 кадрах/с, в 0,25× все кадры при 24 кадрах/с. Вторая версия длится 56 с. Для пробы можно задать `-PmotionStep=12` в новом профиле. Проредившийся ряд 960 × 540 для чистового кодирования не подходит.

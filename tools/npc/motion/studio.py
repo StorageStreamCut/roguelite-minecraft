@@ -79,7 +79,7 @@ def write_curves(action, group, path, values):
 
 
 def animate(key, rows):
-    data = model(key)
+    data = model_cache[key]
     rig.build(key, 0, material(data['texture']), data)
     obj = bpy.data.objects[key]
     obj.scale = (data.get('scale', 1),) * 3
@@ -163,8 +163,8 @@ def studio():
     scene.render.fps = FPS
     scene.frame_start, scene.frame_end = 1, 14 * FPS
     scene.view_settings.view_transform = 'Standard'
+    model_cache.update({key: model(key) for key in poses})
     cast = {key: animate(key, rows) for key, rows in poses.items()}
-    model_cache.update({key:model(key) for key in poses})
     contacts(scene, cast)
     # This guide is an editor locator, not a second exported stool.
     seat = bpy.data.objects.new('bar_stool | seat 11.58 / 16', None)

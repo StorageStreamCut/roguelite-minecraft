@@ -91,7 +91,16 @@ final class Household {
             var upright = new Quaternionf().rotationY((float)Math.toRadians(at("torso").y))
                     .mul(arm).mul(grip);
             var corrected = parent.invert().mul(upright).slerp(grip,sipWeight);
-            corrected.getEulerAnglesZYX(at("grip_l")).mul(180f/(float)Math.PI);
+            // JOML 1.10.5 getEulerAnglesZYX adds y² in the X denominator.
+            // Use the unit quaternion matrix directly to keep the stein upright.
+            var q = corrected.normalize();
+            at("grip_l").set(
+                (float)Math.atan2(q.w*q.x+q.y*q.z,.5f-q.x*q.x-q.y*q.y),
+                (float)Math.asin(Math.clamp(2*(q.w*q.y-q.z*q.x),-1f,1f)),
+                (float)Math.atan2(q.w*q.z+q.x*q.y,.5f-q.y*q.y-q.z*q.z)
+            ).mul(180f/(float)Math.PI);
+            if (Math.abs(q.dot(rotation("grip_l"))) < .99999f)
+                throw new IllegalStateException("Wrist rotation lost in export");
         }
 
         JsonArray offset(String key, JsonArray bind) {

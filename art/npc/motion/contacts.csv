@@ -55,7 +55,7 @@ cue_s,sample_s,blender_frame,figureId,cue,point,world_x,world_y,world_z
 4.09,4.08333,99,lastcitadel:npc/innkeeper,toast_peak,hip,-3.16,81.66795,30.04
 4.09,4.08333,99,lastcitadel:npc/innkeeper,toast_peak,sole_r,-3.07034,81.00985,30.17679
 4.09,4.08333,99,lastcitadel:npc/innkeeper,toast_peak,sole_l,-3.17357,81.00985,29.87701
-4.09,4.08333,99,lastcitadel:npc/innkeeper,toast_peak,rim,-2.68637,82.38265,29.65019
+4.09,4.08333,99,lastcitadel:npc/innkeeper,toast_peak,rim,-2.68319,82.37767,29.65084
 4.69,4.70833,114,lastcitadel:npc/dockworker/carpenter,seat_on,grip_r,-2.8267,81.97648,31.67426
 4.69,4.70833,114,lastcitadel:npc/dockworker/carpenter,seat_on,grip_l,-3.29292,82.04469,30.90103
 4.69,4.70833,114,lastcitadel:npc/dockworker/carpenter,seat_on,back,-3.53028,82.27049,31.50551
@@ -63,7 +63,7 @@ cue_s,sample_s,blender_frame,figureId,cue,point,world_x,world_y,world_z
 4.69,4.70833,114,lastcitadel:npc/dockworker/carpenter,seat_on,hip,-3.37093,81.84833,31.42467
 4.69,4.70833,114,lastcitadel:npc/dockworker/carpenter,seat_on,sole_r,-2.97936,81.47349,31.36291
 4.69,4.70833,114,lastcitadel:npc/dockworker/carpenter,seat_on,sole_l,-3.06851,81.47526,31.08575
-4.69,4.70833,114,lastcitadel:npc/dockworker/carpenter,seat_on,rim,-3.08655,82.26877,30.91642
+4.69,4.70833,114,lastcitadel:npc/dockworker/carpenter,seat_on,rim,-3.08172,82.20219,31.05474
 4.69,4.70833,114,lastcitadel:npc/dockworker/carpenter,seat_on,seat_center,-3.5,81.72375,31.5
 5.06,5.04167,122,lastcitadel:npc/innkeeper,talk,grip_r,-3.1963,81.68311,30.52898
 5.06,5.04167,122,lastcitadel:npc/innkeeper,talk,grip_l,-2.72312,82.0027,29.65231
@@ -72,7 +72,7 @@ cue_s,sample_s,blender_frame,figureId,cue,point,world_x,world_y,world_z
 5.06,5.04167,122,lastcitadel:npc/innkeeper,talk,hip,-3.16,81.66795,30.04
 5.06,5.04167,122,lastcitadel:npc/innkeeper,talk,sole_r,-3.15268,81.00985,30.20339
 5.06,5.04167,122,lastcitadel:npc/innkeeper,talk,sole_l,-3.08851,81.00985,29.89289
-5.06,5.04167,122,lastcitadel:npc/innkeeper,talk,rim,-2.61462,82.15155,29.90197
+5.06,5.04167,122,lastcitadel:npc/innkeeper,talk,rim,-2.61376,82.14964,29.90272
 7.44,7.45833,180,lastcitadel:npc/dockworker/carpenter,lip_on,grip_r,-2.80583,82.0131,31.57532
 7.44,7.45833,180,lastcitadel:npc/dockworker/carpenter,lip_on,grip_l,-3.17786,82.41329,31.01983
 7.44,7.45833,180,lastcitadel:npc/dockworker/carpenter,lip_on,back,-3.53094,82.26931,31.52766
@@ -111,7 +111,7 @@ cue_s,sample_s,blender_frame,figureId,cue,point,world_x,world_y,world_z
 11.9,11.91667,287,lastcitadel:npc/dockworker/carpenter,seat_off,hip,-3.37093,81.8496,31.42467
 11.9,11.91667,287,lastcitadel:npc/dockworker/carpenter,seat_off,sole_r,-2.97936,81.47435,31.36291
 11.9,11.91667,287,lastcitadel:npc/dockworker/carpenter,seat_off,sole_l,-3.06851,81.47573,31.08575
-11.9,11.91667,287,lastcitadel:npc/dockworker/carpenter,seat_off,rim,-3.07143,82.23857,30.89365
+11.9,11.91667,287,lastcitadel:npc/dockworker/carpenter,seat_off,rim,-3.0661,82.17101,31.0462
 11.9,11.91667,287,lastcitadel:npc/dockworker/carpenter,seat_off,seat_center,-3.5,81.72375,31.5
 12.67,12.66667,305,lastcitadel:npc/dockworker/carpenter,soles_down,grip_r,-2.74674,81.72251,31.71155
 12.67,12.66667,305,lastcitadel:npc/dockworker/carpenter,soles_down,grip_l,-3.06983,81.81978,30.77518
@@ -120,7 +120,7 @@ cue_s,sample_s,blender_frame,figureId,cue,point,world_x,world_y,world_z
 12.67,12.66667,305,lastcitadel:npc/dockworker/carpenter,soles_down,hip,-3.19141,81.74161,31.32102
 12.67,12.66667,305,lastcitadel:npc/dockworker/carpenter,soles_down,sole_r,-3.04383,81.00957,31.40013
 12.67,12.66667,305,lastcitadel:npc/dockworker/carpenter,soles_down,sole_l,-3.18176,81.01817,31.15113
-12.67,12.66667,305,lastcitadel:npc/dockworker/carpenter,soles_down,rim,-2.86523,82.04323,30.7398
+12.67,12.66667,305,lastcitadel:npc/dockworker/carpenter,soles_down,rim,-2.85863,81.97729,30.92889
 13.04,13.04167,314,lastcitadel:npc/dockworker/carpenter,idle,grip_r,-2.89748,81.73634,31.67163
 13.04,13.04167,314,lastcitadel:npc/dockworker/carpenter,idle,grip_l,-3.09272,81.98722,30.78967
 13.04,13.04167,314,lastcitadel:npc/dockworker/carpenter,idle,back,-3.34099,82.15872,31.40747
@@ -128,4 +128,4 @@ cue_s,sample_s,blender_frame,figureId,cue,point,world_x,world_y,world_z
 13.04,13.04167,314,lastcitadel:npc/dockworker/carpenter,idle,hip,-3.155,81.75374,31.3
 13.04,13.04167,314,lastcitadel:npc/dockworker/carpenter,idle,sole_r,-3.04962,81.01,31.40347
 13.04,13.04167,314,lastcitadel:npc/dockworker/carpenter,idle,sole_l,-3.19192,81.01,31.157
-13.04,13.04167,314,lastcitadel:npc/dockworker/carpenter,idle,rim,-2.88572,82.20909,30.82069
+13.04,13.04167,314,lastcitadel:npc/dockworker/carpenter,idle,rim,-2.88117,82.14473,30.94289
