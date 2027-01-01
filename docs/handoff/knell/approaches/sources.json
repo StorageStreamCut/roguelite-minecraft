@@ -1,0 +1,518 @@
+{
+  "mintmaster01": {
+    "views": 48,
+    "exports": 4,
+    "shader": "LastCitadel-GreyNoon-0.2.zip",
+    "resourcePackSHA256": "cc2a599826fe1391f4caacfad33eb19f8ddd323ff81fd03b6bd24b4cbd234654",
+    "logSHA256": "23b69c685082499c9d72b54386264b75159567c66c91eb2227017e4ed861dbb4",
+    "skipped": [
+      "mint_bay"
+    ],
+    "planner": [],
+    "captured": {
+      "assay_gate": {
+        "camera": [
+          8400.0,
+          0.5,
+          84.0,
+          47.5,
+          180.0,
+          -9.0,
+          74.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "assay_left": {
+        "camera": [
+          8400.0,
+          -8.5,
+          84.0,
+          34.5,
+          -154.0,
+          -13.0,
+          72.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "assay_stairs": {
+        "camera": [
+          8400.0,
+          -4.5,
+          84.0,
+          24.5,
+          -157.0,
+          -15.0,
+          68.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "atlas_assay": {
+        "camera": [
+          8400.0,
+          0.5,
+          154.0,
+          27.5,
+          180.0,
+          90.0,
+          61.0
+        ],
+        "pixels": [
+          3072,
+          2048
+        ]
+      },
+      "atlas_keel": {
+        "camera": [
+          8400.0,
+          0.5,
+          154.0,
+          -27.5,
+          180.0,
+          90.0,
+          61.0
+        ],
+        "pixels": [
+          3072,
+          2048
+        ]
+      },
+      "atlas_mint": {
+        "camera": [
+          8400.0,
+          -54.5,
+          154.0,
+          27.5,
+          180.0,
+          90.0,
+          61.0
+        ],
+        "pixels": [
+          3072,
+          2048
+        ]
+      },
+      "atlas_regalia": {
+        "camera": [
+          8400.0,
+          -54.5,
+          154.0,
+          -27.5,
+          180.0,
+          90.0,
+          61.0
+        ],
+        "pixels": [
+          3072,
+          2048
+        ]
+      },
+      "keel_cargo": {
+        "camera": [
+          8400.0,
+          -3.5,
+          84.0,
+          -21.5,
+          -146.0,
+          -7.0,
+          72.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "keel_gate": {
+        "camera": [
+          8400.0,
+          0.5,
+          84.0,
+          -7.5,
+          180.0,
+          -7.0,
+          75.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "keel_house": {
+        "camera": [
+          8400.0,
+          -1.5,
+          86.0,
+          -42.5,
+          -126.0,
+          -8.0,
+          75.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "keel_lane": {
+        "camera": [
+          8400.0,
+          5.5,
+          84.0,
+          -30.5,
+          177.0,
+          -11.0,
+          73.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "mint_crane": {
+        "camera": [
+          8400.0,
+          -51.5,
+          84.0,
+          22.5,
+          68.0,
+          -17.0,
+          72.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "mint_gate": {
+        "camera": [
+          8400.0,
+          -54.5,
+          84.0,
+          47.5,
+          180.0,
+          -6.0,
+          72.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "mint_step": {
+        "camera": [
+          8400.0,
+          -61.5,
+          84.0,
+          24.5,
+          -157.0,
+          -16.0,
+          67.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "regalia_gate": {
+        "camera": [
+          8400.0,
+          -54.5,
+          84.0,
+          -7.5,
+          180.0,
+          -8.0,
+          75.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "regalia_left": {
+        "camera": [
+          8400.0,
+          -65.5,
+          85.0,
+          -21.5,
+          -157.0,
+          -16.0,
+          74.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "regalia_square": {
+        "camera": [
+          8400.0,
+          -54.5,
+          84.0,
+          -16.5,
+          180.0,
+          -24.0,
+          79.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "regalia_stairs": {
+        "camera": [
+          8400.0,
+          -58.5,
+          84.0,
+          -32.5,
+          -157.0,
+          -16.0,
+          74.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "roof_assay": {
+        "camera": [
+          8400.0,
+          -13.5,
+          105.0,
+          40.5,
+          -156.0,
+          35.0,
+          73.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "roof_mint": {
+        "camera": [
+          8400.0,
+          -40.5,
+          107.0,
+          41.5,
+          151.0,
+          36.0,
+          74.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "roof_regalia": {
+        "camera": [
+          8400.0,
+          -66.5,
+          103.0,
+          -17.5,
+          -157.0,
+          38.0,
+          72.0
+        ],
+        "pixels": [
+          1920,
+          1080
+        ]
+      },
+      "wide_assay": {
+        "camera": [
+          8400.0,
+          5.5,
+          92.0,
+          39.5,
+          169.0,
+          -8.0,
+          75.0
+        ],
+        "pixels": [
+          2560,
+          1440
+        ]
+      },
+      "wide_mint": {
+        "camera": [
+          8400.0,
+          -61.5,
+          90.0,
+          38.5,
+          -161.0,
+          -9.0,
+          74.0
+        ],
+        "pixels": [
+          2560,
+          1440
+        ]
+      }
+    }
+  },
+  "mintcast02": {
+    "views": 28,
+    "exports": 0,
+    "shader": "LastCitadel-GreyNoon-0.2.zip",
+    "resourcePackSHA256": "cc2a599826fe1391f4caacfad33eb19f8ddd323ff81fd03b6bd24b4cbd234654",
+    "logSHA256": "32efccd4fe28f3acb742bdc348ad66c245aa8d4bfdf4ab75bc714fec1156f648",
+    "skipped": [],
+    "planner": [
+      "mint CHEST_BRONZE [0, 1, 2, 3] 1229 1",
+      "assay CHEST_SILVER [0, 1, 2, 3] 1217 2",
+      "regalia CHEST_GOLD [0, 1, 2, 3] 1237 4",
+      "keel MERCHANT [0, 1, 2, 3] 1243 2",
+      "guard CHEST_BRONZE 4 [SHIELD, SOLDIER, ARCHER, ARCHER]",
+      "guard CHEST_SILVER 6 [SHIELD, SOLDIER, MAGUS, ARCHER, SHIELD, ARCHER]",
+      "guard CHEST_GOLD 8 [SHIELD, EXECUTOR, SHIELD, PLAGUE, MAGUS, EXECUTOR, SOLDIER, ARCHER]",
+      "guard MERCHANT 5 [MAGUS, SOLDIER, SOLDIER, ARCHER, SHIELD]",
+      "prize CHEST_BRONZE 1 [CHEST_BRONZE]",
+      "prize CHEST_SILVER 1 [CHEST_SILVER]",
+      "prize CHEST_GOLD 1 [CHEST_GOLD]"
+    ],
+    "captured": {
+      "wide_anchor": {
+        "camera": [
+          8400.0,
+          -9.5,
+          90.0,
+          -18.5,
+          -153.0,
+          -12.0,
+          74.0
+        ],
+        "pixels": [
+          2560,
+          1440
+        ]
+      },
+      "wide_guard_assay": {
+        "camera": [
+          8400.0,
+          1.0,
+          84.0,
+          40.3,
+          180.0,
+          -8.0,
+          78.0
+        ],
+        "pixels": [
+          2560,
+          1440
+        ]
+      },
+      "wide_guard_keel": {
+        "camera": [
+          8400.0,
+          0.5,
+          84.0,
+          -14.5,
+          180.0,
+          -13.0,
+          80.0
+        ],
+        "pixels": [
+          2560,
+          1440
+        ]
+      },
+      "wide_guard_mint": {
+        "camera": [
+          8400.0,
+          -55.5,
+          84.0,
+          39.5,
+          178.0,
+          -8.0,
+          75.0
+        ],
+        "pixels": [
+          2560,
+          1440
+        ]
+      },
+      "wide_guard_regalia": {
+        "camera": [
+          8400.0,
+          -55.0,
+          84.0,
+          -13.6,
+          180.0,
+          -16.0,
+          83.0
+        ],
+        "pixels": [
+          2560,
+          1440
+        ]
+      },
+      "wide_hall": {
+        "camera": [
+          8400.0,
+          6.5,
+          86.0,
+          -41.5,
+          180.0,
+          -3.0,
+          74.0
+        ],
+        "pixels": [
+          2560,
+          1440
+        ]
+      },
+      "wide_prize_assay": {
+        "camera": [
+          8400.0,
+          -1.5,
+          87.0,
+          13.5,
+          -145.0,
+          5.0,
+          66.0
+        ],
+        "pixels": [
+          2560,
+          1440
+        ]
+      },
+      "wide_prize_mint": {
+        "camera": [
+          8400.0,
+          -52.5,
+          86.0,
+          13.5,
+          146.0,
+          6.0,
+          69.0
+        ],
+        "pixels": [
+          2560,
+          1440
+        ]
+      },
+      "wide_prize_regalia": {
+        "camera": [
+          8400.0,
+          -52.5,
+          88.0,
+          -41.5,
+          146.0,
+          6.0,
+          68.0
+        ],
+        "pixels": [
+          2560,
+          1440
+        ]
+      }
+    }
+  }
+}

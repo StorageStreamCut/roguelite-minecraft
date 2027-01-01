@@ -1,0 +1,13 @@
+// Dev-only source roots inside a fresh, disposable copy. No changes to the main output.
+gradle.beforeProject { project ->
+    if (project.parent != null) return
+    project.afterEvaluate {
+        if (project.findProperty('probe') != 'knell') throw new GradleException('Knell Desk only')
+        def session = project.file(project.property('clientDir')).canonicalFile
+        def dev = project.sourceSets.dev.java
+        def original = project.file('art/knell/editor/KnellDesk.java').canonicalFile
+        dev.exclude { it.file.canonicalFile == original }
+        dev.srcDir(new File(session, 'photo/src/dev/java'))
+        dev.srcDir(project.file('art/knell/approaches/posing/src/dev/java'))
+    }
+}

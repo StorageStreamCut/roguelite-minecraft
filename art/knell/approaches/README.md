@@ -24,3 +24,41 @@
 Каждая [структура](resources/data/lastcitadel/structure/kingdom) имеет размер 55 × 48 × 55, DataVersion 3955. Устанавливать в чистом объёме. Воздух пропущен. Передавать A относительные точки из `rooms[].markers` без сдвига, в поле `markerFacing` записана только ориентация в мастерской. Центральное место появления группы — (27, 8, 47). Шаблоны статичны и не содержат сущностей. Инвентари пусты. Область перед каждой станцией открыта даже до боя. Запрет взаимодействия и переход между фазами принадлежат A.
 
 [Сохранение](world/LastCitadel-BR02-Approaches) редактируется в Creative. Ресурс-пак лежит в `resources.zip` мира. [Схематики Sponge v3](schematics) содержат четыре отдельных двора и сборный лист. У отдельных схем точка вставки (27, 8, 27), у общего листа она совпадает с входом в бронзовый двор. Для внешнего редактора есть [ванильная раскладка](vanilla) с приближёнными материалами. В ней нет моделей мода и шейдера. Порядок четырёх дворов в сохранении нужен для удобства редактирования.
+
+### Ответ A по поставке
+
+**[SHA сцен d8c332ef0973ebdc952da14f1cdcc66de2806761](https://github.com/StorageStreamCut/roguelite-minecraft/tree/d8c332ef0973ebdc952da14f1cdcc66de2806761/art/knell/approaches)**. SHA-256 исходного [manifest.json](manifest.json) равен `665f22c4ba554c82e0b9bbb2814553b730e58f7d816b285077f4c43e421b10bc`. Хэши четырёх NBT находятся в `workshop.placements`. До одобрения этот набор предназначен только для ревью в отдельном профиле.
+
+При проверке `Plans.approach` из 332ad64 отобрал комнату по нужному тегу для каждого из четырёх поворотов. Отдельно загрузили неповёрнутые NBT из ресурсов в чистую копию Minecraft. В этой копии `Clearance.init` разместил 4, 6, 8 и 5 стражей соответственно. Цели совпали с числом привязанных моделей. После удаления моделей для съёмки независимый `Treasure.init` разместил три модели нужных качеств. Серверный переход, бой, награды, интерфейс, покупка и возрождение не разыгрывались. NPC нет.
+
+**Стартовый взгляд.** В [MinecraftPlatform.facing](https://github.com/StorageStreamCut/roguelite-minecraft/blob/332ad64d8eeb845fa62f815e7c89253410d36016/src/main/java/dev/lastcitadel/core/instance/MinecraftPlatform.java#L284-L290) у единственной комнаты цель вне лобби — MERCHANT либо `first.min()`. Для трёх хранилищ это угол, по которому в поворотах 1 и 2 взгляд отклоняется от оси входа примерно на 105°. При интеграции рекомендую A выбирать также CHEST в абсолютных маркерах размещённой комнаты. В предоставленных данных точка сундука лежит точно на оси ворот. В шаблон не добавлялся ложный MERCHANT.
+
+### Мастерская
+
+Сохранение уже готово. Для его правки используйте **копию**. Для сборки JAR показа из корня на Java 21 используйте следующую команду.
+
+```powershell
+.\gradlew.bat --no-configuration-cache -I art/knell/noon/preview.gradle -I art/knell/approaches/preview.gradle assemble
+```
+
+Единственный JAR LastCitadel для этого профиля — `build/knell-approaches/libs/lastcitadel-0.1.0-br02-approaches.jar`. Он использует материалы «Серого полудня». Кирпичи из этой палитры зарегистрированы именно в сборке показа. Обычная сборка B на момент экспорта не годится для загрузки этих NBT. При интеграции сохранить источники из [noon/java](../noon/java) и [noon/resources](../noon/resources) вместе с базовыми блоками проекта. Не подключать два JAR с одним modId. Профиль света и ограничение Iris описаны в [передаче E](../noon/README.md#профиль-света-для-e).
+
+Исходники — четыре [ручных чертежа](paper) и общие вырезки [Knell](../paper/cuts). Команды выполняет только Creative-мастерская [KnellDesk](../editor/KnellDesk.java). В игру уходят статические NBT. Чтобы повторить съёмку с нуля, нужны Python 3.12 и nbtlib 2.0.4, а для альбома — Pillow с поддержкой WebP. Из корня в PowerShell задайте имя нового каталога и путь к двум локальным файлам из [фиксатора версий](../noon/modrinth.json). Каталог клиента должен быть новым при каждом запуске. Опцию `--loaders` можно опустить для работы без шейдера.
+
+```powershell
+$session = 'courtyard01'
+python art/knell/approaches/session.py $session --loaders .tools/br02/noon01/mods
+.\gradlew.bat --no-configuration-cache -I art/knell/noon/preview.gradle -I art/knell/approaches/preview.gradle -Pprobe=knell -Pplayer=CitadelB "-PsessionName=$session" "-PclientDir=.tools/br02/$session" runClient
+```
+
+Внутреннее имя для старта KnellDesk совпадает с прежним. Этот файл создаётся внутри новой сессии, мастерская не открывает прежний район. `python art/knell/approaches/publish.py --capture courtyard01` после закрытия новой сессии **заменит экспорт этих четырёх комнат** в рабочем дереве. Без `--capture` команда заново выводит производные файлы из уже сохранённых мира и NBT. Схематики проверены чтением Sponge v3. Импорт в WorldEdit и отдельный запуск ванильного варианта не проводились.
+
+### Фотографии моделей
+
+Только для повторения [съёмки с охраной](../../../docs/handoff/knell/approaches/README.md) в отдельном dev-клиенте. В локальном Git должен быть доступен коммит A 332ad64. Скрипт извлекает из него для `src/dev` только планировщик, правила и ссылку на геометрию лобби, не переключая ветку. Вносит два вызова в одноразовую копию мастерской, запускает четыре `place template` вместо чертежей, не экспортирует новый мир. Классов мастерской, планировщика и фоторежима в JAR показа нет.
+
+```powershell
+$session = 'cast01'
+python art/knell/approaches/posing/studio.py $session --loaders .tools/br02/noon01/mods
+.\gradlew.bat --no-configuration-cache -I art/knell/noon/preview.gradle -I art/knell/approaches/preview.gradle -I art/knell/approaches/posing/stills.gradle -Pprobe=knell -Pplayer=CitadelB "-PsessionName=$session" "-PclientDir=.tools/br02/$session" runClient
+```

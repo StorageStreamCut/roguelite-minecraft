@@ -1,0 +1,31 @@
+# Stage 1. Independent dev photo of B's guard spawns at the actual A-R06 points.
+wide_guard_mint 8400 -55.5 84 39.5 178 -8 75
+guard_mint_corner 8400 -59.5 84 39.5 -152 -6 65
+guard_mint_lane 8400 -50.5 84 37.5 178 -9 74
+roof_guard_mint 8400 -52.5 93 39.5 174 32 71
+wide_guard_assay 8400 1.0 84 40.3 180 -8 78
+guard_assay_west 8400 -4.5 84 37.5 179 -5 72
+guard_assay_stairs 8400 4.5 84 26.5 -171 -9 70
+roof_guard_assay 8400 -2.5 94 39.5 -168 34 71
+wide_guard_regalia 8400 -55.0 84 -13.6 180 -16 83
+wide_guard_vault 8400 -55.5 85 -16.5 -174 -14 77
+guard_regalia_side 8400 -57.5 84 -13.5 -171 -6 75
+guard_regalia_dais 8400 -55.5 84 -28.5 -176 -10 73
+roof_guard_regalia 8400 -51.5 94 -16.5 171 36 76
+wide_guard_keel 8400 0.5 84 -14.5 180 -13 80
+guard_keel_lane 8400 4.5 84 -17.5 -171 -6 70
+guard_keel_cargo 8400 -2.5 84 -14.5 179 -3 69
+roof_guard_keel 8400 -1.5 94 -15.5 -175 33 73
+# Stage 2. New contexts, real Treasure.init. No deaths, payouts or A state transitions.
+wide_prize_mint 8400 -52.5 86 13.5 146 6 69
+prize_mint_front 8400 -55.5 86 13.5 -161 9 62
+prize_mint_floor 8400 -54.5 86 15.5 180 -10 67
+wide_prize_assay 8400 -1.5 87 13.5 -145 5 66
+prize_assay_front 8400 0.5 87 13.5 180 8 66
+prize_assay_floor 8400 3.5 87 15.5 153 -4 68
+wide_prize_regalia 8400 -52.5 88 -41.5 146 6 68
+prize_regalia_front 8400 -55.5 88 -41.5 -161 7 63
+prize_regalia_floor 8400 -54.5 88 -39.5 180 -8 67
+# Clear the last three models. Additional views of the unoccupied shop.
+wide_hall 8400 6.5 86 -41.5 180 -3 74
+wide_anchor 8400 -9.5 90 -18.5 -153 -12 74
