@@ -1,21 +1,33 @@
 # Передача от E (подбор и проверка технических модов)
 
-## E-R04 · Финальная сборка тестового профиля (`BASE 7+3` + `I1` + `SDL 2.0.2`, без `ETF` и `Reese's`)
+## E-R04 · Финальная сборка тестового профиля v2 (`BASE 7+3` + `I1` + `SDL 2.0.2`, без `ETF` и `Reese's`)
 
-**Статус:** `WAITING_FOR_APPROVAL` (финальное принятие; последняя задача по подбору модов) · **01.01.2027** · **Ветка:** `feature/modpack-research`
+**Статус:** `APPROVED` · **01.01.2027** · **Ветка:** `feature/modpack-research` · **Работа по подбору модов завершена.**
 
-- **Воспроизводимый профиль v2 (`13` клиент / `3` сервер, шейдеры выкл.):** [docs/modpack/profile/README.md](../modpack/profile/README.md), [manifest.json](../modpack/profile/manifest.json), [config/client](../modpack/profile/config/client), [config/server](../modpack/profile/config/server), [options.txt.template](../modpack/profile/options.txt.template).
-- **Итоговый состав:**
-  - `BASE` (7 клиент / 3 сервер): `FerriteCore 7.0.3`, `ModernFix 5.29.2`, `Lithium 0.15.4`, `Sodium 0.6.13`, `ImmediatelyFast 1.6.16`, `Entity Culling 1.12.3`, `Iris 1.8.12` (`enableShaders=false`).
-  - `I1` (принято владельцем, клиент-онли): `ItemPhysic Lite 1.6.13`, `CreativeCore 2.13.59`, `Sound Physics Remastered 1.5.5` (`beta`).
-  - `SDL2` (клиент-онли в проверенном сценарии): `Sodium Dynamic Lights 2.0.2+1.21.1-neoforge`, `Sodium Options API 2.2.1+1.21.1-neoforge`, `TxniLib 2.1.0+1.21.1-neoforge`.
-  - **Исключены:** `ETF` (по решению владельца), `ItemPhysic Full`, `Reese's Sodium Options`.
-- **Почему `SDL 2.0.2` вместо `1.0.10`:** проверка `META-INF/neoforge.mods.toml` выявила, что `1.0.10 + Reese's 1.8.0-beta.4` несовместима с `MC 1.21.1 / Sodium 0.6.13` (`minecraft [1.20.4,1.21.1)`, `sodium [0.6.0-beta.2,0.6.0)`), а `Reese's 2.x` требует `sodium >= 0.8.12`. Ветка `SDL 2.0.2 + SOA 2.2.1 + TxniLib 2.1.0` не требует `Reese's`, сохраняет `Sodium 0.6.13 + Iris 1.8.12` и содержит multi-target миксины под `net.caffeinemc.mods.sodium.*` (подтверждено по байткоду).
-- **Результат адресной проверки `group_SDL2_on_0613`:** сервер готов `20.27 с` (`1305.7 MB`, `20.000 TPS`), клиент вошёл (`Game took 23.442 s`, `1580.3 MB`), `snapshot ACK OK`, `EFX ready`, `TxniLib client ready`, `SodiumDynamicLights` инициализирован, полночь + факел и фонарь в руках, шейдеры выкл. — **`0` крашей, `0` `MixinApplyError`, `0` `GL_INVALID_OPERATION`, `0` серверных ошибок**.
-- **Отдельно отмечено по серверу:** на Modrinth у `TxniLib 2.1.0` отмечено `server=required`, но в фактическом тесте на чистом 3-модовом сервере всё загрузилось и работало без ошибок; при использовании будущих server-side пакетов SDL проверить необходимость `TxniLib` на сервере отдельно.
-- **Оставлено тестировщикам (неинтерактивная сессия):** визуальный осмотр свечения факела, звука эха, лежащих предметов, HUD и входа через `G` → «Войти в цитадель».
-- **Context Mode:** локальный `context-mode` установлен в системе для Codex, но в текущей сессии Antigravity MCP `ctx_*` не подключены; все проверки выполнялись локально без передачи кода/логов во внешние сервисы.
-- **Остановка:** `WAITING_FOR_APPROVAL`. Дальнейшие задачи по подбору модов завершены.
+### Итоговые артефакты (передача A/B и тестировщикам)
+- **Полный машиночитаемый manifest (`SHA-256`/`SHA-512`, версии, ссылки, лицензии):** [docs/modpack/profile/manifest.json](../modpack/profile/manifest.json)
+- **Инструкция установки, запуска и проверки (PowerShell):** [docs/modpack/profile/README.md](../modpack/profile/README.md)
+- **Закреплённые конфиги и шаблон `options.txt`:** [config/client](../modpack/profile/config/client), [config/server](../modpack/profile/config/server), [options.txt.template](../modpack/profile/options.txt.template)
+- **История исследований и отчётов:** [candidates.md](../modpack/candidates.md) (`6ecd2e1`), [test-profile-report.md](../modpack/test-profile-report.md) (`dec5fb8`), [2-клиентский прогон + `GL_INVALID_OPERATION`](../modpack/profile/README.md) (`05dc9f2`), [immersion-candidates.md](../modpack/immersion-candidates.md) (`c96e8b4`), [immersion-test-report.md](../modpack/immersion-test-report.md) (`8ebc105`, `ea1b56b`).
+
+### Одобренный состав (`Minecraft 1.21.1 / NeoForge 21.1.269 / Java 21`, шейдеры выкл. по умолчанию)
+- **Выделенный сервер (3 мода + `lastcitadel-0.1.0.jar`):** `FerriteCore 7.0.3-neoforge`, `ModernFix 5.29.2+mc1.21.1`, `Lithium mc1.21.1-0.15.4-neoforge`.
+- **Клиент (13 модов + `lastcitadel-0.1.0.jar`):**
+  - `BASE` (7): `FerriteCore 7.0.3`, `ModernFix 5.29.2`, `Lithium 0.15.4`, `Sodium 0.6.13` *(жёсткая пара!)*, `ImmediatelyFast 1.6.16`, `Entity Culling 1.12.3`, `Iris Shaders 1.8.12` *(`enableShaders=false` по умолчанию)*.
+  - `I1` (3): `ItemPhysic Lite 1.6.13`, `CreativeCore 2.13.59`, `Sound Physics Remastered neoforge-1.21.1-1.5.5` (`beta`).
+  - `SDL2` (3): `Sodium Dynamic Lights 2.0.2+1.21.1-neoforge`, `Sodium Options API 2.2.1+1.21.1-neoforge`, `TxniLib 2.1.0+1.21.1-neoforge`.
+- **Исключены:** `ETF` (нет потребности текущим рендерам), `ItemPhysic Full` (заменён на `Lite`), `Reese's Sodium Options` (не нужен с `SDL 2.0.2`), `GeckoLib`/`AzureLib` (риги `C-R05` работают нативно).
+
+### Закреплённые ограничения и передача QA
+1. **Не обновлять `Sodium 0.6.13` и `Iris 1.8.12` по отдельности** (жёсткий version lock).
+2. **Не хранить чужие JAR/шейдеры в Git** — устанавливать строго по официальным ссылкам из `manifest.json` со сверкой `SHA-256`/`SHA-512` (`Sodium`: `PolyForm-Shield-1.0.0`, `Entity Culling`: `tr7zw Protective License`).
+3. **`TxniLib 2.1.0`:** на Modrinth указано `server=required`, но в фактическом тесте на чистом 3-модовом сервере клиент вошёл без ошибок. При появлении server-side пакетов SDL перепроверить необходимость установки на сервер.
+4. **Штатные некритичные `WARN`:** `SDL 2.0.2` проверяет старые пакеты `me.jellysquid.mods.sodium.*` (актуальные `net.caffeinemc.mods.sodium.*` подтверждены по байткоду); `ModernFix` ↔ `Lithium` `getTemperature` (ModernFix сам пропускает дубликат).
+5. **Шейдеры:** при включённых шейдерах на `Iris 1.8.12 + Sodium 0.6.13` + NVIDIA `621.40` ранее фиксировался однократный `GlDebug id=1282` на сторонних шейдер-паках — перепроверить на собственном шейдер-паке `B-R05B`.
+6. **Визуальный и звуковой осмотр:** неинтерактивная сессия Windows не снимает скриншоты (`CopyFromScreen`: `The handle is invalid`), поэтому финальный осмотр карты, 3D-декора, HUD, свечения факела, звука эха, лежащих предметов и голода внутри `lastcitadel:tidewatch` выполняется двумя тестировщиками по чек-листу из [profile/README.md](../modpack/profile/README.md).
+7. **Граница роли:** `build.gradle`, `neoforge.mods.toml`, `main` и рабочие ветки A/B/C не изменялись. Интеграция манифеста в итоговую упаковку остаётся за этапом `A-R07`.
+
+**Итог:** работа агента E по подбору и проверке модов **завершена** (`APPROVED`).
 
 ---
 

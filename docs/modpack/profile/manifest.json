@@ -1,6 +1,6 @@
 ﻿{
     "profile_name":  "lastcitadel-test-profile-v2-final",
-    "status":  "WAITING_FOR_APPROVAL (final sign-off; baseline 7+3 + I1 + SDL2)",
+    "status":  "APPROVED (final test profile v2; shaders OFF by default; mod selection completed)",
     "date":  "2027-01-01",
     "minecraft":  "1.21.1",
     "neoforge":  {
