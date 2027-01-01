@@ -1,4 +1,8 @@
-# Последняя цитадель · показ B-R01
+# Последняя цитадель · исходный показ B-R01
+
+**[Текущая версия · материалы и свет днём и ночью](compare/README.md)** · [Открыть сравнение в локальной копии](compare/index.html)
+
+Ниже — первый показ до доработки палитры. Панорамы и планы отражают прежнюю отделку. Ссылки на мастерскую и мир ведут к обновлённым файлам.
 
 [Мастерская и координаты](../../../art/tidewatch/README.md) · [Редактируемый мир](../../../art/tidewatch/world/LastCitadel-BR01) · [Схема](../../../art/tidewatch/tidewatch.schem) · [Общий NBT](../../../src/main/resources/data/lastcitadel/structure/citadel/tidewatch.nbt) · [Манифест](../../../art/tidewatch/manifest.json)
 

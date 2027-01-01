@@ -6,8 +6,6 @@ const TAU=2*PI
 const wedge=(theta,n)=>mod(theta+PI/n,TAU/n)-PI/n
 const steel=[0x151c30,0x354763,0x65819a,0xc0d7e3,0x7d9bac,0x455b73,0x192139]
 const bevel=(v,w=1)=>steel[min(6,max(0,floor(v/w)))]
-const spark=(x,y,long,short=long)=>abs(x)*long+abs(y)*short<long*short*.53 &&
-  min(abs(x),abs(y))*4+max(abs(x),abs(y))<long
 const blues=[0x122044,0x1d3560,0x2a4a7b,0x3c6694,0x5787ac,0x79a9c8,0x99cadf,0xc1e8f2]
 
 // A new 7×7 west-lit crescent in lead. Paired lancets turn around a twelve-leaf rosette.
@@ -86,7 +84,7 @@ function segment(x,y,[a,b],[c,d]){
 const vellum=0xc6bed5,pearl=0xefe9f3,amethyst=0x8e78ad,night=0x242334
 export function chartStone(X,Y){
   const px=X-175.5,py=Y-175.5,r=hypot(px,py)
-  const a=atan2(py,px),theta=wedge(a,4)
+  const a=atan2(py,px)
   // Rotate to the north-west quadrant for the engraved constellation.
   const phi=mod(a,PI/2)+PI,x=cos(phi)*r,y=sin(phi)*r
   const p=abs(x),q=abs(y),d=min(p,q),w=max(p,q)

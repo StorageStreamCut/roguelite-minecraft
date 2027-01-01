@@ -1,14 +1,22 @@
 package dev.lastcitadel.gameplay;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.GlazedTerracottaBlock;
 import net.minecraft.world.level.block.LanternBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.StairsShape;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -57,7 +65,7 @@ final class Tidewatch {
         for (String id : new String[]{"steel_tile", "steel_band", "steel_crest", "steel_sill"}) {
             cube(id, Properties.ofFullCopy(Blocks.IRON_BLOCK));
         }
-        for (String id : new String[]{"iron_oak", "oak_panel", "drawers", "sea_board", "sea_rope"}) {
+        for (String id : new String[]{"iron_oak", "oak_panel", "drawers", "guard_desk", "sea_board", "sea_rope"}) {
             cube(id, Properties.ofFullCopy(Blocks.SPRUCE_PLANKS));
         }
         for (String id : new String[]{"moon_velvet", "moon_hem", "garnet", "garnet_hem", "sea_canvas"}) {
@@ -65,8 +73,11 @@ final class Tidewatch {
         }
         glass(7, "steel_smoke", "moon_blue", "iris_violet");
         glass(11, "steel_pane", "moon_pane", "iris_pane", "loom_rose", "loom_bay", "loom_plum", "sea_pane");
-        glass(14, "square_light", "moon_light", "iris_light", "steel_light", "loom_light");
-        ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("tide_sea_lantern", LanternBlock::new,
+        // World emission is independent of the bright texels on the pane models.
+        glass(12, "steel_light");
+        glass(13, "square_light", "loom_light");
+        glass(14, "moon_light", "iris_light");
+        ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("tide_sea_lantern", HarbourLantern::new,
                 Properties.ofFullCopy(Blocks.LANTERN).noLootTable()));
         ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("tide_chart", Chart::new,
                 Properties.ofFullCopy(Blocks.STONE).noLootTable()));
@@ -80,6 +91,27 @@ final class Tidewatch {
 
     private static void cube(String name, Properties settings) {
         ITEMS.registerSimpleBlockItem(BLOCKS.registerBlock("tide_" + name, Block::new, settings.noLootTable()));
+    }
+
+    /** The archive's hook catches the lip of an upside-down slate stair.
+     * Vanilla requires a full centre support and drops these lights on a neighbour update. */
+    private static final class HarbourLantern extends LanternBlock {
+        private static final ResourceKey<Block> SLATE = ResourceKey.create(Registries.BLOCK,
+                ResourceLocation.fromNamespaceAndPath(MOD_ID, "inn_slate_stairs"));
+
+        private HarbourLantern(Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+            if (state.getValue(HANGING)) {
+                BlockState bracket = level.getBlockState(pos.above());
+                if (bracket.is(SLATE) && bracket.getValue(StairBlock.HALF) == Half.TOP
+                        && bracket.getValue(StairBlock.SHAPE) == StairsShape.STRAIGHT) return true;
+            }
+            return super.canSurvive(state, level, pos);
+        }
     }
 
     /** A quarter of the Archive floor, rotated around its centre stone. */

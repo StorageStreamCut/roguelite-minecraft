@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
+import comparison
+from pack import PACK, pack
 from photos import HERE, GALLERY, cameras, metadata
 
 PROJECT = HERE.parents[1]
@@ -38,7 +40,7 @@ def verify(jar, files):
     with ZipFile(jar) as mod:
         if any('/workshop/' in p or p.endswith(('.bbmodel', '.draw', '.schem')) for p in mod.namelist()):
             raise ValueError('Found editing files in the release jar.')
-        for name in ('Tidewatch', 'CitadelProps'):
+        for name in ('Tidewatch', 'Tidewatch$HarbourLantern', 'CitadelProps'):
             mod.getinfo('dev/lastcitadel/gameplay/' + name + '.class')
         for file in [*files, RES / STRUCT / 'kingdom/court.nbt']:
             member = file.relative_to(RES).as_posix()
@@ -53,7 +55,7 @@ def verify(jar, files):
         mod.getinfo(TEMPLATE)
 
 
-def workshop(out, jar):
+def workshop(out, jar, textures):
     files = list(resources())
     verify(jar, files)
     manifest = json.loads((HERE / 'manifest.json').read_text(encoding='utf-8'))
@@ -61,21 +63,25 @@ def workshop(out, jar):
         raise ValueError('Check the NBT link in manifest.json')
     # The editor subtree mirrors repository paths, so the manifest and source artwork still resolve.
     editor = [HERE / name for name in ('manifest.json', 'markers.txt', 'enamel.json',
-                                       'tidewatch.schem', 'views/review.shots')]
+                                       'tidewatch.schem', 'substitutions.json', 'views/finishes.shots',
+                                       'pack.py', 'pack/pack.mcmeta', 'refinish.py', 'save.py', 'desk.py')]
     editor.extend(HERE / part['file'] for part in manifest['workshop']['parts'])
-    for pattern in ('drawings/**/*.draw', 'models/*.bbmodel', '*.mjs'):
+    for pattern in ('drawings/**/*.draw', 'models/*.bbmodel', '*.mjs', 'finishes/*.mjs',
+                    'pack/assets/**/*.png', 'pack/assets/**/*.png.mcmeta'):
         editor.extend(sorted(HERE.glob(pattern)))
     editor.extend(HERE.parent / 'copper_star' / file for file in (
         'pixels.mjs', 'compass.mjs', 'homeward.mjs', 'manifest.json'))
     with ZipFile(out, 'w', ZIP_DEFLATED) as z:
         z.write(HERE / 'INSTALL.txt', 'INSTALL.txt')
         z.write(jar, 'mods/' + JAR.name)
+        z.writestr('resourcepacks/' + PACK, textures)
         notes = (HERE / 'README.md').read_text(encoding='utf-8')
         # Keep links to the repository-only tools and the other save out of the portable copy.
         summary = notes.split('## Привязка для A', 1)[1].split('## Повторная съёмка', 1)[0]
         z.writestr('editor/art/tidewatch/README.md', '# ' + NAME + '\n\n' +
                    '[Общий NBT](' + manifest['workshop']['structureNbt'] +
-                   ') · [Схема](tidewatch.schem) · [Модели](models) · [Чертежи](drawings)\n\n' +
+                   ') · [Схема](tidewatch.schem) · [Модели](models) · [Чертежи](drawings)' +
+                   ' · [Материалы](finishes) · [Камеры](views/finishes.shots)\n\n' +
                    '## Привязка для A' + summary)
         z.writestr('editor/positions.txt', positions(manifest))
         for file in FILES:
@@ -124,10 +130,14 @@ def album():
     return html.encode('utf-8')
 
 
-def assemble(target, jar):
+def assemble(target, jar, include_original=False):
     target.mkdir(exist_ok=True, parents=True)
-    jobs = {NAME + '.zip': lambda out: workshop(out, jar),
-            NAME + '-Layout.zip': layout, NAME + '.html': lambda out: out.write(album())}
+    textures = pack()
+    jobs = {NAME + '.zip': lambda out: workshop(out, jar, textures),
+            NAME + '-Layout.zip': layout, PACK: lambda out: out.write(textures),
+            NAME + '-Compare.html': lambda out: out.write(comparison.album())}
+    if include_original:
+        jobs[NAME + '-Original.html'] = lambda out: out.write(album())
     if any((target / name).exists() for name in (*jobs, 'SHA256SUMS.txt')):
         raise FileExistsError('Choose a new output directory to keep the previous review intact.')
     sums = []
@@ -146,5 +156,7 @@ if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('--jar', type=Path, default=JAR)
     parser.add_argument('--out', type=Path, default=PROJECT / 'build' / NAME)
+    parser.add_argument('--include-original', action='store_true',
+                        help='Also export the first review album with the older materials')
     args = parser.parse_args()
-    assemble(args.out, args.jar)
+    assemble(args.out, args.jar, args.include_original)

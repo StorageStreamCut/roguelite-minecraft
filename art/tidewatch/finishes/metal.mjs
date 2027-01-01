@@ -1,5 +1,5 @@
-import {mod,grain,tone,tile,ink,black,mix,grit,relief,dist} from './tiles.mjs'
-const {abs,min,max,hypot,sin,cos,floor}=Math
+import {mod,grain,tone,tile,ink,mix,grit,relief,dist,tex,names,loc,json,block,substitutes} from './tiles.mjs'
+const {abs,max,hypot,sin,floor}=Math
 
 function rivet(u,v,base){
   const r=hypot(u,v)
@@ -62,6 +62,34 @@ function panels(x,y,k){
   return tone(c,grain(x,y>>3,40)*15+grit(x,y,10)*.6)
 }
 
+// A continuous padded work surface. The folded edge of the cloth covers the
+// top rail, with a pair of steel pins and a recessed blackened drawer below.
+function counter(){
+  const id='guard_desk'
+  tex(id,(x,y)=>{
+    const u=abs(x-15.5),v=abs(y-21)
+    if(y<12){
+      let c=y<2?0x8c3a47:y<8?0x682635:y===8?0x3a202e:y===9?0xa29391:0x371e29
+      if(y===6&&x%4<3)c=0xa4696b
+      return tone(c,grain(x,y,75)*16+6*sin(x*.69))
+    }
+    let c=0x1d1c26
+    if(u<15&&v<9)c=0x595860
+    if(u<14&&v<8)c=0x2a2933
+    if(u<12&&v<6)c=v>4?0x55403a:0x49332e
+    if(u<6&&v<3)c=0x211c23
+    if(u<5&&v<2)c=y===20?0xb3ada8:y===21?0x666773:0x342f37
+    if(y===30)c=0x574847
+    return rivet(u-10,y-15,tone(c,grit(x,y,7)+grain(x>>2,y,13)*10))
+  })
+  json('models/block/tide/'+id,{parent:'minecraft:block/cube_bottom_top',textures:{
+    top:loc('garnet'),side:loc(id),bottom:loc('steel_tile0')
+  }})
+  block(id,{'':{model:loc(id)}})
+  names(id,'Armourer’s bench','Прилавок оружейника')
+  substitutes['tide_'+id]='dark_oak_planks'
+}
+
 function drawers(x,y,k){
   const i=x%16,j=y%16
   const p=abs(i-7.5),q=abs(j-7.5),m=max(p,q)
@@ -111,6 +139,7 @@ export function metal(){
   tile('iron_oak','Ironbound oak','Окованный дуб','stripped_dark_oak_wood',oak)
   tile('oak_panel','Quartered oak','Дубовая филёнка','dark_oak_planks',panels,{count:2})
   tile('drawers','Cabinet of samples','Ящики для образцов','spruce_planks',drawers,{count:3})
+  counter()
   tile('sea_board','Weathered larch','Выветренная лиственница','spruce_planks',deck,{count:3})
   tile('sea_rope','Cable moulding','Канатная резьба','dark_prismarine',rope)
 }

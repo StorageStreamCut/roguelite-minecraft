@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <title>Последняя цитадель · Материалы и свет</title>
+  <link rel="stylesheet" href="compare.css">
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M19.9 14.7A9 9 0 0 1 9.3 4.1a8.6 8.6 0 1 0 10.6 10.6Z"/><path d="M17 3v6m-3-3h6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4v6H4m16 0h-6V4M4 14h6v6m4 0v-6h6"/></symbol>
+    <symbol id="lens" viewBox="0 0 24 24"><path d="M4 6.5h3l2-3h6l2 3h3q2 0 2 2V18q0 2-2 2H4q-2 0-2-2V8.5q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="split" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6 0h6V5h-6M6 9v6"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 12h18M12 4v16"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="chevrons" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg class="rose" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="14" stroke-dasharray="1 3"/>
+        <path d="M9 9 24 19 39 9 29 24 39 39 24 29 9 39 19 24Z" fill="#466968"/>
+        <path d="m24 1 5 18 18 5-18 5-5 18-5-18-18-5 18-5Z" fill="#17292e"/>
+        <path d="M24 1v23l5-5Zm23 23H24l5 5ZM24 47V24l-5 5ZM1 24h23l-5-5Z" fill="currentColor"/>
+        <circle cx="24" cy="24" r="3" fill="#d9aa73" stroke="#142124"/>
+      </svg>
+      <div><h1>Последняя цитадель</h1><p>B-R01 &ensp; / &ensp; Материалы и свет</p></div>
+    </div>
+    <div class="actions">
+      <div class="toggle" role="group" aria-label="Освещение">
+        <button data-period="day" aria-pressed="true" title="День, 5400 тиков"><svg><use href="#sun"/></svg>День</button>
+        <button data-period="night" aria-pressed="false" title="Ночь, 17500 тиков"><svg><use href="#moon"/></svg>Ночь</button>
+      </div>
+      <button id="info" class="icon" aria-label="Камера и управление" title="Камера и управление"><svg><use href="#lens"/></svg></button>
+      <button id="full" class="icon" aria-label="На весь экран" title="На весь экран (F)"><svg><use href="#expand"/></svg></button>
+    </div>
+  </header>
+  <main>
+    <section class="viewer" aria-label="Сравнение кадров Minecraft">
+      <div class="toolbar">
+        <div class="toggle modes" role="group" aria-label="Режим сравнения">
+          <button data-mode="split" aria-pressed="true"><svg><use href="#split"/></svg>Сравнить</button>
+          <button data-mode="before" aria-pressed="false">До</button>
+          <button data-mode="after" aria-pressed="false">После</button>
+          <button data-mode="grid" aria-pressed="false" title="До и после днём и ночью"><svg><use href="#grid"/></svg>4 кадра</button>
+        </div>
+        <span class="counter" id="counter"></span>
+      </div>
+      <div class="stage" data-mode="split" aria-busy="true">
+        <div id="pictures"></div>
+        <div class="divider" aria-hidden="true"><span><svg><use href="#chevrons"/></svg></span></div>
+        <input id="wipe" aria-label="Граница сравнения" type="range" min="0" max="100" step="1" value="50">
+        <div id="status" role="status">Загрузка кадров…</div>
+      </div>
+      <div class="caption">
+        <div aria-live="polite" aria-atomic="true"><h2 id="title"></h2><p id="note"></p></div>
+        <div class="steps">
+          <button class="icon" id="prev" title="Предыдущий кадр (←)" aria-label="Предыдущий ракурс"><svg><use href="#arrow"/></svg></button>
+          <button class="icon" id="next" title="Следующий кадр (→)" aria-label="Следующий ракурс"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <aside aria-label="Выбор ракурса">
+      <div class="route"><label for="jump">Маршрут</label><select id="jump" aria-label="Перейти к разделу"></select></div>
+      <nav aria-label="Ракурсы" id="route"></nav>
+    </aside>
+  </main>
+  <dialog id="details" aria-labelledby="camera">
+    <div class="dialogbar"><h2 id="camera">Камера</h2><button class="icon" aria-label="Закрыть" id="dismiss"><svg><use href="#close"/></svg></button></div>
+    <p id="scene"></p>
+    <pre id="commands"></pre>
+    <p id="settings"></p>
+    <p>Перед телепортацией на высоту включите полёт в творческом режиме. Для сравнения передвигайте границу мышью или пальцем.</p>
+    <p class="keys">← → &nbsp; ракурс &nbsp; · &nbsp; N &nbsp; день или ночь &nbsp; · &nbsp; F &nbsp; полный экран<br>1–4 &nbsp; режим показа &nbsp; · &nbsp; Esc &nbsp; выход</p>
+    <p class="source">Minecraft Java 1.21.1 · NeoForge 21.1.269<br>Снимки из игры без шейдеров. Свет и материалы сняты на двух сохранениях с одинаковых камер.</p>
+  </dialog>
+  <noscript>Включите JavaScript для просмотра альбома.</noscript>
+  <!-- embedded photos -->
+  <script src="catalog.js"></script>
+  <script src="cameras.js"></script>
+  <script src="compare.js"></script>
+</body>
+</html>

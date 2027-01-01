@@ -13,6 +13,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtIo;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
@@ -45,6 +46,11 @@ public final class TidewatchDesk {
     private static void readDesk(Minecraft game) throws IOException {
         root = game.gameDirectory.toPath().toRealPath();
         if (!root.getParent().endsWith("tidewatch")) throw new IOException("Wrong game directory");
+        if (Files.isRegularFile(root.resolve("resourcepacks/LastCitadel-BR01-1.0.zip"))) {
+            var sample = ResourceLocation.fromNamespaceAndPath("lastcitadel", "textures/block/tide/moon_light.png");
+            var selected = game.getResourceManager().getResourceOrThrow(sample).sourcePackId();
+            System.out.println("TIDEWATCH moon_light " + selected);
+        }
         commands = Files.readAllLines(root.resolve("paper.mcfunction")).stream()
                 .filter(s -> !s.isBlank() && !s.startsWith("#")).toList();
         for (String line : commands) {
@@ -154,6 +160,13 @@ public final class TidewatchDesk {
             }
             if (game.screen!=null || game.getOverlay()!=null) return;
             var shot=SHOTS.get(view);
+            // The integrated server syncs its clock periodically. A busy client can render
+            // the new pose while it still has the previous shot's sky and light map.
+            if (Math.floorMod(game.level.getDayTime(), 24000L) != shot.time
+                    || game.player.distanceToSqr(shot.x, shot.y, shot.z) > .0001) {
+                frames=0;
+                return;
+            }
             game.options.hideGui=true;
             game.options.fov().set(shot.fov);
             game.player.setXRot(shot.pitch);
@@ -180,7 +193,7 @@ public final class TidewatchDesk {
             try (var image=Screenshot.takeScreenshot(game.getMainRenderTarget())) {
                 image.writeToFile(root.resolve(shot.id+".png"));
             }
-            System.out.println("TIDEWATCH frame "+shot.id+" "+game.player.position());
+            System.out.println("TIDEWATCH frame "+shot.id+" "+game.player.position()+" time="+game.level.getDayTime());
             ready=false;
             frames=0;
             view++;
