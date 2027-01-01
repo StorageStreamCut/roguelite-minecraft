@@ -1,0 +1,45 @@
+# Sea walls. Nine-block bays. Rampart surface y=89, access from the lanes at y=82.
+tuff_bricks -59..-55 74..81 -86..-32;-58..-56 74..81 -92..-84
+tuff_bricks 55..59 74..81 -81..-36;54..59 74..81 -95..-80;56..59 74..81 -35..-30
+t:walk -58..-55 82 -86..-32;-58..-56 82 -92..-84
+t:walk 55..59 82 -81..-36;54..59 82 -95..-80;56..59 82 -35..-30
+# Repair the ground at the high archive aisle after the deep foundation join.
+tuff_bricks 54..56 83..85 -87..-74;54..55 83..85 -94..-88;54..55 83..85 -73..-72
+@rampart -62 74 -36 W;-62 74 -45 W;-62 74 -54 W;-62 74 -63 W;-62 74 -72 W;-62 74 -81 W;-62 74 -90 W
+@rampart 61 74 -39 E;61 74 -48 E;61 74 -57 E;61 74 -66 E;61 74 -75 E;61 74 -84 E;61 74 -93 E
+@garrison_flag -62 74 -45 W;-62 74 -63 W;-62 74 -81 W
+@east_flag 61 74 -39 E;61 74 -57 E;61 74 -75 E;61 74 -93 E
+# Wall stairs. Rail cut back at the landing.
+air -58 83..90 -57..-48;57 83..90 -55..-46
+@wall_stair -57 83 -48;56 83 -55 S
+t:walk -58 89 -57..-55;57 89 -48..-46
+i:ashlar_slab -58 90 -54;57 90 -49
+@stake -58 90 -58;-58 90 -53;57 90 -45;57 90 -50
+# The upper alleys have shorter staircases. Starts at the back of each raised ward.
+tuff_bricks -58..-56 83..85 -91..-71
+t:walk -58..-56 86 -91..-71
+t:road -57..-55 86 -91..-72
+i:ashlar_stairs[w] -56 87 -87..-85;-57 88 -87..-85;-58 89 -87..-85
+i:ashlar -57..-58 87 -87..-85;-58 88 -87..-85
+air -58 90 -87..-85
+t:road 54..56 86 -94..-72
+i:ashlar_stairs[e] 55 87 -82..-80;56 88 -82..-80;57 89 -82..-80
+i:ashlar 56..57 87 -82..-80;57 88 -82..-80
+air 57 90 -82..-80
+# Corbels for the high wall walk, breaks in the inner coping and side lighting.
+i:ashlar_slab -58 90 -84..-82;57 90 -79..-77
+t:lamp -55 86 -86;-56 86 -78;54 86 -81;55 86 -91
+@stake -58 90 -88;57 90 -83
+@stake -58 90 -37;-58 90 -45;-58 90 -64;-58 90 -74
+@stake 57 90 -39;57 90 -58;57 90 -67;57 90 -75
+# Along the side lane. A sheltered firewood rack and stone planters break the long faces.
+@fern -56 83 -61;-56 83 -44;56 83 -59;56 83 -39
+i:beam[axis=z] -57 83..84 -66..-64;56 83..84 -64..-62
+i:strap -57 83..84 -65;56 83..84 -63
+i:patina_slab -57 85 -66..-64;56 85 -64..-62
+@bench -57 83 -40 E;56 83 -68 W
+i:cask -57 83..84 -46;-57 83 -47;56 83 -42;56 83..84 -43
+t:lamp -56 82 -38;-56 82 -57;-56 82 -68;55 82 -44;55 82 -57;55 82 -68
+# Braced mount for the sight at the top of the Archive.
+i:patina 42 126..128 -84
+i:star 42 128 -84

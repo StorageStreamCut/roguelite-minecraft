@@ -1,0 +1,24 @@
+# Four-armed brazier carried by a shaft in the middle of the lookout.
+i:ashlar -1..1 0..1 -1..1
+i:ashlar_stairs[s] -1..1 0 -2
+i:ashlar_stairs[n] -1..1 0 2
+i:ashlar_stairs[e] -2 0 -1..1
+i:ashlar_stairs[w] 2 0 -1..1
+t:guilloche -1..1 2 -1..1
+t:salt -1..1 3..6 -1..1
+i:star 0 2 -1;0 2 1;1 2 0;-1 2 0
+i:kiln 0 3..6 -1;0 3..6 1;1 3..6 0;-1 3..6 0
+&banner_dawn 0 3 -2;0 3 2 S
+&banner_dusk -2 3 0 W;2 3 0 E
+i:patina_stairs[s,half=top] -1..1 6 -2
+i:patina_stairs[n,half=top] -1..1 6 2
+i:patina_stairs[e,half=top] -2 6 -1..1
+i:patina_stairs[w,half=top] 2 6 -1..1
+i:patina -1..1 7 -2..2;-2..2 7 -1..1
+t:guilloche -2..2 8 -2..2
+i:embers -1..1 8 -1..1
+i:star -2 8 -2;2 8 -2;-2 8 2;2 8 2
+i:fret -2..2 9 -2;-2..2 9 2;-2 9 -1..1;2 9 -1..1
+campfire -1..1 9 0;0 9 -1;0 9 1
+chain -2 10 -2;2 10 -2;2 10 2;-2 10 2
+lightning_rod -2 11 -2;2 11 -2;2 11 2;-2 11 2

@@ -1,0 +1,9 @@
+# Apertures to the curtain wall are cut separately at each of the four towers.
+tuff_bricks -4..4 0..14 -4..4;-2..2 0..14 -5..5;-5..5 0..14 -2..2
+t:walk -4..4 15 -4..4;-3..3 15 -5..5;-5..5 15 -3..3
+@barbican_skin 0 0 0;0 0 0 E;0 0 0 S;0 0 0 W
+i:flagstone -3..3 15 -3..3
+t:seam -2..2 15 -3;-2..2 15 3;-3 15 -2..2;3 15 -2..2
+i:kiln -2..2 15 -2..2
+i:star 0 15 0
+t:lamp -3 15 -3;3 15 -3;3 15 3;-3 15 3

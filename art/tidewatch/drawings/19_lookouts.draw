@@ -1,0 +1,67 @@
+# The two lanterns of the harbour.
+@barbican -61 74 -27;59 74 -29
+@watch_exit -61 74 -27;59 74 -29
+@signal -61 90 -27;59 90 -29
+# Guard chambers above the northern watch. Both connect to the far gallery.
+@barbican -60 74 -99;58 74 -101
+@watch_exit -60 74 -99 S;-60 74 -99 E;58 74 -101 S;58 74 -101 W
+@north_watch -60 90 -99;58 90 -101
+# Access from the market to the watch. Short stone returns behind the workshops.
+tuff_bricks -58..-54 74..81 -31..-23;51..56 74..81 -32..-25
+t:walk -58..-56 82 -31..-23;51..55 82 -32..-25
+t:road 51..54 82 -35..-28
+t:seam 51..54 82 -31
+i:ashlar_slab -58..-54 83 -23;51..56 83 -25
+t:arc -55 83 -23;51 83 -25;54 83 -25
+lantern -55 84 -23;51 84 -25;54 84 -25
+# Light below each seam. One quay will carry a moored coaster.
+@coast_buttress -55 75 -22 S;53 75 -24 S
+i:tidemark 51..55 76..77 -25;-56..-53 76..77 -23
+i:ashlar 51..55 78..81 -25;-56..-53 78..81 -23
+t:seam 51..55 82 -25;-56..-53 82 -23
+# The northern curtain is stepped behind the roofline.
+tuff_bricks -54..-25 74..85 -103..-97;25..52 74..85 -104..-98
+tuff_bricks -54..-52 74..85 -97..-95;-28..-25 74..85 -97..-95
+tuff_bricks 49..52 74..85 -98..-96;25..28 74..85 -98..-96
+t:walk -54..-25 86 -102..-97;25..52 86 -103..-98
+t:walk -54..-52 86 -97..-95;-28..-25 86 -97..-95
+t:walk 49..52 86 -98..-96;25..28 86 -98..-96
+@rampart -49 74 -103;-40 74 -103;-31 74 -103;30 74 -104;39 74 -104;48 74 -104
+@garrison_flag -40 74 -103
+@east_flag 39 74 -104
+i:ashlar -55..-53 83..88 -103..-98;52..54 83..88 -104..-98
+t:walk -55..-53 89 -103..-97;52..54 89 -104..-98
+i:ashlar_slab -55..-53 90 -103;52..54 90 -104
+t:lamp -54 89 -100;53 89 -101
+@stake -49 90 -99;-31 90 -99;30 90 -100;48 90 -100
+# Merge the two upper promenades with the ambulatory behind the gate.
+tuff_bricks -27..-22 74..86 -112..-99;22..26 74..86 -112..-100
+tuff_bricks -23..-20 74..86 -113..-103;20..23 74..86 -113..-103
+t:walk -27..-22 87 -112..-99;22..26 87 -112..-100
+t:walk -23..-20 87 -113..-103;20..23 87 -113..-103
+i:ashlar -27..-24 88 -103..-100;23..26 88 -104..-101
+i:ashlar_stairs[w] -25 88 -103..-100;-26 89 -103..-100
+i:ashlar_stairs[e] 24 88 -104..-101;25 89 -104..-101
+air -27 90 -103..-100;26 90 -104..-101
+i:ashlar -23 88 -103..-100;23 88 -104..-101
+air -24..-23 88 -103..-100;22..23 88 -104..-101
+t:lamp -23 87 -102;23 87 -103
+# Stepped cap and inner rail at the bends.
+i:ashlar_slab -27 88 -112..-104;26 88 -112..-105;-26..-22 88 -112;22..25 88 -112
+i:ashlar_stairs[n] -25..-23 87 -98;23..25 87 -99
+i:ashlar -28 86 -98..-96;27 86 -99..-97
+@stake -26 88 -104;25 88 -105
+# Tall windows on the creek between the two north towers.
+@choir_base -25 74 -113;24 74 -113
+@choir_base -28 74 -108 W;27 74 -109 E
+t:seam -27 87 -111..-104;26 87 -111..-105
+t:arc -26 87 -111;25 87 -111
+@lamp_post -21 88 -110 W;21 88 -110 E
+@fern -19 88 -107;19 88 -107
+@reflect -17 88 -112;17 88 -112
+@bench -18 88 -110 E;18 88 -110 W
+# The narrow lower alleys should open directly behind the towers.
+i:ashlar_stairs[n] -58..-56 83 -68;-58..-56 84 -69;-58..-56 85 -70;-58..-56 86 -71
+i:ashlar_stairs[n] 54..56 83 -69;54..56 84 -70;54..56 85 -71;54..56 86 -72
+tuff_bricks -58..-56 83 -71..-69;-58..-56 84 -71..-70;-58..-56 85 -71
+tuff_bricks 54..56 83 -72..-70;54..56 84 -72..-71;54..56 85 -72

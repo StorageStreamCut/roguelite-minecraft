@@ -1,0 +1,11 @@
+# Guild streamer on a projecting yellow metal bar with two clips.
+i:beam[axis=z] 0 14 -3..-1
+i:strap 0 14 -2
+i:star 0 14 -3
+i:beam[axis=x] -1..1 13 -3
+i:strap -1 13 -3;1 13 -3
+t:cloth_0 -1..1 9..12 -3
+red_wool 0 8 -3
+i:star 0 11 -3
+t:cloth_3 -1 12 -3;1 12 -3
+lightning_rod[facing=down] 0 7 -3

@@ -1,0 +1,6 @@
+# Opening at the level of the parapet. Joins the sentry walk.
+air -2..2 16..18 -7..-5
+t:walk -2..2 15 -7..-5
+t:seam -2..2 15 -5
+t:lamp -2 15 -5;2 15 -5
+i:ashlar_slab -2 16 -6;2 16 -6

@@ -1,0 +1,8 @@
+# Rough lip at the foot of the wall. Top of the sea is Y=77.
+tuff -4..4 0..2 -1;-3..3 0..2 -2;-1..2 0..1 -3
+tuff_bricks -2..2 2 -2
+andesite -3 2 -2;-1..0 1 -3;2 2 -3
+i:tidemark -2..1 3 -2
+tuff_slab 2 3 -3;-3 3 -2;3 3 -2
+mossy_cobblestone -2 2 -3;3 2 -1
+moss_carpet -2 3 -3

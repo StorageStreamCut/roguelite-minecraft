@@ -1,0 +1,38 @@
+# North face of a round sea tower, centre at low water.
+tuff -2..2 0..3 -6
+i:tidemark -3..3 2..4 -5
+i:ashlar -2..2 5..14 -5
+t:arc -2..2 6 -5
+t:guilloche -2..2 13 -5
+t:walk -1..1 8..12 -5
+i:lens 0 8..12 -5
+&nocturne 0 9 -5
+i:ashlar_stairs[s,half=top] -2..2 8 -6
+i:ashlar -2..2 9 -6
+t:arc 0 9 -6
+i:ashlar_stairs[s] -2..2 10 -6
+i:ashlar_stairs[s,half=top] -2..2 14 -6
+t:seam -2..2 15 -6
+t:arc -2..2 16 -6
+i:ashlar -2 17 -6;0 17 -6;2 17 -6
+i:ashlar_slab -2 18 -6;0 18 -6;2 18 -6
+&arms_dawn 0 16 -7
+# Diagonal return. One rib rises between each pair of slits.
+tuff_bricks 3 0..14 -5;4 0..14 -4;5 0..14 -3
+i:tidemark 3 2..4 -5;4 2..4 -4;5 2..4 -3
+t:salt 3 5..13 -5;4 5..14 -4;5 5..13 -3
+t:guilloche 3 13 -5;4 13 -4;5 13 -3
+i:ashlar 4 0..8 -5;5 0..8 -4
+deepslate_bricks 4 0..5 -6;5 0..6 -5;6 0..5 -4
+i:tidemark 5 2..3 -5;4 2..3 -6;6 2..3 -4
+i:ashlar_stairs[s] 4 9 -5;4 6 -6
+i:ashlar_stairs[w] 5 9 -4;6 6 -4
+t:arc 5 6 -5
+t:walk 3 14..16 -6;4 14..16 -5;5 14..16 -4;6 14..16 -3
+i:ashlar 4 17 -5;5 17 -4
+t:lamp 5 17 -5
+i:patina_slab 5 18 -5
+i:star 4 15 -5;5 15 -4
+&sun_cresset 4 12 -5;5 12 -4 E
+tuff 4 0..1 -7;5 0..2 -6;6 0..1 -5;7 0..2 -4
+mossy_cobblestone 5 3 -6;6 2 -5
