@@ -1,8 +1,44 @@
 # LastCitadel · Агент F (сценарист NPC)
 
+## F-R02.4 · Зал порталов и прилегающая площадь
+
+**Статус:** `WAITING_FOR_APPROVAL` · **01.01.2027** · **Ветка:** `feature/npc-narrative` (от `d717520`; сверено с `origin/main` `439a594` ТЗ **R1.4** и `docs/contracts.md`, `origin/feature/gameplay-content` `67db985` / карта `B-R01` `4941b54`, **`origin/feature/npc-art` `70a2b0e`** — `D-R02`/`D-R03` `APPROVED`, `D-R04` `IN_PROGRESS`)
+
+### Артефакты
+- Обновлённый индекс: [docs/npc-narrative/README.md](../npc-narrative/README.md)
+- Сценарий зала порталов и площади: [docs/npc-narrative/portal-hall-scene.md](../npc-narrative/portal-hall-scene.md)
+- Каталог `F-R02.4` (`schema: 1`, `extendsScenes`, `bindings`): [docs/npc-narrative/portal-hall-catalog.json](../npc-narrative/portal-hall-catalog.json)
+
+### Что сделано (только зал порталов и площадь; все 4 утверждённых каталога сохранены без изменений!)
+- **Переиспользован существующий житель (без двойника):** **Глашатай** (`Residents.java#herald`, `NPC/herald` мир `[2, 83, -27]`, **`lastcitadel:npc/herald`** `D-R02_APPROVED`).
+- **Всего 3 новых жителя** (без засорения зала и без пересечений с 27 существующими именами):
+  - **Инга** (`portal/scout`, **`lastcitadel:npc/traveler`** `D-R02_APPROVED`) — разведчица на сборах;
+  - **Дав** (`portal/warden`, **`lastcitadel:npc/guard`** `D-R01_APPROVED`) — караульный порога колоколен и боковых нефов;
+  - **Зоя** (`portal/townswoman`, **`lastcitadel:npc/citizen/sunday`** `D-R02_APPROVED`) — связная и провожающая горожанка.
+- **Мосты к соседним утверждённым районам:** **Корд** (`F-R02.2`, смена на северной лестнице), **Лев** (`F-R02.3`, донесение на площади), **Фома** (`F-R02.3`, короткий разговор в нефе), **Мира** (`F-R02.2`, сводка с южных ворот).
+- **Реальные зоны `B-R01` (7 зон):** `compass_plaza`, `garden_benches`, `ascent_stair`, `eclipse_threshold`, `choir_aisles`, `portal_sanctum` (`PORTAL/kingdom` мир `[0, 90, -104]`), `choir_side_alleys` — сверены по `art/tidewatch/manifest.json` и чертежам `02`–`07`, `25_ways.draw`.
+- **Безопасность и честные границы:** `protectPortalInteraction: true`, `protectSpawnAndExit: true`, `protectChallengesBoard: true`, `noUiReplacement: true`, `noRewardsOrQuests: true`, `noOmniscientKnowledge: true`, `noForcedCutscenes: true`.
+- **Асинхронная ночь и антиспам:** `schedule.mode = "independent_per_npc_jittered"`, `defaultNoReactionChance: 0.40` (`0.86` в диалоге/дежурстве), `player_ignore`, по 4 тёплых и 4 нейтральных, 4 редких ситуативных ворчливых (`weight: 0.22`, `cooldownSec: 150–185`, `hostile: false`).
+
+### Запросы к `D` и `B`
+- **К `D` (`70a2b0e`):** **новых моделей не требуется** (все 4 роли и 4 гостя уже `APPROVED` в `D-R01`/`D-R02`). Клипы `D-R04` (`harbour.json`, 9 клипов) учтены как `IN_PROGRESS` и не помечались как `APPROVED`.
+- **К `B` (`B-R03`):**
+  1. Поддержать `independent_per_npc_jittered`, `branchRoutes` и `bindings`, держа свободными `PORTAL/kingdom` (радиус ≥ 3 блоков), `SPAWN`, `EXIT/home`, `CHALLENGES/challenges` и центр лестницы/нефа.
+  2. Учитывать правила посадки/предметов из `d-to-b.md`: **Дав** — скрывать `watch_spear` под аркой `eclipse_threshold`; **Инга** — скрывать `back/pack` на скамье или пропускать посадку; **Зоя** может сидеть свободно; **Глашатай** — учитывать занятость рук (`decree`, `horn`).
+  3. Не изменять UI портала, Доску испытаний, награды и `J`-реплики **Глашатая** в `Residents.java`.
+
+### Проверки
+- Совместная валидация **5 каталогов** (`copper-star`, `harbour-market`, `garrison-quarter`, `archive-reliquary`, `portal-hall`) со сверкой по **`D` (`70a2b0e`: 28 внешностей `D-R02`, 13 клипов `D-R03`)**: **`F-R02.4`** — `4` карточки (`1` переиспользованный **Глашатай** + `3` новых: **Инга**, **Дав**, **Зоя**), `7` зон, `26` записей (`npc_dialogue=9`, `ambient_monologue=2`, `chore_reaction=2`, `player_greeting=4`, `player_neutral=4`, `player_ignore=1`, `player_unfriendly=4`), `78` вариантов, макс. длина **44 символа**. Совместно по 5 каталогам: **`29` NPC, `38` зон, `142` записи, `417` вариантов, `maxLen=47` (лимит `≤ 64`), `PASS (0 errors)`** (уникальность ID/имён/зон, отсутствие пересечений с `Лея`, совпадение `figureId`/`hideInNeutral`/`approvedMotionClips` с `D`, веса `branchRoutes`, диапазоны таймеров, строгий UTF-8 без BOM).
+- Игровой код, карта, модели, UI и чужие ветки не изменялись.
+- **Context Mode:** локальный `context-mode` установлен для Codex, но в текущей сессии Antigravity MCP `ctx_*` не подключены; все ветки читались локально без отправки кода/логов во внешние сервисы.
+
+**Остановка:** `WAITING_FOR_APPROVAL`. Остальные районы до одобрения не начинать.
+
+---
+
 ## F-R02.3 · Архив и район Хранителя реликвий
 
-**Статус:** `WAITING_FOR_APPROVAL` · **01.01.2027** · **Ветка:** `feature/npc-narrative` (от `dcac913`; сверено с `origin/main` `439a594` ТЗ **R1.4** и `docs/contracts.md`, `origin/feature/gameplay-content` `67db985` / карта `B-R01` `4941b54`, **`origin/feature/npc-art` `cc58b7e`** — **`D-R02` и `D-R03` `APPROVED`**)
+**Статус:** `APPROVED` (фиксация [`d717520`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/d717520)) · **01.01.2027** · **Ветка:** `feature/npc-narrative` (от `dcac913`; сверено с `origin/main` `439a594` ТЗ **R1.4** и `docs/contracts.md`, `origin/feature/gameplay-content` `67db985` / карта `B-R01` `4941b54`, **`origin/feature/npc-art` `cc58b7e`** — **`D-R02` и `D-R03` `APPROVED`**). Все 5 персонажей, маршруты и диалоги сохранены без изменений.
 
 ### Артефакты
 - Обновлённый индекс: [docs/npc-narrative/README.md](../npc-narrative/README.md)
@@ -32,7 +68,7 @@
 - Игровая логика, функционал Хранителя, экономика, карта, модели, AI и **остальные районы** не затрагивались.
 - **Context Mode:** локальный `context-mode` установлен для Codex, но в текущей сессии Antigravity MCP `ctx_*` не подключены; все ветки читались локально без передачи кода/логов во внешние сервисы.
 
-**Остановка:** `WAITING_FOR_APPROVAL`. Остальные районы до одобрения не начинать.
+**Решение владельца:** `APPROVED` (фиксация `d717520`). Все персонажи, маршруты и диалоги архива сохранены без изменений.
 
 ---
 

@@ -1,0 +1,876 @@
+{
+  "schema": 1,
+  "sceneId": "lastcitadel:scene/portal_hall_night",
+  "extendsScenes": [
+    "lastcitadel:scene/copper_star_evening",
+    "lastcitadel:scene/harbour_market_night",
+    "lastcitadel:scene/garrison_quarter_night",
+    "lastcitadel:scene/archive_reliquary_night"
+  ],
+  "title": "Зал порталов и прилегающая площадь · асинхронный ночной цикл (F-R02.4)",
+  "status": "WAITING_FOR_APPROVAL",
+  "locale": "ru_RU",
+  "schedule": {
+    "mode": "independent_per_npc_jittered",
+    "lobbyLighting": "permanent_night_R1_4",
+    "independentOfMcTime": true,
+    "synchronousLoopForbidden": true,
+    "notes": "Независимые таймеры с разными стартовыми смещениями, стоянками, джиттером и вероятностным ветвлением маршрутов. NPC общаются друг с другом без обязательного присутствия игрока; принудительных кат-сцен нет."
+  },
+  "rules": {
+    "maxCharsPerLine": 64,
+    "displayDurationSec": [2.8, 4.0],
+    "dialogueTurnGapSec": [1.4, 2.5],
+    "listenRadiusBlocks": 8,
+    "playerGreetRadiusBlocks": 4.2,
+    "requireLineOfSight": true,
+    "maxConcurrentBubblesInRadius": 2,
+    "bubbleCapRadiusBlocks": 10,
+    "npcGlobalCooldownSec": 8,
+    "noImmediateRepeatVariant": true,
+    "defaultNoReactionChance": 0.4,
+    "noReactionDuringDialogueChance": 0.86,
+    "grumpySituationOnly": true,
+    "hostileInSafeLobby": false,
+    "interruptPolicy": "may_ignore_or_yield_briefly_then_resume",
+    "protectPortalInteraction": true,
+    "protectSpawnAndExit": true,
+    "protectChallengesBoard": true,
+    "noUiReplacement": true,
+    "noRewardsOrQuests": true,
+    "noOmniscientKnowledge": true,
+    "noForcedCutscenes": true
+  },
+  "zones": [
+    {
+      "id": "compass_plaza",
+      "label": "Центральная площадь с компасом и пост Глашатая",
+      "markerRef": "NPC/herald",
+      "tidewatchAt": [74, 9, 116],
+      "worldAt": [2, 83, -27],
+      "sourceRef": "art/tidewatch/drawings/02_headland.draw",
+      "safetyNote": "Оставлять свободными SPAWN (0,83,-24), EXIT/home (0,83,-17), центр компаса (0,82,-45) и проезд к CHALLENGES/challenges (22,83,-28)."
+    },
+    {
+      "id": "garden_benches",
+      "label": "Нижние сады и скамьи по обе стороны площади",
+      "worldApprox": [-10, 83, -36],
+      "sourceRef": "art/tidewatch/drawings/03_gardens.draw",
+      "safetyNote": "Центральная ось x=-4..4 и подходы к фонтанам остаются свободными."
+    },
+    {
+      "id": "ascent_stair",
+      "label": "Большая северная лестница и верхняя терраса",
+      "worldApprox": [0, 87, -68],
+      "sourceRef": "art/tidewatch/drawings/04_ascent.draw",
+      "safetyNote": "Останавливаться только по бокам от ступеней (x=-7/-8 и x=7/8), не перекрывая подъём x=-6..6."
+    },
+    {
+      "id": "eclipse_threshold",
+      "label": "Южный порог зала порталов под парными колокольнями",
+      "worldApprox": [0, 88, -76],
+      "sourceRef": "art/tidewatch/drawings/05_eclipse.draw",
+      "safetyNote": "Проём арки x=-4..4 свободен. Под аркой скрывать watch_spear (hideInNeutral)."
+    },
+    {
+      "id": "choir_aisles",
+      "label": "Боковые нефы и скамьи зала порталов",
+      "worldApprox": [-6, 88, -84],
+      "sourceRef": "art/tidewatch/drawings/06_choir.draw",
+      "safetyNote": "Центральный ковёр x=-3..3 полностью открыт для движения отрядов."
+    },
+    {
+      "id": "portal_sanctum",
+      "label": "Северное святилище перед порталом и капеллами",
+      "markerRef": "PORTAL/kingdom",
+      "tidewatchAt": [72, 16, 39],
+      "worldAt": [0, 90, -104],
+      "sourceRef": "art/tidewatch/drawings/07_thresholds.draw",
+      "safetyNote": "Держать свободным радиус >= 3 блоков вокруг PORTAL/kingdom (0,90,-104) и всю ось x=-3..3, z=-98..-107. Не подменять UI портала."
+    },
+    {
+      "id": "choir_side_alleys",
+      "label": "Боковые обходные переулки по краям террасы",
+      "worldApprox": [-21, 88, -72],
+      "sourceRef": "art/tidewatch/drawings/04_ascent.draw"
+    }
+  ],
+  "externalCharactersReferenced": [
+    "lastcitadel:npc/garrison/captain",
+    "lastcitadel:npc/archive/courier",
+    "lastcitadel:npc/archive/visitor",
+    "lastcitadel:npc/garrison/guard_w"
+  ],
+  "bindings": [
+    {
+      "npcId": "lastcitadel:npc/portal/herald",
+      "markerTag": "herald",
+      "figureId": "lastcitadel:npc/herald",
+      "figureStatus": "D-R02_APPROVED",
+      "hideInNeutral": ["decree", "horn"],
+      "approvedMotionClips": ["idle", "walk", "stop", "turn", "talk", "listen"]
+    },
+    {
+      "npcId": "lastcitadel:npc/portal/scout",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/traveler",
+      "figureStatus": "D-R02_APPROVED",
+      "hideInNeutral": ["staff"],
+      "sitRule": "hide_back_pack_or_skip_sit",
+      "approvedMotionClips": ["idle", "walk", "stop", "turn", "greet", "talk", "listen", "sit_down", "seated", "stand_up"]
+    },
+    {
+      "npcId": "lastcitadel:npc/portal/warden",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/guard",
+      "figureStatus": "D-R01_APPROVED",
+      "hideInNeutral": [],
+      "archPropRule": "hide_watch_spear_under_eclipse_arch",
+      "approvedMotionClips": ["idle", "walk", "stop", "turn", "greet", "talk", "listen"]
+    },
+    {
+      "npcId": "lastcitadel:npc/portal/townswoman",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/citizen/sunday",
+      "figureStatus": "D-R02_APPROVED",
+      "hideInNeutral": [],
+      "sitRule": "hands_and_back_clear_can_sit",
+      "approvedMotionClips": ["idle", "walk", "stop", "turn", "greet", "talk", "listen", "sit_down", "seated", "stand_up"]
+    }
+  ],
+  "characters": [
+    {
+      "id": "lastcitadel:npc/portal/herald",
+      "name": "Глашатай",
+      "profession": "Глашатай площади (существующий житель B-R01)",
+      "reusedFrom": "Residents.java#herald",
+      "markerTag": "herald",
+      "figureId": "lastcitadel:npc/herald",
+      "figureStatus": "D-R02_APPROVED",
+      "homeZone": "compass_plaza",
+      "routine": ["compass_plaza", "garden_benches"],
+      "initialOffsetSecRange": [0, 29],
+      "dwellSecRange": [39, 82],
+      "jitterSecRange": [-6, 12],
+      "branchRoutes": {
+        "compass_plaza": [
+          { "to": "compass_plaza", "weight": 0.78 },
+          { "to": "garden_benches", "weight": 0.22 }
+        ]
+      },
+      "personality": "Снаружи торжественный и громкий, в обычном разговоре уставший, бережёт голос и любит порядок.",
+      "alignmentNote": "Переиспользован без создания двойника. Существующие J-реплики в Residents.java и логика Доски испытаний не меняются."
+    },
+    {
+      "id": "lastcitadel:npc/portal/scout",
+      "name": "Инга",
+      "profession": "Разведчица на сборах",
+      "figureId": "lastcitadel:npc/traveler",
+      "figureStatus": "D-R02_APPROVED",
+      "homeZone": "garden_benches",
+      "routine": ["garden_benches", "eclipse_threshold", "choir_aisles", "compass_plaza"],
+      "initialOffsetSecRange": [14, 57],
+      "dwellSecRange": [26, 58],
+      "jitterSecRange": [-9, 15],
+      "branchRoutes": {
+        "garden_benches": [
+          { "to": "eclipse_threshold", "weight": 0.35 },
+          { "to": "choir_aisles", "weight": 0.4 },
+          { "to": "compass_plaza", "weight": 0.25 }
+        ],
+        "choir_aisles": [
+          { "to": "garden_benches", "weight": 0.55 },
+          { "to": "eclipse_threshold", "weight": 0.45 }
+        ]
+      },
+      "personality": "Спокойная и практичная: проверяет ремни и сухие верёвки, рассказывает о походах коротко и без бахвальства."
+    },
+    {
+      "id": "lastcitadel:npc/portal/warden",
+      "name": "Дав",
+      "profession": "Караульный порога и нефа",
+      "figureId": "lastcitadel:npc/guard",
+      "figureStatus": "D-R01_APPROVED",
+      "homeZone": "eclipse_threshold",
+      "routine": ["eclipse_threshold", "choir_aisles", "portal_sanctum", "ascent_stair"],
+      "initialOffsetSecRange": [23, 69],
+      "dwellSecRange": [33, 71],
+      "jitterSecRange": [-8, 14],
+      "branchRoutes": {
+        "eclipse_threshold": [
+          { "to": "choir_aisles", "weight": 0.45 },
+          { "to": "portal_sanctum", "weight": 0.25 },
+          { "to": "ascent_stair", "weight": 0.3 }
+        ],
+        "choir_aisles": [
+          { "to": "eclipse_threshold", "weight": 0.6 },
+          { "to": "portal_sanctum", "weight": 0.4 }
+        ]
+      },
+      "personality": "Терпеливый, наблюдательный ветеран: держит проходы чистыми, замечает усталость вернувшихся отрядов."
+    },
+    {
+      "id": "lastcitadel:npc/portal/townswoman",
+      "name": "Зоя",
+      "profession": "Связная и провожающая горожанка",
+      "figureId": "lastcitadel:npc/citizen/sunday",
+      "figureStatus": "D-R02_APPROVED",
+      "homeZone": "garden_benches",
+      "routine": ["garden_benches", "compass_plaza", "choir_aisles", "choir_side_alleys", "portal_sanctum"],
+      "initialOffsetSecRange": [8, 46],
+      "dwellSecRange": [28, 63],
+      "jitterSecRange": [-10, 16],
+      "branchRoutes": {
+        "garden_benches": [
+          { "to": "compass_plaza", "weight": 0.4 },
+          { "to": "choir_aisles", "weight": 0.35 },
+          { "to": "choir_side_alleys", "weight": 0.25 }
+        ],
+        "choir_aisles": [
+          { "to": "garden_benches", "weight": 0.5 },
+          { "to": "portal_sanctum", "weight": 0.5 }
+        ]
+      },
+      "personality": "Тёплая и негромкая, без навязчивости: провожает знакомых и помогает передать короткую весть."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "pdlg_gear_check",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:scout+warden@eclipse_threshold",
+      "zone": "eclipse_threshold",
+      "priority": 3,
+      "weight": 1.0,
+      "cooldownSec": 175,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/warden",
+          "addressee": "lastcitadel:npc/portal/scout",
+          "variants": [
+            "Инга, верёвка в мешке не отсырела?",
+            "Снова в сбор? Пряжку проверь, съехала."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/portal/scout",
+          "addressee": "lastcitadel:npc/portal/warden",
+          "variants": [
+            "Перемотала у огня. И два факела сухие.",
+            "Сейчас подтяну. Благодарю, что заметил."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/portal/warden",
+          "addressee": "lastcitadel:npc/portal/scout",
+          "variants": [
+            "Добро. Идите ровно и возвращайтесь все.",
+            "Вот так лучше. В добрый путь."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdlg_herald_voice",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:herald+townswoman@compass_plaza",
+      "zone": "compass_plaza",
+      "priority": 3,
+      "weight": 0.95,
+      "cooldownSec": 195,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/townswoman",
+          "addressee": "lastcitadel:npc/portal/herald",
+          "variants": [
+            "Опять голос сорвал? Ночь ведь длинная.",
+            "Наши ещё не спускались с лестницы?"
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/portal/herald",
+          "addressee": "lastcitadel:npc/portal/townswoman",
+          "variants": [
+            "Чуть першит. Хорошо, хоть ветер стих.",
+            "Один отряд вышел. Твои пока у скамей."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/portal/townswoman",
+          "addressee": "lastcitadel:npc/portal/herald",
+          "variants": [
+            "Потом забеги к Саве за тёплым чаем.",
+            "Спасибо. Посижу в саду, подожду."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdlg_run_story",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:scout+townswoman@garden_benches",
+      "zone": "garden_benches",
+      "priority": 3,
+      "weight": 0.9,
+      "cooldownSec": 215,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/townswoman",
+          "addressee": "lastcitadel:npc/portal/scout",
+          "variants": [
+            "Что там за порогом в прошлый раз было?",
+            "Успели хоть перевести дух после спуска?"
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/portal/scout",
+          "addressee": "lastcitadel:npc/portal/townswoman",
+          "variants": [
+            "Камень осыпался у арки. Обошли тихо.",
+            "Фонарь погас на ветру, но все вышли."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/portal/townswoman",
+          "addressee": "lastcitadel:npc/portal/scout",
+          "variants": [
+            "И слава богу. Остальное потом расскажешь.",
+            "Хорошо, что держались вместе."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdlg_choir_rest",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:warden+scout@choir_aisles",
+      "zone": "choir_aisles",
+      "priority": 2,
+      "weight": 0.85,
+      "cooldownSec": 205,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/scout",
+          "addressee": "lastcitadel:npc/portal/warden",
+          "variants": [
+            "В нефе гулко. Каждый шаг слышно.",
+            "Скамьи холодные, зато спина отдыхает."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/portal/warden",
+          "addressee": "lastcitadel:npc/portal/scout",
+          "variants": [
+            "Привыкнешь. Колокольня сверху тише воет.",
+            "Посиди пару минут, пока тихо."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdlg_sanctum_order",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:warden+townswoman@portal_sanctum",
+      "zone": "portal_sanctum",
+      "priority": 2,
+      "weight": 0.8,
+      "cooldownSec": 235,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/townswoman",
+          "addressee": "lastcitadel:npc/portal/warden",
+          "variants": [
+            "Тут я у свечей не мешаю?",
+            "Можно у боковой скамьи постоять?"
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/portal/warden",
+          "addressee": "lastcitadel:npc/portal/townswoman",
+          "variants": [
+            "Всё чисто. Главное — центр оставь свободным.",
+            "Конечно. Проход перед порогом держим."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdlg_kord_watch_bridge",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:captain@ascent_stair && near:warden",
+      "zone": "ascent_stair",
+      "priority": 3,
+      "weight": 0.85,
+      "cooldownSec": 250,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/captain",
+          "addressee": "lastcitadel:npc/portal/warden",
+          "variants": [
+            "Дав, у колоколен смена ровно прошла?",
+            "На лестнице сухо. В зале кто остался?"
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/portal/warden",
+          "addressee": "lastcitadel:npc/garrison/captain",
+          "variants": [
+            "Всё спокойно. Один фонарь чуть коптит.",
+            "Порядок, командир. Инга на боковой скамье."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/garrison/captain",
+          "addressee": "lastcitadel:npc/portal/warden",
+          "variants": [
+            "Добро. Пришлю Луку с маслом попозже.",
+            "Отлично. Не стой на сквозняке."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdlg_lev_dispatch_bridge",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:courier@compass_plaza && near:herald",
+      "zone": "compass_plaza",
+      "priority": 3,
+      "weight": 0.8,
+      "cooldownSec": 245,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/courier",
+          "addressee": "lastcitadel:npc/portal/herald",
+          "variants": [
+            "Записка от Роана — сверь с журналом.",
+            "Принёс сводку с террасы. Не промочил!"
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/portal/herald",
+          "addressee": "lastcitadel:npc/archive/courier",
+          "variants": [
+            "Отлично, беги. Ноги себе не сотри.",
+            "Клади в сумку у поста. Спасибо, Лев."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdlg_foma_story_bridge",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:visitor@choir_aisles && near:scout",
+      "zone": "choir_aisles",
+      "priority": 2,
+      "weight": 0.75,
+      "cooldownSec": 275,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/archive/visitor",
+          "addressee": "lastcitadel:npc/portal/scout",
+          "variants": [
+            "Снова собираешься? Ты ж только вернулась.",
+            "На западном мосту опять тянет гарью."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/portal/scout",
+          "addressee": "lastcitadel:npc/archive/visitor",
+          "variants": [
+            "Пережду чуток и проверю ремни.",
+            "Запомню. Лучше сразу держаться правее."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/archive/visitor",
+          "addressee": "lastcitadel:npc/portal/scout",
+          "variants": [
+            "Удачи. Если что — увидимся в архиве.",
+            "Держись своих. Спокойной вылазки."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pdlg_mira_gate_bridge",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:guard_w@compass_plaza && near:herald",
+      "zone": "compass_plaza",
+      "priority": 2,
+      "weight": 0.75,
+      "cooldownSec": 265,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/garrison/guard_w",
+          "addressee": "lastcitadel:npc/portal/herald",
+          "variants": [
+            "С южной аркады пусто. Новые не шли.",
+            "У ворот тихо. Дождя вроде не будет."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/portal/herald",
+          "addressee": "lastcitadel:npc/garrison/guard_w",
+          "variants": [
+            "Принял, Мира. Тогда и я дух переведу.",
+            "Хорошо. Так бы всю ночь."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pamb_herald_throat",
+      "category": "ambient_monologue",
+      "trigger": "idle@compass_plaza",
+      "zone": "compass_plaza",
+      "priority": 1,
+      "weight": 0.5,
+      "cooldownSec": 145,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/herald",
+          "addressee": "self",
+          "variants": [
+            "Кхм… голос опять садится.",
+            "Постою минуту молча. Горло спасибо скажет."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pamb_inga_straps",
+      "category": "ambient_monologue",
+      "trigger": "idle@garden_benches",
+      "zone": "garden_benches",
+      "priority": 1,
+      "weight": 0.55,
+      "cooldownSec": 135,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/scout",
+          "addressee": "self",
+          "variants": [
+            "Узел крепкий. Ещё один виток — и хватит.",
+            "Снова камушек в сапоге. Откуда только?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pchore_dav_lantern",
+      "category": "chore_reaction",
+      "trigger": "chore@eclipse_threshold",
+      "zone": "eclipse_threshold",
+      "priority": 1,
+      "weight": 0.55,
+      "cooldownSec": 130,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/warden",
+          "addressee": "self",
+          "variants": [
+            "Ровно горит. Арка хорошо освещена.",
+            "Проход чистый, и славно."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pchore_zoya_scarf",
+      "category": "chore_reaction",
+      "trigger": "chore@choir_side_alleys",
+      "zone": "choir_side_alleys",
+      "priority": 1,
+      "weight": 0.5,
+      "cooldownSec": 140,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/townswoman",
+          "addressee": "self",
+          "variants": [
+            "На переулке свежо. Платок потуже.",
+            "Вроде стихает ветер сверху."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pgreet_herald",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "compass_plaza",
+      "priority": 2,
+      "weight": 0.85,
+      "noReactionChance": 0.4,
+      "cooldownSec": 75,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/herald",
+          "addressee": "player",
+          "variants": [
+            "Доброй ночи. Указатели на площади чистые.",
+            "Приветствую. С возвращением на площадь."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pgreet_inga",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "garden_benches",
+      "priority": 2,
+      "weight": 0.85,
+      "noReactionChance": 0.38,
+      "cooldownSec": 70,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/scout",
+          "addressee": "player",
+          "variants": [
+            "Хорошей дороги. Ремни проверь перед выходом.",
+            "Привет. Сегодня наверху довольно тихо."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pgreet_dav",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "eclipse_threshold",
+      "priority": 2,
+      "weight": 0.8,
+      "noReactionChance": 0.42,
+      "cooldownSec": 80,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/warden",
+          "addressee": "player",
+          "variants": [
+            "Спокойной ночи. Проход открыт.",
+            "Удачи в дороге. Не застревай на пороге."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pgreet_zoya",
+      "category": "player_greeting",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "garden_benches",
+      "priority": 2,
+      "weight": 0.9,
+      "noReactionChance": 0.36,
+      "cooldownSec": 65,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/townswoman",
+          "addressee": "player",
+          "variants": [
+            "Доброй ночи. У скамей приятно передохнуть.",
+            "С возвращением. Рада видеть живых."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pneut_herald",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "compass_plaza",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.44,
+      "cooldownSec": 80,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/herald",
+          "addressee": "player",
+          "variants": [
+            "Соберу дыхание — и дальше.",
+            "Центр свободен, проходи."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pneut_inga",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "choir_aisles",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.42,
+      "cooldownSec": 75,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/scout",
+          "addressee": "player",
+          "variants": [
+            "Угу, я ремень дотяну.",
+            "Заметила. Почти собралась."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pneut_dav",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "choir_aisles",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.46,
+      "cooldownSec": 85,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/warden",
+          "addressee": "player",
+          "variants": [
+            "Пока ровно. Стою на посту.",
+            "Всё на виду, спасибо."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pneut_zoya",
+      "category": "player_neutral",
+      "trigger": "player_near<=4.2 && los && roll>noReactionChance",
+      "zone": "choir_aisles",
+      "priority": 1,
+      "weight": 0.75,
+      "noReactionChance": 0.4,
+      "cooldownSec": 70,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/townswoman",
+          "addressee": "player",
+          "variants": [
+            "Я просто своих жду.",
+            "Постою тут, не мешаю."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pignore_busy_hall",
+      "category": "player_ignore",
+      "trigger": "player_near<=4.2 && (in_dialogue || busy_duty || roll<=noReactionChance)",
+      "zone": "compass_plaza",
+      "priority": 0,
+      "weight": 1.0,
+      "noReactionChance": 0.4,
+      "cooldownSec": 15,
+      "repeatLimit": "unlimited",
+      "note": "Штатное молчание в зале и на площади: без облачка и без поворота головы.",
+      "turns": []
+    },
+    {
+      "id": "punfr_dav_arch",
+      "category": "player_unfriendly",
+      "trigger": "player_blocks_eclipse_arch>=3s",
+      "zone": "eclipse_threshold",
+      "priority": 2,
+      "weight": 0.22,
+      "cooldownSec": 150,
+      "repeatLimit": "no_consecutive_same_variant",
+      "hostile": false,
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/warden",
+          "addressee": "player",
+          "variants": [
+            "Не стой в арке — отряды ходят.",
+            "Шаг в сторону. Проход узкий."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "punfr_dav_portal",
+      "category": "player_unfriendly",
+      "trigger": "player_crowds_votive_lights<1.3 && duration>=3s",
+      "zone": "portal_sanctum",
+      "priority": 2,
+      "weight": 0.22,
+      "cooldownSec": 165,
+      "repeatLimit": "no_consecutive_same_variant",
+      "hostile": false,
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/warden",
+          "addressee": "player",
+          "variants": [
+            "К краю свечей не жмись. Проход держим.",
+            "Оставь середину свободной, ладно?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "punfr_herald_crowding",
+      "category": "player_unfriendly",
+      "trigger": "player_crowds_herald<1.2 && duration>=3s",
+      "zone": "compass_plaza",
+      "priority": 2,
+      "weight": 0.22,
+      "cooldownSec": 185,
+      "repeatLimit": "no_consecutive_same_variant",
+      "hostile": false,
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/herald",
+          "addressee": "player",
+          "variants": [
+            "Посторонись, а то на ухо крикну.",
+            "Чуть назад — сам всё лучше услышишь."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "punfr_inga_pack",
+      "category": "player_unfriendly",
+      "trigger": "player_crowds_bench_pack<1.3 && duration>=3s",
+      "zone": "garden_benches",
+      "priority": 2,
+      "weight": 0.22,
+      "cooldownSec": 160,
+      "repeatLimit": "no_consecutive_same_variant",
+      "hostile": false,
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/portal/scout",
+          "addressee": "player",
+          "variants": [
+            "Аккуратнее с сумкой, там стекло.",
+            "Не наступи на ремень — только затянула."
+          ]
+        }
+      ]
+    }
+  ]
+}
