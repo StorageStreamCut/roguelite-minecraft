@@ -99,6 +99,17 @@ public final class CitadelUi implements AutoCloseable {
         feather(cx, cy, rx, ry, theme.base, alpha);
     }
 
+    /** In-world lobby prompts use the same local contrast and client palette as the combat HUD. */
+    public static void lobbyHint(GuiGraphics g, int y, String heading, String detail) {
+        try (var ui = new CitadelUi(g, UiViewport.fit(g.guiWidth(), g.guiHeight()))) {
+            int width = Math.min(960, Math.max(ui.labelWidth(heading, 22), ui.labelWidth(detail, 23)));
+            int gap = detail.isEmpty() ? 0 : 17;
+            ui.shade(800, y, width * 3 / 4 + 30, 43 + gap * 2, .58f);
+            ui.center(heading, 800, y - gap, 22, 960, ui.theme.key);
+            ui.center(detail, 800, y + gap, 23, 960, ui.theme.paper);
+        }
+    }
+
     public void feather(int cx, int cy, int rx, int ry, int rgb, float alpha) {
         g.setColor((rgb >> 16 & 255) / 255f, (rgb >> 8 & 255) / 255f, (rgb & 255) / 255f, alpha);
         try {

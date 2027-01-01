@@ -30,9 +30,11 @@ public final class UiReview {
     private Screen frame;
     private int frames, tick, step, resume, shop, before, cost;
     private boolean triedAbility, bought, chose, closed;
-    private int stage, claimedStage, previewIndex;
+    private int stage, claimedStage, previewIndex, station, stationSince;
     private ChoiceKey folded;
     private static final String[] PREVIEWS = {"warrior", "ranger", "mage", "priest"};
+    private static final Panel[] STATIONS = {Panel.ARMORY, Panel.TRAINING, Panel.TAVERN,
+            Panel.CHALLENGES, Panel.TAILOR, Panel.RELICS};
 
     private UiReview(Minecraft mc) {
         this.mc = mc;
@@ -59,25 +61,42 @@ public final class UiReview {
         var r = view.run();
         if (tick % 120 == 0) LastCitadel.LOG.info("LC_UI tick={} step={} phase={} panel={} result={} screen={} stage={} shop={}",
                 tick, step, r.phase(), view.panel(), view.result(), mc.screen, r.stage(), shop);
-        if (tick > 3800) {
+        if (tick > 4800) {
             shot("timeout");
             LastCitadel.LOG.error("LC_UI timeout step={} phase={} panel={}", step, r.phase(), view.panel());
             mc.stop();
             return;
         }
         if (tick < resume || mc.screen != frame || frames < 2) return;
-        if (mc.screen instanceof OutcomeScreen && view.panel() == Panel.TRAVEL) { shot("travel"); return; }
+        if (mc.screen instanceof OutcomeScreen && view.panel() == Panel.TRAVEL) {
+            shot("travel-" + ThemeSettings.current().id);
+            return;
+        }
         if (view.panel() == Panel.RESULT) {
-            shot("result");
+            if (!pair("result")) return;
             if (input.click("В свой мир")) { step = 11; delay(18); }
             return;
         }
         switch (step) {
-            case 0 -> { if (mc.screen != null || tick < 200 || !input.canOpenMenu()) return; input.menu(); }
-            case 1 -> { if (!input.click("Войти в цитадель")) return; }
+            case 0 -> {
+                // Wait for the offline server's vanilla chat warning to clear the theme switch.
+                if (mc.screen != null || tick < 320 || !input.canOpenMenu()) return;
+                input.menu();
+            }
+            case 1 -> {
+                if (!(mc.screen instanceof PartyScreen) || !pair("title") || !input.click("Войти в цитадель")) return;
+            }
             case 2 -> {
+                if (view.panel() == Panel.DIRECTORY) {
+                    if (pair("directory") && input.click("К группе")) delay(9);
+                    return;
+                }
                 if (view.panel() != Panel.PARTY) return;
-                shot("entry");
+                if (!seen.contains("entry")) {
+                    shot("entry");
+                    if (input.click("Игроки")) delay(9);
+                    return;
+                }
                 if (!input.click("Выбрать класс")) return;
             }
             case 3 -> {
@@ -108,7 +127,10 @@ public final class UiReview {
                 if (!pair("party")) return;
                 if (!input.click("В лобби")) return;
             }
-            case 7 -> { if (!input.interact("Начать забег")) return; }
+            case 7 -> {
+                if (station < STATIONS.length) { station(view); return; }
+                if (!input.interact("Начать забег")) return;
+            }
             case 8 -> {
                 if (view.panel() != Panel.PORTAL) return;
                 if (!pair("portal")) return;
@@ -132,6 +154,25 @@ public final class UiReview {
             default -> { return; }
         }
         step++;
+        delay(9);
+    }
+
+    private void station(View view) {
+        Panel next = STATIONS[station];
+        if (stationSince == 0) stationSince = tick;
+        if (view.panel() == next && mc.screen instanceof CitadelScreen) {
+            input.stop();
+            if (!pair(next.name().toLowerCase(java.util.Locale.ROOT))) return;
+            key(GLFW.GLFW_KEY_ESCAPE);
+        } else if (tick - stationSince < 230) {
+            if (input.interact(Words.title(next))) { input.stop(); delay(9); }
+            return;
+        } else {
+            LastCitadel.LOG.warn("LC_UI station beyond reach {}", next);
+            input.stop();
+        }
+        station++;
+        stationSince = 0;
         delay(9);
     }
 
@@ -175,12 +216,17 @@ public final class UiReview {
                 claimedStage = run.stage();
             }
             delay(10);
+        } else if (v.panel() == Panel.EVENT) {
+            if (!pair("event-" + stage)) return;
+            v.options().stream().filter(o -> o.enabled() && o.id().getPath().endsWith("_decline"))
+                    .findFirst().ifPresent(o -> input.click(o.name()));
+            delay(10);
         } else if (v.panel() == Panel.SHOP) {
             merchant(v);
         } else if (mc.screen == null && v.panel() == Panel.NONE) {
             if (claimedStage == stage && (run.phase() == Phase.ROUTE_SELECTION
                     || run.phase() == Phase.NODE_CLEARED && v.message().isBlank())) {
-                shot("received-" + stage);
+                if (!pair("received-" + stage)) return;
                 claimedStage = -1;
                 delay(8);
                 return;
@@ -194,6 +240,8 @@ public final class UiReview {
                 var obj = run.objective();
                 if (obj.id().equals(id("market"))) {
                     if (input.interact("Торговец")) { input.stop(); delay(10); }
+                } else if (obj.id().getPath().startsWith("evt_")) {
+                    if (input.interact("Событие")) { input.stop(); delay(10); }
                 } else if (obj.id().equals(id("treasure"))) {
                     if (input.interact("Сундук")) { input.stop(); delay(10); }
                 } else {
@@ -226,8 +274,9 @@ public final class UiReview {
     private int priority(NodeType type) {
         if (!bought && type == NodeType.MERCHANT) return 0;
         if (!chose && type.chest()) return 1;
-        if (type == NodeType.CHEST_GOLD) return 2;
-        if (type == NodeType.MINIBOSS) return 3;
+        if (type == NodeType.EVENT) return 2;
+        if (type == NodeType.CHEST_GOLD) return 3;
+        if (type == NodeType.MINIBOSS) return 4;
         return type == NodeType.MERCHANT || type.chest() ? 9 : 5;
     }
 
@@ -256,8 +305,8 @@ public final class UiReview {
         } else {
             if (view.run().wallet() == before) return;
             if (view.run().wallet() != before - cost) throw new IllegalStateException("Wrong debit");
+            if (!pair("paid")) return;
             LastCitadel.LOG.info("LC_UI confirmed balance={} cost={} left={}", before, cost, view.run().wallet());
-            shot("paid");
             bought = true;
         }
         shop++;
@@ -266,6 +315,7 @@ public final class UiReview {
 
     /** Capture only completed Minecraft frames. Let clocks and server updates continue between shots. */
     private boolean pair(String label) {
+        if (mc.screen == null && !mc.isWindowActive()) return false;
         var theme = ThemeSettings.current();
         String id = label + "-" + theme.id;
         boolean fresh = !seen.contains(id);

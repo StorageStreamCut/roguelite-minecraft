@@ -2,6 +2,7 @@ package dev.lastcitadel.client.combat;
 
 import com.mojang.math.Axis;
 import dev.lastcitadel.api.ClientBridge;
+import dev.lastcitadel.client.CitadelUi;
 import dev.lastcitadel.gameplay.Court;
 import java.util.*;
 import net.minecraft.client.Minecraft;
@@ -15,7 +16,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Interaction;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
@@ -96,14 +96,8 @@ public final class CourtRenderer {
                 || hit.getDirection() != Direction.EAST
                 || !Court.TARGETS.contains(hit.getBlockPos().subtract(origin))
                 || !mc.level.getBlockState(hit.getBlockPos()).is(Blocks.TARGET)) return;
-        var key = mc.options.keyUse.getTranslatedKeyMessage();
-        var label = Component.literal("Манекен  ·  ").append(key).append(" — проверить меткость");
-        var gui = event.getGuiGraphics();
-        int x = gui.guiWidth() / 2;
-        int half = mc.font.width(label) / 2 + 8;
-        gui.fill(x - half, 10, x + half, 29, 0xd8121023);
-        gui.fill(x - half, 28, x + half, 29, 0xffb99252);
-        gui.drawCenteredString(mc.font, label, x, 15, 0xffffdc94);
+        var key = mc.options.keyUse.getTranslatedKeyMessage().getString();
+        CitadelUi.lobbyHint(event.getGuiGraphics(), 64, "Манекен  ·  " + key + " — проверить меткость", "");
     }
 
     @SubscribeEvent public static void render(RenderLevelStageEvent event) {

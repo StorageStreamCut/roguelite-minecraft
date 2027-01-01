@@ -1,6 +1,7 @@
 package dev.lastcitadel.client.combat;
 
 import dev.lastcitadel.api.WorldContentManifest.Marker;
+import dev.lastcitadel.client.CitadelUi;
 import dev.lastcitadel.gameplay.Court;
 import java.util.List;
 import java.util.Map;
@@ -10,7 +11,6 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.phys.HitResult;
@@ -100,27 +100,12 @@ final class Residents {
         if (focus == null) return;
         var who = CAST.get(focus.tag());
         if (who == null) return;
-        var key = TALK.getTranslatedKeyMessage();
+        var key = TALK.getTranslatedKeyMessage().getString();
         boolean speaking = line >= 0 && mc.level.getGameTime() < until;
-        var title = Component.literal(who.name + "   ·   ").append(key).append(speaking ? " — дальше" : " — говорить");
+        var title = who.name + "   ·   " + key + (speaking ? " — дальше" : " — говорить");
         String text = !speaking ? "" : focus.tag().equals("keeper") && trophy && line == 0
                 ? "Твой трофей над пьедесталом. Корона расколота." : who.lines.get(line);
-        int width = Math.min(gui.guiWidth() - 24, Math.max(mc.font.width(title), mc.font.width(text)) + 18);
-        var heading = mc.font.split(title, width - 16);
-        var body = mc.font.split(Component.literal(text), width - 16);
-        int height = 10 + heading.size() * 11 + (speaking ? body.size() * 11 : 0);
-        int left = (gui.guiWidth() - width) / 2, top = gui.guiHeight() - 64 - height;
-        gui.fill(left, top, left + width, top + height, 0xe7141226);
-        gui.fill(left, top, left + 2, top + height, 0xffc7a364);
-        int y = top + 6;
-        for (var row : heading) {
-            gui.drawString(mc.font, row, left + 9, y, 0xffffdc94);
-            y += 11;
-        }
-        if (speaking) for (var row : body) {
-            gui.drawString(mc.font, row, left + 9, y, 0xffefeaf5);
-            y += 11;
-        }
+        CitadelUi.lobbyHint(gui, 705, title, text);
     }
 
     static float pose(ModelPart model, String tag, long tick, float partial) {
