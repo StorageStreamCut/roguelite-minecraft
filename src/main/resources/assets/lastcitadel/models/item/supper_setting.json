@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/props/supper_setting",
+  "display": {
+    "gui": {
+      "rotation": [
+        26,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        4.07276,
+        0
+      ],
+      "scale": [
+        0.7068,
+        0.7068,
+        0.7068
+      ]
+    }
+  }
+}

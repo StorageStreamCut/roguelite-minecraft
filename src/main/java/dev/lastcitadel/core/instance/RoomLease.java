@@ -27,6 +27,7 @@ public final class RoomLease {
     private final List<Box> boxes;
     private final List<ChunkPos> chunks;
     private final RoomPlacement placement;
+    private final boolean permanent;
     private int requested;
     private boolean loaded;
     private boolean touched;
@@ -54,6 +55,8 @@ public final class RoomLease {
         this.level = level;
         this.boxes = List.copyOf(boxes);
         this.placement = placement;
+        permanent = level.dimension().equals(MinecraftPlatform.TIDEWATCH);
+        if (permanent && placement == null) throw new IllegalArgumentException("Cannot clear the authored lobby");
         var unique = new LinkedHashSet<ChunkPos>();
         for (var box : boxes) {
             var min = new ChunkPos(pos(box.min()));
@@ -64,6 +67,7 @@ public final class RoomLease {
     }
 
     public Status status() { return status; }
+    boolean permanent() { return permanent; }
     boolean working() { return !closed && (releasing || status == Status.PREPARING); }
     boolean quarantined() { return quarantined; }
     void quarantine() {
@@ -118,7 +122,7 @@ public final class RoomLease {
     public void release() {
         if (releasing || closed) return;
         releasing = true;
-        if (!touched) closeTickets();
+        if (!touched || permanent) closeTickets();
     }
 
     private void clearStep() {

@@ -91,7 +91,9 @@ public final class LastCitadel {
     }
 
     private void orphan(EntityJoinLevelEvent event) {
-        if (event.loadedFromDisk() && event.getLevel().dimension().equals(MinecraftPlatform.DIMENSION)
+        if (!event.loadedFromDisk()) return;
+        var dimension = event.getLevel().dimension();
+        if ((dimension.equals(MinecraftPlatform.DIMENSION) || dimension.equals(MinecraftPlatform.TIDEWATCH))
                 && MinecraftPlatform.transientObject(event.getEntity())) event.setCanceled(true);
     }
 

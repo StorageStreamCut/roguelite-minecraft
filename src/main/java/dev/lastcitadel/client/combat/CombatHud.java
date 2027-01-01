@@ -1,5 +1,6 @@
 package dev.lastcitadel.client.combat;
 
+import dev.lastcitadel.TidewatchLobby;
 import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.gameplay.Hero;
 import dev.lastcitadel.client.ClientNetwork;
@@ -127,7 +128,8 @@ public final class CombatHud {
 
     private static boolean inCitadel(Minecraft mc, View view) {
         return view != null && !NONE.equals(view.party().partyId()) && mc.level != null
-                && ARENA.equals(mc.level.dimension().location());
+                && (ARENA.equals(mc.level.dimension().location())
+                || TidewatchLobby.DIMENSION.equals(mc.level.dimension().location()));
     }
 
     @SubscribeEvent public static void toast(ToastAddEvent event) {

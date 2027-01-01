@@ -1,5 +1,6 @@
 package dev.lastcitadel.gameplay;
 
+import dev.lastcitadel.TidewatchLobby;
 import dev.lastcitadel.api.*;
 import java.util.*;
 import net.minecraft.resources.ResourceLocation;
@@ -14,7 +15,8 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
     KingdomGameplay(java.util.function.Function<net.minecraft.server.level.ServerPlayer, Optional<RunContext>> current) {
         heroes = new Heroes(current);
     }
-    private final Map<ResourceLocation, WorldContentManifest> worlds = Map.of(KINGDOM, Kingdom.manifest());
+    private final Map<ResourceLocation, WorldContentManifest> worlds =
+            Map.of(KINGDOM, TidewatchLobby.attach(Kingdom.manifest()));
     public ClassService classes() { return heroes; }
     public CombatService combat() { return heroes; }
     public ContentRegistry content() { return this; }
@@ -25,7 +27,7 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
     @Override public void wear(ServerPlayer player, ResourceLocation cosmetic) { regalia.wear(player, cosmetic); }
     @Override public void lobby(ServerPlayer player, WorldContentManifest.Marker marker, ProfileStore.Profile profile) {
         regalia.visit(player, marker, profile);
-        training.arrive(player, marker);
+        if (!TidewatchLobby.DIMENSION.equals(player.level().dimension().location())) training.arrive(player, marker);
     }
 
     public List<WeaponDef> weapons() {

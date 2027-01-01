@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "lastcitadel:block/tide/iris_stone0",
+    "bottom": "lastcitadel:block/tide/iris_stone0",
+    "top": "lastcitadel:block/tide/chart_2"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/tide/drawers0"
+      },
+      {
+        "model": "lastcitadel:block/tide/drawers1"
+      },
+      {
+        "model": "lastcitadel:block/tide/drawers2"
+      }
+    ]
+  }
+}

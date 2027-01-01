@@ -1,0 +1,18 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/tide/road0"
+      },
+      {
+        "model": "lastcitadel:block/tide/road1"
+      },
+      {
+        "model": "lastcitadel:block/tide/road2"
+      },
+      {
+        "model": "lastcitadel:block/tide/road3"
+      }
+    ]
+  }
+}

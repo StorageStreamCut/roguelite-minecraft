@@ -1,5 +1,6 @@
 package dev.lastcitadel.gameplay;
 
+import dev.lastcitadel.TidewatchLobby;
 import dev.lastcitadel.api.Gameplay.ChallengeDef;
 import dev.lastcitadel.api.Gameplay.Display;
 import dev.lastcitadel.api.ProfileStore.Profile;
@@ -67,7 +68,7 @@ public final class Regalia {
         var key = worn.get(player);
         if (key == null) return;
         var level = player.serverLevel();
-        if (!ARENA.equals(level.dimension().location())) {
+        if (!ARENA.equals(level.dimension().location()) && !TidewatchLobby.DIMENSION.equals(level.dimension().location())) {
             worn.remove(player);
             return;
         }

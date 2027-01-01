@@ -11,6 +11,10 @@ public final class GameplayBootstrap {
     private GameplayBootstrap() {}
     public static Optional<Supplier<Gameplay>> register(IEventBus modBus, ModContainer container) {
         Armory.ITEMS.register(modBus);
+        CitadelProps.register(modBus);
+        CitadelArchitecture.register(modBus);
+        InnMaterials.register(modBus);
+        Tidewatch.register(modBus);
         Revenant.register(modBus);
         Landmark.TYPES.register(modBus);
         SpellMark.TYPES.register(modBus);

@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/tide/buckler",
+  "display": {
+    "gui": {
+      "rotation": [
+        21,
+        210,
+        0
+      ],
+      "translation": [
+        0,
+        -3.6,
+        0
+      ],
+      "scale": [
+        0.47,
+        0.47,
+        0.47
+      ]
+    }
+  }
+}

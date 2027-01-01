@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/tide/sea_board0"
+      },
+      {
+        "model": "lastcitadel:block/tide/sea_board1"
+      },
+      {
+        "model": "lastcitadel:block/tide/sea_board2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/inn/russet"
+      },
+      {
+        "model": "lastcitadel:block/inn/russet",
+        "y": 90
+      },
+      {
+        "model": "lastcitadel:block/inn/russet",
+        "y": 180
+      },
+      {
+        "model": "lastcitadel:block/inn/russet",
+        "y": 270
+      }
+    ]
+  }
+}

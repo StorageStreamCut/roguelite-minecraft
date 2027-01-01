@@ -1,5 +1,6 @@
 package dev.lastcitadel.core.instance;
 
+import dev.lastcitadel.TidewatchLobby;
 import com.mojang.logging.LogUtils;
 import dev.lastcitadel.api.WorldContentManifest;
 import dev.lastcitadel.api.WorldContentManifest.*;
@@ -34,9 +35,11 @@ import static dev.lastcitadel.core.instance.RoomPlacement.pos;
 /** All world data is confined to the logical server. Each generation owns its lease and objects. */
 public final class MinecraftPlatform implements Platform, AutoCloseable {
     public static final ResourceKey<Level> DIMENSION = ResourceKey.create(Registries.DIMENSION, id("arena"));
+    public static final ResourceKey<Level> TIDEWATCH = ResourceKey.create(Registries.DIMENSION, TidewatchLobby.DIMENSION);
     private static final Address LOBBY = new Address(NONE, -1);
 
     private final ServerLevel level;
+    private final ServerLevel lobbyLevel;
     private final AreaPool pool;
     private final WorldContentManifest world;
     private final boolean shortRun;
@@ -56,6 +59,9 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
         this.level = level;
         Plans.validate(world);
         this.world = world;
+        lobbyLevel = TidewatchLobby.STRUCTURE.equals(world.lobby().structure())
+                ? java.util.Objects.requireNonNull(level.getServer().getLevel(TIDEWATCH), "Missing lastcitadel:tidewatch")
+                : level;
         this.shortRun = shortRun;
         this.onLobbySpawn = onLobbySpawn;
         pool = new AreaPool(level, rules, ledger);
@@ -70,7 +76,7 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
 
     public void tick(RunEngine engine) {
         pool.tick();
-        if (lobby == null) pool.lobby(world).ifPresent(area -> lobby = new Space(LOBBY, area));
+        if (lobby == null) pool.lobby(world, lobbyLevel).ifPresent(area -> lobby = new Space(LOBBY, area));
         for (var space : spaces.values()) {
             if (space.status() == Status.READY) space.objects.tick();
         }
@@ -94,7 +100,8 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
 
     @Override public boolean enter(UUID id) {
         var p = player(id).orElse(null);
-        if (!ready() || p == null || p.level() == level || !PlayerReturn.begin(p)) return false;
+        if (!ready() || p == null || p.level() == level || p.level() == lobbyLevel
+                || !PlayerReturn.begin(p)) return false;
         try {
             lobby(id);
             return true;
@@ -179,7 +186,11 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
     }
 
     static boolean teleport(ServerPlayer p, ServerLevel level, Vec3 feet, float yaw) {
-        p.teleportTo(level, feet.x, feet.y, feet.z, yaw, 0);
+        return teleport(p, level, feet, yaw, 0);
+    }
+
+    private static boolean teleport(ServerPlayer p, ServerLevel level, Vec3 feet, float yaw, float pitch) {
+        p.teleportTo(level, feet.x, feet.y, feet.z, yaw, pitch);
         if (p.level() != level || p.position().distanceToSqr(feet) > .01) return false;
         // Same-dimension teleports don't reset the connection's movement baseline.
         // The client may acknowledge and step before the next connection tick.
@@ -202,7 +213,7 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
         Space(Address address, AreaPool.Area area) {
             this.address = address;
             this.area = area;
-            this.objects = new ArenaObjects(level, area.lease(), address);
+            this.objects = new ArenaObjects(area.level(), area.lease(), address);
             floor = rooms().stream().mapToInt(r -> r.min().y()).min().orElseThrow();
             spaces.put(address, this);
         }
@@ -221,6 +232,10 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
                     }
                     objects.open(markers);
                     opened = true;
+                    if (area.lease().permanent())
+                        LogUtils.getLogger().info("Last Citadel lobby ready structure={} dimension={} spawn={} markers={} chunks={}",
+                                world.lobby().structure(), area.level().dimension().location(), area.plan().spawn(),
+                                markers.size(), area.lease().tickets());
                 } catch (RuntimeException ex) {
                     failed = true;
                     objects.close();
@@ -231,7 +246,7 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
             return status;
         }
         @Override public List<PlacedRoom> rooms() { return area.plan().rooms(); }
-        boolean inside(ServerPlayer p) { return p.level() == level && area.lease().contains(p.blockPosition()); }
+        boolean inside(ServerPlayer p) { return p.level() == area.level() && area.lease().contains(p.blockPosition()); }
 
         @Override public boolean move(UUID member, Life life) {
             var p = player(member).orElse(null);
@@ -259,7 +274,9 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
             var mode = life == Life.SPECTATING_DEAD ? GameType.SPECTATOR : GameType.ADVENTURE;
             p.setGameMode(mode);
             if (p.gameMode.getGameModeForPlayer() != mode) return false;
-            if (!teleport(p, level, feet, facing(start))) return false;
+            boolean island = area.lease().permanent();
+            if (!teleport(p, area.level(), feet, island ? TidewatchLobby.YAW : facing(start),
+                    island ? TidewatchLobby.PITCH : 0)) return false;
             occupied.put(p.getUUID(), this);
             return true;
         }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lastcitadel:block/inn/compass_e"
+    },
+    "facing=east": {
+      "model": "lastcitadel:block/inn/compass_e",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "lastcitadel:block/inn/compass_e",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lastcitadel:block/inn/compass_e",
+      "y": 270
+    }
+  }
+}

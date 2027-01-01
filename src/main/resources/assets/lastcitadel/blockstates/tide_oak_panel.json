@@ -1,0 +1,12 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/tide/oak_panel0"
+      },
+      {
+        "model": "lastcitadel:block/tide/oak_panel1"
+      }
+    ]
+  }
+}

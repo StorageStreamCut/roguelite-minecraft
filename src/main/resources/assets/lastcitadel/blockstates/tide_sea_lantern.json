@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "lastcitadel:block/tide/sea_lantern"
+    },
+    "hanging=true": {
+      "model": "lastcitadel:block/tide/sea_lantern_hung"
+    }
+  }
+}

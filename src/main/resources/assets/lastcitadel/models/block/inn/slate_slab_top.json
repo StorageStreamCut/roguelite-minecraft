@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "lastcitadel:block/inn/slate",
+    "top": "lastcitadel:block/inn/slate",
+    "side": "lastcitadel:block/inn/slate"
+  }
+}

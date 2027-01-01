@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/props/candle_dish",
+  "display": {
+    "gui": {
+      "rotation": [
+        26,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        1.89664,
+        0
+      ],
+      "scale": [
+        0.8184,
+        0.8184,
+        0.8184
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "lastcitadel:block/inn/hearthrug",
+    "end": "lastcitadel:block/inn/compass_b"
+  }
+}

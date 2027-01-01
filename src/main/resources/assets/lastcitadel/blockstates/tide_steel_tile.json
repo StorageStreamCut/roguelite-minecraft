@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/tide/steel_tile0"
+      },
+      {
+        "model": "lastcitadel:block/tide/steel_tile1"
+      },
+      {
+        "model": "lastcitadel:block/tide/steel_tile2"
+      }
+    ]
+  }
+}

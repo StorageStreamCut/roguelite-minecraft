@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "lastcitadel:block/inn/slate_slab"
+    },
+    "type=top": {
+      "model": "lastcitadel:block/inn/slate_slab_top"
+    },
+    "type=double": {
+      "model": "lastcitadel:block/inn/slate"
+    }
+  }
+}

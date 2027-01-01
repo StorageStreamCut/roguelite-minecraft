@@ -1,0 +1,8 @@
+{
+  "sources": [
+    { "type": "minecraft:single", "resource": "lastcitadel:entity/classes/warrior" },
+    { "type": "minecraft:single", "resource": "lastcitadel:entity/classes/ranger" },
+    { "type": "minecraft:single", "resource": "lastcitadel:entity/classes/mage" },
+    { "type": "minecraft:single", "resource": "lastcitadel:entity/classes/priest" }
+  ]
+}

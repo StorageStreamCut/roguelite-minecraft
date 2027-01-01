@@ -1,0 +1,19 @@
+newmtl board
+Kd 1 1 1
+map_Kd #board
+
+newmtl warrior
+Kd 1 1 1
+map_Kd #warrior
+
+newmtl mage
+Kd 1 1 1
+map_Kd #mage
+
+newmtl ranger
+Kd 1 1 1
+map_Kd #ranger
+
+newmtl priest
+Kd 1 1 1
+map_Kd #priest

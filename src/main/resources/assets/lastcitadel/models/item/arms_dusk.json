@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/architecture/arms_dusk",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        204,
+        0
+      ],
+      "translation": [
+        1.64066,
+        -1.25541,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    }
+  }
+}

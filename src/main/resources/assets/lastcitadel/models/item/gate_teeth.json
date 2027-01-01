@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/architecture/gate_teeth",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        221,
+        0
+      ],
+      "translation": [
+        0,
+        -0.07888,
+        0
+      ],
+      "scale": [
+        0.72,
+        0.72,
+        0.72
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "lastcitadel:models/block/inn/oaths.obj",
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "flip_v": false,
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "lastcitadel:block/inn/oaths",
+    "board": "lastcitadel:block/inn/oaths",
+    "warrior": "lastcitadel:entity/classes/warrior",
+    "mage": "lastcitadel:entity/classes/mage",
+    "ranger": "lastcitadel:entity/classes/ranger",
+    "priest": "lastcitadel:entity/classes/priest"
+  }
+}

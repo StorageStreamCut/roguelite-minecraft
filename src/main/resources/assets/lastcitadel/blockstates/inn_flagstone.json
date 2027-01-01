@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/inn/flagstone0"
+      },
+      {
+        "model": "lastcitadel:block/inn/flagstone1"
+      },
+      {
+        "model": "lastcitadel:block/inn/flagstone2"
+      }
+    ]
+  }
+}

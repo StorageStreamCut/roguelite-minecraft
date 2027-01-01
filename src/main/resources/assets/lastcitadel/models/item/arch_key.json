@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/architecture/arch_key",
+  "display": {
+    "gui": {
+      "rotation": [
+        18,
+        221,
+        0
+      ],
+      "translation": [
+        0,
+        -2.32649,
+        0
+      ],
+      "scale": [
+        0.58511,
+        0.58511,
+        0.58511
+      ]
+    }
+  }
+}

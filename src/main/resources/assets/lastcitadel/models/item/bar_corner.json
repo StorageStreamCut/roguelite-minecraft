@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/props/bar_corner",
+  "display": {
+    "gui": {
+      "rotation": [
+        26,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        -0.01116,
+        0
+      ],
+      "scale": [
+        0.62,
+        0.62,
+        0.62
+      ]
+    }
+  }
+}

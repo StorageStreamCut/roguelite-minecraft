@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "lastcitadel:block/inn/patina",
+    "top": "lastcitadel:block/inn/patina",
+    "side": "lastcitadel:block/inn/patina"
+  }
+}

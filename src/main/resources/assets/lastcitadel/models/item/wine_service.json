@@ -1,0 +1,22 @@
+{
+  "parent": "lastcitadel:block/props/wine_service",
+  "display": {
+    "gui": {
+      "rotation": [
+        26,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        2.33423,
+        0
+      ],
+      "scale": [
+        0.6944,
+        0.6944,
+        0.6944
+      ]
+    }
+  }
+}

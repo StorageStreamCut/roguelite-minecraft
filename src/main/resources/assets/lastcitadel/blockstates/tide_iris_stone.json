@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/tide/iris_stone0"
+      },
+      {
+        "model": "lastcitadel:block/tide/iris_stone1"
+      },
+      {
+        "model": "lastcitadel:block/tide/iris_stone2"
+      }
+    ]
+  }
+}

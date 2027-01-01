@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/inn/honey"
+      },
+      {
+        "model": "lastcitadel:block/inn/honey",
+        "y": 90
+      },
+      {
+        "model": "lastcitadel:block/inn/honey",
+        "y": 180
+      },
+      {
+        "model": "lastcitadel:block/inn/honey",
+        "y": 270
+      }
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 package dev.lastcitadel.core.instance;
 
+import dev.lastcitadel.TidewatchLobby;
 import dev.lastcitadel.api.Contract.NodeType;
 import dev.lastcitadel.api.WorldContentManifest;
 import dev.lastcitadel.core.Rules;
@@ -52,9 +53,12 @@ public final class Plans {
 
     public static void validate(RoomTemplate room) {
         Point s = room.size();
+        boolean tidewatch = TidewatchLobby.STRUCTURE.equals(room.structure());
+        if (tidewatch && (room.role() != Role.LOBBY || !TidewatchLobby.SIZE.equals(s) || !room.doors().isEmpty()))
+            bad(room, "B-R01 must be the complete standalone lobby");
         int max = room.role() == Role.LOBBY ? 128 : 64;
         if (room.role() == null || room.structure() == null || s.x() < 3 || s.y() < 3 || s.z() < 3
-                || s.x() > max || s.z() > max || s.y() > 48 || room.doors().size() > 12
+                || (!tidewatch && (s.x() > max || s.z() > max || s.y() > 48)) || room.doors().size() > 12
                 || room.markers().size() > 128 || room.tags().size() > 32) bad(room, "dimensions / limits");
         var markers = new HashSet<MarkerType>();
         for (var m : room.markers()) {
