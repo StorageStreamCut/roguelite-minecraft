@@ -40,7 +40,8 @@ def export_files():
     if git('status', '--porcelain', '--', *parts):
         raise ValueError('Commit the gallery and export before labelling the review ZIP')
     revision = git('rev-list', '-1', 'HEAD', '--', *parts).decode().strip()
-    blob = git('-c', 'core.autocrlf=false', 'archive', '--format=zip', revision, '--', *parts)
+    # On Windows, autocrlf=false alone still allows native CRLF in text=auto files.
+    blob = git('-c', 'core.autocrlf=input', 'archive', '--format=zip', revision, '--', *parts)
     with ZipFile(io.BytesIO(blob)) as archive:
         source = {p: archive.read(p) for p in archive.namelist() if not p.endswith('/')}
 
