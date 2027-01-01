@@ -22,13 +22,14 @@ public final class FloorPlan {
         STOVE(Zone.KITCHEN, -12.42, 31.52, 102),
         SERVE(Zone.KITCHEN, -12.48, 33.52, -84),
         BREAD(Zone.KITCHEN, -8.42, 34.58, 103),
-        TABLE(Zone.TABLES, 2.26, 32.48, -87),
+        TABLE(Zone.TABLES, 1.99, 32.37, -87),
         STOOL(Zone.BAR, -3.155, 81, 31.30, -120, true),
+        HIGH_SEAT(Zone.BAR, -3.12, 81, 27.63, -71, true),
         CUP(Zone.BAR, -2.92, 29.65, 90),
         FIRE(Zone.HEARTH, -1.26, 35.95, -18),
         BENCH(Zone.TABLES, 2.25, 30.58, 17),
         THREAD(Zone.TABLES, 4.5, 81, 23.10, 180, true),
-        CLOTH(Zone.BAR, -2.55, 27.44, 106),
+        CLOTH(Zone.BAR, -2.64, 25.91, 80),
         DRY(Zone.HEARTH, 1.64, 35.83, 33),
         ARCH(Zone.BRIDGE_DOOR, 1.82, 19.93, 162),
         DOOR(Zone.BRIDGE_DOOR, -2.18, 23.6, 32),
@@ -39,7 +40,7 @@ public final class FloorPlan {
         PERCH(Zone.GALLERY, 9.10, 87, 25.5, 90, true),
         LANTERN(Zone.TERRACE, 10.44, 87, 18.52, 125, false),
         LOOKOUT(Zone.TERRACE, 12.35, 87, 15.35, -101, false),
-        SONG(Zone.TERRACE, 10.04, 87, 14.56, -67, false);
+        SONG(Zone.TERRACE, 10.67, 87, 14.63, -67, false);
 
         public final Zone zone;
         public final Vec3 feet;
@@ -116,8 +117,10 @@ public final class FloorPlan {
         g.link(hatch, south, rug, center, north, floor(.46, 18.70), floor(.46, 16.28), Place.PORCH.feet);
         g.link(north, Place.ARCH.feet);
         g.link(north, Place.DOOR.feet, center, Place.CLOTH.feet);
-        g.link(Place.CLOTH.feet, Place.CUP.feet, rug, Place.STOOL.feet);
-        g.link(Place.CUP.feet, Place.STOOL.feet);
+        g.link(center, Place.HIGH_SEAT.feet);
+        g.link(Place.HIGH_SEAT.feet, floor(-2.28, 29.0), rug, Place.STOOL.feet);
+        g.link(Place.CLOTH.feet, floor(-2.28, 29.0), Place.CUP.feet, rug);
+        g.link(Place.CUP.feet, floor(-2.15, 30.75), Place.STOOL.feet);
         g.link(south, Place.FIRE.feet, floor(.55, 35.20), Place.DRY.feet);
         g.link(south, table, Place.TABLE.feet);
         g.link(table, Place.BENCH.feet, floor(2.16, 23.04), floor(3.47, 22.33), Place.THREAD.feet);
@@ -129,10 +132,10 @@ public final class FloorPlan {
         var landing = loft(7.54, 21.40);
         g.link(north, floor(7.40, 21.42), floor(9.49, 23.6), floor(9.49, 25.8),
                 new Vec3(9.49, 81.75, 26.5), new Vec3(9.49, 86.75, 31.5),
-                loft(9.49, 32.48), loft(6.43, 32.48), loft(6.43, 26.57),
+                loft(9.49, 31.96), loft(9.49, 32.48), loft(6.43, 32.48), loft(6.43, 26.57),
                 loft(7.54, 26.50), landing);
         g.link(landing, Place.RAIL.feet, Place.BALCONY.feet, loft(-6.54, 20.6), Place.OATHS.feet);
-        g.link(landing, loft(9.60, 20.6), loft(9.60, 15.48), Place.SONG.feet, Place.LOOKOUT.feet);
+        g.link(landing, loft(9.60, 20.6), loft(9.60, 15.48), loft(10.68, 15.48), Place.SONG.feet, Place.LOOKOUT.feet);
         g.link(loft(9.60, 20.6), Place.LANTERN.feet, loft(9.60, 15.48));
         g.link(loft(7.54, 26.50), Place.PERCH.feet);
         return g.paths();

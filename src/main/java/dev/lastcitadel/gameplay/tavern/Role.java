@@ -6,9 +6,9 @@ import static dev.lastcitadel.gameplay.tavern.FloorPlan.Place.*;
 
 /** Only F-R01. One stable identity per person, including Stefa who has no static marker. */
 public enum Role {
-    HOLT("innkeeper", 10.6305, 1, 21, COUNTER, TAPS, LEDGER, HATCH, COUNTER, TAPS, COUNTER, HATCH),
+    HOLT("innkeeper", 10.6305, 1, 29, COUNTER, TAPS, LEDGER, HATCH, COUNTER, TAPS, COUNTER, HATCH),
     YARA("cook", 12.35, .949, 10, STOVE, SERVE, APRON, BOARD, POT, STOVE, SERVE, BOARD),
-    FEB("guest", 12.35, .973, 7, TABLE, STOOL, CUP, TABLE, FIRE, STOOL),
+    FEB("guest", 12.35, .973, 19, TABLE, HIGH_SEAT, CUP, TABLE, FIRE, STOOL),
     DAL("minstrel", 12.35, .939, 16, BALCONY, RAIL, SONG, RAIL, PERCH, BALCONY, OATHS),
     ORIK("watchman", 11.975, 1, 5, ARCH, DRY, BREAD, LANTERN, LOOKOUT, LANTERN),
     STEFA("weaver", 11.3035, 1, 3, PORCH, DOOR, CLOTH, BENCH, THREAD, BENCH, CLOTH, DOOR);

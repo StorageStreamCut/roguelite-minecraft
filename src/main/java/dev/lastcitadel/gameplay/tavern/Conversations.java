@@ -37,7 +37,7 @@ final class Conversations {
     private String previous = "";
     private Entry exchange;
     private int turn;
-    private long nextLine, nextStory, nextVoice, chimeUntil;
+    private long nextLine, nextStory, nextVoice, chimeUntil, nextApproach;
     private long now;
 
     Conversations(EnumMap<Role, Routine> people, long seed) {
@@ -207,7 +207,7 @@ final class Conversations {
             if (!blocks) c.blockedSince = -1;
             boolean warn = blocks && !c.warned && now - c.blockedSince >= 80;
             if (warn) c.warned = true;
-            if ((!entered && !warn) || visit.quietUntil > now || now < nextVoice
+            if ((!entered && !warn) || visit.quietUntil > now || now < nextVoice || now < nextApproach
                     || distance > nearest || !roomFor(role)) continue;
             if (actor.inDialogue || actor.gesture.active(now)) continue;
 
@@ -219,6 +219,8 @@ final class Conversations {
             }
         }
         if (best == null) return;
+        // Four people entering together get one roll, including when the result is silence.
+        nextApproach = now + 20L * BOOK.rules.npcGlobalCooldownSec();
         double ignore = exchange != null ? BOOK.rules.noReactionDuringDialogueChance()
                 : Math.max(BOOK.rules.defaultNoReactionChance(),
                         response.noReactionChance() == null ? 0 : response.noReactionChance());

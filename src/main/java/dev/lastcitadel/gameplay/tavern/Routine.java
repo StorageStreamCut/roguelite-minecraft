@@ -102,7 +102,7 @@ final class Routine {
             int seconds = switch (place()) {
                 case PORCH -> 10;
                 case BREAD, HATCH, SERVE, BENCH, RAIL, LANTERN -> 23;
-                case COUNTER, STOOL, THREAD, OATHS, STOVE -> 30;
+                case COUNTER, STOOL, HIGH_SEAT, THREAD, OATHS, STOVE -> 30;
                 default -> 18;
             };
             leave = now + Math.max(100, 20 * seconds + random.nextInt(-160, 181));
