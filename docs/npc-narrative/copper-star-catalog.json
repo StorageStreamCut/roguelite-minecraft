@@ -15,8 +15,11 @@
     "bubbleCapRadiusBlocks": 10,
     "npcGlobalCooldownSec": 8,
     "noImmediateRepeatVariant": true,
+    "defaultNoReactionChance": 0.35,
+    "noReactionDuringDialogueChance": 0.85,
+    "grumpySituationOnly": true,
     "hostileInSafeLobby": false,
-    "interruptPolicy": "yield_briefly_then_resume_routine"
+    "interruptPolicy": "may_ignore_or_yield_briefly_then_resume"
   },
   "zones": [
     { "id": "bridge_door", "label": "Мост и входная арка", "markerRef": "door:hall", "localApprox": [23, 5, 2] },
@@ -38,7 +41,7 @@
       "homeZone": "bar",
       "routine": ["bar", "kitchen", "bar", "hearth", "bar"],
       "personality": "Сухо-добродушный скряга, ворчит про сквозняк и долги, заботится о своих.",
-      "alignmentNote": "В старом Residents.java у B было «Яра · хозяйка таверны»; под мужской образ D-R01 предлагается имя Хольт, а Яра переносится на кухарку."
+      "alignmentNote": "Закреплено владельцем за NPC/innkeeper (D-R01 мужской образ). В B-R03 заменить старую подпись Residents.java («Яра · хозяйка таверны») на Хольт."
     },
     {
       "id": "lastcitadel:npc/copper_star/cook",
@@ -50,7 +53,7 @@
       "homeZone": "kitchen",
       "routine": ["kitchen", "bar", "kitchen"],
       "personality": "Прямая, острая на язык, гордится кухней, не любит зевак за спиной.",
-      "alignmentNote": "Сохраняет существующее имя Яра из Residents.java."
+      "alignmentNote": "Закреплено владельцем за NPC/cook; существующее имя Яра из Residents.java сохранено."
     },
     {
       "id": "lastcitadel:npc/copper_star/guest",
@@ -359,6 +362,8 @@
       "trigger": "player_approach:innkeeper (visitCount < 3)",
       "zone": "bar",
       "priority": 2,
+      "weight": 0.6,
+      "noReactionChance": 0.3,
       "cooldownSec": 45,
       "repeatLimit": "no_consecutive_same_variant",
       "turns": [
@@ -366,9 +371,31 @@
           "speaker": "lastcitadel:npc/copper_star/innkeeper",
           "addressee": "player",
           "variants": [
-            "С моста тянет сыростью. Греться — к очагу.",
-            "Свободный стул у окна. Грязь оставь на коврике.",
-            "Заходи. Налей бы что — да кружки не домыты."
+            "Заходи, погрейся у очага.",
+            "Вечер добрый. Стул у окна свободен.",
+            "С моста тянет сыростью. Ближе к огню садись."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_innkeeper_neutral",
+      "category": "player_neutral",
+      "trigger": "player_approach:innkeeper (visitCount < 3)",
+      "zone": "bar",
+      "priority": 1,
+      "weight": 0.4,
+      "noReactionChance": 0.4,
+      "cooldownSec": 45,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/innkeeper",
+          "addressee": "player",
+          "variants": [
+            "Доброго.",
+            "Что-нибудь нужно? Нет — отдыхай.",
+            "Грязь только на коврике оставь."
           ]
         }
       ]
@@ -378,8 +405,10 @@
       "category": "player_unfriendly",
       "trigger": "player_approach:innkeeper (visitCount >= 3 in 60s)",
       "zone": "bar",
-      "priority": 3,
-      "cooldownSec": 60,
+      "priority": 2,
+      "weight": 0.25,
+      "noReactionChance": 0.35,
+      "cooldownSec": 120,
       "repeatLimit": "no_consecutive_same_variant",
       "turns": [
         {
@@ -387,7 +416,49 @@
           "addressee": "player",
           "variants": [
             "Я тебе всё сказал. Не задерживай стойку.",
-            "Если не пьёшь и не платишь — дай другим пройти."
+            "Не мешай, дай другим пройти."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_cook_friendly",
+      "category": "player_greeting",
+      "trigger": "player_approach:cook (front_side)",
+      "zone": "kitchen",
+      "priority": 2,
+      "weight": 0.55,
+      "noReactionChance": 0.35,
+      "cooldownSec": 45,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/cook",
+          "addressee": "player",
+          "variants": [
+            "Садись, скоро похлёбку разливать буду.",
+            "Пахнет вкусно, правда? Сегодня с тимьяном."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_cook_neutral",
+      "category": "player_neutral",
+      "trigger": "player_approach:cook (during_chore)",
+      "zone": "kitchen",
+      "priority": 1,
+      "weight": 0.45,
+      "noReactionChance": 0.5,
+      "cooldownSec": 50,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/cook",
+          "addressee": "player",
+          "variants": [
+            "Угу. Сейчас помешаю — и гляну.",
+            "Котёл кипит, не отвлекаюсь."
           ]
         }
       ]
@@ -395,10 +466,12 @@
     {
       "id": "greet_cook_busy",
       "category": "player_unfriendly",
-      "trigger": "player_approach:cook (during_chore)",
+      "trigger": "player_behind:cook@hearth (distance < 2.0 && during_chore)",
       "zone": "kitchen",
       "priority": 2,
-      "cooldownSec": 40,
+      "weight": 0.25,
+      "noReactionChance": 0.2,
+      "cooldownSec": 120,
       "repeatLimit": "no_consecutive_same_variant",
       "turns": [
         {
@@ -406,7 +479,6 @@
           "addressee": "player",
           "variants": [
             "Не стой за спиной! Щас горячим окачу.",
-            "Садись, пока горячее. Ложку у котла не хватай.",
             "Проход к раздаче не загораживай."
           ]
         }
@@ -417,7 +489,9 @@
       "category": "player_greeting",
       "trigger": "player_approach:guest",
       "zone": "tables",
-      "priority": 1,
+      "priority": 2,
+      "weight": 0.6,
+      "noReactionChance": 0.3,
       "cooldownSec": 50,
       "repeatLimit": "no_consecutive_same_variant",
       "turns": [
@@ -425,9 +499,30 @@
           "speaker": "lastcitadel:npc/copper_star/guest",
           "addressee": "player",
           "variants": [
-            "Осторожней с крайним стулом. Ещё не доклепал.",
+            "Присядь, коли ноги гудят.",
+            "Вечер тихий. Редкость для причала.",
+            "Осторожней с крайним стулом. Ещё чиню."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_guest_neutral",
+      "category": "player_neutral",
+      "trigger": "player_approach:guest (during_chore)",
+      "zone": "tables",
+      "priority": 1,
+      "weight": 0.4,
+      "noReactionChance": 0.45,
+      "cooldownSec": 55,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/guest",
+          "addressee": "player",
+          "variants": [
             "Дерево нынче сырое, сам посмотри.",
-            "Присядь, коли ноги гудят."
+            "Хм? А, добрый вечер."
           ]
         }
       ]
@@ -437,7 +532,9 @@
       "category": "player_greeting",
       "trigger": "player_approach:minstrel",
       "zone": "gallery",
-      "priority": 1,
+      "priority": 2,
+      "weight": 0.55,
+      "noReactionChance": 0.35,
       "cooldownSec": 55,
       "repeatLimit": "no_consecutive_same_variant",
       "turns": [
@@ -445,9 +542,72 @@
           "speaker": "lastcitadel:npc/copper_star/minstrel",
           "addressee": "player",
           "variants": [
-            "Новое лицо. Только не проси песню про королей.",
-            "Если есть запасная струна — выслушаю жалобы.",
-            "Тихо у нас сегодня. Аж скучно."
+            "Хорошего вечера. Наверху не так шумно.",
+            "Проходи к витражу, там вид хороший.",
+            "Новое лицо. Только не проси песню про королей."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_minstrel_neutral",
+      "category": "player_neutral",
+      "trigger": "player_approach:minstrel (during_chore)",
+      "zone": "gallery",
+      "priority": 1,
+      "weight": 0.45,
+      "noReactionChance": 0.5,
+      "cooldownSec": 60,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/minstrel",
+          "addressee": "player",
+          "variants": [
+            "Осторожнее, ступенька у перил поскрипывает.",
+            "Настройку почти закончил."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_watchman_friendly",
+      "category": "player_greeting",
+      "trigger": "player_approach:watchman (not_blocking_path)",
+      "zone": "terrace",
+      "priority": 2,
+      "weight": 0.45,
+      "noReactionChance": 0.45,
+      "cooldownSec": 60,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/watchman",
+          "addressee": "player",
+          "variants": [
+            "Спокойного вечера.",
+            "В зале сегодня тихо. Проходи."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_watchman_neutral",
+      "category": "player_neutral",
+      "trigger": "player_approach:watchman",
+      "zone": "terrace",
+      "priority": 1,
+      "weight": 0.55,
+      "noReactionChance": 0.5,
+      "cooldownSec": 60,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/watchman",
+          "addressee": "player",
+          "variants": [
+            "Всё спокойно.",
+            "Причал тих."
           ]
         }
       ]
@@ -455,10 +615,12 @@
     {
       "id": "greet_watchman_cold",
       "category": "player_unfriendly",
-      "trigger": "player_approach:watchman",
+      "trigger": "player_blocking:watchman@(bridge_door|terrace) (duration >= 4s)",
       "zone": "terrace",
-      "priority": 3,
-      "cooldownSec": 50,
+      "priority": 2,
+      "weight": 0.25,
+      "noReactionChance": 0.2,
+      "cooldownSec": 120,
       "repeatLimit": "no_consecutive_same_variant",
       "turns": [
         {
@@ -466,8 +628,49 @@
           "addressee": "player",
           "variants": [
             "Отойди от прохода. Мешаешь смотреть на дверь.",
-            "Разговаривать не настроен. Иди своим путём.",
-            "Не шарься по углам. У нас и без тебя хлопот."
+            "Не загораживай выход, пожалуйста."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_weaver_friendly",
+      "category": "player_greeting",
+      "trigger": "player_approach:weaver (distance >= 2.0)",
+      "zone": "tables",
+      "priority": 2,
+      "weight": 0.5,
+      "noReactionChance": 0.4,
+      "cooldownSec": 60,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/weaver",
+          "addressee": "player",
+          "variants": [
+            "Доброго вечера. На улице зябко?",
+            "Если ищешь тепло — лучше ближе к камину."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_weaver_neutral",
+      "category": "player_neutral",
+      "trigger": "player_approach:weaver",
+      "zone": "tables",
+      "priority": 1,
+      "weight": 0.5,
+      "noReactionChance": 0.5,
+      "cooldownSec": 60,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/weaver",
+          "addressee": "player",
+          "variants": [
+            "Здравствуй.",
+            "Надо успеть обсохнуть до темна."
           ]
         }
       ]
@@ -475,10 +678,12 @@
     {
       "id": "greet_weaver_prickly",
       "category": "player_unfriendly",
-      "trigger": "player_approach:weaver",
+      "trigger": "player_touching:weaver_cloth_bolt (distance < 1.5)",
       "zone": "tables",
       "priority": 2,
-      "cooldownSec": 55,
+      "weight": 0.25,
+      "noReactionChance": 0.2,
+      "cooldownSec": 120,
       "repeatLimit": "no_consecutive_same_variant",
       "turns": [
         {
@@ -486,11 +691,21 @@
           "addressee": "player",
           "variants": [
             "Ближе с мокрым плащом не подходи. Тюк намокнет.",
-            "Я не торгую. Мне бы просто обсохнуть.",
             "Руки вытри, прежде чем край сукна щупать."
           ]
         }
       ]
+    },
+    {
+      "id": "player_no_reaction",
+      "category": "player_ignore",
+      "trigger": "player_approach:any (roll < noReactionChance || active_npc_dialogue)",
+      "zone": "tables",
+      "priority": 0,
+      "weight": 1.0,
+      "cooldownSec": 15,
+      "repeatLimit": "unlimited",
+      "turns": []
     },
     {
       "id": "chore_innkeeper_idle",
