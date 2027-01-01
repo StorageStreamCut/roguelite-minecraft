@@ -76,6 +76,9 @@ def main():
                     "Unexpected dialogue")
         if path in SHARED:
             common, change = out / ".base.java", out / ".change.java"
+            # git archive honors '* text=auto' with native CRLF on Windows.
+            # Use canonical blobs on both sides of the three-way merge.
+            dst.write_bytes(git("show", CORE + ":" + path))
             common.write_bytes(git("show", BASE + ":" + path))
             change.write_bytes(data)
             data = git("merge-file", "-p", str(dst), str(common), str(change))
