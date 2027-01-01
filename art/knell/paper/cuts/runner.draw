@@ -1,0 +1,10 @@
+# A long rip in the cloth below the third white lozenge.
+k:madder -2..2 -8..0 0
+k:damask -2 -7..0 0;2 -8..0 0;-1..1 -7 0
+k:canvas 0 -2 0;-1 -3 0;1 -3 0;0 -4 0
+k:vermilion 0 -3 0;-1..0 -5 0
+k:madder -2..-1 -9 0;-2 -10..-9 0;1 -9..-8 0
+air -1 -8 0;0 -7 0
+k:damask -1 -7 0
+k:canvas -1 -6 0;1 -6 0
+red_carpet -2..2 1 0

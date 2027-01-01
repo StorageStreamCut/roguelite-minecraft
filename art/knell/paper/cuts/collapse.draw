@@ -1,0 +1,12 @@
+# Spill from a barrel of ground blue pigment. Brass grate with two stained wheel tracks beyond it.
+k:soot -1..0 -1 0..1;1 -1 0
+k:mud 0..3 -1 -2;1..2 -1 -1;-1 -1 -1;1..4 -1 1;2 -1 2
+blue_terracotta 1..2 -1 0;0 -1 -1;2 -1 1;3 -1 2
+cyan_terracotta 3 -1 0;3..4 -1 1;1 -1 -1;0 -1 -2
+k:indigo 1 -1 0;2 -1 -1
+k:drain 4 -1 1;5 -1 1
+k:brocade -1 0 1;-1 1 1
+i:cask -1 0 0;0 0 1
+t:sea_rope -1 1 0
+spruce_trapdoor[half=bottom] 0 0 0
+!chips 1 0 1

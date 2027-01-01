@@ -1,0 +1,25 @@
+# Shuttered townhouse. A sloping tear through the roof leaves only a single timber A-frame.
+@croft 0 0 0
+@jetty 0 0 0
+@ridge 0 0 0
+@ledge 0 0 0
+air -5..5 10..19 -3..3;-5..4 10..18 4..6;-4..-1 7..11 -2..2
+air -5..-1 9 -3..4;0..3 9 -2..0;-4..-2 5..6 -2..0;0..1 6..8 -2..0
+air -4..-2 2..4 0..1;-4 0..2 0
+k:oak -4 0..2 0;-4 4..7 3;1 5..8 1;4 9..11 2;-1 5..8 2
+dark_oak_log[axis=x] -4..4 8 3;-4..4 4 0;-2..4 8 1
+dark_oak_log[axis=z] 1 8 -1..6;-3 8 3..7;4 10 -1..6
+k:plaster 4 9 2..4
+k:shutter 3 6..7 -1
+k:shingles 4 10 5;-4 9 5
+k:vermilion -3 5 1;2..3 8 -1
+k:crack -4 3 1;-4 3 2;-4 2 2;-4 2 3
+k:rift -4 4 1
+k:brocade -3..-2 4 -4;-2 3 -4
+@ivy -4 7 3
+!chips -3 0 -2
+!cage -2 5 3
+k:oak -2 5..6 4
+k:stud -1 5 4
+spruce_slab 0 5 4
+t:sea_rope -2 5 5

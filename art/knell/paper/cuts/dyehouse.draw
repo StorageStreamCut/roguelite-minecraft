@@ -1,0 +1,120 @@
+# The long house, open at both ends. Two raised walkways overlook a yard of bare, stained stone.
+# Beams are five paces apart. The reed from the eastern bay fell across the gallery.
+k:stone -15..15 0 0..10
+k:coping -15..15 0 0
+spruce_planks -14..14 0 1..9
+k:soot -15..15 0 4;-15..15 0 9
+k:stone -15..15 1..5 10;-15 1..5 0..9;15 1..5 0..9
+k:kiln -15..15 2..4 10;-15 2..4 1..9;15 2..4 1..9
+k:moss -15..15 1 10
+k:oak -15 1..11 0;-10 1..11 0;-5 1..11 0;0 1..11 0;5 1..11 0;10 1..11 0;15 1..11 0
+k:oak -15 1..11 10;-10 1..11 10;-5 1..11 10;0 1..11 10;5 1..11 10;10 1..11 10;15 1..11 10
+k:oak -15 1..11 5;-5 1..11 5;5 1..11 5;15 1..11 5
+air -15 1..3 2..4;15 1..3 2..4;-15 4 3;15 4 3
+k:blind -13..-12 2..3 10;-8..-7 2..3 10;-3..-2 2..3 10;2..3 2..3 10;7..8 2..3 10;12..13 2..3 10
+k:hearth -8 2..3 10;2 2..3 10
+dark_oak_log[axis=x] -15..15 5 0;-15..15 5 5;-15..15 5 10
+dark_oak_log[axis=z] -15 5 -1..10;-10 5 -1..10;-5 5 -1..10;0 5 -1..10;5 5 -1..10;10 5 -1..10;15 5 -1..10
+spruce_planks -14..14 6 0..9
+k:oak -15 6 0;15 6 0
+# Two stair runs. The west stair continues to an outside gallery, the east one ends at the rift.
+air -14..-13 6 1..7;12..13 6 1..7
+spruce_stairs[s] -14..-13 1 2;-14..-13 2 3;-14..-13 3 4;-14..-13 4 5;-14..-13 5 6;-14..-13 6 7
+spruce_stairs[s] 12..13 1 2;12..13 2 3;12..13 3 4;12..13 4 5;12..13 5 6;12..13 6 7
+air -14..-13 5 5;12..13 5 5
+spruce_planks -14..-13 1 3..7;-14..-13 2 4..7;-14..-13 3 5..7;-14..-13 4 6..7;-14..-13 5 7
+spruce_planks 12..13 1 3..7;12..13 2 4..7;12..13 3 5..7;12..13 4 6..7;12..13 5 7
+dark_oak_fence -12 7 1..6;11 7 1..6
+@loom -9 1 6;0 1 6;8 1 6
+@bench -7 1 2
+%trestle_table 3 1 2;4 1 2
+%on_table/candle_dish 4 2 2
+%bar_stool 3 1 3
+i:cupboard -4..-2 1 9
+t:drawers -4 2 9
+i:oaths -3..-2 2..3 10
+i:cask 7 1 2;8 1 2;7 2 2
+t:sea_rope 8 2 2
+k:brocade -10 1 3;-10 2 3;-9 1 3
+k:canvas -10 3 3
+chain -8 4 0;2 4 0;12 4 0;-3 4 5;7 4 5
+soul_lantern[hanging=true] -8 3 0;2 3 0;12 3 0
+lantern[hanging=true] -3 3 5;7 3 5
+# Outside steps pick up all four workshop aisles.
+tuff_brick_stairs[s] -14..-11 0 -1;-9..-6 0 -1;-4..-1 0 -1;1..4 0 -1;6..9 0 -1;11..14 0 -1
+k:soot -15 0..1 -1;-10 0..1 -1;-5 0..1 -1;0 0..1 -1;5 0..1 -1;10 0..1 -1;15 0..1 -1
+k:coping -15 2 -1;-10 2 -1;-5 2 -1;0 2 -1;5 2 -1;10 2 -1;15 2 -1
+k:waylight -10 1 -1;10 1 -1;0 1 -1
+dark_oak_stairs[w,half=top] -14 4 0;-9 4 0;-4 4 0;1 4 0;6 4 0;11 4 0
+dark_oak_stairs[e,half=top] -11 4 0;-6 4 0;-1 4 0;4 4 0;9 4 0;14 4 0
+dark_oak_log[axis=x] -15..15 6 -1;-15..15 6 10
+# Long rear wall in three shades of faded plaster. A side rampart visible between the beams.
+k:plaster -14..14 7..10 10;-15 7..10 1..9;15 7..10 1..9
+k:oak -10 7..10 10;-5 7..10 10;0 7..10 10;5 7..10 10;10 7..10 10
+k:stud -15..15 7 10
+k:shutter -14..-13 8..9 10;-7..-6 8..9 10;7..8 8..9 10
+air -12..-11 8..9 10;-3..-2 8..9 10;2..3 8..9 10;11..13 8..9 10
+k:blind -15 8..9 6..7;15 8..9 2..3
+air -15 7..9 2..3;15 8..9 7..8
+dark_oak_log[axis=x] -15..15 11 0;-15..15 11 5;-15..15 11 10
+dark_oak_log[axis=z] -15 11 -1..10;-10 11 -1..10;-5 11 -1..10;0 11 -1..10;5 11 -1..10;10 11 -1..10;15 11 -1..10
+spruce_planks -15..15 12 0..10
+dark_oak_fence -14..-11 7 -1;-9..-6 7 -1;-4..-1 7 -1;1..4 7 -1;6..9 7 -1;11..14 7 -1
+dark_oak_log[axis=z] -15 7 -1..0;-10 7 -1..0;-5 7 -1..0;0 7 -1..0;5 7 -1..0;10 7 -1..0;15 7 -1..0
+k:canvas -8..-7 6 -2;-8 5 -2;6..7 6 -2;6 5 -2
+k:madder -6 6 -2;7 5 -2
+k:damask -4..-3 6 -2;-4 5 -2
+@bench -8 7 6
+k:indigo -2..2 7 8;-2 8 8
+k:canvas -1..1 8 8
+k:brocade 4 7 3;3 7 3;3 8 3
+!cage -2 7 2
+!votive 5 7 6
+dark_oak_fence 0 7..9 2
+chain -6 9..10 5;6 9..10 5
+soul_lantern[hanging=true] -6 8 5;6 8 5
+# Two inhabited gables and the shell of a third one. A rooftop drying loft under a patched cap.
+@split 0 13 1
+@split -10 13 1
+@ridge -10 8 1
+@jetty 0 13 1
+@ridge 0 13 1
+@dormer 3 24 2 E
+k:indigo -3..-2 13 0;0..1 13 0;3 13 0
+k:vermilion -3..-2 18 0;2..3 18 0
+k:window -2 20 0;0 19 0
+dark_oak_log[axis=x] -15..15 12 -1
+k:oak 5 12..16 0;5 12..15 8;9 12..19 8;14 12..16 8;14 12..14 0
+k:plaster 6..13 13..15 8
+k:stud 8..9 13..15 8;12 13..15 8
+k:shutter 10..11 14..15 8
+dark_oak_log[axis=x] 4..14 16 8;5..12 14 0;3..9 17 7
+dark_oak_log[axis=z] 5 16 0..8;9 14 0..8;14 14 0..8
+k:oak 9 15..18 5;11 13..14 1
+k:shingles 8..9 18 6..8;10 17 5..8;11 16 6..7
+deepslate_tile_stairs[e] 7 18 6..8;8 19 7..8
+deepslate_tile_stairs[w] 10 18 5..8;11 17 6..7
+k:crack 10 12..13 0;10 11 -1;10 10 -1;10 9 -1;10 9 0;11 9 0;11 8 0
+k:rift 10 10 -1;11 9 0
+air 12..15 11..15 0..4;10..14 12 2..4;10..13 9..11 2..3
+dark_oak_log[axis=x] 8..13 10 0
+dark_oak_log[axis=z] 12 10 -1..5
+k:oak 13 7..10 4
+k:verdigris 12 11 4
+@ivy 5 13 0
+# Three great lengths of cloth bracket the central drying gallery.
+dark_oak_log[axis=z] -12 18 -4..0;-8 18 -4..0;-3 20 -4..0;3 20 -4..0;8 14 -4..0;11 14 -4..0
+dark_oak_log[axis=x] -12..-8 18 -4;-3..3 20 -4;8..11 14 -4
+@blue -10 17 -4
+@runner 0 19 -4
+k:canvas 9..10 8..13 -4;9 6..7 -4
+k:damask 8 10..13 -4;9..10 9 -4
+k:madder 10 8 -4
+chain -3 15..19 -4;3 15..19 -4
+soul_lantern[hanging=true] -3 14 -4;3 14 -4
+k:oak 0 12..21 -1
+dark_oak_log[axis=z] 0 21 -4..0
+!arms_crown 0 19 -5
+k:rosette 0 20 -5
+!arms_stag -10 18 -5
+k:waylight -10 7 -1;10 7 -1

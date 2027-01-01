@@ -1,0 +1,17 @@
+# Madder vat. The stain is caught in glass and glazed brick, with no loose fluid at a joint.
+k:soot -2..2 -1 -3..3;-3 -1 -2..2;3 -1 -2..2
+k:kiln -2..2 0 -3;-2..2 0 3;-3 0 -2..2;3 0 -2..2
+k:soot -2 0 -2;-2 0 2;2 0 -2;2 0 2
+k:damask -1..1 -1 -2..2;-2 -1 -1..1;2 -1 -1..1
+k:ruby 0 -1 -1;-1 -1 1;2 -1 0
+red_stained_glass -1..1 0 -2..2;-2 0 -1..1;2 0 -1..1
+waxed_exposed_cut_copper_slab -2..-1 1 -3;1..2 1 -3;-2..2 1 3;-3 1 -2..2;3 1 -2..2
+k:drain 0 0 -3
+k:oak -3 0..4 0;3 0..4 0
+dark_oak_log[axis=x] -3..3 4 0
+t:sea_rope -3 4 -1
+chain 0 3 0
+k:madder -1..1 2 0;0..1 1 0
+k:damask -1 1 0
+iron_bars -1..1 3 0
+k:mud 0 -1 -4;1 -1 -4;0 -1 -5;-1 -1 -4
