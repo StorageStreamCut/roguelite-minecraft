@@ -1,0 +1,24 @@
+# The long copper sight. Four short chains on each of the antique circles.
+t:seam -2..2 0 -6;-2..2 0 6;-6 0 -2..2;6 0 -2..2
+i:patina -3 0 -5;-4 0 -4;-5 0 -3;3 0 -5;4 0 -4;5 0 -3;-3 0 5;-4 0 4;-5 0 3;3 0 5;4 0 4;5 0 3
+i:star 0 0 -6;0 0 6;-6 0 0;6 0 0
+lightning_rod[facing=down] 0 -1 -6;0 -1 6;-6 -1 0;6 -1 0
+t:lamp -4 0 -4;4 0 -4;-4 0 4;4 0 4
+chain -4 -2..-1 -4;4 -2..-1 -4;-4 -2..-1 4;4 -2..-1 4
+%cross_chandelier -4 -3 -4;4 -3 -4;-4 -3 4;4 -3 4
+chain -4 1..5 -4;4 1..5 -4;-4 1..5 4;4 1..5 4
+t:lamp -4 6 -4;4 6 -4;-4 6 4;4 6 4
+i:patina -4 7 -4;4 7 -4;-4 7 4;4 7 4
+i:patina -5 7 -5;5 7 -5;-5 7 5;5 7 5
+i:patina -6 6 -6;6 6 -6;-6 6 6;6 6 6
+i:star -6 7 -6;6 7 -6;-6 7 6;6 7 6
+# Vertical armillary and blue pole star, centre carried to the crown of the lantern.
+chain 0 8..17 0
+i:star 0 7 0
+waxed_cut_copper -1 7 0;1 7 0;-2 6 0;2 6 0;-3 4..5 0;3 4..5 0;-2 3 0;2 3 0;-1..1 2 0
+i:star 0 2 0
+i:patina 0 6 -1;0 6 1;0 4..5 -2;0 4..5 2;0 3 -1;0 3 1
+t:lamp 0 4..5 0
+chain 0 -1..1 0
+i:star 0 -2 0
+%crown_chandelier 0 -4 0

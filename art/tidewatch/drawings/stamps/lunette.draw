@@ -1,0 +1,25 @@
+# North face of the octagonal archive (origin at the centre, floor one below).
+t:salt -5..5 0..15 -11
+t:walk -4..4 0..6 -11
+t:arc -5..5 1 -11
+t:guilloche -5..5 7 -11;-5..5 14 -11
+i:kiln -4..4 8..13 -11
+i:leaded -3..3 9..12 -11
+i:lens -2 9..12 -11;2 9..12 -11
+&sunrose -1 9 -11
+&vesper_arcade -4 8 -12
+i:ashlar_stairs[s,half=top] -5..5 7 -12
+t:seam -5..5 8 -12
+t:arc -5..5 14 -12
+i:patina_stairs[s,half=top] -5..5 14 -13
+t:guilloche -5..5 15 -13
+i:patina -5..5 15 -12
+t:lamp -4 14 -13;0 14 -13;4 14 -13
+i:ashlar_stairs[n,half=top] -4..4 6 -10
+t:guilloche -4..4 7 -10
+i:patina_slab -4..4 8 -10
+&arms_dusk 0 7 -9 S
+i:star -3 13 -11;3 13 -11
+i:ashlar -4..4 15 -10
+t:guilloche -4..4 14 -10
+&sun_cresset -3 14 -9 S;3 14 -9 S

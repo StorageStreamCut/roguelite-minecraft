@@ -1,0 +1,17 @@
+# Inner octagon. Four lanterns, each standing on a bound column.
+t:salt 0 0..1 0
+t:guilloche 0 1 0
+&pier 0 2 0
+t:seam 0 7 0
+&pier 0 8 0
+t:lamp 0 13 0
+i:patina 0 14 0
+t:guilloche 0 15 0
+i:patina_stairs[s,half=top] 0 6 -1;0 14 -1
+i:patina_stairs[n,half=top] 0 6 1;0 14 1
+i:patina_stairs[w,half=top] 1 6 0;1 14 0
+i:patina_stairs[e,half=top] -1 6 0;-1 14 0
+i:star 0 7 -1;0 7 1;1 7 0;-1 7 0
+lantern[hanging=true] 0 5 -1;0 5 1;1 5 0;-1 5 0
+t:salt -1..1 15 -1..1
+i:kiln 0 15 0

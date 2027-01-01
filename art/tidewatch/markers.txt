@@ -12,3 +12,5 @@ BARRACKS barracks -41 87 -79
 CHALLENGES challenges 22 83 -28
 TAILOR tailor 41 83 -45
 NPC tailor 43 83 -45
+RELICS relics 42 87 -87
+NPC keeper 42 87 -90

@@ -1,0 +1,18 @@
+# Paired archivolts with a short, luminous stair beneath.
+air -2..2 0..4 -11;-1..1 5 -11
+t:arc -3 0..5 -11;3 0..5 -11
+i:ashlar_stairs[w,half=top] -2 4 -11;-1 5 -11
+i:ashlar_stairs[e,half=top] 2 4 -11;1 5 -11
+i:star 0 6 -11
+t:guilloche -3 5 -12;3 5 -12
+&pier -3 0 -12;3 0 -12
+&pier -3 0 -10 S;3 0 -10 S
+i:kiln -2 5 -12;2 5 -12;-1..1 6 -12
+t:lamp 0 6 -12
+i:patina_stairs[e] -2 6 -12
+i:patina_stairs[w] 2 6 -12
+&sun_cresset -3 5 -13;3 5 -13
+&arms_dusk -4 3 -12;4 3 -12
+t:seam -2..2 -1 -12;-2..2 -1 -10
+i:star 0 -1 -11
+t:lamp -2 -1 -11;2 -1 -11

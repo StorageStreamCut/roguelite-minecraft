@@ -1,0 +1,49 @@
+# The moon terrace, 4 risers above the market and 1 step below the north gallery.
+tuff_bricks 28..53 83..85 -96..-70;54..56 83..85 -87..-74
+tuff_bricks 29..48 83..85 -99..-97;25..27 83..85 -94..-89
+t:walk 28..53 86 -96..-70;54..56 86 -87..-74;29..48 86 -99..-97;25..27 86 -94..-89
+i:ashlar 28..53 83..85 -70;28 83..85 -96..-70
+t:guilloche 28..53 85 -70;28 85 -96..-70
+t:arc 28..53 84 -70
+t:salt 30 83..85 -69;35 83..85 -69;49 83..85 -69;53 83..85 -69
+i:ashlar_stairs[s,half=top] 31..34 85 -69;50..52 85 -69
+t:seam 28..36 86 -69;48..53 86 -69
+@reflect 32 83 -68;52 83 -68
+&moon_cresset 30 84 -68 S;35 84 -68 S;49 84 -68 S;53 84 -68 S
+@lamp_post 29 87 -71 S;52 87 -71 S
+i:ashlar_slab 29..35 87 -69;49..53 87 -69
+# The market stair, flanked by four bronze navigators.
+tuff_bricks 37..47 83 -69..-67;37..47 84 -69..-68;37..47 85 -69
+i:ashlar_stairs[n] 37..47 83 -66;37..47 84 -67;37..47 85 -68;37..47 86 -69
+i:patina_stairs[n] 38 83 -66;38 84 -67;38 85 -68;38 86 -69;46 83 -66;46 84 -67;46 85 -68;46 86 -69
+@spindle 36 83 -66;48 83 -66
+@spindle 36 87 -70;48 87 -70
+t:road 37..47 86 -73..-70;38..46 82 -65..-62
+i:flagstone 39..45 86 -73..-70
+i:star 42 86 -70
+t:lamp 38 86 -70;46 86 -70;38 82 -64;46 82 -64
+@fern 39 83 -65;45 83 -65
+# West entrance across the bridge, with a second stair down to the lane.
+tuff_bricks 24..27 83..85 -94..-90
+i:ashlar_stairs[w] 26 87 -94..-90
+t:road 24..25 87 -94..-90
+t:seam 27 86 -95..-89
+@stake 27 87 -94;27 87 -90
+tuff_bricks 26..27 83 -86..-80;27 84 -86..-80
+i:ashlar_stairs[e] 25 83 -86..-80;26 84 -86..-80;27 85 -86..-80;28 86 -86..-80
+t:road 29..31 86 -86..-81
+t:seam 29 86 -85..-82
+t:lamp 29 86 -85;29 86 -82
+i:star 30 86 -84
+&moon_cresset 27 84 -72 W;27 84 -76 W
+# Low parapets and lamps along the seaward walk.
+i:ashlar_slab 49..53 87 -96;29..48 87 -99;53 87 -95..-88;56 87 -87..-74
+@spindle 30 87 -98;47 87 -98;55 87 -87;55 87 -75
+t:seam 29..48 86 -98;55 86 -86..-76
+i:ashlar 54..55 85..86 -94..-88;54..55 85..86 -73..-72
+tuff_bricks 54..55 74..84 -93..-88;54..55 74..84 -73..-72
+t:road 54..55 86 -93..-88;54..55 86 -73..-72
+tuff 28 74..82 -96..-95
+tuff 54..55 74..84 -94
+# Anchor the bracket at the east face against the diagonal turn of the path.
+i:ashlar 54..55 84 -73..-72

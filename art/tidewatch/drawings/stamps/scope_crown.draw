@@ -1,0 +1,25 @@
+# Open viewing lantern and spar at the crown of the observatory.
+i:patina -3..3 0 -4..4;-4..4 0 -3..3
+t:seam -3..3 1 -4..4;-4..4 1 -3..3
+t:lamp -2..2 0..1 -2..2
+tinted_glass -1..1 0..1 -1..1
+i:kiln -2..2 2 -2..2
+i:lens -1..1 2 -1..1
+&vesper_arch -2 2 -3;2 2 3 S;3 2 -2 E;-3 2 2 W
+&spire -3 2 -3;3 2 -3;-3 2 3;3 2 3
+i:star -3 6 -3;3 6 -3;-3 6 3;3 6 3
+t:lamp -3 7 -3;3 7 -3;-3 7 3;3 7 3
+i:patina -3..3 8 -3..3;-2..2 8 -4..4;-4..4 8 -2..2
+i:patina_stairs[s] -2..2 9 -4
+i:patina_stairs[n] -2..2 9 4
+i:patina_stairs[e] -4 9 -2..2
+i:patina_stairs[w] 4 9 -2..2
+i:slate -2..2 9 -3..3;-3..3 9 -2..2;-2..2 10 -2..2
+i:patina -1..1 11 -2..2;-2..2 11 -1..1;-1..1 12 -1..1
+i:star 0 12 0
+lightning_rod 0 13..15 0
+# Octagonal pendulum suspended in the open lantern.
+chain 0 7 0
+t:lamp 0 4..6 0
+i:star 0 5 1;0 5 -1;1 5 0;-1 5 0
+lightning_rod[facing=down] 0 3 0

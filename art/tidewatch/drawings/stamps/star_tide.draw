@@ -1,0 +1,7 @@
+# The gold six-pointed sight atop the lantern, south-facing silhouette.
+i:star 0 0 0
+waxed_cut_copper -1 1 0;1 1 0;-2 2 0;2 2 0;-2 3 0;2 3 0;-1 4 0;1 4 0;0 5 0
+t:lamp 0 2..3 0
+lightning_rod 0 6..7 0
+lightning_rod[facing=west] -3 2 0
+lightning_rod[facing=east] 3 2 0

@@ -1,0 +1,20 @@
+# A brass-mounted niche. Set a distinct find in the glass at the tip of each stand.
+i:ashlar 0 0 0
+i:kiln 0 1 0
+i:star 0 2 0
+t:lamp 0 3 0
+i:patina_slab 0 6 0
+i:fret -1 3..5 0;1 3..5 0
+i:strap -1 2 0;1 2 0
+i:beam -1 0..1 0;1 0..1 0
+i:carving -1 0 0;1 0 0
+i:beam[axis=x] -1..1 6 0
+i:star 0 6 0
+i:patina_stairs[e] -1 7 0
+i:patina_stairs[w] 1 7 0
+i:patina 0 7 0
+lightning_rod 0 8 0
+light_blue_stained_glass_pane -1..1 4..5 -1
+i:patina_stairs[s] -1..1 3 -1
+i:patina_slab[type=top] -1..1 6 -1
+lantern[hanging=true] -1 2 -1;1 2 -1

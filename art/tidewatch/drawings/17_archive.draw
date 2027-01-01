@@ -1,0 +1,64 @@
+# The Archive of Tides. Two open doorways, two cabinets and four diagonal return walls.
+@lunette 42 87 -84;42 87 -84 E;42 87 -84 S;42 87 -84 W
+@scope_face 42 87 -84;42 87 -84 E;42 87 -84 S;42 87 -84 W
+@moon_gate 42 87 -84 S;42 87 -84 W
+@lapis 42 87 -84;42 87 -84 E
+@moon_shell 42 103 -84;42 103 -84 E;42 103 -84 S;42 103 -84 W
+@scope_crown 42 113 -84
+@star_tide 42 129 -84
+# Pierced ribs support four quadrants of a high inner ceiling.
+@astral_pier 36 87 -90;48 87 -90;36 87 -78;48 87 -78
+t:salt 36..48 102 -90;36..48 102 -78;36 102 -90..-78;48 102 -90..-78
+t:guilloche 36..48 102 -90;36..48 102 -78;36 102 -90..-78;48 102 -90..-78
+t:salt 36..37 102 -92..-91;47..48 102 -92..-91;36..37 102 -77..-76;47..48 102 -77..-76
+t:salt 34..35 102 -90..-89;34..35 102 -79..-78;49..50 102 -90..-89;49..50 102 -79..-78
+t:arc 36 102 -90;48 102 -90;36 102 -78;48 102 -78
+i:patina 35..37 103 -91..-89;47..49 103 -91..-89;35..37 103 -79..-77;47..49 103 -79..-77
+# The chamber's compass is flush with the aisle. Keeps clear of the market stair.
+i:flagstone 37..47 86 -93..-75;33..51 86 -89..-79
+t:walk 35..49 86 -89..-79;37..47 86 -91..-77
+t:seam 37..47 86 -91;37..47 86 -77;35 86 -89..-79;49 86 -89..-79
+i:kiln 36 86 -90;48 86 -90;36 86 -78;48 86 -78
+@dial 42 86 -84
+t:lamp 42 86 -90;42 86 -78;36 86 -84;48 86 -84
+t:guilloche 41..43 86 -76;34 86 -85..-83
+i:star 42 86 -76;34 86 -84;48 86 -90;36 86 -90;36 86 -78;48 86 -78
+t:seam 42 86 -75;33 86 -84
+# Hand and pointer suspended in each other's axis. The little sphere echoes the great one.
+@meridian 42 96 -84
+i:ashlar 41..43 87 -84;42 87 -85..-83
+i:ashlar_stairs[e] 41 87 -84
+i:ashlar_stairs[w] 43 87 -84
+i:ashlar_stairs[n] 42 87 -83
+i:ashlar_stairs[s] 42 87 -85
+i:star 42 87 -84
+t:guilloche 42 88 -84
+%tide_orrery 42 89 -84 S
+# The Keeper's worktop. Two passages around its ends lead back to the north display.
+i:kiln 39..45 86 -89
+i:cupboard 39 87 -89;45 87 -89
+i:star 39 88 -89;45 88 -89
+%candle_dish 39 89 -89 S;45 89 -89 S
+%bar_counter 40 87 -89 S;41 87 -89 S;42 87 -89 S;43 87 -89 S;44 87 -89 S
+%ale_tankards 40 88 -89 S
+i:boards 39..45 86 -92..-90
+i:hearthrug 41..43 86 -91..-90
+t:lamp 40 86 -90;44 86 -90
+%bar_stool 40 87 -91 S;44 87 -91 S
+# Four lit vitrines, each with a different silhouette.
+@case 37 87 -92 S;47 87 -92 S;37 87 -76;47 87 -76
+amethyst_block 37 91 -92
+amethyst_cluster[facing=up] 37 92 -92
+gilded_blackstone 47 91 -92
+heavy_core 47 92 -92
+prismarine_bricks 37 91 -76
+t:lamp 37 92 -76
+dark_prismarine 47 91 -76
+end_rod 47 92 -76
+# Replace the east instrument with a reliquary rather than a second desk.
+air 51 89..90 -84
+gilded_blackstone 51 89 -84
+amethyst_cluster[facing=up] 51 90 -84
+@bench 49 87 -81 W;49 87 -87 W
+@fern 33 87 -79;33 87 -89
+@reflect 39 87 -71;45 87 -71
