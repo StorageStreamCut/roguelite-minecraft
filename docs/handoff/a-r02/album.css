@@ -131,8 +131,9 @@ body[data-palette=night]{
 .palettes button[aria-pressed=true]{color:var(--paper);background:var(--rule);box-shadow:inset 0 -2px var(--gold)}
 .palettes kbd{font:500 12px Golos,Arial,sans-serif;color:var(--gold);margin-right:8px}
 [data-palette] .edition{border-color:var(--rule)}
-[data-palette] :is(.bar,nav a::before,p){color:var(--muted)}
-[data-palette] #stage{outline-color:var(--rule)}
+[data-palette] :is(.bar,p),[data-palette] nav a::before{color:var(--muted)}
+[data-palette] #stage{outline:0;box-shadow:none}
+[data-palette] #stage:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 [data-palette] :is(.move button,dialog,dialog button){border-color:var(--rule)}
 [data-palette] :is(dialog,select){background:var(--base)}
 [data-palette] :is(nav a:hover,button:hover,nav a[aria-current]){background:var(--tint);color:var(--paper)}

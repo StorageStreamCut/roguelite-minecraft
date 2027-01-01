@@ -1,6 +1,6 @@
 # LastCitadel · A-R02 · Интерфейс V3 в Minecraft
 
-> **Архив V3.** Текущий показ A-R02 — [«Графит» и «Полярная ночь» в Minecraft](themes/README.md). [Парные кадры для локального просмотра](themes.html).
+> **Архив V3.** Текущий показ A-R02 — [события и цитадель](themes/events.md). [Альбом для локального просмотра](events.html) · [Принятые палитры «Графит» и «Полярная ночь»](themes/README.md).
 
 [Код показа `03f600b`](https://github.com/StorageStreamCut/roguelite-minecraft/tree/03f600b992b5733213a0bbd7be6c919dedafd283) · [Утверждённый макет A-R01](../../mockups/A-R01/README.md) · [Инструкции для плейтеста](../../test-plan.md#a-r02--проверка-интерфейса-v3)
 
