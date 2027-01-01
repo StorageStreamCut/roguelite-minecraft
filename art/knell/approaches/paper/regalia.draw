@@ -1,0 +1,134 @@
+# Gold. A broken crown hung in the last span of the Regent's hall.
+@mintyard 0 0 0
+@ray 0 -1 0;0 -1 0 E;0 -1 0 S;0 -1 0 W
+k:soot -2..2 -1 -2..2;-1..1 -1 -3..3;-3..3 -1 -1..1
+k:ruin_rust -1 -1 -1..1;1 -1 -1..1;-1..1 -1 -1;-1..1 -1 1
+k:rosette 0 -1 0
+k:ruin_rose -1..1 -1 12..22;-1..1 -1 -10..-9
+k:ruin_rust 0 -1 13;0 -1 16;0 -1 22
+k:ruin_slick 9..11 -1 1..3;-5..-2 -1 6;-7..-5 -1 7..9
+k:crack -9 -1 3;-8 -1 3;-7 -1 2;-6 -1 2;-5 -1 1;-4 -1 1;-3 -1 0
+k:ruin_pox -7 -1 3;-8 -1 2
+# The palace wing with three tall lancets. Only the base of its eastern twin remains.
+@palatine -19 0 -6 E;-19 0 1 E;-19 0 8 E
+@palatine 19 0 7 W;19 0 0 W;19 0 -7 W
+air 17..23 7..18 -4..10;17..23 5..10 1..7;18..23 1..5 3..6;17..23 12..18 -7..-4
+k:stone 20..21 0..2 3..5;20..22 3..5 0..1;19..22 4..8 -5..-4
+k:coping 19..22 6 -4..0;18..21 4 2..3;20..22 3 4
+dark_oak_log[axis=z] 19 6 -5..2;21 4 3..9;18 8 -6..-2
+dark_oak_log[axis=x] 16..21 6 -3;18..23 5 7
+k:ruin_rafter[w] 15 6 -3;17 5 7
+k:ruin_rubble[s] 19 7 -3;21 4 4;20 5 2
+k:ruin_roots[w] 18 7..9 -5;17 3..4 8
+@copse 22 0 0
+@bank 22 0 9
+@coal 19 0 14 W
+@mercer -19 0 16 E
+@croft -11 0 19;12 0 19
+@jetty -11 0 19;12 0 19
+@ridge -11 0 19;12 0 19
+@ash -14 0 11;16 0 10
+@debris 17 0 6
+@debris -15 0 0 E
+# Two watch towers. Blackened tracery on the western one, an open bell cage to the east.
+@watch -21 0 -19
+@steeple -21 20 -19
+@watch 21 0 -19 W
+k:stone 17..25 20 -23..-15
+k:soot 17 20..24 -22;17 20..24 -16;25 20..24 -22;25 20..24 -16
+dark_oak_log[axis=x] 17..25 24 -22;17..25 24 -16;17..25 23 -19
+dark_oak_log[axis=z] 17 24 -22..-16;25 24 -22..-16
+k:shingles 16..26 25 -23..-15;17..25 26 -22..-16;18..24 27 -21..-17;19..23 28 -20..-18
+k:ruin_rust 20..22 29 -19;21 29..31 -19
+iron_bars 21 32..34 -19
+k:ruin_rose 22..25 33 -19;22..24 32 -19
+k:ruin_red[s] 22 30..31 -19;23 31 -19
+chain 21 22 -19
+k:ruin_rust 21 21 -19
+gilded_blackstone 20..22 21 -19
+!banner_crown 18 14 -14 S
+@banneret -16 16 -11
+@banneret 16 15 -11
+# A broad stair rises four blocks to the dormant seal. Narrower flights outside the piers.
+k:soot -16..16 0 -26..-11;-15..15 1 -26..-12;-14..14 2 -26..-13;-13..13 3 -26..-14
+k:stone -12..12 3 -25..-14
+k:pale -12..12 3 -14;-10..10 3 -15
+k:ruin_slick -9..-6 3 -17..-15;6..9 3 -19..-14
+tuff_brick_stairs[e] -17 0 -20..-16;-16 1 -20..-16;-15 2 -20..-16;-14 3 -20..-16
+tuff_brick_stairs[w] 17 0 -20..-16;16 1 -20..-16;15 2 -20..-16;14 3 -20..-16
+@strongroom 0 4 -17
+@die 0 4 -17
+@aureole 0 4 -17
+# A dark stair carpet, inset into the steps. Empty headroom even near the outer risers.
+tuff_brick_stairs[n] -5..5 0 -10;-5..5 1 -11;-5..5 2 -12;-5..5 3 -13
+polished_blackstone_brick_stairs[n] -1..1 0 -10;-1..1 1 -11;-1..1 2 -12;-1..1 3 -13
+waxed_cut_copper_stairs[n] -2 0 -10;-2 1 -11;-2 2 -12;-2 3 -13;2 0 -10;2 1 -11;2 2 -12;2 3 -13
+k:ruin_rose -1..1 3 -15..-14
+k:ruin_rust -2 3 -15..-14;2 3 -15..-14
+# The black stone sides of the stair carry a pair of damaged funerary trophies.
+k:soot -12..-6 0..3 -12..-11;6..12 0..3 -12..-11
+k:coping -12..-6 3 -12..-11;6..12 3 -12..-11
+k:ruin_rust -7..-6 0 -10;6..7 0 -10
+k:stone -8..-6 1 -10;6..8 1 -10
+k:coping -7..-6 1 -10;6..7 1 -10
+gilded_blackstone -6 2 -11;6 2 -11;-11 2 -11;11 2 -11
+!votive -6 2 -10;6 2 -10
+!mourner -6 4 -11 S;8 4 -11 S
+!chalice -9 4 -11 S;9 4 -11 S
+!cross 12 4 -12 S
+!stump -11 4 -12
+!banner_crown -10 1 -10 S;10 1 -10 S
+# The inner spire to the east was sheared off by the falling ring.
+@pinnacle -13 0 -14 S;13 0 -14 S
+air 12..14 26..39 -15..-13
+k:soot 12 26..27 -15;12..13 26 -14
+k:ruin_rubble[s] 13 26 -13;14 26 -15
+iron_bars 13 27..29 -14
+k:stone -16..-14 3..15 -15..-13;14..16 3..15 -15..-13
+k:coping -17..-13 15 -15..-12;13..17 15 -15..-12
+k:soot -15..-14 3..11 -12;14..15 3..11 -12
+@banneret -10 21 -11;10 20 -11
+dark_oak_log[axis=z] -10 21 -20..-12;10 20 -19..-12
+k:ruin_rose -4..-3 15..18 -12;3..4 15..17 -12
+k:ruin_red[s] -4 13..14 -12;-3 14 -12;3 12..14 -12;4 13..14 -12
+dark_oak_log[axis=x] -5..-2 18 -12;2..5 18 -12
+dark_oak_log[axis=z] -4 18 -15..-12;4 18 -15..-12
+# Guard posts break the line from both galleries to the centre. Leave the eight pads untouched.
+@procession -7 0 4;7 0 3
+!barricade -9 0 -1 E
+!blades -10 0 -2
+!chips -8 0 -1;-6 0 2;7 0 0
+!mantlet 8 0 -5 W
+!arsenal 13 0 -6 W
+!stakes 12 0 -5 E
+!stump -13 0 -5
+!drum -14 0 -6
+!chips -14 0 -4;-13 0 -7;11 0 -6;-9 0 8
+!barricade 15 0 3 W
+!wagon -16 0 6 E
+!handcart 13 0 9
+!tomb -15 0 10
+!votive -14 0 10
+!oath 14 0 -9 S
+!stump -14 0 -10
+!arsenal -7 0 19 E
+!banner_crown -3 8 16 S;3 8 16 S
+!votive 5 0 23
+!chalice -7 0 23;7 0 23
+!lectern -8 0 20
+!arch -17 0 21
+!pillar 19 0 22
+!drum 18 0 21 W
+!cage -18 0 20
+@bench 10 0 23
+@ash 12 0 20
+@bank -19 0 21
+@ash -20 0 -9
+k:ruin_sticks[e] -13 0 -3;12 0 8
+k:ruin_thorns[w] 13 0 3;-15 0 4;14 0 -7
+k:ruin_spall[n] -9 0 2;7 0 6;13 0 4
+k:ruin_rubble[s] -12 0 -8;9 0 -8
+# Solid fixings behind both tower ladders where the watch window would otherwise open.
+k:stone -25 8..9 -21;19 8..9 -15
+ladder[e] -24 8..9 -21
+ladder[n] 19 8..9 -16

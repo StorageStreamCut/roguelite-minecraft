@@ -1,0 +1,9 @@
+# One transverse oak frame inside the overturned boat. Timber stays proud of the patchwork planks.
+dark_oak_log[axis=z] 0 0 -7..7;0 4 -5..5;0 5 -4..4;0 6 -2..2
+k:oak 0 0..2 7;0 0..2 -7;0 2..3 6;0 2..3 -6
+dark_oak_stairs[n] 0 3 7;0 4 6;0 5 5;0 6 3
+dark_oak_stairs[s] 0 3 -7;0 4 -6;0 5 -5;0 6 -3
+k:ruin_rust 0 0 7;0 0 -7;0 2 6;0 2 -6;0 5 4;0 5 -4
+dark_oak_fence 0 1 5;0 1 -5
+spruce_stairs[n,half=top] 0 -1 5
+spruce_stairs[s,half=top] 0 -1 -5

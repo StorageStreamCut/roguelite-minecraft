@@ -1,0 +1,11 @@
+regalia_gate 8400 -54.5 84 -7.5 180 -8 75
+regalia_square 8400 -54.5 84 -16.5 180 -24 79
+regalia_right 8400 -42.5 84 -19.5 153 -20 81
+regalia_left 8400 -65.5 85 -21.5 -157 -16 74
+regalia_aisle 8400 -56.5 84 -24.5 -175 -15 76
+regalia_stairs 8400 -58.5 84 -32.5 -157 -16 74
+regalia_lock 8400 -51.5 88 -39.5 154 -6 68
+regalia_return 8400 -57.5 88 -41.5 -7 -12 71
+roof_regalia 8400 -66.5 103 -17.5 -157 38 72
+wide_regalia 8400 -50.5 94 -16.5 172 -11 77
+atlas_regalia 8400 -54.5 154 -27.5 180 90 61

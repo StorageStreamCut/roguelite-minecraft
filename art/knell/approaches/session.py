@@ -64,7 +64,8 @@ def prepare(session, selection, views, loaders):
     if hashlib.sha256(PACK_SOURCE.read_bytes()).hexdigest() != PACK_HASH:
         raise ValueError('Check the approved Streets 1.1 pack')
     commands, exports = paper(selection)
-    shots = (HERE/(views+'.shots')).read_text(encoding='utf-8')
+    cameras = selection if views == 'review' else [views]
+    shots = '\n'.join((HERE/(view+'.shots')).read_text(encoding='utf-8') for view in cameras)
     incoming = {}
     if loaders:
         profile = json.loads((NOON/'modrinth.json').read_text(encoding='utf-8'))
@@ -94,7 +95,7 @@ def prepare(session, selection, views, loaders):
 if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('session')
-    cli.add_argument('--views', default='first')
+    cli.add_argument('--views', default='review')
     cli.add_argument('--sheets', nargs='+', choices=KEYS, default=KEYS)
     cli.add_argument('--loaders', type=Path, help='Directory with both approved client preview files')
     args = cli.parse_args()

@@ -1,0 +1,97 @@
+# The single station is directly in front of this counter. The middle of the circular mat is 6,2,-18.
+# The cellar stops short of an inner flight at the west end.
+k:soot -15..15 0 -26..-12;-14..14 1 -26..-13
+k:stone -13..13 1 -25..-13
+k:coping -14..14 1 -13
+k:ruin_plank -12..12 1 -24..-14
+k:ruin_coal -11..11 1 -22;-11..11 1 -15;-8 1 -24..-14;0 1 -24..-14;11 1 -24..-14
+k:ruin_slick -4..-1 1 -17..-14;-10..-9 1 -18..-15
+k:ruin_rust -6 1 -15;-2 1 -15;3 1 -15;9 1 -15
+spruce_stairs[n] 3..9 0 -11;3..9 1 -12;-10..-6 0 -11;-10..-6 1 -12
+k:moss -5..2 0 -11;-14..-11 0 -11;10..14 0 -11
+k:coping -5..2 1 -12;-14..-11 1 -12;10..14 1 -12
+tuff_brick_stairs[e] -16 0 -20..-16;-15 1 -20..-16
+tuff_brick_stairs[w] 16 0 -21..-17;15 1 -21..-17
+# A ring of dyed wool under the merchant. Entirely level and dry. No dispenser or inventory.
+k:ruin_woad 4..8 1 -19..-17;5..7 1 -20..-16
+k:ruin_flax 4 1 -18;8 1 -18;6 1 -16;6 1 -20
+k:ruin_rust 5 1 -19;7 1 -19;5 1 -17;7 1 -17
+k:ruin_lead 6 1 -18
+# Back wall and the warmed niches of the chandlery. Sockets from the abandoned pier.
+k:soot -14..14 2..10 -26;-14..-13 2..8 -25..-22;13..14 2..8 -25..-22
+k:stone -12..12 2..8 -25
+k:coping -14..14 4 -25;-14..14 9 -25
+k:ruin_render -12..12 5..8 -25
+k:oak -12 2..10 -24;-8 2..10 -24;-4 2..10 -24;0 2..10 -24;4 2..10 -24;8 2..10 -24;12 2..10 -24
+dark_oak_log[axis=x] -13..13 9 -24;-13..13 5 -24
+k:ruin_lead -11..-9 6..8 -25;-7..-5 6..8 -25;5..7 6..8 -25
+k:ruin_embers -10 6..7 -25;-6 6..7 -25;5..7 6..8 -25;2 7 -25;10 7 -25
+orange_stained_glass -11..-9 6..7 -24;-7..-5 6..7 -24;5..7 6..8 -24
+dark_oak_fence -10 6..8 -24;-6 6..8 -24;6 6..8 -24
+k:ruin_shutter -3 6..8 -24;-1 6..8 -24;1 6..8 -24;3 6..8 -24;9 6..8 -24;11 6..8 -24
+# A run of narrow open shelves and sample stock. No hidden item containers.
+spruce_slab[type=top] 1..11 2 -23;1..11 4 -23;-11..-5 4 -23
+dark_oak_fence 4 3 -23;8 3 -23
+i:cask 2 3 -23;3 3 -23;9 3 -23;10 3 -23;9 5 -23;10 5 -23;11 5 -23
+t:sea_rope 1 3 -23;1 5 -23;2 5 -23;8 5 -23;11 3 -23
+%wine_service 5 3 -23 S;7 3 -23 S
+%ale_tankards 7 5 -23 S
+!votive 5 5 -23
+!helm 3 5 -23
+!cage 6 3 -23
+i:cupboard -11..-9 2 -23;-7..-5 2 -23
+t:drawers -8 2 -23;-4 2 -23
+i:cask -11 3 -23;-10 3 -23;-5 3 -23;-6 3 -23
+%wine_service -9 3 -23
+!cage -6 5 -23
+!votive -9 5 -23
+%bar_counter 3 2 -20 S;4 2 -20 S;5 2 -20 S;6 2 -20 S;7 2 -20 S;8 2 -20 S;9 2 -20 S
+%bar_corner 2 2 -20 S;10 2 -20 E
+t:drawers 2 2 -21;10 2 -21
+%on_table/candle_dish 4 3 -20 S
+%on_table/wine_service 8 3 -20 S
+%on_table/ale_tankards 9 3 -20 S
+!lectern 2 3 -20 S
+!votive 10 3 -20
+# Suspended lanterns under the keel. Central one high enough for the interface.
+dark_oak_log[axis=x] -12..12 9 -19;-13..13 8 -14
+dark_oak_log[axis=z] -12 9 -24..-14;-5 9 -24..-14;1 9 -24..-14;11 9 -24..-14
+chain 3 6..8 -19;9 6..8 -19;-10 6..8 -19;-6 6..8 -19;-1 6..8 -19;6 8 -19
+lantern[hanging=true] 3 5 -19;9 5 -19;-10 5 -19;-6 5 -19;-1 5 -19
+%cross_chandelier 6 7 -19
+# Battered blue and white valance held up by the deck beams.
+k:oak -12 2..10 -14;-5 2..10 -14;1 2..10 -14;11 2..10 -14
+k:ruin_rust -12 3 -14;-5 3 -14;1 3 -14;11 3 -14;-12 7 -14;-5 7 -14;1 7 -14;11 7 -14
+spruce_stairs[w,half=top] -11 7 -14;-4 7 -14;2 7 -14
+spruce_stairs[e,half=top] -6 7 -14;0 7 -14;10 7 -14
+dark_oak_log[axis=x] -12..12 9 -13
+k:ruin_woad 1..11 9 -12;2..10 8 -11;2..3 7 -11;9..10 7 -11;5..7 7 -11
+k:ruin_flax 2 9 -12;4 9 -12;8 9 -12;10 9 -12;2 8 -11;4 8 -11;8 8 -11;10 8 -11;6 7..9 -11
+k:ruin_blue[s] 3 6 -11;5 6 -11;7 5..6 -11;9 6 -11
+k:ruin_linen[s] 2 5..6 -11;4 7 -11;8 7 -11;10 6 -11
+dark_oak_log[axis=z] 1 8 -14..-11;11 8 -14..-11
+dark_oak_fence 1 4..7 -11;11 4..7 -11
+k:oak 1 1..3 -11;11 1..3 -11
+k:ruin_rust 1 3 -11;11 3 -11
+chain 2 4..5 -12;10 4..5 -12
+dark_oak_log[axis=z] 2 6 -14..-12;10 6 -14..-12
+lantern[hanging=true] 2 3 -12;10 3 -12
+k:oak 1 4..7 -11;11 4..7 -11
+%armory_sign 1 6 -10 S
+%tavern_sign 11 6 -10 S
+# The smith and the cooper shared this corner before the flood.
+!arsenal -2 2 -24 S
+%polearm_rack 0 2 -22 S
+%sword_rack 1 2 -21 S
+%tide_buckler 11 2 -22 S
+!blades -3 2 -22
+!scrap -1 2 -23
+@bench -9 2 -19
+i:cask -12 2 -21;-11 2 -21;-12 3 -21;-11 2 -20;-6 2 -17;-6 3 -17;12 2 -16;13 2 -16;13 3 -16
+t:sea_rope -10 2 -21;-7 2 -17;12 2 -15;0 2 -20;1 2 -18
+!votive -12 2 -17
+!helm -6 2 -20
+%bar_stool 4 2 -18;9 2 -18
+!cage 1 2 -16
+!handcart 12 2 -18 W
+!chips -14 2 -14;13 2 -13

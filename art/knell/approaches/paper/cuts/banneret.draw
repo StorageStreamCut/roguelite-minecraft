@@ -1,0 +1,9 @@
+# A nearly intact standard, folded twice along the edge of a broken gallery. Face south.
+dark_oak_log[axis=x] -2..2 0 0
+dark_oak_log[axis=z] 0 0 -2..0
+k:ruin_rust -2 0 0;2 0 0
+chain -1 -2..-1 0;1 -2..-1 0
+k:ruin_rose -1..1 -8..-3 0;0..1 -10..-9 0
+k:ruin_rust 0 -6 0;0 -8 0
+!arms_crown 0 -5 1 S
+k:ruin_red[s] -1 -10..-9 0;0 -13..-11 0;1 -11 0

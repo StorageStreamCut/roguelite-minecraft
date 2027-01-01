@@ -1,0 +1,457 @@
+[
+  {
+    "name": "knell_mint",
+    "role": "CHEST",
+    "size": {
+      "x": 55,
+      "y": 48,
+      "z": 55
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 47
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 23,
+          "y": 8,
+          "z": 35
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 33,
+          "y": 8,
+          "z": 32
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 18,
+          "y": 8,
+          "z": 24
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 29,
+          "y": 8,
+          "z": 20
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 27
+        },
+        "tag": "centre"
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 37,
+          "y": 8,
+          "z": 37
+        },
+        "tag": ""
+      },
+      {
+        "type": "CHEST",
+        "at": {
+          "x": 27,
+          "y": 10,
+          "z": 10
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 34,
+          "y": 10,
+          "z": 11
+        },
+        "tag": ""
+      }
+    ],
+    "tags": [
+      "kingdom",
+      "knell",
+      "chest_bronze"
+    ]
+  },
+  {
+    "name": "knell_assay",
+    "role": "CHEST",
+    "size": {
+      "x": 55,
+      "y": 48,
+      "z": 55
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 47
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 31,
+          "y": 8,
+          "z": 36
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 21,
+          "y": 8,
+          "z": 33
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 37,
+          "y": 8,
+          "z": 28
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 16,
+          "y": 8,
+          "z": 24
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 23,
+          "y": 8,
+          "z": 20
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 32,
+          "y": 8,
+          "z": 21
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 32
+        },
+        "tag": "centre"
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 18,
+          "y": 8,
+          "z": 37
+        },
+        "tag": ""
+      },
+      {
+        "type": "CHEST",
+        "at": {
+          "x": 27,
+          "y": 11,
+          "z": 10
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 20,
+          "y": 11,
+          "z": 11
+        },
+        "tag": ""
+      }
+    ],
+    "tags": [
+      "kingdom",
+      "knell",
+      "chest_silver"
+    ]
+  },
+  {
+    "name": "knell_regalia",
+    "role": "CHEST",
+    "size": {
+      "x": 55,
+      "y": 48,
+      "z": 55
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 47
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 22,
+          "y": 8,
+          "z": 37
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 31,
+          "y": 8,
+          "z": 35
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 16,
+          "y": 8,
+          "z": 31
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 38,
+          "y": 8,
+          "z": 29
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 24,
+          "y": 8,
+          "z": 28
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 32,
+          "y": 8,
+          "z": 24
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 19,
+          "y": 8,
+          "z": 21
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 20
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 24
+        },
+        "tag": "centre"
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 37,
+          "y": 8,
+          "z": 37
+        },
+        "tag": ""
+      },
+      {
+        "type": "CHEST",
+        "at": {
+          "x": 27,
+          "y": 12,
+          "z": 10
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 34,
+          "y": 12,
+          "z": 11
+        },
+        "tag": ""
+      }
+    ],
+    "tags": [
+      "kingdom",
+      "knell",
+      "chest_gold"
+    ]
+  },
+  {
+    "name": "knell_keel",
+    "role": "MERCHANT",
+    "size": {
+      "x": 55,
+      "y": 48,
+      "z": 55
+    },
+    "doors": [],
+    "markers": [
+      {
+        "type": "SPAWN",
+        "at": {
+          "x": 27,
+          "y": 8,
+          "z": 47
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 23,
+          "y": 8,
+          "z": 36
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 32,
+          "y": 8,
+          "z": 33
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 17,
+          "y": 8,
+          "z": 28
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 36,
+          "y": 8,
+          "z": 24
+        },
+        "tag": ""
+      },
+      {
+        "type": "ENEMY",
+        "at": {
+          "x": 26,
+          "y": 8,
+          "z": 20
+        },
+        "tag": ""
+      },
+      {
+        "type": "OBJECTIVE",
+        "at": {
+          "x": 23,
+          "y": 8,
+          "z": 25
+        },
+        "tag": "centre"
+      },
+      {
+        "type": "SOUL",
+        "at": {
+          "x": 38,
+          "y": 8,
+          "z": 37
+        },
+        "tag": ""
+      },
+      {
+        "type": "MERCHANT",
+        "at": {
+          "x": 33,
+          "y": 10,
+          "z": 9
+        },
+        "tag": ""
+      },
+      {
+        "type": "PORTAL",
+        "at": {
+          "x": 24,
+          "y": 10,
+          "z": 12
+        },
+        "tag": ""
+      }
+    ],
+    "tags": [
+      "kingdom",
+      "knell",
+      "merchant"
+    ]
+  }
+]
