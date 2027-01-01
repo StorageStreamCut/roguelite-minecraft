@@ -37,7 +37,8 @@ MATERIALS = {
     'tide_warrior':'polished_basalt','tide_ranger':'green_terracotta','tide_priest':'quartz_pillar',
     'tide_mage':'purple_terracotta','sword_rack':'dark_oak_fence','polearm_rack':'spruce_fence'
 }
-CLOTH = ['red','cyan','purple','orange','blue','magenta']
+MATERIALS.update(json.loads((HERE/'substitutions.json').read_text(encoding='utf-8')))
+CLOTH = ['red','cyan','white','orange','blue','magenta']
 LEGEND = json.loads((HERE/'enamel.json').read_text(encoding='utf-8'))
 
 
@@ -57,6 +58,10 @@ def substitute(block):
     p = block.get('Properties',{})
     if key in MATERIALS:
         return vanilla(MATERIALS[key])
+    if key=='tide_sea_lantern':
+        return vanilla('lantern',p)
+    if key=='tide_chart':
+        return vanilla('purple_glazed_terracotta',dict(facing=p['facing']))
     for stone,prefix in STONE.items():
         name = 'inn_'+stone
         if key==name:
@@ -73,7 +78,7 @@ def substitute(block):
     if key.startswith('inn_compass_'):
         return vanilla('orange_glazed_terracotta',p)
     if key.startswith('tide_dial_'):
-        return vanilla('cyan_glazed_terracotta' if key!='tide_dial_31' else 'yellow_glazed_terracotta',p)
+        return vanilla('cyan_glazed_terracotta' if key!='tide_dial_31' else 'light_gray_glazed_terracotta',p)
     if key in ('tide_bearing','tide_trail'):
         return vanilla('magenta_glazed_terracotta',p)
     if key.startswith('tide_cloth_'):
@@ -85,8 +90,8 @@ def substitute(block):
     if key in ('tide_kingdom','tide_eclipse'):
         i = int(p['tile'])
         edge = i%7 in (0,6) or i//7 in (0,6)
-        return vanilla(('gilded_blackstone' if edge else 'sea_lantern') if key=='tide_kingdom'
-                       else ('waxed_cut_copper' if edge else 'glowstone'))
+        return vanilla(('polished_deepslate' if edge else 'sea_lantern') if key=='tide_kingdom'
+                       else ('light_blue_terracotta' if edge else 'sea_lantern'))
     if key.startswith(('nocturne_','rose_')):
         return vanilla('orange_stained_glass' if key.startswith('rose_') else 'cyan_stained_glass')
     if key in ('sun_cresset','moon_cresset','wall_lantern'):

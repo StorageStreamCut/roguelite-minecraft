@@ -1,0 +1,15 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "lastcitadel:block/tide/ash0"
+      },
+      {
+        "model": "lastcitadel:block/tide/ash1"
+      },
+      {
+        "model": "lastcitadel:block/tide/ash2"
+      }
+    ]
+  }
+}

@@ -43,6 +43,11 @@ bobView:false
 soundCategory_master:0.0
 showAutosaveIndicator:false
 '''
+                // A development profile can opt into the same local resource pack as the owner.
+                def pack = new File(dir, 'resourcepacks/LastCitadel-BR01-1.0.zip')
+                if (pack.isFile()) {
+                    new File(dir,'options.txt') << 'resourcePacks:["vanilla","file/' + pack.name + '"]\n'
+                }
             }
         }
     }

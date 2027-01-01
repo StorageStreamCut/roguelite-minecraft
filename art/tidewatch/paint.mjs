@@ -127,6 +127,11 @@ function arc(x,y){
 
 // An eleven-block pavement. Cut one quadrant into rotatable stones and set it four times.
 function instrument(X,Y) {
+  // Retain the approved 11×11 compass and its orientations. Silver on weathered
+  // slate, with a small brass hub. Do not recolour brass used by the signs.
+  const lead=0x242a34,depth=0x283340,tide=0x354956,teal=0x406367,mint=0x71928e,
+    light=0xb8ceca,ochre=0x434853,rust=0x342f3b,brass=0x717c82,gold=0xa7acaa,
+    gleam=0xd9d8cd,red=0x7d383b,jewel=0xbb5954
   const a=X-175.5,b=Y-175.5, x=Math.abs(a),y=Math.abs(b)
   const r=Math.hypot(x,y), theta=Math.atan2(b,a)
   const noise=texture(X,Y,6)
@@ -189,13 +194,13 @@ function instrument(X,Y) {
       if(d< -2 && Math.abs(phase)*r<1.6)c=depth
     }
     if(r<37)c=lead
-    if(r<32)c=gold
+    if(r<32)c=0xbd945e
     if(r<29)c=rust
     if(r<26)c=depth
     if(r<23)c=teal
-    if(chamfer<19)c=brass
+    if(chamfer<19)c=0x9c693e
     if(chamfer<16)c=nearest(w)<0?jewel:red
-    if(x+y<16)c=gold
+    if(x+y<16)c=0xe7bc78
     if(x*y<13&&x+y<19)c=gleam
   }
   const seam=(X%32===0||Y%32===0)?-9:(X%32===31||Y%32===31)?4:0

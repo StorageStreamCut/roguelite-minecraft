@@ -1,15 +1,15 @@
-// Two glass medallions. The golden eclipse hangs over the stair. Inside, the gate frames a distant keep.
+// The landscape is the authored B-R01 destination. Its setting matches the new lunar facade.
+import {rose,rim} from './finishes/sky.mjs'
 import {writeFileSync} from 'node:fs'
 import {png} from '../copper_star/pixels.mjs'
 import {colors,grain,tone,mod,json,tex,names,loc,direction} from './paint.mjs'
-const {lead,depth,tide,teal,mint,light,ochre,rust,brass,gold,gleam,red,umber,jewel}=colors
+const {light,gold,gleam,jewel}=colors
 const {abs,min,max,hypot,sin,cos,atan2,PI,floor}=Math
 const TAU=2*PI
 const sky=[0x101232,0x151d43,0x1d2b63,0x283a80,0x304d9c,0x4467bd,0x5788db,0x6bb2eb,0x91e2f6,0xc0fbff]
 const dawn=[0x17224a,0x2d2965,0x4d386e,0x884171,0xa95268,0xe27567,0xfd995d,0xffcb71,0xffec96]
 const dark=0x090d20, ice=0xebffff
 const pick=(arr,i)=>arr[max(0,min(arr.length-1,floor(i)))]
-const bevel=(v,n=1)=>pick([umber,ochre,gleam,gold,brass,rust,lead],v/n)
 const glints=[[-46,-24,3],[-25,-53,4],[12,-70,3],[38,-37,6],[59,-7,4],[-62,7,3],[-50,-47,2],[6,-46,2],[71,12,2],[-29,-16,3]]
 const stars=new Map()
 function sparkle(x,y){
@@ -76,55 +76,9 @@ function kingdom(x,y){
   return c
 }
 
-function sun(x,y){
-  const a=atan2(y,x),d=hypot(x,y),u=abs(x),v=abs(y)
-  const b=mod(a+PI/12,PI/6)-PI/12,f=abs(sin(b))*d,r=d*cos(b)
-  const petal=hypot((r-59)*.45,f),g=grain((x+120)>>2,(y+120)>>2,42)
-  let c=pick([depth,tide,teal,mint,light],(1-abs(sin(3*a)))*2+g*2+1)
-  if(abs(f-.258*d)<1.2)c=lead
-  if(petal<13)c=pick([umber,red,jewel,brass,red],(13-petal)*.32+g)
-  if(petal>10 && petal<13)c=bevel(petal-10,.52)
-  if(abs(r-79)+2*f<7)c=f<1.6?gleam:brass
-  if(abs(d-84)<2)c=bevel(d-82,.7)
-  const notch=abs(mod(a+PI/24,PI/12)-PI/24)*d
-  if(d>86)c=notch<3?brass:notch<6?lead:teal
-  if(d>91)c=bevel(d-91)
-  const ray=min(u,v)
-  if(d<48 || ray<17-.172*d || abs(u-v)<19-.23*d){
-    c=lead
-    if(d<44 || ray<14-.142*d || abs(u-v)<15-.19*d){
-      c=sin(8*a)<0?brass:gleam
-      if(abs(sin(4*a))<.055)c=gold
-    }
-  }
-  if(d<42)c=bevel(42-d,1.3)
-  if(d<34)c=pick([umber,red,jewel,brass,gold,gleam],(34-d)*.13+sin(8*a)*.7+g*.9)
-  if(d<29){
-    c=pick([0x211428,0x301c35,0x402438],d*.098+g*.6)
-    if(hypot(x-5,y+5)>29)c=gleam
-    if(min(u,v)*3+max(u,v)<18)c=gleam
-    if(d<6)c=ice
-  }
-  return tone(c,g*11)
-}
-
-function face(picture,u,v){
-  const x=u-112,y=v-112,a=atan2(y,x),d=hypot(x,y)
-  const z=min(112-abs(x),112-abs(y)),r=mod(a*24/PI+.5,1)-.5
-  let c=picture(x,y)
-  if(d>=98)c=bevel(d-98,1.5)
-  if(d>106)c=abs(x)+abs(y)>177?teal:depth
-  if(d>=101&&d<105&&abs(r)<.10)c=lead
-  if(d>108&&abs(x)+abs(y)<168&&abs(r)<.125)c=brass
-  const h=abs(abs(x)-92)+abs(abs(y)-92)
-  if(h<18)c=bevel(18-h,1.45)
-  if(h<10)c=h<4?gleam:h<6?gold:red
-  if(z<4)c=bevel(z,.66)
-  return tone(c,grain(u,v,719)*12+grain(u>>1,v>>1,405)*7)
-}
 function window(key,en,ru,artist){
   const variants={}, pattern=[]
-  const pixel=(x,y)=>face(artist,x,y)
+  const pixel=(x,y)=>rim(artist,x,y)
   for(let i=0;i<49;i++){
     const u=i%7, v=floor(i/7), tile=key+'_'+i
     tex(tile,(x,y)=>pixel(u*32+x,v*32+y))
@@ -142,6 +96,6 @@ function window(key,en,ru,artist){
   if(process.argv[3])writeFileSync(process.argv[3]+'/'+key+'.png',png(224,224,pixel))
 }
 export function glass(){
-  window('eclipse','The eclipse • rose window','Затмение · роза',sun)
+  window('eclipse','Moonrise • rose window','Лунная роза',rose)
   window('kingdom','Beyond the ford • portal','За переправой · портал',kingdom)
 }

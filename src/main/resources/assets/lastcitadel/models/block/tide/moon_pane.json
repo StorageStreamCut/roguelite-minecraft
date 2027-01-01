@@ -1,0 +1,72 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "#glass",
+    "glass": "lastcitadel:block/tide/moon_pane"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#glass",
+          "cullface": "north",
+          "neoforge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "east": {
+          "texture": "#glass",
+          "cullface": "east",
+          "neoforge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "south": {
+          "texture": "#glass",
+          "cullface": "south",
+          "neoforge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "west": {
+          "texture": "#glass",
+          "cullface": "west",
+          "neoforge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "up": {
+          "texture": "#glass",
+          "cullface": "up",
+          "neoforge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        },
+        "down": {
+          "texture": "#glass",
+          "cullface": "down",
+          "neoforge_data": {
+            "block_light": 13,
+            "ambient_occlusion": false
+          }
+        }
+      }
+    }
+  ]
+}

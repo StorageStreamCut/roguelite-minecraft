@@ -1,7 +1,7 @@
 // Illustrated guild calls. Each engraving is a tiny ink print on its own sheet.
-import {colors,grain,tone,json,tex,names,loc,horizontal,block,mod} from './paint.mjs'
+import {colors,grain,tone,json,tex,names,loc,horizontal} from './paint.mjs'
 const {lead,depth,tide,teal,mint,ochre,rust,brass,gold,gleam,red,umber,jewel}=colors
-const {abs,min,max,sin,cos,hypot,floor}=Math
+const {abs,min,max,sin,cos,hypot}=Math
 const dyes=[0x96383d,0x166c66,0x4c427b,0xbb5c34,0x375979,0x742f53]
 function print(k,x,y){
   const u=x-32,v=y-24,a=abs(u),b=abs(v)
@@ -76,21 +76,4 @@ function notice(k){
   json('models/block/tide/'+key,{parent:'minecraft:block/block',textures,elements})
   horizontal(key)
 }
-function cloth(k){
-  const name='cloth_'+k
-  tex(name,(x,y)=>{
-    const u=mod(x,16),v=mod(y,16),a=abs(u-7.5),b=abs(v-7.5)
-    let c=dyes[k]
-    if(a+b>6&&a+b<8)c=k===1?mint:brass
-    if(a+b<2)c=gleam
-    if(x===0||x===31)c=ochre
-    if(y<3||y>28)c=y%2?gold:brass
-    if(y===4||y===27)c=gold
-    if((a<2||b<2)&&a+b>7)c=gold
-    return tone(c,grain(x,y,14)*19+cos(x*.61)*16+sin(x*.22)*11+(x%2===y%2?4:-5))
-  })
-  names(name,'Brocade '+(k+1),'Парча · '+(k+1))
-  json('models/block/tide/'+name,{parent:'minecraft:block/cube_all',textures:{all:loc(name)}})
-  block(name,{'':{model:loc(name)}})
-}
-export function brocade(){for(let k=0;k<6;k++){notice(k);cloth(k)}}
+export function brocade(){for(let k=0;k<6;k++)notice(k)}

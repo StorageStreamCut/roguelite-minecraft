@@ -1,0 +1,500 @@
+{
+  "variants": {
+    "facing=north,piece=0": {
+      "model": "lastcitadel:block/tide/chart_0",
+      "y": 0
+    },
+    "facing=east,piece=0": {
+      "model": "lastcitadel:block/tide/chart_0",
+      "y": 90
+    },
+    "facing=south,piece=0": {
+      "model": "lastcitadel:block/tide/chart_0",
+      "y": 180
+    },
+    "facing=west,piece=0": {
+      "model": "lastcitadel:block/tide/chart_0",
+      "y": 270
+    },
+    "facing=north,piece=1": {
+      "model": "lastcitadel:block/tide/chart_1",
+      "y": 0
+    },
+    "facing=east,piece=1": {
+      "model": "lastcitadel:block/tide/chart_1",
+      "y": 90
+    },
+    "facing=south,piece=1": {
+      "model": "lastcitadel:block/tide/chart_1",
+      "y": 180
+    },
+    "facing=west,piece=1": {
+      "model": "lastcitadel:block/tide/chart_1",
+      "y": 270
+    },
+    "facing=north,piece=2": {
+      "model": "lastcitadel:block/tide/chart_2",
+      "y": 0
+    },
+    "facing=east,piece=2": {
+      "model": "lastcitadel:block/tide/chart_2",
+      "y": 90
+    },
+    "facing=south,piece=2": {
+      "model": "lastcitadel:block/tide/chart_2",
+      "y": 180
+    },
+    "facing=west,piece=2": {
+      "model": "lastcitadel:block/tide/chart_2",
+      "y": 270
+    },
+    "facing=north,piece=3": {
+      "model": "lastcitadel:block/tide/chart_3",
+      "y": 0
+    },
+    "facing=east,piece=3": {
+      "model": "lastcitadel:block/tide/chart_3",
+      "y": 90
+    },
+    "facing=south,piece=3": {
+      "model": "lastcitadel:block/tide/chart_3",
+      "y": 180
+    },
+    "facing=west,piece=3": {
+      "model": "lastcitadel:block/tide/chart_3",
+      "y": 270
+    },
+    "facing=north,piece=4": {
+      "model": "lastcitadel:block/tide/chart_4",
+      "y": 0
+    },
+    "facing=east,piece=4": {
+      "model": "lastcitadel:block/tide/chart_4",
+      "y": 90
+    },
+    "facing=south,piece=4": {
+      "model": "lastcitadel:block/tide/chart_4",
+      "y": 180
+    },
+    "facing=west,piece=4": {
+      "model": "lastcitadel:block/tide/chart_4",
+      "y": 270
+    },
+    "facing=north,piece=5": {
+      "model": "lastcitadel:block/tide/chart_5",
+      "y": 0
+    },
+    "facing=east,piece=5": {
+      "model": "lastcitadel:block/tide/chart_5",
+      "y": 90
+    },
+    "facing=south,piece=5": {
+      "model": "lastcitadel:block/tide/chart_5",
+      "y": 180
+    },
+    "facing=west,piece=5": {
+      "model": "lastcitadel:block/tide/chart_5",
+      "y": 270
+    },
+    "facing=north,piece=6": {
+      "model": "lastcitadel:block/tide/chart_6",
+      "y": 0
+    },
+    "facing=east,piece=6": {
+      "model": "lastcitadel:block/tide/chart_6",
+      "y": 90
+    },
+    "facing=south,piece=6": {
+      "model": "lastcitadel:block/tide/chart_6",
+      "y": 180
+    },
+    "facing=west,piece=6": {
+      "model": "lastcitadel:block/tide/chart_6",
+      "y": 270
+    },
+    "facing=north,piece=7": {
+      "model": "lastcitadel:block/tide/chart_7",
+      "y": 0
+    },
+    "facing=east,piece=7": {
+      "model": "lastcitadel:block/tide/chart_7",
+      "y": 90
+    },
+    "facing=south,piece=7": {
+      "model": "lastcitadel:block/tide/chart_7",
+      "y": 180
+    },
+    "facing=west,piece=7": {
+      "model": "lastcitadel:block/tide/chart_7",
+      "y": 270
+    },
+    "facing=north,piece=8": {
+      "model": "lastcitadel:block/tide/chart_8",
+      "y": 0
+    },
+    "facing=east,piece=8": {
+      "model": "lastcitadel:block/tide/chart_8",
+      "y": 90
+    },
+    "facing=south,piece=8": {
+      "model": "lastcitadel:block/tide/chart_8",
+      "y": 180
+    },
+    "facing=west,piece=8": {
+      "model": "lastcitadel:block/tide/chart_8",
+      "y": 270
+    },
+    "facing=north,piece=9": {
+      "model": "lastcitadel:block/tide/chart_9",
+      "y": 0
+    },
+    "facing=east,piece=9": {
+      "model": "lastcitadel:block/tide/chart_9",
+      "y": 90
+    },
+    "facing=south,piece=9": {
+      "model": "lastcitadel:block/tide/chart_9",
+      "y": 180
+    },
+    "facing=west,piece=9": {
+      "model": "lastcitadel:block/tide/chart_9",
+      "y": 270
+    },
+    "facing=north,piece=10": {
+      "model": "lastcitadel:block/tide/chart_10",
+      "y": 0
+    },
+    "facing=east,piece=10": {
+      "model": "lastcitadel:block/tide/chart_10",
+      "y": 90
+    },
+    "facing=south,piece=10": {
+      "model": "lastcitadel:block/tide/chart_10",
+      "y": 180
+    },
+    "facing=west,piece=10": {
+      "model": "lastcitadel:block/tide/chart_10",
+      "y": 270
+    },
+    "facing=north,piece=11": {
+      "model": "lastcitadel:block/tide/chart_11",
+      "y": 0
+    },
+    "facing=east,piece=11": {
+      "model": "lastcitadel:block/tide/chart_11",
+      "y": 90
+    },
+    "facing=south,piece=11": {
+      "model": "lastcitadel:block/tide/chart_11",
+      "y": 180
+    },
+    "facing=west,piece=11": {
+      "model": "lastcitadel:block/tide/chart_11",
+      "y": 270
+    },
+    "facing=north,piece=12": {
+      "model": "lastcitadel:block/tide/chart_12",
+      "y": 0
+    },
+    "facing=east,piece=12": {
+      "model": "lastcitadel:block/tide/chart_12",
+      "y": 90
+    },
+    "facing=south,piece=12": {
+      "model": "lastcitadel:block/tide/chart_12",
+      "y": 180
+    },
+    "facing=west,piece=12": {
+      "model": "lastcitadel:block/tide/chart_12",
+      "y": 270
+    },
+    "facing=north,piece=13": {
+      "model": "lastcitadel:block/tide/chart_13",
+      "y": 0
+    },
+    "facing=east,piece=13": {
+      "model": "lastcitadel:block/tide/chart_13",
+      "y": 90
+    },
+    "facing=south,piece=13": {
+      "model": "lastcitadel:block/tide/chart_13",
+      "y": 180
+    },
+    "facing=west,piece=13": {
+      "model": "lastcitadel:block/tide/chart_13",
+      "y": 270
+    },
+    "facing=north,piece=14": {
+      "model": "lastcitadel:block/tide/chart_14",
+      "y": 0
+    },
+    "facing=east,piece=14": {
+      "model": "lastcitadel:block/tide/chart_14",
+      "y": 90
+    },
+    "facing=south,piece=14": {
+      "model": "lastcitadel:block/tide/chart_14",
+      "y": 180
+    },
+    "facing=west,piece=14": {
+      "model": "lastcitadel:block/tide/chart_14",
+      "y": 270
+    },
+    "facing=north,piece=15": {
+      "model": "lastcitadel:block/tide/chart_15",
+      "y": 0
+    },
+    "facing=east,piece=15": {
+      "model": "lastcitadel:block/tide/chart_15",
+      "y": 90
+    },
+    "facing=south,piece=15": {
+      "model": "lastcitadel:block/tide/chart_15",
+      "y": 180
+    },
+    "facing=west,piece=15": {
+      "model": "lastcitadel:block/tide/chart_15",
+      "y": 270
+    },
+    "facing=north,piece=16": {
+      "model": "lastcitadel:block/tide/chart_16",
+      "y": 0
+    },
+    "facing=east,piece=16": {
+      "model": "lastcitadel:block/tide/chart_16",
+      "y": 90
+    },
+    "facing=south,piece=16": {
+      "model": "lastcitadel:block/tide/chart_16",
+      "y": 180
+    },
+    "facing=west,piece=16": {
+      "model": "lastcitadel:block/tide/chart_16",
+      "y": 270
+    },
+    "facing=north,piece=17": {
+      "model": "lastcitadel:block/tide/chart_17",
+      "y": 0
+    },
+    "facing=east,piece=17": {
+      "model": "lastcitadel:block/tide/chart_17",
+      "y": 90
+    },
+    "facing=south,piece=17": {
+      "model": "lastcitadel:block/tide/chart_17",
+      "y": 180
+    },
+    "facing=west,piece=17": {
+      "model": "lastcitadel:block/tide/chart_17",
+      "y": 270
+    },
+    "facing=north,piece=18": {
+      "model": "lastcitadel:block/tide/chart_18",
+      "y": 0
+    },
+    "facing=east,piece=18": {
+      "model": "lastcitadel:block/tide/chart_18",
+      "y": 90
+    },
+    "facing=south,piece=18": {
+      "model": "lastcitadel:block/tide/chart_18",
+      "y": 180
+    },
+    "facing=west,piece=18": {
+      "model": "lastcitadel:block/tide/chart_18",
+      "y": 270
+    },
+    "facing=north,piece=19": {
+      "model": "lastcitadel:block/tide/chart_19",
+      "y": 0
+    },
+    "facing=east,piece=19": {
+      "model": "lastcitadel:block/tide/chart_19",
+      "y": 90
+    },
+    "facing=south,piece=19": {
+      "model": "lastcitadel:block/tide/chart_19",
+      "y": 180
+    },
+    "facing=west,piece=19": {
+      "model": "lastcitadel:block/tide/chart_19",
+      "y": 270
+    },
+    "facing=north,piece=20": {
+      "model": "lastcitadel:block/tide/chart_20",
+      "y": 0
+    },
+    "facing=east,piece=20": {
+      "model": "lastcitadel:block/tide/chart_20",
+      "y": 90
+    },
+    "facing=south,piece=20": {
+      "model": "lastcitadel:block/tide/chart_20",
+      "y": 180
+    },
+    "facing=west,piece=20": {
+      "model": "lastcitadel:block/tide/chart_20",
+      "y": 270
+    },
+    "facing=north,piece=21": {
+      "model": "lastcitadel:block/tide/chart_21",
+      "y": 0
+    },
+    "facing=east,piece=21": {
+      "model": "lastcitadel:block/tide/chart_21",
+      "y": 90
+    },
+    "facing=south,piece=21": {
+      "model": "lastcitadel:block/tide/chart_21",
+      "y": 180
+    },
+    "facing=west,piece=21": {
+      "model": "lastcitadel:block/tide/chart_21",
+      "y": 270
+    },
+    "facing=north,piece=22": {
+      "model": "lastcitadel:block/tide/chart_22",
+      "y": 0
+    },
+    "facing=east,piece=22": {
+      "model": "lastcitadel:block/tide/chart_22",
+      "y": 90
+    },
+    "facing=south,piece=22": {
+      "model": "lastcitadel:block/tide/chart_22",
+      "y": 180
+    },
+    "facing=west,piece=22": {
+      "model": "lastcitadel:block/tide/chart_22",
+      "y": 270
+    },
+    "facing=north,piece=23": {
+      "model": "lastcitadel:block/tide/chart_23",
+      "y": 0
+    },
+    "facing=east,piece=23": {
+      "model": "lastcitadel:block/tide/chart_23",
+      "y": 90
+    },
+    "facing=south,piece=23": {
+      "model": "lastcitadel:block/tide/chart_23",
+      "y": 180
+    },
+    "facing=west,piece=23": {
+      "model": "lastcitadel:block/tide/chart_23",
+      "y": 270
+    },
+    "facing=north,piece=24": {
+      "model": "lastcitadel:block/tide/chart_24",
+      "y": 0
+    },
+    "facing=east,piece=24": {
+      "model": "lastcitadel:block/tide/chart_24",
+      "y": 90
+    },
+    "facing=south,piece=24": {
+      "model": "lastcitadel:block/tide/chart_24",
+      "y": 180
+    },
+    "facing=west,piece=24": {
+      "model": "lastcitadel:block/tide/chart_24",
+      "y": 270
+    },
+    "facing=north,piece=25": {
+      "model": "lastcitadel:block/tide/chart_25",
+      "y": 0
+    },
+    "facing=east,piece=25": {
+      "model": "lastcitadel:block/tide/chart_25",
+      "y": 90
+    },
+    "facing=south,piece=25": {
+      "model": "lastcitadel:block/tide/chart_25",
+      "y": 180
+    },
+    "facing=west,piece=25": {
+      "model": "lastcitadel:block/tide/chart_25",
+      "y": 270
+    },
+    "facing=north,piece=26": {
+      "model": "lastcitadel:block/tide/chart_26",
+      "y": 0
+    },
+    "facing=east,piece=26": {
+      "model": "lastcitadel:block/tide/chart_26",
+      "y": 90
+    },
+    "facing=south,piece=26": {
+      "model": "lastcitadel:block/tide/chart_26",
+      "y": 180
+    },
+    "facing=west,piece=26": {
+      "model": "lastcitadel:block/tide/chart_26",
+      "y": 270
+    },
+    "facing=north,piece=27": {
+      "model": "lastcitadel:block/tide/chart_27",
+      "y": 0
+    },
+    "facing=east,piece=27": {
+      "model": "lastcitadel:block/tide/chart_27",
+      "y": 90
+    },
+    "facing=south,piece=27": {
+      "model": "lastcitadel:block/tide/chart_27",
+      "y": 180
+    },
+    "facing=west,piece=27": {
+      "model": "lastcitadel:block/tide/chart_27",
+      "y": 270
+    },
+    "facing=north,piece=28": {
+      "model": "lastcitadel:block/tide/chart_28",
+      "y": 0
+    },
+    "facing=east,piece=28": {
+      "model": "lastcitadel:block/tide/chart_28",
+      "y": 90
+    },
+    "facing=south,piece=28": {
+      "model": "lastcitadel:block/tide/chart_28",
+      "y": 180
+    },
+    "facing=west,piece=28": {
+      "model": "lastcitadel:block/tide/chart_28",
+      "y": 270
+    },
+    "facing=north,piece=29": {
+      "model": "lastcitadel:block/tide/chart_29",
+      "y": 0
+    },
+    "facing=east,piece=29": {
+      "model": "lastcitadel:block/tide/chart_29",
+      "y": 90
+    },
+    "facing=south,piece=29": {
+      "model": "lastcitadel:block/tide/chart_29",
+      "y": 180
+    },
+    "facing=west,piece=29": {
+      "model": "lastcitadel:block/tide/chart_29",
+      "y": 270
+    },
+    "facing=north,piece=30": {
+      "model": "lastcitadel:block/tide/chart_30",
+      "y": 0
+    },
+    "facing=east,piece=30": {
+      "model": "lastcitadel:block/tide/chart_30",
+      "y": 90
+    },
+    "facing=south,piece=30": {
+      "model": "lastcitadel:block/tide/chart_30",
+      "y": 180
+    },
+    "facing=west,piece=30": {
+      "model": "lastcitadel:block/tide/chart_30",
+      "y": 270
+    }
+  }
+}
