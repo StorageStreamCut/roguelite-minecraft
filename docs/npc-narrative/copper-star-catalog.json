@@ -1,0 +1,535 @@
+{
+  "schema": 1,
+  "sceneId": "lastcitadel:scene/copper_star_evening",
+  "title": "Медная звезда · вечерний цикл (эталон F-R01)",
+  "status": "WAITING_FOR_APPROVAL",
+  "locale": "ru_RU",
+  "rules": {
+    "maxCharsPerLine": 64,
+    "displayDurationSec": [2.8, 4.0],
+    "dialogueTurnGapSec": [1.4, 2.4],
+    "listenRadiusBlocks": 8,
+    "playerGreetRadiusBlocks": 4.5,
+    "requireLineOfSight": true,
+    "maxConcurrentBubblesInRadius": 2,
+    "bubbleCapRadiusBlocks": 10,
+    "npcGlobalCooldownSec": 8,
+    "noImmediateRepeatVariant": true,
+    "hostileInSafeLobby": false,
+    "interruptPolicy": "yield_briefly_then_resume_routine"
+  },
+  "zones": [
+    { "id": "bridge_door", "label": "Мост и входная арка", "markerRef": "door:hall", "localApprox": [23, 5, 2] },
+    { "id": "bar", "label": "Барная стойка", "markerRef": "NPC/innkeeper", "tidewatchAt": [66, 7, 173] },
+    { "id": "kitchen", "label": "Кухня и раздача", "markerRef": "NPC/cook", "tidewatchAt": [59, 7, 174] },
+    { "id": "tables", "label": "Общие столы", "markerRef": "NPC/guest", "tidewatchAt": [74, 7, 177] },
+    { "id": "hearth", "label": "Камин в центре зала", "markerRef": "TAVERN/tavern", "tidewatchAt": [69, 7, 173] },
+    { "id": "gallery", "label": "Галерея и стол «Четыре клятвы»", "markerRef": "NPC/minstrel", "tidewatchAt": [68, 13, 163] },
+    { "id": "terrace", "label": "Восточная терраса", "markerRef": "NPC/watchman", "tidewatchAt": [84, 13, 158] }
+  ],
+  "characters": [
+    {
+      "id": "lastcitadel:npc/copper_star/innkeeper",
+      "name": "Хольт",
+      "profession": "Трактирщик",
+      "figureId": "lastcitadel:npc/innkeeper",
+      "figureStatus": "D-R01_APPROVED",
+      "markerTag": "innkeeper",
+      "homeZone": "bar",
+      "routine": ["bar", "kitchen", "bar", "hearth", "bar"],
+      "personality": "Сухо-добродушный скряга, ворчит про сквозняк и долги, заботится о своих.",
+      "alignmentNote": "В старом Residents.java у B было «Яра · хозяйка таверны»; под мужской образ D-R01 предлагается имя Хольт, а Яра переносится на кухарку."
+    },
+    {
+      "id": "lastcitadel:npc/copper_star/cook",
+      "name": "Яра",
+      "profession": "Кухарка",
+      "figureId": "lastcitadel:npc/copper_star_cook_tbd",
+      "figureStatus": "NEEDS_MODEL_FROM_D",
+      "markerTag": "cook",
+      "homeZone": "kitchen",
+      "routine": ["kitchen", "bar", "kitchen"],
+      "personality": "Прямая, острая на язык, гордится кухней, не любит зевак за спиной.",
+      "alignmentNote": "Сохраняет существующее имя Яра из Residents.java."
+    },
+    {
+      "id": "lastcitadel:npc/copper_star/guest",
+      "name": "Феб",
+      "profession": "Портовый плотник",
+      "figureId": "lastcitadel:npc/copper_star_guest_tbd",
+      "figureStatus": "NEEDS_MODEL_FROM_D",
+      "markerTag": "guest",
+      "homeZone": "tables",
+      "routine": ["tables", "bar", "tables", "hearth", "tables"],
+      "personality": "Болтливый работяга, спорит про доски и гвозди, чинит мебель за эль.",
+      "alignmentNote": "Занимает существующий маркер NPC/guest."
+    },
+    {
+      "id": "lastcitadel:npc/copper_star/minstrel",
+      "name": "Даль",
+      "profession": "Менестрель",
+      "figureId": "lastcitadel:npc/copper_star_minstrel_tbd",
+      "figureStatus": "NEEDS_MODEL_FROM_D",
+      "markerTag": "minstrel",
+      "homeZone": "gallery",
+      "routine": ["gallery", "terrace", "gallery"],
+      "personality": "Ироничный и чуть ленивый, ворчит про порванные струны и пафосные заказы.",
+      "alignmentNote": "Занимает существующий маркер NPC/minstrel."
+    },
+    {
+      "id": "lastcitadel:npc/copper_star/watchman",
+      "name": "Орик",
+      "profession": "Дозорный на пересменке",
+      "figureId": "lastcitadel:npc/guard",
+      "figureStatus": "D-R01_APPROVED",
+      "markerTag": "watchman",
+      "homeZone": "terrace",
+      "routine": ["bridge_door", "hearth", "kitchen", "terrace"],
+      "personality": "Холодный и немногословный, строг к незнакомцам, верен своим.",
+      "alignmentNote": "Использует D-R01 guard; под низкой аркой скрывать watch_spear (hideInNeutral)."
+    },
+    {
+      "id": "lastcitadel:npc/copper_star/weaver",
+      "name": "Стефа",
+      "profession": "Ткачиха с пристани",
+      "figureId": "lastcitadel:npc/weaver",
+      "figureStatus": "D-R01_APPROVED",
+      "markerTag": null,
+      "homeZone": "tables",
+      "routine": ["bridge_door", "bar", "tables", "bridge_door"],
+      "personality": "Деловая, колючая к неряхам, бережёт сухое сукно от тумана и запаха рыбы.",
+      "alignmentNote": "Использует D-R01 weaver (suggestedMarkers: []); B при одобрении добавит точку маршрута."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "dlg_door_draft",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:weaver@bridge_door && near:innkeeper",
+      "zone": "bridge_door",
+      "priority": 3,
+      "cooldownSec": 180,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/innkeeper",
+          "addressee": "lastcitadel:npc/copper_star/weaver",
+          "variants": [
+            "Стефа, дверь тяни плотнее. Выдует весь жар.",
+            "Закрой створку! Опять туман в зал ползёт."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/copper_star/weaver",
+          "addressee": "lastcitadel:npc/copper_star/innkeeper",
+          "variants": [
+            "Сначала петлю смажь. Скрипит на весь причал.",
+            "Петля твоя заедает, а я виновата?"
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/copper_star/guest",
+          "addressee": "lastcitadel:npc/copper_star/innkeeper",
+          "variants": [
+            "Смажу к утру. Если эль без воды нальёшь.",
+            "У тебя и замок шатается. Я видел."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_wet_wood",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:cook+innkeeper@kitchen",
+      "zone": "kitchen",
+      "priority": 3,
+      "cooldownSec": 160,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/cook",
+          "addressee": "lastcitadel:npc/copper_star/innkeeper",
+          "variants": [
+            "Хольт, твои поленья шипят громче кастрюли.",
+            "Кто эти дрова в лужу сложил? Один дым."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/copper_star/innkeeper",
+          "addressee": "lastcitadel:npc/copper_star/cook",
+          "variants": [
+            "Брал сухие. На пристани всё за час отсыреет.",
+            "Дровник под крышей, просто ветер косой."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/copper_star/cook",
+          "addressee": "lastcitadel:npc/copper_star/innkeeper",
+          "variants": [
+            "Тогда сам дуй в печь. Лук уже глаза съел.",
+            "Меньше спорь, лучше щепы сухой принеси."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_fish_and_cloth",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:weaver+guest@tables",
+      "zone": "tables",
+      "priority": 3,
+      "cooldownSec": 170,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/weaver",
+          "addressee": "lastcitadel:npc/copper_star/guest",
+          "variants": [
+            "Отодвинь рукав. От него смолой и треской несёт.",
+            "Не клади опилки рядом с моим тюком."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/copper_star/guest",
+          "addressee": "lastcitadel:npc/copper_star/weaver",
+          "variants": [
+            "Это ж свежее сукно? Я думал, парусина.",
+            "Да я только присел! И руки чистые."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/copper_star/weaver",
+          "addressee": "lastcitadel:npc/copper_star/guest",
+          "variants": [
+            "Глаза протри, плотник. Две недели красила.",
+            "Чистые у него. Вон на манжете опилки."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_lute_and_guard",
+      "category": "npc_dialogue",
+      "trigger": "zone_pair:minstrel@gallery && watchman@(terrace|hearth)",
+      "zone": "gallery",
+      "priority": 2,
+      "cooldownSec": 190,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/minstrel",
+          "addressee": "lastcitadel:npc/copper_star/watchman",
+          "variants": [
+            "Орик, закажи что-то. А то вид мрачнее тучи.",
+            "Хоть ногой притопни. Для вида."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/copper_star/watchman",
+          "addressee": "lastcitadel:npc/copper_star/minstrel",
+          "variants": [
+            "Смени третью струну. Кот на крыше поёт чище.",
+            "Тише бренчи. Из-за тебя мост не слышу."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/copper_star/minstrel",
+          "addressee": "lastcitadel:npc/copper_star/watchman",
+          "variants": [
+            "Это не фальшь, это душа. Тебе не слышно.",
+            "Сброшу лютню — будешь слушать скрип балок."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_holt_chime_music",
+      "category": "npc_dialogue",
+      "trigger": "after_dialogue:dlg_lute_and_guard (chance=0.6)",
+      "zone": "bar",
+      "priority": 1,
+      "cooldownSec": 240,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/innkeeper",
+          "addressee": "lastcitadel:npc/copper_star/minstrel",
+          "variants": [
+            "Даль, кончай дразнить дозор. Он тут трезвый.",
+            "Не зли стража, мне ещё дверь на ночь запирать."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_bread_for_guard",
+      "category": "npc_dialogue",
+      "trigger": "npc_arrived:watchman@kitchen",
+      "zone": "kitchen",
+      "priority": 2,
+      "cooldownSec": 200,
+      "repeatLimit": "max_once_per_cycle",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/cook",
+          "addressee": "lastcitadel:npc/copper_star/watchman",
+          "variants": [
+            "Возьми горбушку, пока Хольт не пересчитал.",
+            "Руки погрей. На причале небось кости стынут."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/copper_star/watchman",
+          "addressee": "lastcitadel:npc/copper_star/cook",
+          "variants": [
+            "Спасибо, Яра.",
+            "Вкуснее казённой корки. Заберу."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_supper_reminder",
+      "category": "npc_dialogue",
+      "trigger": "phase_end:quiet_tavern",
+      "zone": "kitchen",
+      "priority": 1,
+      "cooldownSec": 220,
+      "repeatLimit": "no_consecutive_same_scene",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/cook",
+          "addressee": "lastcitadel:npc/copper_star/innkeeper",
+          "variants": [
+            "Тарелку с краю возьми. Остынет — не пожалею.",
+            "Свой ужин опять забыл? Ставь тряпку."
+          ]
+        },
+        {
+          "speaker": "lastcitadel:npc/copper_star/innkeeper",
+          "addressee": "lastcitadel:npc/copper_star/cook",
+          "variants": [
+            "Щас дотру стойку и сяду.",
+            "Поставь под полотенце, доем."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_stool_fixed",
+      "category": "chore_reaction",
+      "trigger": "chore_complete:guest_fix_stool@tables",
+      "zone": "tables",
+      "priority": 1,
+      "cooldownSec": 150,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/guest",
+          "addressee": "self",
+          "variants": [
+            "Вот. Теперь хоть вшестером садись.",
+            "Клин сел ровно. Не скрипит."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dlg_oaths_glance",
+      "category": "player_greeting",
+      "trigger": "player_near:gallery_oaths_table",
+      "zone": "gallery",
+      "priority": 2,
+      "cooldownSec": 90,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/minstrel",
+          "addressee": "player",
+          "variants": [
+            "Кости не мои. Но кто-то ждёт четвёртого.",
+            "Хороший угол, правда? Внизу шумнее."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_innkeeper_ok",
+      "category": "player_greeting",
+      "trigger": "player_approach:innkeeper (visitCount < 3)",
+      "zone": "bar",
+      "priority": 2,
+      "cooldownSec": 45,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/innkeeper",
+          "addressee": "player",
+          "variants": [
+            "С моста тянет сыростью. Греться — к очагу.",
+            "Свободный стул у окна. Грязь оставь на коврике.",
+            "Заходи. Налей бы что — да кружки не домыты."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_innkeeper_grumpy",
+      "category": "player_unfriendly",
+      "trigger": "player_approach:innkeeper (visitCount >= 3 in 60s)",
+      "zone": "bar",
+      "priority": 3,
+      "cooldownSec": 60,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/innkeeper",
+          "addressee": "player",
+          "variants": [
+            "Я тебе всё сказал. Не задерживай стойку.",
+            "Если не пьёшь и не платишь — дай другим пройти."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_cook_busy",
+      "category": "player_unfriendly",
+      "trigger": "player_approach:cook (during_chore)",
+      "zone": "kitchen",
+      "priority": 2,
+      "cooldownSec": 40,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/cook",
+          "addressee": "player",
+          "variants": [
+            "Не стой за спиной! Щас горячим окачу.",
+            "Садись, пока горячее. Ложку у котла не хватай.",
+            "Проход к раздаче не загораживай."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_guest_friendly",
+      "category": "player_greeting",
+      "trigger": "player_approach:guest",
+      "zone": "tables",
+      "priority": 1,
+      "cooldownSec": 50,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/guest",
+          "addressee": "player",
+          "variants": [
+            "Осторожней с крайним стулом. Ещё не доклепал.",
+            "Дерево нынче сырое, сам посмотри.",
+            "Присядь, коли ноги гудят."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_minstrel_wry",
+      "category": "player_greeting",
+      "trigger": "player_approach:minstrel",
+      "zone": "gallery",
+      "priority": 1,
+      "cooldownSec": 55,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/minstrel",
+          "addressee": "player",
+          "variants": [
+            "Новое лицо. Только не проси песню про королей.",
+            "Если есть запасная струна — выслушаю жалобы.",
+            "Тихо у нас сегодня. Аж скучно."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_watchman_cold",
+      "category": "player_unfriendly",
+      "trigger": "player_approach:watchman",
+      "zone": "terrace",
+      "priority": 3,
+      "cooldownSec": 50,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/watchman",
+          "addressee": "player",
+          "variants": [
+            "Отойди от прохода. Мешаешь смотреть на дверь.",
+            "Разговаривать не настроен. Иди своим путём.",
+            "Не шарься по углам. У нас и без тебя хлопот."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "greet_weaver_prickly",
+      "category": "player_unfriendly",
+      "trigger": "player_approach:weaver",
+      "zone": "tables",
+      "priority": 2,
+      "cooldownSec": 55,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/weaver",
+          "addressee": "player",
+          "variants": [
+            "Ближе с мокрым плащом не подходи. Тюк намокнет.",
+            "Я не торгую. Мне бы просто обсохнуть.",
+            "Руки вытри, прежде чем край сукна щупать."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chore_innkeeper_idle",
+      "category": "ambient_monologue",
+      "trigger": "idle:innkeeper@bar",
+      "zone": "bar",
+      "priority": 0,
+      "cooldownSec": 90,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/innkeeper",
+          "addressee": "self",
+          "variants": [
+            "Три чёрточки за Фебом. Или четыре?..",
+            "Опять кто-то кружку в камин утащил.",
+            "Лампа на входе мигает. Надо масла долить."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chore_weaver_idle",
+      "category": "ambient_monologue",
+      "trigger": "idle:weaver@tables",
+      "zone": "tables",
+      "priority": 0,
+      "cooldownSec": 100,
+      "repeatLimit": "no_consecutive_same_variant",
+      "turns": [
+        {
+          "speaker": "lastcitadel:npc/copper_star/weaver",
+          "addressee": "self",
+          "variants": [
+            "Ну и туман с севера. Всё насквозь пробирает.",
+            "Посижу ещё чуть-чуть — и обратно к станкам."
+          ]
+        }
+      ]
+    }
+  ]
+}
