@@ -1,0 +1,492 @@
+{
+  "batch": "02",
+  "state": "WAITING_FOR_APPROVAL",
+  "branch": "feature/npc-lab-experiments",
+  "source_commit": "d91a63a3f4c803dd68231d2c87a046d3d5f179ba",
+  "release": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/untagged-33c0ff0211ce0444f2bb",
+  "release_id": 507269056,
+  "release_state": "DRAFT_OWNER_REVIEW",
+  "previous_approved_commit": "91bcc5b5068d68dcc6f052f53ed29697dda41a5c",
+  "reference_commit": "a6ad1a79ca6c6b98931d3d6b762ab0d2af3475b4",
+  "preview": "Blender 4.3.2, not Minecraft",
+  "npc": [
+    {
+      "id": "LAB-003",
+      "name": "Рута",
+      "profession": "Сапожница",
+      "state": "WAITING_FOR_APPROVAL",
+      "agent": "npc03_cobbler",
+      "directory": "npc-003-cobbler",
+      "cuboids": 113,
+      "source_files": {
+        "ruta-cobbler.bbmodel": {
+          "sha256": "65214766b64ac1d6c78acac5a5eafb6935ef67986d4c7c33cb9fe97892ba8295",
+          "bytes": 1234207
+        },
+        "ruta-cobbler.blend": {
+          "sha256": "4f5ebdc9acc20ccbc20a772bc9ecc38fd348630e35f2a325cc00f2f550b2c7ff",
+          "bytes": 661655
+        },
+        "cobbler-atlas.png": {
+          "sha256": "075151d80120a1ba369e306c219d4b7f6527b65877bb6503fd21cd006cbeaea0",
+          "bytes": 39428
+        }
+      },
+      "clips": [
+        {
+          "local_id": "idle",
+          "duration_seconds": 3,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "walk",
+          "duration_seconds": 1.125,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "inspect_welt",
+          "duration_seconds": 3.7,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "buff_heel",
+          "duration_seconds": 3.6,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "start_to_walk",
+          "duration_seconds": 0.75,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "walk_to_rest",
+          "duration_seconds": 0.78,
+          "status": "WAITING_FOR_APPROVAL"
+        }
+      ],
+      "videos": {
+        "NPC-003-Cobbler-1x.mp4": {
+          "sha256": "466df0a3869b5c50701cd99b4ad0ed5b5bc7b1cc0bd40186807e62db9dcfac67",
+          "bytes": 639960,
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-33c0ff0211ce0444f2bb/NPC-003-Cobbler-1x.mp4",
+          "speed": "1×",
+          "duration_seconds": 13.083333,
+          "resolution": [
+            1280,
+            720
+          ],
+          "fps": "24/1",
+          "frames": 314
+        },
+        "NPC-003-Cobbler-025x.mp4": {
+          "sha256": "f33d6ca20ddc3d05cf7da68fe413cdd5b386b5d1530c1fbf2d02cf1036020dde",
+          "bytes": 1097558,
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-33c0ff0211ce0444f2bb/NPC-003-Cobbler-025x.mp4",
+          "speed": "0.25×",
+          "duration_seconds": 52.333333,
+          "resolution": [
+            1280,
+            720
+          ],
+          "fps": "24/1",
+          "frames": 1256
+        }
+      }
+    },
+    {
+      "id": "LAB-004",
+      "name": "Марек",
+      "profession": "Полевой аптекарь",
+      "state": "WAITING_FOR_APPROVAL",
+      "agent": "npc04_apothecary",
+      "directory": "npc-004-apothecary",
+      "cuboids": 121,
+      "source_files": {
+        "apothecary.bbmodel": {
+          "sha256": "a85a2f9a7d43f12c6759773a59cbe233c84e110b50fda04db81700fe12ef741e",
+          "bytes": 933427
+        },
+        "apothecary.blend": {
+          "sha256": "95fcd0fcbe649b6b4770195147b023786c1d73579e632a00ad824298e0291b03",
+          "bytes": 323053
+        },
+        "apothecary-atlas.png": {
+          "sha256": "4784ea5bcee565b6664652f843f9b9739e52f28f8dc72e3f81b4a07a8d30d737",
+          "bytes": 45562
+        }
+      },
+      "clips": [
+        {
+          "local_id": "idle",
+          "duration_seconds": 3.2,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "walk",
+          "duration_seconds": 1.28,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "assess_specimen",
+          "duration_seconds": 3.4,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "arrival",
+          "duration_seconds": 3.92,
+          "status": "WAITING_FOR_APPROVAL"
+        }
+      ],
+      "videos": {
+        "NPC-004-Apothecary-1x.mp4": {
+          "sha256": "6072b7573a933efe03df1ea5a1be33a2d17a4f908a70cba5e01ff79b3a3d0550",
+          "bytes": 620908,
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-33c0ff0211ce0444f2bb/NPC-004-Apothecary-1x.mp4",
+          "speed": "1×",
+          "duration_seconds": 11.24,
+          "resolution": [
+            1280,
+            720
+          ],
+          "fps": "25/1",
+          "frames": 281
+        },
+        "NPC-004-Apothecary-025x.mp4": {
+          "sha256": "7aa0cbf59bb5564dca02f227bd86dd873d5768e97d41ae6d2373a68bf7f532e0",
+          "bytes": 1389964,
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-33c0ff0211ce0444f2bb/NPC-004-Apothecary-025x.mp4",
+          "speed": "0.25×",
+          "duration_seconds": 44.96,
+          "resolution": [
+            1280,
+            720
+          ],
+          "fps": "25/1",
+          "frames": 1124
+        }
+      }
+    },
+    {
+      "id": "LAB-005",
+      "name": "Весна",
+      "profession": "Стеклодув",
+      "state": "WAITING_FOR_APPROVAL",
+      "agent": "npc05_glassblower",
+      "directory": "npc-005-glassblower",
+      "cuboids": 93,
+      "source_files": {
+        "vesna-emberglass.bbmodel": {
+          "sha256": "c826b6fa4f5b1b08f646bb2c29958de67411aa4e50587c3a3dd0871bfeb9e270",
+          "bytes": 611283
+        },
+        "vesna-workshop.blend": {
+          "sha256": "3508d10a1f61d74e952d780ef5aa0cf986dbd97545ac65464b5485c55e0746ae",
+          "bytes": 316827
+        },
+        "vesna-atlas.png": {
+          "sha256": "fe56b589d6431c2d8c354a80d8bffa6dfe765580290c7351da4274df8f991995",
+          "bytes": 6136
+        }
+      },
+      "clips": [
+        {
+          "local_id": "idle",
+          "duration_seconds": 2,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "walk",
+          "duration_seconds": 1.25,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "start",
+          "duration_seconds": 1.125,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "stop",
+          "duration_seconds": 1.125,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "inspect_glass",
+          "duration_seconds": 4,
+          "status": "WAITING_FOR_APPROVAL"
+        }
+      ],
+      "videos": {
+        "NPC-005-Glassblower-025x.mp4": {
+          "sha256": "fef433a7c2dc76bfdabf6b3c0accc9ca150f76bc44e79c7422357b263651e51c",
+          "bytes": 3464965,
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-33c0ff0211ce0444f2bb/NPC-005-Glassblower-025x.mp4",
+          "speed": "0.25×",
+          "duration_seconds": 43.0,
+          "resolution": [
+            1280,
+            720
+          ],
+          "fps": "24/1",
+          "frames": 1032
+        },
+        "NPC-005-Glassblower-1x.mp4": {
+          "sha256": "b8fd76df7ac4c50ec278510e800c848e0d91e7c99bb2267814e4b1b893480306",
+          "bytes": 1678349,
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-33c0ff0211ce0444f2bb/NPC-005-Glassblower-1x.mp4",
+          "speed": "1×",
+          "duration_seconds": 10.75,
+          "resolution": [
+            1280,
+            720
+          ],
+          "fps": "24/1",
+          "frames": 258
+        }
+      }
+    },
+    {
+      "id": "LAB-006",
+      "name": "Ада",
+      "profession": "Пасечница",
+      "state": "WAITING_FOR_APPROVAL",
+      "agent": "npc06_beekeeper",
+      "directory": "npc-006-beekeeper",
+      "cuboids": 123,
+      "source_files": {
+        "wax-stair-beekeeper.bbmodel": {
+          "sha256": "67826d74c42e1f0ea7703a35bdedd72f10f03b29901a507ae56551ca39b7c705",
+          "bytes": 673318
+        },
+        "wax-stair-beekeeper.blend": {
+          "sha256": "be527123f1ad1f96a771f8aaad091487269c1d506bac56b596a0245e950000d3",
+          "bytes": 347281
+        },
+        "wax-stair.png": {
+          "sha256": "1054e69b5e6c718e82165e1dfb78b5a0b1b6d024a8cc4e3d31e96b45f5fd85bb",
+          "bytes": 98813
+        }
+      },
+      "clips": [
+        {
+          "local_id": "idle",
+          "duration_seconds": 4.0,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "walk",
+          "duration_seconds": 1.25,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "start_walk",
+          "duration_seconds": 1.25,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "stop_walk",
+          "duration_seconds": 1.25,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "inspect_comb",
+          "duration_seconds": 4.25,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "work_bellows",
+          "duration_seconds": 3.5833333,
+          "status": "WAITING_FOR_APPROVAL"
+        }
+      ],
+      "videos": {
+        "NPC-006-Wax-Stair-1x.mp4": {
+          "sha256": "f423d7489477d6cfc545ca852456afeee94d200f48a443ff02f22d681838a586",
+          "bytes": 1341042,
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-33c0ff0211ce0444f2bb/NPC-006-Wax-Stair-1x.mp4",
+          "speed": "1×",
+          "duration_seconds": 19.083333,
+          "resolution": [
+            1280,
+            720
+          ],
+          "fps": "24/1",
+          "frames": 458
+        },
+        "NPC-006-Wax-Stair-025x.mp4": {
+          "sha256": "8c1de805bb83b738b449af715d9e4ec7a6dcc4dd069be9564e5e85f3d4d65e9b",
+          "bytes": 3014693,
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-33c0ff0211ce0444f2bb/NPC-006-Wax-Stair-025x.mp4",
+          "speed": "0.25×",
+          "duration_seconds": 76.333333,
+          "resolution": [
+            1280,
+            720
+          ],
+          "fps": "24/1",
+          "frames": 1832
+        }
+      }
+    },
+    {
+      "id": "LAB-007",
+      "name": "Мара",
+      "profession": "Смотрительница Тисовых ступеней",
+      "state": "WAITING_FOR_APPROVAL",
+      "agent": "npc07_undertaker",
+      "directory": "npc-007-undertaker",
+      "cuboids": 111,
+      "source_files": {
+        "Mara.bbmodel": {
+          "sha256": "e29ac88009dfa8600b3164392b398298eb4aeed4b526dc21f75015b131dda9eb",
+          "bytes": 2306338
+        },
+        "Mara.blend": {
+          "sha256": "fb6db9dd2119313928238d6b8165c2c68901b6c8b091c6ffa1ff601aaf08a95b",
+          "bytes": 4814104
+        },
+        "Mara-atlas.png": {
+          "sha256": "3cd75ff36ecdaa167f3ec0d86338b4f4947f53820129f37401056b9475e74ea9",
+          "bytes": 15918
+        }
+      },
+      "clips": [
+        {
+          "local_id": "idle",
+          "duration_seconds": 3.2,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "start_walk",
+          "duration_seconds": 2.6,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "walk",
+          "duration_seconds": 1.3,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "stop_walk",
+          "duration_seconds": 2.6,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "inspect_reeds",
+          "duration_seconds": 3.8,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "silent_salute",
+          "duration_seconds": 4.3,
+          "status": "WAITING_FOR_APPROVAL"
+        }
+      ],
+      "videos": {
+        "NPC-007-Mara-025x.mp4": {
+          "sha256": "15fea565e9dec0c1fd1144c8132a77f274cc43b06a0d5d722bb26d95b5b38266",
+          "bytes": 2481612,
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-33c0ff0211ce0444f2bb/NPC-007-Mara-025x.mp4",
+          "speed": "0.25×",
+          "duration_seconds": 75.666667,
+          "resolution": [
+            960,
+            640
+          ],
+          "fps": "24/1",
+          "frames": 1816
+        },
+        "NPC-007-Mara-1x.mp4": {
+          "sha256": "8f0664439e2b61568da9a56355b51551bf5afe9b0b397108a38fe21de685d719",
+          "bytes": 998308,
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-33c0ff0211ce0444f2bb/NPC-007-Mara-1x.mp4",
+          "speed": "1×",
+          "duration_seconds": 18.916667,
+          "resolution": [
+            960,
+            640
+          ],
+          "fps": "24/1",
+          "frames": 454
+        }
+      }
+    },
+    {
+      "id": "LAB-008",
+      "name": "Иво",
+      "profession": "Трубочист",
+      "state": "WAITING_FOR_APPROVAL",
+      "agent": "npc08_sweep",
+      "directory": "npc-008-sweep",
+      "cuboids": 126,
+      "source_files": {
+        "sweep.bbmodel": {
+          "sha256": "44c103ab44d27592fad28c26ad980f0ecff720d409138b7cd148fccfd9431902",
+          "bytes": 742745
+        },
+        "sweep.blend": {
+          "sha256": "669dcc4d783b8064d595d5641245557d86df78e6278184b0efbb9f8f8038a154",
+          "bytes": 308741
+        },
+        "sweep-atlas.png": {
+          "sha256": "df50f4f3093bf4d703357e4bdd2f9fef8ca02ac90ba9e51f3534c89c127b02ef",
+          "bytes": 35720
+        }
+      },
+      "clips": [
+        {
+          "local_id": "idle",
+          "duration_seconds": 3.0,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "walk",
+          "duration_seconds": 1.0833333333333333,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "sight_flue",
+          "duration_seconds": 3.3333333333333335,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "test_brush",
+          "duration_seconds": 3.4166666666666665,
+          "status": "WAITING_FOR_APPROVAL"
+        },
+        {
+          "local_id": "passage",
+          "duration_seconds": 5.0,
+          "status": "WAITING_FOR_APPROVAL"
+        }
+      ],
+      "videos": {
+        "NPC-008-Sweep-025x.mp4": {
+          "sha256": "b8de4af2fa28efa3e696854ebbc8a08c2a049a5dd60e780e2a758254eb094066",
+          "bytes": 1137823,
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-33c0ff0211ce0444f2bb/NPC-008-Sweep-025x.mp4",
+          "speed": "0.25×",
+          "duration_seconds": 67.666667,
+          "resolution": [
+            1280,
+            720
+          ],
+          "fps": "24/1",
+          "frames": 1624
+        },
+        "NPC-008-Sweep-1x.mp4": {
+          "sha256": "79202555ea2223fc8850021560104814ef443d9a4c518b8bcdaa62be24832b4d",
+          "bytes": 568698,
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-33c0ff0211ce0444f2bb/NPC-008-Sweep-1x.mp4",
+          "speed": "1×",
+          "duration_seconds": 16.916667,
+          "resolution": [
+            1280,
+            720
+          ],
+          "fps": "24/1",
+          "frames": 406
+        }
+      }
+    }
+  ]
+}
