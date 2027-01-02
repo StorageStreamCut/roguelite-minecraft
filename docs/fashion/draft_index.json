@@ -5872,6 +5872,1098 @@
         "neg_scale": 0,
         "bad_uv": 0
       }
+    },
+    "colorblock_90s_shell": {
+      "num": 62,
+      "code": "F05-02",
+      "id": "colorblock_90s_shell",
+      "name_ru": "Ветровка-колорблок 90-х",
+      "category": "track_jackets",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -9.24,
+        10.58,
+        -3.42
+      ],
+      "bbox_max": [
+        9.24,
+        26.3,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/colorblock_90s_shell.bbmodel",
+        "blend": "art/fashion/sources/colorblock_90s_shell.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/colorblock_90s_shell.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/colorblock_90s_shell.png",
+        "render_4view": "docs/handoff/fashion/renders/colorblock_90s_shell.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "17ad381054a12a71e9a4353d2540fe5e4d82c901f5fe65ce554467bad3ac74cb",
+        "figure_json": "86e5edecd34d1efbce2ac821d3f7235c26fbdde1e8c8d0047fe5ad4680568bd9",
+        "texture": "b9ab43267123bb4f0f932af9e22efb2647a90722ef93836eb511961d5728ad40",
+        "blend": "5b11566edeeebffbb4bdd4f17c4c3d472fa43c15a911d1b1f88b13a14e0f0319",
+        "render_4view": "1eed0ce071dffb8e4012348d7ec96dc11dcb03c6a021997993b10af56fd37d26"
+      },
+      "blend_bytes": 114929,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "raglan_sst_archive": {
+      "num": 63,
+      "code": "F05-03",
+      "id": "raglan_sst_archive",
+      "name_ru": "Олимпийка-реглан с контрастным рукавом",
+      "category": "track_jackets",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -8.48,
+        10.58,
+        -3.31
+      ],
+      "bbox_max": [
+        8.48,
+        25.6,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/raglan_sst_archive.bbmodel",
+        "blend": "art/fashion/sources/raglan_sst_archive.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/raglan_sst_archive.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/raglan_sst_archive.png",
+        "render_4view": "docs/handoff/fashion/renders/raglan_sst_archive.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "649d915acd3ad3814deb373e40dbfe09dc0a542b48280fabf875188e0eb4731f",
+        "figure_json": "e4fb6aa986dcd2128b8376a6b0ed41e7cc711a9abe7785e638062342886fc701",
+        "texture": "3a259bd214ae1f2a9686aecdbb38e977855175b9c293eba7ee27c78bb50a1841",
+        "blend": "1ced458bfbf1e6933399e7df1761c87220ec74e0ce1ccb508db3375827ca34f9",
+        "render_4view": "ccc536aa73c926fac347d161993f95776c1a5b07e39579d391f2f5aaddfb0478"
+      },
+      "blend_bytes": 111778,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "cropped_zip_moto_track": {
+      "num": 64,
+      "code": "F05-04",
+      "id": "cropped_zip_moto_track",
+      "name_ru": "Короткая спорт-куртка с косой линией",
+      "category": "track_jackets",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 10,
+      "tris": 120,
+      "bbox_min": [
+        -8.88,
+        10.58,
+        -3.15
+      ],
+      "bbox_max": [
+        8.88,
+        26.3,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/cropped_zip_moto_track.bbmodel",
+        "blend": "art/fashion/sources/cropped_zip_moto_track.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/cropped_zip_moto_track.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/cropped_zip_moto_track.png",
+        "render_4view": "docs/handoff/fashion/renders/cropped_zip_moto_track.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "8fb533a187990602811c2b72a6fbb5984f9d1724f4e1a85a1d68152615b584d2",
+        "figure_json": "a61f5b17c424d8b03a7ed93d30492b9e23e14a18938b20d0bf7b5c32c8e92560",
+        "texture": "6ddd64389c495087ea036f6b31b9f6a875d088079f6c3d0daae704288794ac31",
+        "blend": "a7a9a366b2dca7d528a49cd6616a7e2c17ac46cc81cb2753a7a0f5e85e0ea780",
+        "render_4view": "b4b8c8334068f60b05e2397f2a8f1392e2c3ea3c2bc74231d0d9e329e8682ae2"
+      },
+      "blend_bytes": 112934,
+      "blender_qa": {
+        "tris": 120,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "funnel_football_warm": {
+      "num": 65,
+      "code": "F05-05",
+      "id": "funnel_football_warm",
+      "name_ru": "Высоковоротная тренировочная куртка",
+      "category": "track_jackets",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -8.63,
+        10.58,
+        -3.39
+      ],
+      "bbox_max": [
+        8.63,
+        27.44,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/funnel_football_warm.bbmodel",
+        "blend": "art/fashion/sources/funnel_football_warm.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/funnel_football_warm.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/funnel_football_warm.png",
+        "render_4view": "docs/handoff/fashion/renders/funnel_football_warm.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "b517438245654193ef1fb23a9971f89207233b803ec40aa4838a76090ce388d7",
+        "figure_json": "039cd7234da0d54e4785b98c484a448c03f5a5fcfadcd1e64e0041c1e9250f8d",
+        "texture": "4596b178cdd5e6ba422c9b41c2842d56753d2393d7ca08cea3eea4090c0be132",
+        "blend": "72a4cfbaf89e95a240982fb57fdeafdc00eba7d04463bfd255befa703a9af225",
+        "render_4view": "a88016c679b62319230468aefdc6cd513e6ec4017b07397106d9a9282f0a22a6"
+      },
+      "blend_bytes": 112096,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "asymm_track_splice": {
+      "num": 66,
+      "code": "F05-06",
+      "id": "asymm_track_splice",
+      "name_ru": "Сшитая из двух олимпиек",
+      "category": "track_jackets",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -8.78,
+        10.58,
+        -3.21
+      ],
+      "bbox_max": [
+        8.78,
+        26.3,
+        3.21
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/asymm_track_splice.bbmodel",
+        "blend": "art/fashion/sources/asymm_track_splice.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/asymm_track_splice.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/asymm_track_splice.png",
+        "render_4view": "docs/handoff/fashion/renders/asymm_track_splice.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "5523913e4acf7fc6014dbb151b815296b03735c3202069077fe303e16fcfc88b",
+        "figure_json": "8b8f5a83597fd251c528659be17a477cd1fb017b275f99011c4792a7b206eb5b",
+        "texture": "f0e6531c52e860f2ea249e04b1cdbe5f99032aca3e38000811659e0157e0afa9",
+        "blend": "5565a7b7a8e7dc8f85526cdf2c16469e3068c2860b005d89cc0cce5b5ca8188f",
+        "render_4view": "dbca35ff5e8efa261af7a69bb50c2a20c971d8c1ef583afdfd8bf4dba3122dc9"
+      },
+      "blend_bytes": 113831,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "crinkle_anorak_track": {
+      "num": 67,
+      "code": "F05-07",
+      "id": "crinkle_anorak_track",
+      "name_ru": "Анорак-олимпийка с огромным карманом",
+      "category": "track_jackets",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -9.29,
+        10.58,
+        -3.15
+      ],
+      "bbox_max": [
+        9.29,
+        27.5,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/crinkle_anorak_track.bbmodel",
+        "blend": "art/fashion/sources/crinkle_anorak_track.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/crinkle_anorak_track.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/crinkle_anorak_track.png",
+        "render_4view": "docs/handoff/fashion/renders/crinkle_anorak_track.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "6f4935298f7f595ed625a433d3658916255a764da3762b5db886f57e0ceddd2d",
+        "figure_json": "66d2249cdd7e8e35e65fd9a58c8546dee3220651e71025f88385d9b67a95ca3c",
+        "texture": "4257b5cf5460f2eae3c7548bf89db1864b1c9e9063cd7569de09317a21def42a",
+        "blend": "31e4333fbfa5080accc23fc6c398cf942395848da3faec319c7a3d8f94b38b6f",
+        "render_4view": "bb2a872bd8a08e6b2895d22472c58f805b6a31e89c1f79b1b3066f6a724c1b97"
+      },
+      "blend_bytes": 114103,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "velour_archive_top": {
+      "num": 68,
+      "code": "F05-08",
+      "id": "velour_archive_top",
+      "name_ru": "Велюровая архивная олимпийка",
+      "category": "track_jackets",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 10,
+      "tris": 120,
+      "bbox_min": [
+        -8.78,
+        10.58,
+        -3.15
+      ],
+      "bbox_max": [
+        8.78,
+        26.3,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/velour_archive_top.bbmodel",
+        "blend": "art/fashion/sources/velour_archive_top.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/velour_archive_top.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/velour_archive_top.png",
+        "render_4view": "docs/handoff/fashion/renders/velour_archive_top.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "7457c064238a14fb458fbe6f422c70a91622cd6b7a8108f630aa5ff266da38d5",
+        "figure_json": "d48c8fc3c5a71f85882a27d38ef6e45aa12e568aef8ce1be84dd48e39d416513",
+        "texture": "f02f6b1e17780e24a4c2a83710f9ca409d3ac3d085e21ee14727ee8b75d15fd1",
+        "blend": "214a8b6cf28090f3009aa4464e268b13f39c27745374f6dd75f591a65ef7417e",
+        "render_4view": "8e88677cb62a8c44f2426498e889e043567b2db8825242a3e18a90220f7b3356"
+      },
+      "blend_bytes": 114509,
+      "blender_qa": {
+        "tris": 120,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "mesh_panel_runner": {
+      "num": 69,
+      "code": "F05-09",
+      "id": "mesh_panel_runner",
+      "name_ru": "Беговая олимпийка со вставками сетки",
+      "category": "track_jackets",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 10,
+      "tris": 120,
+      "bbox_min": [
+        -8.73,
+        10.58,
+        -3.15
+      ],
+      "bbox_max": [
+        8.73,
+        26.3,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/mesh_panel_runner.bbmodel",
+        "blend": "art/fashion/sources/mesh_panel_runner.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/mesh_panel_runner.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/mesh_panel_runner.png",
+        "render_4view": "docs/handoff/fashion/renders/mesh_panel_runner.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "d302c1c9160c668ffbbc8f5c6d9701bc378eda40c4a8a8ed054e30ce0511d34e",
+        "figure_json": "dc2298f810c3d9611babc39756f6a4ec1d0e30a71d999e4ad90dfa892283ce34",
+        "texture": "fbd49e2cab033166afc441aa214f4a9531395fd86befc0d050699831917cb677",
+        "blend": "4bc1877cb2efda0dcb6c905eac8b597445579f11b866a1e492bc04b60de169a6",
+        "render_4view": "aa30853764e01c7d757287e4e7f4695334b3e4be46148a30d79fdce9548c6e55"
+      },
+      "blend_bytes": 114329,
+      "blender_qa": {
+        "tris": 120,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "snap_collar_warm": {
+      "num": 70,
+      "code": "F05-10",
+      "id": "snap_collar_warm",
+      "name_ru": "Тренировочная олимпийка на кнопках",
+      "category": "track_jackets",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 16,
+      "tris": 192,
+      "bbox_min": [
+        -8.78,
+        10.58,
+        -3.49
+      ],
+      "bbox_max": [
+        8.78,
+        26.3,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/snap_collar_warm.bbmodel",
+        "blend": "art/fashion/sources/snap_collar_warm.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/snap_collar_warm.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/snap_collar_warm.png",
+        "render_4view": "docs/handoff/fashion/renders/snap_collar_warm.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "4c701a43bf51ed1f2a5cd3f15dc11ac6f0eb8a1818653a3d5e26546da102e6bd",
+        "figure_json": "22e27db065a0fe054fa06347eb7abdb37d83ed790cb6763e1365446a678c7528",
+        "texture": "4b258410126120c1f909d9f687aac76da705417d764de38db95d555458363ac6",
+        "blend": "86e82e1952cd8ced3c966b3fa03ce7135f9421cd24b62bfb8ceabb2c66d4a7fa",
+        "render_4view": "78b051aa1f4a0099a3e6047eebc9f77194e444787e84586c01f69bdb7a13e25d"
+      },
+      "blend_bytes": 115112,
+      "blender_qa": {
+        "tris": 192,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "raw_edge_fleece_track": {
+      "num": 71,
+      "code": "F05-11",
+      "id": "raw_edge_fleece_track",
+      "name_ru": "Олимпийка из варёного флиса",
+      "category": "track_jackets",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 6,
+      "tris": 72,
+      "bbox_min": [
+        -8.73,
+        10.58,
+        -3.15
+      ],
+      "bbox_max": [
+        8.73,
+        26.3,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/raw_edge_fleece_track.bbmodel",
+        "blend": "art/fashion/sources/raw_edge_fleece_track.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/raw_edge_fleece_track.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/raw_edge_fleece_track.png",
+        "render_4view": "docs/handoff/fashion/renders/raw_edge_fleece_track.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "16526a6a47180218b7a28686a139a49566351a5f7c5ff49f9649a04d7e5ef874",
+        "figure_json": "60942e24ece3c9793f6a051f4834b59a72a70af16dbff90663c7ce39ba0a0f3d",
+        "texture": "8970dfd49322d1d1416bf623a8549bddad3d69e75e5bfc9ce5a46e1e560ee3da",
+        "blend": "16014f80f8fef2c130801635a2ecd925d4104fa759138027acd315d300ef393a",
+        "render_4view": "1b6f784ca0b2a969e187a809d64326287522b9e82f8f6891fb8736febfe2bb12"
+      },
+      "blend_bytes": 113894,
+      "blender_qa": {
+        "tris": 72,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "longline_track_tunic": {
+      "num": 72,
+      "code": "F05-12",
+      "id": "longline_track_tunic",
+      "name_ru": "Удлинённая олимпийка до бедра",
+      "category": "track_jackets",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 10,
+      "tris": 120,
+      "bbox_min": [
+        -8.73,
+        7.0,
+        -3.15
+      ],
+      "bbox_max": [
+        8.73,
+        26.3,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/longline_track_tunic.bbmodel",
+        "blend": "art/fashion/sources/longline_track_tunic.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/longline_track_tunic.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/longline_track_tunic.png",
+        "render_4view": "docs/handoff/fashion/renders/longline_track_tunic.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "b9fcc60e57a90e226ec4dac1b9f49e178c721bd85e19e13debc96e736624bc8d",
+        "figure_json": "200f525522a6e0b9bd358cb279518c9db8ab2b5922e0fc205e16daa1a9257913",
+        "texture": "64361c59227a0b43c307011eb4a294f5b558e090edd7efbc505c7b1c1b92abcd",
+        "blend": "f9d944b43505c81eec1ede9ed51de547b984810460d5912a5778cfde24679fbd",
+        "render_4view": "d8ad0b5fe51b3273a4d06cc4a34012a03062e73069639b75d5307a49a3de8bbd"
+      },
+      "blend_bytes": 113886,
+      "blender_qa": {
+        "tris": 120,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "hooded_piped_track": {
+      "num": 73,
+      "code": "F05-13",
+      "id": "hooded_piped_track",
+      "name_ru": "Архивная спорт-куртка с капюшоном",
+      "category": "track_jackets",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -8.83,
+        10.58,
+        -3.34
+      ],
+      "bbox_max": [
+        8.83,
+        27.5,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/hooded_piped_track.bbmodel",
+        "blend": "art/fashion/sources/hooded_piped_track.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/hooded_piped_track.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/hooded_piped_track.png",
+        "render_4view": "docs/handoff/fashion/renders/hooded_piped_track.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "8ac4bf83eb8dfca90b019a7a9c2af8eb462759f63463eebf183ac38764f46ee9",
+        "figure_json": "46179183e53fbfd67aa9bb75b18d0437f71603bfda0cb040a6eb8395f8d511d4",
+        "texture": "fb5d497dc464349bd1a6b10f8a321008698748eb1465bb76198125aedf695be6",
+        "blend": "89a9599fdd49a3adff8fb2f5ebd822efcbe3a4f8f23dda5e506cc251db7498b1",
+        "render_4view": "1b0586cb8f47a65a871a9095314df4b23314f81a3e5b2acd6ddcb2ff21d7bb15"
+      },
+      "blend_bytes": 116294,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "leather_shoulder_track": {
+      "num": 74,
+      "code": "F05-14",
+      "id": "leather_shoulder_track",
+      "name_ru": "Олимпийка с кожаными накладками",
+      "category": "track_jackets",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -8.73,
+        10.58,
+        -3.33
+      ],
+      "bbox_max": [
+        8.73,
+        26.3,
+        3.33
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/leather_shoulder_track.bbmodel",
+        "blend": "art/fashion/sources/leather_shoulder_track.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/leather_shoulder_track.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/leather_shoulder_track.png",
+        "render_4view": "docs/handoff/fashion/renders/leather_shoulder_track.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "669ce2143b106f70327009d0b555d4256f1874464e674e617f7f486a3eb349c7",
+        "figure_json": "4544aa1ed16af9cecb0d63b898ca97cf2e294b2d058a0f2f786c052fce6c9680",
+        "texture": "1862a50e653b6b9c4ce10527a7799b2eaef03fea394f6c568ce6836d36439693",
+        "blend": "25951a70276dc2915c021af592199519675a5169ce0f597d027fb758a8acf36c",
+        "render_4view": "8a2c4514c4baa77d069a8fd5d8c78b90d34a6415e2dee0e54b5bf8c333fb0399"
+      },
+      "blend_bytes": 116443,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "striped_collar_retro": {
+      "num": 75,
+      "code": "F05-15",
+      "id": "striped_collar_retro",
+      "name_ru": "Ретро-олимпийка с полосатым воротником",
+      "category": "track_jackets",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 10,
+      "tris": 120,
+      "bbox_min": [
+        -8.78,
+        10.58,
+        -3.15
+      ],
+      "bbox_max": [
+        8.78,
+        26.3,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/striped_collar_retro.bbmodel",
+        "blend": "art/fashion/sources/striped_collar_retro.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/striped_collar_retro.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/striped_collar_retro.png",
+        "render_4view": "docs/handoff/fashion/renders/striped_collar_retro.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "e4c906b6e4d4cba5039a3247086e32fd76791d05d18da88e5810f741c2819648",
+        "figure_json": "45c588f17dbb2f1c277275b485abaf2eceeb3d833bcb6ea1e4f1ef2972b7585e",
+        "texture": "f896c29e1ec8a191e94dbb7965714039a05d94e1dd9245b5269b713b51cda1b8",
+        "blend": "c1c49337e0033e5609ff37ed54269cf3ccdf31776c373112766eb0182c6d693a",
+        "render_4view": "6ff54b328f71e493e36f9e3196bf4b1e0f947e995bcaf559a7cf8d7d705734b2"
+      },
+      "blend_bytes": 114727,
+      "blender_qa": {
+        "tris": 120,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
     }
   }
 }
