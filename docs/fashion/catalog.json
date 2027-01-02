@@ -2,7 +2,7 @@
   "schema": 1,
   "collection": "FASHION-R01 — Archive / Streetwear",
   "branch": "feature/fashion-concepts",
-  "status": "WAITING_FOR_APPROVAL",
+  "status": "APPROVED",
   "date": "2027-01-02",
   "summary": {
     "total_concepts": 240,
@@ -19032,5 +19032,7 @@
       "category_ru": "Авангардные runway-вещи",
       "sketch": "items/240.webp"
     }
-  ]
+  ],
+  "approved_date": "2027-01-02",
+  "approved_baseline_sha": "658ed3b"
 }

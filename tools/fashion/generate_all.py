@@ -220,7 +220,7 @@ HTML_TEMPLATE = """<!doctype html>
   <h1>LastCitadel · FASHION-R01 — Archive / Streetwear</h1>
   <p class="sub">Автономный каталог (работает напрямую по <code>file://</code> без сервера, <b>0</b> сетевых запросов): <b>240 уникальных концептов</b> (16 категорий × 15), <b>36 цельных образов</b> и <b>24 приоритетных дизайна</b> (спереди / сбоку / сзади) для будущего первого 3D-пакета. Клик по любой картинке открывает её на весь экран.</p>
   <div class="badges">
-    <span class="badge gold">Статус: WAITING_FOR_APPROVAL</span>
+    <span class="badge gold">Статус: APPROVED (база 658ed3b)</span>
     <span class="badge">Ветка: feature/fashion-concepts</span>
     <span class="badge">3D пока НЕ моделировалось</span>
     <span class="badge">Отмечено вами: <b id="apCount">0</b></span>
@@ -544,7 +544,7 @@ def main():
         "schema": 1,
         "collection": "FASHION-R01 — Archive / Streetwear",
         "branch": "feature/fashion-concepts",
-        "status": "WAITING_FOR_APPROVAL",
+        "status": "APPROVED",
         "date": "2027-01-02",
         "summary": {
             "total_concepts": len(concepts),
