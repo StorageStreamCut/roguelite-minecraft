@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Первый ПКМ у Хольта · B-R06 · Last Citadel</title>
+<style>
+:root{color-scheme:dark;--bg:#101917;--fg:#fff3dc;--muted:#c0c6b7;--copper:#f0b575;--rule:#3b4b42;--panel:#172420;--ok:#a5dcbe}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1240px,93%);margin:auto}header,.title,.meta,.bottom,.viewbar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:20px 0;border-bottom:1px solid var(--rule)}.brand,.tag,.eyebrow,.time,dt{font:600 12px/1.35 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em}
+.brand{display:flex;gap:12px;align-items:center;letter-spacing:.17em}.brand svg{color:var(--copper);width:32px;height:32px}.tag{color:var(--copper);text-align:right}
+.title{padding:clamp(20px,3vw,36px) 0}.eyebrow,dt{color:var(--copper)}h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:normal;line-height:1.07;margin:0}
+h1{font-size:clamp(38px,4vw,60px);letter-spacing:-.03em;margin:7px 0 0}h2{font-size:clamp(27px,2.4vw,36px)}
+p{margin:0;color:var(--muted)}a{color:var(--copper);text-underline-offset:4px}a:hover{color:white}
+button{color:inherit;background:transparent;font:inherit;cursor:pointer;border:none;padding:0}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:13px;border-radius:4px;padding:12px 19px;background:var(--copper);color:#241b13;font-weight:650;text-decoration:none}
+.play:hover{color:#111;background:#ffd09c}.play small{font-size:13px;font-weight:500;opacity:.85}
+.viewer{display:grid;grid-template-columns: minmax(0,1fr) clamp(260px,25%,315px);border:1px solid var(--rule);background:var(--panel);border-radius:8px;overflow:hidden}
+.large{align-self:center;display:block;width:100%;cursor:zoom-in;position:relative;background:#0d110f}.large img,.thumb img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.expand{position:absolute;top:14px;right:14px;padding:7px 9px;border-radius:3px;background:#0c1714cf;color:white;line-height:1;font-size:19px}
+.side{padding:clamp(17px,2vw,29px);display:flex;flex-direction:column;gap:18px;justify-content:space-between}
+.time{color:var(--copper);font-variant-numeric:tabular-nums}.side p{margin:15px 0 0;font-size:16px}.side h2{line-height:1.1}
+.viewbar{border-top:1px solid var(--rule);padding-top:17px;font-size:14px;color:var(--muted)}
+.arrows{display:flex;gap:7px}.arrows button,.close{border-radius:50%;border:1px solid #73877a;line-height:36px;width:38px;height:38px;color:var(--fg);font-size:21px}
+.arrows button:hover,.close:hover{background:#30483e}
+nav{display:grid;gap:clamp(6px,1vw,14px);grid-template-columns:repeat(7,minmax(0,1fr));margin:15px 0 0}
+.thumb{border-radius:5px;text-align:left;background:#17231f;position:relative;overflow:hidden;border:2px solid transparent;color:var(--muted)}
+.thumb[aria-pressed=true]{border-color:var(--copper);color:var(--copper);background:#342e22}
+.thumb img{opacity:.7}.thumb[aria-pressed=true] img,.thumb:hover img{opacity:1}.thumb span{display:block;padding:9px 11px;font-size:14px;font-weight:600}
+.thumb i{font:12px/1.4 ui-monospace,monospace;margin-right:8px;color:var(--copper)}
+section{padding:36px 0 30px}.facts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin:20px 0 0}
+article{border-top:1px solid var(--rule);padding-top:17px}article h3{font-size:24px;color:var(--ok);margin-bottom:10px}
+article p{font-size:15px}strong{font-weight:620;color:var(--fg)}
+.boundary{border-left:3px solid var(--copper);background:#1d2923;padding:17px 20px;margin-top:24px;line-height:1.55}
+.bottom{padding:22px 0 32px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px;flex-wrap:wrap}
+.bottom div{display:flex;gap:22px;flex-wrap:wrap}.label{font:13px/1.5 ui-monospace,monospace}
+dialog{background:#0b100f;border:none;max-width:98vw;max-height:98vh;color:var(--fg);padding:0;overflow:auto}
+dialog::backdrop{background:#040909e8}dialog img{max-width:96vw;max-height:87vh;display:block}
+dialog div{display:flex;align-items:center;justify-content:space-between;padding:8px 13px;gap:12px}
+.close{line-height:30px;font-size:22px;height:32px;width:32px;flex-shrink:0}
+@media(max-width:900px){.viewer{display:block}.side{gap:9px}.side h2{font-size:27px}.side p{margin-top:7px}.viewbar{padding-top:10px}.thumb span{font-size:13px;padding:7px 5px}.thumb i{display:none}.facts{grid-template-columns:1fr;gap:18px}.title{flex-wrap:wrap}}
+@media(max-width:570px){header{padding:13px 0}.tag,.brand{letter-spacing:.05em;font-size:10px}.brand{gap:6px}.brand svg{width:24px;height:24px}.title{gap:14px;padding:16px 0}.play{width:100%;padding:10px}
+.thumb span{padding:5px 0;font-size:11px;text-align:center}.side p{font-size:15px}.expand{top:7px;right:7px}section{padding-top:25px}.facts{gap:14px}.bottom div{gap:14px}.thumb{border-width:1px}.boundary{padding:13px 15px}}
+nav .thumb span{padding:9px;font-size:clamp(12px,1vw,14px)}
+.thumb i{font-style:normal}
+.thumb[aria-pressed=true] img{opacity:1}
+@media(max-width:1060px){.thumb i{display:none}}
+@media(max-width:720px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}nav .thumb span{padding:6px 0;text-align:center}.tag{max-width:45%}}
+@media(max-width:374px){nav{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.title h1{font-size:34px}.brand{font-size:10px}.brand svg{width:22px;height:22px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true"><path d="M20 1 24 14 35 5 26 16 39 20 26 24 35 35 24 26 20 39 16 26 5 35 14 24 1 20 14 16 5 5 16 14Z"/><path d="M20 7 22 18 31 20 22 22 20 33 18 22 9 20 18 18Z" fill="currentColor"/></svg>LAST CITADEL</div>
+<span class="tag">B-R06 · Ждёт решения владельца</span>
+</header>
+<div class="title">
+  <div><div class="eyebrow">Таверна «Медная звезда»</div><h1>Первый ПКМ у Хольта</h1></div>
+  <a class="play" id="video" href="https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-b-r06-ui/LastCitadel-B-R06-Holt-UI.mp4"><svg aria-hidden="true" width="13" height="16" viewBox="0 0 13 16"><path d="M1 1L12 8L1 15Z" fill="currentColor"/></svg> Открыть ролик <small>MP4 · 8 с</small></a>
+</div>
+<div class="viewer">
+  <button type="button" class="large" aria-label="Увеличить текущий кадр"><img id="image" src="frames/0043-open.webp" alt="Слева от Хольта три строки и мелкая подсказка о следующем забеге"><span class="expand" aria-hidden="true">⤢</span></button>
+  <div class="side">
+    <div class="time" id="at">1,43 с · Кадр 0043</div>
+    <div aria-live="polite" aria-atomic="true"><h2 id="caption">Первый ПКМ</h2><p id="description">Слева от Хольта сразу появляются «Похлёбка», «Взвар» и «Пирог». Чуть выше мелким шрифтом написано «Бонус на следующий забег».</p></div>
+    <div class="viewbar"><span id="counter">2 из 7</span><div class="arrows"><button type="button" id="prev" aria-label="Предыдущий кадр">←</button><button type="button" id="next" aria-label="Следующий кадр">→</button></div></div>
+  </div>
+</div>
+<nav aria-label="Этапы заказа">
+<button class="thumb" type="button" aria-pressed="false" data-at="0,60 с · Кадр 0018" data-title="До нажатия" data-desc="Под прицелом видна подсказка «Хольт · ПКМ». Выше уже идёт фоновый монолог Хольта о Фебе."><img src="frames/0018-focus.webp" alt="Хольт за стойкой, у прицела подсказка «Хольт · ПКМ»"><span><i>01</i>Прицел</span></button>
+<button class="thumb" type="button" aria-pressed="true" data-at="1,43 с · Кадр 0043" data-title="Первый ПКМ" data-desc="Слева от Хольта сразу появляются «Похлёбка», «Взвар» и «Пирог». Чуть выше мелким шрифтом написано «Бонус на следующий забег»."><img src="frames/0043-open.webp" alt="Слева от Хольта три строки и мелкая подсказка о следующем забеге"><span><i>02</i>Список</span></button>
+<button class="thumb" type="button" aria-pressed="false" data-at="2,93 с · Кадр 0088" data-title="Первый заказ" data-desc="ЛКМ по первой строке. Золотым цветом выделена похлёбка. Заказ ещё можно один раз заменить."><img src="frames/0088-stew.webp" alt="Золотым выделена «Похлёбка»"><span><i>03</i>Похлёбка</span></button>
+<button class="thumb" type="button" aria-pressed="false" data-at="4,30 с · Кадр 0129" data-title="Замена заказа" data-desc="ЛКМ по второй строке. Теперь выбран взвар. В личном резерве осталось одно блюдо."><img src="frames/0129-brew.webp" alt="Золотым выделен «Взвар»"><span><i>04</i>Взвар</span></button>
+<button class="thumb" type="button" aria-pressed="false" data-at="5,00 с · Кадр 0150" data-title="Заказ снят" data-desc="ПКМ по выбранному взвару снимает заказ. Все три строки снова одного цвета, список остаётся у стойки."><img src="frames/0150-cancel.webp" alt="После снятия заказа все три названия снова светлые"><span><i>05</i>Снятие</span></button>
+<button class="thumb" type="button" aria-pressed="false" data-at="6,00 с · Кадр 0180" data-title="Новый заказ" data-desc="ЛКМ по третьей строке. Теперь выделен пирог. Бонус предназначен для следующего забега."><img src="frames/0180-pie.webp" alt="Золотым выделен «Пирог»"><span><i>06</i>Пирог</span></button>
+<button class="thumb" type="button" aria-pressed="false" data-at="7,43 с · Кадр 0223" data-title="После Esc" data-desc="Список исчез, под прицелом снова «Хольт · ПКМ». Сохранение пирога подтверждено отдельной проверкой на сервере."><img src="frames/0223-closed.webp" alt="Меню закрыто, у прицела снова видна подсказка «Хольт · ПКМ»"><span><i>07</i>Закрытие</span></button>
+</nav>
+<section>
+<h2>Как работает заказ</h2>
+<div class="facts">
+<article><h3>Открыть</h3><p>Один ПКМ по Хольту открывает список рядом с ним. Реплика о Фебе над головой видна ещё до нажатия. Это фоновый монолог.</p></article>
+<article><h3>Выбрать или снять</h3><p>ЛКМ выбирает блюдо. Заменить его можно один раз. Чтобы снять заказ, нажмите ПКМ по выбранной строке или клавишу Delete.</p></article>
+<article><h3>Закрыть</h3><p>Esc и щелчок вне списка сохраняют заказ. При отходе от стойки меню закрывается. Повторный ПКМ показывает текущий выбор.</p></article>
+</div>
+<p class="boundary"><strong>Стенд B.</strong> Применение бонусов в бою и перенос выбора в рабочую сессию остаются у A. Владелец ещё не утвердил показ.</p>
+</section>
+<footer class="bottom">
+<div><a href="https://github.com/StorageStreamCut/roguelite-minecraft/tree/feature/gameplay-content/docs/handoff/b-r06-ui" id="report">Отчёт</a><a href="ui.txt">Проверка меню</a><a href="loopback.txt">Два клиента</a><a href="https://github.com/StorageStreamCut/roguelite-minecraft/blob/feature/gameplay-content/docs/contracts.md#b-r06--обслуживание-у-хольта-в-медной-звезде">Контракт A</a><a href="https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/media-b-r06-ui">Release Assets</a></div>
+<span class="label">B a7adc13a · A a2a22881 · 02.01.2027</span>
+</footer>
+</main>
+<dialog id="zoom" aria-label="Увеличенный кадр"><img alt=""><div><span></span><button class="close" aria-label="Закрыть изображение">×</button></div></dialog>
+<script>
+const frames = Array.from(document.querySelectorAll('.thumb'));
+const byId = id => document.getElementById(id);
+const zoom = byId('zoom');
+let current = 0;
+function select(index) {
+  current = (index + frames.length) % frames.length;
+  const button = frames[current], source = button.querySelector('img');
+  frames.forEach((f,i) => f.setAttribute('aria-pressed', String(i === current)));
+  for (const img of [byId('image'), zoom.querySelector('img')]) {
+    img.src = source.src;
+    img.alt = source.alt;
+  }
+  byId('at').textContent = button.dataset.at;
+  byId('caption').textContent = button.dataset.title;
+  byId('description').textContent = button.dataset.desc;
+  byId('counter').textContent = (current + 1) + ' из ' + frames.length;
+  zoom.querySelector('span').textContent = button.dataset.title + ' · ' + button.dataset.at;
+}
+frames.forEach((button,index) => button.addEventListener('click', () => select(index)));
+byId('prev').onclick = () => select(current - 1);
+byId('next').onclick = () => select(current + 1);
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    select(current + (e.key === 'ArrowLeft' ? -1 : 1));
+  }
+});
+document.querySelector('.large').onclick = () => zoom.showModal();
+zoom.querySelector('.close').onclick = () => zoom.close();
+zoom.addEventListener('click', e => { if (e.target === zoom) zoom.close(); });
+if (/\/BR06-UI\/index\.html$/.test(location.pathname) || (location.protocol === 'file:' && !/\/docs\/handoff\/b-r06-ui\/index\.html$/i.test(location.pathname))) {
+  byId('video').href = 'LastCitadel-B-R06-Holt-UI.mp4';
+}
+select(1);
+</script>
+</body>
+</html>

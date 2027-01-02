@@ -304,6 +304,12 @@ public final class HoltChecks {
             }
             case 8 -> {
                 if (!(mc.screen instanceof HoltScreen screen) || age < 8) return;
+                // Client ticks can precede the first AFTER_LEVEL projection. Until then the rows
+                // have zero width and HoltScreen consumes clicks without sending a choice.
+                if (screen.children().stream().anyMatch(row -> row instanceof Button b && b.getWidth() == 0)) {
+                    log("waiting for menu layout at tick " + age);
+                    return;
+                }
                 check(screen.children().size() == 3, "use opens the three offers directly");
                 var menu = screen.getMenu();
                 oldButton = menu.button(HOST ? STEW : PIE);

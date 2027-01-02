@@ -1,0 +1,61 @@
+BR06 host loopback ready
+BR06 host baseline HoltOne 7d67ee81-8420-34a8-ac59-39f60197be72 Vitals[hp=20.0, shield=0.0, speed=0.10000000149011612, hunger=20, saturation=0.0, effects=[]]
+BR06 host PASS station preview, old pair absent, other targets=6 captions=6 residents=6
+BR06 host entered 7d67ee81-8420-34a8-ac59-39f60197be72 party=1a09ded4-7fda-4bda-8b57-01a5964b823d members=1
+BR06 host baseline HoltTwo ac6b8f4f-ba11-3a14-a5d7-8fc903dbe804 Vitals[hp=20.0, shield=0.0, speed=0.10000000149011612, hunger=20, saturation=0.0, effects=[]]
+BR06 host PASS station preview, old pair absent, other targets=6 captions=6 residents=6
+BR06 host PASS far no vanilla pick
+BR06 host INTERACT_AT HoltOne #1 far HOLT MAIN_HAND distance2=12.836900064802178 collider=none
+BR06 host PASS HOLT MAIN_HAND
+BR06 host PASS outside reach
+BR06 host PASS far no menu
+BR06 host PASS far denied on server
+BR06 host PASS wall no vanilla pick
+BR06 host INTERACT_AT HoltOne #2 wall HOLT MAIN_HAND distance2=5.926442392052746 collider=lastcitadel:pier_shaft
+BR06 host PASS HOLT MAIN_HAND
+BR06 host PASS obstructed inside reach
+BR06 host INTERACT_AT HoltTwo #1 near HOLT MAIN_HAND distance2=6.384500045919415 collider=none
+BR06 host PASS HOLT MAIN_HAND
+BR06 host PASS one private visit HoltTwo
+BR06 host PASS wall no menu
+BR06 host PASS wall denied on server
+BR06 host vanilla Use HOLT pick=(-5.250000007152558, 82.52791024492159, 30.57656907610591)
+BR06 host INTERACT_AT HoltOne #3 near HOLT MAIN_HAND distance2=6.613000049209603 collider=none
+BR06 host PASS HOLT MAIN_HAND
+BR06 host PASS one private visit HoltOne
+BR06 host PASS use opens the three offers directly
+BR06 host PASS menu Похлёбка
+BR06 host replayed original button 1
+BR06 host PASS first choice survives repeated input
+BR06 host PASS menu Взвар
+BR06 host PASS cross-player visits denied
+BR06 host PASS two negative attempts and two actual uses
+BR06 host PASS separate slots BREW@2 PIE@1
+BR06 host PASS live offer HoltOne
+BR06 host PASS duplicate, stale revision, unknown index denied HoltOne
+BR06 host PASS third choice denied
+BR06 host PASS lobby unchanged HoltOne Vitals[hp=20.0, shield=0.0, speed=0.10000000149011612, hunger=20, saturation=0.0, effects=[]]
+BR06 host PASS simulated consume HoltOne BREW signal=00000000-0000-0006-0000-000001354c16
+BR06 host PASS no replay, no application HoltOne
+BR06 host PASS second slot unchanged
+BR06 host PASS live offer HoltTwo
+BR06 host PASS duplicate, stale revision, unknown index denied HoltTwo
+BR06 host PASS lobby unchanged HoltTwo Vitals[hp=20.0, shield=0.0, speed=0.10000000149011612, hunger=20, saturation=0.0, effects=[]]
+BR06 host PASS simulated consume HoltTwo PIE signal=00000000-0000-0006-0000-000001354c16
+BR06 host PASS no replay, no application HoltTwo
+BR06 host PASS pair complete
+BR06 host PASS client choice BREW
+BR06 host PASS normal close
+
+BR06 peer entered ac6b8f4f-ba11-3a14-a5d7-8fc903dbe804 party=5c006672-1c44-4670-aded-f11108f0215c members=1
+BR06 peer vanilla Use HOLT pick=(-5.250000007152558, 82.52947867870523, 30.26507800425963)
+BR06 peer waiting for menu layout at tick 8
+BR06 peer waiting for menu layout at tick 9
+BR06 peer waiting for menu layout at tick 10
+BR06 peer waiting for menu layout at tick 11
+BR06 peer PASS use opens the three offers directly
+BR06 peer PASS menu Пирог
+BR06 peer replayed original button 3
+BR06 peer PASS first choice survives repeated input
+BR06 peer PASS client choice PIE
+BR06 peer PASS normal close

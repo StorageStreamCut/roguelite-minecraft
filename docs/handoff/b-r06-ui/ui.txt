@@ -1,0 +1,68 @@
+BR06-UI server Slot[revision=0, choice=null, replaced=false, run=null]
+BR06-UI frames 1920x1080 scale=3.0 level=lastcitadel:tidewatch position=(-2.94, 81.0, 31.85)
+BR06-UI frame=-15 gameTime=578
+BR06-UI frame=0 gameTime=588
+BR06-UI frame=15 gameTime=598
+BR06-UI frame=30 gameTime=608
+BR06-UI PASS Use on real Holt, frame=30
+BR06-UI PASS INTERACT_AT MAIN_HAND HOLT #1
+BR06-UI PASS direct menu
+BR06-UI PASS labels [Похлёбка, Взвар, Пирог]
+BR06-UI PASS client/server null@0
+BR06-UI frame=45 gameTime=618
+BR06-UI frame=60 gameTime=628
+BR06-UI PASS row=0 button=0 center=234.5,143.0
+BR06-UI server Slot[revision=1, choice=STEW, replaced=false, run=null]
+BR06-UI frame=75 gameTime=638
+BR06-UI PASS client/server STEW@1
+BR06-UI frame=90 gameTime=648
+BR06-UI frame=105 gameTime=658
+BR06-UI PASS row=1 button=0 center=234.5,159.0
+BR06-UI server Slot[revision=2, choice=BREW, replaced=true, run=null]
+BR06-UI frame=120 gameTime=668
+BR06-UI PASS client/server BREW@2
+BR06-UI frame=135 gameTime=678
+BR06-UI PASS row=1 button=1 center=234.5,159.0
+BR06-UI server Slot[revision=3, choice=null, replaced=false, run=null]
+BR06-UI frame=150 gameTime=688
+BR06-UI PASS client/server null@3
+BR06-UI PASS row=2 button=0 center=234.5,175.0
+BR06-UI server Slot[revision=4, choice=PIE, replaced=false, run=null]
+BR06-UI frame=165 gameTime=698
+BR06-UI frame=180 gameTime=708
+BR06-UI PASS client/server PIE@4
+BR06-UI frame=195 gameTime=718
+BR06-UI PASS Escape
+BR06-UI frame=210 gameTime=728
+BR06-UI PASS closed, order retained
+BR06-UI frame=225 gameTime=738
+BR06-UI frame=240 gameTime=748
+BR06-UI PASS Use on real Holt, frame=240
+BR06-UI PASS INTERACT_AT MAIN_HAND HOLT #2
+BR06-UI frame=255 gameTime=758
+BR06-UI PASS client/server PIE@4
+BR06-UI PASS anchor follows the camera 199 -> 240
+BR06-UI frame=270 gameTime=768
+BR06-UI PASS menu survives loss of crosshair
+BR06-UI PASS opposite side after resize, scale=4.0 x=176
+BR06-UI PASS row=2 button=0 center=215.5,140.0
+BR06-UI frame=285 gameTime=778
+BR06-UI PASS client/server PIE@4
+BR06-UI PASS click outside
+BR06-UI frame=300 gameTime=788
+BR06-UI PASS outside close keeps PIE
+BR06-UI PASS Use on real Holt, frame=309
+BR06-UI PASS INTERACT_AT MAIN_HAND HOLT #3
+BR06-UI frame=315 gameTime=798
+BR06-UI PASS client/server PIE@4
+BR06-UI PASS Delete
+BR06-UI server Slot[revision=5, choice=null, replaced=false, run=null]
+BR06-UI frame=330 gameTime=808
+BR06-UI PASS client/server null@5
+BR06-UI PASS Tab + Enter selects pie
+BR06-UI server Slot[revision=6, choice=PIE, replaced=false, run=null]
+BR06-UI frame=345 gameTime=818
+BR06-UI PASS client/server PIE@6
+BR06-UI frame=360 gameTime=828
+BR06-UI PASS out of reach, closed on both sides, order retained
+BR06-UI DONE interactions=3

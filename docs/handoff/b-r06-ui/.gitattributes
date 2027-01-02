@@ -1,0 +1,3 @@
+* text eol=lf
+frames/*.webp binary
+control/*.webp binary
