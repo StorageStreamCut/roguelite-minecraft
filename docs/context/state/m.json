@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "role": "m",
+  "branch": "feature/mob-art",
+  "snapshot": "e5b83e63c82c0cfdf7ef4535f983157017756290",
+  "item": "M-R01/v3-trial",
+  "gate": "WAITING_FOR_APPROVAL",
+  "code": "bc5764cef6c8b7002ee966cab67e0a21b4b5b2c0",
+  "lastApproved": null,
+  "read": {"handoff":"docs/handoff/agent-m.md#L1-L9","nativeState":"docs/handoff/agent-m/state.json#L1-L37","ordinaryDeathBA":"docs/handoff/agent-m.md#L11-L15"},
+  "boundary": "The rejected trial covers two clips only; no permission for other clips or production.",
+  "ownerUpdate": "Owner rejected v3 trial motion. The Git WAITING entry predates this decision."
+}

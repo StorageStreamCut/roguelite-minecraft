@@ -1,0 +1,21 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"LastCitadel role snapshot v1",
+  "type":"object","additionalProperties":false,
+  "required":["v","role","branch","snapshot","item","gate","code","lastApproved","read","boundary"],
+  "$defs":{
+    "sha":{"type":"string","pattern":"^[0-9a-f]{40}$"},
+    "sel":{"type":"string","pattern":"^([0-9a-f]{40}:)?[A-Za-z0-9_./-]+#L[1-9][0-9]*-L[1-9][0-9]*$"}
+  },
+  "properties":{
+    "v":{"const":1},"role":{"enum":["a","b","d","m","lab"]},
+    "branch":{"type":"string","minLength":1},"snapshot":{"$ref":"#/$defs/sha"},
+    "item":{"type":"string","minLength":1},
+    "gate":{"enum":["IN_PROGRESS","BLOCKED","WAITING_FOR_APPROVAL","APPROVED","RETURNED"]},
+    "code":{"oneOf":[{"$ref":"#/$defs/sha"},{"type":"null"}]},
+    "lastApproved":{"oneOf":[{"type":"null"},{"type":"array","minItems":3,"maxItems":3,"prefixItems":[{"type":"string","minLength":1},{"$ref":"#/$defs/sha"},{"$ref":"#/$defs/sel"}]}]},
+    "read":{"type":"object","minProperties":1,"additionalProperties":{"$ref":"#/$defs/sel"}},
+    "boundary":{"type":"string","minLength":1},"ownerUpdate":{"type":"string","minLength":1}
+  },
+  "allOf":[{"if":{"properties":{"gate":{"const":"APPROVED"}}},"then":{"properties":{"lastApproved":{"type":"array"}}}}]
+}
