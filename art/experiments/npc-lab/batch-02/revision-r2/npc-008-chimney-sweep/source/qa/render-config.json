@@ -1,0 +1,387 @@
+{
+  "blend": "npc-008-r2.blend",
+  "action": "PREVIEW | 008 | full sequence",
+  "motion": "inputs/motion.json",
+  "shape": "inputs/shape-uv.json",
+  "out": "NEW-REEL",
+  "upsample": 1,
+  "walk_angle": 38,
+  "work_angle": 30,
+  "resolution": [
+    768,
+    432
+  ],
+  "batch_draw": true,
+  "display": "Иво · трубочист",
+  "labels": {
+    "idle": "Покой",
+    "start": "Трогание",
+    "walk": "Ходьба",
+    "stop": "Остановка",
+    "turn": "Поворот",
+    "sight_flue": "Осмотр дымохода",
+    "test_brush": "Проверка пружинной щётки",
+    "wire_detail": "Пружинная спица · крупный план"
+  },
+  "contact_probes": [
+    {
+      "label": "right_hand_to_continuous_handle",
+      "from": [
+        "fingerless gauntlet r",
+        "thumb patch r",
+        "gripping fingers r",
+        "gauntlet back pad r"
+      ],
+      "to": [
+        "oiled handle",
+        "brush shaft grip wrap",
+        "brush grip butt cap"
+      ]
+    },
+    {
+      "label": "left_hand_to_real_visor",
+      "from": [
+        "fingerless gauntlet l",
+        "thumb patch l",
+        "gripping fingers l",
+        "gauntlet back pad l"
+      ],
+      "to": [
+        "soft peak",
+        "cap turned peak lip"
+      ],
+      "clips": [
+        "sight_flue"
+      ]
+    },
+    {
+      "label": "left_hand_to_actual_moving_wire_tip",
+      "from": [
+        "fingerless gauntlet l",
+        "thumb patch l",
+        "gripping fingers l",
+        "gauntlet back pad l"
+      ],
+      "to": [
+        "spring_test curved wire tip"
+      ],
+      "clips": [
+        "test_brush"
+      ]
+    },
+    {
+      "label": "left_hand_to_spring_tool",
+      "from": [
+        "fingerless gauntlet l",
+        "thumb patch l",
+        "gripping fingers l",
+        "gauntlet back pad l"
+      ],
+      "to": [
+        "ferrule",
+        "spring tine 0.0",
+        "spring tine 0.1",
+        "spring tine 0.2",
+        "spring tine 0.3",
+        "spring tine 0.4",
+        "spring tine 0.5",
+        "spring tine 0.6",
+        "spring tine 0.7",
+        "spring tine 0.8",
+        "spring tine 0.9",
+        "spring tine 0.10",
+        "spring tine 0.11",
+        "spring tine 0.12",
+        "spring tine 1.1",
+        "spring tine 1.2",
+        "spring tine 1.3",
+        "spring tine 1.4",
+        "spring tine 1.5",
+        "spring tine 1.6",
+        "spring tine 1.7",
+        "spring tine 1.8",
+        "spring tine 1.9",
+        "spring tine 1.10",
+        "spring tine 1.11",
+        "spring tine 1.12",
+        "spring tine 2.0",
+        "spring tine 2.1",
+        "spring tine 2.2",
+        "spring tine 2.3",
+        "spring tine 2.4",
+        "spring tine 2.5",
+        "spring tine 2.6",
+        "spring tine 2.7",
+        "spring tine 2.8",
+        "spring tine 2.9",
+        "spring tine 2.10",
+        "spring tine 2.11",
+        "spring tine 2.12",
+        "brush tightening screw collar",
+        "brush lower spring hub",
+        "curved outer spring end 3",
+        "curved outer spring end 7",
+        "curved outer spring end 10",
+        "spring tine 1.0",
+        "spring_test curved wire tip"
+      ],
+      "clips": [
+        "test_brush"
+      ]
+    },
+    {
+      "label": "rodcase_to_head",
+      "from": [
+        "bound ash rod 0",
+        "threaded ferrule 0",
+        "bound ash rod 1",
+        "threaded ferrule 1",
+        "bound ash rod 2",
+        "threaded ferrule 2",
+        "rod quiver",
+        "dulled top hoop",
+        "case bottom",
+        "registered flue tag",
+        "rod mid coupling 0",
+        "rod mid coupling 1",
+        "rod mid coupling 2",
+        "quiver leather retaining belt 0",
+        "quiver retaining clasp 0",
+        "quiver leather retaining belt 1",
+        "quiver retaining clasp 1"
+      ],
+      "to": [
+        "painted face",
+        "nose",
+        "R ear",
+        "L ear"
+      ],
+      "clips": [
+        "sight_flue",
+        "test_brush"
+      ]
+    }
+  ],
+  "rig_contract": "review/rig-contract.json",
+  "landmark_pairs": [
+    {
+      "points": [
+        "left_fingers",
+        "visor_precise_lip"
+      ],
+      "clips": [
+        "sight_flue"
+      ],
+      "label": "left_fingers_to_precise_visor_lip"
+    },
+    {
+      "points": [
+        "left_thumb",
+        "spring_contact_tip"
+      ],
+      "clips": [
+        "test_brush"
+      ],
+      "label": "left_thumb_to_actual_spring"
+    },
+    {
+      "points": [
+        "left_working_palm",
+        "spring_contact_tip"
+      ],
+      "clips": [
+        "test_brush"
+      ],
+      "label": "left_palm_to_actual_spring"
+    }
+  ],
+  "sight_evidence": {
+    "clip": "sight_flue",
+    "cap": [
+      "soft peak",
+      "cap turned peak lip"
+    ],
+    "glove": [
+      "fingerless gauntlet l",
+      "thumb patch l",
+      "gripping fingers l",
+      "gauntlet back pad l"
+    ],
+    "case": [
+      "bound ash rod 0",
+      "threaded ferrule 0",
+      "bound ash rod 1",
+      "threaded ferrule 1",
+      "bound ash rod 2",
+      "threaded ferrule 2",
+      "rod quiver",
+      "dulled top hoop",
+      "case bottom",
+      "registered flue tag",
+      "rod mid coupling 0",
+      "rod mid coupling 1",
+      "rod mid coupling 2",
+      "quiver leather retaining belt 0",
+      "quiver retaining clasp 0",
+      "quiver leather retaining belt 1",
+      "quiver retaining clasp 1"
+    ],
+    "brush": [
+      "oiled handle",
+      "ferrule",
+      "spring tine 0.0",
+      "spring tine 0.1",
+      "spring tine 0.2",
+      "spring tine 0.3",
+      "spring tine 0.4",
+      "spring tine 0.5",
+      "spring tine 0.6",
+      "spring tine 0.7",
+      "spring tine 0.8",
+      "spring tine 0.9",
+      "spring tine 0.10",
+      "spring tine 0.11",
+      "spring tine 0.12",
+      "spring tine 1.1",
+      "spring tine 1.2",
+      "spring tine 1.3",
+      "spring tine 1.4",
+      "spring tine 1.5",
+      "spring tine 1.6",
+      "spring tine 1.7",
+      "spring tine 1.8",
+      "spring tine 1.9",
+      "spring tine 1.10",
+      "spring tine 1.11",
+      "spring tine 1.12",
+      "spring tine 2.0",
+      "spring tine 2.1",
+      "spring tine 2.2",
+      "spring tine 2.3",
+      "spring tine 2.4",
+      "spring tine 2.5",
+      "spring tine 2.6",
+      "spring tine 2.7",
+      "spring tine 2.8",
+      "spring tine 2.9",
+      "spring tine 2.10",
+      "spring tine 2.11",
+      "spring tine 2.12",
+      "brush spine",
+      "brush shaft grip wrap",
+      "brush grip butt cap",
+      "brush tightening screw collar",
+      "brush lower spring hub",
+      "curved outer spring end 3",
+      "curved outer spring end 7",
+      "curved outer spring end 10",
+      "spring tine 1.0",
+      "spring_test curved wire tip"
+    ],
+    "wire_tip": "spring_test curved wire tip"
+  },
+  "detail_shots": [
+    {
+      "clip": "sight_flue",
+      "angle": -25,
+      "height": 1.28,
+      "tilt": 0.03,
+      "nearcam": 0.48,
+      "anchors": [
+        [
+          "@head",
+          0.38
+        ],
+        [
+          "soft peak",
+          0.3
+        ],
+        [
+          "@grip_l",
+          0.22
+        ],
+        [
+          "@torso",
+          0.1
+        ]
+      ],
+      "trim": [
+        0.07,
+        0.94
+      ]
+    },
+    {
+      "clip": "test_brush",
+      "angle": -42,
+      "height": 1.47,
+      "tilt": 0.07,
+      "nearcam": 0.45,
+      "anchors": [
+        [
+          "@head",
+          0.23
+        ],
+        [
+          "spring_test curved wire tip",
+          0.35
+        ],
+        [
+          "@grip_r",
+          0.16
+        ],
+        [
+          "@grip_l",
+          0.26
+        ]
+      ],
+      "trim": [
+        0.09,
+        0.92
+      ]
+    },
+    {
+      "clip": "test_brush",
+      "display_clip": "wire_detail",
+      "angle": 0,
+      "local_view_D": [
+        0.19234003410293826,
+        -0.6691306063588582,
+        -0.7178227796016976
+      ],
+      "height": 0.65,
+      "tilt": 0.1,
+      "nearcam": 0.15,
+      "trim": [
+        0.27,
+        0.74
+      ],
+      "center_at": 0.5,
+      "track_bone": "flue_brush",
+      "anchors": [
+        [
+          "spring_test curved wire tip",
+          0.58
+        ],
+        [
+          "brush tightening screw collar",
+          0.42
+        ]
+      ]
+    }
+  ],
+  "feet_trim": {
+    "walk": [
+      0.04,
+      0.98
+    ],
+    "turn": [
+      0.15,
+      1.08
+    ],
+    "stop": [
+      0.07,
+      0.87
+    ]
+  },
+  "preview": false
+}

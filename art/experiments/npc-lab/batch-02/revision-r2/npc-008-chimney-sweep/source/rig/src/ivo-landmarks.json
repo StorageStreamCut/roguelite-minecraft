@@ -1,0 +1,187 @@
+{
+  "points": {
+    "heel_back_r": {
+      "mesh": "stacked sole r",
+      "at": [
+        0,
+        -1,
+        1
+      ]
+    },
+    "toe_tip_r": {
+      "mesh": "stacked sole r",
+      "at": [
+        0,
+        -1,
+        -1
+      ]
+    },
+    "heel_back_l": {
+      "mesh": "stacked sole l",
+      "at": [
+        0,
+        -1,
+        1
+      ]
+    },
+    "toe_tip_l": {
+      "mesh": "stacked sole l",
+      "at": [
+        0,
+        -1,
+        -1
+      ]
+    },
+    "right_grasp": {
+      "mesh": "brush shaft grip wrap",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    "handle_top": {
+      "mesh": "oiled handle",
+      "at": [
+        0,
+        1,
+        0
+      ]
+    },
+    "handle_base": {
+      "mesh": "oiled handle",
+      "at": [
+        0,
+        -1,
+        0
+      ]
+    },
+    "brush_spine": {
+      "mesh": "brush spine",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    "spring_contact_tip": {
+      "mesh": "spring_test curved wire tip",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    "spring_active_tine": {
+      "mesh": "spring tine 1.0",
+      "at": [
+        0,
+        1,
+        0
+      ]
+    },
+    "visor_shade": {
+      "mesh": "soft peak",
+      "at": [
+        0.64,
+        1,
+        -0.4
+      ]
+    },
+    "visor_precise_lip": {
+      "mesh": "cap turned peak lip",
+      "at": [
+        0.64,
+        1,
+        -0.4
+      ]
+    },
+    "left_working_palm": {
+      "mesh": "fingerless gauntlet l",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left_fingers": {
+      "mesh": "gripping fingers l",
+      "at": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "left_thumb": {
+      "mesh": "thumb patch l",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "brush_nodes": [
+    "flue_brush",
+    "spring_test"
+  ],
+  "rod_nodes": [
+    "rodcase"
+  ],
+  "hands": {
+    "r": [
+      "fingerless gauntlet r",
+      "knuckle edge r",
+      "thumb patch r",
+      "gripping fingers r",
+      "gauntlet back pad r"
+    ],
+    "l": [
+      "fingerless gauntlet l",
+      "knuckle edge l",
+      "thumb patch l",
+      "gripping fingers l",
+      "gauntlet back pad l"
+    ]
+  },
+  "inspection_mesh_substrings": [
+    "spring_test curved wire tip",
+    "spring tine 1.0"
+  ],
+  "head_clearance_parts": [
+    "painted face",
+    "nose",
+    "shaggy nape",
+    "low crown",
+    "soft peak",
+    "cap turned peak lip"
+  ],
+  "arm_clearance_parts": [
+    "coat sleeve r",
+    "coat sleeve l",
+    "undersleeve r",
+    "undersleeve l",
+    "cuff r",
+    "cuff l"
+  ],
+  "body_clearance_parts": [
+    "painted face",
+    "nose",
+    "twill waist",
+    "shoulder yoke",
+    "work jacket lower lining",
+    "tool satchel",
+    "breeches r",
+    "breeches l",
+    "boot shaft r",
+    "boot shaft l",
+    "welted shoe r",
+    "welted shoe l",
+    "undersleeve r",
+    "cuff r",
+    "outer cuff folded layer r",
+    "undersleeve l",
+    "cuff l",
+    "outer cuff folded layer l"
+  ]
+}

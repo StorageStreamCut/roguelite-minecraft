@@ -12,7 +12,7 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 | LAB-005 | Весна | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-006 | Ада | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-007 | Мара | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
-| LAB-008 | Иво | IN_PROGRESS | All six now revising burden gait, jacket, pole and brush actions |
+| LAB-008 | Иво | IN_PROGRESS · INTERNAL PASS 6/6 | Motion/art passed; final videos and draft assets pending |
 
 ## Checkpoint · LAB-003 C
 
@@ -39,6 +39,12 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 
 - Candidate `.blend` `fcf78c3f09e3ba8686f3c788daaceb0e6cf5403801d3c5cd3a5f01fccd53ff3d`, `.bbmodel` `e6871c913ff4847bb8e34ea6af0cbcbe2f9952da0dd4f71ada81f9bbca32b6b3`, shape `3c4e2e7f`, atlas `fedc0653`, motion `cc6402ff`; all six role signoffs, [independent acceptance](npc-007-caretaker/review/acceptance.json). QA decoded all 531 continuous frames at 24 fps and reviewed 33 phases, four sides and 12 contact close views. [Source](npc-007-caretaker/). Actual source checkpoint archived on owner PC `NPC-LAB-02-R2-007-rig-1798871197097271000-52b04022d23a.zip`, SHA-256 `52b04022d23a0187d050fdce91bb9ce9e7375b38668e1c23034e011125efd955`.
 - Three actual floor-clearing strokes with two true hand grips, body weight transfer, separate salute. Detail camera widened. [Actual floor contact](npc-007-caretaker/review/real-floor-contact.webp). Minor soft rag-only grazing by glove in three samples (~0.009 block) accepted by Art Director and documented. All three final videos decoded and PC/draft assets verified. [Recording hashes](npc-007-caretaker/review/recordings.json). All six now on last 008.
+
+## Checkpoint · LAB-008 V6
+
+- [Final V6 source](npc-008-chimney-sweep/), `.blend` `415432428a8822ce429b6f3931e0c0f235962562975395f6a4b7957f07b8f743`, `.bbmodel` `b6501cb44bbfcb78c6dda691040202052541abfe4bbfe36846a9304ee93aede8`, shape `a5bc19bd`, UV `4792af74`, atlas `4a476e47`, motion `9d7f890f`. [Six-role acceptance](npc-008-chimney-sweep/review/acceptance.json). QA decoded all 449 continuous frames at 24 fps and reviewed 34 movement phases, four sides and 28 other work/support views.
+- Returned and corrected rod/hat interference, scarf visibility, grip and wire occlusion. Separate sight-up and inspection-down gestures, real anchored spring flex. Remaining brief soft sleeve graze .089u in three samples and wire tip/glove .1224u at release (<.008 block) disclosed and approved internally. No native Minecraft claim. All six NPCs now have internal PASS, only final Ivo media and draft upload remain.
+- [Common-scale six NPC lineup](npc-008-chimney-sweep/review/NpcLab-Batch02-R2-Lineup.webp), [all four views](npc-008-chimney-sweep/review/NpcLab-Batch02-R2-AllViews.webp), [original R1 vs R2](npc-008-chimney-sweep/review/batch-R1-R2-six.webp), [measured headgear vs props](npc-008-chimney-sweep/review/NpcLab-Batch02-R2-HeadHeights.json). No new NPC authorised; do not begin another.
 
 ## LAB-003 media
 

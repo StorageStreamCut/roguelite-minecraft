@@ -1,0 +1,296 @@
+{
+  "scope": "Blender review of final .blend, not Minecraft",
+  "no_individual_resize": true,
+  "pixel_height": 600,
+  "pixels_per_block": 240,
+  "sources": [
+    {
+      "npc": "003",
+      "name": "Рута",
+      "blend_sha256": "f7ca7cce94e1692931b4e38c8c05da434ea8891879a15653b18058a0cbcdd59c",
+      "views": {
+        "front": "f174822eeb56abe53f89d878647ecd4cf6f8361bbbdf1667902827b3eaaf239a",
+        "profile": "815b597f1950f5a603e8d0c5d38916ac772035a93077c8e2183053cc541b2e07",
+        "back": "52180b8bf6365b0db5d623fbe2a8c73a588c7f8f97164de815a0bdab99f22d0c",
+        "three-quarter": "c4a11598a7142c94ccacc5c47192034b014910cdce00c259b76e21032bac63b3"
+      },
+      "projection": {
+        "engine": "Blender 4.3.2 Workbench",
+        "source": "npc-003-r2.blend",
+        "candidate": "003-C",
+        "height_field_blocks": 2.5,
+        "pixel_height": 600,
+        "pixels_per_block": 240,
+        "world_target": [
+          0.0,
+          0.0,
+          1.09
+        ],
+        "bbox": [
+          [
+            -0.5565732717514038,
+            -0.3269413709640503,
+            -6.210918002125254e-08
+          ],
+          [
+            0.5328985452651978,
+            0.2696225643157959,
+            1.6718882322311401
+          ]
+        ],
+        "action": "NPC003 | idle",
+        "render_scale": "fixed for all six NPCs, unchanged when comparing revisions",
+        "exact_rendered_source_sha256": "f7ca7cce94e1692931b4e38c8c05da434ea8891879a15653b18058a0cbcdd59c"
+      },
+      "head_height": {
+        "npc": "003",
+        "source_sha256": "f7ca7cce94e1692931b4e38c8c05da434ea8891879a15653b18058a0cbcdd59c",
+        "idle_action": "NPC003 | idle",
+        "idle_headgear_top_blocks": 1.6718882322311401,
+        "idle_whole_top_blocks": 1.6718882322311401,
+        "floor_min_blocks": -6.210918002125254e-08,
+        "idle_rod_top_blocks": null
+      }
+    },
+    {
+      "npc": "004",
+      "name": "Марек",
+      "blend_sha256": "d0e3d0e7f84973eb6b431d7417085bb23ef6a999099fc87414729eb2bf8449d7",
+      "views": {
+        "front": "05f98d0f5479e8eb2224209e77f9e723b45aaa1b3c11eea3812b942c34443229",
+        "profile": "de15fc4d7c07e2e3949f356955065660e2238b890a3ab800d7d03fe3528c90e1",
+        "back": "f829f7f160defac254988ff646c0ae8d99ef4f1f49a8ce53554861667d436a9d",
+        "three-quarter": "e2ef52a42956d352cb996182d78d6dc0f50d8fe7fa51232aa5e782736a301975"
+      },
+      "projection": {
+        "engine": "Blender 4.3.2 Workbench",
+        "source": "npc-004-r2.blend",
+        "candidate": "004-C",
+        "height_field_blocks": 2.5,
+        "pixel_height": 600,
+        "pixels_per_block": 240,
+        "world_target": [
+          0.0,
+          0.0,
+          1.09
+        ],
+        "bbox": [
+          [
+            -0.45792320370674133,
+            -0.31392043828964233,
+            3.412751681253212e-08
+          ],
+          [
+            0.5002944469451904,
+            0.2922579348087311,
+            2.1084940433502197
+          ]
+        ],
+        "action": "NPC004 | idle",
+        "render_scale": "fixed for all six NPCs, unchanged when comparing revisions",
+        "exact_rendered_source_sha256": "d0e3d0e7f84973eb6b431d7417085bb23ef6a999099fc87414729eb2bf8449d7"
+      },
+      "head_height": {
+        "npc": "004",
+        "source_sha256": "d0e3d0e7f84973eb6b431d7417085bb23ef6a999099fc87414729eb2bf8449d7",
+        "idle_action": "NPC004 | idle",
+        "idle_headgear_top_blocks": 2.1084940433502197,
+        "idle_whole_top_blocks": 2.1084940433502197,
+        "floor_min_blocks": 3.412751681253212e-08,
+        "idle_rod_top_blocks": null
+      }
+    },
+    {
+      "npc": "005",
+      "name": "Весна",
+      "blend_sha256": "5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033",
+      "views": {
+        "front": "b90a598e058fc2c7b088c626b905b59a92891b7e362dd6bde9b38d2908f991c0",
+        "profile": "99c62447732d2eac16787a209fd9ef8abfb732264aa6ea29fd9ff3da1e673d03",
+        "back": "89124b19fa14791d015352354393a519b33ef8bc295414f41647249f70d6bb0a",
+        "three-quarter": "42d060d1452f851bdff32fbc4395c559f14cfd641863c8a7f5048d3a0ced2e14"
+      },
+      "projection": {
+        "engine": "Blender 4.3.2 Workbench",
+        "source": "npc-005-r2.blend",
+        "candidate": "frozen",
+        "height_field_blocks": 2.5,
+        "pixel_height": 600,
+        "pixels_per_block": 240,
+        "world_target": [
+          0.0,
+          0.0,
+          1.09
+        ],
+        "bbox": [
+          [
+            -0.575160562992096,
+            -0.35478389263153076,
+            -4.9132943047425215e-08
+          ],
+          [
+            0.5601493120193481,
+            0.3377184569835663,
+            1.8955960273742676
+          ]
+        ],
+        "action": "NPC005 | idle",
+        "render_scale": "fixed for all six NPCs, unchanged when comparing revisions",
+        "exact_rendered_source_sha256": "5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033"
+      },
+      "head_height": {
+        "npc": "005",
+        "source_sha256": "5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033",
+        "idle_action": "NPC005 | idle",
+        "idle_headgear_top_blocks": 1.8955960273742676,
+        "idle_whole_top_blocks": 1.8955960273742676,
+        "floor_min_blocks": -4.9132943047425215e-08,
+        "idle_rod_top_blocks": null
+      }
+    },
+    {
+      "npc": "006",
+      "name": "Ада",
+      "blend_sha256": "d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82",
+      "views": {
+        "front": "81b99faf306be93a9b1d6f1716ec0c82cec7ab1e6970f8f262bc8272b376500a",
+        "profile": "057ed6a581b17704eea06d96eace9d20f50414bca783a59f7c83518a59b49d97",
+        "back": "9933f8cbc36c019ee9884e0cf128c83c183c2cafa67a68354aba64bc1ef10419",
+        "three-quarter": "98fc9ae5dd48e0b69ab7e6ebaf3b11ac1c578b70dd601ebe89e083b113761077"
+      },
+      "projection": {
+        "engine": "Blender 4.3.2 Workbench",
+        "source": "npc-006-r2.blend",
+        "candidate": "frozen",
+        "height_field_blocks": 2.5,
+        "pixel_height": 600,
+        "pixels_per_block": 240,
+        "world_target": [
+          0.0,
+          0.0,
+          1.09
+        ],
+        "bbox": [
+          [
+            -0.5699717402458191,
+            -0.43610525131225586,
+            -2.75819935779964e-08
+          ],
+          [
+            0.7339560389518738,
+            0.3171955943107605,
+            2.042039394378662
+          ]
+        ],
+        "action": "NPC006 | idle",
+        "render_scale": "fixed for all six NPCs, unchanged when comparing revisions",
+        "exact_rendered_source_sha256": "d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82"
+      },
+      "head_height": {
+        "npc": "006",
+        "source_sha256": "d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82",
+        "idle_action": "NPC006 | idle",
+        "idle_headgear_top_blocks": 2.042039394378662,
+        "idle_whole_top_blocks": 2.042039394378662,
+        "floor_min_blocks": -2.75819935779964e-08,
+        "idle_rod_top_blocks": null
+      }
+    },
+    {
+      "npc": "007",
+      "name": "Мара",
+      "blend_sha256": "fcf78c3f09e3ba8686f3c788daaceb0e6cf5403801d3c5cd3a5f01fccd53ff3d",
+      "views": {
+        "front": "203fdb1d9b5b2ac95864ad0452325cbdaae277b8b6efcc8d2a2891481c51a660",
+        "profile": "cef61f731cf379569c795c20c44c7e3965b5401704574fbb46aa61702c95fd12",
+        "back": "91e12b844ac61363e421ba97022b983a9011e5ce69c0801303ee1681787dc8d1",
+        "three-quarter": "52460257e4c8b9501f5530ba8bd78bbb10b80f157ebd7f99a50f2506e0914b5a"
+      },
+      "projection": {
+        "engine": "Blender 4.3.2 Workbench",
+        "source": "npc-007-r2.blend",
+        "candidate": "frozen",
+        "height_field_blocks": 2.5,
+        "pixel_height": 600,
+        "pixels_per_block": 240,
+        "world_target": [
+          0.0,
+          0.0,
+          1.09
+        ],
+        "bbox": [
+          [
+            -0.7310723066329956,
+            -0.47182703018188477,
+            -9.218478425054855e-08
+          ],
+          [
+            0.4472493529319763,
+            0.20931074023246765,
+            1.853859305381775
+          ]
+        ],
+        "action": "NPC007 | idle",
+        "render_scale": "fixed for all six NPCs, unchanged when comparing revisions",
+        "exact_rendered_source_sha256": "fcf78c3f09e3ba8686f3c788daaceb0e6cf5403801d3c5cd3a5f01fccd53ff3d"
+      },
+      "head_height": {
+        "npc": "007",
+        "source_sha256": "fcf78c3f09e3ba8686f3c788daaceb0e6cf5403801d3c5cd3a5f01fccd53ff3d",
+        "idle_action": "NPC007 | idle",
+        "idle_headgear_top_blocks": 1.853859305381775,
+        "idle_whole_top_blocks": 1.853859305381775,
+        "floor_min_blocks": -9.218478425054855e-08,
+        "idle_rod_top_blocks": null
+      }
+    },
+    {
+      "npc": "008",
+      "name": "Иво",
+      "blend_sha256": "415432428a8822ce429b6f3931e0c0f235962562975395f6a4b7957f07b8f743",
+      "views": {
+        "front": "a91f45c5dcef24f6e64643414e3aad82f3d3bbfab4b61730055315d675218962",
+        "profile": "016d6a424d65941dacea1b836a33a0baedae930a026bb84383ccf9763b4b192b",
+        "back": "7a3dcc438735d37a59876ad266e3e92e39ed5b24f94b58cad66413bbd40d6e6b",
+        "three-quarter": "e7a8b43ab46a74a522aca5c6cac6c9b6f12892d8550acc61e905aeb6a7944f90"
+      },
+      "projection": {
+        "engine": "Blender 4.3.2 Workbench",
+        "source": "npc-008-r2.blend",
+        "candidate": "frozen",
+        "height_field_blocks": 2.5,
+        "pixel_height": 600,
+        "pixels_per_block": 240,
+        "world_target": [
+          0.0,
+          0.0,
+          1.09
+        ],
+        "bbox": [
+          [
+            -0.620553195476532,
+            -0.4798676371574402,
+            -6.255693563161913e-08
+          ],
+          [
+            0.5008182525634766,
+            0.35362356901168823,
+            2.1149206161499023
+          ]
+        ],
+        "action": "NPC008 | idle",
+        "render_scale": "fixed for all six NPCs, unchanged when comparing revisions",
+        "exact_rendered_source_sha256": "415432428a8822ce429b6f3931e0c0f235962562975395f6a4b7957f07b8f743"
+      },
+      "head_height": {
+        "npc": "008",
+        "source_sha256": "415432428a8822ce429b6f3931e0c0f235962562975395f6a4b7957f07b8f743",
+        "idle_action": "NPC008 | idle",
+        "idle_headgear_top_blocks": 1.9711055755615234,
+        "idle_whole_top_blocks": 2.1149206161499023,
+        "floor_min_blocks": -6.255693563161913e-08,
+        "idle_rod_top_blocks": 2.1149206161499023
+      }
+    }
+  ]
+}

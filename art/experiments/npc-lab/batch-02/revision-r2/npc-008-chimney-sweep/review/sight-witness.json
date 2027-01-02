@@ -1,0 +1,287 @@
+{
+  "sha256": "415432428a8822ce429b6f3931e0c0f235962562975395f6a4b7957f07b8f743",
+  "units": "Rendered-scene world degrees positive/up; not an eye tracker; compare with real head/eyeline and visor gap in frames",
+  "work": {
+    "sight_flue": {
+      "tip_identity": "spring_test curved wire tip",
+      "max_relative_wire_deflection_blocks": 5.960464477539062e-07,
+      "end_relative_wire_deflection_blocks": 1.3738191809196602e-07,
+      "samples_24fps": 99,
+      "min": -4.73,
+      "max": 20.208,
+      "sampled_pitch": [
+        {
+          "local_s": 0.0,
+          "look_pitch_degrees": -4.73,
+          "wire_tip_center_in_tool_frame": [
+            0.1559376,
+            -0.4975001,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 0.3333,
+          "look_pitch_degrees": 9.062,
+          "wire_tip_center_in_tool_frame": [
+            0.1559373,
+            -0.4975001,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 0.6667,
+          "look_pitch_degrees": 17.306,
+          "wire_tip_center_in_tool_frame": [
+            0.1559374,
+            -0.4975001,
+            -0.0021874
+          ]
+        },
+        {
+          "local_s": 1.0,
+          "look_pitch_degrees": 17.468,
+          "wire_tip_center_in_tool_frame": [
+            0.1559374,
+            -0.4975001,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 1.3333,
+          "look_pitch_degrees": 17.543,
+          "wire_tip_center_in_tool_frame": [
+            0.1559372,
+            -0.4975001,
+            -0.0021874
+          ]
+        },
+        {
+          "local_s": 1.6667,
+          "look_pitch_degrees": 20.095,
+          "wire_tip_center_in_tool_frame": [
+            0.1559376,
+            -0.4975001,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 2.0,
+          "look_pitch_degrees": 20.208,
+          "wire_tip_center_in_tool_frame": [
+            0.1559375,
+            -0.4975,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 2.3333,
+          "look_pitch_degrees": 18.198,
+          "wire_tip_center_in_tool_frame": [
+            0.1559378,
+            -0.4974999,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 2.6667,
+          "look_pitch_degrees": 15.662,
+          "wire_tip_center_in_tool_frame": [
+            0.1559375,
+            -0.4975,
+            -0.0021874
+          ]
+        },
+        {
+          "local_s": 3.0,
+          "look_pitch_degrees": 17.368,
+          "wire_tip_center_in_tool_frame": [
+            0.1559375,
+            -0.4974999,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 3.3333,
+          "look_pitch_degrees": 13.984,
+          "wire_tip_center_in_tool_frame": [
+            0.1559375,
+            -0.4975001,
+            -0.0021876
+          ]
+        },
+        {
+          "local_s": 3.6667,
+          "look_pitch_degrees": 3.632,
+          "wire_tip_center_in_tool_frame": [
+            0.1559374,
+            -0.4975001,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 4.0,
+          "look_pitch_degrees": -4.318,
+          "wire_tip_center_in_tool_frame": [
+            0.1559374,
+            -0.4975001,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 4.0833,
+          "look_pitch_degrees": -4.729,
+          "wire_tip_center_in_tool_frame": [
+            0.1559375,
+            -0.4975,
+            -0.0021875
+          ]
+        }
+      ]
+    },
+    "test_brush": {
+      "tip_identity": "spring_test curved wire tip",
+      "max_relative_wire_deflection_blocks": 0.018277881612647855,
+      "end_relative_wire_deflection_blocks": 3.1439034822118983e-07,
+      "samples_24fps": 107,
+      "min": -34.242,
+      "max": -4.73,
+      "sampled_pitch": [
+        {
+          "local_s": 0.0,
+          "look_pitch_degrees": -4.73,
+          "wire_tip_center_in_tool_frame": [
+            0.1559376,
+            -0.4975001,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 0.3333,
+          "look_pitch_degrees": -16.819,
+          "wire_tip_center_in_tool_frame": [
+            0.1559374,
+            -0.4974999,
+            -0.0021874
+          ]
+        },
+        {
+          "local_s": 0.6667,
+          "look_pitch_degrees": -30.821,
+          "wire_tip_center_in_tool_frame": [
+            0.1559374,
+            -0.4974999,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 1.0,
+          "look_pitch_degrees": -30.802,
+          "wire_tip_center_in_tool_frame": [
+            0.1559375,
+            -0.4974996,
+            -0.0021876
+          ]
+        },
+        {
+          "local_s": 1.3333,
+          "look_pitch_degrees": -30.788,
+          "wire_tip_center_in_tool_frame": [
+            0.1559375,
+            -0.4975002,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 1.6667,
+          "look_pitch_degrees": -31.823,
+          "wire_tip_center_in_tool_frame": [
+            0.1548852,
+            -0.5028706,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 2.0,
+          "look_pitch_degrees": -34.242,
+          "wire_tip_center_in_tool_frame": [
+            0.1515499,
+            -0.5152433,
+            -0.0021877
+          ]
+        },
+        {
+          "local_s": 2.3333,
+          "look_pitch_degrees": -30.788,
+          "wire_tip_center_in_tool_frame": [
+            0.1558995,
+            -0.4977178,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 2.6667,
+          "look_pitch_degrees": -30.788,
+          "wire_tip_center_in_tool_frame": [
+            0.1537741,
+            -0.5075575,
+            -0.0021876
+          ]
+        },
+        {
+          "local_s": 3.0,
+          "look_pitch_degrees": -30.788,
+          "wire_tip_center_in_tool_frame": [
+            0.1558044,
+            -0.4982509,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 3.3333,
+          "look_pitch_degrees": -30.788,
+          "wire_tip_center_in_tool_frame": [
+            0.1559375,
+            -0.4975004,
+            -0.0021874
+          ]
+        },
+        {
+          "local_s": 3.6667,
+          "look_pitch_degrees": -30.558,
+          "wire_tip_center_in_tool_frame": [
+            0.1559376,
+            -0.4975,
+            -0.0021876
+          ]
+        },
+        {
+          "local_s": 4.0,
+          "look_pitch_degrees": -19.479,
+          "wire_tip_center_in_tool_frame": [
+            0.1559369,
+            -0.4974998,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 4.3333,
+          "look_pitch_degrees": -5.833,
+          "wire_tip_center_in_tool_frame": [
+            0.1559374,
+            -0.4975001,
+            -0.0021875
+          ]
+        },
+        {
+          "local_s": 4.4167,
+          "look_pitch_degrees": -4.769,
+          "wire_tip_center_in_tool_frame": [
+            0.1559373,
+            -0.4975001,
+            -0.0021874
+          ]
+        }
+      ]
+    }
+  }
+}

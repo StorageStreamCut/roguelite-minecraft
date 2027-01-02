@@ -1,0 +1,41 @@
+{
+  "npc": "NPC-LAB-008",
+  "source_sha256": "415432428a8822ce429b6f3931e0c0f235962562975395f6a4b7957f07b8f743",
+  "scope": "Frozen V6. Independent art-lab checks only, no Minecraft claim. Owner approval is separate.",
+  "votes": {
+    "rig": {
+      "decision": "PASS",
+      "basis": "Frozen exact source reopened: 25 controlled joints and 187 rigid parts, 1122 surface UVs, native contacts over 800 samples, fixed right wrap and secured carrier. Real outer spring moves 8 degrees, tip displacement 0.2924 model unit, returns within 0.00000048 model unit. Upward brim gesture has 81 near contacts, no peak overlap. 102 outer tip near contacts, 59 during bending. Maximum very brief padded contact with active wire tip 0.1224 model unit, disclosed."
+    },
+    "motion": {
+      "decision": "PASS",
+      "basis": "Final authored V6 9d7f890f. Independently reviewed 28 exact frozen phase frames, with shoes on turn, upward exposed face with visor, dual-hand radial tool and local wire detail. All selected test-brush transition conflicts corrected other than intended soft tip contact, and three small sleeve grazes \u22640.089 model unit in the visor gesture."
+    },
+    "geometry": {
+      "decision": "PASS",
+      "basis": "All 187 cuboids and named joints match approved shape a5bc19bd except added UV information. Actual neutral 4-view and heel/brim/tool/micro contact views checked; scarf, rod fan, high reinforced boots, knees and independently moving outer tine intact. The three rods separate in front and back although overlap partially in a 3/4 projection."
+    },
+    "materials": {
+      "decision": "PASS",
+      "basis": "Final blend reopened with packed expected PNG 4a476e47 and nearest filtering, 1122/1122 Blockbench face UVs and embedded PNG checked. All four final neutral projections, work gestures and sole closeups viewed. Rust scarf is real folded fabric; wood and dark metal on the carrier separate, worn boot welt and sole distinct, brush tips catch localized light."
+    },
+    "art_direction": {
+      "decision": "PASS",
+      "basis": "Viewed four actual final neutral projections, all 28 real final Workbench phases and six enlarged contact/sole/action stills. Taller long torso and short lower limbs, thick jacket, scarf, reinforced high boot and staggered rods form a different silhouette. Sight shot at \u221225\u00b0 includes an open eye and visor, brush \u221242\u00b0 exposes hands and face, local view makes real wire movement distinct. Three tiny soft sleeve touches are disclosed, previous movement and camera returns closed."
+    },
+    "independent_qa": {
+      "decision": "PASS",
+      "basis": "Reopened the exact V6 source, reviewed four independently projected views compared to its original R1, the common-scale R1/R2 and six-worker panels, actual 28 action and contact stills, and decoded and visually sampled the uncut full-body sequence. The reorganized back carrier presents staggered ash-rod tips rather than a single horn; the scarf has a visible turn, the short high boots remain under the legs and retain a planted support and real sole lift through the load-bearing walk, stop and stepped turn. Sighting the flue is a recognizably separate upward look and brim gesture; checking the circular brush uses both hands, a downward eyeline and a real flexing outside wire. A tool-tracked supplemental insert shows the exposed wire and its return. The main body and broad working shots are fixed and retain approaches and releases. Two defects were sent back: early coincident carrier silhouette and a buried spring point during brush press. These were rechecked on the frozen scene.",
+      "actual_world_checks": "Head pitch peaks +20.208 degrees while sighting and reaches \u221234.242 degrees while inspecting the brush. Evaluated distal wire center displaces 0.01828 blocks relative to the rigid parent tool during the second action, but not during the first; this is authored flex, not a spring physics simulation. Shoe-to-shin rigid mesh gap is zero on all seven sampled action phases.",
+      "limits": "Blender, not a Minecraft/NeoForge integration or game capture. A maximum 0.089-model-unit, three-sample soft sleeve contact and a brief 0.1224-model-unit glove contact with the actively touched tip on withdrawal were recorded. No known rigid-tool/body collision requiring revision, not a blanket collision-free guarantee. Full MP4 decode and matched 1\u00d7/0.25\u00d7 times are recorded separately."
+    }
+  },
+  "internal_gate": "PASS",
+  "owner_approval": "NOT_GRANTED",
+  "full_body_chapter": {
+    "frames": 449,
+    "frames_per_second": 24,
+    "visually_sampled_phases": 34,
+    "full_stream_decoded": true
+  }
+}

@@ -1,0 +1,56 @@
+[
+  {
+    "npc": "003",
+    "source_sha256": "f7ca7cce94e1692931b4e38c8c05da434ea8891879a15653b18058a0cbcdd59c",
+    "idle_action": "NPC003 | idle",
+    "idle_headgear_top_blocks": 1.6718882322311401,
+    "idle_whole_top_blocks": 1.6718882322311401,
+    "floor_min_blocks": -6.210918002125254e-08,
+    "idle_rod_top_blocks": null
+  },
+  {
+    "npc": "004",
+    "source_sha256": "d0e3d0e7f84973eb6b431d7417085bb23ef6a999099fc87414729eb2bf8449d7",
+    "idle_action": "NPC004 | idle",
+    "idle_headgear_top_blocks": 2.1084940433502197,
+    "idle_whole_top_blocks": 2.1084940433502197,
+    "floor_min_blocks": 3.412751681253212e-08,
+    "idle_rod_top_blocks": null
+  },
+  {
+    "npc": "005",
+    "source_sha256": "5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033",
+    "idle_action": "NPC005 | idle",
+    "idle_headgear_top_blocks": 1.8955960273742676,
+    "idle_whole_top_blocks": 1.8955960273742676,
+    "floor_min_blocks": -4.9132943047425215e-08,
+    "idle_rod_top_blocks": null
+  },
+  {
+    "npc": "006",
+    "source_sha256": "d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82",
+    "idle_action": "NPC006 | idle",
+    "idle_headgear_top_blocks": 2.042039394378662,
+    "idle_whole_top_blocks": 2.042039394378662,
+    "floor_min_blocks": -2.75819935779964e-08,
+    "idle_rod_top_blocks": null
+  },
+  {
+    "npc": "007",
+    "source_sha256": "fcf78c3f09e3ba8686f3c788daaceb0e6cf5403801d3c5cd3a5f01fccd53ff3d",
+    "idle_action": "NPC007 | idle",
+    "idle_headgear_top_blocks": 1.853859305381775,
+    "idle_whole_top_blocks": 1.853859305381775,
+    "floor_min_blocks": -9.218478425054855e-08,
+    "idle_rod_top_blocks": null
+  },
+  {
+    "npc": "008",
+    "source_sha256": "415432428a8822ce429b6f3931e0c0f235962562975395f6a4b7957f07b8f743",
+    "idle_action": "NPC008 | idle",
+    "idle_headgear_top_blocks": 1.9711055755615234,
+    "idle_whole_top_blocks": 2.1149206161499023,
+    "floor_min_blocks": -6.255693563161913e-08,
+    "idle_rod_top_blocks": 2.1149206161499023
+  }
+]

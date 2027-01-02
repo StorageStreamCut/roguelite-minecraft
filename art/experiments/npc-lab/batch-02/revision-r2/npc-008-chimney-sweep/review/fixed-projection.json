@@ -1,0 +1,27 @@
+{
+  "engine": "Blender 4.3.2 Workbench",
+  "source": "npc-008-r2.blend",
+  "candidate": "frozen",
+  "height_field_blocks": 2.5,
+  "pixel_height": 600,
+  "pixels_per_block": 240,
+  "world_target": [
+    0.0,
+    0.0,
+    1.09
+  ],
+  "bbox": [
+    [
+      -0.620553195476532,
+      -0.4798676371574402,
+      -6.255693563161913e-08
+    ],
+    [
+      0.5008182525634766,
+      0.35362356901168823,
+      2.1149206161499023
+    ]
+  ],
+  "action": "NPC008 | idle",
+  "render_scale": "fixed for all six NPCs, unchanged when comparing revisions"
+}

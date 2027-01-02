@@ -1,0 +1,155 @@
+{
+  "source_sha256": "415432428a8822ce429b6f3931e0c0f235962562975395f6a4b7957f07b8f743",
+  "sample_hz": 36,
+  "per_phase": {
+    "idle": {
+      "samples": 104,
+      "floor_min_blocks": -1.3548182664635533e-07,
+      "support_point_drift_max_blocks": 2.6656007498500226e-07,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        1.3005337251570381e-08,
+        5.0682576357985454e-08
+      ]
+    },
+    "start": {
+      "samples": 34,
+      "floor_min_blocks": -0.00017310399562120438,
+      "support_point_drift_max_blocks": 0.00034082413583630167,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.0841861218214035,
+        3.216345874079707e-07
+      ]
+    },
+    "walk": {
+      "samples": 119,
+      "floor_min_blocks": -0.0001206863671541214,
+      "support_point_drift_max_blocks": 0.0006081720357332207,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.08694584667682648,
+        0.08701477944850922
+      ]
+    },
+    "stop": {
+      "samples": 36,
+      "floor_min_blocks": -4.9365684390068054e-05,
+      "support_point_drift_max_blocks": 0.0021033286668617167,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0,
+        0.07298178225755692
+      ]
+    },
+    "turn": {
+      "samples": 74,
+      "floor_min_blocks": -1.6258480172837153e-05,
+      "support_point_drift_max_blocks": 0.0028775852352325515,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.08436883240938187,
+        0.06631618738174438
+      ]
+    },
+    "sight_flue": {
+      "samples": 147,
+      "floor_min_blocks": -2.380795876888442e-06,
+      "support_point_drift_max_blocks": 8.845819282326597e-07,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        3.2279641004606674e-07,
+        2.7696543725141964e-07
+      ]
+    },
+    "test_brush": {
+      "samples": 160,
+      "floor_min_blocks": -3.541340220181155e-06,
+      "support_point_drift_max_blocks": 1.2102091612963052e-06,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        2.1249405790513265e-07,
+        2.067885418455262e-07
+      ]
+    }
+  },
+  "scope": "Blender evaluated visual mesh, not physics simulation or native Minecraft.",
+  "contact_summary": {
+    "right_hand_to_continuous_handle": {
+      "idle": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "sight_flue": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "start": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "stop": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "test_brush": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "turn": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "walk": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      }
+    },
+    "left_hand_to_real_visor": {
+      "sight_flue": {
+        "min_gap": 0.019211,
+        "max_gap": 0.929428
+      }
+    },
+    "rodcase_to_head": {
+      "sight_flue": {
+        "min_gap": 0.140375,
+        "max_gap": 0.173041
+      },
+      "test_brush": {
+        "min_gap": 0.165985,
+        "max_gap": 0.220152
+      }
+    },
+    "left_fingers_to_precise_visor_lip": {
+      "sight_flue": {
+        "min_gap": 0.229417,
+        "max_gap": 1.026371
+      }
+    },
+    "left_hand_to_actual_moving_wire_tip": {
+      "test_brush": {
+        "min_gap": 0.0,
+        "max_gap": 0.764411
+      }
+    },
+    "left_hand_to_spring_tool": {
+      "test_brush": {
+        "min_gap": 0.0,
+        "max_gap": 0.764411
+      }
+    },
+    "left_thumb_to_actual_spring": {
+      "test_brush": {
+        "min_gap": 0.089305,
+        "max_gap": 0.832659
+      }
+    },
+    "left_palm_to_actual_spring": {
+      "test_brush": {
+        "min_gap": 0.100171,
+        "max_gap": 0.873137
+      }
+    }
+  }
+}

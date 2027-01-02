@@ -421,6 +421,53 @@
         }
       ],
       "next_step": "Owner review after complete batch"
+    },
+    "008": {
+      "folder": "npc-008-chimney-sweep",
+      "source_sha256": "415432428a8822ce429b6f3931e0c0f235962562975395f6a4b7957f07b8f743",
+      "motion_sha256": "9d7f890fc32068f58c0ff9f00505bdd32b56f7a877b6e47700c78d6e7adcabf6",
+      "internal_review": "PASS_6_OF_6",
+      "status": "IN_PROGRESS",
+      "owner_approval": "NOT_GRANTED",
+      "clips": {
+        "idle": {
+          "duration_seconds": 2.85,
+          "loop": true,
+          "sha256": "42d0bbae5aba3ecae8343973465732c5d04544459848d7390d86ace32c215396"
+        },
+        "start": {
+          "duration_seconds": 0.95,
+          "loop": false,
+          "sha256": "a8357f1dbb98876a65e4aef8290df9239ebdece187f4068615296dcf05b2982f"
+        },
+        "walk": {
+          "duration_seconds": 1.1,
+          "loop": true,
+          "sha256": "d6f3f2d77e42afd9db17c6951cc914462c16c5814c61824dba24e1a3b8c766f3"
+        },
+        "stop": {
+          "duration_seconds": 1.0,
+          "loop": false,
+          "sha256": "e21fec60e336ef660465a91df5dffc43b3f2b4fef8e0e12904270c1c8b879a1f"
+        },
+        "turn": {
+          "duration_seconds": 2.05,
+          "loop": false,
+          "sha256": "9d118185d968dd359d182cff77879903c28ac9152dff1e3d74a5c877cb635796"
+        },
+        "sight_flue": {
+          "duration_seconds": 4.1,
+          "loop": false,
+          "sha256": "e30d466b80997ae92edbb422f94d276029a2d6024b534a21a215ee7c5ba26842"
+        },
+        "test_brush": {
+          "duration_seconds": 4.45,
+          "loop": false,
+          "sha256": "b81d7dbba5419adae14976e8d0eb8fd06a7c527d91ba07e0680d5633a7d297cc"
+        }
+      },
+      "recordings": [],
+      "next_step": "Complete video packaging and draft release assets"
     }
   }
 }
