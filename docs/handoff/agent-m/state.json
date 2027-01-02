@@ -1,15 +1,22 @@
 {
-  "stage": "M-R01/v2-materials",
+  "stage": "M-R01/v2-captured",
   "status": "IN_PROGRESS",
   "v1Review": "a076e804ce1610de7fb2433fa02f3ff80f079520",
   "v1Rejected": "7fe30f24ba0f3446ee5fc8c29785a0861a28f0ea",
+  "resumeSha": "2673511fbc98045f705e476ebc8943e39f252f05",
+  "contentSha": "3d887db4fa26fe47781df4f322be11e22ce155d2",
   "branch": "feature/mob-art",
   "baseSha": "0df3a7271aa236572f5843d63819e8f6a400a4a3",
   "standSha": "3aec3d23f6c339e1c43f4cd310faa9e56c6330de",
   "bReviewedSha": "8aff0c7cad0497844c117046ee19d8a34dc2be93",
   "cSha": "157528acf01354325530a292bde18984a05870c6",
-  "done": ["v1 retained; visual rejected", "LC-M and B JAR verified", "shared 8 clips locked"],
-  "paths": ["art/m-r01/v2", "art/m-r01/export/motion/soldier.json", "docs/handoff/agent-m/v2", ".m-local/desktop.py"],
-  "todo": ["paint and relief", "rig + contact QA", "matched captures", "QA-I03 release"],
-  "next": "python -B art/m-r01/v2/inspect_asset.py"
+  "sha256": {
+    "atlas": "285a27c2d6f662eafd3178c9989378de2da0951f6a4c2e1ebb556ed4f807b8e4",
+    "figureLF": "ef8143d9f7e9b3f3616e9e30d9e967a2591bd9db32767efff34de05965dd1b20",
+    "motionLF": "0bb59405b0d59df51798bbff14353f227ae2cc493d1a2327a20be8d427191bfa"
+  },
+  "done": ["v1 retained; visual rejected", "512px paint + relief; 492 UV faces", "8 unchanged clips, 641 contact poses, 4487 Blender matrices", "LC-M Grey Noon 1252 frames, 8 paired views", "B JAR scope checked"],
+  "paths": ["art/m-r01/v2", "art/m-r01/export/motion/soldier.json", "docs/handoff/agent-m/v2", ".m-local/desktop.py", ".m-local/film/capture/film.rgba", ".m-local/media-v2"],
+  "todo": ["verify both cuts", "QA-I03 release", "publish comparison gallery and await owner"],
+  "next": "python -B .m-local/cut_v2.py --verify"
 }
