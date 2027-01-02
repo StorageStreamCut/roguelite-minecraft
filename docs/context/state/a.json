@@ -2,22 +2,22 @@
   "v": 1,
   "role": "a",
   "branch": "feature/core-run",
-  "snapshot": "059c902634d4dae5fda4b570295fee6de000b658",
+  "snapshot": "5129ae0eacb22ad8d2c802d8629bb700ce593457",
   "item": "R-LOBBY-NIGHT",
-  "gate": "WAITING_FOR_APPROVAL",
+  "gate": "APPROVED",
   "code": "3c7bf9262f6d55d04ea38a760f152aee3146e132",
   "lastApproved": [
-    "B-R04/integration",
-    "1d99b91fe4b148a5fe14b93288a7fad42b394438",
-    "47d2dcd0a5dc5f5b1cd8d1541253c1386b2ce25c:docs/handoff/agent-a.md#L13-L13"
+    "R-LOBBY-NIGHT",
+    "fb5abe8338369c1ad960d4af1de5a362fee82f7e",
+    "docs/handoff/agent-a.md#L13-L13"
   ],
   "read": {
-    "handoff": "docs/handoff/r-lobby-night/README.md#L1-L9",
+    "handoff": "docs/handoff/agent-a.md#L3-L13",
     "training": "docs/contracts.md#L100-L107",
     "night": "0df3a7271aa236572f5843d63819e8f6a400a4a3:docs/spec/TZ_03_Remaster_After_Playtest.md#L125-L130",
     "silver": "3aec3d23f6c339e1c43f4cd310faa9e56c6330de:docs/handoff/b-r05/integration.md#L34-L46",
     "evidence": "docs/handoff/r-lobby-night/checks.md#L19-L37"
   },
-  "boundary": "A integration awaits owner review. B-R05 palette and A B-R04 remain approved. duet01 excluded before lobby entry. No B-R06 integration or D-R05 work.",
-  "ownerUpdate": "Stop. No further checks, builds or retries pending owner decision on R-LOBBY-NIGHT."
+  "boundary": "Approval covers the integrated night on 3c7bf926. duet01 excluded. B-R06 requires a separate assignment. D-R05 untouched.",
+  "ownerUpdate": "Owner approved R-LOBBY-NIGHT. No new stage started."
 }
