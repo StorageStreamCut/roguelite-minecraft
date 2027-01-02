@@ -101,26 +101,29 @@ def load_rig(fig_data, mat, coll, root_name, offset=(0, 0, 0)):
     return axes, objs
 
 
-def add_mannequin(coll):
-    mat = make_solid_mat("REF_Mannequin_Mat", (0.28, 0.30, 0.34, 1.0), rough=0.9)
-    eye = make_solid_mat("REF_Eye_Mat", (0.06, 0.07, 0.09, 1.0), rough=0.9)
+def add_mannequin(coll, root_name="REF_Mannequin_Root", tint=(0.42, 0.44, 0.48), width_scale=1.0, height_scale=1.0):
+    head_mat = make_solid_mat(f"{root_name}_Head", (min(1.0, tint[0] + 0.08), min(1.0, tint[1] + 0.08), min(1.0, tint[2] + 0.08), 1.0), rough=0.88)
+    torso_mat = make_solid_mat(f"{root_name}_Torso", (tint[0], tint[1], tint[2], 1.0), rough=0.88)
+    limb_mat = make_solid_mat(f"{root_name}_Limb", (tint[0] + 0.04, tint[1] + 0.04, tint[2] + 0.04, 1.0), rough=0.88)
+    eye = make_solid_mat(f"{root_name}_Eye", (0.10, 0.12, 0.15, 1.0), rough=0.9)
+    ws, hs = width_scale, height_scale
     parts = [
-        ("head", (0, 0, 28), (8, 8, 8), mat),
-        ("torso", (0, 0, 18), (8, 4, 12), mat),
-        ("arm_r", (-6, 0, 18), (4, 4, 12), mat),
-        ("arm_l", (6, 0, 18), (4, 4, 12), mat),
-        ("leg_r", (-2, 0, 6), (4, 4, 12), mat),
-        ("leg_l", (2, 0, 6), (4, 4, 12), mat),
-        # MC -Z front maps to Blender +Y!
-        ("eye_r", (-1.7, 4.08, 28.4), (1.3, 0.2, 0.7), eye),
-        ("eye_l", (1.7, 4.08, 28.4), (1.3, 0.2, 0.7), eye),
+        ("head", (0, 0, 28 * hs), (8, 8, 8), head_mat),
+        ("torso", (0, 0, 18 * hs), (8 * ws, 4, 12 * hs), torso_mat),
+        ("arm_r", (-6 * ws, 0, 18 * hs), (4 * ws, 4, 12 * hs), limb_mat),
+        ("arm_l", (6 * ws, 0, 18 * hs), (4 * ws, 4, 12 * hs), limb_mat),
+        ("leg_r", (-2 * ws, 0, 6 * hs), (4 * ws, 4, 12 * hs), limb_mat),
+        ("leg_l", (2 * ws, 0, 6 * hs), (4 * ws, 4, 12 * hs), limb_mat),
+        # Subtle eye dots on front (Blender +Y = MC -Z) so orientation reads instantly
+        ("eye_r", (-1.7, 4.08, 28.4 * hs), (1.3, 0.2, 0.7), eye),
+        ("eye_l", (1.7, 4.08, 28.4 * hs), (1.3, 0.2, 0.7), eye),
     ]
-    root = bpy.data.objects.new("REF_Mannequin_Root", None)
+    root = bpy.data.objects.new(root_name, None)
     coll.objects.link(root)
     for nm, loc, sz, mt in parts:
         bpy.ops.mesh.primitive_cube_add(size=1.0, location=loc)
         o = bpy.context.active_object
-        o.name = f"REF_{nm}"
+        o.name = f"{root_name}_{nm}"
         o.scale = sz
         bpy.ops.object.transform_apply(scale=True)
         o.data.materials.append(mt)
@@ -292,15 +295,19 @@ def main():
             scene.render.filepath = str(TMP_OUT / f"{aid}_{suf}.png")
             bpy.ops.render.render(write_still=True)
 
-        # Optional 4-class C-R05 fitting renders (for the 24 priority items!)
-        if do_classes and m["priority_3d"] and C_REF.exists():
+        # Optional 4 blank class-proportion mannequin fitting renders (NO armor, weapons, hats, or robes!)
+        if do_classes and m["priority_3d"]:
             col_ref.hide_render = True
-            for ci, hero in enumerate(CLASSES):
-                col_h = bpy.data.collections.new(f"REF_{hero}")
+            archetypes = [
+                ("warrior", (0.44, 0.47, 0.52), 1.06, 1.02),
+                ("ranger",  (0.41, 0.46, 0.42), 0.96, 1.00),
+                ("mage",    (0.44, 0.42, 0.49), 0.93, 1.03),
+                ("priest",  (0.50, 0.48, 0.43), 1.00, 1.01),
+            ]
+            for ci, (hero, tint, ws, hs) in enumerate(archetypes):
+                col_h = bpy.data.collections.new(f"BLANK_{hero}")
                 scene.collection.children.link(col_h)
-                hfig = json.loads((C_REF / f"{hero}.json").read_bytes())
-                hmat = make_tex_mat(f"CR05_{hero}", C_REF / f"{hero}.png", pack=False, rough=0.72, metal=0.14)
-                load_rig(hfig, hmat, col_h, f"hero_{hero}")
+                add_mannequin(col_h, f"BLANK_{hero}_Root", tint=tint, width_scale=ws, height_scale=hs)
                 off = fig["class_offsets"].get(hero, [0, 0, 0])
                 g_axes.location = (off[0], -off[2], off[1])
                 aim(cam, (-dist * 0.55, dist * 0.84, zcam + 3.0), tgt, lens=50)

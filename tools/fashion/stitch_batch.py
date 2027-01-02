@@ -46,7 +46,7 @@ def main():
         sel = [m for m in models if m["code"].startswith(batch + "-")]
 
     labels = [("f", "ФАС"), ("s", "ПРОФИЛЬ"), ("b", "СПИНА"), ("q", "3/4")]
-    cls_labels = ["WARRIOR", "RANGER", "MAGE", "PRIEST"]
+    cls_labels = ["WARRIOR (BASE)", "RANGER (BASE)", "MAGE (BASE)", "PRIEST (BASE)"]
     f_l = font(13, True)
     f_h = font(16, True)
 
@@ -80,12 +80,12 @@ def main():
             cs = Image.new("RGB", (1280, 396), (20, 24, 32))
             cdr = ImageDraw.Draw(cs)
             cdr.rectangle([0, 0, 1280, 4], fill=(98, 176, 168))
-            cdr.text((12, 8), f"Посадка на классах C-R05 · #{m['num']:03d} {m['code']} {m['name_ru']}", font=f_h, fill=(244, 240, 232))
+            cdr.text((12, 8), f"Посадка на пустых манекенах 4 классов (без брони) · #{m['num']:03d} {m['code']} {m['name_ru']}", font=f_h, fill=(244, 240, 232))
             for i, (cl, pp) in enumerate(zip(cls_labels, cparts)):
                 im = Image.open(pp).convert("RGB")
                 x = i * 320
                 cs.paste(im, (x, 36))
-                cdr.rectangle([x + 6, 42, x + 86, 64], fill=(16, 20, 28))
+                cdr.rectangle([x + 6, 42, x + 138, 64], fill=(16, 20, 28))
                 cdr.text((x + 12, 45), cl, font=f_l, fill=(142, 220, 210))
                 cdr.line([x, 36, x, 396], fill=(48, 56, 70), width=1)
             cs.save(cls_wp, format="WEBP", quality=84, method=5)

@@ -14,7 +14,7 @@
 | Редактируемые `.blend` (сжатые, упак. атлас) | **`240` файлов, `25,45 MiB`** (`art/fashion/sources/*.blend`) |
 | Редактируемые `.bbmodel` (Blockbench 4.10) | **`240` файлов, `3,84 MiB`** (`art/fashion/sources/*.bbmodel`) |
 | 4-ракурсные рендеры Blender EEVEE | **`240` WebP (`1280×396`), `3,49 MiB`** (`docs/handoff/fashion/renders/*.webp`) |
-| Посадка на 4 классах C-R05 | **`24` листа** (`docs/handoff/fashion/renders/*_classes.webp`) |
+| Посадка на 4 пустых манекенах классов | **`24` листа** (`docs/handoff/fashion/renders/*_classes.webp`, базовые пропорции без брони/оружия/роб C-R05) |
 | Игровые figure JSON + текстуры | `src/main/resources/assets/lastcitadel/{figures,textures/entity}/fashion/*` (`128×128` RGBA Nearest) |
 | Машиночитаемый реестр с SHA-256 и коллизиями | [docs/fashion/models_manifest.json](../fashion/models_manifest.json) |
 | Обновлённый автономный каталог (`0` `fetch`) | [docs/fashion/catalog.html](../fashion/catalog.html) (показывает реальные рендеры Blender 5.2 EEVEE) |
