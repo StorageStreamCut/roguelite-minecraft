@@ -14,7 +14,7 @@ import static dev.lastcitadel.api.Contract.*;
 
 /** Draw the live skin and equipped layers. Rotate the GUI pose only, never the player or the camera. */
 final class PlayerPreview {
-    private static final float FACING = 18;
+    static final float FACING = 18;
 
     private PlayerPreview() {}
 
@@ -23,10 +23,15 @@ final class PlayerPreview {
     }
 
     static void draw(CitadelUi ui, int x, int feet, int scale, float angle, ResourceLocation effect) {
+        draw(ui, x, feet, scale, angle, 0, effect);
+    }
+
+    static void draw(CitadelUi ui, int x, int feet, int scale, float angle, float pitch, ResourceLocation effect) {
         var player = Minecraft.getInstance().player;
         if (player == null) return;
         if (scale > 40) MenuSurface.dais(ui, x, feet + 3, 92, ui.theme.key);
         var pose = new Quaternionf().rotateZ((float)Math.PI)
+                .rotateX((float)Math.toRadians(pitch))
                 .rotateY((float)Math.toRadians(player.yHeadRot - 180 + FACING + angle));
         ui.g.flush();
         // Vanilla can leave the torso 75 degrees behind the head after a turn. Align only

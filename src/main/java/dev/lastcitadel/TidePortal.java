@@ -69,7 +69,8 @@ public final class TidePortal {
     }
 
     static boolean sameFace(BlockHitResult claimed, BlockHitResult hit) {
-        return claimed.getType() == HitResult.Type.BLOCK && !claimed.isInside()
+        return hit.getType() == HitResult.Type.BLOCK && !hit.isInside()
+                && claimed.getType() == HitResult.Type.BLOCK && !claimed.isInside()
                 && claimed.getDirection() == Direction.SOUTH && hit.getDirection() == claimed.getDirection()
                 && hit.getBlockPos().equals(claimed.getBlockPos());
     }

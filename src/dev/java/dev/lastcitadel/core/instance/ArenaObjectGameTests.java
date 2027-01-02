@@ -82,6 +82,10 @@ public final class ArenaObjectGameTests {
                     var box = new AABB(pos(plan.spawn())).inflate(12);
                     objects.open(plan.markers());
                     var merchant = level.getEntitiesOfClass(Interaction.class, box).getFirst();
+                    helper.assertTrue(dev.lastcitadel.StationFocus.MERCHANT.matches(merchant),
+                            "Merchant cannot be located without a floating sign");
+                    helper.assertTrue(level.getEntitiesOfClass(net.minecraft.world.entity.Display.TextDisplay.class,
+                            merchant.getBoundingBox().inflate(.2, 1, .2)).isEmpty(), "Duplicate merchant label");
                     helper.assertTrue(objects.clicked(p, merchant).orElseThrow().type() == MarkerType.MERCHANT,
                             "Incorrect marker or missing physical interaction");
                     helper.assertFalse(objects.near(p, MarkerType.PORTAL), "Activated template exit before completion");

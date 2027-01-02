@@ -6,6 +6,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 import dev.lastcitadel.LastCitadel;
 import dev.lastcitadel.client.CitadelUi;
+import dev.lastcitadel.client.EquipmentStudies;
 import dev.lastcitadel.client.animation.ClassFigure;
 import dev.lastcitadel.client.animation.ClassFigure.Layer;
 import dev.lastcitadel.gameplay.Hero;
@@ -15,9 +16,6 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Optional;
 import net.minecraft.Util;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.RenderType;
@@ -58,25 +56,15 @@ public final class WeaponPreview {
         }
     }
 
-    public static void character(CitadelUi ui, Hero hero, int x, int feet, float scale, float yaw,
-                                 boolean dagger, long sinceSwap) {
+    static void character(CitadelUi ui, Hero hero, int x, int feet, float scale, float yaw, RangerExchange ranger) {
         long time = Util.getMillis();
-        Layer action = new Layer("idle", time, 1);
-        if (hero == Hero.RANGER) {
-            if (sinceSwap < 1180) action = new Layer("stab", (dagger ? 0 : 2120) + sinceSwap, 1);
-            else if (dagger) action = new Layer("dagger_idle", time, 1);
-        }
+        Layer action = hero == Hero.RANGER ? ranger.sample(time) : new Layer("idle", time, 1);
         draw(ui, new Display(hero, null), x, feet, scale, yaw, 0, 0, 0, 0, action);
     }
 
-    /** Allow future sculpted item assets, but never promote generated handhelds to 3D previews. */
+    /** Only explicit volumes qualify. A baked handheld can still report isGui3d. */
     public static boolean available(ResourceLocation item) {
-        if (fromFigure(item)) return true;
-        var stack = new ItemStack(BuiltInRegistries.ITEM.get(item));
-        if (stack.isEmpty()) return false;
-        var mc = Minecraft.getInstance();
-        var model = mc.getItemRenderer().getModel(stack, mc.level, null, 0);
-        return model.isGui3d() && model != mc.getModelManager().getMissingModel();
+        return fromFigure(item) || EquipmentStudies.contains(item);
     }
 
     private static boolean fromFigure(ResourceLocation item) {
@@ -89,23 +77,7 @@ public final class WeaponPreview {
     /** Size is the bounding height on the local menu grid, centred at x,y. */
     public static void equipment(CitadelUi ui, ResourceLocation item, int x, int y, int size, float angle) {
         if (!fromFigure(item)) {
-            if (available(item)) {
-                var mc = Minecraft.getInstance();
-                var stack = ui.g.pose();
-                stack.pushPose();
-                try {
-                    stack.translate(x, y, 190);
-                    stack.scale(size, -size, size);
-                    stack.mulPose(Axis.YP.rotationDegrees(angle - 22));
-                    stack.mulPose(Axis.XP.rotationDegrees(12));
-                    mc.getItemRenderer().renderStatic(new ItemStack(BuiltInRegistries.ITEM.get(item)),
-                            ItemDisplayContext.GUI, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY,
-                            stack, ui.g.bufferSource(), mc.level, 0);
-                    ui.g.flush();
-                } finally {
-                    stack.popPose();
-                }
-            }
+            EquipmentStudies.draw(ui, item, x, y, size, angle);
             return;
         }
         float unit = size / 208f;

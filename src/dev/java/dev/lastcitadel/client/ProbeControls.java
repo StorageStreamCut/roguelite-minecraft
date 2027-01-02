@@ -2,6 +2,7 @@ package dev.lastcitadel.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.lastcitadel.LastCitadel;
+import dev.lastcitadel.StationFocus;
 import dev.lastcitadel.TidePortal;
 import dev.lastcitadel.TidewatchLobby;
 import dev.lastcitadel.api.ClientBridge;
@@ -150,6 +151,12 @@ final class ProbeControls {
     boolean interact(String label) {
         if (mc.screen != null) return false;
         var p = mc.player;
+        if (label.equals("Торговец")) {
+            var target = mc.level.getEntitiesOfClass(Interaction.class, p.getBoundingBox().inflate(48),
+                            StationFocus.MERCHANT::matches).stream()
+                    .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
+            return interact(target);
+        }
         var name = mc.level.getEntitiesOfClass(TextDisplay.class, p.getBoundingBox().inflate(48)).stream()
                 .filter(d -> d.textRenderState() != null && d.textRenderState().text().getString().equals("[" + label + "]"))
                 .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);

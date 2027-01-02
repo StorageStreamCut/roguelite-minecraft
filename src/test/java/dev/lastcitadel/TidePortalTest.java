@@ -28,6 +28,10 @@ final class TidePortalTest {
         var trace = new BlockHitResult(p, Direction.SOUTH, cell, false);
         assertTrue(TidePortal.sameFace(trace, trace));
         assertFalse(TidePortal.sameFace(BlockHitResult.miss(p, Direction.SOUTH, cell), trace));
+        assertFalse(TidePortal.sameFace(trace, BlockHitResult.miss(p, Direction.SOUTH, cell)));
+        assertFalse(TidePortal.sameFace(trace, new BlockHitResult(p, Direction.SOUTH, cell, true)));
+        // A client point does not move the ray or decide whether the server hit the aperture.
+        assertTrue(TidePortal.sameFace(new BlockHitResult(p.add(12, 0, 0), Direction.SOUTH, cell, false), trace));
         assertFalse(TidePortal.sameFace(new BlockHitResult(p, Direction.SOUTH, cell, true), trace));
         for (var dir : Direction.values()) {
             assertFalse(TidePortal.sameFace(new BlockHitResult(p, Direction.SOUTH, cell.relative(dir), false), trace));

@@ -37,11 +37,14 @@ public final class MenuMotion {
         retiredAt = Util.getMillis();
     }
 
-    static void clear() { retiring = null; }
+    static void clear() {
+        retiring = null;
+        MenuFade.release();
+    }
 
     @SubscribeEvent public static void hand(RenderHandEvent event) {
         if (Minecraft.getInstance().screen instanceof CitadelScreen screen
-                && screen.surface() != MenuSurface.Style.CLEAR) event.setCanceled(true);
+                && screen.panel() != dev.lastcitadel.api.Contract.Panel.TRAVEL) event.setCanceled(true);
     }
 
     @SubscribeEvent public static void afterWorld(RenderGuiEvent.Post event) {
@@ -56,8 +59,13 @@ public final class MenuMotion {
     }
 
     private static void outgoing(GuiGraphics g) {
-        float alpha = lastOpacity * (1 - ease(Util.getMillis() - retiredAt, CLOSE_MS));
-        if (alpha <= .025f || retiring == Minecraft.getInstance().screen ||
+        long elapsed = Util.getMillis() - retiredAt;
+        var current = Minecraft.getInstance().screen;
+        // Incoming screens already crossfade over the previous image. Fading the old
+        // menu at the same time flashes the world through both layers halfway through.
+        boolean switching = current instanceof CitadelScreen;
+        float alpha = switching ? lastOpacity : lastOpacity * (1 - ease(elapsed, CLOSE_MS));
+        if (alpha <= .025f || retiring == current || (switching && elapsed >= OPEN_MS) ||
                 retiring.width != g.guiWidth() || retiring.height != g.guiHeight()) {
             clear();
         } else {

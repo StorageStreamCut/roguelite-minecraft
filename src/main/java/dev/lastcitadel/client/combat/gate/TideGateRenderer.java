@@ -1,6 +1,7 @@
 package dev.lastcitadel.client.combat.gate;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import dev.lastcitadel.client.PortalGuide;
 import dev.lastcitadel.gameplay.TideGate;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
@@ -63,13 +64,16 @@ public final class TideGateRenderer implements BlockEntityRenderer<TideGate.Hear
             Undertow.sky(g,time);
             Beyond.water(g,time);
             g.use(buffers.getBuffer(RenderType.entityTranslucentEmissive(SPRAY)));
-            Undertow.streams(g,time,attention);
+            // Only the moving highlights respond to local party readiness. The arch and
+            // the world beyond keep the original world clock and geometry.
+            double flow = time + PortalGuide.flowOffset(marker, partialTick);
+            Undertow.streams(g,flow,attention);
             g.use(buffers.getBuffer(RenderType.entityTranslucentEmissive(INLAY)));
             Undertow.eclipse(g,time);
             Beyond.flecks(g,time);
-            Undertow.lip(g,time,attention);
-            Astrolabe.glints(g,time,attention);
-            Undertow.motes(g,time,attention);
+            Undertow.lip(g,flow,attention);
+            Astrolabe.glints(g,flow,attention);
+            Undertow.motes(g,flow,attention);
         } finally {
             stack.popPose();
         }

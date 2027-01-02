@@ -130,6 +130,7 @@ final class GalleryScreen extends CitadelScreen {
         if (turn.visible) {
             MenuSurface.dais(ui, x, 236, 97, ui.theme.key);
             WeaponPreview.equipment(ui, slot.key, x, 133, 188, previewAngle);
+            if (EquipmentStudies.contains(slot.key)) ui.right("3D-эскиз", 607, 232, 79, ui.theme.subtle);
         } else {
             // A collection seal is intentionally distinct from the 3D turntable.
             MenuSurface.disc(ui, x, 143, 50, ui.theme.tint, ui.theme.key, true);

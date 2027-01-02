@@ -281,19 +281,24 @@ public abstract class CitadelScreen extends Screen {
         boolean suppress = pointed != null && !pointed.isMouseOver(mx, my);
         if (pointed == null) {
             for (var w : children()) {
-                if (w instanceof Action a && a.visible && a.getRectangle().containsPoint(mx, my)) {
+                if (w instanceof Action a && a.visible && a.contains(mx, my)) {
                     pointed = a;
                     break;
                 }
             }
         }
-        try (var ui = new CitadelUi(g, area, opacity * (.6f + .4f * turn))) {
+        float fade = opacity * (.6f + .4f * turn);
+        if (fade <= .01f) return;
+        if (fade < 1) MenuFade.capture(g);
+        else if (minecraft.screen == this) MenuFade.release();
+        try (var ui = new CitadelUi(g, area)) {
             if (turn < 1) g.pose().translate(0, 4 * (1 - turn), 0);
             drawing = ui;
             footer("Tab  ·  Далее     Esc  ·  Закрыть");
             super.render(g, suppress ? -1 : mx, suppress ? -1 : my, delta);
             drawFooter(ui);
         } finally { drawing = null; }
+        if (fade < 1) MenuFade.blend(g, fade);
     }
 
     @Override public final void renderBackground(GuiGraphics g, int mx, int my, float delta) {
@@ -314,7 +319,7 @@ public abstract class CitadelScreen extends Screen {
         private final Object key;
         private final String tip;
         private final int x, y, w, h;
-        private boolean primary, plain, custom, selectedTab, secondary;
+        private boolean primary, plain, custom, selectedTab, secondary, circular;
         private String visibleName;
         private boolean turned;
 
@@ -336,6 +341,19 @@ public abstract class CitadelScreen extends Screen {
         public Action plain() { plain = true; return this; }
         public Action custom() { custom = true; return this; }
         public Action rightClick() { secondary = true; return this; }
+        public Action circle() { circular = true; return this; }
+
+        private boolean contains(double mx, double my) {
+            double u = (mx - getX()) / getWidth(), v = (my - getY()) / getHeight();
+            if (u < 0 || u >= 1 || v < 0 || v >= 1) return false;
+            return !circular || (u - .5) * (u - .5) + (v - .5) * (v - .5) <= .25;
+        }
+        @Override public boolean isMouseOver(double mx, double my) {
+            return active && visible && contains(mx, my);
+        }
+        @Override protected boolean clicked(double mx, double my) {
+            return isMouseOver(mx, my);
+        }
         @Override protected boolean isValidClickButton(int button) {
             return secondary && button == GLFW.GLFW_MOUSE_BUTTON_RIGHT || super.isValidClickButton(button);
         }
@@ -354,7 +372,7 @@ public abstract class CitadelScreen extends Screen {
         }
 
         @Override public void onRelease(double x, double y) {
-            if (key == ROTATION && !turned && isFocused()) onPress();
+            if (key == ROTATION && !turned && isFocused() && contains(x, y)) onPress();
         }
 
         @Override public Object focusKey() { return key; }

@@ -72,17 +72,18 @@ final class MerchantScreen extends CitadelScreen {
      * Hold the anchor while the cursor is free, even if the standing player bobs. */
     private void locate() {
         int cx = 320;
-        top = 72;
+        top = 46;
         var hit = PortalGuide.nearest(minecraft, StationFocus.MERCHANT, 5);
         if (hit != null) {
             var camera = minecraft.gameRenderer.getMainCamera();
-            var point = hit.position().add(0, hit.getBbHeight() + .15, 0).subtract(camera.getPosition())
+            // The decorative merchant extends above the Interaction's 1.65-block body.
+            var point = hit.position().add(0, 2.12, 0).subtract(camera.getPosition())
                     .toVector3f().rotate(camera.rotation().conjugate(new Quaternionf()));
             if (point.z < -.1f) {
                 var clip = minecraft.gameRenderer.getProjectionMatrix(minecraft.options.fov().get()).transformProject(point);
                 cx = Math.round(((1 + clip.x) * width * .5f - area.left()) / area.scale());
                 int head = Math.round(((1 - clip.y) * height * .5f - area.top()) / area.scale());
-                top = Math.clamp(head - 90, 62, 172);
+                top = Math.clamp(head - (stock.size() > PAGE ? 111 : 85), 34, 114);
             }
         }
         int span = STEP * count;
@@ -239,8 +240,9 @@ final class MerchantScreen extends CitadelScreen {
         MenuSurface.veil(ui, 132, 83, 376, 193);
         boolean item = weapon(o), model = item && WeaponPreview.available(o.id());
         if (model) {
-            MenuSurface.dais(ui, 216, 241, 62, ui.theme.key);
-            WeaponPreview.equipment(ui, o.id(), 216, 171, 126, previewAngle);
+            MenuSurface.dais(ui, 216, 236, 62, ui.theme.key);
+            WeaponPreview.equipment(ui, o.id(), 216, 167, 126, previewAngle);
+            if (EquipmentStudies.contains(o.id())) ui.center("3D-эскиз", 216, 260, 108, ui.theme.subtle);
         } else {
             int y = 172 + (int)(2 * Math.sin((Util.getMillis() % 4000) * Math.PI / 2000));
             MenuSurface.disc(ui, 216, y, 44, ui.theme.base, ui.theme.key, true);

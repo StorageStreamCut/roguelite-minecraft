@@ -98,7 +98,7 @@ final class ArenaObjects implements AutoCloseable {
                 case TAILOR -> "Портной";
                 case CHALLENGES -> "Доска испытаний";
                 case EXIT -> "Вернуться в мир";
-                case MERCHANT -> "Торговец";
+                case MERCHANT -> ""; // The projected shelf owns the title. Keep only the physical target.
                 case EVENT -> "Событие";
                 case CHEST -> "Сундук";
                 case REST -> "Отдых";

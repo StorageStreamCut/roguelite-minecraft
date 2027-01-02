@@ -16,8 +16,7 @@ public final class ClassScreen extends CitadelScreen {
     private static final List<Hero> ORDER = List.of(Hero.WARRIOR, Hero.RANGER, Hero.MAGE, Hero.PRIEST);
     private Hero preview;
     private Action confirm, exchange;
-    private boolean dagger;
-    private long swappedAt = -5000;
+    private RangerExchange ranger = RangerExchange.bow();
 
     @Override protected int panelWidth() { return 640; }
     @Override protected int panelHeight() { return 360; }
@@ -51,21 +50,18 @@ public final class ClassScreen extends CitadelScreen {
     private void select(Hero h) {
         if (preview != h) {
             previewAngle = 0;
-            dagger = false;
-            swappedAt = -5000;
+            ranger = RangerExchange.bow();
         }
         exchange.active = exchange.visible = h == Hero.RANGER;
-        exchange.caption(dagger ? "Взять лук" : "Взять кинжал");
+        exchange.caption(ranger.dagger() ? "Взять лук" : "Взять кинжал");
         preview = h;
         confirm.active = enabled(h);
         confirm.caption(confirm.active ? "Выбрать  ·  " + h.title : "Недоступно");
     }
 
     private void swap() {
-        if (Util.getMillis() - swappedAt < 1180) return;
-        dagger = !dagger;
-        swappedAt = Util.getMillis();
-        exchange.caption(dagger ? "Взять лук" : "Взять кинжал");
+        ranger = ranger.toggle(Util.getMillis());
+        exchange.caption(ranger.dagger() ? "Взять лук" : "Взять кинжал");
     }
 
     @Override protected void inspect(Object key) {
@@ -125,7 +121,7 @@ public final class ClassScreen extends CitadelScreen {
         int tint = CombatHud.tint(h);
         MenuSurface.dais(ui, centre(), 269, 89, tint);
         WeaponPreview.character(ui, h, centre(), 267, h == Hero.MAGE ? 87 : 95,
-                previewAngle + (h == Hero.PRIEST ? 17 : h == Hero.WARRIOR ? 24 : -18), dagger, Util.getMillis() - swappedAt);
+                previewAngle + (h == Hero.PRIEST ? 17 : h == Hero.WARRIOR ? 24 : -18), ranger);
         ui.subheading(h == Hero.PRIEST ? "Парящая книга" : h.gear, 420, 55, 190);
         ui.title(h.title, 420, 78, 186);
         ui.lines(ui.wrap(description(h), 190), 420, 101, false, ui.theme.label);

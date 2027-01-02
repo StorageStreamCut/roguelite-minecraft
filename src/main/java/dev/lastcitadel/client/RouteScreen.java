@@ -32,12 +32,12 @@ final class RouteScreen extends CitadelScreen {
             stars.put(n.id(), star);
             int r = star.radius();
             control(star.x() - r, star.y() - r, 2 * r, 2 * r, n.id(), Words.node(n.type()),
-                    choose && n.available(), "", () -> select(n.id())).custom();
+                    choose && n.available(), "", () -> select(n.id())).custom().circle();
         }
         confirm = choose && !exits.isEmpty()
-                ? button(478, 283, 135, 23, "Выбрать путь", true, true, "", this::acceptPreview)
+                ? button(478, 289, 135, 23, "Выбрать путь", true, true, "", this::acceptPreview)
                 : null;
-        button(478, 309, 135, 20, "Закрыть", true, false, "", this::onClose).plain();
+        button(478, 315, 135, 20, "Закрыть", true, false, "", this::onClose).plain();
     }
 
     @Override public void mouseMoved(double x, double y) {
@@ -59,6 +59,7 @@ final class RouteScreen extends CitadelScreen {
             default -> 0;
         };
         if (step == 0) return false;
+        mouseMoved = false;
         preview = exits.get(Math.floorMod(exits.indexOf(preview) + step, exits.size()));
         if (choose) focus(preview);
         return true;
@@ -112,19 +113,18 @@ final class RouteScreen extends CitadelScreen {
     @Override protected MenuSurface.Style surface() { return MenuSurface.Style.MAP; }
 
     @Override protected void content(CitadelUi ui) {
-        ui.title("Звёздный путь", 27, 27, 232);
-        ui.label(Words.name(view.party().worldId()) + "   /   Этап " + view.run().stage() + " из " + stages,
-                28, 47, 300, ui.theme.key);
+        ui.title("Звёздный путь", 27, 23, 177);
+        ui.label(Words.name(view.party().worldId()), 201, 24, 134, ui.theme.key);
+        ui.right(view.run().stage() + " / " + stages, 397, 24, 55, ui.theme.key);
         ui.art(Art.COIN, 423, 24, 16);
         ui.label(String.valueOf(view.run().wallet()), 438, 24, 54, ui.theme.paper);
-        ui.right(choose ? "Вы ведёте отряд" : "Путь выбирает лидер", 612, 47, 206, ui.theme.label);
         int prev = -1;
         for (var star : stars.values()) {
             int layer = star.node().layer();
             if (layer == prev) continue;
             prev = layer;
             String name = layer >= 0 && layer < NUMERALS.length ? NUMERALS[layer] : String.valueOf(layer + 1);
-            ui.center(name, star.x(), 66, 29, layer <= view.run().stage() ? ui.theme.key : ui.theme.label);
+            ui.center(name, star.x(), 48, 29, layer <= view.run().stage() ? ui.theme.key : ui.theme.label);
         }
         if (mouseMoved) inspect(pointedKey());
         links(ui, false);
@@ -138,15 +138,17 @@ final class RouteScreen extends CitadelScreen {
             boolean current = n.id() == view.run().current();
             boolean closed = !n.visited() && !n.available() && n.layer() < view.run().stage();
             String name = current ? "Вы здесь" : closed ? "Ветка закрыта" : Words.node(n.type());
-            ui.subheading("Этап " + (n.layer() + 1), 28, 276, 222);
-            ui.scaled(name, 28, 294, 395, ui.theme.paper, 1.5f);
+            ui.subheading("Этап " + (n.layer() + 1), 28, 300, 65);
+            ui.scaled(name, 100, 300, 326, ui.theme.paper, 1.5f);
             String tip = current ? "Следующие доступные узлы соединены с вашей позицией."
                     : n.visited() ? "Группа уже прошла этот участок пути."
                     : closed ? "Отряд прошёл этот этап другим путём."
                     : detail(n.type());
-            ui.lines(ui.wrap(tip, 398), 28, 312, false, ui.theme.label);
+            ui.lines(ui.wrap(tip, 398), 28, 317, false, ui.theme.label);
         }
-        footer(choose ? "← →  Узел     Enter  Выбрать     Esc  Закрыть" : "Маршрут выбирает лидер");
+        if (!choose) ui.center("Путь выбирает лидер", 545, 300, 150, ui.theme.key);
+        footer(choose ? "Вы ведёте отряд     ← →  Узел     Enter  Выбрать     Esc  Закрыть"
+                : "← →  Осмотреть пути     Esc  Закрыть");
     }
 
     private void drawStar(CitadelUi ui, Star star) {
@@ -162,6 +164,12 @@ final class RouteScreen extends CitadelScreen {
                 : hot ? ui.theme.label : MenuSurface.alpha(ui.theme.steel, closed ? 75 : 164);
         int fill = current ? 0xff21433d : chosen ? ui.theme.action : n.available() ? ui.theme.tint
                 : boss ? 0xff3b2425 : 0xff0a131c;
+        if (boss || n.layer() == 0) {
+            int tip = r + Math.min(7, r / 3);
+            int rim = MenuSurface.alpha(edge, 149);
+            for (int dx : new int[]{-1, 1}) for (int dy : new int[]{-1, 1})
+                ui.line(x + dx * tip, y, x, y + dy * tip, 1, rim, false);
+        }
         MenuSurface.disc(ui, x, y, r, fill, edge, current || chosen);
         if (n.type() == null) {
             if (hot) ui.center("?", x, y, r * 2, ui.theme.label);
@@ -190,7 +198,7 @@ final class RouteScreen extends CitadelScreen {
                     : (ui.theme.steel & 0x00ffffff) | (dst.node().layer() < view.run().stage() ? 0x58000000 : 0xba000000);
             ui.line(src.x() + (int)Math.round(dx * from), src.y() + (int)Math.round(dy * from),
                     dst.x() - (int)Math.round(dx * to), dst.y() - (int)Math.round(dy * to),
-                    selected || visited ? 2 : 1, color, false);
+                    next || visited ? 2 : 1, color, false);
             if (selected) {
                 double t = .5 + .13 * Math.sin(net.minecraft.Util.getMillis() % 1600 * Math.PI / 800);
                 MenuSurface.diamond(ui, src.x() + (int)Math.round(dx * t),

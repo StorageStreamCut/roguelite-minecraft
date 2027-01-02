@@ -25,6 +25,18 @@ class RouteLayoutTest {
         check(RouteGraph.linear(List.of(NodeType.BATTLE, NodeType.MERCHANT, NodeType.FINAL_BOSS)), 320, 240);
     }
 
+    @Test void orderAndRoundTargetsUseTheEntireSafeMapArea() {
+        var route = RouteGraph.generate(31, RulesFixture.defaults()).visible(List.of(0));
+        var stars = RouteLayout.place(route.reversed(), 640, 360);
+        assertEquals(0, stars.getFirst().node().layer());
+        assertEquals(NodeType.FINAL_BOSS, stars.getLast().node().type());
+        assertTrue(stars.getFirst().x() < 45 && stars.getLast().x() > 595);
+        assertTrue(stars.stream().allMatch(s -> s.y() - s.radius() >= 58 && s.y() + s.radius() <= 284));
+        assertTrue(stars.stream().allMatch(s -> s.radius() >= 17));
+        assertTrue(stars.stream().anyMatch(s -> s.y() - s.radius() < 78));
+        assertTrue(stars.stream().anyMatch(s -> s.y() + s.radius() > 264));
+    }
+
     private void check(RouteGraph graph, int w, int h) {
         var nodes = graph.visible(List.of(0));
         var stars = RouteLayout.place(nodes, w, h);

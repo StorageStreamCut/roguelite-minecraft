@@ -21,7 +21,8 @@ import static dev.lastcitadel.api.Contract.*;
 /** Non-modal approach cue. The gate and all its effects are rendered by B. */
 @EventBusSubscriber(modid = MOD_ID, value = Dist.CLIENT)
 public final class PortalGuide {
-    private static BlockPos gate;
+    private static BlockPos gate, aperture;
+    private static final GateFlow flow = new GateFlow();
     private static long changed;
     private static float from;
     private static boolean visible;
@@ -52,16 +53,27 @@ public final class PortalGuide {
         var mc = Minecraft.getInstance();
         var v = ClientBridge.current().orElse(null);
         if (!lobby(mc, v) || mc.player.isSpectator()) {
-            gate = null;
+            gate = aperture = null;
+            flow.reset();
             visible = false;
             from = 0;
             return;
         }
-        if (mc.player.tickCount % 3 == 0) {
+        if (aperture == null) {
             var at = TidewatchLobby.portal().at();
-            var marker = new BlockPos(at.x(), at.y(), at.z());
-            gate = TidePortal.visible(mc.player, marker, gate == null ? 7 : 7.6) ? marker : null;
+            aperture = new BlockPos(at.x(), at.y(), at.z());
         }
+        flow.tick(v.run().phase() == Phase.READY);
+        if (mc.player.tickCount % 3 == 0) {
+            var direction = TidePortal.centre(aperture).subtract(mc.player.getEyePosition()).normalize();
+            boolean facing = mc.player.getLookAngle().dot(direction) >= (gate == null ? .67 : .52);
+            gate = facing && TidePortal.visible(mc.player, aperture, gate == null ? 7 : 7.6) ? aperture : null;
+        }
+    }
+
+    /** Local party feedback only. No extra block, particle entity or interaction surface. */
+    public static double flowOffset(BlockPos marker, float partialTick) {
+        return marker.equals(aperture) ? flow.offset(partialTick) : 0;
     }
 
     private static float opacity(long now) {
