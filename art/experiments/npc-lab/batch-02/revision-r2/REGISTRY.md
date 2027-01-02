@@ -11,8 +11,8 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 | LAB-004 | Марек | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-005 | Весна | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-006 | Ада | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
-| LAB-007 | Мара | IN_PROGRESS · 5/6 signed | V6 exact source frozen; independent continuous-shot review and media pending |
-| LAB-008 | Иво | IN_PROGRESS | Waiting for internal LAB-007 review |
+| LAB-007 | Мара | IN_PROGRESS · INTERNAL PASS 6/6 | Motion/art passed; final videos and draft assets pending |
+| LAB-008 | Иво | IN_PROGRESS | All six now revising burden gait, jacket, pole and brush actions |
 
 ## Checkpoint · LAB-003 C
 
@@ -35,10 +35,10 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 - [Final V6 source](npc-006-beekeeper/), `.blend` `d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82`, `.bbmodel` `7166f0a2c260173d6ef298526149d992e42bd7ee7ea7b5d2845995c5e5764a63`, shape `ca749c20`, atlas `a6598122`, motion `0d0bc130`. [Six-role acceptance](npc-006-beekeeper/review/acceptance.json). QA independently decoded all 539 continuous frames at 24 fps and reviewed 22 motion phases plus 28 close angles.
 - Returned real wrist/lever collisions, hard mesh appearance and spout direction. Corrected true thumb-actuated hinge, two different compressions, nozzle toward the comb. Corrected older R1 timeline camera markers in disposable QA copy and close-camera occlusion; original R1 untouched. [Real bellows motion proof](npc-006-beekeeper/review/real-bellows.webp). Full source internal PASS; all three videos fully decoded and PC/draft assets verified. [Recording hashes](npc-006-beekeeper/review/recordings.json). All six now on 007.
 
-## Active handoff · LAB-007 V6
+## Checkpoint · LAB-007 V6
 
-- Candidate `.blend` `fcf78c3f09e3ba8686f3c788daaceb0e6cf5403801d3c5cd3a5f01fccd53ff3d`, `.bbmodel` `e6871c913ff4847bb8e34ea6af0cbcbe2f9952da0dd4f71ada81f9bbca32b6b3`, shape `3c4e2e7f`, atlas `fedc0653`, motion `cc6402ff`; five role signoffs, independent continuous motion QA in progress. Actual source checkpoint archived on owner PC `NPC-LAB-02-R2-007-rig-1798871197097271000-52b04022d23a.zip`, SHA-256 `52b04022d23a0187d050fdce91bb9ce9e7375b38668e1c23034e011125efd955`.
-- Next: finish independent reel review, correct detail camera framing without modifying source, verify final package and all six signatures, push package and video assets. Only then activate same six roles for 008. Minor cloth-only contact in three samples is accepted by Art Director and must remain disclosed.
+- Candidate `.blend` `fcf78c3f09e3ba8686f3c788daaceb0e6cf5403801d3c5cd3a5f01fccd53ff3d`, `.bbmodel` `e6871c913ff4847bb8e34ea6af0cbcbe2f9952da0dd4f71ada81f9bbca32b6b3`, shape `3c4e2e7f`, atlas `fedc0653`, motion `cc6402ff`; all six role signoffs, [independent acceptance](npc-007-caretaker/review/acceptance.json). QA decoded all 531 continuous frames at 24 fps and reviewed 33 phases, four sides and 12 contact close views. [Source](npc-007-caretaker/). Actual source checkpoint archived on owner PC `NPC-LAB-02-R2-007-rig-1798871197097271000-52b04022d23a.zip`, SHA-256 `52b04022d23a0187d050fdce91bb9ce9e7375b38668e1c23034e011125efd955`.
+- Three actual floor-clearing strokes with two true hand grips, body weight transfer, separate salute. Detail camera widened. [Actual floor contact](npc-007-caretaker/review/real-floor-contact.webp). Minor soft rag-only grazing by glove in three samples (~0.009 block) accepted by Art Director and documented. Final media packaging remains; all six now on last 008.
 
 ## LAB-003 media
 

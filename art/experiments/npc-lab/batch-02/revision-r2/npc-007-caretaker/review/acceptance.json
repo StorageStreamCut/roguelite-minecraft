@@ -1,0 +1,41 @@
+{
+  "npc": "NPC-LAB-007",
+  "source_sha256": "fcf78c3f09e3ba8686f3c788daaceb0e6cf5403801d3c5cd3a5f01fccd53ff3d",
+  "scope": "Frozen V6. Independent art-lab checks only, no Minecraft claim. Owner approval is separate.",
+  "votes": {
+    "art_direction": {
+      "decision": "PASS",
+      "basis": "Personally reviewed four final native neutral projections, 28 actual V6 Workbench poses and V6 angle sweep. Two-layer mantle remains readable, working arm pair and three short strokes communicate a sweeper, rose gesture is a separate quiet bow. Requested extra lateral floor camera widen; does not change the art source."
+    },
+    "geometry": {
+      "decision": "PASS",
+      "basis": "Verified all 159 editable cuboids retain approved geometry; personally checked four neutral projections and boot, working hands, rose and floor-detail frames. Two-tier pelerine and lining hold their form. A three-sample soft rag graze is documented, not a rigid-body defect."
+    },
+    "materials": {
+      "decision": "PASS",
+      "basis": "Reopened source; 954/954 face UV and embedded nearest-filtered atlas fedc0653 match. Confirmed silhouette of the bound hair, two-tier cape with muted sage and wine lining, small rose as well as dark staff, ferrule and fanned reeds read distinctly across actual work and support poses."
+    },
+    "rig": {
+      "decision": "PASS",
+      "basis": "19 parent-controlled joints, 159 independent rigid parts, 954 actual face/normal/UV checks and 154 frozen sampled FK poses. All 114 loaded floor-contact samples include an actual second hand on the shaft; active brush travel 0.587 block, min reed penetration 0.000064 block. Quiet salute glove-to-rose gap 0.002812 block. Three rag grazes peak at 0.139 model unit, accepted as textile contact."
+    },
+    "motion": {
+      "decision": "PASS",
+      "basis": "Verified frozen freeze cc6402ff, fixed geometry, real V6 native motion. Three short working arcs rather than a single long rotation; grounded bristle strokes and true auxiliary palm contact co-occur across 114/114 samples. Three sub-centimeter cloth contacts disclosed. 7 editable separate clips plus world-travel reel."
+    },
+    "independent_qa": {
+      "decision": "PASS",
+      "basis": "Reopened the exact frozen source and screened the complete rendered sequence, the four true fixed-scale neutral views, explicit foot and two-hand closeups and stationary tip-camera phases. The asymmetric felt cap, lined mantle and separate relief in the rear profile distinguish her from the four earlier workers. Three walking cycles, start, stop and the stepped turn retain attached shoes and placed support. Mara leans to collect the auxiliary hand on the broom, makes three loaded strokes before lifting the brush; a quieter left-hand-to-rose acknowledgement reads as a distinct action. A higher field and a trim in the extra lateral detail keep the reed tip visible over the full loaded interval. The whole movement including approach and release remains uncut in the primary body shot.",
+      "sweep_measurement": "Independent check of 14 actual posed reed objects at 48 Hz against a predetermined world Z=0 plane found three separate floor windows: 0.701\u20131.847, 2.118\u20132.930, and 3.118\u20134.284 seconds local (0.018b proximity tolerance). Maximum measured penetration 0.000050 block. Mandatory supporting hand was independently verified by the rig specialist during the loaded passes.",
+      "limits": "Blender Workbench, not Minecraft/NeoForge. Three very brief, small soft cloth contacts are disclosed. Complete MP4 decode and matched 1\u00d7/0.25\u00d7 times are recorded separately."
+    }
+  },
+  "internal_gate": "PASS",
+  "owner_approval": "NOT_GRANTED",
+  "full_body_chapter": {
+    "frames": 531,
+    "frames_per_second": 24,
+    "visually_sampled_phases": 33,
+    "full_stream_decoded": true
+  }
+}

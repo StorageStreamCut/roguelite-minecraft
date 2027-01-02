@@ -1,0 +1,89 @@
+{
+  "source_sha256": "fcf78c3f09e3ba8686f3c788daaceb0e6cf5403801d3c5cd3a5f01fccd53ff3d",
+  "scope": "Actual Blender PREVIEW evaluated mesh, not a simulator or Minecraft",
+  "plane_world_z_blocks": 0,
+  "rate_hz": 48,
+  "bristle_meshes": 14,
+  "phases": {
+    "idle": {
+      "min_reed_world_z": 0.12069503217935562,
+      "max_reed_world_z": 0.12772630155086517
+    },
+    "silent_salute": {
+      "min_reed_world_z": 0.046874694526195526,
+      "max_reed_world_z": 0.12069517374038696
+    },
+    "start": {
+      "min_reed_world_z": 0.08852556347846985,
+      "max_reed_world_z": 0.12069511413574219
+    },
+    "stop": {
+      "min_reed_world_z": 0.0889020711183548,
+      "max_reed_world_z": 0.12069506198167801
+    },
+    "sweep_stone": {
+      "min_reed_world_z": -4.9911439418792725e-05,
+      "max_reed_world_z": 0.12069512158632278
+    },
+    "turn": {
+      "min_reed_world_z": 0.1177326962351799,
+      "max_reed_world_z": 0.12155305594205856
+    },
+    "walk": {
+      "min_reed_world_z": 0.07015585154294968,
+      "max_reed_world_z": 0.12008925527334213
+    }
+  },
+  "loading_segments": [
+    {
+      "local_range": [
+        0.70083,
+        1.84667
+      ],
+      "sample_count": 56,
+      "tip_xy_span_blocks": 0.387403,
+      "tip_xy_path_blocks": 0.476195,
+      "z_range_blocks": [
+        -4.9911439418792725e-05,
+        0.017229363322257996
+      ]
+    },
+    {
+      "local_range": [
+        2.1175,
+        2.93
+      ],
+      "sample_count": 40,
+      "tip_xy_span_blocks": 0.145656,
+      "tip_xy_path_blocks": 0.214351,
+      "z_range_blocks": [
+        -1.0497868061065674e-05,
+        0.016518428921699524
+      ]
+    },
+    {
+      "local_range": [
+        3.1175,
+        4.28417
+      ],
+      "sample_count": 57,
+      "tip_xy_span_blocks": 0.102493,
+      "tip_xy_path_blocks": 0.199116,
+      "z_range_blocks": [
+        -5.930662155151367e-06,
+        0.017503753304481506
+      ]
+    }
+  ],
+  "capture_pose_times": [
+    0.7008,
+    1.2737,
+    1.8467,
+    2.1175,
+    2.5238,
+    2.93,
+    3.1175,
+    3.7008,
+    4.2842
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "points": {
+    "heel_back_r": {
+      "mesh": "shoe_r stitched full sole",
+      "at": [
+        0,
+        -1,
+        1
+      ]
+    },
+    "toe_tip_r": {
+      "mesh": "shoe_r stitched full sole",
+      "at": [
+        0,
+        -1,
+        -1
+      ]
+    },
+    "heel_back_l": {
+      "mesh": "shoe_l stitched full sole",
+      "at": [
+        0,
+        -1,
+        1
+      ]
+    },
+    "toe_tip_l": {
+      "mesh": "shoe_l stitched full sole",
+      "at": [
+        0,
+        -1,
+        -1
+      ]
+    },
+    "primary_shaft": {
+      "mesh": "brush worn lower hand wrap",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    "auxiliary_shaft": {
+      "mesh": "brush worn upper hand wrap",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    "shaft_top": {
+      "mesh": "brush shaft butt",
+      "at": [
+        0,
+        1,
+        0
+      ]
+    },
+    "right_palm": {
+      "mesh": "lower_r glove",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    "right_grip_fingers": {
+      "mesh": "sweep gripping fingers r",
+      "at": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "left_palm": {
+      "mesh": "lower_l glove",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    "left_grip_fingers": {
+      "mesh": "sweep gripping fingers l",
+      "at": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "rose": {
+      "mesh": "rose centre",
+      "at": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "left_thumb": {
+      "mesh": "lower_l thumb",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "bristles": [
+    "reed_brush flared split reeds",
+    "reed_brush flared split reeds 2",
+    "reed_brush flared split reeds 3",
+    "reed_brush flared split reeds 4",
+    "reed_brush flared split reeds 5",
+    "reed_brush flared split reeds 6",
+    "reed_brush flared split reeds 7",
+    "reed bristle end 0",
+    "reed bristle end 1",
+    "reed bristle end 2",
+    "reed bristle end 3",
+    "reed bristle end 4",
+    "reed bristle end 5",
+    "reed bristle end 6"
+  ],
+  "cape_parts_substrings": [
+    "cape",
+    "cypress",
+    "pelerine",
+    "lining return"
+  ]
+}

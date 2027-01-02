@@ -1,0 +1,37 @@
+{
+  "basis": "real native Blender Actions reopened; 48Hz, true bristle mesh vertices, actual oriented glove/finger/thumb box bounds and rose surface marker",
+  "source_sha256": "fcf78c3f09e3ba8686f3c788daaceb0e6cf5403801d3c5cd3a5f01fccd53ff3d",
+  "sweep_clip": "sweep_stone",
+  "sweep_samples": 279,
+  "actual_bristle_floor_minimum_blocks": -6.396230310201645e-05,
+  "bristle_floor_contact_samples_within_point_two_model_units": 146,
+  "bristle_xy_sweep_path_blocks_over_adjacent_contact_samples": 0.8427606317304929,
+  "left_auxiliary_handle_within_quarter_model_unit_samples": 148,
+  "left_auxiliary_handle_distance_to_actual_glove_bbox_min_blocks": 0.0,
+  "active_sweep_summary": {
+    "time_window_seconds": [
+      1.15,
+      4.0
+    ],
+    "samples": 137,
+    "true_floor_contact_samples": 114,
+    "true_contact_path_blocks": 0.5868462100736103,
+    "auxiliary_hand_within_quarter_unit_during_floor_contact_samples": 114
+  },
+  "salute_clip": "silent_salute",
+  "rose_contact_distance_to_actual_glove_bbox_min_blocks": 0.002812320565737263,
+  "rose_contact_samples_within_half_model_unit": 94,
+  "cape_rest_bounds_model_units": {
+    "min_d": [
+      -6.093524,
+      13.602292,
+      -2.694904
+    ],
+    "max_d": [
+      6.093524,
+      21.594587,
+      3.694165
+    ]
+  },
+  "note": "Broom floor support from true evaluated rigid cuboids; path is the same transformed bottom-face centroid during actual contact, not a jump between lowest vertices. Auxiliary contact actual glove assembly oriented cuboid bounds; intra-hand grip by design overlaps a solid stylized mitt. This does not certify flexible bristle deformation or client physics."
+}

@@ -1,0 +1,175 @@
+{
+  "source_sha256": "fcf78c3f09e3ba8686f3c788daaceb0e6cf5403801d3c5cd3a5f01fccd53ff3d",
+  "sample_hz": 36,
+  "per_phase": {
+    "idle": {
+      "samples": 118,
+      "floor_min_blocks": -1.491188612590122e-07,
+      "support_point_drift_max_blocks": 4.995779578161303e-07,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        1.0504299652325244e-08,
+        1.0504299652325244e-08
+      ]
+    },
+    "start": {
+      "samples": 40,
+      "floor_min_blocks": -0.00012088194489479065,
+      "support_point_drift_max_blocks": 0.00236240031087956,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.06991034746170044,
+        0
+      ]
+    },
+    "walk": {
+      "samples": 149,
+      "floor_min_blocks": -4.816707223653793e-05,
+      "support_point_drift_max_blocks": 0.0004874494910168705,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.06845863908529282,
+        0.06841477751731873
+      ]
+    },
+    "stop": {
+      "samples": 42,
+      "floor_min_blocks": -3.463029861450195e-05,
+      "support_point_drift_max_blocks": 0.0015749932103092466,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        2.4095349715480552e-08,
+        0.0735526829957962
+      ]
+    },
+    "turn": {
+      "samples": 87,
+      "floor_min_blocks": -9.85032420430798e-06,
+      "support_point_drift_max_blocks": 0.001695270239398149,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.07215625047683716,
+        0.07275011390447617
+      ]
+    },
+    "sweep_stone": {
+      "samples": 208,
+      "floor_min_blocks": -6.616255268454552e-05,
+      "support_point_drift_max_blocks": 0.0005751520972751112,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.0318218469619751,
+        0.031645067036151886
+      ]
+    },
+    "silent_salute": {
+      "samples": 153,
+      "floor_min_blocks": -4.1648934256954817e-07,
+      "support_point_drift_max_blocks": 5.092623081992585e-07,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        2.2773645014240174e-07,
+        2.0125531818848685e-07
+      ]
+    }
+  },
+  "scope": "Blender evaluated visual mesh, not physics simulation or native Minecraft.",
+  "contact_summary": {
+    "right_hand_v_broom": {
+      "idle": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "silent_salute": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "start": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "stop": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "sweep_stone": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "turn": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "walk": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      }
+    },
+    "right_scene_palm_to_primary_grip": {
+      "idle": {
+        "min_gap": 0.107529,
+        "max_gap": 0.107529
+      },
+      "silent_salute": {
+        "min_gap": 0.107529,
+        "max_gap": 0.107529
+      },
+      "start": {
+        "min_gap": 0.107529,
+        "max_gap": 0.107529
+      },
+      "stop": {
+        "min_gap": 0.107529,
+        "max_gap": 0.10753
+      },
+      "sweep_stone": {
+        "min_gap": 0.107529,
+        "max_gap": 0.107529
+      },
+      "turn": {
+        "min_gap": 0.107529,
+        "max_gap": 0.107529
+      },
+      "walk": {
+        "min_gap": 0.107529,
+        "max_gap": 0.107529
+      }
+    },
+    "left_hand_v_broom": {
+      "sweep_stone": {
+        "min_gap": 0.0,
+        "max_gap": 0.675421
+      }
+    },
+    "brush_v_left_boot": {
+      "sweep_stone": {
+        "min_gap": 0.148496,
+        "max_gap": 0.412984
+      }
+    },
+    "brush_v_right_boot": {
+      "sweep_stone": {
+        "min_gap": 0.004219,
+        "max_gap": 0.225792
+      }
+    },
+    "left_scene_palm_to_auxiliary_grip": {
+      "sweep_stone": {
+        "min_gap": 0.107934,
+        "max_gap": 0.850587
+      }
+    },
+    "left_hand_v_rose": {
+      "silent_salute": {
+        "min_gap": 0.002812,
+        "max_gap": 0.388845
+      }
+    },
+    "left_fingers_to_rose": {
+      "silent_salute": {
+        "min_gap": 0.212067,
+        "max_gap": 0.466233
+      }
+    }
+  }
+}

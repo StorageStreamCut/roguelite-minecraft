@@ -1,0 +1,290 @@
+{
+  "blend": "npc-007-r2.blend",
+  "action": "PREVIEW | 007 | full sequence",
+  "motion": "inputs/motion.json",
+  "shape": "inputs/shape-uv.json",
+  "out": "NEW-REEL",
+  "upsample": 1,
+  "walk_angle": -30,
+  "work_angle": 30,
+  "resolution": [
+    768,
+    432
+  ],
+  "batch_draw": true,
+  "display": "Мара · смотрительница",
+  "labels": {
+    "ground_detail": "Щетина и плита",
+    "idle": "Покой",
+    "start": "Трогание",
+    "walk": "Ходьба",
+    "stop": "Торможение",
+    "turn": "Поворот",
+    "sweep_stone": "Подметание плиты",
+    "silent_salute": "Молчаливый поклон"
+  },
+  "contact_probes": [
+    {
+      "label": "right_hand_v_broom",
+      "from": [
+        "lower_r glove",
+        "lower_r thumb",
+        "sweep gripping fingers r",
+        "glove knuckle seam r"
+      ],
+      "to": [
+        "ebon brush grip",
+        "brush shaft butt"
+      ]
+    },
+    {
+      "label": "left_hand_v_broom",
+      "from": [
+        "lower_l glove",
+        "lower_l thumb",
+        "sweep gripping fingers l",
+        "glove knuckle seam l"
+      ],
+      "to": [
+        "ebon brush grip",
+        "brush shaft butt"
+      ],
+      "clips": [
+        "sweep_stone"
+      ]
+    },
+    {
+      "label": "left_hand_v_rose",
+      "from": [
+        "lower_l glove",
+        "lower_l thumb",
+        "sweep gripping fingers l",
+        "glove knuckle seam l"
+      ],
+      "to": [
+        "torso rose petal",
+        "torso rose petal 2",
+        "torso rose petal 3",
+        "torso rose petal 4",
+        "rose centre"
+      ],
+      "clips": [
+        "silent_salute"
+      ]
+    },
+    {
+      "label": "brush_v_left_boot",
+      "from": [
+        "reed_brush flared split reeds",
+        "reed_brush flared split reeds 2",
+        "reed_brush flared split reeds 3",
+        "reed_brush flared split reeds 4",
+        "reed_brush flared split reeds 5",
+        "reed_brush flared split reeds 6",
+        "reed_brush flared split reeds 7",
+        "reed bristle end 0",
+        "reed bristle end 1",
+        "reed bristle end 2",
+        "reed bristle end 3",
+        "reed bristle end 4",
+        "reed bristle end 5",
+        "reed bristle end 6"
+      ],
+      "to": [
+        "shoe_l shoe upper",
+        "shoe_l toe cap",
+        "shoe_l stitched full sole",
+        "shoe_l heel welt",
+        "mud toe welt repair l"
+      ],
+      "clips": [
+        "sweep_stone"
+      ]
+    },
+    {
+      "label": "brush_v_right_boot",
+      "from": [
+        "reed_brush flared split reeds",
+        "reed_brush flared split reeds 2",
+        "reed_brush flared split reeds 3",
+        "reed_brush flared split reeds 4",
+        "reed_brush flared split reeds 5",
+        "reed_brush flared split reeds 6",
+        "reed_brush flared split reeds 7",
+        "reed bristle end 0",
+        "reed bristle end 1",
+        "reed bristle end 2",
+        "reed bristle end 3",
+        "reed bristle end 4",
+        "reed bristle end 5",
+        "reed bristle end 6"
+      ],
+      "to": [
+        "shoe_r shoe upper",
+        "shoe_r toe cap",
+        "shoe_r stitched full sole",
+        "shoe_r heel welt",
+        "mud toe welt repair r"
+      ],
+      "clips": [
+        "sweep_stone"
+      ]
+    }
+  ],
+  "rig_contract": "review/rig-contract.json",
+  "landmark_pairs": [
+    {
+      "points": [
+        "right_palm",
+        "primary_shaft"
+      ],
+      "label": "right_scene_palm_to_primary_grip"
+    },
+    {
+      "points": [
+        "left_palm",
+        "auxiliary_shaft"
+      ],
+      "clips": [
+        "sweep_stone"
+      ],
+      "label": "left_scene_palm_to_auxiliary_grip"
+    },
+    {
+      "points": [
+        "left_grip_fingers",
+        "rose"
+      ],
+      "clips": [
+        "silent_salute"
+      ],
+      "label": "left_fingers_to_rose"
+    }
+  ],
+  "sweep_quality": {
+    "clip": "sweep_stone",
+    "bristles": [
+      "reed_brush flared split reeds",
+      "reed_brush flared split reeds 2",
+      "reed_brush flared split reeds 3",
+      "reed_brush flared split reeds 4",
+      "reed_brush flared split reeds 5",
+      "reed_brush flared split reeds 6",
+      "reed_brush flared split reeds 7",
+      "reed bristle end 0",
+      "reed bristle end 1",
+      "reed bristle end 2",
+      "reed bristle end 3",
+      "reed bristle end 4",
+      "reed bristle end 5",
+      "reed bristle end 6"
+    ],
+    "plane_blocks_world": 0,
+    "contact_window_blocks": 0.018
+  },
+  "detail_shots": [
+    {
+      "clip": "sweep_stone",
+      "angle": 66,
+      "height": 1.98,
+      "tilt": 0.075,
+      "nearcam": 0.5,
+      "anchors": [
+        [
+          "@head",
+          0.14
+        ],
+        [
+          "@torso",
+          0.28
+        ],
+        [
+          "reed_brush flared split reeds",
+          0.21
+        ],
+        [
+          "@grip_r",
+          0.19
+        ],
+        [
+          "@grip_l",
+          0.18
+        ]
+      ],
+      "trim": [
+        0.07,
+        0.95
+      ]
+    },
+    {
+      "clip": "silent_salute",
+      "angle": -26,
+      "height": 1.19,
+      "tilt": 0.045,
+      "nearcam": 0.4,
+      "anchors": [
+        [
+          "@head",
+          0.38
+        ],
+        [
+          "rose centre",
+          0.39
+        ],
+        [
+          "@grip_l",
+          0.23
+        ]
+      ],
+      "trim": [
+        0.18,
+        0.88
+      ]
+    },
+    {
+      "clip": "sweep_stone",
+      "display_clip": "ground_detail",
+      "angle": 78,
+      "height": 1.05,
+      "tilt": 0.13,
+      "nearcam": 0.3,
+      "anchors": [
+        [
+          "reed_brush flared split reeds",
+          0.48
+        ],
+        [
+          "reed bristle end 6",
+          0.32
+        ],
+        [
+          "@shoe_r",
+          0.15
+        ],
+        [
+          "@shoe_l",
+          0.05
+        ]
+      ],
+      "trim": [
+        0.12,
+        0.768
+      ]
+    }
+  ],
+  "feet_trim": {
+    "walk": [
+      0.04,
+      0.98
+    ],
+    "turn": [
+      0.15,
+      1.08
+    ],
+    "stop": [
+      0.07,
+      0.87
+    ]
+  },
+  "preview": false
+}

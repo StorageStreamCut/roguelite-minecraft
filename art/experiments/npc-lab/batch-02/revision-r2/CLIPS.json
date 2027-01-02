@@ -337,6 +337,53 @@
         }
       ],
       "next_step": "Owner review after complete batch"
+    },
+    "007": {
+      "folder": "npc-007-caretaker",
+      "source_sha256": "fcf78c3f09e3ba8686f3c788daaceb0e6cf5403801d3c5cd3a5f01fccd53ff3d",
+      "motion_sha256": "cc6402ff1ff4d8155f70f23cdbc04424b85eed2ab9b1912626c902b7d6cab73e",
+      "internal_review": "PASS_6_OF_6",
+      "status": "IN_PROGRESS",
+      "owner_approval": "NOT_GRANTED",
+      "clips": {
+        "idle": {
+          "duration_seconds": 3.25,
+          "loop": true,
+          "sha256": "0fb05ab1b10026f24b6e551f7826d5f0324a61d5ff85dc70149f225ac17f5aed"
+        },
+        "start": {
+          "duration_seconds": 1.1,
+          "loop": false,
+          "sha256": "41174b5c54a2ff1870014f02de51a79b80e1a32d34e4be4566e825d8990e0903"
+        },
+        "walk": {
+          "duration_seconds": 1.38,
+          "loop": true,
+          "sha256": "78f4c7ef75daa57c24612f7a8bbe319d8b4bef05cceaab4d87c3de620f4981fa"
+        },
+        "stop": {
+          "duration_seconds": 1.18,
+          "loop": false,
+          "sha256": "d38f6e6fe01feaf5b9759b06c588fe07742f7e3972b52d3a4aedfc36ff21cdaa"
+        },
+        "turn": {
+          "duration_seconds": 2.4,
+          "loop": false,
+          "sha256": "b546b7adf7964063af748a58ad2e8834886c46b9ea5b6b04790fccead76f3ff5"
+        },
+        "sweep_stone": {
+          "duration_seconds": 5.8,
+          "loop": false,
+          "sha256": "d7f99fe97db00f7a18686e5bcab0588dfccbfa2515a25e7a0e8e6bcc2396cc19"
+        },
+        "silent_salute": {
+          "duration_seconds": 4.25,
+          "loop": false,
+          "sha256": "807f60269393c4242e16295823dacf000c95cd6e1d57fe99b4da8a2c81aa4ded"
+        }
+      },
+      "recordings": [],
+      "next_step": "Complete video packaging and draft release assets"
     }
   }
 }
