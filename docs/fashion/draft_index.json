@@ -6964,6 +6964,1022 @@
         "neg_scale": 0,
         "bad_uv": 0
       }
+    },
+    "sunfaded_vintage_hood": {
+      "num": 77,
+      "code": "F06-02",
+      "id": "sunfaded_vintage_hood",
+      "name_ru": "Выгоревшее худи со рваными манжетами",
+      "category": "hoodies_zips",
+      "slot": "torso_inner",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -8.83,
+        10.58,
+        -3.02
+      ],
+      "bbox_max": [
+        8.83,
+        27.5,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/sunfaded_vintage_hood.bbmodel",
+        "blend": "art/fashion/sources/sunfaded_vintage_hood.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/sunfaded_vintage_hood.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/sunfaded_vintage_hood.png",
+        "render_4view": "docs/handoff/fashion/renders/sunfaded_vintage_hood.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "70542c209b434ea23f5c34b9b0db4dc57e7d82efdd15daaa880b7a4165f41033",
+        "figure_json": "e41339c401c25a60fdabe3bae902a64c7ef3898bb1a648912c1167c2c7020a7f",
+        "texture": "ba7b7995796dad4211a77fcd149b38294f31cd261cfd8a1e4fc0e4d36a07410a",
+        "blend": "2c4cc7bed500cdee6599856b43bd9e72e4e7c122d95faa5497eb1149154506ee",
+        "render_4view": "60dbc27756799860cc309c1b87ca12a3fe19eb6d5ce12b3f9887439b3f854001"
+      },
+      "blend_bytes": 115926,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "cropped_raw_hem_hood": {
+      "num": 79,
+      "code": "F06-04",
+      "id": "cropped_raw_hem_hood",
+      "name_ru": "Укороченное худи с обрезанным низом",
+      "category": "hoodies_zips",
+      "slot": "torso_inner",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -9.24,
+        10.58,
+        -2.85
+      ],
+      "bbox_max": [
+        9.24,
+        27.5,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/cropped_raw_hem_hood.bbmodel",
+        "blend": "art/fashion/sources/cropped_raw_hem_hood.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/cropped_raw_hem_hood.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/cropped_raw_hem_hood.png",
+        "render_4view": "docs/handoff/fashion/renders/cropped_raw_hem_hood.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "4f6895405e9b78c68c61481a8d6645f777a2de123dabd18f94b876217205564e",
+        "figure_json": "8c2ccbee5ac34d0332bc6a40614644cd6f11fd315b44ff62d5ad9d1abb00791e",
+        "texture": "1963adaf4df0b5c1c95e92dc84cb0ba6ecc9f03d4340ede4f79de5d7cc92f7bd",
+        "blend": "bdddeb0132f4092bb1aee53acb1da8f23d6f780def1a84222b55b6700d4d183c",
+        "render_4view": "6851fae52f5daee0c971d29769c5c7a4058822a0cf31078ac7eade4e9d5665a2"
+      },
+      "blend_bytes": 115501,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "raglan_thermal_layer": {
+      "num": 80,
+      "code": "F06-05",
+      "id": "raglan_thermal_layer",
+      "name_ru": "Двухслойное худи поверх лонгслива",
+      "category": "hoodies_zips",
+      "slot": "torso_inner",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -9.29,
+        6.2,
+        -2.85
+      ],
+      "bbox_max": [
+        9.29,
+        27.5,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/raglan_thermal_layer.bbmodel",
+        "blend": "art/fashion/sources/raglan_thermal_layer.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/raglan_thermal_layer.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/raglan_thermal_layer.png",
+        "render_4view": "docs/handoff/fashion/renders/raglan_thermal_layer.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "43b19ba1c271ac6bba7d97dbfb29b6a0d80344d1a7aded99cad6f4118b15a95d",
+        "figure_json": "6c22d16b5daf05d13c925c498c34cabc80e25a2ac14c4351cae727f6498e6d10",
+        "texture": "75cf5e508aa81fb76a9698d9476609ebcc19ee900ad7de60550248656ff23d22",
+        "blend": "cf68ba3fd2348fe3dc9ed631c6614f652e1b4647044aa57eb4c63b70843d8eca",
+        "render_4view": "85bcac5782374d219423ae6163c225d5ce9853fc34fe69d971c8f5d7cf163625"
+      },
+      "blend_bytes": 117313,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "split_seam_crewneck": {
+      "num": 81,
+      "code": "F06-06",
+      "id": "split_seam_crewneck",
+      "name_ru": "Свитшот с рваными швами наизнанку",
+      "category": "hoodies_zips",
+      "slot": "torso_inner",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -8.78,
+        10.58,
+        -3.02
+      ],
+      "bbox_max": [
+        8.78,
+        24.4,
+        2.85
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/split_seam_crewneck.bbmodel",
+        "blend": "art/fashion/sources/split_seam_crewneck.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/split_seam_crewneck.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/split_seam_crewneck.png",
+        "render_4view": "docs/handoff/fashion/renders/split_seam_crewneck.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "3eaa8e31ede179f92e7fec2a97708ac0f8eda03a3209d1112e9441bd459ad41f",
+        "figure_json": "2a6fb42f75bf0c3bf8f1db6acdb5bd522ced117c87134da94119f6be2c5e88c0",
+        "texture": "b513769a92d96bd3ed47d59a3b8ac8832c59bc7a964fc68429234e19fa4399bc",
+        "blend": "1a5141d4b037552e36676ef2fb08c61d8433230e7ca4da7aa4add8830d53080a",
+        "render_4view": "a23d1e8b2ff7b7dfac23108162dd22ed1bcda38061f8aa5fff4f7af592f41e67"
+      },
+      "blend_bytes": 112647,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "mountain_hood_goth": {
+      "num": 82,
+      "code": "F06-07",
+      "id": "mountain_hood_goth",
+      "name_ru": "Остроконечное длинное худи",
+      "category": "hoodies_zips",
+      "slot": "torso_inner",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 8,
+      "tris": 96,
+      "bbox_min": [
+        -8.38,
+        7.0,
+        -2.85
+      ],
+      "bbox_max": [
+        8.38,
+        28.1,
+        7.4
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Спинной выступ Z=7.4: на Воине (меч Z=10.66) и Следопыте (колчан Z=8.72) нужен hide_back_gear."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/mountain_hood_goth.bbmodel",
+        "blend": "art/fashion/sources/mountain_hood_goth.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/mountain_hood_goth.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/mountain_hood_goth.png",
+        "render_4view": "docs/handoff/fashion/renders/mountain_hood_goth.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "9fc3f815edd8fba85f181cd94400ab41577b22344d7fc489b4ff98e49de7c1b0",
+        "figure_json": "b338cd939fbb4f41ac46472391555ec65c9b9736046ad85d889f2a297039c63f",
+        "texture": "f26008d16effb7f22f7ea12969ad71f68a15ab521234eb61e9aa5b921a5b562b",
+        "blend": "325652b620e56c2b0428162e70f52a8d30839ffa38b7630f293409a0f20b1f5b",
+        "render_4view": "14c42188c6d76e14bb3816d0e47abae88c379b33fa76b1cc6b7fabb567b6a3d3"
+      },
+      "blend_bytes": 112541,
+      "blender_qa": {
+        "tris": 96,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "acid_wash_zip_ox": {
+      "num": 83,
+      "code": "F06-08",
+      "id": "acid_wash_zip_ox",
+      "name_ru": "Кислотный zip-up цвета крови",
+      "category": "hoodies_zips",
+      "slot": "torso_inner",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 8,
+      "tris": 96,
+      "bbox_min": [
+        -8.83,
+        10.58,
+        -3.09
+      ],
+      "bbox_max": [
+        8.83,
+        27.5,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/acid_wash_zip_ox.bbmodel",
+        "blend": "art/fashion/sources/acid_wash_zip_ox.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/acid_wash_zip_ox.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/acid_wash_zip_ox.png",
+        "render_4view": "docs/handoff/fashion/renders/acid_wash_zip_ox.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "16f4c23e51fd898e0d31c1aeed046a983462da25dd1896d3d1d8d9e0ca10aa5f",
+        "figure_json": "5013f962d1d7ea2c47b7b62da8a27e1334f6bfde34ce32fcd60f1317989e5c45",
+        "texture": "3a575f8cf4246fb2f16c73d44c671d18a0114abc44f6b483a9cb242ecf54ab2a",
+        "blend": "bc4c04a62e82e204dce3ce9b69ec37e9bc8710c44b1c027ff0997dfb43edcd12",
+        "render_4view": "903ad437ee2f802060557e105290d70780d08b474afa05b69e8bd26e3c4741a4"
+      },
+      "blend_bytes": 116369,
+      "blender_qa": {
+        "tris": 96,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "panel_arch_sweat": {
+      "num": 84,
+      "code": "F06-09",
+      "id": "panel_arch_sweat",
+      "name_ru": "Архивный свитшот с вставками-рёбрами",
+      "category": "hoodies_zips",
+      "slot": "torso_inner",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 5,
+      "tris": 60,
+      "bbox_min": [
+        -8.83,
+        10.58,
+        -2.85
+      ],
+      "bbox_max": [
+        8.83,
+        24.4,
+        2.85
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/panel_arch_sweat.bbmodel",
+        "blend": "art/fashion/sources/panel_arch_sweat.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/panel_arch_sweat.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/panel_arch_sweat.png",
+        "render_4view": "docs/handoff/fashion/renders/panel_arch_sweat.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "bdb89eb0bcdea333d294c9b99602093c3f516367f5585c475fa69ff1958b485f",
+        "figure_json": "0f4cece0ca5ade2d51118fc506e89b02565295fa43639b33bcd6732c797c63b8",
+        "texture": "2298d72ff78d60f4488d81cd2eb5d8fb347de73f6c0509a2acee91dea042c307",
+        "blend": "a6080fea30e184ebbbbdd510331750fd0672c9e648ee6ae405076e49f0f8b84e",
+        "render_4view": "7a220a1ef49adfd402e6e8ca4f5b8116d78e04cd920cca1f91c02c8e7c21853e"
+      },
+      "blend_bytes": 109721,
+      "blender_qa": {
+        "tris": 60,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "asym_zip_moto_hood": {
+      "num": 85,
+      "code": "F06-10",
+      "id": "asym_zip_moto_hood",
+      "name_ru": "Худи с косой байкерской молнией",
+      "category": "hoodies_zips",
+      "slot": "torso_inner",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 13,
+      "tris": 156,
+      "bbox_min": [
+        -8.68,
+        10.58,
+        -3.12
+      ],
+      "bbox_max": [
+        8.68,
+        27.5,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/asym_zip_moto_hood.bbmodel",
+        "blend": "art/fashion/sources/asym_zip_moto_hood.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/asym_zip_moto_hood.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/asym_zip_moto_hood.png",
+        "render_4view": "docs/handoff/fashion/renders/asym_zip_moto_hood.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "65d20f049f854289cbf54d059453dcad6a6423b89eecbbcf54c1c5a2ee130d3d",
+        "figure_json": "ffacf130d0c49de6573212f7500f84c44d2b58b959d9da4f94c5b9dc40fe83f2",
+        "texture": "5fd2071113b85f1f8f465491a41592ad29aecf888e5ede4664e4db5b04839e85",
+        "blend": "e98f1f986dc72f0d770e8c50659931322b1d464f4bcf2051760f6203d7b9e4ca",
+        "render_4view": "f8ff5cf36166d6a15c694e4c60150ac19485649ac8d4a4fde8582779a7bc1587"
+      },
+      "blend_bytes": 117310,
+      "blender_qa": {
+        "tris": 156,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "halfzip_blanket_sweat": {
+      "num": 86,
+      "code": "F06-11",
+      "id": "halfzip_blanket_sweat",
+      "name_ru": "Огромный флисовый свитшот-анорак",
+      "category": "hoodies_zips",
+      "slot": "torso_inner",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 6,
+      "tris": 72,
+      "bbox_min": [
+        -9.54,
+        10.58,
+        -3.09
+      ],
+      "bbox_max": [
+        9.54,
+        24.4,
+        2.85
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/halfzip_blanket_sweat.bbmodel",
+        "blend": "art/fashion/sources/halfzip_blanket_sweat.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/halfzip_blanket_sweat.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/halfzip_blanket_sweat.png",
+        "render_4view": "docs/handoff/fashion/renders/halfzip_blanket_sweat.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "ef3694df446f0bcca645674215a8217b1558be18d56141bc923312a8dabe2a45",
+        "figure_json": "c0b20d1536c95f31e60f8177b4eea0fb2fefc6ecd7d12575017c049b1f368f76",
+        "texture": "4ca4b22bcb1f66bfadf88809884beb294f81b3ebc6ff9909260f3d398839e374",
+        "blend": "70b9f734fabfd520d7ae6ce5fff76d0f04e9f05b7768089ce3c80b8d4e5471c5",
+        "render_4view": "d78817bfbcfc50192e72884d0547cdf7f4e22772d0b7a7104995eb07b3123747"
+      },
+      "blend_bytes": 110887,
+      "blender_qa": {
+        "tris": 72,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "side_slit_box_hood": {
+      "num": 87,
+      "code": "F06-12",
+      "id": "side_slit_box_hood",
+      "name_ru": "Худи с боковыми разрезами на шнурках",
+      "category": "hoodies_zips",
+      "slot": "torso_inner",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -8.78,
+        10.58,
+        -2.85
+      ],
+      "bbox_max": [
+        8.78,
+        27.5,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/side_slit_box_hood.bbmodel",
+        "blend": "art/fashion/sources/side_slit_box_hood.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/side_slit_box_hood.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/side_slit_box_hood.png",
+        "render_4view": "docs/handoff/fashion/renders/side_slit_box_hood.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "492a20314d1fbe7b0c1cf9d4c4dcd4f8ed0cf77a64ac004a34aeb3a45bd6f0de",
+        "figure_json": "0e5b89b6e0831ffb710517982e06bf2fcc8d4e521cc40d16dd661dd629cb9e9f",
+        "texture": "80dde694721c6ad7217d23a56fd5d3fb1583abc44814aeefcc2fc2a4db674e42",
+        "blend": "50e94c82c0519733155025831ffded6e3bfa2b0460cb358122c79bfdd7f446e0",
+        "render_4view": "9b8e18ac436924b4a075773bce989c31ef30ee8c9fe7d2e5d6afea49011208be"
+      },
+      "blend_bytes": 114788,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "patch_sleeve_zip": {
+      "num": 88,
+      "code": "F06-13",
+      "id": "patch_sleeve_zip",
+      "name_ru": "Zip-худи с нашивками-фрагментами",
+      "category": "hoodies_zips",
+      "slot": "torso_inner",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 11,
+      "tris": 132,
+      "bbox_min": [
+        -9.29,
+        10.58,
+        -3.15
+      ],
+      "bbox_max": [
+        9.29,
+        27.5,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/patch_sleeve_zip.bbmodel",
+        "blend": "art/fashion/sources/patch_sleeve_zip.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/patch_sleeve_zip.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/patch_sleeve_zip.png",
+        "render_4view": "docs/handoff/fashion/renders/patch_sleeve_zip.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "b64888863b41a4c5c8e53f6d72175d36faa721c1c69e8dda104d194512df5879",
+        "figure_json": "40bfcb8ecc6b50452ce9970428341426ffdabab3db496556e66822a111f88843",
+        "texture": "9529637972aff7f840a25a1c85bda55b08d9c3aef9db4d0575d95a93a757e887",
+        "blend": "9fc049b99c92741b50820ad27ca86d5355b34dc16a659e7922bd0a81c9f1af71",
+        "render_4view": "45fe2f77a9a59d1002b07fc74d077fc62486cdaa647114c41af35a855a615fbd"
+      },
+      "blend_bytes": 118102,
+      "blender_qa": {
+        "tris": 132,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "elbow_pad_sweat": {
+      "num": 89,
+      "code": "F06-14",
+      "id": "elbow_pad_sweat",
+      "name_ru": "Свитшот с объёмными кожаными локтями",
+      "category": "hoodies_zips",
+      "slot": "torso_inner",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -8.53,
+        10.58,
+        -2.85
+      ],
+      "bbox_max": [
+        8.53,
+        24.4,
+        2.85
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/elbow_pad_sweat.bbmodel",
+        "blend": "art/fashion/sources/elbow_pad_sweat.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/elbow_pad_sweat.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/elbow_pad_sweat.png",
+        "render_4view": "docs/handoff/fashion/renders/elbow_pad_sweat.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "c76ef1ad9d6fd0e928e762d9f64c71d02d963c6398fbd5ed983602ae3c05c2d7",
+        "figure_json": "b137abc1e38efa3db5eea2101a32abfcebf0ff2cb3bb5f67a10e9b66f17efbb8",
+        "texture": "049b86399ab8fd0769d3d2c801f530ddfb2fe7a3be50cdd8dcca8a622e7da97f",
+        "blend": "a18e83b6f49ba095fa26c36a1f2607f31bc742ed9eb11c2c974cf9a6a17c139d",
+        "render_4view": "440b2c7c572f8604194b1966ab92850c0b5054e42c2ca5404a03d3b1445ecff4"
+      },
+      "blend_bytes": 113334,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "inverted_print_hood": {
+      "num": 90,
+      "code": "F06-15",
+      "id": "inverted_print_hood",
+      "name_ru": "Худи с перевёрнутой панелью спины",
+      "category": "hoodies_zips",
+      "slot": "torso_inner",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -8.83,
+        10.58,
+        -2.85
+      ],
+      "bbox_max": [
+        8.83,
+        27.5,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/inverted_print_hood.bbmodel",
+        "blend": "art/fashion/sources/inverted_print_hood.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/inverted_print_hood.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/inverted_print_hood.png",
+        "render_4view": "docs/handoff/fashion/renders/inverted_print_hood.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "175565e521feeb3da38ad33f1f96bfa0ec43f17f8cb24be1aa5152f226fb3be7",
+        "figure_json": "bcb65530ba28996bf2e859a67fe76d290a71a780fc01dfad4bf72814d5ef405d",
+        "texture": "56c0bd524305aa76cc1687b440fc6d47b9bb56550150efe9c4e18923b3103c47",
+        "blend": "f8206c28974cbb7ebb16138247f79efc7de1302d23c0c1194718848fa036e59e",
+        "render_4view": "5a9700098c192d30748df8875e75216bff31b7ebc2892ea46b3d9e2cc3b1a347"
+      },
+      "blend_bytes": 115322,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
     }
   }
 }
