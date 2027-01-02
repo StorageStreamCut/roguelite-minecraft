@@ -34,7 +34,7 @@ final class PracticeSession implements ClassMoves.Scene {
     private Strike scripted;
     private Ram charge;
     private Zone field;
-    private long nextReset, nextBoard, lastTick = -1, testAt = -1, lastEffect, boardUntil;
+    private long nextReset, nextBoard, lastTick = -1, testAt = -1, boardUntil;
     private float sampleHealth = 10;
     private boolean closed;
 
@@ -134,7 +134,6 @@ final class PracticeSession implements ClassMoves.Scene {
 
     private void describe(String feedback) {
         meter.effect(feedback);
-        lastEffect = now();
         refresh();
     }
 
@@ -375,7 +374,7 @@ final class PracticeSession implements ClassMoves.Scene {
             var aim = line(actor.getEyePosition().add(actor.getLookAngle().scale(16)));
             if (!aim.isEmpty()) focus = (PracticeTarget) aim.getFirst().mob();
             if (tick < boardUntil || !aim.isEmpty())
-                board = PracticeBoard.text(hero, report(), tick - lastEffect < 55);
+                board = PracticeBoard.text(hero, report(), actor.isShiftKeyDown());
         }
         for (var target : targets) target.board(target == focus ? board : "");
     }

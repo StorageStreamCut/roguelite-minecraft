@@ -1,15 +1,15 @@
 package dev.lastcitadel.client.combat;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.lastcitadel.gameplay.PracticeTarget;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.level.ClipContext;
@@ -18,7 +18,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import org.joml.Matrix4f;
 import static dev.lastcitadel.api.Contract.MOD_ID;
 
 /** Only the personal score is drawn here. The solid model and the hall belong to Tidewatch. */
@@ -39,38 +38,34 @@ public final class PracticeTargetRenderer extends EntityRenderer<PracticeTarget>
         var mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null || target.board().isEmpty()) return;
         var eye = mc.gameRenderer.getMainCamera().getPosition();
-        var top = target.position().add(0, 2.04, 0);
-        double distance = eye.distanceTo(top);
+        double distance = eye.distanceTo(target.position().add(0, 2, 0));
         if (distance > 16) return;
+        // A small gap at melee range grows to clear the workshop lamps at bow range.
+        double height = 2.06 + Math.clamp((distance - 2) * .10, 0, .50);
+        var top = target.position().add(0, height, 0);
         var hit = mc.level.clip(new ClipContext(eye, top, ClipContext.Block.COLLIDER,
                 ClipContext.Fluid.NONE, mc.player));
         if (hit.getType() != HitResult.Type.MISS && !hit.getBlockPos().equals(target.blockPosition().above())) return;
-        String[] rows = target.board().split("\\n", 4);
-        if (rows.length != 4) return;
+        String[] rows = target.board().split("\n");
         var font = getFont();
-        float half = 0;
-        for (String line : rows) half = Math.max(half, font.width(line) / 2f + 6);
-        float unit = Math.clamp((float)distance * .00305f, .006f, .031f);
+        float unit = Math.clamp((float) distance * .00335f, .005f, .036f);
         stack.pushPose();
-        stack.translate(0, 2.06, 0);
+        stack.translate(0, height, 0);
         stack.mulPose(entityRenderDispatcher.cameraOrientation());
         stack.scale(unit, -unit, unit);
-        var mat = stack.last().pose();
-        var bg = buffers.getBuffer(RenderType.textBackground());
-        rect(bg, mat, -half, -53, half, -1, 0xe5101a21);
-        rect(bg, mat, -half, -53, -half + 1.5f, -1, 0xffd5aa62);
-        int[] inks = {0xffffd794, 0xfffbf4e3, 0xffa5e5e3, 0xffcfdaec};
-        for (int i = 0; i < rows.length; i++) {
-            font.drawInBatch(rows[i], -font.width(rows[i]) / 2f, -49 + i * 12, inks[i], false,
-                    mat, buffers, Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
+        // Draw only the glyphs. The last line stays just above the model as the row count changes.
+        for (int i = rows.length - 1; i >= 0; i--) {
+            int color = i == 0 ? 0xffffdf69 : i == 1 ? 0xffffffff : 0xff9affed;
+            float size = i == 0 ? 1.25f : 1f;
+            var text = Component.literal(rows[i]);
+            if (i < 2) text.withStyle(ChatFormatting.BOLD);
+            stack.translate(0, -size * font.lineHeight - 2, 0);
+            stack.pushPose();
+            stack.scale(size, size, size);
+            font.drawInBatch(text, -font.width(text) / 2f, 0, color, false,
+                    stack.last().pose(), buffers, Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
+            stack.popPose();
         }
         stack.popPose();
-    }
-
-    private static void rect(VertexConsumer b, Matrix4f mat, float x0, float y0, float x1, float y1, int color) {
-        b.addVertex(mat, x0, y0, -.2f).setColor(color).setLight(LightTexture.FULL_BRIGHT);
-        b.addVertex(mat, x0, y1, -.2f).setColor(color).setLight(LightTexture.FULL_BRIGHT);
-        b.addVertex(mat, x1, y1, -.2f).setColor(color).setLight(LightTexture.FULL_BRIGHT);
-        b.addVertex(mat, x1, y0, -.2f).setColor(color).setLight(LightTexture.FULL_BRIGHT);
     }
 }

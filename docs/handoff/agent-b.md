@@ -4,6 +4,8 @@
 
 [Объём работ и граница с A](b-r04/README.md). База после одобрения QA-B02 — `d040a189135b9bdb1df9f2e5c008f486520f350a`. Владелец выбрал B-R04. Жители, карты и UI A остаются без изменений.
 
+Технический checkpoint [9aff08e](https://github.com/StorageStreamCut/roguelite-minecraft/commit/9aff08e7f43797b177c87722ceef7de31fe7e2c5) сохраняет все 18 файлов с `a50bf895a4e820b74e4a556dd705d96ebe2516e4` до доработки табло. После `yard03` изменились четыре исходника. Повторный запуск `yard04` на JDK 21 прошёл 47 JUnit и 49 GameTest. Проверен JAR из 259 классов. Старые клиентские снимки относятся к предыдущей версии. Для показа требуются новые кадры с текстом без фона и проверка границы с A.
+
 ## QA-B02 · Врата прилива · APPROVED · 02.01.2027
 
 [10 кадров и 4 ролика](qa-b02/README.md) · [Релиз](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/qa-b02-tidewatch) · [Проверки](qa-b02/checks.md) · [Передача A](qa-b02/integration.md) · [Контрольные суммы Tidewatch-A](qa-b02/tidewatch-a.sha256)

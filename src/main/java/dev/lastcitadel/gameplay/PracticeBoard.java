@@ -1,8 +1,9 @@
 package dev.lastcitadel.gameplay;
 
 import java.util.Locale;
+import java.util.StringJoiner;
 
-/** Four short lines on the current stand. No change to the A HUD, menus or packet schema. */
+/** Only the personal measurements above the focused stand. */
 final class PracticeBoard {
     private PracticeBoard() {}
 
@@ -12,25 +13,34 @@ final class PracticeBoard {
                 : String.format(Locale.ROOT, "%d,%d", tenths / 10, tenths % 10);
     }
 
-    private static String ready(int ticks) {
-        return ticks == 0 ? "готово" : ((ticks + 19L) / 20) + " с";
-    }
+    static String text(Hero hero, PracticeReport r, boolean details) {
+        var rows = new StringJoiner("\n");
+        rows.add("DPS " + number(r.dps()));
+        rows.add("Урон " + number(r.total()) + "  ·  Попадания " + r.hits());
 
-    static String text(Hero hero, PracticeReport r, boolean recent) {
-        String headline = number(r.dps()) + " DPS / 5 с   ·   Урон " + number(r.total())
-                + "   ·   Попадания " + r.hits();
-        String sources = "Оружие " + number(r.weapon()) + "   ·   " + hero.first + " " + number(r.first())
-                + "   ·   " + hero.passive + " " + number(r.passive());
-        String detail = switch (hero) {
-            case WARRIOR -> "Крит " + r.criticalHits() + " (" + number(r.criticalDamage()) + ")   ·   Блок "
-                    + r.blocks() + "   ·   Контроль " + r.controls();
-            case RANGER -> "Крит " + r.criticalHits() + "   ·   Бонусов " + r.procs()
-                    + "   ·   Уклонений " + r.dodges();
-            case MAGE -> "Взрывов " + r.procs() + "   ·   Заморозок " + r.controls();
-            case PRIEST -> "Благодать ×" + r.procs() + "   ·   Учебное лечение +" + number(r.healed());
-        };
-        String status = recent && !r.effect().isEmpty() ? r.effect() :
-                "I " + ready(r.firstLeft()) + "   ·   II " + ready(r.secondLeft()) + "   ·   Shift + ПКМ сброс";
-        return String.join("\n", headline, sources, detail, status);
+        if (!details && r.hits() > 0) return rows.toString();
+
+        var damage = new StringJoiner(" · ");
+        if (r.weapon() > 0) damage.add(switch (hero) {
+            case WARRIOR -> "Меч ";
+            case RANGER -> "Оружие ";
+            case MAGE -> "Посох ";
+            case PRIEST -> "Жезл ";
+        } + number(r.weapon()));
+        if (r.first() > 0) damage.add((hero == Hero.RANGER ? "Шквал" : hero.first) + " " + number(r.first()));
+        if (r.second() > 0) damage.add(hero.second + " " + number(r.second()));
+        if (r.passive() > 0) damage.add(hero.passive + " " + number(r.passive()));
+        if (damage.length() > 0) rows.add(damage.toString());
+
+        // These are not damage sources. Grace is already included in the sample heal.
+        var effects = new StringJoiner(" · ");
+        if (r.criticalHits() > 0) effects.add("Криты " + r.criticalHits() + " (" + number(r.criticalDamage()) + ")");
+        if (r.blocks() > 0) effects.add("Блоки " + r.blocks() + " (" + number(r.blocked()) + ")");
+        if (r.dodges() > 0) effects.add("Уклонения " + r.dodges());
+        if (r.controls() > 0) effects.add("Контроль " + r.controls());
+        if (r.healed() > 0) effects.add("Учебное лечение +" + number(r.healed()));
+        if (hero == Hero.PRIEST && r.procs() > 0) effects.add("Благодать ×" + r.procs());
+        if (effects.length() > 0) rows.add(effects.toString());
+        return rows.toString();
     }
 }

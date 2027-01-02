@@ -12,10 +12,15 @@ gradle.beforeProject { project ->
             assert new File(dir, 'saves/Tidewatch/level.dat').isFile()
             assert new File(dir, 'saves/Tidewatch/lastcitadel/tidewatch.json').isFile()
             assert !new File(dir, 'logs').exists()
+            def passed = new File(dir, 'BR04.pass')
+            assert !passed.exists()
             project.sourceSets.dev.java.setSrcDirs([project.file('tools/br04/camera')])
             project.sourceSets.dev.resources.setSrcDirs([new File(dir, 'dev-resources')])
             project.neoForge.runs.client.programArguments.addAll '--width', '1600', '--height', '900'
             project.tasks.named('runClient').configure {
+                doLast {
+                    if (!passed.isFile()) throw new GradleException('B-R04 camera did not confirm the frames and cleanup')
+                }
                 maxHeapSize = '3300m'
                 jvmArgs '-XX:ActiveProcessorCount=4'
             }
