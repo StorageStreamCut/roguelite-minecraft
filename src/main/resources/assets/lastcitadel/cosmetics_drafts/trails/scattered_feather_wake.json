@@ -1,0 +1,19 @@
+{
+  "id": "lastcitadel:cosmetics_drafts/scattered_feather_wake",
+  "code": "C09-04",
+  "name_ru": "Сухие вороньи перья",
+  "medium": "particle_draft",
+  "socket": "root",
+  "draft": true,
+  "rationale": "Диагональное падение перьев — естественная частица, а не статичный куб.",
+  "texture": "lastcitadel:textures/particle/cosmetics_drafts/scattered_feather_wake.png",
+  "sprite_grid": [
+    2,
+    2
+  ],
+  "spawn_per_step": 3,
+  "lifetime_sec": 1.2,
+  "scale_blocks": 0.18,
+  "gravity": -0.04,
+  "limitations": "Требуется подключение Particle/Decal рендерера при будущей интеграции."
+}

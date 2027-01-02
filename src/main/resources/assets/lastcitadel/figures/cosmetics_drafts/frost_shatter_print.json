@@ -1,0 +1,293 @@
+{
+  "id": "lastcitadel:cosmetics_drafts/frost_shatter_print",
+  "code": "C09-05",
+  "name_ru": "Следы треснувшего льда",
+  "category": "trails",
+  "socket": "root",
+  "draft": true,
+  "units": 16,
+  "atlas": [
+    128,
+    128
+  ],
+  "texture": "lastcitadel:textures/entity/cosmetics_drafts/frost_shatter_print.png",
+  "emissive_texture": "lastcitadel:textures/entity/cosmetics_drafts/frost_shatter_print_emissive.png",
+  "class_offsets": {
+    "default": [
+      0,
+      0,
+      0
+    ],
+    "warrior": [
+      0,
+      0,
+      0
+    ],
+    "ranger": [
+      0,
+      0,
+      0
+    ],
+    "mage": [
+      0,
+      0,
+      0
+    ],
+    "priest": [
+      0,
+      0,
+      0
+    ]
+  },
+  "nodes": {
+    "root": {
+      "parent": null,
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "boxes": []
+    },
+    "shatter": {
+      "parent": "root",
+      "offset": [
+        0,
+        0.2,
+        4.0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "boxes": [
+        {
+          "center": [
+            -2.2,
+            0.5,
+            0
+          ],
+          "size": [
+            1.8,
+            1.2,
+            4.6
+          ],
+          "rotation": [
+            12,
+            22,
+            -14
+          ],
+          "uv": {
+            "down": [
+              1,
+              1,
+              5,
+              10
+            ],
+            "up": [
+              6,
+              1,
+              10,
+              10
+            ],
+            "east": [
+              45,
+              1,
+              54,
+              3
+            ],
+            "west": [
+              55,
+              1,
+              64,
+              3
+            ],
+            "north": [
+              97,
+              1,
+              101,
+              3
+            ],
+            "south": [
+              102,
+              1,
+              106,
+              3
+            ]
+          }
+        },
+        {
+          "center": [
+            2.0,
+            0.4,
+            2.2
+          ],
+          "size": [
+            1.5,
+            0.9,
+            3.8
+          ],
+          "rotation": [
+            -10,
+            -28,
+            16
+          ],
+          "uv": {
+            "down": [
+              11,
+              1,
+              14,
+              9
+            ],
+            "up": [
+              15,
+              1,
+              18,
+              9
+            ],
+            "east": [
+              65,
+              1,
+              73,
+              3
+            ],
+            "west": [
+              74,
+              1,
+              82,
+              3
+            ],
+            "north": [
+              107,
+              1,
+              110,
+              3
+            ],
+            "south": [
+              111,
+              1,
+              114,
+              3
+            ]
+          }
+        },
+        {
+          "center": [
+            0.2,
+            0.9,
+            5.2
+          ],
+          "size": [
+            1.1,
+            2.2,
+            1.2
+          ],
+          "rotation": [
+            22,
+            45,
+            0
+          ],
+          "uv": {
+            "east": [
+              19,
+              1,
+              21,
+              5
+            ],
+            "north": [
+              22,
+              1,
+              24,
+              5
+            ],
+            "south": [
+              25,
+              1,
+              27,
+              5
+            ],
+            "west": [
+              28,
+              1,
+              30,
+              5
+            ],
+            "down": [
+              123,
+              1,
+              125,
+              3
+            ],
+            "up": [
+              1,
+              11,
+              3,
+              13
+            ]
+          }
+        },
+        {
+          "center": [
+            -1.8,
+            0.3,
+            6.8
+          ],
+          "size": [
+            3.2,
+            0.4,
+            1.4
+          ],
+          "rotation": [
+            0,
+            35,
+            0
+          ],
+          "uv": {
+            "down": [
+              31,
+              1,
+              37,
+              4
+            ],
+            "up": [
+              38,
+              1,
+              44,
+              4
+            ],
+            "north": [
+              83,
+              1,
+              89,
+              3
+            ],
+            "south": [
+              90,
+              1,
+              96,
+              3
+            ],
+            "east": [
+              115,
+              1,
+              118,
+              3
+            ],
+            "west": [
+              119,
+              1,
+              122,
+              3
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

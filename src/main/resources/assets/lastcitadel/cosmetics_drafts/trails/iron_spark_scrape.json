@@ -1,0 +1,19 @@
+{
+  "id": "lastcitadel:cosmetics_drafts/iron_spark_scrape",
+  "code": "C09-15",
+  "name_ru": "Искры кованых сапог",
+  "medium": "particle_draft",
+  "socket": "root",
+  "draft": true,
+  "rationale": "Короткие острые искры с затуханием и скоростью.",
+  "texture": "lastcitadel:textures/particle/cosmetics_drafts/iron_spark_scrape.png",
+  "sprite_grid": [
+    2,
+    2
+  ],
+  "spawn_per_step": 3,
+  "lifetime_sec": 1.2,
+  "scale_blocks": 0.18,
+  "gravity": -0.04,
+  "limitations": "Требуется подключение Particle/Decal рендерера при будущей интеграции."
+}

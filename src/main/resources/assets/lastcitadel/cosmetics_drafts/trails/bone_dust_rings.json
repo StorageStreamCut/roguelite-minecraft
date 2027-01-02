@@ -1,0 +1,19 @@
+{
+  "id": "lastcitadel:cosmetics_drafts/bone_dust_rings",
+  "code": "C09-14",
+  "name_ru": "Кольца могильной пыли",
+  "medium": "decal_draft",
+  "socket": "root",
+  "draft": true,
+  "rationale": "Тонкое расширяющееся кольцо у поверхности.",
+  "texture": "lastcitadel:textures/particle/cosmetics_drafts/bone_dust_rings.png",
+  "sprite_grid": [
+    1,
+    1
+  ],
+  "spawn_per_step": 1,
+  "lifetime_sec": 1.6,
+  "scale_blocks": 0.42,
+  "gravity": 0.0,
+  "limitations": "Требуется подключение Particle/Decal рендерера при будущей интеграции."
+}

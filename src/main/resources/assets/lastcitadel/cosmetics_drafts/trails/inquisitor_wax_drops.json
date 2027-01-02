@@ -1,0 +1,19 @@
+{
+  "id": "lastcitadel:cosmetics_drafts/inquisitor_wax_drops",
+  "code": "C09-11",
+  "name_ru": "Капли красного сургуча",
+  "medium": "decal_draft",
+  "socket": "root",
+  "draft": true,
+  "rationale": "Плоские асимметричные кружки капель без объёмных боксов.",
+  "texture": "lastcitadel:textures/particle/cosmetics_drafts/inquisitor_wax_drops.png",
+  "sprite_grid": [
+    1,
+    1
+  ],
+  "spawn_per_step": 1,
+  "lifetime_sec": 1.6,
+  "scale_blocks": 0.42,
+  "gravity": 0.0,
+  "limitations": "Требуется подключение Particle/Decal рендерера при будущей интеграции."
+}

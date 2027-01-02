@@ -1,0 +1,19 @@
+{
+  "id": "lastcitadel:cosmetics_drafts/ancient_sand_glyphs",
+  "code": "C09-10",
+  "name_ru": "Песчаные печати прошлого",
+  "medium": "decal_draft",
+  "socket": "root",
+  "draft": true,
+  "rationale": "Геометрический штамп ровно под подошвой.",
+  "texture": "lastcitadel:textures/particle/cosmetics_drafts/ancient_sand_glyphs.png",
+  "sprite_grid": [
+    1,
+    1
+  ],
+  "spawn_per_step": 1,
+  "lifetime_sec": 1.6,
+  "scale_blocks": 0.42,
+  "gravity": 0.0,
+  "limitations": "Требуется подключение Particle/Decal рендерера при будущей интеграции."
+}

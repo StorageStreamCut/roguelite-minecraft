@@ -1,0 +1,19 @@
+{
+  "id": "lastcitadel:cosmetics_drafts/lost_tile_echoes",
+  "code": "C09-12",
+  "name_ru": "Фантомные плиты мозаики",
+  "medium": "decal_draft",
+  "socket": "root",
+  "draft": true,
+  "rationale": "Квадратная мозаика под каждым шагом — идеальная декаль.",
+  "texture": "lastcitadel:textures/particle/cosmetics_drafts/lost_tile_echoes.png",
+  "sprite_grid": [
+    1,
+    1
+  ],
+  "spawn_per_step": 1,
+  "lifetime_sec": 1.6,
+  "scale_blocks": 0.42,
+  "gravity": 0.0,
+  "limitations": "Требуется подключение Particle/Decal рендерера при будущей интеграции."
+}

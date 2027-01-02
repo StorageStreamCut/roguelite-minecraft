@@ -1,0 +1,19 @@
+{
+  "id": "lastcitadel:cosmetics_drafts/petal_ash_mix",
+  "code": "C09-17",
+  "name_ru": "Чёрно-алые лепестки",
+  "medium": "particle_draft",
+  "socket": "root",
+  "draft": true,
+  "rationale": "Свободно парящие плоские лепестки с вращением.",
+  "texture": "lastcitadel:textures/particle/cosmetics_drafts/petal_ash_mix.png",
+  "sprite_grid": [
+    2,
+    2
+  ],
+  "spawn_per_step": 3,
+  "lifetime_sec": 1.2,
+  "scale_blocks": 0.18,
+  "gravity": -0.04,
+  "limitations": "Требуется подключение Particle/Decal рендерера при будущей интеграции."
+}

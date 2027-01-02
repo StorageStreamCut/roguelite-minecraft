@@ -1,0 +1,19 @@
+{
+  "id": "lastcitadel:cosmetics_drafts/ash_drift_ribbons",
+  "code": "C09-13",
+  "name_ru": "Низкие ленты пепла",
+  "medium": "particle_draft",
+  "socket": "root",
+  "draft": true,
+  "rationale": "Рассеивающиеся тонкие шлейфы пепла на уровне щиколоток.",
+  "texture": "lastcitadel:textures/particle/cosmetics_drafts/ash_drift_ribbons.png",
+  "sprite_grid": [
+    2,
+    2
+  ],
+  "spawn_per_step": 3,
+  "lifetime_sec": 1.2,
+  "scale_blocks": 0.18,
+  "gravity": -0.04,
+  "limitations": "Требуется подключение Particle/Decal рендерера при будущей интеграции."
+}

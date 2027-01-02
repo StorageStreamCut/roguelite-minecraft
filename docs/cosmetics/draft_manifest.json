@@ -1,0 +1,1301 @@
+{
+  "schema": 1,
+  "status": "IN_PROGRESS",
+  "base_sha": "110f241",
+  "approved_6_baseline_sha256": {
+    "art/cosmetics/sources/plague_beak_visor.bbmodel": "50af09c8507bcb047c875896931fef2276f6740340888a1f28191275454ceb6b",
+    "art/cosmetics/sources/plague_beak_visor.blend": "20d4af0c9467953e7615a5ec461c8b4ec54fd4d701e03fa1bf56d83cbcf5cb44",
+    "src/main/resources/assets/lastcitadel/figures/cosmetics/plague_beak_visor.json": "e9eaedcb757197e7ef89d65cf56ec6b69ef0a0a913ddbbdeeaa7f92877ab61ab",
+    "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/plague_beak_visor.png": "3f1d4e153de63d2d690b2c07c197dd87d0e4e99811face52d20c63a708c45dc0",
+    "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/plague_beak_visor_emissive.png": "5ef5959e0c6cc91b56614a65f42ec7addb65850fda021c52f1cbc8527299061b",
+    "docs/handoff/cosmetics/mc_plague_beak_visor.webp": "25a42be78db8bc7e1e1e3add7c882f2965ee550fc3680cb9357a4616e1cb5e16",
+    "docs/handoff/cosmetics/plague_beak_visor_sheet.webp": "53db898d06f6a7012d8a22aad3313485f5f31fdd825e264a32dbc599d644dbc0",
+    "docs/handoff/cosmetics/plague_beak_visor_classes.webp": "a1964dac298bc785ec09b9137fada52617d027fc761a44da60d4fc3910040573",
+    "art/cosmetics/sources/wyrm_ridge_pauldron.bbmodel": "91a2b0fb05d18755846a27f035210c105eea166ec552d6e21253c949820d0728",
+    "art/cosmetics/sources/wyrm_ridge_pauldron.blend": "90c8b0a96705cb889cdc2a897c5a492be56d643f9ce427069f2eed30eafd486c",
+    "src/main/resources/assets/lastcitadel/figures/cosmetics/wyrm_ridge_pauldron.json": "84a7d3095cbd27b9ae97507b401f5fa2c73686f750296a26363263820e19a68f",
+    "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/wyrm_ridge_pauldron.png": "f226c2c78b51ac1ddb41bbded69f875e5302fd957fddc9629044806451d663cf",
+    "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/wyrm_ridge_pauldron_emissive.png": "57304ddeb92701cedf87c6b861a14afee589f404a0dd906e073eb9a515a8d3f6",
+    "src/main/resources/assets/lastcitadel/neoforge/animations/entity/cosmetics/wyrm_ridge_pauldron/idle.json": "feeb7f9f87f9aad87fe6e97f0cc251ed5688269f6aeca8052e6925b45c30e589",
+    "docs/handoff/cosmetics/mc_wyrm_ridge_pauldron.webp": "4936400ff5a8cd6bfb789d4e1dd82dbcdd336b288f20ad973bc6605744e6dfb0",
+    "docs/handoff/cosmetics/wyrm_ridge_pauldron_sheet.webp": "7955c9b74a9457048fa98555de15625c64941947c68d1d78a7b6ebd12c60af5e",
+    "docs/handoff/cosmetics/wyrm_ridge_pauldron_classes.webp": "1df6ca31f601c812f5c8dda81636ec13c474dcec0493f191c3b2e3177a59b14c",
+    "art/cosmetics/sources/astral_quill_tome.bbmodel": "9f0af77d573ebe9648709ea23cc3d8c0a44b52e75ab35a5f742cf07fe777fc51",
+    "art/cosmetics/sources/astral_quill_tome.blend": "d47566e1c36b8cc31e65f8257750626a8854bc228b8049a3440013f2698a8f6c",
+    "src/main/resources/assets/lastcitadel/figures/cosmetics/astral_quill_tome.json": "a308b851a55d7dc51e42c0caaa564ad8c3d16110706f9e013a583a9d9d9ed155",
+    "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/astral_quill_tome.png": "6c6777844165090edc9b747a6f7d9a5280d5378a28db31cf89d290e854259a89",
+    "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/astral_quill_tome_emissive.png": "d37f0ffb1868752b51f07de66aac72bc573cc913681b7c2d9ea5076b6a4a74ef",
+    "src/main/resources/assets/lastcitadel/neoforge/animations/entity/cosmetics/astral_quill_tome/idle.json": "4e446bbc0812338d3a79c1dd37c2c28eb786e336dc4881d7bd54e4553c0b5887",
+    "docs/handoff/cosmetics/mc_astral_quill_tome.webp": "0c8b4f38f1d77706bd563445a20f0f9bea42b8179c00b905a16deec351104767",
+    "docs/handoff/cosmetics/astral_quill_tome_sheet.webp": "3cb904c8cf666cdf5a43157c78fa9e5358d250eb00da14504047f4dc532eb5c0",
+    "docs/handoff/cosmetics/astral_quill_tome_classes.webp": "67e69ebcf6ff229cd79ed67328414d688ecf7af29d5315b2926e166b350c4665",
+    "art/cosmetics/sources/hearth_ember_trail.bbmodel": "3c393e4b390b419311a59fc30c18d80e1191547be3563aa6475e7d78aafbcbba",
+    "art/cosmetics/sources/hearth_ember_trail.blend": "f235a71e1eff9ea9f690790e707141a7e85866dcbc77a4a3b854ad85c167bd1f",
+    "src/main/resources/assets/lastcitadel/figures/cosmetics/hearth_ember_trail.json": "0e3cf3b3696027f90a32a62ee4d48d54f99d6f1c23a0aa360f679e06687c0206",
+    "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/hearth_ember_trail.png": "de590ac3d0b89211e3a929bed344f01642303ee68351518df5ef0cbe76e0cd4e",
+    "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/hearth_ember_trail_emissive.png": "43161b896fc8c693ec7a149f4e9bb9c428e451e4fe2f4b7e57edd92bb6297d4f",
+    "src/main/resources/assets/lastcitadel/neoforge/animations/entity/cosmetics/hearth_ember_trail/idle.json": "d5063bc09509e532e5f21bf8bba20506c027af6588d3aab1169ffe3cd8b9c303",
+    "docs/handoff/cosmetics/mc_hearth_ember_trail.webp": "8ddd123c820458b399adf4a953e339eb00f9e2f38a8fd87e447f3f8156a5b886",
+    "docs/handoff/cosmetics/hearth_ember_trail_sheet.webp": "2dc4aeb7ba880109bd9155414f745c4b7525a73a84ebb85c44023fc7613217cf",
+    "docs/handoff/cosmetics/hearth_ember_trail_classes.webp": "c3dd678035a8db96864b7a50a989e836c3f3ab58f011bb9e56b8029a3d1a3123",
+    "art/cosmetics/sources/clockwork_lantern_raven.bbmodel": "172cef9c912875c45e526501c4e647d3b0b56a5f2c555073896a55e4132e71c1",
+    "art/cosmetics/sources/clockwork_lantern_raven.blend": "7737025551d76d7fd6716b111966c728dda7afd74b0b26acc09519c7648e11d4",
+    "src/main/resources/assets/lastcitadel/figures/cosmetics/clockwork_lantern_raven.json": "6dcd1a7517c8840f0e6231434934a2005ef92efcdb884fb90493c5b6aa7f5405",
+    "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/clockwork_lantern_raven.png": "23e61d919b01c789b6d08aa3c8c6d6b80262e957d6dafbbd0da47951c636d0fa",
+    "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/clockwork_lantern_raven_emissive.png": "6d1c0c9bf0a9970cefc467872d752d072358477ee3fc2ad9a8060adc6ed30c23",
+    "src/main/resources/assets/lastcitadel/neoforge/animations/entity/cosmetics/clockwork_lantern_raven/idle.json": "1e517fcbc249931c8226d97913df66baf84212374527f6051d75e2f8234bb3ea",
+    "docs/handoff/cosmetics/mc_clockwork_lantern_raven.webp": "54114a2447a6db9d8779c053a78e38fe7c4d1c742c002eebcf44d3b2720ecf9a",
+    "docs/handoff/cosmetics/clockwork_lantern_raven_sheet.webp": "d8c1f6ed96c76fdc3d7dbb6ddaafce942101983d2669ae14fd773b45876ca562",
+    "docs/handoff/cosmetics/clockwork_lantern_raven_classes.webp": "e773b7ec51d20ea7d8fb314a849bd667eb21def391a6b5817eb5fab19642fb4f",
+    "art/cosmetics/sources/eclipse_ascension_spawn.bbmodel": "92d03485bc33a774335ee8e04849cbbd7c6d7c523cf8e7b59944bb60dbd597fc",
+    "art/cosmetics/sources/eclipse_ascension_spawn.blend": "da9b6fc2940dbd8a28d929063c7e07c3673170554b52dbd559ebcd96067478a5",
+    "src/main/resources/assets/lastcitadel/figures/cosmetics/eclipse_ascension_spawn.json": "7e5e8e66862cbd3cc9f2a91b1474fc2faff89688b0f41a1ce8d31cf1338d2ea9",
+    "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/eclipse_ascension_spawn.png": "5f3b6cd1ff1b955bc4f20a34a2e4a7c45fa81ab4281d01aff5e5018383298049",
+    "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/eclipse_ascension_spawn_emissive.png": "0d619486e6d1e6df2ecda478e4b32a1fd23790e7f1723c32ef68fafa11df262a",
+    "src/main/resources/assets/lastcitadel/neoforge/animations/entity/cosmetics/eclipse_ascension_spawn/idle.json": "ba5d1da15b24523dfa80aac773a7b092b35bf1d2e69083d4d554b8045d8ef35d",
+    "docs/handoff/cosmetics/mc_eclipse_ascension_spawn.webp": "383dd069b67c24e3ea2334176c96fceba49fab38ff15807ef40e60bf586296b6",
+    "docs/handoff/cosmetics/eclipse_ascension_spawn_sheet.webp": "4481ce7a50a8cbd3cc2a8fc79d73878e8c59d95caf8ea0171146c5691da0379f",
+    "docs/handoff/cosmetics/eclipse_ascension_spawn_classes.webp": "1ce85e34d9a0d64e43586c9bc5a19b39231bf952a93ff30bc52f9da6aed1c422"
+  },
+  "assets": {
+    "corvid_feather_mantle": {
+      "batch": "C1",
+      "code": "C01-03",
+      "id": "corvid_feather_mantle",
+      "name_ru": "Воронья пелерина-чешуя",
+      "category": "cloaks",
+      "socket": "back",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 4,
+      "boxes": 10,
+      "tris": 120,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/corvid_feather_mantle.bbmodel",
+        "blend": "art/cosmetics/drafts/corvid_feather_mantle.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/corvid_feather_mantle.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/corvid_feather_mantle.png",
+        "render": "docs/handoff/cosmetics_drafts/corvid_feather_mantle.webp"
+      },
+      "sha256": {
+        "bbmodel": "3918282197ddf8f6b8b7d2f5e227df3ab1b9bd99093175c248be0968c7becd82",
+        "figure_json": "03512c177f12cf5b050d76d82ed1f7b80c1e0ef1fd757df6ba06bec45c60a14d",
+        "texture": "cf198bf0a3d3a81f758355e33e0aa8ebaf1836ed0f1927a86d3ed4608a1da72e",
+        "blend": "f9c1a2462e0fc12ba32792b205cddf2e3539d1e39f49c22898c9de7377ea0bd6",
+        "render": "0506fc8f6f7757788785da1d6255fcd4a122d0b41b74fa05b74735d460436b67"
+      },
+      "blend_bytes": 105845
+    },
+    "banner_shroud": {
+      "batch": "C1",
+      "code": "C01-04",
+      "id": "banner_shroud",
+      "name_ru": "Рваный саван знаменосца",
+      "category": "cloaks",
+      "socket": "back",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 4,
+      "boxes": 8,
+      "tris": 96,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/banner_shroud.bbmodel",
+        "blend": "art/cosmetics/drafts/banner_shroud.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/banner_shroud.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/banner_shroud.png",
+        "render": "docs/handoff/cosmetics_drafts/banner_shroud.webp"
+      },
+      "sha256": {
+        "bbmodel": "a27bc67c32309284b8e98463a2347135f080d5dadc3fd661d67720abab16631b",
+        "figure_json": "c0ce67e3fc04330c269368f444af3eca3b35cd754dafaab662f94e8cc8fd4e42",
+        "texture": "313bd27d34671acd13576c02b66e79e73b725627f7f9ab313f40132315eb2902",
+        "blend": "0ced372ee302ddc9d1607ca621a14c2fd70fae48e491a692d1c3c1ba497936f1",
+        "render": "edc7fec039febcba27f0473b17528be4e782e472acad3946e023c85ec576b006"
+      },
+      "blend_bytes": 104561
+    },
+    "pelt_strap_cape": {
+      "batch": "C1",
+      "code": "C01-05",
+      "id": "pelt_strap_cape",
+      "name_ru": "Пелерина охотника на ремнях",
+      "category": "cloaks",
+      "socket": "back",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 3,
+      "boxes": 5,
+      "tris": 60,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/pelt_strap_cape.bbmodel",
+        "blend": "art/cosmetics/drafts/pelt_strap_cape.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/pelt_strap_cape.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/pelt_strap_cape.png",
+        "render": "docs/handoff/cosmetics_drafts/pelt_strap_cape.webp"
+      },
+      "sha256": {
+        "bbmodel": "3f3d32c03676d0b6717ed5509ee4793159fd51675534c3e0f62c9ab91adeacd1",
+        "figure_json": "324039847523c092797855196bc07cbdfb28e9c25faf3c060757befd896f1a85",
+        "texture": "7aed75ee3cd42b96efbd06178f4968516a73341952f64e43bf13408b0b75c08b",
+        "blend": "561c96c0cd340db4ee341599dba959f55364d5e59f9b388e05a0b8217a7fa66f",
+        "render": "155a29b9ab09af6d0ec9bf16b70cc896a0b5c8e0aa96fb85c959b000a6fd331a"
+      },
+      "blend_bytes": 103987
+    },
+    "inquisitor_scapular": {
+      "batch": "C1",
+      "code": "C01-08",
+      "id": "inquisitor_scapular",
+      "name_ru": "Мантия суда и печати",
+      "category": "cloaks",
+      "socket": "back",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 3,
+      "boxes": 6,
+      "tris": 72,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/inquisitor_scapular.bbmodel",
+        "blend": "art/cosmetics/drafts/inquisitor_scapular.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/inquisitor_scapular.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/inquisitor_scapular.png",
+        "render": "docs/handoff/cosmetics_drafts/inquisitor_scapular.webp"
+      },
+      "sha256": {
+        "bbmodel": "77ad574146fcb9a5236f8489d1be72408e8ff91851957a65f561abbb75b11dd0",
+        "figure_json": "af60c98a286782cbf13a4281a957a539df295a5eae299b70a0c837ea91fb522d",
+        "texture": "d30d18b65130c4066b5760592a74a9859788423111504b9d992626887f5a7a7d",
+        "blend": "2eee333afab0514ee093166dc1ce9c4e1da81c303a5ecd08a91ae3cf380a6f11",
+        "render": "839040430c53199461f9dd2d785f82786f64f81a97c50cd4597cd0d91bdc407d"
+      },
+      "blend_bytes": 104770
+    },
+    "moss_draped_poncho": {
+      "batch": "C1",
+      "code": "C01-11",
+      "id": "moss_draped_poncho",
+      "name_ru": "Пончо лесного погоста",
+      "category": "cloaks",
+      "socket": "back",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 3,
+      "boxes": 6,
+      "tris": 72,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/moss_draped_poncho.bbmodel",
+        "blend": "art/cosmetics/drafts/moss_draped_poncho.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/moss_draped_poncho.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/moss_draped_poncho.png",
+        "render": "docs/handoff/cosmetics_drafts/moss_draped_poncho.webp"
+      },
+      "sha256": {
+        "bbmodel": "efc61bc0b7d17ed59e0336119be915ebda1729a1bb8282b265f23eea14f42c05",
+        "figure_json": "1a4ed75a86fdb0dc5545d31ef00993211f55ec250c2585934f97300f4084daef",
+        "texture": "e6bb168d71152e8f386d888955ac16416dc504ccdf06b7fa2dedbe629eab7455",
+        "blend": "6f1b92d275e14acf0044e5cd5a85b0758dce416e05b380251d842076d17fe64c",
+        "render": "e5e83991628601b27650d787e308ca4c4585f75def482e84d48c5ea89d2caf15"
+      },
+      "blend_bytes": 107016
+    },
+    "pharaoh_linen_stole": {
+      "batch": "C1",
+      "code": "C01-12",
+      "id": "pharaoh_linen_stole",
+      "name_ru": "Ленты забытой династии",
+      "category": "cloaks",
+      "socket": "back",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 3,
+      "boxes": 7,
+      "tris": 84,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/pharaoh_linen_stole.bbmodel",
+        "blend": "art/cosmetics/drafts/pharaoh_linen_stole.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/pharaoh_linen_stole.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/pharaoh_linen_stole.png",
+        "render": "docs/handoff/cosmetics_drafts/pharaoh_linen_stole.webp"
+      },
+      "sha256": {
+        "bbmodel": "69a554dd12d99537eeaae78a59d09f449bee9a93c2354c2a49b89ea592f5ad60",
+        "figure_json": "056f1ceb0ec274696a094133344815a05abc79506afcecff12f07f137ef8a00f",
+        "texture": "3bb627c6458ba98aeed071d149fbc004d049a7596101df64f9194853c604c7b3",
+        "blend": "29c1d729932da017fff6e211ab8f681059f39d7bde21e982f49ae27c16baa95f",
+        "render": "5575c43275b88083685174d1e437910be4169eb8b7889dbde1127d2b0c09660d"
+      },
+      "blend_bytes": 104971
+    },
+    "ashfall_scarf_cloak": {
+      "batch": "C1",
+      "code": "C01-18",
+      "id": "ashfall_scarf_cloak",
+      "name_ru": "Длинный шарф пепельного странника",
+      "category": "cloaks",
+      "socket": "back",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 3,
+      "boxes": 4,
+      "tris": 48,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/ashfall_scarf_cloak.bbmodel",
+        "blend": "art/cosmetics/drafts/ashfall_scarf_cloak.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/ashfall_scarf_cloak.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/ashfall_scarf_cloak.png",
+        "render": "docs/handoff/cosmetics_drafts/ashfall_scarf_cloak.webp"
+      },
+      "sha256": {
+        "bbmodel": "ffa456c7c72fec6462a7df7b25365f28b5e61668dd591a00307c9d04296287bb",
+        "figure_json": "c05ad38a219c4b2f9f12b2f32e03e29ab53133cb7603ffe62c632437aa1b3880",
+        "texture": "31fa9d898c4aa0bfa664b3af9dbe71f0ba56b8e8ef1b467ed145f9e333ef1c54",
+        "blend": "a046b286b49746e1aa4fd425d95868ab2e0c0ff8b7f44ef3ae60b9f5e3369b2b",
+        "render": "2e8399f76dd899b1bae1392d0b164ba434ff041888e74358907c2b7657ef2471"
+      },
+      "blend_bytes": 105333
+    },
+    "inquisitor_cross_rack": {
+      "batch": "C1",
+      "code": "C02-12",
+      "id": "inquisitor_cross_rack",
+      "name_ru": "Походный крест дознавателя",
+      "category": "wings_back",
+      "socket": "back",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 2,
+      "boxes": 6,
+      "tris": 72,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/inquisitor_cross_rack.bbmodel",
+        "blend": "art/cosmetics/drafts/inquisitor_cross_rack.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/inquisitor_cross_rack.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/inquisitor_cross_rack.png",
+        "render": "docs/handoff/cosmetics_drafts/inquisitor_cross_rack.webp"
+      },
+      "sha256": {
+        "bbmodel": "60209ff8d2fe67fdaca22f46fc74960f3a35ca2286ccbd57fbf70563b742878d",
+        "figure_json": "d634061b26b6246f6a182aba1d74ca37c42b3510e9bb554b1f02f14692ddd7b9",
+        "texture": "2d5e035fbfe1f969136998209ce4311590beb13191be056db180ddece8cb701e",
+        "blend": "2f286999bdafd773f7e10d9c2a2bf44a64d10f146ada948347af7dc47a6a9645",
+        "render": "9679f4fe7c8a7292706a8289529d543d279a1515398d730caac6fd76c87f501f"
+      },
+      "blend_bytes": 102705
+    },
+    "sunken_anchor_rig": {
+      "batch": "C1",
+      "code": "C02-14",
+      "id": "sunken_anchor_rig",
+      "name_ru": "Разломанный якорь матроса",
+      "category": "wings_back",
+      "socket": "back",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 2,
+      "boxes": 6,
+      "tris": 72,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/sunken_anchor_rig.bbmodel",
+        "blend": "art/cosmetics/drafts/sunken_anchor_rig.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/sunken_anchor_rig.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/sunken_anchor_rig.png",
+        "render": "docs/handoff/cosmetics_drafts/sunken_anchor_rig.webp"
+      },
+      "sha256": {
+        "bbmodel": "715df5b9d2313c2a87adc36de71a4d949b5efba644518d6414b4b4ee3fe88885",
+        "figure_json": "3de6cbd79a4d7f6c29a59abcebdb0eae896f25edc83eceb6ad4c6791a9e5faa3",
+        "texture": "50e842ff8f429e8c6fed256b89ff39937c251e38fb54c09cd136d687f9ce2c41",
+        "blend": "a2a268ab5c2b7715560a2a978e918633264560a1448fdd0d2af4607cef71e09e",
+        "render": "d1784acd5168d68fd151fbbe07b448ecbf82b7c84e06fbae6022b439fee5c271"
+      },
+      "blend_bytes": 104665
+    },
+    "coffin_lid_shield": {
+      "batch": "C1",
+      "code": "C02-20",
+      "id": "coffin_lid_shield",
+      "name_ru": "Крышка фамильного саркофага",
+      "category": "wings_back",
+      "socket": "back",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 2,
+      "boxes": 7,
+      "tris": 84,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/coffin_lid_shield.bbmodel",
+        "blend": "art/cosmetics/drafts/coffin_lid_shield.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/coffin_lid_shield.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/coffin_lid_shield.png",
+        "render": "docs/handoff/cosmetics_drafts/coffin_lid_shield.webp"
+      },
+      "sha256": {
+        "bbmodel": "690ed422444eb77e49740f601aa252b09b3d5676e602d756805c158260bb2145",
+        "figure_json": "364b73b1cb752ddd3eef8c129abd2d5427cdc0678d4227a4ec64fadd32f8410d",
+        "texture": "b6dfb6f5b878aa046e813cce9303ac382fe29b302b02976196cb7062c02b7a77",
+        "blend": "1201734eb7df0fcc72fe28f3d9cc5522c66ca73488e02013c609ed0e09012734",
+        "render": "d8d56b9245213a0f84d1535b71c76aedc1a781bb6f9891132948e136f22d357d"
+      },
+      "blend_bytes": 105621
+    },
+    "ash_cloth_wrap": {
+      "batch": "C1",
+      "code": "C03-05",
+      "id": "ash_cloth_wrap",
+      "name_ru": "Бинты пепельной клятвы",
+      "category": "masks",
+      "socket": "head",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 2,
+      "boxes": 5,
+      "tris": 60,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/ash_cloth_wrap.bbmodel",
+        "blend": "art/cosmetics/drafts/ash_cloth_wrap.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/ash_cloth_wrap.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/ash_cloth_wrap.png",
+        "render": "docs/handoff/cosmetics_drafts/ash_cloth_wrap.webp"
+      },
+      "sha256": {
+        "bbmodel": "32a23e8e80b509b6744a9c4a10ca93a9596294ab11b5abab943ca2a4d6ffdeca",
+        "figure_json": "a0ef1a52d36e634d1560651fab8290b9c91f5a6cb733e1cbc06956a3d6dcf64d",
+        "texture": "944dc0e1adb42ae8e99fe10c4c7f7cb3ed616542a09a736aa6d69ad969d83ae4",
+        "blend": "c209760cff83e00e7126315f1d821fcd910f1145e1097ab9dd88bab72c477e5f",
+        "render": "5abb14783fb0b54121f57a368fd46db208be3c877dbba6203913f552417ac49d"
+      },
+      "blend_bytes": 101632
+    },
+    "carved_wood_stag": {
+      "batch": "C1",
+      "code": "C03-07",
+      "id": "carved_wood_stag",
+      "name_ru": "Деревянная личина лесного оленя",
+      "category": "masks",
+      "socket": "head",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 2,
+      "boxes": 8,
+      "tris": 96,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/carved_wood_stag.bbmodel",
+        "blend": "art/cosmetics/drafts/carved_wood_stag.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/carved_wood_stag.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/carved_wood_stag.png",
+        "render": "docs/handoff/cosmetics_drafts/carved_wood_stag.webp"
+      },
+      "sha256": {
+        "bbmodel": "ec88a095f8988fe402a3a238bd562fe9d2f035df011c9467efba8012d96d2de9",
+        "figure_json": "73caa2b035602ce7606323de85c03ae850f2dbc0984d4453a377f08f732ce9e3",
+        "texture": "90f38522d9a5aba51abafa04d113eea8cb7ef01589c18c54b52b37f6b0ca4c3e",
+        "blend": "9ac8f892693fa4c973cf704e22f128bdd11ecd471eb4955ba7bd56caaf20fd7c",
+        "render": "6e549e0812ec4765167d9c6a32af791754cfa5c1df023fdfc0d139cde96fad93"
+      },
+      "blend_bytes": 102275
+    },
+    "skull_jaw_guard": {
+      "batch": "C1",
+      "code": "C03-09",
+      "id": "skull_jaw_guard",
+      "name_ru": "Костяное забрало жнеца",
+      "category": "masks",
+      "socket": "head",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 2,
+      "boxes": 8,
+      "tris": 96,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/skull_jaw_guard.bbmodel",
+        "blend": "art/cosmetics/drafts/skull_jaw_guard.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/skull_jaw_guard.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/skull_jaw_guard.png",
+        "render": "docs/handoff/cosmetics_drafts/skull_jaw_guard.webp"
+      },
+      "sha256": {
+        "bbmodel": "c29f44aa3cb56436fffb027b65631547bb8a7fd3162052057d75aa808318d405",
+        "figure_json": "701ac30455d70fb61a1ca858cf9933c54b6fb7ac7c610263608112f4c5c91f0e",
+        "texture": "5941f7b285f608a0ea268af2c5b57a0f928f9ef5b58e018669528cf550769e81",
+        "blend": "7371dc659b03773e2d240f0476abce792dee42acf03c823ada92a7febff5fa54",
+        "render": "69ef284a9aed55809ea5ee783d65d0951b63ff418110c6d65e1908ccffe5f14a"
+      },
+      "blend_bytes": 101592
+    },
+    "iron_cage_muzzle": {
+      "batch": "C1",
+      "code": "C03-15",
+      "id": "iron_cage_muzzle",
+      "name_ru": "Решётка немого покаяния",
+      "category": "masks",
+      "socket": "head",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 2,
+      "boxes": 7,
+      "tris": 84,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/iron_cage_muzzle.bbmodel",
+        "blend": "art/cosmetics/drafts/iron_cage_muzzle.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/iron_cage_muzzle.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/iron_cage_muzzle.png",
+        "render": "docs/handoff/cosmetics_drafts/iron_cage_muzzle.webp"
+      },
+      "sha256": {
+        "bbmodel": "faab589d72a05fca9648eaef99d4dc9d420f1cecf308d8dfc57d9b5ad58dc2f7",
+        "figure_json": "4772dafc9fb043149448797ed4da94b420f99b5653a8f2f4ef253b971714236e",
+        "texture": "0b47508463769451663a532daaf4d61d0d28b50938f63ad69e79071b575bc152",
+        "blend": "c08f19eacd5d2eba7696be6dac7f68e6d73f21bac83d978af832872fdd90f5a9",
+        "render": "8ca2212824439aa4b70b4ceccbdf87fe4d059706acede9e5b1294621214f15b9"
+      },
+      "blend_bytes": 101256
+    },
+    "cursed_tome_guard": {
+      "batch": "C1",
+      "code": "C05-03",
+      "id": "cursed_tome_guard",
+      "name_ru": "Наплечник прикованной книги",
+      "category": "pauldrons",
+      "socket": "torso",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/cursed_tome_guard.bbmodel",
+        "blend": "art/cosmetics/drafts/cursed_tome_guard.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/cursed_tome_guard.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/cursed_tome_guard.png",
+        "render": "docs/handoff/cosmetics_drafts/cursed_tome_guard.webp"
+      },
+      "sha256": {
+        "bbmodel": "8abb2767490f939b2502b91f97c5905b51b22d191a807acf81acdf82fa76d32e",
+        "figure_json": "0e3e6aba24b2a99b552fb0c6c03829f42d8a4672ccdb847ab15c8e5f49bff7b5",
+        "texture": "9b8fdfbd17e5c867ee68c07cbaeffb0e14964f005a3b26e75e1668767c53a618",
+        "blend": "f9c33a9b2970f86bc051158198c9c857e3a9c1acfc9db8b6b6ac9f4c238a3f5c",
+        "render": "1ea4f0c68af524702d8f1cd6b26e450044ce165243e2aa5d07e4fb76d8e7dd20"
+      },
+      "blend_bytes": 102635
+    },
+    "frost_horn_spaulders": {
+      "batch": "C1",
+      "code": "C05-04",
+      "id": "frost_horn_spaulders",
+      "name_ru": "Плечи ледяного клыка",
+      "category": "pauldrons",
+      "socket": "torso",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 3,
+      "boxes": 4,
+      "tris": 48,
+      "has_emissive": true,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/frost_horn_spaulders.bbmodel",
+        "blend": "art/cosmetics/drafts/frost_horn_spaulders.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/frost_horn_spaulders.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/frost_horn_spaulders.png",
+        "render": "docs/handoff/cosmetics_drafts/frost_horn_spaulders.webp"
+      },
+      "sha256": {
+        "bbmodel": "b14687597b241ff466026676968bd8a45a892b69d82f7a7f6babcf5014d02409",
+        "figure_json": "cad2d503fd5a5d0daa8b9f1102b2d3bd202933ad7490a771401b4f5169c1d1a2",
+        "texture": "d4ada9799089c479190ff46129d166c0b0d2450977de65a0e006a62f18b8706d",
+        "blend": "5345fcc7d2f1b1b6d2c2903931b8f4299adcc1fa30553756e31d928a9020a619",
+        "render": "c8a9e29ea2bccb4f35bd035af22b0aaccd702458ea3fc42726c5888374f997bc"
+      },
+      "blend_bytes": 102968
+    },
+    "inquisitor_spike_rail": {
+      "batch": "C1",
+      "code": "C05-10",
+      "id": "inquisitor_spike_rail",
+      "name_ru": "Шипастая дуга покаяния",
+      "category": "pauldrons",
+      "socket": "torso",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 2,
+      "boxes": 5,
+      "tris": 60,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/inquisitor_spike_rail.bbmodel",
+        "blend": "art/cosmetics/drafts/inquisitor_spike_rail.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/inquisitor_spike_rail.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/inquisitor_spike_rail.png",
+        "render": "docs/handoff/cosmetics_drafts/inquisitor_spike_rail.webp"
+      },
+      "sha256": {
+        "bbmodel": "58a5aada39cf203fe076eaeca4aa403f40cfd85338012c63988c85dc4339e9f4",
+        "figure_json": "7bf1a783fad600dcfdd73130f81c6d31e3f249d36fb4aa9b369a8e6c751f8b76",
+        "texture": "e8cb1af4a41c1fd2f8c512b8ea11aa227d9de7483ffff7f0eee9b5975c62ef1e",
+        "blend": "f536625be6045fa75e4dbd7fff5b0e6f6679754458ba8ce7624dddbedff61dc7",
+        "render": "170a5f7a7682fd8247d165ec9aaced7797d25f92036088c37648f6869391837e"
+      },
+      "blend_bytes": 101406
+    },
+    "ash_bandage_guard": {
+      "batch": "C1",
+      "code": "C05-16",
+      "id": "ash_bandage_guard",
+      "name_ru": "Обожжённые обмотки и пряжки",
+      "category": "pauldrons",
+      "socket": "torso",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/ash_bandage_guard.bbmodel",
+        "blend": "art/cosmetics/drafts/ash_bandage_guard.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/ash_bandage_guard.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/ash_bandage_guard.png",
+        "render": "docs/handoff/cosmetics_drafts/ash_bandage_guard.webp"
+      },
+      "sha256": {
+        "bbmodel": "caa1ac1f89ae8f93b4ed414a9d92b058856574dad119c2b4917cd7c92cbb55d6",
+        "figure_json": "69b4392345c12d4bf6cad7f485df9aa57244060deae7083a7d2f8987c0155df6",
+        "texture": "54f4ab989e9c3822ce86ea5672a487331d43b89138649c040f8bee901b8f8b7b",
+        "blend": "f131571f89288b61d38f7ba65e84593466c440fa79ee5bcac6000753e89d2677",
+        "render": "27e8d47c6c781115906295401b029e95e0f7f35931417a82dd86c79a09b58268"
+      },
+      "blend_bytes": 101886
+    },
+    "eclipse_hourglass": {
+      "batch": "C1",
+      "code": "C06-05",
+      "id": "eclipse_hourglass",
+      "name_ru": "Песочные часы затмения",
+      "category": "relics_belt",
+      "socket": "belt",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 3,
+      "boxes": 8,
+      "tris": 96,
+      "has_emissive": true,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/eclipse_hourglass.bbmodel",
+        "blend": "art/cosmetics/drafts/eclipse_hourglass.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/eclipse_hourglass.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/eclipse_hourglass.png",
+        "render": "docs/handoff/cosmetics_drafts/eclipse_hourglass.webp"
+      },
+      "sha256": {
+        "bbmodel": "6ee841a0a7614e61940519fa48cf22b3b48f7c84e157185b4a0df6e338c1433b",
+        "figure_json": "060473e17b69293b85d6947a601df3d5a43cd2bde340781085f4d7ee5a8755c1",
+        "texture": "90eacfd78ab206b81ad2ce071c2e5973706de94f45f7c1aa27348cf805de3cad",
+        "blend": "19146e2d9a242ac2ce33a639978614706c45054b05d34d30bf4e8bc7b652870d",
+        "render": "bb09b091bc039ac3fbf6ce8c3b692f6761fc5f5aea20fe33792bc65aa9c4401d"
+      },
+      "blend_bytes": 104272
+    },
+    "frost_owl_automaton": {
+      "batch": "C2",
+      "code": "C10-06",
+      "id": "frost_owl_automaton",
+      "name_ru": "Серебряный филин стужи",
+      "category": "pets",
+      "socket": "root",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 4,
+      "boxes": 12,
+      "tris": 144,
+      "has_emissive": true,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/frost_owl_automaton.bbmodel",
+        "blend": "art/cosmetics/drafts/frost_owl_automaton.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/frost_owl_automaton.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/frost_owl_automaton.png",
+        "render": "docs/handoff/cosmetics_drafts/frost_owl_automaton.webp"
+      },
+      "sha256": {
+        "bbmodel": "73d6a29d6eedebf9775421b9eb922e95b471d0ba6b64300f3b6ef2ed2423cd62",
+        "figure_json": "e3efa5a78786f1a58de809eba443942fd359996ed2eceec3bdc115b2c431128f",
+        "texture": "808428a750107e9f0164f4ad9ed529a911c463be814596d60d0d955097562430"
+      }
+    },
+    "bone_moth_familiar": {
+      "batch": "C2",
+      "code": "C10-07",
+      "id": "bone_moth_familiar",
+      "name_ru": "Мотылёк склепа",
+      "category": "pets",
+      "socket": "root",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 4,
+      "boxes": 10,
+      "tris": 120,
+      "has_emissive": true,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/bone_moth_familiar.bbmodel",
+        "blend": "art/cosmetics/drafts/bone_moth_familiar.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/bone_moth_familiar.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/bone_moth_familiar.png",
+        "render": "docs/handoff/cosmetics_drafts/bone_moth_familiar.webp"
+      },
+      "sha256": {
+        "bbmodel": "2ab3ca65893bdfea3c2f79c99017c5ecbcf46d86aba0afd5b270ec1f6979728a",
+        "figure_json": "de8e556ee2d465d057422ce1f2d4e2c107e31697d162bb0eefb8be438cbd9b9c",
+        "texture": "420128228334cd943d5354210fb2feb466ba24074429d31cdedc5af2b5b9cec3"
+      }
+    },
+    "eclipse_eye_orb": {
+      "batch": "C2",
+      "code": "C10-10",
+      "id": "eclipse_eye_orb",
+      "name_ru": "Дремлющий шар затмения",
+      "category": "pets",
+      "socket": "root",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 3,
+      "boxes": 11,
+      "tris": 132,
+      "has_emissive": true,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/eclipse_eye_orb.bbmodel",
+        "blend": "art/cosmetics/drafts/eclipse_eye_orb.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/eclipse_eye_orb.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/eclipse_eye_orb.png",
+        "render": "docs/handoff/cosmetics_drafts/eclipse_eye_orb.webp"
+      },
+      "sha256": {
+        "bbmodel": "91db2b1fd8ad3bdc4e1e640f31a105f2e4e31ddfa7340a74bc943fcfa3db47f3",
+        "figure_json": "de601f85b27a4c835665318f405b5fb491514c8901f688340283d75aa6cb9225",
+        "texture": "ae6e170cd1d10cc43c77091d651286466e65ce3c1a4fb160b03fd93459eebf80"
+      }
+    },
+    "sand_scarab_drone": {
+      "batch": "C2",
+      "code": "C10-11",
+      "id": "sand_scarab_drone",
+      "name_ru": "Крылатый скарабей руин",
+      "category": "pets",
+      "socket": "root",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 3,
+      "boxes": 7,
+      "tris": 84,
+      "has_emissive": true,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/sand_scarab_drone.bbmodel",
+        "blend": "art/cosmetics/drafts/sand_scarab_drone.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/sand_scarab_drone.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/sand_scarab_drone.png",
+        "render": "docs/handoff/cosmetics_drafts/sand_scarab_drone.webp"
+      },
+      "sha256": {
+        "bbmodel": "3274a7b42f00b36c7147737f37dc133dc452ac56f9737f8991375707c4ce4164",
+        "figure_json": "5152416e76b680c14312ef9e4bcaa0ea9a8441822c9b7da6f7cb6c75a71ba488",
+        "texture": "9fa5b22ff8a52f9ec5371293cc21a5f2969f595c4b995eb0edfdec1a1df54723"
+      }
+    },
+    "stone_glyph_tablet": {
+      "batch": "C2",
+      "code": "C10-14",
+      "id": "stone_glyph_tablet",
+      "name_ru": "Древний камень-наблюдатель",
+      "category": "pets",
+      "socket": "root",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 2,
+      "boxes": 5,
+      "tris": 60,
+      "has_emissive": true,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/stone_glyph_tablet.bbmodel",
+        "blend": "art/cosmetics/drafts/stone_glyph_tablet.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/stone_glyph_tablet.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/stone_glyph_tablet.png",
+        "render": "docs/handoff/cosmetics_drafts/stone_glyph_tablet.webp"
+      },
+      "sha256": {
+        "bbmodel": "f732f4fda7befa6c1b86315920fd7fd5eb1f9081303e1a7e2e2009016ed1513d",
+        "figure_json": "9259fda0d8bac1d3f28d8afd7d66b2639622da96eff73f17a5e85db89e4f468c",
+        "texture": "e236fb839757cfd1ee2a7f3f614ab9ec0944987fa45232af8bc3f27fe2ce68ec"
+      }
+    },
+    "armored_bat_courier": {
+      "batch": "C2",
+      "code": "C10-15",
+      "id": "armored_bat_courier",
+      "name_ru": "Латная летучая мышь",
+      "category": "pets",
+      "socket": "root",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 4,
+      "boxes": 8,
+      "tris": 96,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/armored_bat_courier.bbmodel",
+        "blend": "art/cosmetics/drafts/armored_bat_courier.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/armored_bat_courier.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/armored_bat_courier.png",
+        "render": "docs/handoff/cosmetics_drafts/armored_bat_courier.webp"
+      },
+      "sha256": {
+        "bbmodel": "4606fb1bcf729775ccb1c43c8e96f9234c5002c27f51d67e6d4710f7336407a2",
+        "figure_json": "ca72c18e6551d4bea8858bcb34d884fb8f09334c040f6d887c32ee76cf2e4aec",
+        "texture": "0fa353e6f58dad4ee8e3c91b1edeba38e20ca56c389c8fb8b8b602ff4ea483c8"
+      }
+    },
+    "sea_shell_sprite": {
+      "batch": "C2",
+      "code": "C10-16",
+      "id": "sea_shell_sprite",
+      "name_ru": "Раковина-жемчужина",
+      "category": "pets",
+      "socket": "root",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "has_emissive": true,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/sea_shell_sprite.bbmodel",
+        "blend": "art/cosmetics/drafts/sea_shell_sprite.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/sea_shell_sprite.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/sea_shell_sprite.png",
+        "render": "docs/handoff/cosmetics_drafts/sea_shell_sprite.webp"
+      },
+      "sha256": {
+        "bbmodel": "5015d63ff79a66a5aee611e24f2720cef36947439c572f701e899cc772a2653d",
+        "figure_json": "50c51bac38110c4f5cfe0bae75f035f08ac874a3d4ab776e42f9f4f8507471c0",
+        "texture": "e969e9b3f25ae9ec8706d2908ee4c808d1a82567fa577c797e8ffc3fc2cb1cf9"
+      }
+    },
+    "inquisitor_wax_wrap": {
+      "batch": "C2",
+      "code": "C11-05",
+      "id": "inquisitor_wax_wrap",
+      "name_ru": "Опечатанная рукоять",
+      "category": "weapon_fx",
+      "socket": "weapon",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 2,
+      "boxes": 6,
+      "tris": 72,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/inquisitor_wax_wrap.bbmodel",
+        "blend": "art/cosmetics/drafts/inquisitor_wax_wrap.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/inquisitor_wax_wrap.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/inquisitor_wax_wrap.png",
+        "render": "docs/handoff/cosmetics_drafts/inquisitor_wax_wrap.webp"
+      },
+      "sha256": {
+        "bbmodel": "caf0c79553f0bf56f64cfd158377aaf95607f0b8e946e64a7a9827be39ae776b",
+        "figure_json": "c2cb1cb7c35d4eb8ed21f1f577d210994b0082f9f5a812d1f85ce372d056ca5f",
+        "texture": "865eace467e2e3d96d01ba315a3601ddb36694c01f428cdb448081b9beb838ca"
+      }
+    },
+    "lost_seal_stamp": {
+      "batch": "C2",
+      "code": "C12-12",
+      "id": "lost_seal_stamp",
+      "name_ru": "Печать древнего зала",
+      "category": "emotes_poses",
+      "socket": "root",
+      "medium": "mesh_draft",
+      "why": "Полноценная черновая 3D-геометрия.",
+      "nodes": 9,
+      "boxes": 16,
+      "tris": 192,
+      "has_emissive": true,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/lost_seal_stamp.bbmodel",
+        "blend": "art/cosmetics/drafts/lost_seal_stamp.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/lost_seal_stamp.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/lost_seal_stamp.png",
+        "render": "docs/handoff/cosmetics_drafts/lost_seal_stamp.webp"
+      },
+      "sha256": {
+        "bbmodel": "b93504eea3c14e4def8fd4cd6cb0ad1552e9c4e7fbe3def9c503d2c65b03fce4",
+        "figure_json": "3967dcb78491d9085f89ce3362f62832b85f5eccdda2650d11b6e713ebce3ca3",
+        "texture": "823f223766400a7f1867a702e1d3285fff3b9156007a352b12079064142cf105"
+      }
+    },
+    "frost_shatter_print": {
+      "batch": "C3",
+      "code": "C09-05",
+      "id": "frost_shatter_print",
+      "name_ru": "Следы треснувшего льда",
+      "category": "trails",
+      "socket": "root",
+      "medium": "mesh_draft",
+      "why": "Зубчатые ледяные осколки читаются сильнее в реальном 3D-рельефе.",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "has_emissive": true,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/frost_shatter_print.bbmodel",
+        "blend": "art/cosmetics/drafts/frost_shatter_print.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/frost_shatter_print.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/frost_shatter_print.png",
+        "render": "docs/handoff/cosmetics_drafts/frost_shatter_print.webp"
+      },
+      "sha256": {
+        "bbmodel": "38eb49ddd2b07273ff73dcdc6911866493547375575b00ea7ac20ab4e3f8982f",
+        "figure_json": "785b60cb07a9f537377664fca12a492d4e7f85d9bf7e24b1f668fba6285929a1",
+        "texture": "a3440663552b71fdcc60e312b61c6c8e919477475f26679004452052a3063d00"
+      }
+    },
+    "dragon_scorch_claw": {
+      "batch": "C3",
+      "code": "C09-09",
+      "id": "dragon_scorch_claw",
+      "name_ru": "Следы когтей и жара",
+      "category": "trails",
+      "socket": "root",
+      "medium": "mesh_draft",
+      "why": "Тройные борозды когтей с окалиной дают чёткий объём.",
+      "nodes": 2,
+      "boxes": 6,
+      "tris": 72,
+      "has_emissive": true,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/dragon_scorch_claw.bbmodel",
+        "blend": "art/cosmetics/drafts/dragon_scorch_claw.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/dragon_scorch_claw.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/dragon_scorch_claw.png",
+        "render": "docs/handoff/cosmetics_drafts/dragon_scorch_claw.webp"
+      },
+      "sha256": {
+        "bbmodel": "9717b90129105ca7bfb7505004b55b94c3bfb537ab52a8e7ce872161801de973",
+        "figure_json": "64176f78248bb305f8c4c9926b94c7b7e598b1f06b0b03353959c57a67bdae6a",
+        "texture": "8548d9f233ca8209de97306c029e788e893d5b281d301f31fb5a80f65eff34f9"
+      }
+    },
+    "vine_thorn_echo": {
+      "batch": "C3",
+      "code": "C09-20",
+      "id": "vine_thorn_echo",
+      "name_ru": "Шипы следового терна",
+      "category": "trails",
+      "socket": "root",
+      "medium": "mesh_draft",
+      "why": "Острые вылезающие шипы терновника требуют 3D-геометрии.",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "has_emissive": false,
+      "status": "DRAFT_3D_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/vine_thorn_echo.bbmodel",
+        "blend": "art/cosmetics/drafts/vine_thorn_echo.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics_drafts/vine_thorn_echo.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics_drafts/vine_thorn_echo.png",
+        "render": "docs/handoff/cosmetics_drafts/vine_thorn_echo.webp"
+      },
+      "sha256": {
+        "bbmodel": "47c96ae02d55c910c51d41d8c25f044b544ec3a60638e5e8e34e6f72fec6ec9e",
+        "figure_json": "0abbeecdb723697002a46a63c56a98477da78ec14e117a19f920e153c0fb72d0",
+        "texture": "a2e74f1b97e57a12df55aaf9aa51d617dc2fa09a71357c30ad18a088abd77956"
+      }
+    },
+    "archive_ink_steps": {
+      "batch": "C3",
+      "code": "C09-03",
+      "id": "archive_ink_steps",
+      "name_ru": "Всплески чёрных чернил",
+      "category": "trails",
+      "socket": "root",
+      "medium": "decal_draft",
+      "why": "Плоские чернильные пятна под стопой — декаль дешевле и чище 3D-меша.",
+      "status": "DRAFT_EFFECT_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/archive_ink_steps.bbmodel",
+        "blend": "art/cosmetics/drafts/archive_ink_steps.blend",
+        "spec_json": "src/main/resources/assets/lastcitadel/cosmetics_drafts/trails/archive_ink_steps.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/particle/cosmetics_drafts/archive_ink_steps.png",
+        "render": "docs/handoff/cosmetics_drafts/archive_ink_steps.webp"
+      },
+      "sha256": {
+        "bbmodel": "9567fe48b2a18362830cf4be2edaa914e413825d8674ff82bca4356b4d255c0f",
+        "spec_json": "52408289c618dd3e04e48055bdafaf4305d6cc978d66a8e73f980491ffa477d8",
+        "texture": "3a02590b23b952dabe57b48e1f18e35bd072ae6107ac2195160bcba7e0f0537d"
+      }
+    },
+    "eclipse_crescent_wake": {
+      "batch": "C3",
+      "code": "C09-06",
+      "id": "eclipse_crescent_wake",
+      "name_ru": "Серповидные тени шагов",
+      "category": "trails",
+      "socket": "root",
+      "medium": "decal_draft",
+      "why": "Чёткий плоский отпечаток серпа на камне пола.",
+      "status": "DRAFT_EFFECT_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/eclipse_crescent_wake.bbmodel",
+        "blend": "art/cosmetics/drafts/eclipse_crescent_wake.blend",
+        "spec_json": "src/main/resources/assets/lastcitadel/cosmetics_drafts/trails/eclipse_crescent_wake.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/particle/cosmetics_drafts/eclipse_crescent_wake.png",
+        "render": "docs/handoff/cosmetics_drafts/eclipse_crescent_wake.webp"
+      },
+      "sha256": {
+        "bbmodel": "9f2637396de2c8d7045db1e7cd559b8103a816caa0be3e05a2eb305755e9e7fb",
+        "spec_json": "9a49b50f6eb6aa51639e43017604c07d9d282e533c6a884843aede1b1a1aec2c",
+        "texture": "ffc2253bcd9804206b624c4d1bf493991a172c024bd593251454df22f82b3474"
+      }
+    },
+    "ancient_sand_glyphs": {
+      "batch": "C3",
+      "code": "C09-10",
+      "id": "ancient_sand_glyphs",
+      "name_ru": "Песчаные печати прошлого",
+      "category": "trails",
+      "socket": "root",
+      "medium": "decal_draft",
+      "why": "Геометрический штамп ровно под подошвой.",
+      "status": "DRAFT_EFFECT_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/ancient_sand_glyphs.bbmodel",
+        "blend": "art/cosmetics/drafts/ancient_sand_glyphs.blend",
+        "spec_json": "src/main/resources/assets/lastcitadel/cosmetics_drafts/trails/ancient_sand_glyphs.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/particle/cosmetics_drafts/ancient_sand_glyphs.png",
+        "render": "docs/handoff/cosmetics_drafts/ancient_sand_glyphs.webp"
+      },
+      "sha256": {
+        "bbmodel": "e87d6a7a6be13d1ddebb2c3ec817a2acf7d695fe26dc61d6dcbce5039a262021",
+        "spec_json": "40aa347cb87b56cdfa0789483f625f65f2daefc2f8e805cda98afee2fbc38f71",
+        "texture": "0f1dbcd86d4bfcdfae68b5c9cb82be7d80ce15e4ee31cc1e619a05fe91777066"
+      }
+    },
+    "inquisitor_wax_drops": {
+      "batch": "C3",
+      "code": "C09-11",
+      "id": "inquisitor_wax_drops",
+      "name_ru": "Капли красного сургуча",
+      "category": "trails",
+      "socket": "root",
+      "medium": "decal_draft",
+      "why": "Плоские асимметричные кружки капель без объёмных боксов.",
+      "status": "DRAFT_EFFECT_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/inquisitor_wax_drops.bbmodel",
+        "blend": "art/cosmetics/drafts/inquisitor_wax_drops.blend",
+        "spec_json": "src/main/resources/assets/lastcitadel/cosmetics_drafts/trails/inquisitor_wax_drops.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/particle/cosmetics_drafts/inquisitor_wax_drops.png",
+        "render": "docs/handoff/cosmetics_drafts/inquisitor_wax_drops.webp"
+      },
+      "sha256": {
+        "bbmodel": "a45af88848523bfc8a88871c2f6cb747aee8f366620d385ea171e4ee540c455b",
+        "spec_json": "dbbd621273cb80b6a0b6c83c3c4d3b751201be0d0ec7949c624312942ace851d",
+        "texture": "652aba056b568f7cdd9cd8f5e7a25cebef84c7948151b8dfec8ed7003252bb5e"
+      }
+    },
+    "lost_tile_echoes": {
+      "batch": "C3",
+      "code": "C09-12",
+      "id": "lost_tile_echoes",
+      "name_ru": "Фантомные плиты мозаики",
+      "category": "trails",
+      "socket": "root",
+      "medium": "decal_draft",
+      "why": "Квадратная мозаика под каждым шагом — идеальная декаль.",
+      "status": "DRAFT_EFFECT_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/lost_tile_echoes.bbmodel",
+        "blend": "art/cosmetics/drafts/lost_tile_echoes.blend",
+        "spec_json": "src/main/resources/assets/lastcitadel/cosmetics_drafts/trails/lost_tile_echoes.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/particle/cosmetics_drafts/lost_tile_echoes.png",
+        "render": "docs/handoff/cosmetics_drafts/lost_tile_echoes.webp"
+      },
+      "sha256": {
+        "bbmodel": "1431976a6ad6fefed1bb687a3cbaca7b187bb9906704f70e05cb8b91fefc20b9",
+        "spec_json": "8e0cde9800ee490cfad68eac76bc8707466f544fa6092f85e5c682784bc466a2",
+        "texture": "98185a04ae5c5661b8577f6cb016a10ad7d3f0007778301f0fbf5aae5a0ef714"
+      }
+    },
+    "bone_dust_rings": {
+      "batch": "C3",
+      "code": "C09-14",
+      "id": "bone_dust_rings",
+      "name_ru": "Кольца могильной пыли",
+      "category": "trails",
+      "socket": "root",
+      "medium": "decal_draft",
+      "why": "Тонкое расширяющееся кольцо у поверхности.",
+      "status": "DRAFT_EFFECT_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/bone_dust_rings.bbmodel",
+        "blend": "art/cosmetics/drafts/bone_dust_rings.blend",
+        "spec_json": "src/main/resources/assets/lastcitadel/cosmetics_drafts/trails/bone_dust_rings.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/particle/cosmetics_drafts/bone_dust_rings.png",
+        "render": "docs/handoff/cosmetics_drafts/bone_dust_rings.webp"
+      },
+      "sha256": {
+        "bbmodel": "d510b36e9f0fce337a319f77aeb3f7f9b9f43c0fb04c057b8f3394b996c3e423",
+        "spec_json": "300bf967a2fec168268bc68dfebca853c41900b61b0ba72edde197dd69ae29e9",
+        "texture": "53c56f14754cfff7a995ab88c4ec415337ffc0be94229ddf8a8b843334e27592"
+      }
+    },
+    "rune_chain_glow": {
+      "batch": "C3",
+      "code": "C09-18",
+      "id": "rune_chain_glow",
+      "name_ru": "Короткие звенья огня",
+      "category": "trails",
+      "socket": "root",
+      "medium": "decal_draft",
+      "why": "Вытянутый отпечаток звена цепи прямо на полу.",
+      "status": "DRAFT_EFFECT_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/rune_chain_glow.bbmodel",
+        "blend": "art/cosmetics/drafts/rune_chain_glow.blend",
+        "spec_json": "src/main/resources/assets/lastcitadel/cosmetics_drafts/trails/rune_chain_glow.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/particle/cosmetics_drafts/rune_chain_glow.png",
+        "render": "docs/handoff/cosmetics_drafts/rune_chain_glow.webp"
+      },
+      "sha256": {
+        "bbmodel": "72e7d0ca6a6dfcae8dfe660603dfc7c9c811b643a67fd647062387ede4df5877",
+        "spec_json": "624cfee05ff6758b00c165fc23d358bd62c0ffe024aa671ce7365693a8a74e0c",
+        "texture": "adfd969af53c37683b67e996db4e4c0a1795e926b262917abd8ed8dc018cb419"
+      }
+    },
+    "scattered_feather_wake": {
+      "batch": "C3",
+      "code": "C09-04",
+      "id": "scattered_feather_wake",
+      "name_ru": "Сухие вороньи перья",
+      "category": "trails",
+      "socket": "root",
+      "medium": "particle_draft",
+      "why": "Диагональное падение перьев — естественная частица, а не статичный куб.",
+      "status": "DRAFT_EFFECT_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/scattered_feather_wake.bbmodel",
+        "blend": "art/cosmetics/drafts/scattered_feather_wake.blend",
+        "spec_json": "src/main/resources/assets/lastcitadel/cosmetics_drafts/trails/scattered_feather_wake.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/particle/cosmetics_drafts/scattered_feather_wake.png",
+        "render": "docs/handoff/cosmetics_drafts/scattered_feather_wake.webp"
+      },
+      "sha256": {
+        "bbmodel": "71d9add5a48292f62ff860f38933ceeb6643e893d0be1739aecbcf134be09ba6",
+        "spec_json": "8634ede4290f2c9a857b25717d8da20f8f79bdfb7467837d9c632b49a4ae6d92",
+        "texture": "0e25ab24c702f827a25e0ec5ae400426d878fe3a8e1ec98e85f4ee0340bd1819"
+      }
+    },
+    "moss_sprout_steps": {
+      "batch": "C3",
+      "code": "C09-07",
+      "id": "moss_sprout_steps",
+      "name_ru": "Ростки лесного мха",
+      "category": "trails",
+      "socket": "root",
+      "medium": "particle_draft",
+      "why": "Едва заметные пыльца и мелкие листки у земли.",
+      "status": "DRAFT_EFFECT_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/moss_sprout_steps.bbmodel",
+        "blend": "art/cosmetics/drafts/moss_sprout_steps.blend",
+        "spec_json": "src/main/resources/assets/lastcitadel/cosmetics_drafts/trails/moss_sprout_steps.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/particle/cosmetics_drafts/moss_sprout_steps.png",
+        "render": "docs/handoff/cosmetics_drafts/moss_sprout_steps.webp"
+      },
+      "sha256": {
+        "bbmodel": "98fbcb727861332a0f9c62a1a6fe65f19a55aeab612ed9fa9c2f57af5a7276c8",
+        "spec_json": "2cda9593739a9048e7c9e87253075728053efa7e4bedbb1f4fa6e16875898a05",
+        "texture": "1c4bdc545ea32bcaef227dafc319a28607c648807c57306d279eac6ed016cd2a"
+      }
+    },
+    "star_dust_pips": {
+      "batch": "C3",
+      "code": "C09-08",
+      "id": "star_dust_pips",
+      "name_ru": "Пунктир падающих звёзд",
+      "category": "trails",
+      "socket": "root",
+      "medium": "particle_draft",
+      "why": "Парящие звёздочки в воздухе требуют billboarding-частиц.",
+      "status": "DRAFT_EFFECT_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/star_dust_pips.bbmodel",
+        "blend": "art/cosmetics/drafts/star_dust_pips.blend",
+        "spec_json": "src/main/resources/assets/lastcitadel/cosmetics_drafts/trails/star_dust_pips.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/particle/cosmetics_drafts/star_dust_pips.png",
+        "render": "docs/handoff/cosmetics_drafts/star_dust_pips.webp"
+      },
+      "sha256": {
+        "bbmodel": "5045ab2316bd7edc6b5758f29703aeda0f765ca40f35c45a3165e1700cca4d7d",
+        "spec_json": "fc5c5a3d6354a6e401bfda8888b716a5935c4203847aa4927dced6e651beacba",
+        "texture": "a69fc91c552c6c1bf6938dcb2375efb163df056e98e08025ad4a9f428606d96d"
+      }
+    },
+    "ash_drift_ribbons": {
+      "batch": "C3",
+      "code": "C09-13",
+      "id": "ash_drift_ribbons",
+      "name_ru": "Низкие ленты пепла",
+      "category": "trails",
+      "socket": "root",
+      "medium": "particle_draft",
+      "why": "Рассеивающиеся тонкие шлейфы пепла на уровне щиколоток.",
+      "status": "DRAFT_EFFECT_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/ash_drift_ribbons.bbmodel",
+        "blend": "art/cosmetics/drafts/ash_drift_ribbons.blend",
+        "spec_json": "src/main/resources/assets/lastcitadel/cosmetics_drafts/trails/ash_drift_ribbons.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/particle/cosmetics_drafts/ash_drift_ribbons.png",
+        "render": "docs/handoff/cosmetics_drafts/ash_drift_ribbons.webp"
+      },
+      "sha256": {
+        "bbmodel": "484c941f41a865a2d9f57ea9244e93f5425b62f47586371af0c1cff82910c1b9",
+        "spec_json": "ef22eeff6226fdcf8a41f7d50f05a98df6bb8b4b8c6debba28fc650f778cd7e6",
+        "texture": "3219be7b12a9bd1d3bfcf7eb70b7673e9d5ecbd1e8b857c8690e00f2f8ae9a3b"
+      }
+    },
+    "iron_spark_scrape": {
+      "batch": "C3",
+      "code": "C09-15",
+      "id": "iron_spark_scrape",
+      "name_ru": "Искры кованых сапог",
+      "category": "trails",
+      "socket": "root",
+      "medium": "particle_draft",
+      "why": "Короткие острые искры с затуханием и скоростью.",
+      "status": "DRAFT_EFFECT_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/iron_spark_scrape.bbmodel",
+        "blend": "art/cosmetics/drafts/iron_spark_scrape.blend",
+        "spec_json": "src/main/resources/assets/lastcitadel/cosmetics_drafts/trails/iron_spark_scrape.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/particle/cosmetics_drafts/iron_spark_scrape.png",
+        "render": "docs/handoff/cosmetics_drafts/iron_spark_scrape.webp"
+      },
+      "sha256": {
+        "bbmodel": "fc9ad8383fbf786c0950413fe8598c9cd91bce8ea54f522a1dd7718732696f2b",
+        "spec_json": "3e985b22ebb02368b4d750ae17daeee062aae53350926efeec8ca2f0af562146",
+        "texture": "53d2c88ca2678ae643849d7120eceb3938310cb558a04b753d9044e26520df3d"
+      }
+    },
+    "sea_foam_curl": {
+      "batch": "C3",
+      "code": "C09-16",
+      "id": "sea_foam_curl",
+      "name_ru": "Барашки морской пены",
+      "category": "trails",
+      "socket": "root",
+      "medium": "particle_draft",
+      "why": "Воздушные пузырьки и завитки пены.",
+      "status": "DRAFT_EFFECT_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/sea_foam_curl.bbmodel",
+        "blend": "art/cosmetics/drafts/sea_foam_curl.blend",
+        "spec_json": "src/main/resources/assets/lastcitadel/cosmetics_drafts/trails/sea_foam_curl.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/particle/cosmetics_drafts/sea_foam_curl.png",
+        "render": "docs/handoff/cosmetics_drafts/sea_foam_curl.webp"
+      },
+      "sha256": {
+        "bbmodel": "11577aa0b8c27ce4130cd2e07c6c63c51d3f726ec78445c628c535964112773b",
+        "spec_json": "bdf10b30b9eac835791620cfd97009cd52c37cc6e63ccb2bff3577365dd74933",
+        "texture": "2ab19d67e1a833cd8e9f4730b1b84734640517106e8844cd1e03eb0c7e1ae8e4"
+      }
+    },
+    "petal_ash_mix": {
+      "batch": "C3",
+      "code": "C09-17",
+      "id": "petal_ash_mix",
+      "name_ru": "Чёрно-алые лепестки",
+      "category": "trails",
+      "socket": "root",
+      "medium": "particle_draft",
+      "why": "Свободно парящие плоские лепестки с вращением.",
+      "status": "DRAFT_EFFECT_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/petal_ash_mix.bbmodel",
+        "blend": "art/cosmetics/drafts/petal_ash_mix.blend",
+        "spec_json": "src/main/resources/assets/lastcitadel/cosmetics_drafts/trails/petal_ash_mix.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/particle/cosmetics_drafts/petal_ash_mix.png",
+        "render": "docs/handoff/cosmetics_drafts/petal_ash_mix.webp"
+      },
+      "sha256": {
+        "bbmodel": "c6af2ffd94a3e2ca94a0c6818a6153fd1182898b3a87b9e272eebdd70ce693e6",
+        "spec_json": "83c3fe5ecbe2c7f54c2725250ee8a517c0749e6332804449d9473786405589d8",
+        "texture": "ffd16d5982ad3cb6c4a4b0f5b1c84f04c4cf2ce4c1e659255bae626628954ea2"
+      }
+    },
+    "moon_silver_dust": {
+      "batch": "C3",
+      "code": "C09-19",
+      "id": "moon_silver_dust",
+      "name_ru": "Серебряные росинки",
+      "category": "trails",
+      "socket": "root",
+      "medium": "particle_draft",
+      "why": "Деликатный звёздный пунктир, идеально для particle sprite.",
+      "status": "DRAFT_EFFECT_READY",
+      "files": {
+        "bbmodel": "art/cosmetics/drafts/moon_silver_dust.bbmodel",
+        "blend": "art/cosmetics/drafts/moon_silver_dust.blend",
+        "spec_json": "src/main/resources/assets/lastcitadel/cosmetics_drafts/trails/moon_silver_dust.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/particle/cosmetics_drafts/moon_silver_dust.png",
+        "render": "docs/handoff/cosmetics_drafts/moon_silver_dust.webp"
+      },
+      "sha256": {
+        "bbmodel": "45cf69ae28d6b0a9daf048a0d4e5cadb1f47b0787f7eb06eb3e5c9c391127dff",
+        "spec_json": "21126a50e83de705c0922c6c327c37e06c016b325835f21c922355ba26c00b11",
+        "texture": "1f15bc1795febf6e974d0a9500f245856394794d51c9e1fac0f49833c6c6effc"
+      }
+    }
+  }
+}

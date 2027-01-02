@@ -1,0 +1,19 @@
+{
+  "id": "lastcitadel:cosmetics_drafts/archive_ink_steps",
+  "code": "C09-03",
+  "name_ru": "Всплески чёрных чернил",
+  "medium": "decal_draft",
+  "socket": "root",
+  "draft": true,
+  "rationale": "Плоские чернильные пятна под стопой — декаль дешевле и чище 3D-меша.",
+  "texture": "lastcitadel:textures/particle/cosmetics_drafts/archive_ink_steps.png",
+  "sprite_grid": [
+    1,
+    1
+  ],
+  "spawn_per_step": 1,
+  "lifetime_sec": 1.6,
+  "scale_blocks": 0.42,
+  "gravity": 0.0,
+  "limitations": "Требуется подключение Particle/Decal рендерера при будущей интеграции."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "lastcitadel:cosmetics_drafts/eclipse_crescent_wake",
+  "code": "C09-06",
+  "name_ru": "Серповидные тени шагов",
+  "medium": "decal_draft",
+  "socket": "root",
+  "draft": true,
+  "rationale": "Чёткий плоский отпечаток серпа на камне пола.",
+  "texture": "lastcitadel:textures/particle/cosmetics_drafts/eclipse_crescent_wake.png",
+  "sprite_grid": [
+    1,
+    1
+  ],
+  "spawn_per_step": 1,
+  "lifetime_sec": 1.6,
+  "scale_blocks": 0.42,
+  "gravity": 0.0,
+  "limitations": "Требуется подключение Particle/Decal рендерера при будущей интеграции."
+}
