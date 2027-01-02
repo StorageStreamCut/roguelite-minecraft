@@ -1,0 +1,148 @@
+{
+  "release": {
+    "id": 507515710,
+    "name": "NPC Lab - Batch 02 Revision R3 - IN_PROGRESS",
+    "tag_name": "npc-lab-batch02-r3",
+    "draft": true,
+    "prerelease": true,
+    "target_commitish": "2253beeb12c574c18d1f0204dd2590105fad939f",
+    "html_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/untagged-283407b8f5670363e659"
+  },
+  "sourceCommit": "8e9b28b05b7b4fef6f2ed2957c880b16daa05b1a",
+  "assets": [
+    {
+      "id": 990194861,
+      "name": "Vesna-R3-A-7ee65658-body-main-025x.mp4",
+      "size": 10201229,
+      "digest": "sha256:978f0a673a20193d4dedbb02f1c199aee597f6e70f01bd401791c00a7aff0819",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Vesna-R3-A-7ee65658-body-main-025x.mp4"
+    },
+    {
+      "id": 990195128,
+      "name": "Vesna-R3-A-7ee65658-body-main-1x.mp4",
+      "size": 3718742,
+      "digest": "sha256:7043edee1aa6e1f539744d4f9252b9f8f5220eb73f79f0101cebb91af03ffe23",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Vesna-R3-A-7ee65658-body-main-1x.mp4"
+    },
+    {
+      "id": 990195526,
+      "name": "Vesna-R3-A-7ee65658-feet-brake-turn-main-025x.mp4",
+      "size": 1143639,
+      "digest": "sha256:2b341d4c545bb665c81da99fbce42bd4fc91f3282067dbb69780ba99cccb4683",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Vesna-R3-A-7ee65658-feet-brake-turn-main-025x.mp4"
+    },
+    {
+      "id": 990195738,
+      "name": "Vesna-R3-A-7ee65658-feet-brake-turn-opposite-025x.mp4",
+      "size": 1370746,
+      "digest": "sha256:1cddfd8ceff8a4f11c08cc5a6f8b5b3fc8523493e125c7e6cd89eec3b978b945",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Vesna-R3-A-7ee65658-feet-brake-turn-opposite-025x.mp4"
+    },
+    {
+      "id": 990195902,
+      "name": "Vesna-R3-A-7ee65658-feet-walk-025x.mp4",
+      "size": 916871,
+      "digest": "sha256:969456b243964d0278fdd4d155eb7c67645099c898a16dba6d3fde66952e0f97",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Vesna-R3-A-7ee65658-feet-walk-025x.mp4"
+    },
+    {
+      "id": 990196122,
+      "name": "Vesna-R3-A-7ee65658-glass-detail-025x.mp4",
+      "size": 1754566,
+      "digest": "sha256:b49d5c97aee7574ed4ed2aa3ee7092f629e16f9366fc8d32d43c866b38a64820",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Vesna-R3-A-7ee65658-glass-detail-025x.mp4"
+    },
+    {
+      "id": 990196311,
+      "name": "Vesna-R3-A-7ee65658-glass-detail-1x.mp4",
+      "size": 617330,
+      "digest": "sha256:f40f2b989c0bb1973638c65ae9d29564c6d93f5ef2dd86989675a66109059384",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Vesna-R3-A-7ee65658-glass-detail-1x.mp4"
+    },
+    {
+      "id": 990196426,
+      "name": "Vesna-R3-A-7ee65658-path-main-025x.mp4",
+      "size": 2167488,
+      "digest": "sha256:cccd563bba19334e0c68ea7a9ac9eb356f79fda0cd5ecbddd2297b5280f5fb46",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Vesna-R3-A-7ee65658-path-main-025x.mp4"
+    },
+    {
+      "id": 990196730,
+      "name": "Vesna-R3-A-7ee65658-path-main-1x.mp4",
+      "size": 741481,
+      "digest": "sha256:d7467c7784a4a757b5e1d24f5001c843ff1bdaff7b5f125b2cb04d7c80e20d9b",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Vesna-R3-A-7ee65658-path-main-1x.mp4"
+    },
+    {
+      "id": 990196905,
+      "name": "Vesna-R3-A-7ee65658-path-opposite-025x.mp4",
+      "size": 1563931,
+      "digest": "sha256:1fd1702916bf73acc2d826e443aeb69bd6eb5ddcf56f34cf2ea6a8082ec46e84",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Vesna-R3-A-7ee65658-path-opposite-025x.mp4"
+    },
+    {
+      "id": 990197018,
+      "name": "Vesna-R3-A-7ee65658-path-opposite-1x.mp4",
+      "size": 770007,
+      "digest": "sha256:ec2a5da8f840f1cf9e7f5e06f6c539f94c16795b852c644523193dd3ceed0686",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Vesna-R3-A-7ee65658-path-opposite-1x.mp4"
+    },
+    {
+      "id": 990197165,
+      "name": "Vesna-R3-A-7ee65658-pipe-detail-025x.mp4",
+      "size": 1422686,
+      "digest": "sha256:3cbd294efcc2e5d4868c26f4a6da13c9b2b3187d0acbc2df98038b8b0a9e668b",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Vesna-R3-A-7ee65658-pipe-detail-025x.mp4"
+    },
+    {
+      "id": 990197366,
+      "name": "Vesna-R3-A-7ee65658-pipe-detail-1x.mp4",
+      "size": 410604,
+      "digest": "sha256:95658cde4cefb2bb34e96499c8c243061eac3733ded4e0eb80195effdfbb9d36",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Vesna-R3-A-7ee65658-pipe-detail-1x.mp4"
+    },
+    {
+      "id": 990197640,
+      "name": "Vesna-R3-A-7ee65658-pipe-wide-025x.mp4",
+      "size": 1148365,
+      "digest": "sha256:9968195631086e70b1dd4c49d85de4f80f3a15631336cfd316a2b0edc4be3105",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Vesna-R3-A-7ee65658-pipe-wide-025x.mp4"
+    },
+    {
+      "id": 990197945,
+      "name": "Vesna-R3-A-7ee65658-pipe-wide-1x.mp4",
+      "size": 496200,
+      "digest": "sha256:adea15d0f2fe7df207c78fb97cfd17e6444c2fa54785c7d2423d611b761b0772",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Vesna-R3-A-7ee65658-pipe-wide-1x.mp4"
+    },
+    {
+      "id": 990198139,
+      "name": "NPC-005-Vesna-R3-A-7ee65658-native-evidence.zip",
+      "size": 10762174,
+      "digest": "sha256:f7f755e1a39446c7e28ede316d1110d54e49b3d3ea3e0dc31c983848f5d6d21c",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/NPC-005-Vesna-R3-A-7ee65658-native-evidence.zip"
+    }
+  ],
+  "verifiedTotalAssets": 55,
+  "preservedMaraAssets": 11,
+  "preservedRutaAssets": 14,
+  "preservedMarekAssets": 14,
+  "preservedR2Assets": 18,
+  "ownerApproval": "NOT_GRANTED"
+}
