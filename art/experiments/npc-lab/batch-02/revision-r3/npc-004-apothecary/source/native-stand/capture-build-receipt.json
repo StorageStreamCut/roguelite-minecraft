@@ -1,0 +1,36 @@
+{
+  "scope": "LAB-004 capture-only camera overlay, compile only, no install/launch",
+  "baseJarSHA256": "ca23f46d784080ed8392dda81ce34b421785ba9c834d66ce03c03d4bc00323b9",
+  "overlaySHA256": "e615c1fbc2600c4cf59c328ae635772fd63d618b1d115f918291e393d0baf23e",
+  "sourceSha256": {
+    "GalleryCapture.java": "86e063a7d913bb597cf2bbb151b0ebda4350b6312c0e3ddfe9267abbe79f18f5",
+    "GalleryRenderer.java": "102493afc6829ac2fb9ac0066b3624a1f115f2c9bcd4d9af49f9dc76518fb8a7",
+    "GalleryResident.java": "c848e998e35a5fd7b3daa8d92895d029a35e184d8269256f14a1235222ddae7a",
+    "R3Bank.java": "6ae7e64458b8865d43eb97c3725c2eabebe59a994580bdcd68f35df4c2513b53"
+  },
+  "diffSHA256": "44dfb898f5ea6646aa76a7984ad55dc1aebf2bd24dd46b7414bd9979b23858d6",
+  "changedEntries": [
+    "dev/lastcitadel/client/combat/tavern/GalleryCapture.class"
+  ],
+  "entryCount": 3062,
+  "changedClassSHA256": "be440ae2d996a174080fceb0b0a340103c0c547f7aa47638433cd0c6ed2a2ff2",
+  "previousClassSHA256": "811ab47d38d1279fba0808b8bc20108a9bcc3be055c27813e95c6981928e6363",
+  "unchangedRuntimePhysicsTiming": true,
+  "compiledClassSha256": {
+    "dev/lastcitadel/client/combat/tavern/GalleryCapture.class": "be440ae2d996a174080fceb0b0a340103c0c547f7aa47638433cd0c6ed2a2ff2",
+    "dev/lastcitadel/client/combat/tavern/GalleryRenderer.class": "d5e3976bb6103083a8ef34ef72c69614ec35ee59cbfaa231db5ced623cb0c3d4",
+    "dev/lastcitadel/gameplay/lab/GalleryResident$Kind.class": "2046ea0ff3ac87908e6b6f80bbe38ff4b5060118321503d07d9490a9fc14f98d",
+    "dev/lastcitadel/gameplay/lab/GalleryResident$Take.class": "79f39b4bde074eec01f03d1f19a256f7f66e8c6b338cbbc4fc0e6c339601321e",
+    "dev/lastcitadel/gameplay/lab/GalleryResident.class": "3f19b09774fc935822b6a56156768c11d44e147d8c17abf2fb758c1b99a2d5a1",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Atlas.class": "d9258a4b1d1e77964082d5255c80247f28f103ffa34bbced9f03b5cdbddda4d9",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Clip.class": "92ab966b0be39467ac2d8dee94e63ea6ff2cbf113396a0937bef39404ebb25f4",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Frame.class": "c5c6eefa967dc7d24b3f6f70473549c67fd0e8e2bc92ff6ea02833873260d1a3",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Mark.class": "df41e5f496814a31d369ccd79f34e40770d17a97246dff0aff54f18712c65018",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Part.class": "6ec72d01db5d51e8f926a48e7ff026a8dbe84fde0b4ac97e9328ec264b03d946",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Pose.class": "53ac7b98db480a0cefdbf8e4dcb0bb0855ecaedff4834eae55ba92759191419d",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Raw.class": "f27765cdc0e4bca521fd975428213218c215639aba451cc5eb3b24e1e3baa8b7",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Section.class": "55161bc2ae324ef5ed078cd5918a5be54b20aaf427c08f0d1ed681601efb58a6",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Step.class": "e80dd089c513ae6faa12538930160b229c6a1405b27600915bceafe753af37c2",
+    "dev/lastcitadel/gameplay/lab/R3Bank.class": "af3e6ceb1c69df57217f4dbb5f6b721f748a9d0ba8654259d1086617cda9ec32"
+  }
+}

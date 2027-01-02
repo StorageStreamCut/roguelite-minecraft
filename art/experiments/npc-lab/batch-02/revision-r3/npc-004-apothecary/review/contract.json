@@ -1,0 +1,3555 @@
+{
+  "id": "NPC-LAB-004-R3-A",
+  "rig": "lastcitadel:npc/humanoid_v1",
+  "units_per_block": 16,
+  "rest_axes": "Y up, -Z forward, character right=-X",
+  "basis": "local angles degrees applied Rx then Ry then Rz; worldG = parentG @ T(childPivot-parentPivot+poseOffset) @ Rlocal; rigid boxes inherit exactly one joint",
+  "Blender_mapping": "D to Blender: (x,z,y)/16; rig object identity. Bone pose axes differ: use each edit bone matrix_local.",
+  "part_count": 171,
+  "joints": {
+    "root": {
+      "parent": null,
+      "p": [
+        0,
+        0,
+        0
+      ]
+    },
+    "pelvis": {
+      "parent": "root",
+      "p": [
+        0,
+        15,
+        0
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "p": [
+        0,
+        16.3,
+        0
+      ]
+    },
+    "head": {
+      "parent": "torso",
+      "p": [
+        0,
+        25.75,
+        -0.15
+      ]
+    },
+    "belt": {
+      "parent": "torso",
+      "p": [
+        0,
+        17,
+        0
+      ]
+    },
+    "back": {
+      "parent": "torso",
+      "p": [
+        0,
+        22,
+        2.1
+      ]
+    },
+    "thigh_r": {
+      "parent": "pelvis",
+      "p": [
+        -1.82,
+        15,
+        0
+      ]
+    },
+    "shin_r": {
+      "parent": "thigh_r",
+      "p": [
+        -1.82,
+        8.05,
+        0
+      ]
+    },
+    "shoe_r": {
+      "parent": "shin_r",
+      "p": [
+        -1.82,
+        1.65,
+        0
+      ]
+    },
+    "toe_r": {
+      "parent": "shoe_r",
+      "p": [
+        -1.82,
+        0,
+        -2.62
+      ]
+    },
+    "heel_r": {
+      "parent": "shoe_r",
+      "p": [
+        -1.82,
+        0,
+        1.57
+      ]
+    },
+    "upper_r": {
+      "parent": "torso",
+      "p": [
+        -4.45,
+        24.95,
+        0
+      ]
+    },
+    "lower_r": {
+      "parent": "upper_r",
+      "p": [
+        -4.45,
+        19.8,
+        0
+      ]
+    },
+    "grip_r": {
+      "parent": "lower_r",
+      "p": [
+        -4.45,
+        14.9,
+        0
+      ]
+    },
+    "thigh_l": {
+      "parent": "pelvis",
+      "p": [
+        1.82,
+        15,
+        0
+      ]
+    },
+    "shin_l": {
+      "parent": "thigh_l",
+      "p": [
+        1.82,
+        8.05,
+        0
+      ]
+    },
+    "shoe_l": {
+      "parent": "shin_l",
+      "p": [
+        1.82,
+        1.65,
+        0
+      ]
+    },
+    "toe_l": {
+      "parent": "shoe_l",
+      "p": [
+        1.82,
+        0,
+        -2.62
+      ]
+    },
+    "heel_l": {
+      "parent": "shoe_l",
+      "p": [
+        1.82,
+        0,
+        1.57
+      ]
+    },
+    "upper_l": {
+      "parent": "torso",
+      "p": [
+        4.45,
+        24.95,
+        0
+      ]
+    },
+    "lower_l": {
+      "parent": "upper_l",
+      "p": [
+        4.45,
+        19.8,
+        0
+      ]
+    },
+    "grip_l": {
+      "parent": "lower_l",
+      "p": [
+        4.45,
+        14.9,
+        0
+      ]
+    },
+    "specimen": {
+      "parent": "grip_l",
+      "p": [
+        4.45,
+        14.9,
+        0
+      ]
+    }
+  },
+  "landmarks": {
+    "heel_back_r": {
+      "bone": "shoe_r",
+      "mesh": "shoe_r welt",
+      "rest_D": [
+        -1.82,
+        0.0,
+        1.565
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.65,
+        1.565
+      ]
+    },
+    "toe_tip_r": {
+      "bone": "shoe_r",
+      "mesh": "shoe_r welt",
+      "rest_D": [
+        -1.82,
+        0.0,
+        -2.585
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.65,
+        -2.585
+      ]
+    },
+    "heel_back_l": {
+      "bone": "shoe_l",
+      "mesh": "shoe_l welt",
+      "rest_D": [
+        1.82,
+        0.0,
+        1.565
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.65,
+        1.565
+      ]
+    },
+    "toe_tip_l": {
+      "bone": "shoe_l",
+      "mesh": "shoe_l welt",
+      "rest_D": [
+        1.82,
+        0.0,
+        -2.585
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.65,
+        -2.585
+      ]
+    },
+    "sample_tip": {
+      "bone": "specimen",
+      "mesh": "amber flower 1",
+      "rest_D": [
+        5.36,
+        18.58,
+        -1.42
+      ],
+      "offset_from_bone": [
+        0.91,
+        3.68,
+        -1.42
+      ]
+    },
+    "sample_leaf": {
+      "bone": "specimen",
+      "mesh": "silvery leaf 5",
+      "rest_D": [
+        4.885,
+        18.4,
+        -1.55
+      ],
+      "offset_from_bone": [
+        0.435,
+        3.5,
+        -1.55
+      ]
+    },
+    "sample_grip": {
+      "bone": "specimen",
+      "mesh": "wax tie",
+      "rest_D": [
+        4.71,
+        15.24,
+        -0.82
+      ],
+      "offset_from_bone": [
+        0.26,
+        0.34,
+        -0.82
+      ]
+    },
+    "vial_cap1": {
+      "bone": "torso",
+      "mesh": "flask 1 cork",
+      "rest_D": [
+        -2.12,
+        20.66,
+        -2.3
+      ],
+      "offset_from_bone": [
+        -2.12,
+        4.36,
+        -2.3
+      ]
+    },
+    "vial_cap2": {
+      "bone": "torso",
+      "mesh": "flask 2 cork",
+      "rest_D": [
+        -0.68,
+        20.785,
+        -2.41
+      ],
+      "offset_from_bone": [
+        -0.68,
+        4.485,
+        -2.41
+      ]
+    },
+    "vial_cap3": {
+      "bone": "torso",
+      "mesh": "flask 3 cork",
+      "rest_D": [
+        1.05,
+        20.075,
+        -2.39
+      ],
+      "offset_from_bone": [
+        1.05,
+        3.775,
+        -2.39
+      ]
+    },
+    "right_thumb_contact": {
+      "bone": "grip_r",
+      "mesh": "lower_r thumb",
+      "rest_D": [
+        -3.530434,
+        14.581765,
+        -0.990242
+      ],
+      "offset_from_bone": [
+        0.919566,
+        -0.318235,
+        -0.990242
+      ]
+    },
+    "right_palm_contact": {
+      "bone": "grip_r",
+      "mesh": "lower_r palm",
+      "rest_D": [
+        -4.45,
+        14.14,
+        -0.12
+      ],
+      "offset_from_bone": [
+        0.0,
+        -0.76,
+        -0.12
+      ]
+    },
+    "left_palm": {
+      "bone": "grip_l",
+      "mesh": "lower_l palm",
+      "rest_D": [
+        4.45,
+        15.07,
+        -0.12
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.17,
+        -0.12
+      ]
+    },
+    "optical_aperture": {
+      "bone": "head",
+      "normal_D": [
+        0,
+        0,
+        -1
+      ],
+      "aperture_bars": [
+        "head loupe frame",
+        "head loupe frame 2",
+        "head loupe frame 3",
+        "head loupe frame 4"
+      ],
+      "rest_D": [
+        1.435,
+        29.3325,
+        -3.19
+      ],
+      "offset_from_bone": [
+        1.435,
+        3.5825,
+        -3.04
+      ]
+    },
+    "painted_pupil_reference": {
+      "bone": "head",
+      "mesh": "painted face",
+      "rest_D": [
+        1.435,
+        29.332500000000003,
+        -3.075
+      ],
+      "offset_from_bone": [
+        1.435,
+        3.5825,
+        -2.925
+      ],
+      "type": "approximate front surface; inspect final painted eye"
+    },
+    "welt_bottom_r_0": {
+      "bone": "shoe_r",
+      "rest_D": [
+        -3.545,
+        0.0,
+        -2.585
+      ],
+      "offset_from_bone": [
+        -1.725,
+        -1.65,
+        -2.585
+      ],
+      "mesh": "shoe_r welt",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "welt_bottom_r_1": {
+      "bone": "shoe_r",
+      "rest_D": [
+        -3.545,
+        0.0,
+        1.565
+      ],
+      "offset_from_bone": [
+        -1.725,
+        -1.65,
+        1.565
+      ],
+      "mesh": "shoe_r welt",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "welt_bottom_r_2": {
+      "bone": "shoe_r",
+      "rest_D": [
+        -0.095,
+        0.0,
+        -2.585
+      ],
+      "offset_from_bone": [
+        1.725,
+        -1.65,
+        -2.585
+      ],
+      "mesh": "shoe_r welt",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "welt_bottom_r_3": {
+      "bone": "shoe_r",
+      "rest_D": [
+        -0.095,
+        0.0,
+        1.565
+      ],
+      "offset_from_bone": [
+        1.725,
+        -1.65,
+        1.565
+      ],
+      "mesh": "shoe_r welt",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "heel_center_r": {
+      "bone": "shoe_r",
+      "rest_D": [
+        -1.82,
+        0.0,
+        0.63125
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.65,
+        0.63125
+      ],
+      "mesh": "shoe_r welt",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "toe_center_r": {
+      "bone": "shoe_r",
+      "rest_D": [
+        -1.82,
+        0.0,
+        -1.65125
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.65,
+        -1.65125
+      ],
+      "mesh": "shoe_r welt",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "welt_midsole_r": {
+      "bone": "shoe_r",
+      "rest_D": [
+        -1.82,
+        0.0,
+        -0.51
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.65,
+        -0.51
+      ],
+      "mesh": "shoe_r welt",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "shoulder_r_parent": {
+      "bone": "torso",
+      "rest_D": [
+        -4.45,
+        24.95,
+        0.0
+      ],
+      "offset_from_bone": [
+        -4.45,
+        8.65,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "shoulder_r_child": {
+      "bone": "upper_r",
+      "rest_D": [
+        -4.45,
+        24.95,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "elbow_r_parent": {
+      "bone": "upper_r",
+      "rest_D": [
+        -4.45,
+        19.8,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        -5.15,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "elbow_r_child": {
+      "bone": "lower_r",
+      "rest_D": [
+        -4.45,
+        19.8,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "wrist_r_parent": {
+      "bone": "lower_r",
+      "rest_D": [
+        -4.45,
+        14.9,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        -4.9,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "wrist_r_child": {
+      "bone": "grip_r",
+      "rest_D": [
+        -4.45,
+        14.9,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "knee_r_parent": {
+      "bone": "thigh_r",
+      "rest_D": [
+        -1.82,
+        8.05,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        -6.95,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "knee_r_child": {
+      "bone": "shin_r",
+      "rest_D": [
+        -1.82,
+        8.05,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "ankle_r_parent": {
+      "bone": "shin_r",
+      "rest_D": [
+        -1.82,
+        1.65,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        -6.4,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "ankle_r_child": {
+      "bone": "shoe_r",
+      "rest_D": [
+        -1.82,
+        1.65,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "toe_r_parent": {
+      "bone": "shoe_r",
+      "rest_D": [
+        -1.82,
+        0.0,
+        -2.62
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.65,
+        -2.62
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "toe_r_child": {
+      "bone": "toe_r",
+      "rest_D": [
+        -1.82,
+        0.0,
+        -2.62
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "heel_r_parent": {
+      "bone": "shoe_r",
+      "rest_D": [
+        -1.82,
+        0.0,
+        1.57
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.65,
+        1.57
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "heel_r_child": {
+      "bone": "heel_r",
+      "rest_D": [
+        -1.82,
+        0.0,
+        1.57
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "welt_bottom_l_0": {
+      "bone": "shoe_l",
+      "rest_D": [
+        0.095,
+        0.0,
+        -2.585
+      ],
+      "offset_from_bone": [
+        -1.725,
+        -1.65,
+        -2.585
+      ],
+      "mesh": "shoe_l welt",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "welt_bottom_l_1": {
+      "bone": "shoe_l",
+      "rest_D": [
+        0.095,
+        0.0,
+        1.565
+      ],
+      "offset_from_bone": [
+        -1.725,
+        -1.65,
+        1.565
+      ],
+      "mesh": "shoe_l welt",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "welt_bottom_l_2": {
+      "bone": "shoe_l",
+      "rest_D": [
+        3.545,
+        0.0,
+        -2.585
+      ],
+      "offset_from_bone": [
+        1.725,
+        -1.65,
+        -2.585
+      ],
+      "mesh": "shoe_l welt",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "welt_bottom_l_3": {
+      "bone": "shoe_l",
+      "rest_D": [
+        3.545,
+        0.0,
+        1.565
+      ],
+      "offset_from_bone": [
+        1.725,
+        -1.65,
+        1.565
+      ],
+      "mesh": "shoe_l welt",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "heel_center_l": {
+      "bone": "shoe_l",
+      "rest_D": [
+        1.82,
+        0.0,
+        0.63125
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.65,
+        0.63125
+      ],
+      "mesh": "shoe_l welt",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "toe_center_l": {
+      "bone": "shoe_l",
+      "rest_D": [
+        1.82,
+        0.0,
+        -1.65125
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.65,
+        -1.65125
+      ],
+      "mesh": "shoe_l welt",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "welt_midsole_l": {
+      "bone": "shoe_l",
+      "rest_D": [
+        1.82,
+        0.0,
+        -0.51
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.65,
+        -0.51
+      ],
+      "mesh": "shoe_l welt",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "shoulder_l_parent": {
+      "bone": "torso",
+      "rest_D": [
+        4.45,
+        24.95,
+        0.0
+      ],
+      "offset_from_bone": [
+        4.45,
+        8.65,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "shoulder_l_child": {
+      "bone": "upper_l",
+      "rest_D": [
+        4.45,
+        24.95,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "elbow_l_parent": {
+      "bone": "upper_l",
+      "rest_D": [
+        4.45,
+        19.8,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        -5.15,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "elbow_l_child": {
+      "bone": "lower_l",
+      "rest_D": [
+        4.45,
+        19.8,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "wrist_l_parent": {
+      "bone": "lower_l",
+      "rest_D": [
+        4.45,
+        14.9,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        -4.9,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "wrist_l_child": {
+      "bone": "grip_l",
+      "rest_D": [
+        4.45,
+        14.9,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "knee_l_parent": {
+      "bone": "thigh_l",
+      "rest_D": [
+        1.82,
+        8.05,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        -6.95,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "knee_l_child": {
+      "bone": "shin_l",
+      "rest_D": [
+        1.82,
+        8.05,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "ankle_l_parent": {
+      "bone": "shin_l",
+      "rest_D": [
+        1.82,
+        1.65,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        -6.4,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "ankle_l_child": {
+      "bone": "shoe_l",
+      "rest_D": [
+        1.82,
+        1.65,
+        0.0
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "toe_l_parent": {
+      "bone": "shoe_l",
+      "rest_D": [
+        1.82,
+        0.0,
+        -2.62
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.65,
+        -2.62
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "toe_l_child": {
+      "bone": "toe_l",
+      "rest_D": [
+        1.82,
+        0.0,
+        -2.62
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "heel_l_parent": {
+      "bone": "shoe_l",
+      "rest_D": [
+        1.82,
+        0.0,
+        1.57
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.65,
+        1.57
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "heel_l_child": {
+      "bone": "heel_l",
+      "rest_D": [
+        1.82,
+        0.0,
+        1.57
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mesh": null,
+      "type": "actual parent/child bind pivot"
+    },
+    "optical_forward_1D": {
+      "bone": "head",
+      "rest_D": [
+        1.435,
+        29.3325,
+        -4.19
+      ],
+      "offset_from_bone": [
+        1.435,
+        3.5825,
+        -4.04
+      ],
+      "mesh": null,
+      "type": "derived one D forward optical axis anchor, not material"
+    },
+    "loupe_bar_1_corner_0": {
+      "bone": "head",
+      "rest_D": [
+        0.595,
+        30.075,
+        -3.29
+      ],
+      "offset_from_bone": [
+        0.595,
+        4.325,
+        -3.14
+      ],
+      "mesh": "head loupe frame",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_1_corner_1": {
+      "bone": "head",
+      "rest_D": [
+        0.595,
+        30.075,
+        -3.09
+      ],
+      "offset_from_bone": [
+        0.595,
+        4.325,
+        -2.94
+      ],
+      "mesh": "head loupe frame",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_1_corner_2": {
+      "bone": "head",
+      "rest_D": [
+        0.595,
+        30.245,
+        -3.29
+      ],
+      "offset_from_bone": [
+        0.595,
+        4.495,
+        -3.14
+      ],
+      "mesh": "head loupe frame",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_1_corner_3": {
+      "bone": "head",
+      "rest_D": [
+        0.595,
+        30.245,
+        -3.09
+      ],
+      "offset_from_bone": [
+        0.595,
+        4.495,
+        -2.94
+      ],
+      "mesh": "head loupe frame",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_1_corner_4": {
+      "bone": "head",
+      "rest_D": [
+        2.285,
+        30.075,
+        -3.29
+      ],
+      "offset_from_bone": [
+        2.285,
+        4.325,
+        -3.14
+      ],
+      "mesh": "head loupe frame",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_1_corner_5": {
+      "bone": "head",
+      "rest_D": [
+        2.285,
+        30.075,
+        -3.09
+      ],
+      "offset_from_bone": [
+        2.285,
+        4.325,
+        -2.94
+      ],
+      "mesh": "head loupe frame",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_1_corner_6": {
+      "bone": "head",
+      "rest_D": [
+        2.285,
+        30.245,
+        -3.29
+      ],
+      "offset_from_bone": [
+        2.285,
+        4.495,
+        -3.14
+      ],
+      "mesh": "head loupe frame",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_1_corner_7": {
+      "bone": "head",
+      "rest_D": [
+        2.285,
+        30.245,
+        -3.09
+      ],
+      "offset_from_bone": [
+        2.285,
+        4.495,
+        -2.94
+      ],
+      "mesh": "head loupe frame",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_1_center": {
+      "bone": "head",
+      "rest_D": [
+        1.44,
+        30.16,
+        -3.19
+      ],
+      "offset_from_bone": [
+        1.44,
+        4.41,
+        -3.04
+      ],
+      "mesh": "head loupe frame",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_2_corner_0": {
+      "bone": "head",
+      "rest_D": [
+        0.595,
+        28.41,
+        -3.29
+      ],
+      "offset_from_bone": [
+        0.595,
+        2.66,
+        -3.14
+      ],
+      "mesh": "head loupe frame 2",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_2_corner_1": {
+      "bone": "head",
+      "rest_D": [
+        0.595,
+        28.41,
+        -3.09
+      ],
+      "offset_from_bone": [
+        0.595,
+        2.66,
+        -2.94
+      ],
+      "mesh": "head loupe frame 2",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_2_corner_2": {
+      "bone": "head",
+      "rest_D": [
+        0.595,
+        28.59,
+        -3.29
+      ],
+      "offset_from_bone": [
+        0.595,
+        2.84,
+        -3.14
+      ],
+      "mesh": "head loupe frame 2",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_2_corner_3": {
+      "bone": "head",
+      "rest_D": [
+        0.595,
+        28.59,
+        -3.09
+      ],
+      "offset_from_bone": [
+        0.595,
+        2.84,
+        -2.94
+      ],
+      "mesh": "head loupe frame 2",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_2_corner_4": {
+      "bone": "head",
+      "rest_D": [
+        2.285,
+        28.41,
+        -3.29
+      ],
+      "offset_from_bone": [
+        2.285,
+        2.66,
+        -3.14
+      ],
+      "mesh": "head loupe frame 2",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_2_corner_5": {
+      "bone": "head",
+      "rest_D": [
+        2.285,
+        28.41,
+        -3.09
+      ],
+      "offset_from_bone": [
+        2.285,
+        2.66,
+        -2.94
+      ],
+      "mesh": "head loupe frame 2",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_2_corner_6": {
+      "bone": "head",
+      "rest_D": [
+        2.285,
+        28.59,
+        -3.29
+      ],
+      "offset_from_bone": [
+        2.285,
+        2.84,
+        -3.14
+      ],
+      "mesh": "head loupe frame 2",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_2_corner_7": {
+      "bone": "head",
+      "rest_D": [
+        2.285,
+        28.59,
+        -3.09
+      ],
+      "offset_from_bone": [
+        2.285,
+        2.84,
+        -2.94
+      ],
+      "mesh": "head loupe frame 2",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_2_center": {
+      "bone": "head",
+      "rest_D": [
+        1.44,
+        28.5,
+        -3.19
+      ],
+      "offset_from_bone": [
+        1.44,
+        2.75,
+        -3.04
+      ],
+      "mesh": "head loupe frame 2",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_3_corner_0": {
+      "bone": "head",
+      "rest_D": [
+        0.54,
+        28.49,
+        -3.29
+      ],
+      "offset_from_bone": [
+        0.54,
+        2.74,
+        -3.14
+      ],
+      "mesh": "head loupe frame 3",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_3_corner_1": {
+      "bone": "head",
+      "rest_D": [
+        0.54,
+        28.49,
+        -3.09
+      ],
+      "offset_from_bone": [
+        0.54,
+        2.74,
+        -2.94
+      ],
+      "mesh": "head loupe frame 3",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_3_corner_2": {
+      "bone": "head",
+      "rest_D": [
+        0.54,
+        30.19,
+        -3.29
+      ],
+      "offset_from_bone": [
+        0.54,
+        4.44,
+        -3.14
+      ],
+      "mesh": "head loupe frame 3",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_3_corner_3": {
+      "bone": "head",
+      "rest_D": [
+        0.54,
+        30.19,
+        -3.09
+      ],
+      "offset_from_bone": [
+        0.54,
+        4.44,
+        -2.94
+      ],
+      "mesh": "head loupe frame 3",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_3_corner_4": {
+      "bone": "head",
+      "rest_D": [
+        0.7,
+        28.49,
+        -3.29
+      ],
+      "offset_from_bone": [
+        0.7,
+        2.74,
+        -3.14
+      ],
+      "mesh": "head loupe frame 3",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_3_corner_5": {
+      "bone": "head",
+      "rest_D": [
+        0.7,
+        28.49,
+        -3.09
+      ],
+      "offset_from_bone": [
+        0.7,
+        2.74,
+        -2.94
+      ],
+      "mesh": "head loupe frame 3",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_3_corner_6": {
+      "bone": "head",
+      "rest_D": [
+        0.7,
+        30.19,
+        -3.29
+      ],
+      "offset_from_bone": [
+        0.7,
+        4.44,
+        -3.14
+      ],
+      "mesh": "head loupe frame 3",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_3_corner_7": {
+      "bone": "head",
+      "rest_D": [
+        0.7,
+        30.19,
+        -3.09
+      ],
+      "offset_from_bone": [
+        0.7,
+        4.44,
+        -2.94
+      ],
+      "mesh": "head loupe frame 3",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_3_center": {
+      "bone": "head",
+      "rest_D": [
+        0.62,
+        29.34,
+        -3.19
+      ],
+      "offset_from_bone": [
+        0.62,
+        3.59,
+        -3.04
+      ],
+      "mesh": "head loupe frame 3",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_4_corner_0": {
+      "bone": "head",
+      "rest_D": [
+        2.17,
+        28.49,
+        -3.29
+      ],
+      "offset_from_bone": [
+        2.17,
+        2.74,
+        -3.14
+      ],
+      "mesh": "head loupe frame 4",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_4_corner_1": {
+      "bone": "head",
+      "rest_D": [
+        2.17,
+        28.49,
+        -3.09
+      ],
+      "offset_from_bone": [
+        2.17,
+        2.74,
+        -2.94
+      ],
+      "mesh": "head loupe frame 4",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_4_corner_2": {
+      "bone": "head",
+      "rest_D": [
+        2.17,
+        30.19,
+        -3.29
+      ],
+      "offset_from_bone": [
+        2.17,
+        4.44,
+        -3.14
+      ],
+      "mesh": "head loupe frame 4",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_4_corner_3": {
+      "bone": "head",
+      "rest_D": [
+        2.17,
+        30.19,
+        -3.09
+      ],
+      "offset_from_bone": [
+        2.17,
+        4.44,
+        -2.94
+      ],
+      "mesh": "head loupe frame 4",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_4_corner_4": {
+      "bone": "head",
+      "rest_D": [
+        2.33,
+        28.49,
+        -3.29
+      ],
+      "offset_from_bone": [
+        2.33,
+        2.74,
+        -3.14
+      ],
+      "mesh": "head loupe frame 4",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_4_corner_5": {
+      "bone": "head",
+      "rest_D": [
+        2.33,
+        28.49,
+        -3.09
+      ],
+      "offset_from_bone": [
+        2.33,
+        2.74,
+        -2.94
+      ],
+      "mesh": "head loupe frame 4",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_4_corner_6": {
+      "bone": "head",
+      "rest_D": [
+        2.33,
+        30.19,
+        -3.29
+      ],
+      "offset_from_bone": [
+        2.33,
+        4.44,
+        -3.14
+      ],
+      "mesh": "head loupe frame 4",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_4_corner_7": {
+      "bone": "head",
+      "rest_D": [
+        2.33,
+        30.19,
+        -3.09
+      ],
+      "offset_from_bone": [
+        2.33,
+        4.44,
+        -2.94
+      ],
+      "mesh": "head loupe frame 4",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "loupe_bar_4_center": {
+      "bone": "head",
+      "rest_D": [
+        2.25,
+        29.34,
+        -3.19
+      ],
+      "offset_from_bone": [
+        2.25,
+        3.59,
+        -3.04
+      ],
+      "mesh": "head loupe frame 4",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_leaf5_corner_0": {
+      "bone": "specimen",
+      "rest_D": [
+        4.43286427,
+        18.42521652,
+        -1.8966445
+      ],
+      "offset_from_bone": [
+        -0.01713573,
+        3.52521652,
+        -1.8966445
+      ],
+      "mesh": "silvery leaf 5",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_leaf5_corner_1": {
+      "bone": "specimen",
+      "rest_D": [
+        4.35007026,
+        18.46923888,
+        -1.36484831
+      ],
+      "offset_from_bone": [
+        -0.09992974,
+        3.56923888,
+        -1.36484831
+      ],
+      "mesh": "silvery leaf 5",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_leaf5_corner_2": {
+      "bone": "specimen",
+      "rest_D": [
+        4.61126346,
+        18.76073661,
+        -1.8966445
+      ],
+      "offset_from_bone": [
+        0.16126346,
+        3.86073661,
+        -1.8966445
+      ],
+      "mesh": "silvery leaf 5",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_leaf5_corner_3": {
+      "bone": "specimen",
+      "rest_D": [
+        4.52846945,
+        18.80475896,
+        -1.36484831
+      ],
+      "offset_from_bone": [
+        0.07846945,
+        3.90475896,
+        -1.36484831
+      ],
+      "mesh": "silvery leaf 5",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_leaf5_corner_4": {
+      "bone": "specimen",
+      "rest_D": [
+        5.24153055,
+        17.99524104,
+        -1.73515169
+      ],
+      "offset_from_bone": [
+        0.79153055,
+        3.09524104,
+        -1.73515169
+      ],
+      "mesh": "silvery leaf 5",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_leaf5_corner_5": {
+      "bone": "specimen",
+      "rest_D": [
+        5.15873654,
+        18.03926339,
+        -1.2033555
+      ],
+      "offset_from_bone": [
+        0.70873654,
+        3.13926339,
+        -1.2033555
+      ],
+      "mesh": "silvery leaf 5",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_leaf5_corner_6": {
+      "bone": "specimen",
+      "rest_D": [
+        5.41992974,
+        18.33076112,
+        -1.73515169
+      ],
+      "offset_from_bone": [
+        0.96992974,
+        3.43076112,
+        -1.73515169
+      ],
+      "mesh": "silvery leaf 5",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_leaf5_corner_7": {
+      "bone": "specimen",
+      "rest_D": [
+        5.33713573,
+        18.37478348,
+        -1.2033555
+      ],
+      "offset_from_bone": [
+        0.88713573,
+        3.47478348,
+        -1.2033555
+      ],
+      "mesh": "silvery leaf 5",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_leaf5_center": {
+      "bone": "specimen",
+      "rest_D": [
+        4.885,
+        18.4,
+        -1.55
+      ],
+      "offset_from_bone": [
+        0.435,
+        3.5,
+        -1.55
+      ],
+      "mesh": "silvery leaf 5",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_flower1_corner_0": {
+      "bone": "specimen",
+      "rest_D": [
+        5.145,
+        18.1,
+        -1.635
+      ],
+      "offset_from_bone": [
+        0.695,
+        3.2,
+        -1.635
+      ],
+      "mesh": "amber flower 1",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_flower1_corner_1": {
+      "bone": "specimen",
+      "rest_D": [
+        5.145,
+        18.1,
+        -1.205
+      ],
+      "offset_from_bone": [
+        0.695,
+        3.2,
+        -1.205
+      ],
+      "mesh": "amber flower 1",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_flower1_corner_2": {
+      "bone": "specimen",
+      "rest_D": [
+        5.145,
+        18.58,
+        -1.635
+      ],
+      "offset_from_bone": [
+        0.695,
+        3.68,
+        -1.635
+      ],
+      "mesh": "amber flower 1",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_flower1_corner_3": {
+      "bone": "specimen",
+      "rest_D": [
+        5.145,
+        18.58,
+        -1.205
+      ],
+      "offset_from_bone": [
+        0.695,
+        3.68,
+        -1.205
+      ],
+      "mesh": "amber flower 1",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_flower1_corner_4": {
+      "bone": "specimen",
+      "rest_D": [
+        5.575,
+        18.1,
+        -1.635
+      ],
+      "offset_from_bone": [
+        1.125,
+        3.2,
+        -1.635
+      ],
+      "mesh": "amber flower 1",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_flower1_corner_5": {
+      "bone": "specimen",
+      "rest_D": [
+        5.575,
+        18.1,
+        -1.205
+      ],
+      "offset_from_bone": [
+        1.125,
+        3.2,
+        -1.205
+      ],
+      "mesh": "amber flower 1",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_flower1_corner_6": {
+      "bone": "specimen",
+      "rest_D": [
+        5.575,
+        18.58,
+        -1.635
+      ],
+      "offset_from_bone": [
+        1.125,
+        3.68,
+        -1.635
+      ],
+      "mesh": "amber flower 1",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_flower1_corner_7": {
+      "bone": "specimen",
+      "rest_D": [
+        5.575,
+        18.58,
+        -1.205
+      ],
+      "offset_from_bone": [
+        1.125,
+        3.68,
+        -1.205
+      ],
+      "mesh": "amber flower 1",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "sample_flower1_center": {
+      "bone": "specimen",
+      "rest_D": [
+        5.36,
+        18.34,
+        -1.42
+      ],
+      "offset_from_bone": [
+        0.91,
+        3.44,
+        -1.42
+      ],
+      "mesh": "amber flower 1",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "painted_face_corner_0": {
+      "bone": "head",
+      "rest_D": [
+        -3.175,
+        25.84,
+        -3.075
+      ],
+      "offset_from_bone": [
+        -3.175,
+        0.09,
+        -2.925
+      ],
+      "mesh": "painted face",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "painted_face_corner_1": {
+      "bone": "head",
+      "rest_D": [
+        -3.175,
+        25.84,
+        2.715
+      ],
+      "offset_from_bone": [
+        -3.175,
+        0.09,
+        2.865
+      ],
+      "mesh": "painted face",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "painted_face_corner_2": {
+      "bone": "head",
+      "rest_D": [
+        -3.175,
+        32.64,
+        -3.075
+      ],
+      "offset_from_bone": [
+        -3.175,
+        6.89,
+        -2.925
+      ],
+      "mesh": "painted face",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "painted_face_corner_3": {
+      "bone": "head",
+      "rest_D": [
+        -3.175,
+        32.64,
+        2.715
+      ],
+      "offset_from_bone": [
+        -3.175,
+        6.89,
+        2.865
+      ],
+      "mesh": "painted face",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "painted_face_corner_4": {
+      "bone": "head",
+      "rest_D": [
+        3.175,
+        25.84,
+        -3.075
+      ],
+      "offset_from_bone": [
+        3.175,
+        0.09,
+        -2.925
+      ],
+      "mesh": "painted face",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "painted_face_corner_5": {
+      "bone": "head",
+      "rest_D": [
+        3.175,
+        25.84,
+        2.715
+      ],
+      "offset_from_bone": [
+        3.175,
+        0.09,
+        2.865
+      ],
+      "mesh": "painted face",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "painted_face_corner_6": {
+      "bone": "head",
+      "rest_D": [
+        3.175,
+        32.64,
+        -3.075
+      ],
+      "offset_from_bone": [
+        3.175,
+        6.89,
+        -2.925
+      ],
+      "mesh": "painted face",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "painted_face_corner_7": {
+      "bone": "head",
+      "rest_D": [
+        3.175,
+        32.64,
+        2.715
+      ],
+      "offset_from_bone": [
+        3.175,
+        6.89,
+        2.865
+      ],
+      "mesh": "painted face",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "painted_face_center": {
+      "bone": "head",
+      "rest_D": [
+        0.0,
+        29.24,
+        -0.18
+      ],
+      "offset_from_bone": [
+        0.0,
+        3.49,
+        -0.03
+      ],
+      "mesh": "painted face",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_bridge_corner_0": {
+      "bone": "head",
+      "rest_D": [
+        -0.445,
+        28.295,
+        -3.535
+      ],
+      "offset_from_bone": [
+        -0.445,
+        2.545,
+        -3.385
+      ],
+      "mesh": "nose bridge",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_bridge_corner_1": {
+      "bone": "head",
+      "rest_D": [
+        -0.445,
+        28.295,
+        -2.825
+      ],
+      "offset_from_bone": [
+        -0.445,
+        2.545,
+        -2.675
+      ],
+      "mesh": "nose bridge",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_bridge_corner_2": {
+      "bone": "head",
+      "rest_D": [
+        -0.445,
+        29.945,
+        -3.535
+      ],
+      "offset_from_bone": [
+        -0.445,
+        4.195,
+        -3.385
+      ],
+      "mesh": "nose bridge",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_bridge_corner_3": {
+      "bone": "head",
+      "rest_D": [
+        -0.445,
+        29.945,
+        -2.825
+      ],
+      "offset_from_bone": [
+        -0.445,
+        4.195,
+        -2.675
+      ],
+      "mesh": "nose bridge",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_bridge_corner_4": {
+      "bone": "head",
+      "rest_D": [
+        0.505,
+        28.295,
+        -3.535
+      ],
+      "offset_from_bone": [
+        0.505,
+        2.545,
+        -3.385
+      ],
+      "mesh": "nose bridge",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_bridge_corner_5": {
+      "bone": "head",
+      "rest_D": [
+        0.505,
+        28.295,
+        -2.825
+      ],
+      "offset_from_bone": [
+        0.505,
+        2.545,
+        -2.675
+      ],
+      "mesh": "nose bridge",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_bridge_corner_6": {
+      "bone": "head",
+      "rest_D": [
+        0.505,
+        29.945,
+        -3.535
+      ],
+      "offset_from_bone": [
+        0.505,
+        4.195,
+        -3.385
+      ],
+      "mesh": "nose bridge",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_bridge_corner_7": {
+      "bone": "head",
+      "rest_D": [
+        0.505,
+        29.945,
+        -2.825
+      ],
+      "offset_from_bone": [
+        0.505,
+        4.195,
+        -2.675
+      ],
+      "mesh": "nose bridge",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_bridge_center": {
+      "bone": "head",
+      "rest_D": [
+        0.03,
+        29.12,
+        -3.18
+      ],
+      "offset_from_bone": [
+        0.03,
+        3.37,
+        -3.03
+      ],
+      "mesh": "nose bridge",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_tip_corner_0": {
+      "bone": "head",
+      "rest_D": [
+        -0.535,
+        28.215,
+        -3.785
+      ],
+      "offset_from_bone": [
+        -0.535,
+        2.465,
+        -3.635
+      ],
+      "mesh": "nose tip",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_tip_corner_1": {
+      "bone": "head",
+      "rest_D": [
+        -0.535,
+        28.215,
+        -3.295
+      ],
+      "offset_from_bone": [
+        -0.535,
+        2.465,
+        -3.145
+      ],
+      "mesh": "nose tip",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_tip_corner_2": {
+      "bone": "head",
+      "rest_D": [
+        -0.535,
+        28.765,
+        -3.785
+      ],
+      "offset_from_bone": [
+        -0.535,
+        3.015,
+        -3.635
+      ],
+      "mesh": "nose tip",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_tip_corner_3": {
+      "bone": "head",
+      "rest_D": [
+        -0.535,
+        28.765,
+        -3.295
+      ],
+      "offset_from_bone": [
+        -0.535,
+        3.015,
+        -3.145
+      ],
+      "mesh": "nose tip",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_tip_corner_4": {
+      "bone": "head",
+      "rest_D": [
+        0.615,
+        28.215,
+        -3.785
+      ],
+      "offset_from_bone": [
+        0.615,
+        2.465,
+        -3.635
+      ],
+      "mesh": "nose tip",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_tip_corner_5": {
+      "bone": "head",
+      "rest_D": [
+        0.615,
+        28.215,
+        -3.295
+      ],
+      "offset_from_bone": [
+        0.615,
+        2.465,
+        -3.145
+      ],
+      "mesh": "nose tip",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_tip_corner_6": {
+      "bone": "head",
+      "rest_D": [
+        0.615,
+        28.765,
+        -3.785
+      ],
+      "offset_from_bone": [
+        0.615,
+        3.015,
+        -3.635
+      ],
+      "mesh": "nose tip",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_tip_corner_7": {
+      "bone": "head",
+      "rest_D": [
+        0.615,
+        28.765,
+        -3.295
+      ],
+      "offset_from_bone": [
+        0.615,
+        3.015,
+        -3.145
+      ],
+      "mesh": "nose tip",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "nose_tip_center": {
+      "bone": "head",
+      "rest_D": [
+        0.04,
+        28.49,
+        -3.54
+      ],
+      "offset_from_bone": [
+        0.04,
+        2.74,
+        -3.39
+      ],
+      "mesh": "nose tip",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_palm_corner_0": {
+      "bone": "grip_l",
+      "rest_D": [
+        3.32,
+        14.14,
+        -1.28
+      ],
+      "offset_from_bone": [
+        -1.13,
+        -0.76,
+        -1.28
+      ],
+      "mesh": "lower_l palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_palm_corner_1": {
+      "bone": "grip_l",
+      "rest_D": [
+        3.32,
+        14.14,
+        1.04
+      ],
+      "offset_from_bone": [
+        -1.13,
+        -0.76,
+        1.04
+      ],
+      "mesh": "lower_l palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_palm_corner_2": {
+      "bone": "grip_l",
+      "rest_D": [
+        3.32,
+        16.0,
+        -1.28
+      ],
+      "offset_from_bone": [
+        -1.13,
+        1.1,
+        -1.28
+      ],
+      "mesh": "lower_l palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_palm_corner_3": {
+      "bone": "grip_l",
+      "rest_D": [
+        3.32,
+        16.0,
+        1.04
+      ],
+      "offset_from_bone": [
+        -1.13,
+        1.1,
+        1.04
+      ],
+      "mesh": "lower_l palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_palm_corner_4": {
+      "bone": "grip_l",
+      "rest_D": [
+        5.58,
+        14.14,
+        -1.28
+      ],
+      "offset_from_bone": [
+        1.13,
+        -0.76,
+        -1.28
+      ],
+      "mesh": "lower_l palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_palm_corner_5": {
+      "bone": "grip_l",
+      "rest_D": [
+        5.58,
+        14.14,
+        1.04
+      ],
+      "offset_from_bone": [
+        1.13,
+        -0.76,
+        1.04
+      ],
+      "mesh": "lower_l palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_palm_corner_6": {
+      "bone": "grip_l",
+      "rest_D": [
+        5.58,
+        16.0,
+        -1.28
+      ],
+      "offset_from_bone": [
+        1.13,
+        1.1,
+        -1.28
+      ],
+      "mesh": "lower_l palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_palm_corner_7": {
+      "bone": "grip_l",
+      "rest_D": [
+        5.58,
+        16.0,
+        1.04
+      ],
+      "offset_from_bone": [
+        1.13,
+        1.1,
+        1.04
+      ],
+      "mesh": "lower_l palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_palm_center": {
+      "bone": "grip_l",
+      "rest_D": [
+        4.45,
+        15.07,
+        -0.12
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.17,
+        -0.12
+      ],
+      "mesh": "lower_l palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_thumb_corner_0": {
+      "bone": "grip_l",
+      "rest_D": [
+        3.13023994,
+        14.57057367,
+        -1.46994931
+      ],
+      "offset_from_bone": [
+        -1.31976006,
+        -0.32942633,
+        -1.46994931
+      ],
+      "mesh": "lower_l thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_thumb_corner_1": {
+      "bone": "grip_l",
+      "rest_D": [
+        3.13257703,
+        14.53715177,
+        -0.51053411
+      ],
+      "offset_from_bone": [
+        -1.31742297,
+        -0.36284823,
+        -0.51053411
+      ],
+      "mesh": "lower_l thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_thumb_corner_2": {
+      "bone": "grip_l",
+      "rest_D": [
+        3.04937173,
+        15.72704305,
+        -1.42946589
+      ],
+      "offset_from_bone": [
+        -1.40062827,
+        0.82704305,
+        -1.42946589
+      ],
+      "mesh": "lower_l thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_thumb_corner_3": {
+      "bone": "grip_l",
+      "rest_D": [
+        3.05170882,
+        15.69362115,
+        -0.47005069
+      ],
+      "offset_from_bone": [
+        -1.39829118,
+        0.79362115,
+        -0.47005069
+      ],
+      "mesh": "lower_l thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_thumb_corner_4": {
+      "bone": "grip_l",
+      "rest_D": [
+        3.92829118,
+        14.62637885,
+        -1.46994931
+      ],
+      "offset_from_bone": [
+        -0.52170882,
+        -0.27362115,
+        -1.46994931
+      ],
+      "mesh": "lower_l thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_thumb_corner_5": {
+      "bone": "grip_l",
+      "rest_D": [
+        3.93062827,
+        14.59295695,
+        -0.51053411
+      ],
+      "offset_from_bone": [
+        -0.51937173,
+        -0.30704305,
+        -0.51053411
+      ],
+      "mesh": "lower_l thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_thumb_corner_6": {
+      "bone": "grip_l",
+      "rest_D": [
+        3.84742297,
+        15.78284823,
+        -1.42946589
+      ],
+      "offset_from_bone": [
+        -0.60257703,
+        0.88284823,
+        -1.42946589
+      ],
+      "mesh": "lower_l thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_thumb_corner_7": {
+      "bone": "grip_l",
+      "rest_D": [
+        3.84976006,
+        15.74942633,
+        -0.47005069
+      ],
+      "offset_from_bone": [
+        -0.60023994,
+        0.84942633,
+        -0.47005069
+      ],
+      "mesh": "lower_l thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "left_thumb_center": {
+      "bone": "grip_l",
+      "rest_D": [
+        3.49,
+        15.16,
+        -0.97
+      ],
+      "offset_from_bone": [
+        -0.96,
+        0.26,
+        -0.97
+      ],
+      "mesh": "lower_l thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_palm_corner_0": {
+      "bone": "grip_r",
+      "rest_D": [
+        -5.58,
+        14.14,
+        -1.28
+      ],
+      "offset_from_bone": [
+        -1.13,
+        -0.76,
+        -1.28
+      ],
+      "mesh": "lower_r palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_palm_corner_1": {
+      "bone": "grip_r",
+      "rest_D": [
+        -5.58,
+        14.14,
+        1.04
+      ],
+      "offset_from_bone": [
+        -1.13,
+        -0.76,
+        1.04
+      ],
+      "mesh": "lower_r palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_palm_corner_2": {
+      "bone": "grip_r",
+      "rest_D": [
+        -5.58,
+        16.0,
+        -1.28
+      ],
+      "offset_from_bone": [
+        -1.13,
+        1.1,
+        -1.28
+      ],
+      "mesh": "lower_r palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_palm_corner_3": {
+      "bone": "grip_r",
+      "rest_D": [
+        -5.58,
+        16.0,
+        1.04
+      ],
+      "offset_from_bone": [
+        -1.13,
+        1.1,
+        1.04
+      ],
+      "mesh": "lower_r palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_palm_corner_4": {
+      "bone": "grip_r",
+      "rest_D": [
+        -3.32,
+        14.14,
+        -1.28
+      ],
+      "offset_from_bone": [
+        1.13,
+        -0.76,
+        -1.28
+      ],
+      "mesh": "lower_r palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_palm_corner_5": {
+      "bone": "grip_r",
+      "rest_D": [
+        -3.32,
+        14.14,
+        1.04
+      ],
+      "offset_from_bone": [
+        1.13,
+        -0.76,
+        1.04
+      ],
+      "mesh": "lower_r palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_palm_corner_6": {
+      "bone": "grip_r",
+      "rest_D": [
+        -3.32,
+        16.0,
+        -1.28
+      ],
+      "offset_from_bone": [
+        1.13,
+        1.1,
+        -1.28
+      ],
+      "mesh": "lower_r palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_palm_corner_7": {
+      "bone": "grip_r",
+      "rest_D": [
+        -3.32,
+        16.0,
+        1.04
+      ],
+      "offset_from_bone": [
+        1.13,
+        1.1,
+        1.04
+      ],
+      "mesh": "lower_r palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_palm_center": {
+      "bone": "grip_r",
+      "rest_D": [
+        -4.45,
+        15.07,
+        -0.12
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.17,
+        -0.12
+      ],
+      "mesh": "lower_r palm",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_thumb_corner_0": {
+      "bone": "grip_r",
+      "rest_D": [
+        -3.92829118,
+        14.62637885,
+        -1.46994931
+      ],
+      "offset_from_bone": [
+        0.52170882,
+        -0.27362115,
+        -1.46994931
+      ],
+      "mesh": "lower_r thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_thumb_corner_1": {
+      "bone": "grip_r",
+      "rest_D": [
+        -3.93062827,
+        14.59295695,
+        -0.51053411
+      ],
+      "offset_from_bone": [
+        0.51937173,
+        -0.30704305,
+        -0.51053411
+      ],
+      "mesh": "lower_r thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_thumb_corner_2": {
+      "bone": "grip_r",
+      "rest_D": [
+        -3.84742297,
+        15.78284823,
+        -1.42946589
+      ],
+      "offset_from_bone": [
+        0.60257703,
+        0.88284823,
+        -1.42946589
+      ],
+      "mesh": "lower_r thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_thumb_corner_3": {
+      "bone": "grip_r",
+      "rest_D": [
+        -3.84976006,
+        15.74942633,
+        -0.47005069
+      ],
+      "offset_from_bone": [
+        0.60023994,
+        0.84942633,
+        -0.47005069
+      ],
+      "mesh": "lower_r thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_thumb_corner_4": {
+      "bone": "grip_r",
+      "rest_D": [
+        -3.13023994,
+        14.57057367,
+        -1.46994931
+      ],
+      "offset_from_bone": [
+        1.31976006,
+        -0.32942633,
+        -1.46994931
+      ],
+      "mesh": "lower_r thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_thumb_corner_5": {
+      "bone": "grip_r",
+      "rest_D": [
+        -3.13257703,
+        14.53715177,
+        -0.51053411
+      ],
+      "offset_from_bone": [
+        1.31742297,
+        -0.36284823,
+        -0.51053411
+      ],
+      "mesh": "lower_r thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_thumb_corner_6": {
+      "bone": "grip_r",
+      "rest_D": [
+        -3.04937173,
+        15.72704305,
+        -1.42946589
+      ],
+      "offset_from_bone": [
+        1.40062827,
+        0.82704305,
+        -1.42946589
+      ],
+      "mesh": "lower_r thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_thumb_corner_7": {
+      "bone": "grip_r",
+      "rest_D": [
+        -3.05170882,
+        15.69362115,
+        -0.47005069
+      ],
+      "offset_from_bone": [
+        1.39829118,
+        0.79362115,
+        -0.47005069
+      ],
+      "mesh": "lower_r thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "right_thumb_center": {
+      "bone": "grip_r",
+      "rest_D": [
+        -3.49,
+        15.16,
+        -0.97
+      ],
+      "offset_from_bone": [
+        0.96,
+        0.26,
+        -0.97
+      ],
+      "mesh": "lower_r thumb",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "wax_tie_corner_0": {
+      "bone": "specimen",
+      "rest_D": [
+        4.445,
+        15.0,
+        -1.06
+      ],
+      "offset_from_bone": [
+        -0.005,
+        0.1,
+        -1.06
+      ],
+      "mesh": "wax tie",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "wax_tie_corner_1": {
+      "bone": "specimen",
+      "rest_D": [
+        4.445,
+        15.0,
+        -0.58
+      ],
+      "offset_from_bone": [
+        -0.005,
+        0.1,
+        -0.58
+      ],
+      "mesh": "wax tie",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "wax_tie_corner_2": {
+      "bone": "specimen",
+      "rest_D": [
+        4.445,
+        15.48,
+        -1.06
+      ],
+      "offset_from_bone": [
+        -0.005,
+        0.58,
+        -1.06
+      ],
+      "mesh": "wax tie",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "wax_tie_corner_3": {
+      "bone": "specimen",
+      "rest_D": [
+        4.445,
+        15.48,
+        -0.58
+      ],
+      "offset_from_bone": [
+        -0.005,
+        0.58,
+        -0.58
+      ],
+      "mesh": "wax tie",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "wax_tie_corner_4": {
+      "bone": "specimen",
+      "rest_D": [
+        4.975,
+        15.0,
+        -1.06
+      ],
+      "offset_from_bone": [
+        0.525,
+        0.1,
+        -1.06
+      ],
+      "mesh": "wax tie",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "wax_tie_corner_5": {
+      "bone": "specimen",
+      "rest_D": [
+        4.975,
+        15.0,
+        -0.58
+      ],
+      "offset_from_bone": [
+        0.525,
+        0.1,
+        -0.58
+      ],
+      "mesh": "wax tie",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "wax_tie_corner_6": {
+      "bone": "specimen",
+      "rest_D": [
+        4.975,
+        15.48,
+        -1.06
+      ],
+      "offset_from_bone": [
+        0.525,
+        0.58,
+        -1.06
+      ],
+      "mesh": "wax tie",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "wax_tie_corner_7": {
+      "bone": "specimen",
+      "rest_D": [
+        4.975,
+        15.48,
+        -0.58
+      ],
+      "offset_from_bone": [
+        0.525,
+        0.58,
+        -0.58
+      ],
+      "mesh": "wax tie",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "wax_tie_center": {
+      "bone": "specimen",
+      "rest_D": [
+        4.71,
+        15.24,
+        -0.82
+      ],
+      "offset_from_bone": [
+        0.26,
+        0.34,
+        -0.82
+      ],
+      "mesh": "wax tie",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "stem_corner_0": {
+      "bone": "specimen",
+      "rest_D": [
+        4.15238437,
+        13.88184626,
+        -0.4848098
+      ],
+      "offset_from_bone": [
+        -0.29761563,
+        -1.01815374,
+        -0.4848098
+      ],
+      "mesh": "bound sprig stem",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "stem_corner_1": {
+      "bone": "specimen",
+      "rest_D": [
+        4.16596494,
+        13.9457378,
+        -0.22282995
+      ],
+      "offset_from_bone": [
+        -0.28403506,
+        -0.9542622,
+        -0.22282995
+      ],
+      "mesh": "bound sprig stem",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "stem_corner_2": {
+      "bone": "specimen",
+      "rest_D": [
+        5.02993521,
+        18.01039836,
+        -1.53717005
+      ],
+      "offset_from_bone": [
+        0.57993521,
+        3.11039836,
+        -1.53717005
+      ],
+      "mesh": "bound sprig stem",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "stem_corner_3": {
+      "bone": "specimen",
+      "rest_D": [
+        5.04351578,
+        18.0742899,
+        -1.2751902
+      ],
+      "offset_from_bone": [
+        0.59351578,
+        3.1742899,
+        -1.2751902
+      ],
+      "mesh": "bound sprig stem",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "stem_corner_4": {
+      "bone": "specimen",
+      "rest_D": [
+        4.41648422,
+        13.8257101,
+        -0.4848098
+      ],
+      "offset_from_bone": [
+        -0.03351578,
+        -1.0742899,
+        -0.4848098
+      ],
+      "mesh": "bound sprig stem",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "stem_corner_5": {
+      "bone": "specimen",
+      "rest_D": [
+        4.43006479,
+        13.88960164,
+        -0.22282995
+      ],
+      "offset_from_bone": [
+        -0.01993521,
+        -1.01039836,
+        -0.22282995
+      ],
+      "mesh": "bound sprig stem",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "stem_corner_6": {
+      "bone": "specimen",
+      "rest_D": [
+        5.29403506,
+        17.9542622,
+        -1.53717005
+      ],
+      "offset_from_bone": [
+        0.84403506,
+        3.0542622,
+        -1.53717005
+      ],
+      "mesh": "bound sprig stem",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "stem_corner_7": {
+      "bone": "specimen",
+      "rest_D": [
+        5.30761563,
+        18.01815374,
+        -1.2751902
+      ],
+      "offset_from_bone": [
+        0.85761563,
+        3.11815374,
+        -1.2751902
+      ],
+      "mesh": "bound sprig stem",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "stem_center": {
+      "bone": "specimen",
+      "rest_D": [
+        4.73,
+        15.95,
+        -0.88
+      ],
+      "offset_from_bone": [
+        0.28,
+        1.05,
+        -0.88
+      ],
+      "mesh": "bound sprig stem",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial1_cork_corner_0": {
+      "bone": "torso",
+      "rest_D": [
+        -2.5686,
+        20.29,
+        -2.6916
+      ],
+      "offset_from_bone": [
+        -2.5686,
+        3.99,
+        -2.6916
+      ],
+      "mesh": "flask 1 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial1_cork_corner_1": {
+      "bone": "torso",
+      "rest_D": [
+        -2.5686,
+        20.29,
+        -1.9084
+      ],
+      "offset_from_bone": [
+        -2.5686,
+        3.99,
+        -1.9084
+      ],
+      "mesh": "flask 1 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial1_cork_corner_2": {
+      "bone": "torso",
+      "rest_D": [
+        -2.5686,
+        20.66,
+        -2.6916
+      ],
+      "offset_from_bone": [
+        -2.5686,
+        4.36,
+        -2.6916
+      ],
+      "mesh": "flask 1 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial1_cork_corner_3": {
+      "bone": "torso",
+      "rest_D": [
+        -2.5686,
+        20.66,
+        -1.9084
+      ],
+      "offset_from_bone": [
+        -2.5686,
+        4.36,
+        -1.9084
+      ],
+      "mesh": "flask 1 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial1_cork_corner_4": {
+      "bone": "torso",
+      "rest_D": [
+        -1.6714,
+        20.29,
+        -2.6916
+      ],
+      "offset_from_bone": [
+        -1.6714,
+        3.99,
+        -2.6916
+      ],
+      "mesh": "flask 1 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial1_cork_corner_5": {
+      "bone": "torso",
+      "rest_D": [
+        -1.6714,
+        20.29,
+        -1.9084
+      ],
+      "offset_from_bone": [
+        -1.6714,
+        3.99,
+        -1.9084
+      ],
+      "mesh": "flask 1 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial1_cork_corner_6": {
+      "bone": "torso",
+      "rest_D": [
+        -1.6714,
+        20.66,
+        -2.6916
+      ],
+      "offset_from_bone": [
+        -1.6714,
+        4.36,
+        -2.6916
+      ],
+      "mesh": "flask 1 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial1_cork_corner_7": {
+      "bone": "torso",
+      "rest_D": [
+        -1.6714,
+        20.66,
+        -1.9084
+      ],
+      "offset_from_bone": [
+        -1.6714,
+        4.36,
+        -1.9084
+      ],
+      "mesh": "flask 1 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial1_cork_center": {
+      "bone": "torso",
+      "rest_D": [
+        -2.12,
+        20.475,
+        -2.3
+      ],
+      "offset_from_bone": [
+        -2.12,
+        4.175,
+        -2.3
+      ],
+      "mesh": "flask 1 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial2_cork_corner_0": {
+      "bone": "torso",
+      "rest_D": [
+        -1.0038,
+        20.415,
+        -2.7444
+      ],
+      "offset_from_bone": [
+        -1.0038,
+        4.115,
+        -2.7444
+      ],
+      "mesh": "flask 2 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial2_cork_corner_1": {
+      "bone": "torso",
+      "rest_D": [
+        -1.0038,
+        20.415,
+        -2.0756
+      ],
+      "offset_from_bone": [
+        -1.0038,
+        4.115,
+        -2.0756
+      ],
+      "mesh": "flask 2 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial2_cork_corner_2": {
+      "bone": "torso",
+      "rest_D": [
+        -1.0038,
+        20.785,
+        -2.7444
+      ],
+      "offset_from_bone": [
+        -1.0038,
+        4.485,
+        -2.7444
+      ],
+      "mesh": "flask 2 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial2_cork_corner_3": {
+      "bone": "torso",
+      "rest_D": [
+        -1.0038,
+        20.785,
+        -2.0756
+      ],
+      "offset_from_bone": [
+        -1.0038,
+        4.485,
+        -2.0756
+      ],
+      "mesh": "flask 2 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial2_cork_corner_4": {
+      "bone": "torso",
+      "rest_D": [
+        -0.3562,
+        20.415,
+        -2.7444
+      ],
+      "offset_from_bone": [
+        -0.3562,
+        4.115,
+        -2.7444
+      ],
+      "mesh": "flask 2 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial2_cork_corner_5": {
+      "bone": "torso",
+      "rest_D": [
+        -0.3562,
+        20.415,
+        -2.0756
+      ],
+      "offset_from_bone": [
+        -0.3562,
+        4.115,
+        -2.0756
+      ],
+      "mesh": "flask 2 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial2_cork_corner_6": {
+      "bone": "torso",
+      "rest_D": [
+        -0.3562,
+        20.785,
+        -2.7444
+      ],
+      "offset_from_bone": [
+        -0.3562,
+        4.485,
+        -2.7444
+      ],
+      "mesh": "flask 2 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial2_cork_corner_7": {
+      "bone": "torso",
+      "rest_D": [
+        -0.3562,
+        20.785,
+        -2.0756
+      ],
+      "offset_from_bone": [
+        -0.3562,
+        4.485,
+        -2.0756
+      ],
+      "mesh": "flask 2 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial2_cork_center": {
+      "bone": "torso",
+      "rest_D": [
+        -0.68,
+        20.6,
+        -2.41
+      ],
+      "offset_from_bone": [
+        -0.68,
+        4.3,
+        -2.41
+      ],
+      "mesh": "flask 2 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial3_cork_corner_0": {
+      "bone": "torso",
+      "rest_D": [
+        0.4425,
+        19.705,
+        -2.764
+      ],
+      "offset_from_bone": [
+        0.4425,
+        3.405,
+        -2.764
+      ],
+      "mesh": "flask 3 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial3_cork_corner_1": {
+      "bone": "torso",
+      "rest_D": [
+        0.4425,
+        19.705,
+        -2.016
+      ],
+      "offset_from_bone": [
+        0.4425,
+        3.405,
+        -2.016
+      ],
+      "mesh": "flask 3 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial3_cork_corner_2": {
+      "bone": "torso",
+      "rest_D": [
+        0.4425,
+        20.075,
+        -2.764
+      ],
+      "offset_from_bone": [
+        0.4425,
+        3.775,
+        -2.764
+      ],
+      "mesh": "flask 3 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial3_cork_corner_3": {
+      "bone": "torso",
+      "rest_D": [
+        0.4425,
+        20.075,
+        -2.016
+      ],
+      "offset_from_bone": [
+        0.4425,
+        3.775,
+        -2.016
+      ],
+      "mesh": "flask 3 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial3_cork_corner_4": {
+      "bone": "torso",
+      "rest_D": [
+        1.6575,
+        19.705,
+        -2.764
+      ],
+      "offset_from_bone": [
+        1.6575,
+        3.405,
+        -2.764
+      ],
+      "mesh": "flask 3 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial3_cork_corner_5": {
+      "bone": "torso",
+      "rest_D": [
+        1.6575,
+        19.705,
+        -2.016
+      ],
+      "offset_from_bone": [
+        1.6575,
+        3.405,
+        -2.016
+      ],
+      "mesh": "flask 3 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial3_cork_corner_6": {
+      "bone": "torso",
+      "rest_D": [
+        1.6575,
+        20.075,
+        -2.764
+      ],
+      "offset_from_bone": [
+        1.6575,
+        3.775,
+        -2.764
+      ],
+      "mesh": "flask 3 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial3_cork_corner_7": {
+      "bone": "torso",
+      "rest_D": [
+        1.6575,
+        20.075,
+        -2.016
+      ],
+      "offset_from_bone": [
+        1.6575,
+        3.775,
+        -2.016
+      ],
+      "mesh": "flask 3 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "vial3_cork_center": {
+      "bone": "torso",
+      "rest_D": [
+        1.05,
+        19.89,
+        -2.39
+      ],
+      "offset_from_bone": [
+        1.05,
+        3.59,
+        -2.39
+      ],
+      "mesh": "flask 3 cork",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "press_board_center": {
+      "bone": "back",
+      "rest_D": [
+        0.15,
+        21.16,
+        3.82
+      ],
+      "offset_from_bone": [
+        0.15,
+        -0.84,
+        1.72
+      ],
+      "mesh": "press outer board",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "press_lower_screw_r": {
+      "bone": "back",
+      "rest_D": [
+        -1.87,
+        17.37,
+        4.44
+      ],
+      "offset_from_bone": [
+        -1.87,
+        -4.63,
+        2.34
+      ],
+      "mesh": "press lower screw -1",
+      "type": "actual cuboid/hinge anchor"
+    },
+    "press_lower_screw_l": {
+      "bone": "back",
+      "rest_D": [
+        2.17,
+        17.37,
+        4.44
+      ],
+      "offset_from_bone": [
+        2.17,
+        -4.63,
+        2.34
+      ],
+      "mesh": "press lower screw 1",
+      "type": "actual cuboid/hinge anchor"
+    }
+  },
+  "local_lengths_D": {
+    "thigh_r:shin_r": 6.95,
+    "shin_r:shoe_r": 6.4,
+    "upper_l:lower_l": 5.15,
+    "lower_l:grip_l": 4.9
+  },
+  "knee_pole": "front -Z under flex; knee hinge approximately X. Zero rest flex; authored FK avoids locked leg at load.",
+  "elbow_poles": "back +Z plus side, relative to shoulder→target; inspect and cap contact checked on actual hand geometry.",
+  "limits": "Rigid FK controls deliberately unconstrained for editing; inspect actual sampled motion and use named support/contact landmarks, not a generic angle clamp.",
+  "source": "shape input SHA256 e7c99cfa80255ce771808e7766bf15c8448947b357bffa519668e315a2029ee2",
+  "augmentation": {
+    "originalContractSHA256": "ae98c5318b4bc38eab289752eeec4474e15a8281ed017e8e1061e4b8f44ca338",
+    "original15LandmarksPreserved": true,
+    "actualCuboidVertexSignOrder": "8 corners x,y,z lexicographic signs; 4 sole corners x,z lexicographic signs",
+    "noSourceGeometryEdits": true,
+    "AOriginal223LandmarksPreserved": true
+  }
+}

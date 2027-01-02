@@ -1,0 +1,46 @@
+{
+  "status": "SOURCE_EXPORT_MOTION_TECHNICAL_PASS_WAITING_QA_NATIVE_TARGET_FREEZE",
+  "scope": "LAB-004 Marek R3 A exact final export only. Actual native acceptance not yet issued.",
+  "source": "e709ceae4cbeb880a055371d28f3d5b118282dfb9869e60fa29ed9aff7f3d7f0",
+  "pose": "43468c67136aee6fcbdc5e72c20900193e66dfba42bfc035caa76713df87d3bc",
+  "atlas": "80359f78124050368836aad2de82dfc538254a503e7c1602a59d935e08eed843",
+  "motion": "abe10f6d8a8a8ee21ed42be52141aad23a7f4cb75cd123a03dd3aaa35dae4bfd",
+  "contract": "c9b9aa7ccd07577004befe40d45075606c3d9ce4046daa362ae4f165f236d97b",
+  "landmarkCount": 223,
+  "footwearAuditSHA256": "3f25be4a449ae0f36258b96c1ddd45dfe71b4ce25bdc334ee7e6985584f08455",
+  "supportWorkAuditSHA256": "b30490702cabc4e0c086e47e157abcec17dab02abfd73a3f4b89810fb2785cce",
+  "footwear": {
+    "testedPairsPerSample": 121,
+    "samplesPerTurn": 517,
+    "allEightClipsIntersectingSamples": 0,
+    "turnMinClearanceBlocks": [
+      0.007021826026019362,
+      0.007021827012367421
+    ],
+    "turnMinLocalSec": 0.6791666666666667,
+    "turnMinGlobalSec": 8.529166666666667
+  },
+  "support": {
+    "maxWindowFloorAbsBlocks": 0.0009359265464137945,
+    "maxWindowDriftBlocks": 0.0014404303327628623,
+    "turnMaxFloorAbsBlocks": 0.0002340494676806634,
+    "turnMaxDriftBlocks": 0.00043758723252048835,
+    "failedWindows": [],
+    "turnMinSoleYBlocks": -0.000012882928125
+  },
+  "work": {
+    "focusSamples": 140,
+    "focusMaxLateral": 0.00022098553778551096,
+    "secondarySamples": 61,
+    "secondaryMaxLateral": 0.0002218978189540857,
+    "leafFlowerToFaceMinGap": 0.21197178810987644,
+    "thumbCorner": 4,
+    "pressWithinThreshold": 63,
+    "pressSamples": 63,
+    "pressMaxFiniteTopGap": 0.0009418363969793366,
+    "twistWithinThreshold": 38,
+    "twistSamples": 38,
+    "twistMaxFiniteTopGap": 0.003746822930650657
+  },
+  "nativeNext": "QA freeze exact source/pose/atlas/motion plus overlay e615c1f. Actual 55 targeted stills plus warmup. No active install/launch pending authorization. Full only after art/geo/mats/QA visual concurrence."
+}

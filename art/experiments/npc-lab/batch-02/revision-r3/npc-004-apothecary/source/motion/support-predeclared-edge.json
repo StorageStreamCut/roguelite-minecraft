@@ -1,0 +1,417 @@
+{
+  "scope": "Marek exact authored support stable intervals derived source ST=.602/1.35s, original turn left first/last; opposite side swapped. No interval learned from data. Actual single welt sole four corners and true bottom centers.",
+  "sourceMotionSHA256": "eca6af48e9c2544846d7304fa23abfe46821e50818e8a7de31e97b2f671fc18e",
+  "windows": {
+    "idle": [
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      }
+    ],
+    "assess_specimen": [
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      }
+    ],
+    "check_vial": [
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      }
+    ],
+    "start": [
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.12
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "toe",
+        "normalized": [
+          0.12,
+          0.22
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "heel",
+        "normalized": [
+          0.93,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.55
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "toe",
+        "normalized": [
+          0.55,
+          1
+        ]
+      }
+    ],
+    "walk": [
+      {
+        "foot": "r",
+        "kind": "heel",
+        "normalized": [
+          0,
+          0.11
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0.11,
+          0.42
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "toe",
+        "normalized": [
+          0.42,
+          0.602
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "toe",
+        "normalized": [
+          0,
+          0.102
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "heel",
+        "normalized": [
+          0.5,
+          0.61
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0.61,
+          0.92
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "toe",
+        "normalized": [
+          0.92,
+          1
+        ]
+      }
+    ],
+    "stop": [
+      {
+        "foot": "r",
+        "kind": "heel",
+        "normalized": [
+          0,
+          0.24
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0.24,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "toe",
+        "normalized": [
+          0,
+          0.1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "heel",
+        "normalized": [
+          0.8,
+          0.97
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0.97,
+          1
+        ]
+      }
+    ],
+    "turn": [
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.12
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0.37,
+          0.68
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0.91,
+          1
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.39
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0.66,
+          1
+        ]
+      }
+    ],
+    "turn_right": [
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.12
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0.37,
+          0.68
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0.91,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.39
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0.66,
+          1
+        ]
+      }
+    ]
+  },
+  "marks": {
+    "r": {
+      "heel": [
+        "heel_back_r",
+        "welt_bottom_r_1",
+        "welt_bottom_r_3"
+      ],
+      "toe": [
+        "toe_tip_r",
+        "welt_bottom_r_0",
+        "welt_bottom_r_2"
+      ],
+      "flat": [
+        "heel_back_r",
+        "heel_center_r",
+        "welt_bottom_r_1",
+        "welt_bottom_r_3",
+        "toe_tip_r",
+        "toe_center_r",
+        "welt_bottom_r_0",
+        "welt_bottom_r_2",
+        "welt_midsole_r"
+      ]
+    },
+    "l": {
+      "heel": [
+        "heel_back_l",
+        "welt_bottom_l_1",
+        "welt_bottom_l_3"
+      ],
+      "toe": [
+        "toe_tip_l",
+        "welt_bottom_l_0",
+        "welt_bottom_l_2"
+      ],
+      "flat": [
+        "heel_back_l",
+        "heel_center_l",
+        "welt_bottom_l_1",
+        "welt_bottom_l_3",
+        "toe_tip_l",
+        "toe_center_l",
+        "welt_bottom_l_0",
+        "welt_bottom_l_2",
+        "welt_midsole_l"
+      ]
+    }
+  },
+  "maximumAbsoluteFloorErrorBlocks": 0.00125,
+  "maximumTotalAnchorDisplacementBlocks": 0.003125,
+  "maximumPenetrationBlocks": 0.00125,
+  "optical": {
+    "clip": "assess_specimen",
+    "focus": [
+      1.92,
+      2.5
+    ],
+    "second": [
+      2.85,
+      3.1
+    ],
+    "maxLateralBlocks": 0.024,
+    "minimumForwardBlocks": 0.08875,
+    "note": "leaf5 centre and actual aperture normal; nose/face clearance separately verified"
+  },
+  "cork": {
+    "clip": "check_vial",
+    "press": [
+      1.62,
+      1.88
+    ],
+    "twist": [
+      2.06,
+      2.22
+    ],
+    "maxFiniteTopContactGapBlocks": 0.005,
+    "note": "actual 8 right thumb corners to finite flask1 cork top face; named mark alone not contacting corner"
+  },
+  "globalMainSequence": [
+    [
+      "idle",
+      0,
+      1.7
+    ],
+    [
+      "start",
+      1.7,
+      2.75
+    ],
+    [
+      "walk",
+      2.75,
+      4.1
+    ],
+    [
+      "walk",
+      4.1,
+      5.45
+    ],
+    [
+      "walk",
+      5.45,
+      6.8
+    ],
+    [
+      "stop",
+      6.8,
+      7.85
+    ],
+    [
+      "turn",
+      7.85,
+      10
+    ],
+    [
+      "assess_specimen",
+      10,
+      14.8
+    ],
+    [
+      "check_vial",
+      14.8,
+      18.45
+    ],
+    [
+      "idle",
+      18.45,
+      20.15
+    ]
+  ],
+  "measurementCorrection": "Interior sole heel_center/toe_center are not actual heel/toe extremity edges during pitched roll. Initial audit included these incorrectly; keep original predeclare+audit immutable, correct only marker selection based on measured rest z. Pitched edge uses actual extremity heel_back/toe_tip and two edge corners. Flat still includes all bottom corners and both interior centres. Thresholds, time windows unchanged."
+}

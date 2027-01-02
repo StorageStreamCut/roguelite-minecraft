@@ -1,0 +1,8 @@
+* -text whitespace=cr-at-eol
+/review/final-role-receipts/2027-01-02-Marek-A-e709ceae-art-final-pass.md -whitespace
+/source/geometry/A-cross-bone-rays.txt -whitespace
+/source/geometry/A-native-cross-bone-rays-v2.py -whitespace
+/source/geometry/native-baseline-geometry-return.md -whitespace
+/source/native-stand/audit_native_elbow_supplement.py -whitespace
+/source/native-stand/audit_native_motion.py -whitespace
+/source/native-stand/audit_native_target.py -whitespace

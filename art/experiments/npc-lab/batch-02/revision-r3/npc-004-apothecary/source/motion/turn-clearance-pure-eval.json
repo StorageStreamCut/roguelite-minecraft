@@ -1,0 +1,30 @@
+{
+  "scope": "Marek pure deterministic intermediate radius direct authored foot targets all actual shoe meshes @240Hz, no runtime claim",
+  "shapeSHA256": "9ff90de11611c931973960acfff64636bf5cc91075f0d86b5b19494fd909a1f4",
+  "originalMotionSHA256": "eca6af48e9c2544846d7304fa23abfe46821e50818e8a7de31e97b2f671fc18e",
+  "paramsD": [
+    1.51,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "pairs": 8272,
+  "minimumNewSignedGapD": 0.1126491282786155,
+  "minimumNewSignedGapBlocks": 0.007040570517413469,
+  "limitingNew": [
+    0.6791666666666667,
+    "shoe_r welt",
+    "shoe_l welt"
+  ],
+  "newIntersectingPairs": 0,
+  "oldWorstGapBlocks": -0.06231833705137857,
+  "oldIntersectingPairs": 1789,
+  "oldWorst": [
+    0.8125,
+    "shoe_r shoe upper",
+    "shoe_l shoe upper"
+  ]
+}

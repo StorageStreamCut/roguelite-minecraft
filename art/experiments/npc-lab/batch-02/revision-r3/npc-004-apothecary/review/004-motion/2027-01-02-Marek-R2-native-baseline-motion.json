@@ -1,0 +1,1341 @@
+{
+  "npc": "LAB-004",
+  "status": "R2_EXACT_NATIVE_DIAGNOSTIC_RETURN_TURN_COLLISION_NOT_R3_PASS",
+  "ownerApproval": "NOT_GRANTED",
+  "identity": {
+    "scope": "isolated Marek exact R2 source native baseline only (R2 repository immutable); old files backed up; no client or server started",
+    "asset": "Marek-R2-native-baseline-d0e3d0e7",
+    "takeKeyPrefix": "Marek-R2-d0e3d0e7-",
+    "sourceBlendSHA256": "d0e3d0e7f84973eb6b431d7417085bb23ef6a999099fc87414729eb2bf8449d7",
+    "motionSHA256": "eca6af48e9c2544846d7304fa23abfe46821e50818e8a7de31e97b2f671fc18e",
+    "poseSHA256": "02d787811509357952e258bc1cd0a627828d50cdf5e7deca30dd6548ca7d898f",
+    "atlasSHA256": "ba069e764eff9237bc80488b2b93ed9420ce9356ae421b25d51f4359765fc6aa",
+    "jarSHA256": "e615c1fbc2600c4cf59c328ae635772fd63d618b1d115f918291e393d0baf23e",
+    "previousFiles": {
+      "active.txt": "34f8ddd255ba9cb88028703a4307fc76b1e884083c8e0a875e0a87cf219c7de0",
+      "take.json": "25fe3eed649049b7506112267a07bfc0ca968f1840e0759cc23639d54c226082",
+      "client/mods/lastcitadel-0.1.0.jar": "ca23f46d784080ed8392dda81ce34b421785ba9c834d66ce03c03d4bc00323b9",
+      "server/mods/lastcitadel-0.1.0.jar": "ca23f46d784080ed8392dda81ce34b421785ba9c834d66ce03c03d4bc00323b9",
+      "client/config/iris.properties": "4e682382730b85fc862dd21596c0ccf0dd83383c171c90596df851dd65c0f295",
+      "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+      "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+      "logs/client.console.log": "6a17d999f825bcd3255f1b3c93b6a13ca7aed6eb1c85e6adc81152bbae9ab7d1",
+      "logs/server.console.log": "e45f893789bc56e196f3d898ef1b836199b8aadd672d9a59b2fc448dba1371ce",
+      "evidence/client-process.json": "7f8ab04b8bc4fa8f29b6fec293fdd4733708175296d8728612f8d711299e3085",
+      "evidence/server-process.json": "ba44f52c3d811a4191f64a1f1c04bb97f028a78f5add2197e554807d5a38aa59"
+    },
+    "plainShaderProfile": true
+  },
+  "targetIndexSHA256": "267efa2e6b8291280ceb817e6607100092f6bc8e739a1387950f245eac3108cf",
+  "nativeTakeCount": 45,
+  "nativePngCount": 60,
+  "nativeTakes": [
+    {
+      "take": "Marek-R2-d0e3d0e7-warmup",
+      "identityHash": "523574e3e691b0b3831c4916d25f40670fe4bd2bc207c3a2bd47fc916c038b9b",
+      "framesCsvSha256": "40c6c6a1969ba1c9515a8b11683a2fe34166f474964f8bfdf3850ffda6e5e538",
+      "serverCsvSha256": "9c910e6fe2455898d87c251cc45a6acf5a96da73890b38eb5c8353cdaba17c49",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "072b4a34e3ac1a9747e49bceffa3f0bb6c556970f3a15094338d705fb9deceba",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "5ab97ea2a943217468d403ab364c50a63e7d4a42827e7d487bcccb269f648e9c",
+          "sourceSec": 0.05319921875
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 14.2177,
+        "avgPngWriteMs": 49.2205,
+        "maxPngWriteMs": 49.2205,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-turn-upper-authored-feet",
+      "identityHash": "6f68db3671404f5bd242b617ea9571acd0ab04b2869ab493a07c3cdad0816ea7",
+      "framesCsvSha256": "b91ab4a678b9bf39f064c6d9d480bfa2cb3d3a5988c4beab90d95b5d1900ef4e",
+      "serverCsvSha256": "d94eec338bcbe642af58bfebad7b5f34535bb3a35fe1ad109f3d8486d64d8129",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "42d69569f5d189e1102beaf4f59d12fcec7af518d4b7e0f7f15eeddc61bf9916",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "385e6a63a44829f3a5e815ebc622d8db6ba12f698ba7ca1f17f83618634acb98",
+          "sourceSec": 8.65
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.767,
+        "avgPngWriteMs": 39.902,
+        "maxPngWriteMs": 39.902,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-turn-upper-authored-marek-feet-detail",
+      "identityHash": "ac2283cf7fbf24c4d7d7c087150c281276f461009f6b2d72bc72671a60c366d1",
+      "framesCsvSha256": "7a6765d67a4526cccd91e98dc7906767563d42b6128130ebe35312896e0f4aab",
+      "serverCsvSha256": "2f03287524cce927a68583a9ec2fd2549a4c469ef42a8a09f83a20590f3328c8",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "c9d310c02fee5e9e11b4c7184a92b3981761897fd988590867d8c4c02bc2d084",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "ae85ed29db78081e7b6188f5918f2199a3874064b3cdd7f52e75a95cc1c37615",
+          "sourceSec": 8.65
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.9994,
+        "avgPngWriteMs": 37.799,
+        "maxPngWriteMs": 37.799,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-turn-upper-authored-marek-path",
+      "identityHash": "ec0f8a8cc49418a583a1dacf6d1a95d9a61536bf1e813d5643377f0fdf351481",
+      "framesCsvSha256": "59926009b46e1b6f08a4e9e3ba12da04bf12c34c4ad528b88bac97394c5e1224",
+      "serverCsvSha256": "c1b777852fb33414f367160d87e10ec6abc28456ad16438ea3e39ce75b1963d0",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "b8debc6113c917bf62c98975c4271ba9954e5879a238a9c4599534cb7e31a764",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "c2afeca01ec3af191b57c26559ea9ee092b3d9006f1801e41e8a2991a01b8731",
+          "sourceSec": 8.65
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.4829,
+        "avgPngWriteMs": 39.8321,
+        "maxPngWriteMs": 39.8321,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-turn-upper-export-feet",
+      "identityHash": "3ca981cc45bf153c5bdd1906b98edffa6116ea0d2216861ba6187a0586ee8df2",
+      "framesCsvSha256": "b1353b626503989f7ef335e38f2ff0c4295b58d701fff07b1779e280a73b1711",
+      "serverCsvSha256": "8673eb3b32a6b0161ba8f1a1d8a54e6e96866a2d95becaac0174a7961c79bd0a",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "66d342c11cb1074d4fca9b8f42143df042250b54d69ffadbcea1b40158b9b5bd",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "e803d42ca2e93e8fec0fb90ee251ed7128a2a60562a0e89d0a98067871c89b22",
+          "sourceSec": 8.66228125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "4e2f63aa86426e8b4d1dbe1c1b1b7814509331a126088f22368e2d24b410ef05",
+          "sourceSec": 8.6625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 4.7399,
+        "avgPngWriteMs": 37.47985,
+        "maxPngWriteMs": 45.5912,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-turn-upper-export-marek-feet-detail",
+      "identityHash": "1f9fe8fbdfc3729f2e00d30999db192874116710e43bf9e93a8f5534beceb33f",
+      "framesCsvSha256": "550cb74c80518637e9925eec17dc72d07acf6913c25d6cee38de0566a2c82a35",
+      "serverCsvSha256": "acec3035e8c464890ced74c80757450e344e67de79b5bf2ff45a35c6e614a3db",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "219dcb8c2ecdad773d7d3e0daccd093ae26accc90eac5c756043c2169190c170",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "8bf59aee14ae4055dee924f0b70917c4305cbf33d84f3412448b97031a8e0a0e",
+          "sourceSec": 8.66228125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "9a46cc7ec35874d54fef8ac230cb2047462d2f4dbc8cfb705495cdb9661f812b",
+          "sourceSec": 8.6625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 7.0702,
+        "avgPngWriteMs": 56.63975,
+        "maxPngWriteMs": 77.4844,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-turn-upper-export-marek-path",
+      "identityHash": "f00e0359eea3b81c24c4a52cb4fea73c9f984d6446993f300c6f5d2eb76f1525",
+      "framesCsvSha256": "6187e9bf114a26697e49fa4ca0f0ae61a236ba80bb561de2cad5d76d7e17f5ab",
+      "serverCsvSha256": "b2d31b9337d68e5e8b9ed1969f05f13c45facb49dbf6fa7e61a38cef487e72f4",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "8ce509af3c87055de54b7414af7266e9891ec28febe393a3cfaee7a40dfdc2bd",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "99d3e19ee649bae06ef5c423f8c602ed3bdd4d4cf4eebae87c421a67ab3e5647",
+          "sourceSec": 8.6625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 8.9025,
+        "avgPngWriteMs": 50.4245,
+        "maxPngWriteMs": 50.4245,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-turn-sole-worst-feet",
+      "identityHash": "3fb5d982de8fd03eed79043b9ce320fe241b0e6022ea72b288e06572666af8b0",
+      "framesCsvSha256": "497603d568cf97f6afe451103441c07581ae49f476a6f6e47c6176255faf25c9",
+      "serverCsvSha256": "3c37879c2e631a08656b24512fb72ee40223a2bb96ba87c6e19dccf86455a5bc",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "5209c473bced7a4fa777145c9f0f498db5e0ad21fa79286e02f63be857e34417",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "8948dee870f6eb2ad19b9d4c58455bac140697a507d67cbfd8f1d0815091fc06",
+          "sourceSec": 9.2875
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.0368,
+        "avgPngWriteMs": 33.3062,
+        "maxPngWriteMs": 33.3062,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-turn-sole-worst-marek-feet-detail",
+      "identityHash": "74bc44e9971077aaec1eb6737c2261ee17861c36098442a433ae3c856c191b69",
+      "framesCsvSha256": "dc51581ddfd4159a9c4e2deb002aec10b8be6f8e18d3b4134c3e832eab0d7506",
+      "serverCsvSha256": "d6503faabf618a478fbeeb59394cbbd638ad7bda0b4c46c44a65137325241bc8",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "e9ee25cce688e3555a4ed811da017c8d1248f12c3b680f0d729bd5a62dce92bd",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b24178c94474b47d4f9b0b8066b82237951b9e3e28ec255b8bb7e232f1db27e3",
+          "sourceSec": 9.28698828125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "f58d7bef1d9fb174458f7a26d8a75d5e8bb24600bb159cc60f596485d4f0f792",
+          "sourceSec": 9.2875
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 8.415,
+        "avgPngWriteMs": 40.5598,
+        "maxPngWriteMs": 48.3594,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-turn-sole-worst-marek-path",
+      "identityHash": "3a482030fb6f8f748aa7ddf9302dba0b610a825c3b7fe3125d6772d2ab102bb9",
+      "framesCsvSha256": "878f9c2d8628d9d940b359e93a409d2bcbd5d8d8f5994f1f9733943804e2edaa",
+      "serverCsvSha256": "9294885e6c41730f3245f4b309ec83e8f1e2876c8a602af738ff309e7fa5891f",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "6d13291573a945c20088f3edbbf5e24213f727161af0b48e88719da981c65884",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "cfc5b6c01e02eb8058fa225085487fc92f4c176d642407b5df2855ebe0d6300d",
+          "sourceSec": 9.28679296875
+        },
+        {
+          "name": "00002.png",
+          "sha256": "f4589b4e02b7a5aa2849237c59d2c2d3b69504290977b983e0e14af57d3d93c4",
+          "sourceSec": 9.2875
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 6.6613,
+        "avgPngWriteMs": 45.48485,
+        "maxPngWriteMs": 52.2288,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-turn-approach-feet",
+      "identityHash": "8de19260c2f0390822162a19cbb3e6a16f7368d6d17e426c55893297cba6d310",
+      "framesCsvSha256": "51b6c5afd6fcc430cd559028b94c994787b6e5e77931e2f953b17c767197a859",
+      "serverCsvSha256": "e5604bea509a36adf8d243ce7ad3c370a53e4e190ceeb9ea2c3cede02c80f6db",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "bf3e15811d1317fa8e1ae0e4b7dc22c0017f0edef7edf5145755a6604fc3c856",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "0cdfc26c39b8e8dc673754c0d7d15ab934893ca7f3d3162692c9acca5ff2e4d9",
+          "sourceSec": 8.5
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 6.3672,
+        "avgPngWriteMs": 42.0593,
+        "maxPngWriteMs": 42.0593,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-turn-middle-feet",
+      "identityHash": "3bda394dd86c7bf74a05799526d5f541de4dcd363c42b99e2709bfe3f54206f0",
+      "framesCsvSha256": "10a50b48aba41f1086cef9a9c4ca56efeeb6a35722b42c99fe54009a49e14d8b",
+      "serverCsvSha256": "ea51a2c25ab7a7d9cf00484452419c19413f62d186800ea6d4a6846074252940",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "1e1a693335a30c12a82ae338a6c03897f3d744aba4d44157f2875886a90cbf7b",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "0fcf08b7a7ab126a634b2dced3e6768410534881b391a6355556c91581a6b5ad",
+          "sourceSec": 8.899488281250001
+        },
+        {
+          "name": "00002.png",
+          "sha256": "4d50aec49c3e0724e51c0196b290a57c5ae98b84ea6c777298c2255d8f56d6e1",
+          "sourceSec": 8.9
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 15.5594,
+        "avgPngWriteMs": 41.1148,
+        "maxPngWriteMs": 49.2266,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-ankle-brake-feet",
+      "identityHash": "a9b2163336eef2c13125217948a892731ed91edb2890ad7b82008fd71a19dbc1",
+      "framesCsvSha256": "4bdd3e8d3e7211783ef09155463e7ff222c3e914ced1230a2307ae2f10aa99d8",
+      "serverCsvSha256": "e8b6f6f4becbf58d122dcdf72b1b1ab82f29b78a3cd2be9917269bab2f508c91",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "959640dd9af6545bb33e2052042207dce4440ca5b39d1ece0ee124ffffec204b",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "fc283c058ef55a55920e8316555d56dbd2e6513a908e2bb68fc27f2daad01212",
+          "sourceSec": 7.2375
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.2014,
+        "avgPngWriteMs": 32.6527,
+        "maxPngWriteMs": 32.6527,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-ankle-brake-marek-feet-detail",
+      "identityHash": "0a066c7ebf3d6aeb2a81e2b27c4357afde63a48eb70225c8138e0bbd51a2aed5",
+      "framesCsvSha256": "f7166c3c97072f142f6eb5f46f73fd4ac01bf0fdf09cf80300b10f5c67829ebf",
+      "serverCsvSha256": "84b316211642d4fb1906d19988e8f121c401a0d5ed3f66dc846d514a0a66c747",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "0c9fe18bc0acbf87c78b1453f52a45b52012ce0712325b5a47e59afa7dbdadbd",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "72fc39f03c26bd16cacdfcf4bbd889dcf7e8699b4c525c858884b0ac792435fc",
+          "sourceSec": 7.2364999999999995
+        },
+        {
+          "name": "00002.png",
+          "sha256": "bc04a2375a871c916bfedc6ee6a6d99db9612c0ccfd36fab564c7ecd422154dc",
+          "sourceSec": 7.2375
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 4.416,
+        "avgPngWriteMs": 31.01215,
+        "maxPngWriteMs": 36.3696,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-ankle-walk-r-feet",
+      "identityHash": "37351f2c14ec113c3eb5a0856b034737bd4a488b8c6292008810bfd22feeec3a",
+      "framesCsvSha256": "698e6b2acb4d5be2eda512c5d352bc768db9b238a486832c713008c37fc7229a",
+      "serverCsvSha256": "e74352c9d758a0c4a0e889be23cc082cea849873b4498379186aa5724c0d4714",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "0942bbc27e830ebca2a727a1ccbd699792a654d3330ed4fc1929a9e5d96ccd47",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "c53721ae10f6a384926690e74464669f0564c324960721b74758638ea37b73b7",
+          "sourceSec": 3.75
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.7343,
+        "avgPngWriteMs": 37.5563,
+        "maxPngWriteMs": 37.5563,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-ankle-walk-r-marek-feet-detail",
+      "identityHash": "192489219efb1d6231d62155fd0dc7d1a8e4bf161479f12a091afc0a8b89fe51",
+      "framesCsvSha256": "914e0ca4095a19ddb9018b13e01ee138f1ce1055f6892730454b614263df45c6",
+      "serverCsvSha256": "63c8c979c69403a0d0903d26df69773bd90b197f35dea2c2aced63b45914f8f1",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "2cf8dfb939613a2d15aff4f471b1753e7090cf8c3e8d5f0d90e7deccb9ea4570",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "d91b14ea88964fffb621a4943129aaa4a78f7f49205c0ca27c538a6126c2316a",
+          "sourceSec": 3.74948828125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "8dcc42a47e57825dd81531e54d9b6cb6d4a2ec357f1bf3f0d41d97fabaa5c1a4",
+          "sourceSec": 3.75
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 4.2183,
+        "avgPngWriteMs": 33.22575,
+        "maxPngWriteMs": 39.8841,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-ankle-walk-l-feet",
+      "identityHash": "a655005921324e7684bf51bb4dd44b38c33fb2f6ac755be88321d775dbe671d1",
+      "framesCsvSha256": "69d09d01e99b005ebdcf9bfacea60d08abc8653cb184f7755e55bcee6394f384",
+      "serverCsvSha256": "18514a03bb2ef115b499d856c634093659dd92d56e24ec32f50c4044382032f6",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "f02a335335cb3b0aa3fb3f084968264c61fe50875017d514fa68c64d02f8daff",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "c84d862cd0d816d689fefdb49659f7e939cdfb8476e3a1b22b4137da38918ca5",
+          "sourceSec": 3.0625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.6911,
+        "avgPngWriteMs": 33.7207,
+        "maxPngWriteMs": 33.7207,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-ankle-walk-l-marek-feet-detail",
+      "identityHash": "fe9cd47928b7ed81e450ad5719546189c87f1f60062adc275903c8e0e1d36669",
+      "framesCsvSha256": "48c6cee4997ecf5307d9942eae05ef552f18a7c112e066087a39e2ebb3e81a4f",
+      "serverCsvSha256": "683c4e6ba77b0f9a46503e16ca811f69e19ed1bf3ebb41e840b758b01d4731a7",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a3086478f5f239e940d3e995120f486194dd3af802a8ea38064f134240da048b",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "a5963e7a9b115e0b427af9fd587e8f3f2bc48278be37160b51ad267d3a6d9b0d",
+          "sourceSec": 3.0617929687500003
+        },
+        {
+          "name": "00002.png",
+          "sha256": "adae520b6e408636937d2593547682dfb9fec9a4e1fab481b70877cd5f753826",
+          "sourceSec": 3.0625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 3.0862,
+        "avgPngWriteMs": 31.62795,
+        "maxPngWriteMs": 37.3551,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-ankle-turn-r-feet",
+      "identityHash": "f72729b5aeb7ced9ff06b46584ac37c83b41c600d7208a6a85cc8d7b6804fab4",
+      "framesCsvSha256": "4f363bd0cb4452d4b6b8efeabd164e1174bf962001535c850a1891932874042f",
+      "serverCsvSha256": "719ce16f8bf339862206c61013b661ae3d65e56682167af88bf3d66c9b80ae60",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a8da823ec7518da0bd026261d2465bca4bc1215aad2324593063fd3e2734cb50",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "42d96efcbd948d19d337b21e977eb2443e473fe1d16628bc3954796647447a42",
+          "sourceSec": 9.057626268749999
+        },
+        {
+          "name": "00002.png",
+          "sha256": "6391365a7d6a397dba80748f3cd1791169f2e1ccc133f70678aa0c7b404af345",
+          "sourceSec": 9.0583333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 5.7831,
+        "avgPngWriteMs": 31.306,
+        "maxPngWriteMs": 37.5522,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-ankle-turn-r-marek-feet-detail",
+      "identityHash": "3f26ebd2482ed16dbc6637ab1e32b3291c0c2a354c440cce4add7552b65914cd",
+      "framesCsvSha256": "a629c452180b07c380cf725c063abb098523a1d9bce6646736bc8db84d12c469",
+      "serverCsvSha256": "00d2591d9ee43ebce8ebbd9041a8fb5e956958c1558c4515b16a723f42643e45",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a0d5562f0402892a6bcf5afca4cf31a592cfa86f200a9b19fe1c062c811b1a6a",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "6c9afa18878bcfa9639509b3d67e9d4465aff65d0309ec7c79ac1c0bf0bcc39c",
+          "sourceSec": 9.0583333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.7981,
+        "avgPngWriteMs": 33.3357,
+        "maxPngWriteMs": 33.3357,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-ankle-turn-l-feet",
+      "identityHash": "427b9604346d40ee757b72946786e8f8ed00daf73d1d60792f4a705db2da0179",
+      "framesCsvSha256": "159df4eda9c5b169c46cf25f92f97e3cd7feb22016692e53217ba886e8dc37bb",
+      "serverCsvSha256": "90f5c68c8cef4ce049e722b2187ef6fff444ccfde4bc595bc5fe511286ac73e3",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "df2df3195b28f457e82c15ed8e888edd866e82daad77b73a822c1ad017ee852f",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "01ab6327845216eddd224169d524bb4f6834382042c4f7b467a25e2b2b05b013",
+          "sourceSec": 9.6
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.7494,
+        "avgPngWriteMs": 31.6657,
+        "maxPngWriteMs": 31.6657,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-ankle-turn-l-marek-feet-detail",
+      "identityHash": "44e34d92a71eed66d3502afe39a5eca08e87a9bbab8bc61304af093958469452",
+      "framesCsvSha256": "a385a87dc9294aeef03dbfe94a1d9e6bc9e810642ec3b194d03b73462fc4d161",
+      "serverCsvSha256": "dbcb247cc0b5efcb45eca495acab266474b65fe31e095374623fef4b98bc8cdd",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "422b9b9f5eb015df62a0cf20a231174491acb57b01a33d4abc8fc57918e0f1d4",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f317537094feeaf70f2d2e3ca2b6ddce7543d26bd24107383527cea34b988407",
+          "sourceSec": 9.59929296875
+        },
+        {
+          "name": "00002.png",
+          "sha256": "40747a0bebebb6c9208fd4d8925b492eec35e295f44482c933a120ae4d20890e",
+          "sourceSec": 9.6
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 5.5473,
+        "avgPngWriteMs": 32.4201,
+        "maxPngWriteMs": 40.185,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-elbow-assess-l-front",
+      "identityHash": "fbc2bd92eb24bbaad7745c750e23205183ad837114aee435d43bb1a65167fa36",
+      "framesCsvSha256": "45ca0d351ba1fb5965973f32ba20090ceb790317f80fa8fb3021c6080eb35d14",
+      "serverCsvSha256": "b583cc98f558b18e0a7e52403619d40bda04dbf67970c89b166db6c89d608a8f",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "55fd7796c00b71d18b1d96da8878fba41799df04a246347160eb59a3f1390a98",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "4549312fc823753956e1466f9c3c26d3e94621daeda9996ee95367f285ef7fb5",
+          "sourceSec": 12.0208333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.5302,
+        "avgPngWriteMs": 39.1145,
+        "maxPngWriteMs": 39.1145,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-elbow-assess-l-back",
+      "identityHash": "3535c703d0c7884439d96401846935ea6e6bf972f23b8e17f1181130d693e175",
+      "framesCsvSha256": "3db3716f84eb933122176b8f5be4e3bb383771e5d702906a2c40e104741cddc4",
+      "serverCsvSha256": "6e9795396e55aaac9ef27882ad1da837c223ee1fa9b98248d1b171b1355b6cd4",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "99b783ac7248dac0670a08065f7adf2972e63c53a364b55df57ff231b827ef4c",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "c16f4c387b2b6eb00fe2d096bbe9da38fcea4c8af69b6fd7ad4c06a06ed9a590",
+          "sourceSec": 12.0208333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.3986,
+        "avgPngWriteMs": 41.3114,
+        "maxPngWriteMs": 41.3114,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-elbow-assess-l-marek-optics-alt",
+      "identityHash": "c7dc396bead9a2adf9f3469636b98751779942f977118e1bd1aa5c2b0c740bf2",
+      "framesCsvSha256": "188bf7b60caff90104afc4e2e27a67a4b1d6041434b69e3024f815fa90ac1b3d",
+      "serverCsvSha256": "3c14de3325b6c85e74889ba987ba0bd3017effed72d2e13db508d06496d48bc9",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "5bbffb709c1ece4d1963fa016111ef1da7f2c77532776983194eab0fb431bb21",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "36e945aa825c5742688c24ad5e3cae3eb1047f74399d6db18a0b909b77a3ec66",
+          "sourceSec": 12.0208333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.3894,
+        "avgPngWriteMs": 38.5878,
+        "maxPngWriteMs": 38.5878,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-elbow-check-r-front",
+      "identityHash": "dfd19106f5d753b311d946b85e09cba7d1bcca9993cdef00649ac9eca4ad79e8",
+      "framesCsvSha256": "9c2c1c108d2a12d0a7d4bacbe4010ad6b572312826fa7e3c0893c0c2d9107159",
+      "serverCsvSha256": "d7292a9c0f06ab50b9cb10ae11f54df3d929b0dd642487feadd99b1a7d3c776c",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "307a27cb6e9422985a71fdc7d834be4eee53ea1b3aff4f3c168f78b909393e15",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "28c3e72936bd29830e4617c729e592fc3299ac27b54cfc56954f95551b516b68",
+          "sourceSec": 16.05
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 1.7914,
+        "avgPngWriteMs": 34.3518,
+        "maxPngWriteMs": 34.3518,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-elbow-check-r-back",
+      "identityHash": "f36330700f63fa2d19826bc0e16f4969d8f59590785607fdd84952dca8ac25c3",
+      "framesCsvSha256": "5cc8c1b99328cf672e93ef7043f59491ed506e30c2116c352454204250a9288e",
+      "serverCsvSha256": "0a2bc76b2d3039770e8dec031a98cc95d12905ca87b0dd141732204efc99cdb0",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a49df11d9158eea746adea2b82cc328bb6fdeaf7299219e93c27e0d8cb245493",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "81a39c6f6379e5c19005e56988d528db8a8912f0ad60242fbbf0ffd917970c49",
+          "sourceSec": 16.05
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 35.8619,
+        "avgPngWriteMs": 88.6619,
+        "maxPngWriteMs": 88.6619,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-elbow-check-r-marek-vial",
+      "identityHash": "8e4fed0ccc1aa875b0a6043f3b96b506e81fc4daf6f283bda1879143a2080f3c",
+      "framesCsvSha256": "54981001d1af254e5577beef1452248b8ecc8ed548219a3371273788045d6d26",
+      "serverCsvSha256": "51a72c41dd0165b13a096dee8bf1ef34d01591b42d360b6e091c16c86f8826f3",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "6d85a644d6cf0aad97d002fff4d6d03b5f125e0752e1b6570ca6c062b863c00b",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "d7e4404ae243103ebb1f99e077395be1398d751b2122cdcd776b3bd94d9b4730",
+          "sourceSec": 16.05
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 6.8268,
+        "avgPngWriteMs": 50.8298,
+        "maxPngWriteMs": 50.8298,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-wrist-assess-l-front",
+      "identityHash": "73b68002ebae440e8a18d6e2d49b9319cbd47808337b15ebf6d6798be9a55b3b",
+      "framesCsvSha256": "d89d8f89178ab3b3af2c89670eeef4c3eaa83a8667eddd7e0beeab73ca2d172c",
+      "serverCsvSha256": "8445e2b8d04768ab56a9924ea67a6c32cb38d12d5146f09277ee5a0f4cc40e4d",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "95229be7847ba796b61b2fc45a47f99f2c4356172ac9dfb40102356ee626825f",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "811b381f089477c94464616a202b9e7e875a8d0023311ce88a28765d701a77db",
+          "sourceSec": 14.31228125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "73d37994e49393a711755808b62b9c75a1f0b7034b62f07bc46bb42de8f2b893",
+          "sourceSec": 14.3125
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 4.2093,
+        "avgPngWriteMs": 37.33735,
+        "maxPngWriteMs": 44.3997,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-wrist-assess-l-marek-optics-alt",
+      "identityHash": "9e56d9565a547a3046fcef37da55c298a809a31c8b90a57931c85a17b3c2c56e",
+      "framesCsvSha256": "ca9ac5c827a357e3541aff153ccc5f644f15a03331f8b21cbe5359055d9e2d08",
+      "serverCsvSha256": "c772aa440af2300947c9502a15537f025d9941c5b9362b9ad7fd22f41c1eb97d",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "3e6b1a03201b8d524c53f9dae10fef73869bd027cc3595edcffe662eaa78d89c",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "8768ef2eb2c139bdc8e6fb806b3e5b9d6010c88c8fef0ad58456da755aaac4d1",
+          "sourceSec": 14.3125
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.1923,
+        "avgPngWriteMs": 43.4888,
+        "maxPngWriteMs": 43.4888,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-wrist-check-r-front",
+      "identityHash": "c8733f5796e1997f176d73d832a358a84bb7a5a233281851941851390ee0edd7",
+      "framesCsvSha256": "3eb2b6de993760f1b86d3f3ebfba57f0ed9c60e45617c987f544cf5e0e7409d7",
+      "serverCsvSha256": "284475f18df73a4ce359b42e6567411f65df66cccb0ff61d4e4ad24cdefa3b2d",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "35cc1342cf191654f1f27e25bc5cf494be67b1c09b9ff9e609372d7670422ff4",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "9d98f2587815a0c910fc939f0a7b6d830cb81b5e7870248ea7648151c62308b4",
+          "sourceSec": 17.5083333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 6.152,
+        "avgPngWriteMs": 45.5654,
+        "maxPngWriteMs": 45.5654,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-wrist-check-r-marek-vial",
+      "identityHash": "3e219699cdeb868bfa0369bdc9fb95b296c45b44116883c9e2b0b4069f8905ba",
+      "framesCsvSha256": "5284a3be078de8eb57afcc559e71afd875071adc0c073596c18d23cac32d3a36",
+      "serverCsvSha256": "b5077a4b87b62ad4f417e334389f08ae350298d080dca08258e3f05c1295ac53",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "bed53912391a6f3844c8ab4c2f51b08df76ede42a88fd90beff95531cf3399e6",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "125fe3e2c8d9792369faa80609d930e0f1328257bea8ba8b96ae1993fcb069e3",
+          "sourceSec": 17.5083333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 6.0362,
+        "avgPngWriteMs": 61.9282,
+        "maxPngWriteMs": 61.9282,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-optics-focus-marek-optics",
+      "identityHash": "ce61fc1be6afb87b169b47cdbed2c611c218ad5384abe724426a9dccbb9b2529",
+      "framesCsvSha256": "fb4c182e00e66491394cccb16b4027b1d0453be860c8d2cf7bf8d01e00aca679",
+      "serverCsvSha256": "3b0a2f1de20342b3464e5560f6ce77426cc69a4ce071faa2dde21ed7fece2166",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "f5d88055dc25bfdc4c72caf0db868f03ac114509ad64d0eb0209eac059c1be89",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "31f52b983a8cbf8d3e5335592f544900cee3b34ca3d5d80fe4748b740ac26938",
+          "sourceSec": 12.0999765625
+        },
+        {
+          "name": "00002.png",
+          "sha256": "c27ea4912261aa2cddc685a96072ef9fc8772ac006fb1940e481525df2b2b1e3",
+          "sourceSec": 12.1
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 8.608,
+        "avgPngWriteMs": 32.29165,
+        "maxPngWriteMs": 40.709,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-optics-focus-marek-optics-alt",
+      "identityHash": "e9d77d3693da09b1b7d43489dcff1f7458887444bb0cd89bb334c76b62c51939",
+      "framesCsvSha256": "8fcce939a3e2402f09c5bc69009aa2b6d0781c32019c632a68ee68b06333205b",
+      "serverCsvSha256": "db1d11c573075e4f9d3c3f2b070846c913f627cc80a13f5e7ef4a6d04d5dddfc",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a1ccdcdc1596a35a5ee6afefd2ad2f769892d4660bfb9a71e26d65b97cb6fdfe",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "e98e16c3064d4ca00686908433a1cfcf6e1916698163fc883aa0b680dd5bf127",
+          "sourceSec": 12.1
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.6787,
+        "avgPngWriteMs": 45.499,
+        "maxPngWriteMs": 45.499,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-optics-second-marek-optics",
+      "identityHash": "01e7904c992d2684ef3f20ec4cbc6208c07ab4e6d7754fd94cc64e07e624a7c4",
+      "framesCsvSha256": "43e66e0747e1a1c3fc4d27161d9c98ccf651df2df94576c3a92d3ce3d483767a",
+      "serverCsvSha256": "9bcd0fad0a367c12f515c02f42d93e6499013f1fb3539b044f823f04e094a564",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "8c96776765146fe2b352d2d0e3db191bc52dc35ccc037d0ef65f0c22fea0eea7",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f60a9b36fba78ba93e8b5462e6d97f2045856f77f37a365e971dfb33fab9d939",
+          "sourceSec": 13.0
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 9.259,
+        "avgPngWriteMs": 40.5791,
+        "maxPngWriteMs": 40.5791,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-optics-second-marek-optics-alt",
+      "identityHash": "2e746f72de1bdd03f384293abe3dead62a956c9192f9e525206c28bf8d6b5682",
+      "framesCsvSha256": "2f11bb73539b616deaec10b94ba34dfdbef553362777ff1b39eb9b0d922a094b",
+      "serverCsvSha256": "a543f5e031f1b26aaca59ec09f7b4ebe17391b85de6270f5bafb0c55835d47d7",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "acda2a6395dab4767e092d7908357f4045743a7b01e7bd113d2f2ea69b46bd94",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "0b4eb88b6ff3dfb8209ebe9553ae861f69ec07e5c7da9de389902c002f5c484b",
+          "sourceSec": 13.0
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.2408,
+        "avgPngWriteMs": 53.0516,
+        "maxPngWriteMs": 53.0516,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-vial-press-marek-vial",
+      "identityHash": "e77e9093de45f2be01ceec01025b1b92887924b1cbe7fa41705021e2e947943c",
+      "framesCsvSha256": "e9139aeaf3384014c48ae127d6f416af0495ce8e57fb15d8b81ab7a1cf48b2ab",
+      "serverCsvSha256": "84cbbde6ac5dbe80fb66123a376e7131d12fbb9c628b139a451ffa7b98a9dc8e",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "2284753f57145fcdcbae96a6aa98f461838e42277f6de646c3150a5e1b13c724",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "8e9cf44689c573da5ce125545bdf1e45251dd58e863098e560bb48544bbbea29",
+          "sourceSec": 16.55
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 8.9421,
+        "avgPngWriteMs": 47.8858,
+        "maxPngWriteMs": 47.8858,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-vial-press-marek-vial-alt",
+      "identityHash": "a411c881a7344a13d5f153ee5a588dee2ee6b21e4270f6cefc5f3840bf4f4b5f",
+      "framesCsvSha256": "9a79c8a67209c2821490dfc64ff0cbf6981b50936fbc638ad2068cd1b8bbfea0",
+      "serverCsvSha256": "7d14b6c832a818bf569869891c9968ed334e32c6ae976c84ddd34910439ad8fb",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "c8d01c65d3f826f3b86e5f6534ef5fa3b4f4e151ea340976f37a05b8dad1e46d",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "e649a6536540ffe95c6d865aa84d7db68225d98401fc6492b5bcc5e74856bc10",
+          "sourceSec": 16.55
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 44.6728,
+        "avgPngWriteMs": 132.4484,
+        "maxPngWriteMs": 132.4484,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-vial-twist-marek-vial",
+      "identityHash": "13327cc664202fb998c3172ad7d06ebb0be4f21df77d8a47a3d9c83fcfca40bf",
+      "framesCsvSha256": "dd5f56c6a2236bd5767523d976eaf39a744eeb2bc2934fbf45f21ee1339a9049",
+      "serverCsvSha256": "c483fd12d03ed60a9d623a0b1e357b4c7bffb307cc63046faa00f93cc79d920f",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "11e139273098772c07bfcab938b5f419dfc901296c0df2d4d16851250035671c",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "c795883869c5dfc4dfc114b8213bd2e52f3bc0224241ade9e98de87cca523a22",
+          "sourceSec": 16.95
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.7049,
+        "avgPngWriteMs": 51.9165,
+        "maxPngWriteMs": 51.9165,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-vial-twist-marek-vial-alt",
+      "identityHash": "0b0ff526d482bff5e96ecf2845146e4c1d48cd43ff94dc54fde63d4a45e70b2a",
+      "framesCsvSha256": "037ea3a20099dfa332d444fdd640e3491f8b7613a709a4d20b95719fe7e62af6",
+      "serverCsvSha256": "e7e93482b8b0b5bb4c8bf2824bb1205da8b998d2ecd74ae37ddd796d862a64f0",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "1ba7dca1df9d261aadb27248b5b6f998e6c0854a591beb91901c0ff31d2f7ba8",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f3e1b9b60bf5b119a434dd1a7822892e7d271ffee33237e8fff9988f83fd7159",
+          "sourceSec": 16.95
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.2489,
+        "avgPngWriteMs": 91.315,
+        "maxPngWriteMs": 91.315,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-neutral-front",
+      "identityHash": "f4765f15a16e6866dd97ebc41c97cb6e9e590b1e70901433a093d07b74c24832",
+      "framesCsvSha256": "f1067c5ecd042d38a53ace557e268261e9fc9e0601dd595b6f825f65acb14a1a",
+      "serverCsvSha256": "ebcad8d2593fb52ef398e7136d5029e4d4c524cee092c762aba755b0e6d3d83f",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "ec5db53933e8f55d016cea54e2e4716bed16537b7da4302a9131c638e1a8834b",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "09923e700e11ddfbf5d374c9f7b98b09c057ebb833a37d65ce0a0fd82c26a1ab",
+          "sourceSec": 0.6992929687499999
+        },
+        {
+          "name": "00002.png",
+          "sha256": "d345c733dd8c42ebb94333fc2ba7e92a46b35d739ee38f36308c6269b38769a9",
+          "sourceSec": 0.7
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 26.9842,
+        "avgPngWriteMs": 41.076,
+        "maxPngWriteMs": 48.7367,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-neutral-side",
+      "identityHash": "08c2ac1f962bedcc7d8da54c893cd5b3afa4dd0953b23af2bec9b78fed402afb",
+      "framesCsvSha256": "02d387debdfbf68c90a9680a40a29ff235f8ebacd051354bf94be5b67aac211c",
+      "serverCsvSha256": "253072d30db558eef6ccf3590d67ef91fed8a48e1c85739c6247d44e5e244fca",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "67194823412301fe62110f7328d911fcd706d49f51c831dcad33c0cd83a019a1",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "a21bb3daa0121f9deed9896c659724a9ec201e33c422fa9426dd94b2143dd67b",
+          "sourceSec": 0.7
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.9733,
+        "avgPngWriteMs": 75.5237,
+        "maxPngWriteMs": 75.5237,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-neutral-back",
+      "identityHash": "0a5b88c6b209d664f89586def14a5d912f54ba08ef5675ec155d8b96515fb28e",
+      "framesCsvSha256": "e5e4ae342ecf7369b69034d37b9cc550700ab95302f445b742a027c42b4bcf3a",
+      "serverCsvSha256": "ae2fe643c5cbe5a08d698f64b455bbef920e349d1ce52d303f3deed0e0ec7c8e",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "104887f42fc13df26d00b747d3585fed3c1c4b78b11693e12e6acb3b0195ff8b",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "1d1a49faec47458a97c28bc524a2d282f2304b5fe6a654a498931400dc2ef6fe",
+          "sourceSec": 0.699
+        },
+        {
+          "name": "00002.png",
+          "sha256": "2551305b489cc8233f0ebf8b2ef5ca5f1f22ba59815e0f401911e9ac4e1b93ca",
+          "sourceSec": 0.7
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 12.464,
+        "avgPngWriteMs": 115.02825,
+        "maxPngWriteMs": 173.2757,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-hem-gait-three",
+      "identityHash": "990a606c9bc18ce3a7df864ace3f867d26fe19c6a2eb78343edba7ffa7c508a8",
+      "framesCsvSha256": "3bbcc510c850611f2f195a56e8a54f62244e2349bc591f236f2757140601938d",
+      "serverCsvSha256": "c6ee3a405ad2bb029024063a2c9699fcc8414ec3675c354a5670910b8e6027b4",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "163f6e7a722f895a6c910bc36a190acbcd15a02329b6acaaa0a6807f5f9e9299",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "48aaf1b802219a8307db91bc3fea45db8ed3d92392e95f3449d2ace43774c6a0",
+          "sourceSec": 3.39929296875
+        },
+        {
+          "name": "00002.png",
+          "sha256": "36ebf35c6816276741dc06861f53274519d7db3a17a933d4882dc06bf9dd4549",
+          "sourceSec": 3.4
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 10.0884,
+        "avgPngWriteMs": 62.40955,
+        "maxPngWriteMs": 67.4404,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Marek-R2-d0e3d0e7-hem-gait-back",
+      "identityHash": "a2dba48c41928903cb236b16e541e5b610c4124ff5a81d50eb1938adef04912e",
+      "framesCsvSha256": "0934d2386a82e343ee97081a077b44f8714275eca82ce20573896c27fdff32f6",
+      "serverCsvSha256": "3eb47fa07fa6e3c7e1c401a88d10b0f747a388f0237ded981429183d03b04fb4",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "90efaf6d2d3d9fecca1f17afea878ed188dcd7af47259dd72624bb2798b0c703",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "4566292e5dd56abc643de1f593dbc6ce3e3a77b44ca633978769d5f207d73468",
+          "sourceSec": 3.4
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.253,
+        "avgPngWriteMs": 43.967,
+        "maxPngWriteMs": 43.967,
+        "writerErrors": 0
+      }
+    }
+  ],
+  "logs": {
+    "baseline-runtime-records/evidence/client-process.json": "7024b018f91bf9fb2b42693cb1444dbadc4fbe088b42c0f2d95ad0125ee6614b",
+    "baseline-runtime-records/evidence/server-process.json": "14ee7ffac77e041296e371c87b30e647e86c49e31e78e26aee84dd2886453a89",
+    "baseline-runtime-records/logs/client.console.log": "7e7874cf0f1b7c8d703e461d9ff4809a193cac1ee79e47a7965790845fd4dffe",
+    "baseline-runtime-records/logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+    "baseline-runtime-records/logs/server.console.log": "9de5e76e055fc6433598f35af357e43f17feda39a1362c26c6fe3fc27b1f6342",
+    "baseline-runtime-records/logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d"
+  },
+  "stop": {
+    "serverPID": 20424,
+    "clientPID": 23448,
+    "verifiedStopped": true,
+    "productionPID1976StillPresent": true,
+    "port25684NoListener": true
+  },
+  "originalRouteBlocks": 2.9421875,
+  "scope": "Target-only stills, native actual inherited turn collision confirmed; no full native proof/owner approval. R2/Mara/Ruta immutable."
+}

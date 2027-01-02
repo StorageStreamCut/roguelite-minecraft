@@ -1,0 +1,262 @@
+{
+  "scope": "geometry-only R3 A two compact recessed ankle boot cores; 4 existing cuff-linen local adjustments; no hair/knee geometry",
+  "sourceShapeDiskSHA256": "79a5c16a1e78739aed9bd2065d88d63396587f68a5422b33cbab9be7bec2988a",
+  "sourceShapeGitBlobSHA256": "f06e460da67b0dbe1670c802ea28ee8ca88cd5195d45c0f29d8d61189fe97bbd",
+  "sourceShapeUVSHA256": "9ff90de11611c931973960acfff64636bf5cc91075f0d86b5b19494fd909a1f4",
+  "resultShapeSHA256": "e7c99cfa80255ce771808e7766bf15c8448947b357bffa519668e315a2029ee2",
+  "originalCuboids": 169,
+  "unchangedCuboids": 165,
+  "unchangedBindRows": 23,
+  "edited": [
+    {
+      "before": {
+        "b": "lower_r",
+        "n": "lower_r linen shirt",
+        "c": [
+          -4.45,
+          18.29,
+          0.0
+        ],
+        "s": [
+          2.54,
+          3.48,
+          2.74
+        ],
+        "m": "linen",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": "cuff"
+      },
+      "after": {
+        "b": "lower_r",
+        "n": "lower_r linen shirt",
+        "c": [
+          -4.45,
+          18.09,
+          0.0
+        ],
+        "s": [
+          2.286,
+          3.08,
+          2.466
+        ],
+        "m": "linen",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": "cuff"
+      }
+    },
+    {
+      "before": {
+        "b": "lower_r",
+        "n": "lower_r rolled layered cuff",
+        "c": [
+          -4.45,
+          19.43,
+          -0.03
+        ],
+        "s": [
+          2.82,
+          1.01,
+          2.92
+        ],
+        "m": "stain",
+        "r": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "sp": "cuff"
+      },
+      "after": {
+        "b": "lower_r",
+        "n": "lower_r rolled layered cuff",
+        "c": [
+          -4.45,
+          18.83,
+          -0.03
+        ],
+        "s": [
+          2.4816,
+          1.01,
+          2.5696
+        ],
+        "m": "stain",
+        "r": [
+          0.0,
+          0.0,
+          3.0
+        ],
+        "sp": "cuff"
+      }
+    },
+    {
+      "before": {
+        "b": "lower_l",
+        "n": "lower_l linen shirt",
+        "c": [
+          4.45,
+          18.29,
+          0.0
+        ],
+        "s": [
+          2.54,
+          3.48,
+          2.74
+        ],
+        "m": "linen",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": "cuff"
+      },
+      "after": {
+        "b": "lower_l",
+        "n": "lower_l linen shirt",
+        "c": [
+          4.45,
+          18.14,
+          0.0
+        ],
+        "s": [
+          2.3368,
+          3.18,
+          2.5208
+        ],
+        "m": "linen",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": "cuff"
+      }
+    },
+    {
+      "before": {
+        "b": "lower_l",
+        "n": "lower_l rolled layered cuff",
+        "c": [
+          4.45,
+          19.43,
+          -0.03
+        ],
+        "s": [
+          2.82,
+          1.01,
+          2.92
+        ],
+        "m": "stain",
+        "r": [
+          0.0,
+          0.0,
+          -3.0
+        ],
+        "sp": "cuff"
+      },
+      "after": {
+        "b": "lower_l",
+        "n": "lower_l rolled layered cuff",
+        "c": [
+          4.45,
+          18.93,
+          -0.03
+        ],
+        "s": [
+          2.538,
+          1.01,
+          2.628
+        ],
+        "m": "stain",
+        "r": [
+          0.0,
+          0.0,
+          -3.0
+        ],
+        "sp": "cuff"
+      }
+    }
+  ],
+  "added": [
+    {
+      "n": "ankle inset r",
+      "b": "shoe_r",
+      "c": [
+        -1.82,
+        1.85,
+        0.12
+      ],
+      "s": [
+        2.3,
+        1.4,
+        2.3
+      ],
+      "m": "shoe",
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "sp": null
+    },
+    {
+      "n": "ankle inset l",
+      "b": "shoe_l",
+      "c": [
+        1.82,
+        1.85,
+        0.12
+      ],
+      "s": [
+        2.3,
+        1.4,
+        2.3
+      ],
+      "m": "shoe",
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "sp": null
+    }
+  ],
+  "inputPoseSHA256": "02d787811509357952e258bc1cd0a627828d50cdf5e7deca30dd6548ca7d898f",
+  "nativeBaselineTargetIndexSHA256": "267efa2e6b8291280ceb817e6607100092f6bc8e739a1387950f245eac3108cf",
+  "projectionTrial": {
+    "ankleWalkR2px": {
+      "visibleCoreRays": 192,
+      "filledBackgroundRays": 75
+    },
+    "ankleBrake2px": {
+      "visibleCoreRays": 137,
+      "filledBackgroundRays": 65
+    },
+    "ankleTurnR2px": {
+      "visibleCoreRays": 28,
+      "filledBackgroundRays": 28
+    },
+    "cuffTriangleLeftOriginal81": {
+      "upperSleeveRestored": 81,
+      "newMiss": 0
+    },
+    "cuffTriangleRightOriginal141": {
+      "upperSleeveRestored": 135,
+      "newMiss": 0
+    },
+    "wristExtrinsicSilhouetteNewMiss": {
+      "left": 78,
+      "right": 83,
+      "enclosed": 0
+    }
+  },
+  "scopeLimit": "Analytic projected trial on exact captured timestamps, not native candidate proof; requires repeat target capture."
+}

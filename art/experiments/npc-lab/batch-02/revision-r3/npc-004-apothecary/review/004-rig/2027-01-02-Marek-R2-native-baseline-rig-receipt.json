@@ -1,0 +1,81 @@
+{
+  "npc": "LAB-004 Marek apothecary",
+  "revision": "R3",
+  "candidate": "R2 immutable C reference; fresh native-export baseline",
+  "role": "rig",
+  "model": "not confirmed",
+  "verdict": "TECHNICAL_RUNTIME_EXPORT_BASELINE_READY_NOT_NATIVE_PASS",
+  "ownerApproval": "NOT_GRANTED",
+  "r2Commit": "3f6e48d31a78221a6c4a96b60d4c76775ac5e0aa",
+  "source": "scratch/marek-R2-native-baseline-20270102/git-exact/art/experiments/npc-lab/batch-02/revision-r2/npc-004-apothecary",
+  "blendSHA256": "d0e3d0e7f84973eb6b431d7417085bb23ef6a999099fc87414729eb2bf8449d7",
+  "shapeUVSHA256": "9ff90de11611c931973960acfff64636bf5cc91075f0d86b5b19494fd909a1f4",
+  "atlasSHA256": "ba069e764eff9237bc80488b2b93ed9420ce9356ae421b25d51f4359765fc6aa",
+  "motionSHA256": "eca6af48e9c2544846d7304fa23abfe46821e50818e8a7de31e97b2f671fc18e",
+  "originalExport": {
+    "path": "scratch/marek-R2-native-baseline-20270102/runtime",
+    "poseSHA256": "02d787811509357952e258bc1cd0a627828d50cdf5e7deca30dd6548ca7d898f",
+    "originalContractSHA256": "ae98c5318b4bc38eab289752eeec4474e15a8281ed017e8e1061e4b8f44ca338",
+    "auditSHA256": "a9e0ac2ebdd28c69cc9e16143badd95f2375582b6742b306cfb40ff851a4237c",
+    "blender": "5.2.2 LTS (original author source 4.3.2; read-only, no save)",
+    "rigidCuboids": 169,
+    "bones": 23,
+    "faceUVs": 1014,
+    "landmarks": 15,
+    "clips": 7,
+    "bakedFrames": 849,
+    "comparedVertices": 47320,
+    "maxEvaluatedVertexErrorBlocks": 4.775932583372994e-7
+  },
+  "augmentedSeparate": {
+    "path": "scratch/marek-R2-native-baseline-20270102/runtime-augmented",
+    "poseSHA256": "0b61d40c172820f33ea7a575a19885cf80c90357c6fc4b254dbd09155b2032c9",
+    "contractSHA256": "110620ff1b5976e8dbec0875595fd0026868a9ef28d0d8a8e2cfe2da725665cc",
+    "auditSHA256": "a7a1e6f4ab2ff0856ba7daf4276303b23e0fe9d03b8504f671fd7d63906c5a51",
+    "landmarks": 223,
+    "strictAllOtherPoseKeysIdentical": true,
+    "originalMarksPreserved": 15
+  },
+  "jointAudit": {
+    "path": "scratch/marek-R2-native-baseline-20270102/baseline-joint-ray-audit.json",
+    "sha256": "a384e58a32f3745ae555178045db4cabcc91eb61201291c1472d0b1de9df2bc9",
+    "maxRigidPivotB": 3.245585915340138e-7,
+    "authoredPelvisOffsetB": 0.06416841159054867,
+    "broadRayWarning": [
+      [
+        "knee",
+        0.1970401624,
+        "turn",
+        "l",
+        0.72916667
+      ],
+      [
+        "ankle",
+        0.2317132934,
+        "turn",
+        "r",
+        0.75
+      ],
+      [
+        "elbow",
+        0.1790604059,
+        "check_vial",
+        "r",
+        1.10416667
+      ]
+    ],
+    "limit": "Broad ray union includes peripheral decorative intervals and same-bone layers; geometry role independently separates actual core crossbone gaps and native target."
+  },
+  "referenceReview": {
+    "approvedDContactSheetSHA256": "1ca692f87dbd6a96e0c60f37b2b8dbd7e69d227c3e37542d996e2d3b905a458e",
+    "originalR2SheetSHA256": "9a6ceff4d1b2d0add49046859ee3a70224f750cff679023a4cab90f19bc6e98e",
+    "originalR2VideosSHA256": [
+      "b3000ec863080a5544f9a16b0f8e0f7a4dda4dbd5debed626788732e4f5cf37e",
+      "c3cfa38ebec4efeb272966b471359735c9799e6b15dbd07dd6efedeb6d4afe7b",
+      "0f798a322fbe400550480c9eb0d3dce4a3d525ea5068c088a1c8fffb919bd5a1"
+    ],
+    "observed": "Approved D references actual weighted handling, split boots and hand details. Original R2 Workbench 1×/.25× source sample tall cautious gait, deliberate loupe/specimen then cork check, brass press, continuous strapped props; not native game. Preserve lent stance/stride, independent gestures."
+  },
+  "gameRendered": false,
+  "notes": "Original baseline and distinct augmented export only. No R2 write, no game launch/activation, no owner approval. Need actual MC target and QA."
+}

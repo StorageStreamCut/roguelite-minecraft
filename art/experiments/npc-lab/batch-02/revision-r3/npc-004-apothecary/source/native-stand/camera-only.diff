@@ -1,0 +1,22 @@
+--- fast/GalleryCapture.java
++++ marek/GalleryCapture.java
+@@ -21,6 +21,19 @@
+   target=root.add(.16*Math.sin(horiz),1.02,.16*Math.cos(horiz));
+   ang=heading+(v.equals("ruta-inspect")?-53:v.equals("ruta-buff")?34:-34);r=1.85;lift=.74;
+  }
++ // LAB-004 camera-only choices, previous modes unchanged.
++ if(v.equals("marek-path")){target=a.anchor().add(0,1.07,1.47109375);ang=90;r=4.7;lift=.22;}
++ else if(v.equals("marek-feet-path")){target=a.anchor().add(0,.35,1.47109375);ang=90;r=3.35;lift=.15;}
++ else if(v.equals("marek-feet-detail")){target=root.add(0,.34,0);ang=-a.facing(t)+38;r=1.52;lift=.34;}
++ // Based on actual R2 specimen and vial detail shot centres/relative camera angles.
++ else if(v.equals("marek-optics")||v.equals("marek-optics-alt")||v.equals("marek-vial")||v.equals("marek-vial-alt")){
++  double heading=-a.facing(t),horiz=Math.toRadians(heading),co=Math.cos(horiz),si=Math.sin(horiz);
++  boolean optical=v.startsWith("marek-optics");
++  double localX=optical?-.21:.18,localZ=optical?.449:.22;
++  target=root.add(co*localX+si*localZ,optical?1.60:1.296,-si*localX+co*localZ);
++  ang=heading+(v.equals("marek-optics")?10.492:v.equals("marek-optics-alt")?-38:v.equals("marek-vial")?40:-35);
++  r=v.equals("marek-optics")?1.55:1.82;lift=v.equals("marek-optics")?-.72:v.equals("marek-optics-alt")?-.18:.36;
++ }
+  double rad=Math.toRadians(ang);var eye=target.add(Math.sin(rad)*r,lift,Math.cos(rad)*r);var d=target.subtract(eye);float y=(float)Math.toDegrees(Math.atan2(-d.x,d.z));float p=(float)-Math.toDegrees(Math.atan2(d.y,Math.sqrt(d.x*d.x+d.z*d.z)));
+  var cam=m.player;cam.setPos(eye.x,eye.y-cam.getEyeHeight(),eye.z);cam.xo=cam.xOld=cam.getX();cam.yo=cam.yOld=cam.getY();cam.zo=cam.zOld=cam.getZ();cam.setYRot(y);cam.setXRot(p);cam.yRotO=y;cam.xRotO=p;
+  }catch(Throwable e){write(R3Bank.BASE.resolve("evidence/client-error.txt"),"pre "+e);}}

@@ -1,0 +1,203 @@
+{
+  "scope": "R3 derived local material staging; source audit only, not game PASS",
+  "geometrySHA256": "e7c99cfa80255ce771808e7766bf15c8448947b357bffa519668e315a2029ee2",
+  "previousUVSHA256": "9ff90de11611c931973960acfff64636bf5cc91075f0d86b5b19494fd909a1f4",
+  "previousAtlasSHA256": "ba069e764eff9237bc80488b2b93ed9420ce9356ae421b25d51f4359765fc6aa",
+  "painterSHA256": "663e16683529c589a5e82e1a67a33dc5fb4fcc426d55c62b73f0a9fd862b6647",
+  "shapeUVSHA256": "186f8d4478b468f83afbe7daad605818fddca58795fff392967aa769377ed7ff",
+  "atlasSHA256": "80359f78124050368836aad2de82dfc538254a503e7c1602a59d935e08eed843",
+  "diffMaskSHA256": "152c28addb01b9a91ba0340f8d139a163d31f7ccee397a2b5890c1d1848b201a",
+  "oldUVFacesUnchanged": 1014,
+  "changedOldFaceCount": 1,
+  "hairRim": {
+    "part": "painted face",
+    "face": "up",
+    "rect": [
+      127,
+      1,
+      157,
+      28
+    ],
+    "exactChangedRow": 27,
+    "x": [
+      127,
+      156
+    ],
+    "includingGutterPixels": 64,
+    "sourceHairCapFrontRow": 51,
+    "gain": 0.42,
+    "oldMedian": [
+      154,
+      102,
+      79
+    ],
+    "newMedian": [
+      35,
+      33,
+      29
+    ],
+    "nativeAdjacentHairRGB": [
+      [
+        32,
+        30,
+        26
+      ],
+      [
+        36,
+        32,
+        29
+      ]
+    ]
+  },
+  "allUnrelatedPixelsIdentical": true,
+  "allOldNonHairFacesIdentical": true,
+  "gutterCheck": true,
+  "geometryChangedParts": [
+    "lower_r linen shirt",
+    "lower_r rolled layered cuff",
+    "lower_l linen shirt",
+    "lower_l rolled layered cuff"
+  ],
+  "newParts": [
+    "ankle inset r",
+    "ankle inset l"
+  ],
+  "newFaces": [
+    {
+      "part": "ankle inset r",
+      "face": "north",
+      "rect": [
+        1,
+        201,
+        8,
+        205
+      ],
+      "material": "shoe"
+    },
+    {
+      "part": "ankle inset r",
+      "face": "south",
+      "rect": [
+        11,
+        201,
+        18,
+        205
+      ],
+      "material": "shoe"
+    },
+    {
+      "part": "ankle inset r",
+      "face": "east",
+      "rect": [
+        21,
+        201,
+        28,
+        205
+      ],
+      "material": "shoe"
+    },
+    {
+      "part": "ankle inset r",
+      "face": "west",
+      "rect": [
+        31,
+        201,
+        38,
+        205
+      ],
+      "material": "shoe"
+    },
+    {
+      "part": "ankle inset r",
+      "face": "up",
+      "rect": [
+        41,
+        201,
+        48,
+        208
+      ],
+      "material": "shoe"
+    },
+    {
+      "part": "ankle inset r",
+      "face": "down",
+      "rect": [
+        51,
+        201,
+        58,
+        208
+      ],
+      "material": "shoe"
+    },
+    {
+      "part": "ankle inset l",
+      "face": "north",
+      "rect": [
+        61,
+        201,
+        68,
+        205
+      ],
+      "material": "shoe"
+    },
+    {
+      "part": "ankle inset l",
+      "face": "south",
+      "rect": [
+        71,
+        201,
+        78,
+        205
+      ],
+      "material": "shoe"
+    },
+    {
+      "part": "ankle inset l",
+      "face": "east",
+      "rect": [
+        81,
+        201,
+        88,
+        205
+      ],
+      "material": "shoe"
+    },
+    {
+      "part": "ankle inset l",
+      "face": "west",
+      "rect": [
+        91,
+        201,
+        98,
+        205
+      ],
+      "material": "shoe"
+    },
+    {
+      "part": "ankle inset l",
+      "face": "up",
+      "rect": [
+        101,
+        201,
+        108,
+        208
+      ],
+      "material": "shoe"
+    },
+    {
+      "part": "ankle inset l",
+      "face": "down",
+      "rect": [
+        111,
+        201,
+        118,
+        208
+      ],
+      "material": "shoe"
+    }
+  ],
+  "totalChangedPixels": 820,
+  "allowedPixels": 820,
+  "parts": 171,
+  "joints": 23
+}

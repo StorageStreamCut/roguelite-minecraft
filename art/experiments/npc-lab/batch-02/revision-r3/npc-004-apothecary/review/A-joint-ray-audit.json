@@ -1,0 +1,1386 @@
+﻿{
+  "scope": "frozen Marek geometry and authored pose; ray gaps are quantitative diagnostics, not rendered visibility. Pelvis local translation deliberate; other joint pivots coincide.",
+  "poseSHA256": "43468c67136aee6fcbdc5e72c20900193e66dfba42bfc035caa76713df87d3bc",
+  "shapeSHA256": "186f8d4478b468f83afbe7daad605818fddca58795fff392967aa769377ed7ff",
+  "motionSHA256": "abe10f6d8a8a8ee21ed42be52141aad23a7f4cb75cd123a03dd3aaa35dae4bfd",
+  "samples": 954,
+  "maxRigidJointMismatchB": 3.245585915340138e-07,
+  "maxAuthoredPelvisOffsetB": 0.06416841159054867,
+  "regions": {
+    "knee": [
+      [
+        "thigh",
+        "shin"
+      ],
+      1.48,
+      1.64,
+      0.065
+    ],
+    "ankle": [
+      [
+        "shin",
+        "shoe"
+      ],
+      1.52,
+      1.57,
+      0.065
+    ],
+    "elbow": [
+      [
+        "upper",
+        "lower"
+      ],
+      1.27,
+      1.37,
+      0.065
+    ]
+  },
+  "clips": {
+    "idle": {
+      "knee": {
+        "r": {
+          "samples": 165,
+          "maxBoundedGapB": 0.1568289276872562,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.70833333,
+          "worstOffsetD": [
+            1.48,
+            1.64
+          ],
+          "boxNames": [
+            "thigh_r wool breeches",
+            "thigh_r split indigo coat tail",
+            "thigh_r embroidered tail edge",
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "outer split panel r",
+            "faced front hem r",
+            "rear coat vent r",
+            "rear vent edge r",
+            "gaiter folded lip r",
+            "boot heel reinforcement r"
+          ]
+        },
+        "l": {
+          "samples": 165,
+          "maxBoundedGapB": 0.17706173612459558,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.70833333,
+          "worstOffsetD": [
+            -1.48,
+            1.64
+          ],
+          "boxNames": [
+            "thigh_l wool breeches",
+            "thigh_l split indigo coat tail",
+            "thigh_l embroidered tail edge",
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "outer split panel l",
+            "faced front hem l",
+            "rear coat vent l",
+            "rear vent edge l",
+            "gaiter folded lip l",
+            "boot heel reinforcement l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 165,
+          "maxBoundedGapB": 0.012783390087320922,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 2.47916667,
+          "worstOffsetD": [
+            -1.52,
+            1.57
+          ],
+          "boxNames": [
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "shoe_r welt",
+            "shoe_r shoe upper",
+            "shoe_r toe box",
+            "shoe_r vamp stitch",
+            "gaiter folded lip r",
+            "boot heel reinforcement r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 165,
+          "maxBoundedGapB": 0.012783390087320922,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 2.47916667,
+          "worstOffsetD": [
+            1.52,
+            1.57
+          ],
+          "boxNames": [
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "shoe_l welt",
+            "shoe_l shoe upper",
+            "shoe_l toe box",
+            "shoe_l vamp stitch",
+            "gaiter folded lip l",
+            "boot heel reinforcement l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 165,
+          "maxBoundedGapB": 0.06744517995637991,
+          "inner49MaxBoundedGapB": 0.06744517995637991,
+          "worstAtSec": 0.85416667,
+          "worstOffsetD": [
+            0.9525000000000001,
+            -1.0275
+          ],
+          "boxNames": [
+            "upper_r upper sleeve",
+            "upper_r shoulder cap",
+            "upper_r edge of cap",
+            "lower_r linen shirt",
+            "lower_r rolled layered cuff",
+            "lower_r forearm",
+            "lower_r wrist binding",
+            "cuff inside fold r"
+          ]
+        },
+        "l": {
+          "samples": 165,
+          "maxBoundedGapB": 0.08726436981290049,
+          "inner49MaxBoundedGapB": 0.08726436981290049,
+          "worstAtSec": 0.85416667,
+          "worstOffsetD": [
+            -0.635,
+            -1.0275
+          ],
+          "boxNames": [
+            "upper_l upper sleeve",
+            "upper_l shoulder cap",
+            "upper_l edge of cap",
+            "lower_l linen shirt",
+            "lower_l rolled layered cuff",
+            "lower_l forearm",
+            "lower_l wrist binding",
+            "cuff inside fold l"
+          ]
+        }
+      }
+    },
+    "start": {
+      "knee": {
+        "r": {
+          "samples": 52,
+          "maxBoundedGapB": 0.17341622265700102,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.0,
+          "worstOffsetD": [
+            1.48,
+            1.64
+          ],
+          "boxNames": [
+            "thigh_r wool breeches",
+            "thigh_r split indigo coat tail",
+            "thigh_r embroidered tail edge",
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "outer split panel r",
+            "faced front hem r",
+            "rear coat vent r",
+            "rear vent edge r",
+            "gaiter folded lip r",
+            "boot heel reinforcement r"
+          ]
+        },
+        "l": {
+          "samples": 52,
+          "maxBoundedGapB": 0.19626238487401965,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.375,
+          "worstOffsetD": [
+            -1.48,
+            1.64
+          ],
+          "boxNames": [
+            "thigh_l wool breeches",
+            "thigh_l split indigo coat tail",
+            "thigh_l embroidered tail edge",
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "outer split panel l",
+            "faced front hem l",
+            "rear coat vent l",
+            "rear vent edge l",
+            "gaiter folded lip l",
+            "boot heel reinforcement l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 52,
+          "maxBoundedGapB": 0.16175484440981655,
+          "inner49MaxBoundedGapB": 0.004312109240922687,
+          "worstAtSec": 0.77083333,
+          "worstOffsetD": [
+            1.52,
+            1.57
+          ],
+          "boxNames": [
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "shoe_r welt",
+            "shoe_r shoe upper",
+            "shoe_r toe box",
+            "shoe_r vamp stitch",
+            "gaiter folded lip r",
+            "boot heel reinforcement r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 52,
+          "maxBoundedGapB": 0.036710693309543595,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.05,
+          "worstOffsetD": [
+            1.52,
+            -1.1775
+          ],
+          "boxNames": [
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "shoe_l welt",
+            "shoe_l shoe upper",
+            "shoe_l toe box",
+            "shoe_l vamp stitch",
+            "gaiter folded lip l",
+            "boot heel reinforcement l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 52,
+          "maxBoundedGapB": 0.11302959669275912,
+          "inner49MaxBoundedGapB": 0.11302959669275912,
+          "worstAtSec": 1.05,
+          "worstOffsetD": [
+            0.9525000000000001,
+            -1.0275
+          ],
+          "boxNames": [
+            "upper_r upper sleeve",
+            "upper_r shoulder cap",
+            "upper_r edge of cap",
+            "lower_r linen shirt",
+            "lower_r rolled layered cuff",
+            "lower_r forearm",
+            "lower_r wrist binding",
+            "cuff inside fold r"
+          ]
+        },
+        "l": {
+          "samples": 52,
+          "maxBoundedGapB": 0.08506178117516168,
+          "inner49MaxBoundedGapB": 0.08506178117516168,
+          "worstAtSec": 0.41666667,
+          "worstOffsetD": [
+            -0.635,
+            -1.0275
+          ],
+          "boxNames": [
+            "upper_l upper sleeve",
+            "upper_l shoulder cap",
+            "upper_l edge of cap",
+            "lower_l linen shirt",
+            "lower_l rolled layered cuff",
+            "lower_l forearm",
+            "lower_l wrist binding",
+            "cuff inside fold l"
+          ]
+        }
+      }
+    },
+    "walk": {
+      "knee": {
+        "r": {
+          "samples": 66,
+          "maxBoundedGapB": 0.14068233212285144,
+          "inner49MaxBoundedGapB": 0.010378497877156305,
+          "worstAtSec": 0.25,
+          "worstOffsetD": [
+            -1.48,
+            1.64
+          ],
+          "boxNames": [
+            "thigh_r wool breeches",
+            "thigh_r split indigo coat tail",
+            "thigh_r embroidered tail edge",
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "outer split panel r",
+            "faced front hem r",
+            "rear coat vent r",
+            "rear vent edge r",
+            "gaiter folded lip r",
+            "boot heel reinforcement r"
+          ]
+        },
+        "l": {
+          "samples": 66,
+          "maxBoundedGapB": 0.17176010694230676,
+          "inner49MaxBoundedGapB": 0.010305410964466282,
+          "worstAtSec": 0.64583333,
+          "worstOffsetD": [
+            -0.74,
+            1.64
+          ],
+          "boxNames": [
+            "thigh_l wool breeches",
+            "thigh_l split indigo coat tail",
+            "thigh_l embroidered tail edge",
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "outer split panel l",
+            "faced front hem l",
+            "rear coat vent l",
+            "rear vent edge l",
+            "gaiter folded lip l",
+            "boot heel reinforcement l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 66,
+          "maxBoundedGapB": 0.05983176405627609,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.125,
+          "worstOffsetD": [
+            -1.52,
+            1.57
+          ],
+          "boxNames": [
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "shoe_r welt",
+            "shoe_r shoe upper",
+            "shoe_r toe box",
+            "shoe_r vamp stitch",
+            "gaiter folded lip r",
+            "boot heel reinforcement r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 66,
+          "maxBoundedGapB": 0.05748083625637659,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.79166667,
+          "worstOffsetD": [
+            1.52,
+            1.57
+          ],
+          "boxNames": [
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "shoe_l welt",
+            "shoe_l shoe upper",
+            "shoe_l toe box",
+            "shoe_l vamp stitch",
+            "gaiter folded lip l",
+            "boot heel reinforcement l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 66,
+          "maxBoundedGapB": 0.11312257174806718,
+          "inner49MaxBoundedGapB": 0.11312257174806718,
+          "worstAtSec": 1.33333333,
+          "worstOffsetD": [
+            0.9525000000000001,
+            -1.0275
+          ],
+          "boxNames": [
+            "upper_r upper sleeve",
+            "upper_r shoulder cap",
+            "upper_r edge of cap",
+            "lower_r linen shirt",
+            "lower_r rolled layered cuff",
+            "lower_r forearm",
+            "lower_r wrist binding",
+            "cuff inside fold r"
+          ]
+        },
+        "l": {
+          "samples": 66,
+          "maxBoundedGapB": 0.08882513185820826,
+          "inner49MaxBoundedGapB": 0.08882513185820826,
+          "worstAtSec": 0.70833333,
+          "worstOffsetD": [
+            -0.635,
+            -1.0275
+          ],
+          "boxNames": [
+            "upper_l upper sleeve",
+            "upper_l shoulder cap",
+            "upper_l edge of cap",
+            "lower_l linen shirt",
+            "lower_l rolled layered cuff",
+            "lower_l forearm",
+            "lower_l wrist binding",
+            "cuff inside fold l"
+          ]
+        }
+      }
+    },
+    "stop": {
+      "knee": {
+        "r": {
+          "samples": 52,
+          "maxBoundedGapB": 0.17372940081579136,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.70833333,
+          "worstOffsetD": [
+            1.48,
+            1.64
+          ],
+          "boxNames": [
+            "thigh_r wool breeches",
+            "thigh_r split indigo coat tail",
+            "thigh_r embroidered tail edge",
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "outer split panel r",
+            "faced front hem r",
+            "rear coat vent r",
+            "rear vent edge r",
+            "gaiter folded lip r",
+            "boot heel reinforcement r"
+          ]
+        },
+        "l": {
+          "samples": 52,
+          "maxBoundedGapB": 0.193023175579214,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.95833333,
+          "worstOffsetD": [
+            -1.48,
+            1.64
+          ],
+          "boxNames": [
+            "thigh_l wool breeches",
+            "thigh_l split indigo coat tail",
+            "thigh_l embroidered tail edge",
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "outer split panel l",
+            "faced front hem l",
+            "rear coat vent l",
+            "rear vent edge l",
+            "gaiter folded lip l",
+            "boot heel reinforcement l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 52,
+          "maxBoundedGapB": 0.03974745696341876,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.0,
+          "worstOffsetD": [
+            1.52,
+            1.57
+          ],
+          "boxNames": [
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "shoe_r welt",
+            "shoe_r shoe upper",
+            "shoe_r toe box",
+            "shoe_r vamp stitch",
+            "gaiter folded lip r",
+            "boot heel reinforcement r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 52,
+          "maxBoundedGapB": 0.04908838756352424,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.4375,
+          "worstOffsetD": [
+            -1.52,
+            -1.1775
+          ],
+          "boxNames": [
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "shoe_l welt",
+            "shoe_l shoe upper",
+            "shoe_l toe box",
+            "shoe_l vamp stitch",
+            "gaiter folded lip l",
+            "boot heel reinforcement l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 52,
+          "maxBoundedGapB": 0.11302967263660119,
+          "inner49MaxBoundedGapB": 0.11302967263660119,
+          "worstAtSec": 0.0,
+          "worstOffsetD": [
+            0.9525000000000001,
+            -1.0275
+          ],
+          "boxNames": [
+            "upper_r upper sleeve",
+            "upper_r shoulder cap",
+            "upper_r edge of cap",
+            "lower_r linen shirt",
+            "lower_r rolled layered cuff",
+            "lower_r forearm",
+            "lower_r wrist binding",
+            "cuff inside fold r"
+          ]
+        },
+        "l": {
+          "samples": 52,
+          "maxBoundedGapB": 0.09330937140006698,
+          "inner49MaxBoundedGapB": 0.09330937140006698,
+          "worstAtSec": 0.3125,
+          "worstOffsetD": [
+            -0.9525,
+            -0.685
+          ],
+          "boxNames": [
+            "upper_l upper sleeve",
+            "upper_l shoulder cap",
+            "upper_l edge of cap",
+            "lower_l linen shirt",
+            "lower_l rolled layered cuff",
+            "lower_l forearm",
+            "lower_l wrist binding",
+            "cuff inside fold l"
+          ]
+        }
+      }
+    },
+    "turn": {
+      "knee": {
+        "r": {
+          "samples": 105,
+          "maxBoundedGapB": 0.16717580338589466,
+          "inner49MaxBoundedGapB": 0.0002303005767662035,
+          "worstAtSec": 1.35416667,
+          "worstOffsetD": [
+            1.48,
+            1.64
+          ],
+          "boxNames": [
+            "thigh_r wool breeches",
+            "thigh_r split indigo coat tail",
+            "thigh_r embroidered tail edge",
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "outer split panel r",
+            "faced front hem r",
+            "rear coat vent r",
+            "rear vent edge r",
+            "gaiter folded lip r",
+            "boot heel reinforcement r"
+          ]
+        },
+        "l": {
+          "samples": 105,
+          "maxBoundedGapB": 0.2276193622732992,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.58333333,
+          "worstOffsetD": [
+            -1.48,
+            -1.64
+          ],
+          "boxNames": [
+            "thigh_l wool breeches",
+            "thigh_l split indigo coat tail",
+            "thigh_l embroidered tail edge",
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "outer split panel l",
+            "faced front hem l",
+            "rear coat vent l",
+            "rear vent edge l",
+            "gaiter folded lip l",
+            "boot heel reinforcement l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 105,
+          "maxBoundedGapB": 0.23171329342683966,
+          "inner49MaxBoundedGapB": 0.04628841772745636,
+          "worstAtSec": 0.75,
+          "worstOffsetD": [
+            1.52,
+            1.57
+          ],
+          "boxNames": [
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "shoe_r welt",
+            "shoe_r shoe upper",
+            "shoe_r toe box",
+            "shoe_r vamp stitch",
+            "gaiter folded lip r",
+            "boot heel reinforcement r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 105,
+          "maxBoundedGapB": 0.292318441751595,
+          "inner49MaxBoundedGapB": 0.04149822283187192,
+          "worstAtSec": 0.8125,
+          "worstOffsetD": [
+            1.52,
+            1.57
+          ],
+          "boxNames": [
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "shoe_l welt",
+            "shoe_l shoe upper",
+            "shoe_l toe box",
+            "shoe_l vamp stitch",
+            "gaiter folded lip l",
+            "boot heel reinforcement l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 105,
+          "maxBoundedGapB": 0.06441490426987144,
+          "inner49MaxBoundedGapB": 0.06441490426987144,
+          "worstAtSec": 2.15,
+          "worstOffsetD": [
+            0.9525000000000001,
+            -1.0275
+          ],
+          "boxNames": [
+            "upper_r upper sleeve",
+            "upper_r shoulder cap",
+            "upper_r edge of cap",
+            "lower_r linen shirt",
+            "lower_r rolled layered cuff",
+            "lower_r forearm",
+            "lower_r wrist binding",
+            "cuff inside fold r"
+          ]
+        },
+        "l": {
+          "samples": 105,
+          "maxBoundedGapB": 0.0849563306671146,
+          "inner49MaxBoundedGapB": 0.0849563306671146,
+          "worstAtSec": 1.58333333,
+          "worstOffsetD": [
+            -0.635,
+            -1.0275
+          ],
+          "boxNames": [
+            "upper_l upper sleeve",
+            "upper_l shoulder cap",
+            "upper_l edge of cap",
+            "lower_l linen shirt",
+            "lower_l rolled layered cuff",
+            "lower_l forearm",
+            "lower_l wrist binding",
+            "cuff inside fold l"
+          ]
+        }
+      }
+    },
+    "assess_specimen": {
+      "knee": {
+        "r": {
+          "samples": 232,
+          "maxBoundedGapB": 0.17413147354674452,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.60416667,
+          "worstOffsetD": [
+            1.48,
+            1.64
+          ],
+          "boxNames": [
+            "thigh_r wool breeches",
+            "thigh_r split indigo coat tail",
+            "thigh_r embroidered tail edge",
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "outer split panel r",
+            "faced front hem r",
+            "rear coat vent r",
+            "rear vent edge r",
+            "gaiter folded lip r",
+            "boot heel reinforcement r"
+          ]
+        },
+        "l": {
+          "samples": 232,
+          "maxBoundedGapB": 0.1967502821494351,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 4.33333333,
+          "worstOffsetD": [
+            -1.48,
+            1.64
+          ],
+          "boxNames": [
+            "thigh_l wool breeches",
+            "thigh_l split indigo coat tail",
+            "thigh_l embroidered tail edge",
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "outer split panel l",
+            "faced front hem l",
+            "rear coat vent l",
+            "rear vent edge l",
+            "gaiter folded lip l",
+            "boot heel reinforcement l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 232,
+          "maxBoundedGapB": 0.016092552237855835,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.64583333,
+          "worstOffsetD": [
+            1.52,
+            -1.1775
+          ],
+          "boxNames": [
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "shoe_r welt",
+            "shoe_r shoe upper",
+            "shoe_r toe box",
+            "shoe_r vamp stitch",
+            "gaiter folded lip r",
+            "boot heel reinforcement r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 232,
+          "maxBoundedGapB": 0.018814926453024496,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.66666667,
+          "worstOffsetD": [
+            1.52,
+            -1.1775
+          ],
+          "boxNames": [
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "shoe_l welt",
+            "shoe_l shoe upper",
+            "shoe_l toe box",
+            "shoe_l vamp stitch",
+            "gaiter folded lip l",
+            "boot heel reinforcement l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 232,
+          "maxBoundedGapB": 0.0696406810761882,
+          "inner49MaxBoundedGapB": 0.0696406810761882,
+          "worstAtSec": 1.64583333,
+          "worstOffsetD": [
+            0.9525000000000001,
+            -1.0275
+          ],
+          "boxNames": [
+            "upper_r upper sleeve",
+            "upper_r shoulder cap",
+            "upper_r edge of cap",
+            "lower_r linen shirt",
+            "lower_r rolled layered cuff",
+            "lower_r forearm",
+            "lower_r wrist binding",
+            "cuff inside fold r"
+          ]
+        },
+        "l": {
+          "samples": 232,
+          "maxBoundedGapB": 0.12068824517893474,
+          "inner49MaxBoundedGapB": 0.12068824517893474,
+          "worstAtSec": 3.83333333,
+          "worstOffsetD": [
+            -0.635,
+            -1.0275
+          ],
+          "boxNames": [
+            "upper_l upper sleeve",
+            "upper_l shoulder cap",
+            "upper_l edge of cap",
+            "lower_l linen shirt",
+            "lower_l rolled layered cuff",
+            "lower_l forearm",
+            "lower_l wrist binding",
+            "cuff inside fold l"
+          ]
+        }
+      }
+    },
+    "check_vial": {
+      "knee": {
+        "r": {
+          "samples": 177,
+          "maxBoundedGapB": 0.1752517551796894,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.39583333,
+          "worstOffsetD": [
+            1.48,
+            1.64
+          ],
+          "boxNames": [
+            "thigh_r wool breeches",
+            "thigh_r split indigo coat tail",
+            "thigh_r embroidered tail edge",
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "outer split panel r",
+            "faced front hem r",
+            "rear coat vent r",
+            "rear vent edge r",
+            "gaiter folded lip r",
+            "boot heel reinforcement r"
+          ]
+        },
+        "l": {
+          "samples": 177,
+          "maxBoundedGapB": 0.1959346702794031,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 3.1875,
+          "worstOffsetD": [
+            -1.48,
+            1.64
+          ],
+          "boxNames": [
+            "thigh_l wool breeches",
+            "thigh_l split indigo coat tail",
+            "thigh_l embroidered tail edge",
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "outer split panel l",
+            "faced front hem l",
+            "rear coat vent l",
+            "rear vent edge l",
+            "gaiter folded lip l",
+            "boot heel reinforcement l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 177,
+          "maxBoundedGapB": 0.022201062698580284,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.625,
+          "worstOffsetD": [
+            -1.52,
+            -1.1775
+          ],
+          "boxNames": [
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "shoe_r welt",
+            "shoe_r shoe upper",
+            "shoe_r toe box",
+            "shoe_r vamp stitch",
+            "gaiter folded lip r",
+            "boot heel reinforcement r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 177,
+          "maxBoundedGapB": 0.019360078811783508,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.75,
+          "worstOffsetD": [
+            -1.52,
+            -1.1775
+          ],
+          "boxNames": [
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "shoe_l welt",
+            "shoe_l shoe upper",
+            "shoe_l toe box",
+            "shoe_l vamp stitch",
+            "gaiter folded lip l",
+            "boot heel reinforcement l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 177,
+          "maxBoundedGapB": 0.1290110243364704,
+          "inner49MaxBoundedGapB": 0.1290110243364704,
+          "worstAtSec": 2.625,
+          "worstOffsetD": [
+            0.3174999999999999,
+            -0.685
+          ],
+          "boxNames": [
+            "upper_r upper sleeve",
+            "upper_r shoulder cap",
+            "upper_r edge of cap",
+            "lower_r linen shirt",
+            "lower_r rolled layered cuff",
+            "lower_r forearm",
+            "lower_r wrist binding",
+            "cuff inside fold r"
+          ]
+        },
+        "l": {
+          "samples": 177,
+          "maxBoundedGapB": 0.08675793511183873,
+          "inner49MaxBoundedGapB": 0.08675793511183873,
+          "worstAtSec": 1.20833333,
+          "worstOffsetD": [
+            -0.635,
+            -1.0275
+          ],
+          "boxNames": [
+            "upper_l upper sleeve",
+            "upper_l shoulder cap",
+            "upper_l edge of cap",
+            "lower_l linen shirt",
+            "lower_l rolled layered cuff",
+            "lower_l forearm",
+            "lower_l wrist binding",
+            "cuff inside fold l"
+          ]
+        }
+      }
+    },
+    "turn_right": {
+      "knee": {
+        "r": {
+          "samples": 105,
+          "maxBoundedGapB": 0.20674802889508115,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.58333333,
+          "worstOffsetD": [
+            1.48,
+            -1.64
+          ],
+          "boxNames": [
+            "thigh_r wool breeches",
+            "thigh_r split indigo coat tail",
+            "thigh_r embroidered tail edge",
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "outer split panel r",
+            "faced front hem r",
+            "rear coat vent r",
+            "rear vent edge r",
+            "gaiter folded lip r",
+            "boot heel reinforcement r"
+          ]
+        },
+        "l": {
+          "samples": 105,
+          "maxBoundedGapB": 0.19388691820575651,
+          "inner49MaxBoundedGapB": 0.00023033048544543813,
+          "worstAtSec": 0.89583333,
+          "worstOffsetD": [
+            -1.48,
+            1.64
+          ],
+          "boxNames": [
+            "thigh_l wool breeches",
+            "thigh_l split indigo coat tail",
+            "thigh_l embroidered tail edge",
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "outer split panel l",
+            "faced front hem l",
+            "rear coat vent l",
+            "rear vent edge l",
+            "gaiter folded lip l",
+            "boot heel reinforcement l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 105,
+          "maxBoundedGapB": 0.29231835251191063,
+          "inner49MaxBoundedGapB": 0.04149822206114702,
+          "worstAtSec": 0.8125,
+          "worstOffsetD": [
+            -1.52,
+            1.57
+          ],
+          "boxNames": [
+            "shin_r felt gaiter",
+            "shin_r boot shaft",
+            "shin_r boot shaft band 0",
+            "shin_r boot shaft band 1",
+            "shoe_r welt",
+            "shoe_r shoe upper",
+            "shoe_r toe box",
+            "shoe_r vamp stitch",
+            "gaiter folded lip r",
+            "boot heel reinforcement r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 105,
+          "maxBoundedGapB": 0.23171335222199374,
+          "inner49MaxBoundedGapB": 0.04628841635015049,
+          "worstAtSec": 0.75,
+          "worstOffsetD": [
+            -1.52,
+            1.57
+          ],
+          "boxNames": [
+            "shin_l felt gaiter",
+            "shin_l boot shaft",
+            "shin_l boot shaft band 0",
+            "shin_l boot shaft band 1",
+            "shoe_l welt",
+            "shoe_l shoe upper",
+            "shoe_l toe box",
+            "shoe_l vamp stitch",
+            "gaiter folded lip l",
+            "boot heel reinforcement l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 105,
+          "maxBoundedGapB": 0.06581202336587683,
+          "inner49MaxBoundedGapB": 0.06581202336587683,
+          "worstAtSec": 1.22916667,
+          "worstOffsetD": [
+            0.9525000000000001,
+            -1.0275
+          ],
+          "boxNames": [
+            "upper_r upper sleeve",
+            "upper_r shoulder cap",
+            "upper_r edge of cap",
+            "lower_r linen shirt",
+            "lower_r rolled layered cuff",
+            "lower_r forearm",
+            "lower_r wrist binding",
+            "cuff inside fold r"
+          ]
+        },
+        "l": {
+          "samples": 105,
+          "maxBoundedGapB": 0.09495003280844247,
+          "inner49MaxBoundedGapB": 0.09495003280844247,
+          "worstAtSec": 0.3125,
+          "worstOffsetD": [
+            -0.9525,
+            -0.685
+          ],
+          "boxNames": [
+            "upper_l upper sleeve",
+            "upper_l shoulder cap",
+            "upper_l edge of cap",
+            "lower_l linen shirt",
+            "lower_l rolled layered cuff",
+            "lower_l forearm",
+            "lower_l wrist binding",
+            "cuff inside fold l"
+          ]
+        }
+      }
+    }
+  },
+  "jointOffsetsB": {
+    "idle": {
+      "pelvis": 0.012500025000000041,
+      "torso": 1.8772292995380918e-07,
+      "head": 2.8824784024376894e-07,
+      "belt": 2.545868281649545e-07,
+      "back": 2.009975123180025e-07,
+      "upper_r": 2.3311042398936762e-07,
+      "lower_r": 1.6096792503993994e-07,
+      "grip_r": 1.2895618355862647e-07,
+      "upper_l": 2.0945880315496118e-07,
+      "lower_l": 1.518928392303794e-07,
+      "grip_l": 1.3925855545899184e-07,
+      "specimen": 1.1278425885091374e-07,
+      "thigh_r": 6.493475072119548e-08,
+      "shin_r": 4.6855928283045036e-08,
+      "shoe_r": 2.4723816635447586e-08,
+      "toe_r": 2.4494897417087585e-08,
+      "heel_r": 3.121138613507284e-08,
+      "thigh_l": 6.493475072119548e-08,
+      "shin_l": 4.6855928283045036e-08,
+      "shoe_l": 2.414236905921027e-08,
+      "toe_l": 2.4494897417087585e-08,
+      "heel_l": 3.121138613507284e-08
+    },
+    "start": {
+      "pelvis": 0.0634860933129121,
+      "torso": 1.3562921940207895e-07,
+      "head": 2.5070358407509055e-07,
+      "belt": 2.433570549750697e-07,
+      "back": 2.0193746142640824e-07,
+      "upper_r": 2.0572464836348525e-07,
+      "lower_r": 1.5910114043948878e-07,
+      "grip_r": 1.4408450537026083e-07,
+      "upper_l": 2.0242352198132544e-07,
+      "lower_l": 1.27395618179885e-07,
+      "grip_l": 1.3743773106079258e-07,
+      "specimen": 8.721663939869242e-08,
+      "thigh_r": 6.773182062942847e-08,
+      "shin_r": 7.952291535760058e-08,
+      "shoe_r": 3.843034945222071e-08,
+      "toe_r": 5.118800675760691e-08,
+      "heel_r": 4.2955216518255784e-08,
+      "thigh_l": 7.583677360729728e-08,
+      "shin_l": 5.4633054706512723e-08,
+      "shoe_l": 3.409957731048384e-08,
+      "toe_l": 2.4494897422753173e-08,
+      "heel_l": 3.303011476375797e-08
+    },
+    "walk": {
+      "pelvis": 0.06416841159054867,
+      "torso": 1.448576212395713e-07,
+      "head": 2.5747179021602736e-07,
+      "belt": 2.1398379019596134e-07,
+      "back": 1.694300763452891e-07,
+      "upper_r": 2.2007882349337429e-07,
+      "lower_r": 1.5878220007385117e-07,
+      "grip_r": 1.4206899252983345e-07,
+      "upper_l": 2.1508914161359152e-07,
+      "lower_l": 1.4922079857537838e-07,
+      "grip_l": 1.4532113568911384e-07,
+      "specimen": 1.2260330473332054e-07,
+      "thigh_r": 6.711195988448293e-08,
+      "shin_r": 6.629201882629514e-08,
+      "shoe_r": 3.6328936157054884e-08,
+      "toe_r": 3.985865063735914e-08,
+      "heel_r": 4.8911161897641785e-08,
+      "thigh_l": 7.579283533305026e-08,
+      "shin_l": 7.457527470071136e-08,
+      "shoe_l": 4.124407436036429e-08,
+      "toe_l": 3.350197992207632e-08,
+      "heel_l": 4.20130085763202e-08
+    },
+    "stop": {
+      "pelvis": 0.0634860927518639,
+      "torso": 1.4925362470500374e-07,
+      "head": 2.2481192448587015e-07,
+      "belt": 2.0375000020500522e-07,
+      "back": 1.6312812521413497e-07,
+      "upper_r": 1.6334688561910924e-07,
+      "lower_r": 1.5648018675746143e-07,
+      "grip_r": 1.6672269221083767e-07,
+      "upper_l": 1.8343389622734268e-07,
+      "lower_l": 1.375282642453808e-07,
+      "grip_l": 1.3449356314733475e-07,
+      "specimen": 1.0708776334707608e-07,
+      "thigh_r": 6.600341963919647e-08,
+      "shin_r": 5.1401809904609874e-08,
+      "shoe_r": 3.10802640369036e-08,
+      "toe_r": 3.2002072670333186e-08,
+      "heel_r": 3.3325867983428046e-08,
+      "thigh_l": 8.145061784912751e-08,
+      "shin_l": 5.27582760620256e-08,
+      "shoe_l": 4.8638803092839526e-08,
+      "toe_l": 3.200207272679048e-08,
+      "heel_l": 3.386083653901214e-08
+    },
+    "turn": {
+      "pelvis": 0.03134984788639512,
+      "torso": 2.030476582479754e-07,
+      "head": 2.772585610942598e-07,
+      "belt": 2.448516770036775e-07,
+      "back": 1.6617479494592194e-07,
+      "upper_r": 2.5146889756492766e-07,
+      "lower_r": 1.5324187207719443e-07,
+      "grip_r": 1.5297292506334954e-07,
+      "upper_l": 2.2814863314919607e-07,
+      "lower_l": 1.9205798740176778e-07,
+      "grip_l": 1.4034779622010628e-07,
+      "specimen": 1.1390705174744596e-07,
+      "thigh_r": 7.916539136228423e-08,
+      "shin_r": 8.427537564790368e-08,
+      "shoe_r": 3.478387566525857e-08,
+      "toe_r": 2.4494897442558465e-08,
+      "heel_r": 2.9412009283049885e-08,
+      "thigh_l": 7.687346935607043e-08,
+      "shin_l": 7.874290657934933e-08,
+      "shoe_l": 3.894610209908519e-08,
+      "toe_l": 2.6279168319340193e-08,
+      "heel_l": 3.317478394043061e-08
+    },
+    "assess_specimen": {
+      "pelvis": 0.03140587418929652,
+      "torso": 1.8016005256133604e-07,
+      "head": 3.2299058210289185e-07,
+      "belt": 2.839488564710924e-07,
+      "back": 2.115489837798831e-07,
+      "upper_r": 2.0548077219901776e-07,
+      "lower_r": 1.954610962183222e-07,
+      "grip_r": 1.4330547108695197e-07,
+      "upper_l": 1.988613806340793e-07,
+      "lower_l": 2.1848082117204623e-07,
+      "grip_l": 1.8901877620880097e-07,
+      "specimen": 1.2081301715148972e-07,
+      "thigh_r": 7.713360672390975e-08,
+      "shin_r": 4.983617848204577e-08,
+      "shoe_r": 2.8341872875224717e-08,
+      "toe_r": 2.449489742275317e-08,
+      "heel_r": 2.956603837305557e-08,
+      "thigh_l": 5.972258386320549e-08,
+      "shin_l": 5.816233073033734e-08,
+      "shoe_l": 3.5008785740628576e-08,
+      "toe_l": 2.449489742841876e-08,
+      "heel_l": 2.5964410728179615e-08
+    },
+    "check_vial": {
+      "pelvis": 0.04035003589682473,
+      "torso": 1.486121867538699e-07,
+      "head": 3.245585915340138e-07,
+      "belt": 1.8375000032655464e-07,
+      "back": 2.1019448774861707e-07,
+      "upper_r": 2.045003652578432e-07,
+      "lower_r": 2.1195266367787246e-07,
+      "grip_r": 1.8278563118224768e-07,
+      "upper_l": 1.854015515064779e-07,
+      "lower_l": 1.741974259805337e-07,
+      "grip_l": 1.627665211165079e-07,
+      "specimen": 9.012651685867464e-08,
+      "thigh_r": 7.801413636233923e-08,
+      "shin_r": 5.987048196581265e-08,
+      "shoe_r": 3.401002494983924e-08,
+      "toe_r": 2.8738174212589853e-08,
+      "heel_r": 2.5964410734473262e-08,
+      "thigh_l": 8.752695656216064e-08,
+      "shin_l": 5.217728190399281e-08,
+      "shoe_l": 3.600949853467793e-08,
+      "toe_l": 2.4494897439749925e-08,
+      "heel_l": 2.9566038382443228e-08
+    },
+    "turn_right": {
+      "pelvis": 0.03134984788639512,
+      "torso": 1.983852489364837e-07,
+      "head": 2.226283447276131e-07,
+      "belt": 2.6375000028444617e-07,
+      "back": 2.2170504053466212e-07,
+      "upper_r": 2.2396498919926542e-07,
+      "lower_r": 1.6468885786617267e-07,
+      "grip_r": 1.4611797579696097e-07,
+      "upper_l": 2.2813320380005347e-07,
+      "lower_l": 1.4190629471844353e-07,
+      "grip_l": 1.4252523761976615e-07,
+      "specimen": 9.475867790614219e-08,
+      "thigh_r": 7.815639553429523e-08,
+      "shin_r": 6.553738456248087e-08,
+      "shoe_r": 3.625120797570624e-08,
+      "toe_r": 2.9999999995195904e-08,
+      "heel_r": 3.137599909535872e-08,
+      "thigh_l": 7.984945289124582e-08,
+      "shin_l": 7.458237820003413e-08,
+      "shoe_l": 3.223806765375643e-08,
+      "toe_l": 2.4494897442558465e-08,
+      "heel_l": 2.9412009283049885e-08
+    }
+  }
+}

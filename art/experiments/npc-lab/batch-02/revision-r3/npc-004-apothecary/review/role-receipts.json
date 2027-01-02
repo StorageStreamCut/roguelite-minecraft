@@ -1,0 +1,38 @@
+{
+  "art": {
+    "file": "review/final-role-receipts/2027-01-02-Marek-A-e709ceae-art-final-pass.md",
+    "sha256": "54de98bf16ce0d82e4a695c34fe68cc8d5970b2fc1aeafba89a2d8ccf0c281df",
+    "status": "INTERNAL_PASS",
+    "model": "not confirmed"
+  },
+  "geometry": {
+    "file": "review/final-role-receipts/native-full-geometry-receipt-A.md",
+    "sha256": "de1f6dab889ffb418bf7cb99f644c2cfdb5756bfc47136aadb05a433cdc10be3",
+    "status": "INTERNAL_PASS",
+    "model": "not confirmed"
+  },
+  "materials": {
+    "file": "review/final-role-receipts/2027-01-02-Marek-A-final-material-pass.md",
+    "sha256": "ca261fa607e78a803e0c8c791f815a0c2c8bf1011ced969ac66dc091f88c6efc",
+    "status": "INTERNAL_PASS",
+    "model": "not confirmed"
+  },
+  "rig": {
+    "file": "review/final-role-receipts/2027-01-02-Marek-A-final-native-rig-receipt.json",
+    "sha256": "5f198c6e70243a7c5a4ba5c997472228d9ce19ef966096f3bc43d9db19aa5b41",
+    "status": "INTERNAL_PASS",
+    "model": "not confirmed"
+  },
+  "motion": {
+    "file": "review/final-role-receipts/2027-01-02-Marek-A-motion-receipt.json",
+    "sha256": "88f7a80aa9fa0e5af769deee1c23d66b7bd28c0935f7d16f7048328ae957989c",
+    "status": "INTERNAL_PASS",
+    "model": "not confirmed"
+  },
+  "independent_qa": {
+    "file": "review/final-role-receipts/2027-01-02-Marek-A-final-native-qa-pass.md",
+    "sha256": "1e0e1f23946f93f0a26838f3f5f6993a8feb72e7970b57bcf597da76f4c8963b",
+    "status": "INTERNAL_PASS",
+    "model": "not confirmed"
+  }
+}

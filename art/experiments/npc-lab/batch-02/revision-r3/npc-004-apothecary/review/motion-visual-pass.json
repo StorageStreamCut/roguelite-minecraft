@@ -1,0 +1,38 @@
+{
+  "asset": "Marek-R3-A-e709ceae",
+  "motionVisualPass": true,
+  "scope": "Animation role internal acceptance only; owner NOT_GRANTED; visual witness selected actual native frames and timing/telemetry, not synthetic video or claim every raw frame visually reviewed.",
+  "source": "e709ceae4cbeb880a055371d28f3d5b118282dfb9869e60fa29ed9aff7f3d7f0",
+  "pose": "43468c67136aee6fcbdc5e72c20900193e66dfba42bfc035caa76713df87d3bc",
+  "atlas": "80359f78124050368836aad2de82dfc538254a503e7c1602a59d935e08eed843",
+  "motion": "abe10f6d8a8a8ee21ed42be52141aad23a7f4cb75cd123a03dd3aaa35dae4bfd",
+  "visualWitnessIndexSHA256": "d1651fd0991fab3ae6f812a9a717bc0e7adb09c9f615bca1db8ddf98635c1877",
+  "viewed": [
+    "locomotion.jpg",
+    "work-actual-1x.jpg",
+    "work-actual-025x.jpg",
+    "exact targeted former upper-turn R2/A actor detail, new min A, mirrored residual ankle, central elbow, vial press"
+  ],
+  "findings": [
+    "Actual native fixed route yellow z0 to blue z3, start/walk/brake/three-step turn retained, no apparent slip in selected close frames; actual source SAT no footwear intersections and native measured support within thresholds.",
+    "Both +73/-73 source turns retain cautious character and separate soles; prior fused toe no longer visible in exact former worst targets.",
+    "Specimen retained left hand through travel and work. Raised leaf to loupe, actual primary and secondary optical holds and release visible; actual right thumb presses and twists torso vial1 cork, no detached prop. True finite contact from actual geometry corners and native points, not named mark alone.",
+    "No arbitrary 4-block route; measured server2.94218747317791 ending .05781252682209 short of nominal3. Native direct 1x and separate .25x; VFR encoder preserved actual gaps one-to-one. Motion role sees no blocker."
+  ],
+  "nativeAuditSHA256": "c8f75caa6412bd6be32cc18bc70b34f54b82668be99cd97cae16c59836dbc122",
+  "mediaManifestSHA256": "aff283ee456ca7390bf6e23f65ae36cb564467369a3f6b17e29cfb8195478ccb",
+  "nativeNumberedFrames": 8459,
+  "fullDecodedFrames": 8139,
+  "supplementalNativeFrames": 232,
+  "targetNativeFrames": 88,
+  "derivedDiagnosticPngCopiesExcluded": 15,
+  "maxDecodedPTSDeviationMs": 1.21875,
+  "stopVerification": {
+    "server16956Gone": true,
+    "client17784Gone": true,
+    "production1976Alive": true,
+    "isolatedPort25684ListenerGone": true,
+    "serverAllDimensionsSaved": true,
+    "clientStoppingLog": true
+  }
+}

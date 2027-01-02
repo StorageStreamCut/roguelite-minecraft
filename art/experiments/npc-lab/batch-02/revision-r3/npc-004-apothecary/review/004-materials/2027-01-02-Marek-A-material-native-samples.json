@@ -1,0 +1,761 @@
+{
+  "scope": "material review from original native PNGs, not continuous animation QA",
+  "identity": {
+    "asset": "Marek-R3-A-e709ceae",
+    "source_blend_sha256": "e709ceae4cbeb880a055371d28f3d5b118282dfb9869e60fa29ed9aff7f3d7f0",
+    "motion_sha256": "abe10f6d8a8a8ee21ed42be52141aad23a7f4cb75cd123a03dd3aaa35dae4bfd",
+    "pose_sha256": "43468c67136aee6fcbdc5e72c20900193e66dfba42bfc035caa76713df87d3bc",
+    "atlas_sha256": "80359f78124050368836aad2de82dfc538254a503e7c1602a59d935e08eed843"
+  },
+  "fullTakes": [
+    {
+      "take": "body-main-1x",
+      "csv": "evidence\\Marek-R3-A-e709ceae-body-main-1x\\frames.csv",
+      "csvSHA256": "61457cb8d138da0021ea24c0a55444865f4eec01540d3f915a961aa2b064e6ca",
+      "rows": 766,
+      "observedMinSec": "0.0046875",
+      "observedMaxSec": "20.15",
+      "samples": [
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-1x\\00028.png",
+          "sha256": "80e17900677a90b8f810129e24825835550f45f0d8b37854502cf9337fcfcf78",
+          "source_sec": "0.69375",
+          "clip": "idle"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-1x\\00084.png",
+          "sha256": "ca5eebb7bd6594060e5eda3ed732776d59a29b6326d184b2d206a71fb43bfb79",
+          "source_sec": "2.1",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-1x\\00123.png",
+          "sha256": "3931db8c11fe8c8ad84edae42448cca605b4c922def4749ef33b77d6fb39be02",
+          "source_sec": "3.06015625",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-1x\\00150.png",
+          "sha256": "66c7c0bb6a1ce26ffe0353c2a917fb6ec2170085dea697934658716c4e6d0c20",
+          "source_sec": "3.74921875",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-1x\\00211.png",
+          "sha256": "a2ebb3ab842659f6dd40134ed890b2b6a13b03c8e47907396b4dee1bbb3dcb73",
+          "source_sec": "5.29609375",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-1x\\00277.png",
+          "sha256": "52357a32cc50bf288e65f4405e602b8d0eb35184d13c7ad4faa2cd426cc3b3ef",
+          "source_sec": "7.225",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-1x\\00323.png",
+          "sha256": "369ab8eab59ae7998c60d816d5e8dc773aa749e857854e4942eddcccb0d40c2f",
+          "source_sec": "8.53515625",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-1x\\00349.png",
+          "sha256": "2d21d1ac98fb79fadb837e0eb79922a6392b73dfa01f871819f46de940be0c45",
+          "source_sec": "9.28515625",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-1x\\00458.png",
+          "sha256": "b58d5b0e5bda4c27c5d2683663dc3bc7010fb800b35519a0f755c21c0d02770d",
+          "source_sec": "12.00390625",
+          "clip": "assess_specimen"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-1x\\00620.png",
+          "sha256": "9a99d79826bc34336c5fc238572d9ada95725d9a84cd3ac3d1d48c5b1c2231ee",
+          "source_sec": "16.04296875",
+          "clip": "check_vial"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-1x\\00657.png",
+          "sha256": "d1061b7d834c9fb20c3da8b6b81742199958a6813f3faf3098cdd166c04a5112",
+          "source_sec": "16.94765625",
+          "clip": "check_vial"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-1x\\00739.png",
+          "sha256": "961ea5addc561f7989cebdffc33336375bbd5b7ec7a77a86e940b20dd171cb33",
+          "source_sec": "19.50703125",
+          "clip": "idle"
+        }
+      ]
+    },
+    {
+      "take": "body-main-025x",
+      "csv": "evidence\\Marek-R3-A-e709ceae-body-main-025x\\frames.csv",
+      "csvSHA256": "2d096ca54e95c2a41f4e0b4e91eda9a35d43d42c75dbd7d4afb300d84bf7b6a4",
+      "rows": 1830,
+      "observedMinSec": "0.0017578125",
+      "observedMaxSec": "20.15",
+      "samples": [
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-025x\\00083.png",
+          "sha256": "2d20611d02fdbc766f543696a31225dc9563ce70d8da2e9221aa17961ae49ebe",
+          "source_sec": "0.7009765625",
+          "clip": "idle"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-025x\\00206.png",
+          "sha256": "3755363861445ea7bbd9d8ffa1a4feee25b6da30bcc22106a6eef58b78412d58",
+          "source_sec": "2.1009765625",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-025x\\00308.png",
+          "sha256": "8ec3d33c1f2d6b7a730e765a3fecb6ee233e577a441463fb3eb00bcb22e89996",
+          "source_sec": "3.0654296875",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-025x\\00368.png",
+          "sha256": "5fb5fe93497a0c442aa2c40efeb4e81b6dcda7cbd048b4b03cb8f97cab9bd5bd",
+          "source_sec": "3.805078125",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-025x\\00463.png",
+          "sha256": "53d3bde78859950239e027597a0f68aa89c0e4a249e0909ad867f1fe2e16640e",
+          "source_sec": "5.2810546875",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-025x\\00603.png",
+          "sha256": "9ed8ee53f79d0bb1168aaccdab424d9c37caf44f4fbf6f020bdc4e223831c563",
+          "source_sec": "7.2373046875",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-025x\\00731.png",
+          "sha256": "affc8df94aa5190d07f1563c34169ce0df54c0a4ced0a6fbe8851d483ba3f835",
+          "source_sec": "8.52421875",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-025x\\00820.png",
+          "sha256": "5d3e7d4781fc4780ce427ce53ea56f6b34a3a206a1b1d2c59f729897565ae9b9",
+          "source_sec": "9.2919921875",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-025x\\01101.png",
+          "sha256": "1f10f8bacfe5bf0ac5bb15f1f9311b2f01e062f84dbed34094dbcb57bf2ba91f",
+          "source_sec": "12.0392578125",
+          "clip": "assess_specimen"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-025x\\01399.png",
+          "sha256": "36ef88c205497e073611d7e7275b685dffb38be30acfe9666b759bc4488ca1a9",
+          "source_sec": "16.0568359375",
+          "clip": "check_vial"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-025x\\01493.png",
+          "sha256": "30a11a287b9fdf0501339d8379de4e8bd6b34f265ecf87947acb9d42b8d32a87",
+          "source_sec": "16.9482421875",
+          "clip": "check_vial"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-body-main-025x\\01770.png",
+          "sha256": "4deb5aa42eab0560f807d84dfde322e271c4b0dba51bd9d31241a472aee5e6a3",
+          "source_sec": "19.49921875",
+          "clip": "idle"
+        }
+      ]
+    },
+    {
+      "take": "path-main-1x",
+      "csv": "evidence\\Marek-R3-A-e709ceae-path-main-1x\\frames.csv",
+      "csvSHA256": "e22385277713946ae94e20854aa5773dd1ec9e936029851b1f953ce2b2424cf6",
+      "rows": 394,
+      "observedMinSec": "0.0078125",
+      "observedMaxSec": "10.0",
+      "samples": [
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-main-1x\\00083.png",
+          "sha256": "3716f957f96e3306dabf9fa753129ced4ba8cdfeffa1bacda251e6662432dcd2",
+          "source_sec": "2.10234375",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-main-1x\\00148.png",
+          "sha256": "f0e3408069dabc29c6f550c3da779bd73fe7d23d78987968ca361d86b289581f",
+          "source_sec": "3.746875",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-main-1x\\00282.png",
+          "sha256": "a080478831cd781009952646f44329e3240163e062c19cf29d547162a8aa9933",
+          "source_sec": "7.234375",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-main-1x\\00340.png",
+          "sha256": "fa180d8f2aa3d5b7bedf54b985bd988e2a733d2ea9ce1b338884e24c830b922d",
+          "source_sec": "8.64765625",
+          "clip": "turn"
+        }
+      ]
+    },
+    {
+      "take": "path-right-1x",
+      "csv": "evidence\\Marek-R3-A-e709ceae-path-right-1x\\frames.csv",
+      "csvSHA256": "18dde54baa898458c05a5ef3a4f32c4902cfc6ba6607854b01342e3a786a8a05",
+      "rows": 395,
+      "observedMinSec": "0.0",
+      "observedMaxSec": "10.0",
+      "samples": [
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-right-1x\\00085.png",
+          "sha256": "8f9de4823be8e63a40fae4168d6036b76360cbf3875cfe42c9be631e10bdee09",
+          "source_sec": "2.09765625",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-right-1x\\00153.png",
+          "sha256": "b0d95b3fde152201eef01cd822c3b97f29507f046b4b3c300659957beab93754",
+          "source_sec": "3.76328125",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-right-1x\\00288.png",
+          "sha256": "5b9d8f682a781fac75499535b0b18db5a7e3a657a9e2aca51de59d7fdf713cd7",
+          "source_sec": "7.246875",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-right-1x\\00344.png",
+          "sha256": "6f0c2e729b5f56d06d2496188a7af387989e3835e6d78cc70bbe89e306597ff9",
+          "source_sec": "8.64765625",
+          "clip": "turn_right"
+        }
+      ]
+    },
+    {
+      "take": "path-main-025x",
+      "csv": "evidence\\Marek-R3-A-e709ceae-path-main-025x\\frames.csv",
+      "csvSHA256": "a736bfdf6ede195cb4429729c7bb2a8e6608de14c241a36addd4f9c29e99895f",
+      "rows": 1343,
+      "observedMinSec": "0.0025390625",
+      "observedMaxSec": "10.0",
+      "samples": [
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-main-025x\\00310.png",
+          "sha256": "ebe374c83d6ffeb538b6fa926c95ffa661352cbd619f81eadd460c8c051d8631",
+          "source_sec": "2.098828125",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-main-025x\\00567.png",
+          "sha256": "f782f45d677009da4c535228afe6422398c8945ca9a981b3f4c3549f4b774308",
+          "source_sec": "3.75",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-main-025x\\01006.png",
+          "sha256": "4c1ce0e882f9000f80787792b89cc3385736f9d593c6b991a723443943669e4d",
+          "source_sec": "7.23984375",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-main-025x\\01179.png",
+          "sha256": "ea9e9fe482877f7309875fd92c1dc7821086ca3a1fec35dfe563aa49ab14b9ac",
+          "source_sec": "8.648046875",
+          "clip": "turn"
+        }
+      ]
+    },
+    {
+      "take": "path-right-025x",
+      "csv": "evidence\\Marek-R3-A-e709ceae-path-right-025x\\frames.csv",
+      "csvSHA256": "252573ea3838f1b0e1a97784e8cea38f4847dc332cb05d15766f00db410d1bd9",
+      "rows": 955,
+      "observedMinSec": "0.01875",
+      "observedMaxSec": "10.0",
+      "samples": [
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-right-025x\\00231.png",
+          "sha256": "e7bb4a046de8cda67c366ba8a3a8bf2e96a09d38e9ea4fd3d63e2f480b35ec33",
+          "source_sec": "2.0970703125",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-right-025x\\00342.png",
+          "sha256": "6b52e5ad990c07722e29674ceb76580f63ba6e277fd18c309ad38df0a5efe3b4",
+          "source_sec": "3.7677734375",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-right-025x\\00655.png",
+          "sha256": "3b1e0dcd2f59b9d88c16dcd8961cc36c9e6d8075d0e328b19d01a9a43cd5e3ad",
+          "source_sec": "7.241015625",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-path-right-025x\\00776.png",
+          "sha256": "0910dfa0c49b97e0a4f88cd24325745abf3789d1b5ac34dbdd6ba56e9965b6e8",
+          "source_sec": "8.648046875",
+          "clip": "turn_right"
+        }
+      ]
+    },
+    {
+      "take": "feet-walk-025x",
+      "csv": "evidence\\Marek-R3-A-e709ceae-feet-walk-025x\\frames.csv",
+      "csvSHA256": "18705aa49acf823b92e99467d7bc943f3a3651ea62a40c913497df9c0c9f86c7",
+      "rows": 369,
+      "observedMinSec": "1.6507812499999999",
+      "observedMaxSec": "5.45",
+      "samples": [
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-feet-walk-025x\\00056.png",
+          "sha256": "ea458d9c14c34673a3abf1930535e5386823440cd3d2286e0a289c534aea9788",
+          "source_sec": "2.105078125",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-feet-walk-025x\\00152.png",
+          "sha256": "06360c9a2af0af9695bc0ec0a121c3668ad5babe1b3f17d39b460c24bd747fa8",
+          "source_sec": "3.065234375",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-feet-walk-025x\\00200.png",
+          "sha256": "eeb49f877acf4ac9ee617b17ad4ccc28e7a3a991599a0669441645dde48143ba",
+          "source_sec": "3.7585937499999997",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-feet-walk-025x\\00350.png",
+          "sha256": "446ff64ed0257445474e6c68a335b588fdba1206151e0467752b5a7127419ec9",
+          "source_sec": "5.2935546875",
+          "clip": "walk"
+        }
+      ]
+    },
+    {
+      "take": "feet-brake-turn-main-025x",
+      "csv": "evidence\\Marek-R3-A-e709ceae-feet-brake-turn-main-025x\\frames.csv",
+      "csvSHA256": "8365004dc62bb18eb5bf35d98dd3bff15f7ea1b436b9854f2f6f2421cd0d8c2a",
+      "rows": 344,
+      "observedMinSec": "6.7035156250000005",
+      "observedMaxSec": "10.0",
+      "samples": [
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-feet-brake-turn-main-025x\\00057.png",
+          "sha256": "773377b6afc21341b385baa93ccee8e94f4cecc1b84e56efe3b17c6a1854a844",
+          "source_sec": "7.2400390625",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-feet-brake-turn-main-025x\\00207.png",
+          "sha256": "619b78b5fd72fd7e4219ef2c8247a3a47ae6239933d21d66889e3cd976c6db5e",
+          "source_sec": "8.5322265625",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-feet-brake-turn-main-025x\\00228.png",
+          "sha256": "6e2afc2a52ff518af36b584b0d9ad1e3e738cc402b0468362c3c46b704042893",
+          "source_sec": "8.7640625",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-feet-brake-turn-main-025x\\00285.png",
+          "sha256": "b768123b87f00a4c6f892890ece651253ec8dbe8d8159905348a6b0dc638776c",
+          "source_sec": "9.2880859375",
+          "clip": "turn"
+        }
+      ]
+    },
+    {
+      "take": "feet-brake-turn-right-025x",
+      "csv": "evidence\\Marek-R3-A-e709ceae-feet-brake-turn-right-025x\\frames.csv",
+      "csvSHA256": "c47a86138af6c6babd9b38542ee05b15661cc031a485e0f319185b4cb378654f",
+      "rows": 274,
+      "observedMinSec": "6.70234375",
+      "observedMaxSec": "10.0",
+      "samples": [
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-feet-brake-turn-right-025x\\00051.png",
+          "sha256": "05779f9568c834724281b80b74c329d27e08322324a21241ccbf7fc1345ecc11",
+          "source_sec": "7.2318359375000005",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-feet-brake-turn-right-025x\\00158.png",
+          "sha256": "78bdc45814cf6eec3af95f20d7f262a5c644cd55f87d680209369617dcd6c44f",
+          "source_sec": "8.5255859375",
+          "clip": "turn_right"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-feet-brake-turn-right-025x\\00170.png",
+          "sha256": "2acf94c68084f0ce61a8de3bb3c06f49ab4763b6ec510a895b6f9838ceab9958",
+          "source_sec": "8.7544921875",
+          "clip": "turn_right"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-feet-brake-turn-right-025x\\00206.png",
+          "sha256": "496db2c53c635f60565d2dc34e258114d90d5478e319e87c0e280259b3c17b6c",
+          "source_sec": "9.292578125",
+          "clip": "turn_right"
+        }
+      ]
+    },
+    {
+      "take": "optics-detail-1x",
+      "csv": "evidence\\Marek-R3-A-e709ceae-optics-detail-1x\\frames.csv",
+      "csvSHA256": "dcc333f349d2470a272f255191a64e0733ccfb37b389e53e9dd511ee5e2cc8ea",
+      "rows": 138,
+      "observedMinSec": "10.00234375",
+      "observedMaxSec": "14.8",
+      "samples": [
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-optics-detail-1x\\00015.png",
+          "sha256": "2bfd0e0459579a40e6917aaa5a827832f410b16d019bf1887d93e46e0368dd94",
+          "source_sec": "10.4171875",
+          "clip": "assess_specimen"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-optics-detail-1x\\00042.png",
+          "sha256": "1c76bc1c205a4e619fac9a1e12e51b753a8b4fada50deef6c8a474545355aad7",
+          "source_sec": "11.3859375",
+          "clip": "assess_specimen"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-optics-detail-1x\\00063.png",
+          "sha256": "9f43ed281082e34f436cad809331de9538e41e0000f60cedbe7415fcd312b692",
+          "source_sec": "11.9671875",
+          "clip": "assess_specimen"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-optics-detail-1x\\00128.png",
+          "sha256": "4237a7cafb5667c04eb4cdac16bfa73a9c8026ffc6e588a2a424f632e5f81ca2",
+          "source_sec": "14.3859375",
+          "clip": "assess_specimen"
+        }
+      ]
+    },
+    {
+      "take": "optics-detail-025x",
+      "csv": "evidence\\Marek-R3-A-e709ceae-optics-detail-025x\\frames.csv",
+      "csvSHA256": "92b1d4f6dc1a10a3f528319d4d78b89a196e0b1c922880c6a672b6b195af30aa",
+      "rows": 654,
+      "observedMinSec": "10.0001953125",
+      "observedMaxSec": "14.8",
+      "samples": [
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-optics-detail-025x\\00062.png",
+          "sha256": "c32a247785124f89c3389436ef3a88467cdb31062a53194765fac35c89a58318",
+          "source_sec": "10.398046875",
+          "clip": "assess_specimen"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-optics-detail-025x\\00206.png",
+          "sha256": "3676cdb41778b3e42cbb598cefbf917e04e1318bb60b7ae3a994fca3d3fc471e",
+          "source_sec": "11.3732421875",
+          "clip": "assess_specimen"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-optics-detail-025x\\00293.png",
+          "sha256": "cf8fb46bbde7ae04cc39871d290d2e4a760e63e368a3fd23c7a4f368cac6a10c",
+          "source_sec": "12.021484375",
+          "clip": "assess_specimen"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-optics-detail-025x\\00599.png",
+          "sha256": "45bcc0d1af3482df133a98a57c0d1757c4779289e4450816d6677614aa68f409",
+          "source_sec": "14.4033203125",
+          "clip": "assess_specimen"
+        }
+      ]
+    },
+    {
+      "take": "vial-detail-1x",
+      "csv": "evidence\\Marek-R3-A-e709ceae-vial-detail-1x\\frames.csv",
+      "csvSHA256": "3fa5a24bee5fb91747dbb5b4be3bc391256e39f3de6dfbb84468007392ba40f4",
+      "rows": 116,
+      "observedMinSec": "14.807031250000001",
+      "observedMaxSec": "18.45",
+      "samples": [
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-vial-detail-1x\\00009.png",
+          "sha256": "8bd80b4dbfc85ea2851e3dc9662dc9e1b2057332ad6553809478c6e49d8b79b8",
+          "source_sec": "15.103125",
+          "clip": "check_vial"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-vial-detail-1x\\00042.png",
+          "sha256": "bc85b5f479c4eab7e95a5b5a37d55bf4f9dfaeed343ce9d93ff15eaaa14cfc3e",
+          "source_sec": "16.0421875",
+          "clip": "check_vial"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-vial-detail-1x\\00061.png",
+          "sha256": "c92422612f75b6bb8afb7804c65fb3d00b778a815fdcd5a984f147af85a6aa17",
+          "source_sec": "16.5578125",
+          "clip": "check_vial"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-vial-detail-1x\\00091.png",
+          "sha256": "32f3d05f4cffc694fe9a710df86d8a9ab449ac2294c711ff62ea3eeaa195c4d0",
+          "source_sec": "17.409375",
+          "clip": "check_vial"
+        }
+      ]
+    },
+    {
+      "take": "vial-detail-025x",
+      "csv": "evidence\\Marek-R3-A-e709ceae-vial-detail-025x\\frames.csv",
+      "csvSHA256": "7ae03c65a040f7ffb842ba63e5a28b2bb65646316b68be1da02b0cf7a901b3f3",
+      "rows": 561,
+      "observedMinSec": "14.802734375",
+      "observedMaxSec": "18.45",
+      "samples": [
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-vial-detail-025x\\00050.png",
+          "sha256": "0a118666dd290ca918791de1f6e6d69d5decc0afe02deee0e0861465843580ae",
+          "source_sec": "15.10078125",
+          "clip": "check_vial"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-vial-detail-025x\\00199.png",
+          "sha256": "93792b3141ac3fc97adb357feb09bc65a31b95fc33d3f6a9a7b3e50cd99b21a4",
+          "source_sec": "16.048046875",
+          "clip": "check_vial"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-vial-detail-025x\\00280.png",
+          "sha256": "8bcc1db288348981c74fe28ca50f62263a3d6c882ee7a378336e0b358f22bdb0",
+          "source_sec": "16.55078125",
+          "clip": "check_vial"
+        },
+        {
+          "png": "evidence\\Marek-R3-A-e709ceae-vial-detail-025x\\00418.png",
+          "sha256": "2da09307f373da8992c71bb1bcc97b8ab1b191ce9276806a7f10bd1352fe3931",
+          "source_sec": "17.4248046875",
+          "clip": "check_vial"
+        }
+      ]
+    }
+  ],
+  "targeted": [
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-turn-upper-authored-marek-feet-detail\\00002.png",
+      "sha256": "1532ba6a9802b6ede112cb821fcc3bf1308801c49babce9a2001a9f1620a8039",
+      "source_sec": 8.65,
+      "take": "Marek-R3-A-e709ceae-turn-upper-authored-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-turn-upper-export-marek-feet-detail\\00001.png",
+      "sha256": "57b9387d1cced71abd4a381f6b4bfb03a9bb6ca6e64006cdc2c39e2d79186f15",
+      "source_sec": 8.6625,
+      "take": "Marek-R3-A-e709ceae-turn-upper-export-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-turn-sole-worst-marek-feet-detail\\00001.png",
+      "sha256": "b44ba3d0d7675c900fc08063033667e12041f6a3376646140cd5fba1b6b66888",
+      "source_sec": 9.2875,
+      "take": "Marek-R3-A-e709ceae-turn-sole-worst-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-turn-min-clearance-marek-feet-detail\\00001.png",
+      "sha256": "58f52eeb195f644e905370a7470cd20a5b74731363dcce67146756fcffe06835",
+      "source_sec": 8.529166666666667,
+      "take": "Marek-R3-A-e709ceae-turn-min-clearance-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-ankle-turn-core-residual-marek-feet-detail\\00002.png",
+      "sha256": "80342c985ec423109d883f15a65ba6fc4b451318279a9cd2820c59c48af0ab24",
+      "source_sec": 8.7666667,
+      "take": "Marek-R3-A-e709ceae-ankle-turn-core-residual-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-ankle-turn-r-marek-feet-detail\\00001.png",
+      "sha256": "233983e35ac509ac2f2ec3d6fd7828ed013e01476064fb3045ddf7b7e6495884",
+      "source_sec": 9.0583333,
+      "take": "Marek-R3-A-e709ceae-ankle-turn-r-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-ankle-turn-l-marek-feet-detail\\00001.png",
+      "sha256": "74353ffc3899fcf40bac8ce3bab75b1471943eb9fc748ec12be1373942311723",
+      "source_sec": 9.6,
+      "take": "Marek-R3-A-e709ceae-ankle-turn-l-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-right-turn-upper-authored-marek-feet-detail\\00001.png",
+      "sha256": "844009cb1efac237d4e2961b298778cb985f6f9cda2b837a4be81484e004aea9",
+      "source_sec": 8.65,
+      "take": "Marek-R3-A-e709ceae-right-turn-upper-authored-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-right-turn-upper-export-marek-feet-detail\\00001.png",
+      "sha256": "3d160c37804afdcce73499177e5c9aa0d70eb7cbca28bb4008a4b01524d5356e",
+      "source_sec": 8.6625,
+      "take": "Marek-R3-A-e709ceae-right-turn-upper-export-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-right-turn-sole-worst-marek-feet-detail\\00001.png",
+      "sha256": "aaaf39837b33bb34817423a87671f1bee32fff068fd35ef2b745f785b3e32526",
+      "source_sec": 9.2875,
+      "take": "Marek-R3-A-e709ceae-right-turn-sole-worst-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-right-turn-min-clearance-marek-feet-detail\\00002.png",
+      "sha256": "d704d67e215342c644e7fbbdbdb48341f69d624ef353a4e05b570d1d1b9a9a26",
+      "source_sec": 8.529166666666667,
+      "take": "Marek-R3-A-e709ceae-right-turn-min-clearance-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-right-ankle-turn-core-residual-marek-feet-detail\\00001.png",
+      "sha256": "71f517e7c3be9fd8b114880cc0e2ec37bc1798f34d50075f969e3556b2aeb1d8",
+      "source_sec": 8.7666667,
+      "take": "Marek-R3-A-e709ceae-right-ankle-turn-core-residual-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-right-ankle-turn-r-marek-feet-detail\\00001.png",
+      "sha256": "fcef03f884149c4842f7680a7b20b273f1b109d80a5888af287f261812ed3dfb",
+      "source_sec": 9.0583333,
+      "take": "Marek-R3-A-e709ceae-right-ankle-turn-r-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-right-ankle-turn-l-marek-feet-detail\\00001.png",
+      "sha256": "9e38362e303a11f56afab07da79839aed74ee6fb7492b705be628173598590d5",
+      "source_sec": 9.6,
+      "take": "Marek-R3-A-e709ceae-right-ankle-turn-l-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-ankle-brake-marek-feet-detail\\00001.png",
+      "sha256": "8c4d086ed881dbecec253c5ef939071bc1c58c1fe11d24cd31edb7c3bb083001",
+      "source_sec": 7.2375,
+      "take": "Marek-R3-A-e709ceae-ankle-brake-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-ankle-walk-r-marek-feet-detail\\00001.png",
+      "sha256": "791473242ae252e1e4aef08891264144e200db8d680b6ebe1faebfc014f3d022",
+      "source_sec": 3.75,
+      "take": "Marek-R3-A-e709ceae-ankle-walk-r-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-ankle-walk-l-marek-feet-detail\\00002.png",
+      "sha256": "1fdb70cf634d40bc8a26599015738476c9826668cfc160a6e83c73ff25962979",
+      "source_sec": 3.0625,
+      "take": "Marek-R3-A-e709ceae-ankle-walk-l-marek-feet-detail"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-elbow-assess-l-marek-optics-alt\\00001.png",
+      "sha256": "10f8019f6c5d861b4bfe09d68f942b4549331491d1778f76067062a99d11e270",
+      "source_sec": 12.0208333,
+      "take": "Marek-R3-A-e709ceae-elbow-assess-l-marek-optics-alt"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-elbow-assess-l-central-marek-optics-alt\\00002.png",
+      "sha256": "55bd77eba1c9e57b6daabf870b704e57939f601d53bbee6f813f66b4b87c9f9e",
+      "source_sec": 11.375,
+      "take": "Marek-R3-A-e709ceae-elbow-assess-l-central-marek-optics-alt"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-elbow-check-r-marek-vial\\00001.png",
+      "sha256": "54d94bc5de5cfe4488935e48fcd5cbc797e21a5cd408ab098e3579574c775cab",
+      "source_sec": 16.05,
+      "take": "Marek-R3-A-e709ceae-elbow-check-r-marek-vial"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-elbow-check-r-broad-marek-vial-alt\\00002.png",
+      "sha256": "edad4066b62d8bb782c4280a346ef2959e98e58a7d68c19b7bf063c58ec48edf",
+      "source_sec": 17.425,
+      "take": "Marek-R3-A-e709ceae-elbow-check-r-broad-marek-vial-alt"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-wrist-assess-l-marek-optics-alt\\00002.png",
+      "sha256": "2e0d878fb6f144d1820e5d8e60d1a0ad8470412e6c69518369df3eeebe73b340",
+      "source_sec": 14.3125,
+      "take": "Marek-R3-A-e709ceae-wrist-assess-l-marek-optics-alt"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-wrist-check-r-marek-vial\\00001.png",
+      "sha256": "3ce7bd9247091560d6e2b4ecaa80316c8107a3b29bdd37f7fa4eb54914ef2fb7",
+      "source_sec": 17.5083333,
+      "take": "Marek-R3-A-e709ceae-wrist-check-r-marek-vial"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-optics-focus-marek-optics-alt\\00001.png",
+      "sha256": "7a5a9a3dc01b5c0be0cc721858f5d995d71b2935bf7a5aa54d1f177b9069d9f5",
+      "source_sec": 12.1,
+      "take": "Marek-R3-A-e709ceae-optics-focus-marek-optics-alt"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-optics-second-marek-optics-alt\\00001.png",
+      "sha256": "ab5cd7076a6a925b49975040d21ab2e384d27a54cfeab6b9f6c09411b4b0a84a",
+      "source_sec": 13.0,
+      "take": "Marek-R3-A-e709ceae-optics-second-marek-optics-alt"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-vial-press-marek-vial\\00001.png",
+      "sha256": "947f7fc0eb7e1a969094c5f7294889a1feb617c84b4f99382e1b901f5ad73af8",
+      "source_sec": 16.55,
+      "take": "Marek-R3-A-e709ceae-vial-press-marek-vial"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-vial-press-marek-vial-alt\\00002.png",
+      "sha256": "79d76739cfa817338b058887c024cc1160b6adabf79da9636377cc439be137a0",
+      "source_sec": 16.55,
+      "take": "Marek-R3-A-e709ceae-vial-press-marek-vial-alt"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-vial-twist-marek-vial\\00001.png",
+      "sha256": "c35337599c69ee5a9208c636562f29c0fd5179d205cc841cde3d17fa1175356c",
+      "source_sec": 16.95,
+      "take": "Marek-R3-A-e709ceae-vial-twist-marek-vial"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-vial-twist-marek-vial-alt\\00001.png",
+      "sha256": "ae7fd57abb8dad1b0a7d5348820e522f4965617197988e5ff3d4573479acd963",
+      "source_sec": 16.95,
+      "take": "Marek-R3-A-e709ceae-vial-twist-marek-vial-alt"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-neutral-front\\00001.png",
+      "sha256": "d44a12baf41d2430b63bd93e1891a5b85ddd268c566dc35bb0f3d370c9186d94",
+      "source_sec": 0.7,
+      "take": "Marek-R3-A-e709ceae-neutral-front"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-neutral-side\\00001.png",
+      "sha256": "a81234247f28e6d069a405fd2d30d8a92924b7974fbb8feb79f07c3f88b41fe2",
+      "source_sec": 0.7,
+      "take": "Marek-R3-A-e709ceae-neutral-side"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-neutral-back\\00002.png",
+      "sha256": "6f2ec17397fc43f485f20ecb5a2a878799c1f2475532ac0289c80be78a0bcdf1",
+      "source_sec": 0.7,
+      "take": "Marek-R3-A-e709ceae-neutral-back"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-hem-gait-three\\00002.png",
+      "sha256": "89b8977fc0360987b7b6cb6ac200e70447bead13c59b8f4ef14f799a3da914c7",
+      "source_sec": 3.4,
+      "take": "Marek-R3-A-e709ceae-hem-gait-three"
+    },
+    {
+      "png": "evidence\\Marek-R3-A-e709ceae-hem-gait-back\\00001.png",
+      "sha256": "87a2caddbf7b1c4e8eaa6f16d34d9945adc51e06161fe8674b63e3b70fee586d",
+      "source_sec": 3.4,
+      "take": "Marek-R3-A-e709ceae-hem-gait-back"
+    }
+  ],
+  "targetIndexSHA256": "b3f2e7e8d8c3515e4d617451d0c984466b531334ab2d09ffc64a54dd9c3570c6",
+  "warmup": {
+    "png": "evidence\\Marek-R3-A-e709ceae-warmup\\00001.png",
+    "sha256": "64bb1c5de5c80911e0a351a71199961006ea41f5baa0ffb5e1dc83711905f0a6"
+  }
+}

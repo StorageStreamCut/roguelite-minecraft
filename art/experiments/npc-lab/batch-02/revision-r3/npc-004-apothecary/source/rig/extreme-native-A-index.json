@@ -1,0 +1,126 @@
+[
+  [
+    "knee_r",
+    {
+      "angle": 64.82112377393769,
+      "frame": 546,
+      "local": 1.0832030773162842,
+      "source": 6.533203125,
+      "take": "Marek-R3-A-e709ceae-body-main-025x",
+      "pngSha256": "180e79a5098ff26a6c7bbfa5639cc14d2145ae1e27c76f40f3cea5f87492f738"
+    }
+  ],
+  [
+    "knee_l",
+    {
+      "angle": 64.74985867697838,
+      "frame": 308,
+      "local": 0.4162109374999998,
+      "source": 3.1662109375,
+      "take": "Marek-R3-A-e709ceae-path-right-025x",
+      "pngSha256": "32da96b3af89a0896e395c7ddacbba027eac8ea8b6c8b26925df5010cad6e642"
+    }
+  ],
+  [
+    "ankle_r",
+    {
+      "angle": 37.232682639943775,
+      "frame": 1,
+      "local": 1.0,
+      "source": 3.75,
+      "take": "Marek-R3-A-e709ceae-ankle-walk-r-feet",
+      "pngSha256": "265650bd6d19ffb42bb3f757422c8cbf9c4e756e82ff5666616120ba9dc8dc66"
+    }
+  ],
+  [
+    "ankle_l",
+    {
+      "angle": 39.84548262278161,
+      "frame": 2,
+      "local": 0.4374999284744261,
+      "source": 7.2375,
+      "take": "Marek-R3-A-e709ceae-ankle-brake-feet",
+      "pngSha256": "4577c581c3895f26b299499c8fcc859fd2f6ea0a7b693b9c230fbad60f7d190e"
+    }
+  ],
+  [
+    "elbow_r",
+    {
+      "angle": 115.154120084517,
+      "frame": 51,
+      "local": 1.2299801588058479,
+      "source": 16.02998046875,
+      "take": "Marek-R3-A-e709ceae-elbow-check-r-flicker-vial",
+      "pngSha256": "262c7fb27a6d1a91e5cd389b0e50a534e9388b0956f79b87fa17d23e88e6b5ac"
+    }
+  ],
+  [
+    "elbow_l",
+    {
+      "angle": 101.30096272497862,
+      "frame": 286,
+      "local": 1.9773436307907097,
+      "source": 11.97734375,
+      "take": "Marek-R3-A-e709ceae-optics-detail-025x",
+      "pngSha256": "c26559c282dcc37501d74b5d4b99739530d27a2eb2639c9a0e2ae27977cd4693"
+    }
+  ],
+  [
+    "wrist_r",
+    {
+      "angle": 119.70379145700153,
+      "frame": 660,
+      "local": 2.214843440055848,
+      "source": 17.01484375,
+      "take": "Marek-R3-A-e709ceae-body-main-1x",
+      "pngSha256": "dc9c1bddc5b84be8cc77b53d274ae7b6a0a36395d27ef1e23b318d3f902ae238"
+    }
+  ],
+  [
+    "wrist_l",
+    {
+      "angle": 139.50152014294918,
+      "frame": 286,
+      "local": 1.9773436307907097,
+      "source": 11.97734375,
+      "take": "Marek-R3-A-e709ceae-optics-detail-025x",
+      "pngSha256": "c26559c282dcc37501d74b5d4b99739530d27a2eb2639c9a0e2ae27977cd4693"
+    }
+  ],
+  [
+    "focus",
+    {
+      "take": "Marek-R3-A-e709ceae-optics-detail-025x",
+      "frame": 293,
+      "source": 12.021484375,
+      "pngSha256": "cf8fb46bbde7ae04cc39871d290d2e4a760e63e368a3fd23c7a4f368cac6a10c"
+    }
+  ],
+  [
+    "second",
+    {
+      "take": "Marek-R3-A-e709ceae-optics-detail-025x",
+      "frame": 422,
+      "source": 12.95234375,
+      "pngSha256": "14e4e210d6118c92692ebc1cfe01578bc9f15e03da28350c2f745d112e0964f8"
+    }
+  ],
+  [
+    "press",
+    {
+      "take": "Marek-R3-A-e709ceae-vial-detail-025x",
+      "frame": 300,
+      "source": 16.6779296875,
+      "pngSha256": "b866a46de9fbbc5ad32309766cab35dd75c86560fb4d4f3288d6c139b28614fa"
+    }
+  ],
+  [
+    "twist",
+    {
+      "take": "Marek-R3-A-e709ceae-vial-detail-025x",
+      "frame": 353,
+      "source": 17.0158203125,
+      "pngSha256": "6c8dbc60a8de2ee7f9c636819196c2e6bc5c61da72e181fbf52f0ddce4a686cd"
+    }
+  ]
+]

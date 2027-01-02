@@ -1,0 +1,699 @@
+{
+  "scope": "exact Marek R3 A native target only; no owner approval",
+  "identity": {
+    "scope": "isolated Marek exact R3-A target-only native install; old files backed up; no client or server started",
+    "asset": "Marek-R3-A-e709ceae",
+    "takeKeyPrefix": "Marek-R3-A-e709ceae-",
+    "sourceBlendSHA256": "e709ceae4cbeb880a055371d28f3d5b118282dfb9869e60fa29ed9aff7f3d7f0",
+    "motionSHA256": "abe10f6d8a8a8ee21ed42be52141aad23a7f4cb75cd123a03dd3aaa35dae4bfd",
+    "poseSHA256": "43468c67136aee6fcbdc5e72c20900193e66dfba42bfc035caa76713df87d3bc",
+    "atlasSHA256": "80359f78124050368836aad2de82dfc538254a503e7c1602a59d935e08eed843",
+    "jarSHA256": "e615c1fbc2600c4cf59c328ae635772fd63d618b1d115f918291e393d0baf23e",
+    "previousFiles": {
+      "active.txt": "fafe41bcb70ea3592fd9c86f633bcaa35741702eb9423baf8dacd39d1e6523df",
+      "take.json": "8797ab1d39d3dd5fc10c47bd183b25b7bfda7747eaf0b42fa72c73497c96b92e",
+      "client/mods/lastcitadel-0.1.0.jar": "e615c1fbc2600c4cf59c328ae635772fd63d618b1d115f918291e393d0baf23e",
+      "server/mods/lastcitadel-0.1.0.jar": "e615c1fbc2600c4cf59c328ae635772fd63d618b1d115f918291e393d0baf23e",
+      "client/config/iris.properties": "72c781beeac3a302e744e7fbeca091a00f6289b06c096e5fd45d06fc1b615682",
+      "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+      "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+      "logs/client.console.log": "7e7874cf0f1b7c8d703e461d9ff4809a193cac1ee79e47a7965790845fd4dffe",
+      "logs/server.console.log": "9de5e76e055fc6433598f35af357e43f17feda39a1362c26c6fe3fc27b1f6342",
+      "evidence/client-process.json": "7024b018f91bf9fb2b42693cb1444dbadc4fbe088b42c0f2d95ad0125ee6614b",
+      "evidence/server-process.json": "14ee7ffac77e041296e371c87b30e647e86c49e31e78e26aee84dd2886453a89"
+    },
+    "plainShaderProfile": true
+  },
+  "targets": [
+    {
+      "take": "Marek-R3-A-e709ceae-turn-upper-authored-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.65,
+      "actual": 8.65,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-turn-upper-authored-feet\\00001.png",
+      "sha256": "6e0aaf8c19b52e5c747ec88cb8714446cd63e3893c97202c0c5500dba5a9f9ac",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-turn-upper-authored-marek-feet-detail",
+      "variant": "main",
+      "view": "marek-feet-detail",
+      "target": 8.65,
+      "actual": 8.65,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-turn-upper-authored-marek-feet-detail\\00002.png",
+      "sha256": "1532ba6a9802b6ede112cb821fcc3bf1308801c49babce9a2001a9f1620a8039",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-turn-upper-export-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.6625,
+      "actual": 8.6625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-turn-upper-export-feet\\00001.png",
+      "sha256": "5a889443aebf8737f245a8c12cec7329691f577aa0db09048a89cf763735c2e4",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-turn-upper-export-marek-feet-detail",
+      "variant": "main",
+      "view": "marek-feet-detail",
+      "target": 8.6625,
+      "actual": 8.6625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-turn-upper-export-marek-feet-detail\\00001.png",
+      "sha256": "57b9387d1cced71abd4a381f6b4bfb03a9bb6ca6e64006cdc2c39e2d79186f15",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-turn-upper-export-marek-path",
+      "variant": "main",
+      "view": "marek-path",
+      "target": 8.6625,
+      "actual": 8.6625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-turn-upper-export-marek-path\\00001.png",
+      "sha256": "322ef72ca6e798d71e387f668b3a729711059c48fb3f6f045d1439685bc78026",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-turn-sole-worst-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 9.2875,
+      "actual": 9.2875,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-turn-sole-worst-feet\\00001.png",
+      "sha256": "0a82891e9f58bbc1b3f699a42d82504fb5f1e5bdf77aa8602659587d6fbd080f",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-turn-sole-worst-marek-feet-detail",
+      "variant": "main",
+      "view": "marek-feet-detail",
+      "target": 9.2875,
+      "actual": 9.2875,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-turn-sole-worst-marek-feet-detail\\00001.png",
+      "sha256": "b44ba3d0d7675c900fc08063033667e12041f6a3376646140cd5fba1b6b66888",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-turn-min-clearance-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.529166666666667,
+      "actual": 8.529166666666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-turn-min-clearance-feet\\00002.png",
+      "sha256": "b4863172f020c2a0bcaaecaaa2f11c2143367fbac8f44d1ab91907e747fb4462",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-turn-min-clearance-marek-feet-detail",
+      "variant": "main",
+      "view": "marek-feet-detail",
+      "target": 8.529166666666667,
+      "actual": 8.529166666666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-turn-min-clearance-marek-feet-detail\\00001.png",
+      "sha256": "58f52eeb195f644e905370a7470cd20a5b74731363dcce67146756fcffe06835",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-ankle-turn-core-residual-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.7666667,
+      "actual": 8.7666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-ankle-turn-core-residual-feet\\00002.png",
+      "sha256": "93e1ae6de45dab3628405cfee45be46f07f58fe0c15b3516b2fde3cc15d073d7",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-ankle-turn-core-residual-marek-feet-detail",
+      "variant": "main",
+      "view": "marek-feet-detail",
+      "target": 8.7666667,
+      "actual": 8.7666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-ankle-turn-core-residual-marek-feet-detail\\00002.png",
+      "sha256": "80342c985ec423109d883f15a65ba6fc4b451318279a9cd2820c59c48af0ab24",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-ankle-turn-core-residual-marek-path",
+      "variant": "main",
+      "view": "marek-path",
+      "target": 8.7666667,
+      "actual": 8.7666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-ankle-turn-core-residual-marek-path\\00001.png",
+      "sha256": "34ce41ae463d1fa0f7da798b5a75681662e355dec13e6b2e35a16942dc8fbc45",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-ankle-turn-r-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 9.0583333,
+      "actual": 9.0583333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-ankle-turn-r-feet\\00001.png",
+      "sha256": "4a07056f4908d82c6794473b974ea374d8c0815c6b66de5d3692cd376366a8c3",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-ankle-turn-r-marek-feet-detail",
+      "variant": "main",
+      "view": "marek-feet-detail",
+      "target": 9.0583333,
+      "actual": 9.0583333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-ankle-turn-r-marek-feet-detail\\00001.png",
+      "sha256": "233983e35ac509ac2f2ec3d6fd7828ed013e01476064fb3045ddf7b7e6495884",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-ankle-turn-l-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 9.6,
+      "actual": 9.6,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-ankle-turn-l-feet\\00002.png",
+      "sha256": "32d8121d07ea30a473f8d8031ee51635dc6034ddd47c682dd7afac8ee903b82a",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-ankle-turn-l-marek-feet-detail",
+      "variant": "main",
+      "view": "marek-feet-detail",
+      "target": 9.6,
+      "actual": 9.6,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-ankle-turn-l-marek-feet-detail\\00001.png",
+      "sha256": "74353ffc3899fcf40bac8ce3bab75b1471943eb9fc748ec12be1373942311723",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-turn-upper-authored-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.65,
+      "actual": 8.65,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-turn-upper-authored-feet\\00001.png",
+      "sha256": "c98316a2379b4cea1d092dc87a0cbce1eb6114992c098d8d529dfb8e089c983a",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-turn-upper-authored-marek-feet-detail",
+      "variant": "turn_right",
+      "view": "marek-feet-detail",
+      "target": 8.65,
+      "actual": 8.65,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-turn-upper-authored-marek-feet-detail\\00001.png",
+      "sha256": "844009cb1efac237d4e2961b298778cb985f6f9cda2b837a4be81484e004aea9",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-turn-upper-export-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.6625,
+      "actual": 8.6625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-turn-upper-export-feet\\00002.png",
+      "sha256": "a9c9e1c90a68b59573c1268f5cda4b5a6230d0880cbe588271585e4758999540",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-turn-upper-export-marek-feet-detail",
+      "variant": "turn_right",
+      "view": "marek-feet-detail",
+      "target": 8.6625,
+      "actual": 8.6625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-turn-upper-export-marek-feet-detail\\00001.png",
+      "sha256": "3d160c37804afdcce73499177e5c9aa0d70eb7cbca28bb4008a4b01524d5356e",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-turn-upper-export-marek-path",
+      "variant": "turn_right",
+      "view": "marek-path",
+      "target": 8.6625,
+      "actual": 8.6625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-turn-upper-export-marek-path\\00001.png",
+      "sha256": "1a401c69ce3d56676a8b3cf0f5433616a6a78ce0e6046268f025ec5d51ee88a7",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-turn-sole-worst-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 9.2875,
+      "actual": 9.2875,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-turn-sole-worst-feet\\00002.png",
+      "sha256": "622df03fde5e7dcc14e09eb4de7582abad72198710f4482e021a6c76152cac17",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-turn-sole-worst-marek-feet-detail",
+      "variant": "turn_right",
+      "view": "marek-feet-detail",
+      "target": 9.2875,
+      "actual": 9.2875,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-turn-sole-worst-marek-feet-detail\\00001.png",
+      "sha256": "aaaf39837b33bb34817423a87671f1bee32fff068fd35ef2b745f785b3e32526",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-turn-min-clearance-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.529166666666667,
+      "actual": 8.529166666666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-turn-min-clearance-feet\\00001.png",
+      "sha256": "aeb77e2613aafc406b6eea8c48b27c852f94193d57f733acc567ae1ac751455f",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-turn-min-clearance-marek-feet-detail",
+      "variant": "turn_right",
+      "view": "marek-feet-detail",
+      "target": 8.529166666666667,
+      "actual": 8.529166666666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-turn-min-clearance-marek-feet-detail\\00002.png",
+      "sha256": "d704d67e215342c644e7fbbdbdb48341f69d624ef353a4e05b570d1d1b9a9a26",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-ankle-turn-core-residual-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.7666667,
+      "actual": 8.7666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-ankle-turn-core-residual-feet\\00001.png",
+      "sha256": "8ed28417fe9b998f9dbe844c8a0da41575acd3a37ba685731f0bdafb2759bf1d",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-ankle-turn-core-residual-marek-feet-detail",
+      "variant": "turn_right",
+      "view": "marek-feet-detail",
+      "target": 8.7666667,
+      "actual": 8.7666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-ankle-turn-core-residual-marek-feet-detail\\00001.png",
+      "sha256": "71f517e7c3be9fd8b114880cc0e2ec37bc1798f34d50075f969e3556b2aeb1d8",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-ankle-turn-core-residual-marek-path",
+      "variant": "turn_right",
+      "view": "marek-path",
+      "target": 8.7666667,
+      "actual": 8.7666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-ankle-turn-core-residual-marek-path\\00001.png",
+      "sha256": "b7ad412286a2f4fe0447e2b840bde5d0dd826081ee31505358be179d55733937",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-ankle-turn-r-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 9.0583333,
+      "actual": 9.0583333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-ankle-turn-r-feet\\00002.png",
+      "sha256": "1f14b9cd8c76acab7d4c91f3875a7c6c35cc8796db57aa51a80991d65158f9a2",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-ankle-turn-r-marek-feet-detail",
+      "variant": "turn_right",
+      "view": "marek-feet-detail",
+      "target": 9.0583333,
+      "actual": 9.0583333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-ankle-turn-r-marek-feet-detail\\00001.png",
+      "sha256": "fcef03f884149c4842f7680a7b20b273f1b109d80a5888af287f261812ed3dfb",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-ankle-turn-l-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 9.6,
+      "actual": 9.6,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-ankle-turn-l-feet\\00001.png",
+      "sha256": "66b7d4bfb347de001ac04496280b9089b57675c75ca5a3dddbf3fd03504aaa6f",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-right-ankle-turn-l-marek-feet-detail",
+      "variant": "turn_right",
+      "view": "marek-feet-detail",
+      "target": 9.6,
+      "actual": 9.6,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-right-ankle-turn-l-marek-feet-detail\\00001.png",
+      "sha256": "9e38362e303a11f56afab07da79839aed74ee6fb7492b705be628173598590d5",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-ankle-brake-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 7.2375,
+      "actual": 7.2375,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-ankle-brake-feet\\00002.png",
+      "sha256": "4577c581c3895f26b299499c8fcc859fd2f6ea0a7b693b9c230fbad60f7d190e",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-ankle-brake-marek-feet-detail",
+      "variant": "main",
+      "view": "marek-feet-detail",
+      "target": 7.2375,
+      "actual": 7.2375,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-ankle-brake-marek-feet-detail\\00001.png",
+      "sha256": "8c4d086ed881dbecec253c5ef939071bc1c58c1fe11d24cd31edb7c3bb083001",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-ankle-walk-r-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 3.75,
+      "actual": 3.75,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-ankle-walk-r-feet\\00001.png",
+      "sha256": "265650bd6d19ffb42bb3f757422c8cbf9c4e756e82ff5666616120ba9dc8dc66",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-ankle-walk-r-marek-feet-detail",
+      "variant": "main",
+      "view": "marek-feet-detail",
+      "target": 3.75,
+      "actual": 3.75,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-ankle-walk-r-marek-feet-detail\\00001.png",
+      "sha256": "791473242ae252e1e4aef08891264144e200db8d680b6ebe1faebfc014f3d022",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-ankle-walk-l-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 3.0625,
+      "actual": 3.0625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-ankle-walk-l-feet\\00001.png",
+      "sha256": "eb5f96d1be661c9066385175364debc2192683acc2978ba84a50381c88108ba9",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-ankle-walk-l-marek-feet-detail",
+      "variant": "main",
+      "view": "marek-feet-detail",
+      "target": 3.0625,
+      "actual": 3.0625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-ankle-walk-l-marek-feet-detail\\00002.png",
+      "sha256": "1fdb70cf634d40bc8a26599015738476c9826668cfc160a6e83c73ff25962979",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-elbow-assess-l-front",
+      "variant": "main",
+      "view": "front",
+      "target": 12.0208333,
+      "actual": 12.0208333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-elbow-assess-l-front\\00001.png",
+      "sha256": "babe5726d9fa46d59e106809b0b6e138dc98577c9143f69216e3c626cfba1cd4",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-elbow-assess-l-back",
+      "variant": "main",
+      "view": "back",
+      "target": 12.0208333,
+      "actual": 12.0208333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-elbow-assess-l-back\\00001.png",
+      "sha256": "83bd00d2bbee7c02f7430ccb64ff0a49902171f7651d9e19ee9dbcfdcada44ba",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-elbow-assess-l-marek-optics-alt",
+      "variant": "main",
+      "view": "marek-optics-alt",
+      "target": 12.0208333,
+      "actual": 12.0208333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-elbow-assess-l-marek-optics-alt\\00001.png",
+      "sha256": "10f8019f6c5d861b4bfe09d68f942b4549331491d1778f76067062a99d11e270",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-elbow-assess-l-central-front",
+      "variant": "main",
+      "view": "front",
+      "target": 11.375,
+      "actual": 11.375,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-elbow-assess-l-central-front\\00001.png",
+      "sha256": "54178e115fc7b1c4aa46cf02896c275d640d195ac68a8b037362a2f09c033f8d",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-elbow-assess-l-central-back",
+      "variant": "main",
+      "view": "back",
+      "target": 11.375,
+      "actual": 11.375,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-elbow-assess-l-central-back\\00002.png",
+      "sha256": "4981611dcd5f4d99be0475b7fca4fe6e90cc5b114f1685201472ba0f34041838",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-elbow-assess-l-central-marek-optics-alt",
+      "variant": "main",
+      "view": "marek-optics-alt",
+      "target": 11.375,
+      "actual": 11.375,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-elbow-assess-l-central-marek-optics-alt\\00002.png",
+      "sha256": "55bd77eba1c9e57b6daabf870b704e57939f601d53bbee6f813f66b4b87c9f9e",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-elbow-check-r-front",
+      "variant": "main",
+      "view": "front",
+      "target": 16.05,
+      "actual": 16.05,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-elbow-check-r-front\\00002.png",
+      "sha256": "22b3422ad4e6c41f8959461826f8dbed00cd4970fed6f178d1917fbeeab998d4",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-elbow-check-r-back",
+      "variant": "main",
+      "view": "back",
+      "target": 16.05,
+      "actual": 16.05,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-elbow-check-r-back\\00002.png",
+      "sha256": "0e46a850313c4250057c3203b1df992486c5f2b58316daeaeb5bba9af77580b9",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-elbow-check-r-marek-vial",
+      "variant": "main",
+      "view": "marek-vial",
+      "target": 16.05,
+      "actual": 16.05,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-elbow-check-r-marek-vial\\00001.png",
+      "sha256": "54d94bc5de5cfe4488935e48fcd5cbc797e21a5cd408ab098e3579574c775cab",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-elbow-check-r-broad-front",
+      "variant": "main",
+      "view": "front",
+      "target": 17.425,
+      "actual": 17.425,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-elbow-check-r-broad-front\\00001.png",
+      "sha256": "3ab045292cd4b5b9c049800be42a9fa80a4933b40907ae56ba5d6c3d0d259af9",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-elbow-check-r-broad-back",
+      "variant": "main",
+      "view": "back",
+      "target": 17.425,
+      "actual": 17.425,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-elbow-check-r-broad-back\\00001.png",
+      "sha256": "0b28050549acd898ff9711bce6f200fe16834dcc0896c0f0f0585eff0257e262",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-elbow-check-r-broad-marek-vial-alt",
+      "variant": "main",
+      "view": "marek-vial-alt",
+      "target": 17.425,
+      "actual": 17.425,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-elbow-check-r-broad-marek-vial-alt\\00002.png",
+      "sha256": "edad4066b62d8bb782c4280a346ef2959e98e58a7d68c19b7bf063c58ec48edf",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-wrist-assess-l-front",
+      "variant": "main",
+      "view": "front",
+      "target": 14.3125,
+      "actual": 14.3125,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-wrist-assess-l-front\\00001.png",
+      "sha256": "b420a13d3acedd66de4da7d6a17bfe759fc1c8fbe0363d4c6ed7d1fcb793dab4",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-wrist-assess-l-marek-optics-alt",
+      "variant": "main",
+      "view": "marek-optics-alt",
+      "target": 14.3125,
+      "actual": 14.3125,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-wrist-assess-l-marek-optics-alt\\00002.png",
+      "sha256": "2e0d878fb6f144d1820e5d8e60d1a0ad8470412e6c69518369df3eeebe73b340",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-wrist-check-r-front",
+      "variant": "main",
+      "view": "front",
+      "target": 17.5083333,
+      "actual": 17.5083333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-wrist-check-r-front\\00001.png",
+      "sha256": "6da9898bb4af9e5c07df97c911667c5a8bdb3d8dcb764cd13feb11833ce50d55",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-wrist-check-r-marek-vial",
+      "variant": "main",
+      "view": "marek-vial",
+      "target": 17.5083333,
+      "actual": 17.5083333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-wrist-check-r-marek-vial\\00001.png",
+      "sha256": "3ce7bd9247091560d6e2b4ecaa80316c8107a3b29bdd37f7fa4eb54914ef2fb7",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-optics-focus-marek-optics",
+      "variant": "main",
+      "view": "marek-optics",
+      "target": 12.1,
+      "actual": 12.1,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-optics-focus-marek-optics\\00001.png",
+      "sha256": "a293ae24954f2c36f092c691e108fc1de0bc3341c4011743c3579aa143089ad3",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-optics-focus-marek-optics-alt",
+      "variant": "main",
+      "view": "marek-optics-alt",
+      "target": 12.1,
+      "actual": 12.1,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-optics-focus-marek-optics-alt\\00001.png",
+      "sha256": "7a5a9a3dc01b5c0be0cc721858f5d995d71b2935bf7a5aa54d1f177b9069d9f5",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-optics-second-marek-optics",
+      "variant": "main",
+      "view": "marek-optics",
+      "target": 13.0,
+      "actual": 13.0,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-optics-second-marek-optics\\00001.png",
+      "sha256": "708c1e0d2098192f6fc620da613fa1f0d0b08c0ba9af2f7e35196f9733d1e34a",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-optics-second-marek-optics-alt",
+      "variant": "main",
+      "view": "marek-optics-alt",
+      "target": 13.0,
+      "actual": 13.0,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-optics-second-marek-optics-alt\\00001.png",
+      "sha256": "ab5cd7076a6a925b49975040d21ab2e384d27a54cfeab6b9f6c09411b4b0a84a",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-vial-press-marek-vial",
+      "variant": "main",
+      "view": "marek-vial",
+      "target": 16.55,
+      "actual": 16.55,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-vial-press-marek-vial\\00001.png",
+      "sha256": "947f7fc0eb7e1a969094c5f7294889a1feb617c84b4f99382e1b901f5ad73af8",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-vial-press-marek-vial-alt",
+      "variant": "main",
+      "view": "marek-vial-alt",
+      "target": 16.55,
+      "actual": 16.55,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-vial-press-marek-vial-alt\\00002.png",
+      "sha256": "79d76739cfa817338b058887c024cc1160b6adabf79da9636377cc439be137a0",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-vial-twist-marek-vial",
+      "variant": "main",
+      "view": "marek-vial",
+      "target": 16.95,
+      "actual": 16.95,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-vial-twist-marek-vial\\00001.png",
+      "sha256": "c35337599c69ee5a9208c636562f29c0fd5179d205cc841cde3d17fa1175356c",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-vial-twist-marek-vial-alt",
+      "variant": "main",
+      "view": "marek-vial-alt",
+      "target": 16.95,
+      "actual": 16.95,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-vial-twist-marek-vial-alt\\00001.png",
+      "sha256": "ae7fd57abb8dad1b0a7d5348820e522f4965617197988e5ff3d4573479acd963",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-neutral-front",
+      "variant": "main",
+      "view": "front",
+      "target": 0.7,
+      "actual": 0.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-neutral-front\\00001.png",
+      "sha256": "d44a12baf41d2430b63bd93e1891a5b85ddd268c566dc35bb0f3d370c9186d94",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-neutral-side",
+      "variant": "main",
+      "view": "side",
+      "target": 0.7,
+      "actual": 0.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-neutral-side\\00001.png",
+      "sha256": "a81234247f28e6d069a405fd2d30d8a92924b7974fbb8feb79f07c3f88b41fe2",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-neutral-back",
+      "variant": "main",
+      "view": "back",
+      "target": 0.7,
+      "actual": 0.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-neutral-back\\00002.png",
+      "sha256": "6f2ec17397fc43f485f20ecb5a2a878799c1f2475532ac0289c80be78a0bcdf1",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-hem-gait-three",
+      "variant": "main",
+      "view": "three",
+      "target": 3.4,
+      "actual": 3.4,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-hem-gait-three\\00002.png",
+      "sha256": "89b8977fc0360987b7b6cb6ac200e70447bead13c59b8f4ef14f799a3da914c7",
+      "asset": "Marek-R3-A-e709ceae"
+    },
+    {
+      "take": "Marek-R3-A-e709ceae-hem-gait-back",
+      "variant": "main",
+      "view": "back",
+      "target": 3.4,
+      "actual": 3.4,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Marek-R3-A-e709ceae-hem-gait-back\\00001.png",
+      "sha256": "87a2caddbf7b1c4e8eaa6f16d34d9945adc51e06161fe8674b63e3b70fee586d",
+      "asset": "Marek-R3-A-e709ceae"
+    }
+  ]
+}

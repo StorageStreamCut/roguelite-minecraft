@@ -1,0 +1,46 @@
+{
+  "status": "SOURCE_TURN_CLEARANCE_FROZEN_WAITING_FINAL_GEOMETRY_EXPORT_QA_NOT_ACTIVATED",
+  "scope": "LAB-004 Marek only; old R2 baseline native and all prior NPCs preserved; no final role or owner approval",
+  "baseline": {
+    "source": "d0e3d0e7f84973eb6b431d7417085bb23ef6a999099fc87414729eb2bf8449d7",
+    "pose": "02d787811509357952e258bc1cd0a627828d50cdf5e7deca30dd6548ca7d898f",
+    "originalMotion": "eca6af48e9c2544846d7304fa23abfe46821e50818e8a7de31e97b2f671fc18e",
+    "nativeTargetIndex": "267efa2e6b8291280ceb817e6607100092f6bc8e739a1387950f245eac3108cf",
+    "nativeMotionReceipt": "ef7ab7e896b331696929bb866e5a8288eb613943fc9d8e2c80d54294213ce31c",
+    "oldTurnMinSignedGapBlocks": -0.062333855848
+  },
+  "sourceMotion": {
+    "relativePath": "scratch/marek-R3-recovery-20270102/motion/motion-r3-A-turn-clearance.json",
+    "sha256": "abe10f6d8a8a8ee21ed42be52141aad23a7f4cb75cd123a03dd3aaa35dae4bfd",
+    "receiptSHA256": "7700406cd1e6d5a91cac7c98144f16f6d25a226d9fe5b4e14189f8c9a902f964",
+    "directPureRadiusReceipt": "17e05c46d3db727e1f3465e6b6242956ad66157e46272d08c89cf8f0cb7c4ea2",
+    "radiusD": 1.51,
+    "radiusBlocks": 0.094375,
+    "oldShapeDirectMinimumClearanceBlocks": 0.007040570517413469,
+    "oldShapeDirectIntersectingPairs": 0,
+    "turnDurationSeconds": 2.15,
+    "turnYawDegrees": [
+      73,
+      -73
+    ],
+    "preservedSixOtherClips": true,
+    "preservedPlaylist": true,
+    "preservedMainRootTrajectory": true,
+    "exactInitialFinalPoses": true,
+    "mainExtraLiftD": 0
+  },
+  "support": {
+    "predeclareSHA256": "7cb6d8b27cf81f1299d67f0674aae71f5669b0385b34e0428e19cabd427e8fa9",
+    "originalEdgeCorrectedBaselineAuditSHA256": "096ae5182c85f6dedecba220a61ecceb93ee407c00dcf01de1285738d44c81e2"
+  },
+  "capture": {
+    "stage": "scratch/marek-R3-recovery-20270102/motion/capture-candidate-A",
+    "overlaySHA256": "e615c1fbc2600c4cf59c328ae635772fd63d618b1d115f918291e393d0baf23e",
+    "plannedTargetStillCount": 55,
+    "plannedTimedTakes": 13,
+    "routeBlocks": 2.9421875,
+    "nominalMarkerBlocks": 3,
+    "shortfallBlocks": 0.0578125
+  },
+  "remaining": "Exact final ankle/cuff shape and atlas freeze, rig export new pose and 223 marks, SAT all footwear on final exported bank, stance/optics/cork/grip audit, independent QA and root GO for target-only actual native capture; then visual GO, full 1x/.25x captures, VFR verified media, role acceptance."
+}

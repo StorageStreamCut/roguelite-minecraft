@@ -1,0 +1,130 @@
+{
+  "scope": "Marek separate candidate source-only optimization, all actual shoe geometry, planted anchors conditioned on original 3-step intervals and identical endpoint stance/yaw. No runtime/owner claim.",
+  "originalMotionSHA256": "eca6af48e9c2544846d7304fa23abfe46821e50818e8a7de31e97b2f671fc18e",
+  "shapeUVSHA256": "9ff90de11611c931973960acfff64636bf5cc91075f0d86b5b19494fd909a1f4",
+  "adapterSha256": "2458cf7f7134e3ce3b823c6331ee344ac81c19b7b1ff7f50401357bf46fa6c05",
+  "originalMinimumGapD": [
+    -0.9970933928220567,
+    [
+      0.825,
+      "shoe_r shoe upper",
+      "shoe_l shoe upper"
+    ],
+    894
+  ],
+  "paramsD": [
+    1.462841162790866,
+    0.03901647992559785,
+    0.0,
+    0.0,
+    0.0019073047865414087,
+    0.0064291815520276414,
+    0.0
+  ],
+  "paramsNames": [
+    "lIntermediateRadius",
+    "lFirstTransientRadial",
+    "lLastTransientRadial",
+    "rMiddleTransientRadial",
+    "lFirstExtraLift",
+    "lLastExtraLift",
+    "rMiddleExtraLift"
+  ],
+  "testedVariants": [
+    {
+      "params": [
+        1.4631567166380455,
+        0.03941748424817969,
+        0.0,
+        0.006063656131643925,
+        0.002078418868069692,
+        0.0020784188680696915,
+        0.0022475395667031477
+      ],
+      "gapD": 0.07833525524449225,
+      "limiting": [
+        0.825,
+        "shoe_r welt",
+        "shoe_l welt"
+      ],
+      "intersectionPairs": 0,
+      "weightedCost": 2.1427114236680294,
+      "success": true,
+      "message": "Return from COBYLA because the trust region radius reaches its lower bound."
+    },
+    {
+      "params": [
+        1.4635479197608987,
+        0.03148892723576367,
+        0.002948777633208586,
+        0.0,
+        0.0,
+        0.0003963769514070397,
+        0.0
+      ],
+      "gapD": 0.07872645836734549,
+      "limiting": [
+        0.8166666666666667,
+        "shoe_r welt",
+        "shoe_l welt"
+      ],
+      "intersectionPairs": 0,
+      "weightedCost": 2.1431234268973918,
+      "success": true,
+      "message": "Return from COBYLA because the trust region radius reaches its lower bound."
+    },
+    {
+      "params": [
+        1.4628450710542638,
+        0.036530270576035834,
+        0.009739948351330364,
+        0.01973352209462429,
+        0.00043558873056857974,
+        0.006797781194053604,
+        0.003854746370892932
+      ],
+      "gapD": 0.0780236096607112,
+      "limiting": [
+        0.8166666666666667,
+        "shoe_r welt",
+        "shoe_l welt"
+      ],
+      "intersectionPairs": 0,
+      "weightedCost": 2.1422522864828872,
+      "success": true,
+      "message": "Return from COBYLA because the trust region radius reaches its lower bound."
+    },
+    {
+      "params": [
+        1.462841162790866,
+        0.03901647992559785,
+        0.0,
+        0.0,
+        0.0019073047865414087,
+        0.0064291815520276414,
+        0.0
+      ],
+      "gapD": 0.07801970139731296,
+      "limiting": [
+        0.8166666666666667,
+        "shoe_r welt",
+        "shoe_l welt"
+      ],
+      "intersectionPairs": 0,
+      "weightedCost": 2.141834784864896,
+      "success": true,
+      "message": "Return from COBYLA because the trust region radius reaches its lower bound."
+    }
+  ],
+  "clearanceFine240HzD": [
+    0.07801970139731207,
+    [
+      0.8125,
+      "shoe_r welt",
+      "shoe_l welt"
+    ],
+    0
+  ],
+  "targetMinimalPositiveGapD": 0.08,
+  "maximumLateralCorrectionD": 1.4628411627908664
+}

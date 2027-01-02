@@ -1,0 +1,90 @@
+{
+  "npc": "LAB-004 Marek apothecary",
+  "revision": "R3",
+  "candidate": "A",
+  "role": "rig",
+  "model": "not confirmed",
+  "verdict": "TECHNICAL_SOURCE_EXPORT_PASS_NATIVE_PENDING",
+  "ownerApproval": "NOT_GRANTED",
+  "baseReceiptSHA256": "a8c234d852ad691d9b31933e62b1ca4cde2c28a1839a38c71542911ad16b634f",
+  "stage": "scratch/marek-R3-recovery-20270102/stage-marek-r3-A-b52",
+  "sourceBlendSHA256": "e709ceae4cbeb880a055371d28f3d5b118282dfb9869e60fa29ed9aff7f3d7f0",
+  "poseSHA256": "43468c67136aee6fcbdc5e72c20900193e66dfba42bfc035caa76713df87d3bc",
+  "sourceShapeSHA256": "e7c99cfa80255ce771808e7766bf15c8448947b357bffa519668e315a2029ee2",
+  "geometryDeltaSHA256": "98e01763732ab514982eabca9983d15e010fd5a0cb3ef8b142211ec857b03296",
+  "shapeUVSHA256": "186f8d4478b468f83afbe7daad605818fddca58795fff392967aa769377ed7ff",
+  "atlasSHA256": "80359f78124050368836aad2de82dfc538254a503e7c1602a59d935e08eed843",
+  "motionSHA256": "abe10f6d8a8a8ee21ed42be52141aad23a7f4cb75cd123a03dd3aaa35dae4bfd",
+  "contractSHA256": "c9b9aa7ccd07577004befe40d45075606c3d9ce4046daa362ae4f165f236d97b",
+  "converterCompatibility": "Blender5.2.2 staged R2 converters; only assigned action slot channelbags and staged output R3 names; same exporter; existing source not edited",
+  "compare": {
+    "path": "compare-r2-A.json",
+    "sha256": "163af8abefeba6f73317bd2ca6b80e14c07885d7fbb8b923be821ac12f44f9d0",
+    "originalBoxes": 169,
+    "unchangedOriginalBoxes": 165,
+    "newBoxes": 2,
+    "changes": [
+      "lower_r linen shirt",
+      "lower_r rolled layered cuff",
+      "lower_l linen shirt",
+      "lower_l rolled layered cuff"
+    ],
+    "allOriginal1014UVFacesExact": true,
+    "bonesUnchanged": 23,
+    "actualMarksUnchanged": 223,
+    "sixNonTurnClipsExactSourceAndRuntime": true,
+    "originalPlaylistAndMainRootTrajectoryExact": true,
+    "bothTurnsOppositeYawDegrees": [
+      73,
+      -73
+    ],
+    "bothTurnDurationSec": 2.15,
+    "turnRuntimeFrames": 105
+  },
+  "reopen": {
+    "sha256": "ebc0aab9e1f21070313789173c4df9f09f238341060912924886f01ea3b65a38",
+    "models": 171,
+    "bones": 23,
+    "normalsUVFaces": 1026,
+    "maxFKD": 0.000008793023917817995,
+    "maxBasisError": 7.794567367103156e-7
+  },
+  "export": {
+    "sha256": "77a42eb4939f312b4b7f98de3be60e5e6490e1a6cb3aa1a075219fcdf683222d",
+    "eightClips": 8,
+    "samples": 954,
+    "comparedVertices": 54720,
+    "maxErrorBlocks": 4.775932583372994e-7
+  },
+  "jointAudit": {
+    "sha256": "8083dc09bf3b633e6ef4cae8f1c76605b694920f292aac1544d95fc1d95b57cb",
+    "maxRigidPivotBlocks": 3.245585915340138e-7,
+    "maxAuthoredPelvisOffsetBlocks": 0.06416841159054867,
+    "broadBoundedRayMaxima": [
+      [
+        "knee",
+        0.2276193622732992,
+        "turn",
+        "l",
+        1.58333333
+      ],
+      [
+        "ankle",
+        0.292318441751595,
+        "turn",
+        "l",
+        0.8125
+      ],
+      [
+        "elbow",
+        0.1290110243364704,
+        "check_vial",
+        "r",
+        2.625
+      ]
+    ],
+    "limitation": "Broad union ray includes separate decorative folds and same-bone intervals. Independent geometry core and native target review required; no assertion of zero gap."
+  },
+  "gameRendered": false,
+  "notes": "Preserves original 223 landmarks including exact source sole/palm/thumb/stem/flower/loupe/cork/face/hinge vertices. Source-only technical PASS does not imply game evidence or owner approval. No activation/launch. R2 immutable."
+}

@@ -1,0 +1,74 @@
+﻿Exact frozen A 43468c67136aee6fcbdc5e72c20900193e66dfba42bfc035caa76713df87d3bc, core-limb only inverse affine joint rays, 81 grid rays each joint and side; columns clip side max_inner49 max_central25 max_axis, worst local t and offset D, endpoints/names. Zero maxima have arbitrary index0 irrelevant names/bounds. Native mandatory.
+
+KNEE
+idle r 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.16322 -0.36785 shin_r boot shaft shin_r felt gaiter
+idle l 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.16364 -0.36828 shin_l boot shaft shin_l felt gaiter
+start r 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.16322 -0.36785 shin_r boot shaft shin_r felt gaiter
+start l 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.16364 -0.36828 shin_l boot shaft shin_l felt gaiter
+walk r 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.15825 -0.36822 shin_r boot shaft shin_r felt gaiter
+walk l 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.15649 -0.37331 shin_l boot shaft shin_l felt gaiter
+stop r 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.15825 -0.36822 shin_r boot shaft shin_r felt gaiter
+stop l 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.15649 -0.37331 shin_l boot shaft shin_l felt gaiter
+turn r 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.16322 -0.36785 shin_r boot shaft shin_r felt gaiter
+turn l 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.16364 -0.36828 shin_l boot shaft shin_l felt gaiter
+assess_specimen r 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.16322 -0.36785 shin_r boot shaft shin_r felt gaiter
+assess_specimen l 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.16364 -0.36828 shin_l boot shaft shin_l felt gaiter
+check_vial r 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.16322 -0.36785 shin_r boot shaft shin_r felt gaiter
+check_vial l 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.16364 -0.36828 shin_l boot shaft shin_l felt gaiter
+turn_right r 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.16322 -0.36785 shin_r boot shaft shin_r felt gaiter
+turn_right l 0.0 0.0 0.0 0.0 [-1.22 -1.3 ] -0.16364 -0.36828 shin_l boot shaft shin_l felt gaiter
+
+ELBOW
+idle r 0.060995 0.038506 0.0 0.8542 [ 0.87   -0.9375] -0.04532 0.01568 lower_r linen shirt upper_r upper sleeve
+idle l 0.085915 0.054536 0.0 3.2917 [-0.87   -0.9375] -0.05547 0.03044 lower_l linen shirt upper_l upper sleeve
+start r 0.076596 0.048825 0.0 1.05 [ 0.87   -0.9375] -0.05368 0.02292 lower_r linen shirt upper_r upper sleeve
+start l 0.086452 0.053311 0.0 0.5625 [-0.87   -0.9375] -0.05576 0.0307 lower_l linen shirt upper_l upper sleeve
+walk r 0.076677 0.048878 0.0 1.3333 [ 0.87   -0.9375] -0.05372 0.02295 lower_r linen shirt upper_r upper sleeve
+walk l 0.087043 0.056699 0.0 1.0 [-0.87   -0.9375] -0.05605 0.031 lower_l linen shirt upper_l upper sleeve
+stop r 0.076596 0.048825 0.0 0.0 [ 0.87   -0.9375] -0.05368 0.02292 lower_r linen shirt upper_r upper sleeve
+stop l 0.085599 0.053427 0.0 0.4792 [-0.87   -0.9375] -0.05532 0.03028 lower_l linen shirt upper_l upper sleeve
+turn r 0.058233 0.036679 0.0 2.15 [ 0.87   -0.9375] -0.04384 0.0144 lower_r linen shirt upper_r upper sleeve
+turn l 0.076263 0.054475 0.0 1.5833 [-0.58   -0.9375] -0.05067 0.02559 lower_l linen shirt upper_l upper sleeve
+assess_specimen r 0.063003 0.039842 0.0 1.6458 [ 0.87   -0.9375] -0.04634 0.01666 lower_r linen shirt upper_r upper sleeve
+assess_specimen l 0.109573 0.094379 0.0 1.375 [-0.58   -0.9375] -0.06906 0.04051 lower_l linen shirt upper_l upper sleeve
+check_vial r 0.123198 0.123198 0.0 1.25 [ 0.29  -0.625] -0.08695 0.03625 lower_r linen shirt upper_r upper sleeve
+check_vial l 0.0779 0.055507 0.0 1.2083 [-0.58   -0.9375] -0.05156 0.02634 lower_l linen shirt upper_l upper sleeve
+turn_right r 0.059512 0.037532 0.0 1.2292 [ 0.87   -0.9375] -0.04448 0.01503 lower_r linen shirt upper_r upper sleeve
+turn_right l 0.08616 0.052778 0.0 0.1042 [-0.87   -0.9375] -0.05562 0.03054 lower_l linen shirt upper_l upper sleeve
+
+ANKLE
+idle r 0.0 0.0 0.0 0.0 [-1.3  -1.35] -0.00588 0.00525 shoe_r shoe upper shin_r boot shaft
+idle l 0.0 0.0 0.0 0.0 [-1.3  -1.35] -0.00564 0.00501 shoe_l shoe upper shin_l boot shaft
+start r 0.0 0.0 0.0 0.0 [-1.3  -1.35] -0.00588 0.00525 shoe_r shoe upper shin_r boot shaft
+start l 0.0 0.0 0.0 0.0 [-1.3  -1.35] -0.00564 0.00501 shoe_l shoe upper shin_l boot shaft
+walk r 0.0 0.0 0.0 0.0 [-1.3  -1.35] -0.00241 0.00178 shoe_r shoe upper shin_r boot shaft
+walk l 0.0 0.0 0.0 0.0 [-1.3  -1.35] -0.02073 0.02009 shoe_l shoe upper shin_l boot shaft
+stop r 0.0 0.0 0.0 0.0 [-1.3  -1.35] -0.00241 0.00178 shoe_r shoe upper shin_r boot shaft
+stop l 0.0 0.0 0.0 0.0 [-1.3  -1.35] -0.02073 0.02009 shoe_l shoe upper shin_l boot shaft
+turn r 0.007484 0.0 0.0 0.9167 [-0.975  -1.0125] -0.00406 0.00343 shoe_r shoe upper shin_r boot shaft
+turn l 0.0 0.0 0.0 0.0 [-1.3  -1.35] -0.00564 0.00501 shoe_l shoe upper shin_l boot shaft
+assess_specimen r 0.0 0.0 0.0 0.0 [-1.3  -1.35] -0.00588 0.00525 shoe_r shoe upper shin_r boot shaft
+assess_specimen l 0.0 0.0 0.0 0.0 [-1.3  -1.35] -0.00564 0.00501 shoe_l shoe upper shin_l boot shaft
+check_vial r 0.0 0.0 0.0 0.0 [-1.3  -1.35] -0.00588 0.00525 shoe_r shoe upper shin_r boot shaft
+check_vial l 0.0 0.0 0.0 0.0 [-1.3  -1.35] -0.00564 0.00501 shoe_l shoe upper shin_l boot shaft
+turn_right r 0.0 0.0 0.0 0.0 [-1.3  -1.35] -0.00588 0.00525 shoe_r shoe upper shin_r boot shaft
+turn_right l 0.007484 0.0 0.0 0.9167 [ 0.975  -1.0125] -0.00406 0.00343 shoe_l shoe upper shin_l boot shaft
+
+WRIST
+idle r 0.0 0.0 0.0 0.0 [-0.95 -1.  ] 0.03091 0.00167 lower_r palm lower_r forearm
+idle l 0.0 0.0 0.0 0.0 [-0.95 -1.  ] 0.0201 -0.01535 lower_l palm lower_l forearm
+start r 0.0 0.0 0.0 0.0 [-0.95 -1.  ] 0.03091 0.00167 lower_r palm lower_r forearm
+start l 0.0 0.0 0.0 0.0 [-0.95 -1.  ] 0.0201 -0.01535 lower_l palm lower_l forearm
+walk r 0.0 0.0 0.0 0.0 [-0.95 -1.  ] 0.03842 0.00339 lower_r palm lower_r forearm
+walk l 0.0 0.0 0.0 0.0 [-0.95 -1.  ] 0.02277 -0.00888 lower_l palm lower_l forearm
+stop r 0.0 0.0 0.0 0.0 [-0.95 -1.  ] 0.03842 0.00339 lower_r palm lower_r forearm
+stop l 0.0 0.0 0.0 0.0 [-0.95 -1.  ] 0.02277 -0.00888 lower_l palm lower_l forearm
+turn r 0.0 0.0 0.0 0.0 [-0.95 -1.  ] 0.03091 0.00167 lower_r palm lower_r forearm
+turn l 0.0 0.0 0.0 0.0 [-0.95 -1.  ] 0.0201 -0.01535 lower_l palm lower_l forearm
+assess_specimen r 0.0 0.0 0.0 0.0 [-0.95 -1.  ] 0.03091 0.00167 lower_r palm lower_r forearm
+assess_specimen l 0.027466 0.017552 0.0 4.3125 [0.7125 0.75  ] 0.04556 0.07302 lower_l palm lower_l wrist binding
+check_vial r 0.043991 0.010852 0.0 2.7083 [0.   0.75] 0.05242 0.09641 lower_r palm lower_r wrist binding
+check_vial l 0.0 0.0 0.0 0.0 [-0.95 -1.  ] 0.0201 -0.01535 lower_l palm lower_l forearm
+turn_right r 0.0 0.0 0.0 0.0 [-0.95 -1.  ] 0.03091 0.00167 lower_r palm lower_r forearm
+turn_right l 0.0 0.0 0.0 0.0 [-0.95 -1.  ] 0.0201 -0.01535 lower_l palm lower_l forearm
+

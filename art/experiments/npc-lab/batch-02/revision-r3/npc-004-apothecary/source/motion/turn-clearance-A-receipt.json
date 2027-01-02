@@ -1,0 +1,69 @@
+{
+  "scope": "Marek A turn-only source, no game/owner approval",
+  "originalMotionSHA256": "eca6af48e9c2544846d7304fa23abfe46821e50818e8a7de31e97b2f671fc18e",
+  "motionSHA256": "abe10f6d8a8a8ee21ed42be52141aad23a7f4cb75cd123a03dd3aaa35dae4bfd",
+  "sourceShapeUVSHA256": "9ff90de11611c931973960acfff64636bf5cc91075f0d86b5b19494fd909a1f4",
+  "originalChoreographSHA256": "2458cf7f7134e3ce3b823c6331ee344ac81c19b7b1ff7f50401357bf46fa6c05",
+  "adapterSHA256": "16cb1efeec8717af4194937faa26159fffd7569ad5e407dc622c7bd4bc0b8341",
+  "optimizerReceiptSHA256": "468519e05b5b173a5eb39fb3ace666daffeb3c1cb4a5e8d41e10d08e775e164e",
+  "pureRadiusCheckSHA256": "17e05c46d3db727e1f3465e6b6242956ad66157e46272d08c89cf8f0cb7c4ea2",
+  "originalSixOtherClipsExact": true,
+  "playlistExactlyRetained": true,
+  "originalRegenerationExactlyRetained": {
+    "idle": true,
+    "start": true,
+    "walk": true,
+    "stop": true,
+    "turn": true,
+    "assess_specimen": true,
+    "check_vial": true
+  },
+  "intermediatePlantedRadialOffsetD": 1.51,
+  "intermediatePlantedRadialOffsetBlocks": 0.094375,
+  "method": "Original left-first three deliberate steps, +73\u00b0 unchanged trajectory, left radial outward offset eases with first swing .12-.37, fixed planted .37-.68, retracts with last swing .68-.91; no extra lift. Opposite mirrors same two IK chains, body turn lead/sway only, left specimen and right cork gestures stay assigned. Exact initial/final pose.",
+  "turns": {
+    "turn": {
+      "frames": 87,
+      "duration": 2.15,
+      "yawEnd": 73.0,
+      "rootTrajectoryRetainedOrMirroredExactly": true,
+      "exactInitialAndFinalPose": true,
+      "IKReachErrors": [],
+      "changedJointMaxEulerDifferenceVsOriginalDegrees": {
+        "thigh_r": 0.2597748659897645,
+        "shoe_l": 8.446518120930067,
+        "shin_r": 0.5450546651483689,
+        "thigh_l": 8.691984326406715,
+        "shin_l": 7.841085312257482,
+        "shoe_r": 0.3037210070113692
+      },
+      "maxPelvisAdjustmentD": 0.010270000000000001
+    },
+    "turn_right": {
+      "frames": 87,
+      "duration": 2.15,
+      "yawEnd": -73.0,
+      "rootTrajectoryRetainedOrMirroredExactly": true,
+      "exactInitialAndFinalPose": true,
+      "IKReachErrors": [],
+      "changedJointMaxEulerDifferenceVsOriginalDegrees": {
+        "thigh_r": 22.96042240023689,
+        "lower_l": 15.120838630849807,
+        "shoe_l": 26.238615637714194,
+        "pelvis": 4.73637034025001,
+        "head": 28.6,
+        "shin_r": 41.70249280179544,
+        "grip_r": 12.858525478487026,
+        "thigh_l": 22.30506115144722,
+        "grip_l": 13.033001164440213,
+        "torso": 8.682894448281633,
+        "lower_r": 10.36899267918056,
+        "shin_l": 39.48718569201659,
+        "upper_l": 12.903608674711892,
+        "upper_r": 12.86023168087185,
+        "shoe_r": 26.272402927338028
+      },
+      "maxPelvisAdjustmentD": 0.92
+    }
+  }
+}

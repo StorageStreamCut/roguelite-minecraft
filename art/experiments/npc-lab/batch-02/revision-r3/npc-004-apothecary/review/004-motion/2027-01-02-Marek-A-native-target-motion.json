@@ -1,0 +1,62 @@
+{
+  "status": "TARGET_COMPLETED_WAITING_VISUAL_ROLE_GO_NOT_GAME_PASS",
+  "identity": {
+    "scope": "isolated Marek exact R3-A target-only native install; old files backed up; no client or server started",
+    "asset": "Marek-R3-A-e709ceae",
+    "takeKeyPrefix": "Marek-R3-A-e709ceae-",
+    "sourceBlendSHA256": "e709ceae4cbeb880a055371d28f3d5b118282dfb9869e60fa29ed9aff7f3d7f0",
+    "motionSHA256": "abe10f6d8a8a8ee21ed42be52141aad23a7f4cb75cd123a03dd3aaa35dae4bfd",
+    "poseSHA256": "43468c67136aee6fcbdc5e72c20900193e66dfba42bfc035caa76713df87d3bc",
+    "atlasSHA256": "80359f78124050368836aad2de82dfc538254a503e7c1602a59d935e08eed843",
+    "jarSHA256": "e615c1fbc2600c4cf59c328ae635772fd63d618b1d115f918291e393d0baf23e",
+    "previousFiles": {
+      "active.txt": "fafe41bcb70ea3592fd9c86f633bcaa35741702eb9423baf8dacd39d1e6523df",
+      "take.json": "8797ab1d39d3dd5fc10c47bd183b25b7bfda7747eaf0b42fa72c73497c96b92e",
+      "client/mods/lastcitadel-0.1.0.jar": "e615c1fbc2600c4cf59c328ae635772fd63d618b1d115f918291e393d0baf23e",
+      "server/mods/lastcitadel-0.1.0.jar": "e615c1fbc2600c4cf59c328ae635772fd63d618b1d115f918291e393d0baf23e",
+      "client/config/iris.properties": "72c781beeac3a302e744e7fbeca091a00f6289b06c096e5fd45d06fc1b615682",
+      "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+      "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+      "logs/client.console.log": "7e7874cf0f1b7c8d703e461d9ff4809a193cac1ee79e47a7965790845fd4dffe",
+      "logs/server.console.log": "9de5e76e055fc6433598f35af357e43f17feda39a1362c26c6fe3fc27b1f6342",
+      "evidence/client-process.json": "7024b018f91bf9fb2b42693cb1444dbadc4fbe088b42c0f2d95ad0125ee6614b",
+      "evidence/server-process.json": "14ee7ffac77e041296e371c87b30e647e86c49e31e78e26aee84dd2886453a89"
+    },
+    "plainShaderProfile": true
+  },
+  "targetIndexSHA256": "b3f2e7e8d8c3515e4d617451d0c984466b531334ab2d09ffc64a54dd9c3570c6",
+  "nativeTargetAuditSHA256": "37e9ea492efa3ea5bffee7ee029a0ec04959f0a4aac327fe1f66959d6890c10e",
+  "targetStillCount": 67,
+  "totalTakes": 68,
+  "totalPngFrames": 88,
+  "actualNativeWarmupPNG": "64bb1c5de5c80911e0a351a71199961006ea41f5baa0ffb5e1dc83711905f0a6",
+  "runtimeProcessReceipts": {
+    "client": {
+      "pid": 17784,
+      "controller_pid": 25200,
+      "desktop": "LastCitadel_NPC_Lab_25200",
+      "cwd": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\client",
+      "connected_to": "127.0.0.1:25684",
+      "started_at": "2027-01-02T17:53:53.736390"
+    },
+    "server": {
+      "pid": 16956,
+      "controller_pid": 23624,
+      "started_at": "2027-01-02T17:52:50.933505",
+      "cwd": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\server",
+      "port": 25684,
+      "address": "127.0.0.1"
+    }
+  },
+  "logs": {
+    "logs/client.console.log": "021e67a07adbabca6e4965df6ea898e448235011b1f7fc63d91997f9ffc5db29",
+    "logs/server.console.log": "59df375bda81503b4966b5a8221974067a01357ce88a7b6bb7cbd6fc39726497",
+    "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+    "evidence/client-process.json": "8a20a71620100648eabe6406cd72d7741ec9ef24372ed96a957e4a074477ebd7",
+    "evidence/server-process.json": "ea7d1be93f6e3c92c7529baeed573c2b21dc0a1969f1d6feb090ce95970840cf"
+  },
+  "allNativeFirstRawRGBAEqualsDecodedPNG": true,
+  "zeroWriterErrors": true,
+  "serverAndClientLoadedExactHashes": true,
+  "next": "Keep same private R3 session for agreed full 1x/.25x only after independent art/geometry/materials+QA and root GO, otherwise stop only R3. No owner approval."
+}

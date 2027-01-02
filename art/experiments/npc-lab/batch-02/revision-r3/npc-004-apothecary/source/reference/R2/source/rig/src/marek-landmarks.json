@@ -1,0 +1,18 @@
+{
+  "points": {
+    "heel_back_r":{"mesh":"shoe_r welt","at":[0,-1,1]},
+    "toe_tip_r":{"mesh":"shoe_r welt","at":[0,-1,-1]},
+    "heel_back_l":{"mesh":"shoe_l welt","at":[0,-1,1]},
+    "toe_tip_l":{"mesh":"shoe_l welt","at":[0,-1,-1]},
+    "sample_tip":{"mesh":"amber flower 1","at":[0,1,0]},
+    "sample_leaf":{"mesh":"silvery leaf 5","at":[0,0,0]},
+    "sample_grip":{"mesh":"wax tie","at":[0,0,0]},
+    "vial_cap1":{"mesh":"flask 1 cork","at":[0,1,0]},
+    "vial_cap2":{"mesh":"flask 2 cork","at":[0,1,0]},
+    "vial_cap3":{"mesh":"flask 3 cork","at":[0,1,0]},
+    "right_thumb_contact":{"mesh":"lower_r thumb","at":[0,-1,0]},
+    "right_palm_contact":{"mesh":"lower_r palm","at":[0,-1,0]},
+    "left_palm":{"mesh":"lower_l palm","at":[0,0,0]}
+  },
+  "loupe":{"bars":["head loupe frame","head loupe frame 2","head loupe frame 3","head loupe frame 4"],"face":"painted face"}
+}

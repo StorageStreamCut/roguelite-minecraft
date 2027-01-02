@@ -1,0 +1,21 @@
+{
+  "status": "EXACT_R2_BASELINE_TARGET_ONLY",
+  "npc": "LAB-004 Marek",
+  "ownerApproval": "NOT_GRANTED",
+  "baseCommit": "3f6e48d31a78221a6c4a96b60d4c76775ac5e0aa",
+  "branchHead": "9ba657a915eec43fe8cb0b0092ef9c87ba09e675",
+  "stage": "scratch/marek-R2-native-baseline-20270102",
+  "asset": "Marek-R2-native-baseline-d0e3d0e7",
+  "sourceSHA256": "d0e3d0e7f84973eb6b431d7417085bb23ef6a999099fc87414729eb2bf8449d7",
+  "poseSHA256": "02d787811509357952e258bc1cd0a627828d50cdf5e7deca30dd6548ca7d898f",
+  "atlasSHA256": "ba069e764eff9237bc80488b2b93ed9420ce9356ae421b25d51f4359765fc6aa",
+  "motionSHA256": "eca6af48e9c2544846d7304fa23abfe46821e50818e8a7de31e97b2f671fc18e",
+  "uvSHA256": "9ff90de11611c931973960acfff64636bf5cc91075f0d86b5b19494fd909a1f4",
+  "contractSHA256": "ae98c5318b4bc38eab289752eeec4474e15a8281ed017e8e1061e4b8f44ca338",
+  "exportAuditSHA256": "a9e0ac2ebdd28c69cc9e16143badd95f2375582b6742b306cfb40ff851a4237c",
+  "jarSHA256": "e615c1fbc2600c4cf59c328ae635772fd63d618b1d115f918291e393d0baf23e",
+  "cameraDiffSHA256": "44dfb898f5ea6646aa76a7984ad55dc1aebf2bd24dd46b7414bd9979b23858d6",
+  "scope": "Canonical R2 Git manifest41/41 exact; 7 disk raw exact,34 CRLF text (all normalized equivalent). Baseline original .blend/UV/motion/atlas exact, 169 parts23 bones15 original marks7 clips, export849 source samples/47320 vertices max4.77593e-7b. Overlay3062 entries CRC OK, only GalleryCapture.class differs from Ruta; other 3 source exact, camera-only. Original measured source path2.9421875b across3 marks and +73 yaw. Actual 100 cross footwear pairs, 240Hz+all runtime timestamps: turn362/586 intersect, worst upper r/l -.062333856b local.8125/global8.6625, all others zero. Actual source optical aperture axis focus forward .268750-.268816b lateral≤.000221b, second forward .291201-.300700 lateral≤.000222b. Actual thumb corners to finite cork1 TOP surface press .000935-.000942b, twist .002565-.003747b. Named thumb mark not actual contact corner. Not actual game proof.",
+  "targetGate": "Sole motion operator private isolated stand. Actual warmup identity+first raw RGBA parity, original exact target-only visual knee/elbow/wrist/ankle/coat/cuff, turn collision t8.65/8.6625 and sole worst9.2875 side+actor, actual loupe/leaf and cork1 thumb views. Preserve R2/Mara/Ruta, no full, no integration, no other NPC.",
+  "signed": "Independent NPC Lab QA; actual model not confirmed"
+}

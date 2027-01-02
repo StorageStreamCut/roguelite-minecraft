@@ -1,0 +1,92 @@
+{
+  "npc": "LAB-004 Marek apothecary",
+  "revision": "R3",
+  "candidate": "A",
+  "role": "rig",
+  "model": "not confirmed by interface",
+  "verdict": "PASS_INTERNAL_RIG_ONLY",
+  "ownerApproval": "NOT_GRANTED",
+  "sourceBlendSHA256": "e709ceae4cbeb880a055371d28f3d5b118282dfb9869e60fa29ed9aff7f3d7f0",
+  "poseSHA256": "43468c67136aee6fcbdc5e72c20900193e66dfba42bfc035caa76713df87d3bc",
+  "atlasSHA256": "80359f78124050368836aad2de82dfc538254a503e7c1602a59d935e08eed843",
+  "motionSHA256": "abe10f6d8a8a8ee21ed42be52141aad23a7f4cb75cd123a03dd3aaa35dae4bfd",
+  "technicalReceiptSHA256": "f0d498645e876b58ceb673dede2341db688afefec0967236cfabc0d5568aec2a",
+  "nativeAudit": {
+    "path": "scratch/marek-R3-recovery-20270102/rig-native-review-A/native-rig-A.json",
+    "sha256": "381664774a7435683d52c9f821952eed2222a7da18f06d1c3f38ee0114dc3f82",
+    "scriptSHA256": "864a88fab54ac7ea81f10fa9b6ee136fcd98e3ec0050ba01bfa3de883781f91d",
+    "exitCode": 0,
+    "takes": 83,
+    "timedTakes": 15,
+    "primaryTimedTakes": 13,
+    "supplementalTimedElbowTakes": 2,
+    "pending": 0,
+    "actualNativeFrameCount": 8459,
+    "worldLandmarksPerFrame": 223,
+    "worldLandmarkComparisons": 1886357,
+    "uniqueNativeClipTimestamps": 8061,
+    "maxWorldParityBlocks": 4.833958099085703e-7,
+    "maxActualPairedPivotGapBlocks": 3.6164108213388426e-7,
+    "maxNonPelvisFrozenPivotGapBlocks": 3.164299008893754e-7,
+    "bootPairSATCountPerActualTimestamp": 121,
+    "intersectingRows": 0,
+    "minBootSeparationBlocks": {
+      "main": 0.0070131687029720835,
+      "right": 0.007017561822541485
+    },
+    "actualSpecimenGripSAT": {
+      "samples": 8459,
+      "separated": 0,
+      "worstSignedGapBlocks": -0.061022082582095745
+    },
+    "actualLeafFlowerFace": {
+      "minimumSignedSeparationBlocks": 0.21197173622485496,
+      "intersectingRows": 0
+    },
+    "maxNativeSolePenetrationBlocks": 0.00015026227629277855,
+    "maxSupportFloorAbsBlocks": 0.0008745836676098406,
+    "maxSupportDriftBlocks": 0.0013499648519076904,
+    "coveredWindows": 287,
+    "failedSupportedWindows": 0,
+    "undersampledWindows": 5,
+    "undersamplingExplanation": "One slow body start heel range [2.6765,2.75] had 1 native sample; other slow feet/path takes had 4,10,6 samples, floor <=.000071b and drift <=.000044b. Four instances of stop flat left [7.8185,7.85] had 1 sample; independent slow right foot detail and both fixed path takes 2,5,4 samples, maximum floor/drift .000257b. All stated thresholds met; sparse captures not concealed.",
+    "opticalFocus": {
+      "samples": 175,
+      "passes": 175,
+      "minForwardBlocks": 0.2687500903937426,
+      "maxForwardBlocks": 0.26880863071143196,
+      "maxLateralBlocks": 0.0002208789807101641
+    },
+    "opticalSecond": {
+      "samples": 75,
+      "passes": 75,
+      "minForwardBlocks": 0.2913549403034123,
+      "maxForwardBlocks": 0.3007000539654629,
+      "maxLateralBlocks": 0.00022207536035424662
+    },
+    "rightThumbCorkPress": {
+      "samples": 105,
+      "insideFiniteFace": 105,
+      "within005": 105,
+      "minGapBlocks": 0.0009349741673935487,
+      "maxGapBlocks": 0.0009413631966740574
+    },
+    "rightThumbCorkTwist": {
+      "samples": 60,
+      "insideFiniteFace": 60,
+      "within005": 60,
+      "minGapBlocks": 0.002555583260873105,
+      "maxGapBlocks": 0.0037465711907257635
+    }
+  },
+  "visualReview": {
+    "nativeTargetFrames": 21,
+    "actualJointExtremeAndOpticalCorkFrames": 12,
+    "findings": "Native targeted former/new turn collision, ankle and max flex cuff/wrist view, source identity exact. No visible crossing footwear, open joint seam or external fan at inspected target and extrema. Specimen remains held, loupe inspection and right thumb cork press/twist separate; silhouette and press retained.",
+    "targetSheetSHA256": "8bd241258d4f071f1bd2b1449a9134519e2d391173928e5a3caa233ec89a3079",
+    "targetIndexSHA256": "4bf6b67e380a8fe0afbc9144dbeb0ba0d73f6f3143166cebe64c7e3a82113adc",
+    "extremeSheetSHA256": "ff9bbcf020417a9f9e02d094bdc10031700edeb83813fd402500127cc6849364",
+    "extremeIndexSHA256": "78fc5cc493cb44df2ba4b339c245aa0f21e6a5f779d367dac42708f196bd659c"
+  },
+  "limitations": "Footwear SAT reconstructed from actual frozen runtime cuboids at actual native clip clocks after verifying all actual native world landmarks, not game collision physics. Direct native hand/prop corner SAT and finite face contact, optical axis measurements. Left hand continuously holds specimen; right thumb contacts flask1 cork only at declared press/twist; does not claim both hands continuously hold one prop. Native art proof and source export checks distinguished. R2/Mara/Ruta immutable; no launch/activation by rig role."
+}
