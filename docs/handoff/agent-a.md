@@ -1,5 +1,19 @@
 # Передача от A
 
+**A · B-R04 · Тренировочный двор · WAITING_FOR_APPROVAL · 02.01.2027**
+
+[Кадры четырёх классов](b-r04-integration/README.md) · [Сравнение двух клиентов, 7,13 с](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/b-r04-integration-fd7bf588/B-R04-fd7bf588-04-duet.mp4) · [Двор, 21 с](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/b-r04-integration-fd7bf588/B-R04-fd7bf588-01-yard.mp4) · [Протокол](b-r04-integration/checks.md) · [SHA-256](b-r04-integration/SHA256SUMS) · [Release Assets](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/b-r04-integration-fd7bf588)
+
+Проверен [код A fd7bf588](https://github.com/StorageStreamCut/roguelite-minecraft/commit/fd7bf5883e7b660a2c0cabbed8ba09a9304bc16a), дерево `src` — `69e6066b73f44d738fd9c0159572ab93724e57e4`. Реализация B — [193ab07f](https://github.com/StorageStreamCut/roguelite-minecraft/commit/193ab07fe1655a7a31b88fbe8cdee22fd3822ff0). Финальный `lastcitadel-0.1.0.jar` имеет SHA-256 `d7f516e9c7beb9fe115d1fa5d632824a844185bb1af10dff2ef560b7bf699b5c`. В нём 347 классов. Сверены 195/195 JUnit, 48/48 обязательных GameTest и 1 966 файлов с архивом коммита. Прежние `classes2`, `duo`, `rejoin` и `walk` на 9c7647d9 исключены. Сохранённый `choice` на fd7bf588 учтён один раз.
+
+Четыре сессии, шесть запусков клиента и 527 шагов прошли на копиях внешней Tidewatch. На общей фигуре у Воина было 1,4 DPS, у Мага 2,8. Сброс Воина сохранил оба попадания Мага. Удары и взаимодействия с чужой целью и NPC отклонены. Смена класса, граница зоны, отключение, вход через Врата прилива и возврат после контрольного поражения не оставили временных вещей. Обоим игрокам возвращены исходные инвентари, опыт и профили. Кадры и серверные записи приведены в [описи](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/b-r04-integration-fd7bf588/B-R04-fd7bf588-manifest.json).
+
+Локальный каталог — `build/B-R04-integration-fd7bf588/index.html`. В `build/libs` и каталоге ревью лежит проверенный JAR без наблюдателей. Изменения этой передачи ограничены документацией и компактными кадрами. Утверждённые витрина, портал и внешняя карта сохранены. B-R06 и интерфейс Хольта остались у B.
+
+Блокеров проверки нет. Ожидается решение владельца об интеграции A. До решения следующую задачу не начинать.
+
+---
+
 **A · Подключение B-R04 · 02.01.2027 · Проверка повторного входа**
 
 На [коде 9c7647d9](https://github.com/StorageStreamCut/roguelite-minecraft/commit/9c7647d91ccfd0b152896bbbdc85743bcc68c273) прошли чистая сборка, четыре класса, парный тест и повторный вход из нового клиента. После неудачного открытия из-за отсутствующей половины мишени добавлена пауза в 20 серверных тиков между попытками. Она снимается при выходе из зоны и отзыве, поэтому новая выдача доступна сразу при возвращении. При отказе игрок сразу получает свой снимок лобби.
