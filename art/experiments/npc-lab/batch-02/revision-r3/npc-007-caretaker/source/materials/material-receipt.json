@@ -1,0 +1,86 @@
+{
+  "status": "SOURCE_READY_NOT_GAME_ACCEPTANCE",
+  "revision": "E-local-material",
+  "C_geometry_sha256": "6abdd99c9500c381f5e6d017efbb9abd1df7625f9b44b6a5fe88acc2c549539c",
+  "C_uv_sha256": "bbaedec979353f9ee6f8d5eabbbaea344d5039870f9dfc534eb504d948cc171b",
+  "C_atlas_sha256": "cf4f3a7526c8165f57a52af35935c8ed53119e59f66bd263e49a6075a3f04033",
+  "D_toe_source_atlas_sha256": "18392d93b945427971dc38ab3788424d5cef5fea632f88ee5f607a701567d151",
+  "E_geometry_sha256": "b4e3cd9a8205d07b3451f0d8e093dc9deb9e652ea2024e3577bd4d9d1ee46986",
+  "E_uv_sha256": "65ddba22a0645ac5d13319a8bb1c691a89245894636a8b51235da1d4db30b872",
+  "E_atlas_sha256": "4b54fc1805beced3ffc00eac62421816731a5f5ac19e017640fcb18c74afdd40",
+  "diff_map_sha256": "79308fa425063ddba219d5dd4c200f8c40d6322c7beb382d2c93f6d54753e964",
+  "painter_sha256": "ad0f4b29956b2936b472c78530154b318742c8eb1984c64d57c846744875d8a0",
+  "adapter_sha256": "5e8c35acab46d429fdbf31145c0637cf183e4e0433430b888587dd26e4ec3257",
+  "elements": 174,
+  "independent_face_islands": 1044,
+  "all_C_geometry_unchanged": true,
+  "added_geometry": [
+    "elbow inset core r",
+    "elbow inset core l"
+  ],
+  "preserved_original_uv": 1032,
+  "original_face_pixels_identical": 1027,
+  "protected_r2_face_pixels_identical": 168,
+  "D_toe_exact": [
+    [
+      "shoe_l toe cap",
+      "north"
+    ],
+    [
+      "shoe_l toe cap",
+      "up"
+    ],
+    [
+      "shoe_r toe cap",
+      "north"
+    ],
+    [
+      "shoe_r toe cap",
+      "up"
+    ]
+  ],
+  "right_sleeve_underside_tone": {
+    "name": "upper_r sleeve",
+    "face": "down",
+    "uv": [
+      205,
+      124,
+      213,
+      133
+    ],
+    "gain": 1.55,
+    "C_RGB_median": [
+      62,
+      78,
+      87
+    ],
+    "E_RGB_median": [
+      96,
+      121,
+      135
+    ],
+    "C_rendered_f221_down_RGB_median": [
+      26,
+      32,
+      36
+    ],
+    "C_rendered_f230_down_RGB_median": [
+      24,
+      31,
+      34
+    ],
+    "adjacent_gusset_RGB": [
+      44,
+      56,
+      62
+    ],
+    "source_frames_are_native": true,
+    "E_rendered_result": "UNVERIFIED"
+  },
+  "changed_atlas_pixels": 648,
+  "allowed_pixel_area": 884,
+  "outside_allowed_pixels_unchanged": true,
+  "nonoverlap_includes_gutters": true,
+  "nearest_edge_gutters": true,
+  "sole_shoe_upper_side_faces_unchanged": true
+}

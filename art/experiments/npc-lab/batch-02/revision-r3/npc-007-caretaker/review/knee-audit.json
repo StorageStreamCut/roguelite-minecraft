@@ -1,0 +1,233 @@
+{
+  "sourcePoseSHA256": "0bf708c9980f417d501261f6078d88d46bd3ea0a81367c9d4c41535e069a76c8",
+  "sourceShapeSHA256": "65ddba22a0645ac5d13319a8bb1c691a89245894636a8b51235da1d4db30b872",
+  "method": "81 bisecting-axis rays over 2.86 x 3.24 source units, actual posed oriented cuboid union; bounded void intersecting knee +-0.065 block; excludes outer silhouette. Measures internal geometry, not visible shading.",
+  "maxJointErrorBlock": 7.623123791142679e-08,
+  "clips": {
+    "idle": {
+      "r": {
+        "frames": 157,
+        "hingeCoincidenceBlockMax": 4.601225633584759e-08,
+        "ankleCoincidenceBlockMax": 4.507466376328237e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      },
+      "l": {
+        "frames": 157,
+        "hingeCoincidenceBlockMax": 4.601225633584759e-08,
+        "ankleCoincidenceBlockMax": 4.4186539957120125e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      }
+    },
+    "start": {
+      "r": {
+        "frames": 49,
+        "hingeCoincidenceBlockMax": 5.73796876933702e-08,
+        "ankleCoincidenceBlockMax": 4.191973033463631e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      },
+      "l": {
+        "frames": 49,
+        "hingeCoincidenceBlockMax": 4.7139504127351627e-08,
+        "ankleCoincidenceBlockMax": 3.421535028348081e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      }
+    },
+    "walk": {
+      "r": {
+        "frames": 57,
+        "hingeCoincidenceBlockMax": 5.2924824648200674e-08,
+        "ankleCoincidenceBlockMax": 4.009294817372648e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      },
+      "l": {
+        "frames": 57,
+        "hingeCoincidenceBlockMax": 4.604707600846665e-08,
+        "ankleCoincidenceBlockMax": 2.987161264106296e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      }
+    },
+    "stop": {
+      "r": {
+        "frames": 51,
+        "hingeCoincidenceBlockMax": 5.169075561058142e-08,
+        "ankleCoincidenceBlockMax": 3.431201958110226e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      },
+      "l": {
+        "frames": 51,
+        "hingeCoincidenceBlockMax": 5.9081681442196766e-08,
+        "ankleCoincidenceBlockMax": 2.9690398549247266e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      }
+    },
+    "turn": {
+      "r": {
+        "frames": 117,
+        "hingeCoincidenceBlockMax": 6.526616095159192e-08,
+        "ankleCoincidenceBlockMax": 3.3580405480311284e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      },
+      "l": {
+        "frames": 117,
+        "hingeCoincidenceBlockMax": 5.2206845638794165e-08,
+        "ankleCoincidenceBlockMax": 3.709952090878549e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      }
+    },
+    "sweep_stone": {
+      "r": {
+        "frames": 280,
+        "hingeCoincidenceBlockMax": 6.335246545896856e-08,
+        "ankleCoincidenceBlockMax": 4.025090886840796e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      },
+      "l": {
+        "frames": 280,
+        "hingeCoincidenceBlockMax": 7.623123791142679e-08,
+        "ankleCoincidenceBlockMax": 4.076042331640191e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      }
+    },
+    "silent_salute": {
+      "r": {
+        "frames": 205,
+        "hingeCoincidenceBlockMax": 5.321367937542802e-08,
+        "ankleCoincidenceBlockMax": 3.061415434130337e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      },
+      "l": {
+        "frames": 205,
+        "hingeCoincidenceBlockMax": 5.338033084913334e-08,
+        "ankleCoincidenceBlockMax": 3.061415434130337e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      }
+    },
+    "turn_right": {
+      "r": {
+        "frames": 117,
+        "hingeCoincidenceBlockMax": 5.211989413172937e-08,
+        "ankleCoincidenceBlockMax": 3.649484446485016e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      },
+      "l": {
+        "frames": 117,
+        "hingeCoincidenceBlockMax": 6.431578502819949e-08,
+        "ankleCoincidenceBlockMax": 3.6163790832393887e-08,
+        "maxBoundedGapBlock": 0.0,
+        "inner49MaxBoundedGapBlock": 0.0,
+        "worstBoundaryParts": [],
+        "worstAtSeconds": 0.0,
+        "worstRayOffsetD": [
+          -1.43,
+          -1.62
+        ]
+      }
+    }
+  },
+  "gameCheck": false
+}

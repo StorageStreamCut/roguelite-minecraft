@@ -1,0 +1,40 @@
+{
+  "CposeSHA256": "c0da93c32751e770c12ac879ac07762077115f23153708cc16d5945e2acae8bf",
+  "DposeSHA256": "0bf708c9980f417d501261f6078d88d46bd3ea0a81367c9d4c41535e069a76c8",
+  "CsourceBlendSHA256": "e22001fa2b63f93838b428407ebdaaae75d8762393ce5458507dda7a6e26ef28",
+  "DsourceBlendSHA256": "ec79efb8d6d26751c724dde7a3e1f7e086406cd119f0cdd5c2e0cc3d753902aa",
+  "motionSHA256": "01fa60032102595910977865bebd5375b070b8b5ae8b0832fc5a1be5eb9036d0",
+  "identityChecks": {
+    "schema": true,
+    "npc": true,
+    "motionSHA256": true,
+    "coordinateSystem": true,
+    "bones": true,
+    "landmarks": true,
+    "playlist": true,
+    "clips": true
+  },
+  "Cparts": 172,
+  "Dparts": 174,
+  "unchangedPartCount": 172,
+  "changedParts": [],
+  "addedParts": [
+    "elbow inset core l",
+    "elbow inset core r"
+  ],
+  "removedParts": [],
+  "CAtlas": {
+    "file": "atlas.png",
+    "width": 512,
+    "height": 256,
+    "sha256": "cf4f3a7526c8165f57a52af35935c8ed53119e59f66bd263e49a6075a3f04033"
+  },
+  "DAtlas": {
+    "file": "atlas.png",
+    "width": 512,
+    "height": 256,
+    "sha256": "4b54fc1805beced3ffc00eac62421816731a5f5ac19e017640fcb18c74afdd40"
+  },
+  "approvalScopeChecked": true,
+  "gameRendered": false
+}

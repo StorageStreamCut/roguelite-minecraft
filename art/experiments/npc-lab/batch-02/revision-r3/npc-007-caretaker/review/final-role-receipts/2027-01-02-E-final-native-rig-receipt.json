@@ -1,0 +1,253 @@
+{
+    "schema":  "npc-lab.rig-role-receipt/1",
+    "npc":  "NPC-LAB-007-R3",
+    "status":  "PASS",
+    "candidate":  "E frozen, EC79EFB8 native Minecraft 1.21.1 / NeoForge 21.1.269",
+    "identities":  {
+                       "source_blend_sha256":  "ec79efb8d6d26751c724dde7a3e1f7e086406cd119f0cdd5c2e0cc3d753902aa",
+                       "motion_sha256":  "01fa60032102595910977865bebd5375b070b8b5ae8b0832fc5a1be5eb9036d0",
+                       "pose_sha256":  "0bf708c9980f417d501261f6078d88d46bd3ea0a81367c9d4c41535e069a76c8",
+                       "atlas_sha256":  "4b54fc1805beced3ffc00eac62421816731a5f5ac19e017640fcb18c74afdd40"
+                   },
+    "technicalReceiptSHA256":  "df36e6b30a3daa54e3a710ae748f6814819b2684367d01ad17b676fafa0e778a",
+    "nativeTakes":  25,
+    "nativeFrames":  8425,
+    "landmarkComparisons":  581325,
+    "maxNativeWorldParityErrorBlock":  2.5996370671075684E-07,
+    "support":  {
+                    "heel":  {
+                                 "windows":  235,
+                                 "samples":  6881,
+                                 "peakDriftB":  0.00011386083453854856,
+                                 "peakFloorHeightB":  0.00071491347625851631
+                             },
+                    "midsole":  {
+                                    "windows":  150,
+                                    "samples":  5909,
+                                    "peakDriftB":  6.9107848642909107E-05,
+                                    "peakFloorHeightB":  0.00033874560540425591
+                                },
+                    "toe":  {
+                                "windows":  267,
+                                "samples":  7254,
+                                "peakDriftB":  0.00012918411666586706,
+                                "peakFloorHeightB":  0.00093134224880486716
+                            }
+                },
+    "brushSamples":  580,
+    "bothGripSamples":  580,
+    "brushWindows":  [
+                         {
+                             "take":  "E-ec79efb8-body-main-025x",
+                             "segment":  10,
+                             "fromSec":  1.15,
+                             "toSec":  1.847,
+                             "floorSamples":  45,
+                             "bothHandsSamples":  45,
+                             "minFloorB":  -6.1314690356084611E-06,
+                             "centroidTravelB":  0.23053082134567038,
+                             "maxPrimaryGapB":  3.2076936946669162E-07,
+                             "maxAuxGapB":  5.8532241112589124E-07
+                         },
+                         {
+                             "take":  "E-ec79efb8-body-main-025x",
+                             "segment":  10,
+                             "fromSec":  2.118,
+                             "toSec":  2.93,
+                             "floorSamples":  71,
+                             "bothHandsSamples":  71,
+                             "minFloorB":  -4.5706988203164656E-06,
+                             "centroidTravelB":  0.21742705402602855,
+                             "maxPrimaryGapB":  3.2076944336927595E-07,
+                             "maxAuxGapB":  5.8529640476750567E-07
+                         },
+                         {
+                             "take":  "E-ec79efb8-body-main-025x",
+                             "segment":  10,
+                             "fromSec":  3.118,
+                             "toSec":  4.0,
+                             "floorSamples":  63,
+                             "bothHandsSamples":  63,
+                             "minFloorB":  -2.6188745323452167E-06,
+                             "centroidTravelB":  0.14309029011086175,
+                             "maxPrimaryGapB":  3.2076941585214408E-07,
+                             "maxAuxGapB":  5.8527104479959574E-07
+                         },
+                         {
+                             "take":  "E-ec79efb8-body-main-1x",
+                             "segment":  10,
+                             "fromSec":  1.15,
+                             "toSec":  1.847,
+                             "floorSamples":  24,
+                             "bothHandsSamples":  24,
+                             "minFloorB":  -6.064777153369505E-06,
+                             "centroidTravelB":  0.22494839503431502,
+                             "maxPrimaryGapB":  3.207693718568746E-07,
+                             "maxAuxGapB":  5.85322308740309E-07
+                         },
+                         {
+                             "take":  "E-ec79efb8-body-main-1x",
+                             "segment":  10,
+                             "fromSec":  2.118,
+                             "toSec":  2.93,
+                             "floorSamples":  30,
+                             "bothHandsSamples":  30,
+                             "minFloorB":  -4.26685710408492E-06,
+                             "centroidTravelB":  0.21442131115342375,
+                             "maxPrimaryGapB":  3.2076939035945706E-07,
+                             "maxAuxGapB":  5.85296557761111E-07
+                         },
+                         {
+                             "take":  "E-ec79efb8-body-main-1x",
+                             "segment":  10,
+                             "fromSec":  3.118,
+                             "toSec":  4.0,
+                             "floorSamples":  34,
+                             "bothHandsSamples":  34,
+                             "minFloorB":  -2.5337981242046226E-06,
+                             "centroidTravelB":  0.13997888037790315,
+                             "maxPrimaryGapB":  3.2076940494242737E-07,
+                             "maxAuxGapB":  5.8527098762299382E-07
+                         },
+                         {
+                             "take":  "E-ec79efb8-work-salute-front-025x",
+                             "segment":  0,
+                             "fromSec":  1.15,
+                             "toSec":  1.847,
+                             "floorSamples":  46,
+                             "bothHandsSamples":  46,
+                             "minFloorB":  -6.5086537688330282E-06,
+                             "centroidTravelB":  0.22759448498643772,
+                             "maxPrimaryGapB":  3.2076935762476761E-07,
+                             "maxAuxGapB":  5.8531876859437946E-07
+                         },
+                         {
+                             "take":  "E-ec79efb8-work-salute-front-025x",
+                             "segment":  0,
+                             "fromSec":  2.118,
+                             "toSec":  2.93,
+                             "floorSamples":  113,
+                             "bothHandsSamples":  113,
+                             "minFloorB":  -4.6258792281150818E-06,
+                             "centroidTravelB":  0.21874213346178012,
+                             "maxPrimaryGapB":  3.2076940593698937E-07,
+                             "maxAuxGapB":  5.8529658499582765E-07
+                         },
+                         {
+                             "take":  "E-ec79efb8-work-salute-front-025x",
+                             "segment":  0,
+                             "fromSec":  3.118,
+                             "toSec":  4.0,
+                             "floorSamples":  106,
+                             "bothHandsSamples":  106,
+                             "minFloorB":  -2.7614294140221318E-06,
+                             "centroidTravelB":  0.14098969897126384,
+                             "maxPrimaryGapB":  3.207694190555086E-07,
+                             "maxAuxGapB":  5.8527104107549945E-07
+                         },
+                         {
+                             "take":  "E-ec79efb8-work-salute-front-1x",
+                             "segment":  0,
+                             "fromSec":  1.15,
+                             "toSec":  1.847,
+                             "floorSamples":  10,
+                             "bothHandsSamples":  10,
+                             "minFloorB":  -2.0011441392853158E-06,
+                             "centroidTravelB":  0.22359499773538408,
+                             "maxPrimaryGapB":  3.2076930431853595E-07,
+                             "maxAuxGapB":  5.85319127150018E-07
+                         },
+                         {
+                             "take":  "E-ec79efb8-work-salute-front-1x",
+                             "segment":  0,
+                             "fromSec":  2.118,
+                             "toSec":  2.93,
+                             "floorSamples":  17,
+                             "bothHandsSamples":  17,
+                             "minFloorB":  -3.5101552384730894E-06,
+                             "centroidTravelB":  0.1971529731608171,
+                             "maxPrimaryGapB":  3.2076935992790605E-07,
+                             "maxAuxGapB":  5.8529645790144634E-07
+                         },
+                         {
+                             "take":  "E-ec79efb8-work-salute-front-1x",
+                             "segment":  0,
+                             "fromSec":  3.118,
+                             "toSec":  4.0,
+                             "floorSamples":  21,
+                             "bothHandsSamples":  21,
+                             "minFloorB":  -2.5605363589420449E-06,
+                             "centroidTravelB":  0.1371967613374582,
+                             "maxPrimaryGapB":  3.2076939002890621E-07,
+                             "maxAuxGapB":  5.85270971702849E-07
+                         }
+                     ],
+    "roseSamples":  [
+                        {
+                            "take":  "E-ec79efb8-body-main-025x",
+                            "segment":  11,
+                            "minGapB":  0.002812362592640476,
+                            "samplesWithinTolerance":  134,
+                            "samples":  256
+                        },
+                        {
+                            "take":  "E-ec79efb8-body-main-1x",
+                            "segment":  11,
+                            "minGapB":  0.002812402191435895,
+                            "samplesWithinTolerance":  57,
+                            "samples":  131
+                        },
+                        {
+                            "take":  "E-ec79efb8-work-salute-front-025x",
+                            "segment":  1,
+                            "minGapB":  0.0028123140415330047,
+                            "samplesWithinTolerance":  262,
+                            "samples":  485
+                        },
+                        {
+                            "take":  "E-ec79efb8-work-salute-front-1x",
+                            "segment":  1,
+                            "minGapB":  0.0028123696983126147,
+                            "samplesWithinTolerance":  32,
+                            "samples":  72
+                        }
+                    ],
+    "knee":  {
+                 "uniqueNativeClipTimes":  8173,
+                 "raysPerSide":  81,
+                 "maxBoundedGapB":  0,
+                 "maxPivotErrorB":  7.3845924605832852E-08
+             },
+    "visual":  "Reviewed native idle, start, both maximum gait knee flexion, brake, turn, deep sweep flexion, three separate sweep poses, salute and targeted front sweep/salute. No open knee void or D fan; elbow reads enclosed cloth seam. Brush and rose contact corroborated by telemetry and actual transformed cuboid proximity.",
+    "limits":  "Midsole is derived heel/toe midpoint on declared flat-support interval. Knee rays evaluate exact exported geometry at actual native timestamps; visual witness separately reviewed. No human multiplayer claim, no Blender substitute for Minecraft. Role PASS is internal, not owner approval.",
+    "nativeAuditSHA256":  {
+                              "audit-native-rig-e-v2.py":  "bb7ce2548cea3ebabba652b81d0684459d112a564f167a1d7cf94689a6161e65",
+                              "native-parity-e.json":  "ef71b947fb438727e1bb501f61b36b285efd1616d2cbbb95e03ef77d6d96f748",
+                              "audit-native-support-e.py":  "7a185566c8fceb38707a74a664b497f9db365901c5895888db84e321caf33e6a",
+                              "native-support-e.json":  "da978fcdd7d7808fa7e39e21892153d6e91cca83e184eacc4a12d4eb2994f805",
+                              "audit-native-knee-e.py":  "991729a6a9a3b7ab1625974bc52981a04ea7b73e50e7630eb190cce4865e36a4",
+                              "native-time-knee-e.json":  "2ee9a7a2f7b92b12be2f6380c61b34265492f08f073a5a7322ca997681e6f308",
+                              "walk-turn.jpg":  "55fc65656e24405b371b82810575dacb572cdf88efc5c62a4442980cf6522327",
+                              "sweep-salute.jpg":  "b8ccc393df2eb0148b2cbde0e007b219f1496fa696006f88a5460ca47866ebf8",
+                              "three-arcs.jpg":  "9d1b3f6a6f392a716ed8c80efb3653d96a6d77965a603735ba05bbbc60a7cded"
+                          },
+    "nativeWitnessPNG_SHA256":  {
+                                    "E-ec79efb8-body-main-1x\\00001.png":  "d47f4caaf77566da1dce07e4230f52518087825874c24d6ff6952dcd08013844",
+                                    "E-ec79efb8-body-main-1x\\00075.png":  "62027c3d98e63e0fe6690dc85602f62568f3d6286164186d2675dd1534e5e2d4",
+                                    "E-ec79efb8-body-main-1x\\00109.png":  "cc4d1d326bb4862d37e52161ecc7ea507702453034a0651c6e04be3af15edae9",
+                                    "E-ec79efb8-body-main-1x\\00178.png":  "718906061d4a2a9f18dd058374cc7cc5307fc513e06ce3a242d1eeeae56a2629",
+                                    "E-ec79efb8-body-main-1x\\00283.png":  "9fa5c6247a1eb1a269f24a3f4e74ac8bfad14d1e03ef24a5960481634a66bd3f",
+                                    "E-ec79efb8-body-main-1x\\00320.png":  "ea6453a0e4a1b5b925bdc1d48f3a8c25e584e4f614f5094991aaf36173c7d744",
+                                    "E-ec79efb8-body-main-1x\\00419.png":  "bff966358b5ce061072378ac92c50519bc75ea3b3cc6e5726bc942e09e8a8967",
+                                    "E-ec79efb8-body-main-1x\\00425.png":  "e0bcb00f27f8ea8c9b5e0486718499f419665bfe47536121d9bc6284d4f2926a",
+                                    "E-ec79efb8-body-main-1x\\00432.png":  "90865ba9e3c2e1acb464aceaacd61edd714068668bc8cf6d1ec1061e65f1ed62",
+                                    "E-ec79efb8-body-main-1x\\00430.png":  "1a3c3f3518eac4667159d4646839487d5f3678b70ee9fea2b69bc9065679b951",
+                                    "E-ec79efb8-body-main-1x\\00465.png":  "c0d2dca00da5b50758a73f9bac8fab47c23c85383967b25d2bebe0ea66e92495",
+                                    "E-ec79efb8-body-main-1x\\00503.png":  "ad23c2fac2a371a92af46aef33db14d1186a6942e1d3d7d5994fedb4fc074306",
+                                    "E-ec79efb8-body-main-1x\\00563.png":  "875e7e50944bcc3cebea77becb994e9920e489accbf5bbaece99795a0965bb6d",
+                                    "E-ec79efb8-body-main-1x\\00636.png":  "7cba8cc57bea7a00eec807615f6d13f0ec70ffa95e9fe8aad04b063fcfa78809",
+                                    "E-ec79efb8-body-main-1x\\00655.png":  "f97819257d3aaa9a7651e3ae64f439a79f5172b32b0d4d3ae141c624aefb0ec8",
+                                    "E-ec79efb8-sweep-outer-front\\00001.png":  "8c7c68d30b9ca6c6dad8f6457108f7bb80461ac31177ac0c20e0fb2e49216b91",
+                                    "E-ec79efb8-salute-outer-front\\00001.png":  "2d63ef3e0430336e30c8601ff01551639e57e74dcfdffd41d02bce3ee6967523"
+                                }
+}

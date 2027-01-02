@@ -1,0 +1,841 @@
+{
+  "predictionOnly": true,
+  "candidateShapeSHA256": "b4e3cd9a8205d07b3451f0d8e093dc9deb9e652ea2024e3577bd4d9d1ee46986",
+  "poseSHA256": "c0da93c32751e770c12ac879ac07762077115f23153708cc16d5945e2acae8bf",
+  "sourceBlendSHA256": "e22001fa2b63f93838b428407ebdaaae75d8762393ce5458507dda7a6e26ef28",
+  "witnessCSV_SHA256": "549ba52cf8dafb8b6516469050ce2ba45c5e2f9d11e5f4e595c365395cdf49e8",
+  "method": "17x17 bisecting-axis rays over +-1.1x+-1.3 source units, /16; exact affine posed cuboid union; bounded gap intersects hinge band +-0.065 block; inner radius .8; excludes open-ended silhouette and shoulder parts. Native witness uses same R3Bank interpolation; authored sample set uses exported keyframes. Synthetic E two-core shape on exact C skin only; no E export or client evidence.",
+  "clips": {
+    "idle": {
+      "r": {
+        "frames": 157,
+        "maxHingeError": 1.58e-07,
+        "maxBoundedGap": 0.029230222,
+        "maxInnerGap": 0.0,
+        "gapCount": 2783,
+        "worstTime": 0.8125,
+        "worstOffset": [
+          0.9625000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.009913293,
+          0.039143515
+        ]
+      },
+      "l": {
+        "frames": 157,
+        "maxHingeError": 1.47e-07,
+        "maxBoundedGap": 0.013294037,
+        "maxInnerGap": 0.0,
+        "gapCount": 2813,
+        "worstTime": 0.83333333,
+        "worstOffset": [
+          -0.9625000000000001,
+          -1.3
+        ],
+        "worstParts": [
+          "gusseted elbow l",
+          "upper_l sleeve"
+        ],
+        "worstInterval": [
+          0.016639612,
+          0.029933649
+        ]
+      }
+    },
+    "start": {
+      "r": {
+        "frames": 49,
+        "maxHingeError": 1.18e-07,
+        "maxBoundedGap": 0.033957137,
+        "maxInnerGap": 0.0,
+        "gapCount": 908,
+        "worstTime": 0.98,
+        "worstOffset": [
+          0.9625000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.007890708,
+          0.041847845
+        ]
+      },
+      "l": {
+        "frames": 49,
+        "maxHingeError": 1.36e-07,
+        "maxBoundedGap": 0.020667001,
+        "maxInnerGap": 0.0,
+        "gapCount": 759,
+        "worstTime": 0.58333333,
+        "worstOffset": [
+          -0.9625000000000001,
+          -1.3
+        ],
+        "worstParts": [
+          "gusseted elbow l",
+          "upper_l sleeve"
+        ],
+        "worstInterval": [
+          0.013236877,
+          0.033903878
+        ]
+      }
+    },
+    "walk": {
+      "r": {
+        "frames": 57,
+        "maxHingeError": 1.32e-07,
+        "maxBoundedGap": 0.03421992,
+        "maxInnerGap": 0.0,
+        "gapCount": 1056,
+        "worstTime": 0.04166667,
+        "worstOffset": [
+          0.9625000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.007776924,
+          0.041996844
+        ]
+      },
+      "l": {
+        "frames": 57,
+        "maxHingeError": 1.51e-07,
+        "maxBoundedGap": 0.033363637,
+        "maxInnerGap": 0.0,
+        "gapCount": 703,
+        "worstTime": 0.875,
+        "worstOffset": [
+          -1.1,
+          0.1625
+        ],
+        "worstParts": [
+          "gusseted elbow l",
+          "elbow inset core l"
+        ],
+        "worstInterval": [
+          0.04137876,
+          0.074742397
+        ]
+      }
+    },
+    "stop": {
+      "r": {
+        "frames": 51,
+        "maxHingeError": 1.3e-07,
+        "maxBoundedGap": 0.034037659,
+        "maxInnerGap": 0.0,
+        "gapCount": 984,
+        "worstTime": 0.10416667,
+        "worstOffset": [
+          0.9625000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.007854189,
+          0.041891848
+        ]
+      },
+      "l": {
+        "frames": 51,
+        "maxHingeError": 1.22e-07,
+        "maxBoundedGap": 0.013298704,
+        "maxInnerGap": 0.0,
+        "gapCount": 546,
+        "worstTime": 0.125,
+        "worstOffset": [
+          -1.1,
+          -1.1375
+        ],
+        "worstParts": [
+          "lower_l cuffed forearm",
+          "gusseted elbow l"
+        ],
+        "worstInterval": [
+          -0.015988301,
+          -0.002689597
+        ]
+      }
+    },
+    "turn": {
+      "r": {
+        "frames": 117,
+        "maxHingeError": 1.36e-07,
+        "maxBoundedGap": 0.029179005,
+        "maxInnerGap": 0.0,
+        "gapCount": 2152,
+        "worstTime": 1.77083333,
+        "worstOffset": [
+          0.9625000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.009842387,
+          0.039021391
+        ]
+      },
+      "l": {
+        "frames": 117,
+        "maxHingeError": 1.25e-07,
+        "maxBoundedGap": 0.019233768,
+        "maxInnerGap": 0.0,
+        "gapCount": 2042,
+        "worstTime": 0.39583333,
+        "worstOffset": [
+          -0.9625000000000001,
+          -1.3
+        ],
+        "worstParts": [
+          "gusseted elbow l",
+          "upper_l sleeve"
+        ],
+        "worstInterval": [
+          0.013956863,
+          0.033190631
+        ]
+      }
+    },
+    "sweep_stone": {
+      "r": {
+        "frames": 280,
+        "maxHingeError": 1.44e-07,
+        "maxBoundedGap": 0.036078813,
+        "maxInnerGap": 0.0,
+        "gapCount": 1721,
+        "worstTime": 5.04166667,
+        "worstOffset": [
+          0.9625000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.006759906,
+          0.042838719
+        ]
+      },
+      "l": {
+        "frames": 280,
+        "maxHingeError": 1.79e-07,
+        "maxBoundedGap": 0.16749621,
+        "maxInnerGap": 5.5085e-05,
+        "gapCount": 8290,
+        "worstTime": 4.5625,
+        "worstOffset": [
+          0.8250000000000001,
+          -1.3
+        ],
+        "worstParts": [
+          "lower_l cuffed forearm",
+          "upper_l sleeve"
+        ],
+        "worstInterval": [
+          -0.192141987,
+          -0.024645777
+        ]
+      }
+    },
+    "silent_salute": {
+      "r": {
+        "frames": 205,
+        "maxHingeError": 1.29e-07,
+        "maxBoundedGap": 0.029350708,
+        "maxInnerGap": 0.0,
+        "gapCount": 3973,
+        "worstTime": 1.52083333,
+        "worstOffset": [
+          0.9625000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.009702047,
+          0.039052755
+        ]
+      },
+      "l": {
+        "frames": 205,
+        "maxHingeError": 1.44e-07,
+        "maxBoundedGap": 0.0644316,
+        "maxInnerGap": 0.003453944,
+        "gapCount": 5428,
+        "worstTime": 2.97916667,
+        "worstOffset": [
+          -0.9625000000000001,
+          1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow l",
+          "upper_l sleeve"
+        ],
+        "worstInterval": [
+          -0.068096825,
+          -0.003665226
+        ]
+      }
+    },
+    "turn_right": {
+      "r": {
+        "frames": 117,
+        "maxHingeError": 1.43e-07,
+        "maxBoundedGap": 0.028495468,
+        "maxInnerGap": 0.0,
+        "gapCount": 2312,
+        "worstTime": 2.39583333,
+        "worstOffset": [
+          0.9625000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.010214474,
+          0.038709941
+        ]
+      },
+      "l": {
+        "frames": 117,
+        "maxHingeError": 1.3e-07,
+        "maxBoundedGap": 0.03321855,
+        "maxInnerGap": 0.0,
+        "gapCount": 2077,
+        "worstTime": 0.5,
+        "worstOffset": [
+          -1.1,
+          -0.1625
+        ],
+        "worstParts": [
+          "gusseted elbow l",
+          "elbow inset core l"
+        ],
+        "worstInterval": [
+          0.031739866,
+          0.064958416
+        ]
+      }
+    }
+  },
+  "sameCMotionTimes": {
+    "160": {
+      "clip": "sweep_stone",
+      "t": 0.6620313286781307,
+      "r": {
+        "frames": 1,
+        "maxHingeError": 2.7e-08,
+        "maxBoundedGap": 0.010660807,
+        "maxInnerGap": 0.0,
+        "gapCount": 8,
+        "worstTime": 0.6620313286781307,
+        "worstOffset": [
+          0.9625000000000001,
+          -1.3
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.017825858,
+          0.028486665
+        ]
+      },
+      "l": {
+        "frames": 1,
+        "maxHingeError": 6.7e-08,
+        "maxBoundedGap": 0.031467966,
+        "maxInnerGap": 0.0,
+        "gapCount": 28,
+        "worstTime": 0.6620313286781307,
+        "worstOffset": [
+          -1.1,
+          -0.8125
+        ],
+        "worstParts": [
+          "gusseted elbow l",
+          "elbow inset core l"
+        ],
+        "worstInterval": [
+          0.015318733,
+          0.046786699
+        ]
+      }
+    },
+    "170": {
+      "clip": "sweep_stone",
+      "t": 1.4020703911781318,
+      "r": {
+        "frames": 1,
+        "maxHingeError": 5e-08,
+        "maxBoundedGap": 0.0,
+        "maxInnerGap": 0.0,
+        "gapCount": 0,
+        "worstTime": 1.4020703911781318,
+        "worstOffset": null,
+        "worstParts": [],
+        "worstInterval": []
+      },
+      "l": {
+        "frames": 1,
+        "maxHingeError": 4.7e-08,
+        "maxBoundedGap": 0.053895672,
+        "maxInnerGap": 0.0,
+        "gapCount": 40,
+        "worstTime": 1.4020703911781318,
+        "worstOffset": [
+          1.1,
+          0.8125
+        ],
+        "worstParts": [
+          "lower_l cuffed forearm",
+          "upper_l sleeve"
+        ],
+        "worstInterval": [
+          -0.042738078,
+          0.011157594
+        ]
+      }
+    },
+    "181": {
+      "clip": "sweep_stone",
+      "t": 2.195039141178132,
+      "r": {
+        "frames": 1,
+        "maxHingeError": 8e-09,
+        "maxBoundedGap": 0.0,
+        "maxInnerGap": 0.0,
+        "gapCount": 0,
+        "worstTime": 2.195039141178132,
+        "worstOffset": null,
+        "worstParts": [],
+        "worstInterval": []
+      },
+      "l": {
+        "frames": 1,
+        "maxHingeError": 9.3e-08,
+        "maxBoundedGap": 0.045540975,
+        "maxInnerGap": 0.0,
+        "gapCount": 39,
+        "worstTime": 2.195039141178132,
+        "worstOffset": [
+          -0.6875,
+          1.3
+        ],
+        "worstParts": [
+          "gusseted elbow l",
+          "elbow inset core l"
+        ],
+        "worstInterval": [
+          -0.032208403,
+          0.013332572
+        ]
+      }
+    },
+    "190": {
+      "clip": "sweep_stone",
+      "t": 2.948945391178132,
+      "r": {
+        "frames": 1,
+        "maxHingeError": 1.8e-08,
+        "maxBoundedGap": 0.0,
+        "maxInnerGap": 0.0,
+        "gapCount": 0,
+        "worstTime": 2.948945391178132,
+        "worstOffset": null,
+        "worstParts": [],
+        "worstInterval": []
+      },
+      "l": {
+        "frames": 1,
+        "maxHingeError": 4.8e-08,
+        "maxBoundedGap": 0.064727683,
+        "maxInnerGap": 0.0,
+        "gapCount": 36,
+        "worstTime": 2.948945391178132,
+        "worstOffset": [
+          1.1,
+          0.8125
+        ],
+        "worstParts": [
+          "lower_l cuffed forearm",
+          "upper_l sleeve"
+        ],
+        "worstInterval": [
+          -0.059050884,
+          0.005676799
+        ]
+      }
+    },
+    "196": {
+      "clip": "sweep_stone",
+      "t": 3.5829297661781307,
+      "r": {
+        "frames": 1,
+        "maxHingeError": 4e-08,
+        "maxBoundedGap": 0.0,
+        "maxInnerGap": 0.0,
+        "gapCount": 0,
+        "worstTime": 3.5829297661781307,
+        "worstOffset": null,
+        "worstParts": [],
+        "worstInterval": []
+      },
+      "l": {
+        "frames": 1,
+        "maxHingeError": 1.44e-07,
+        "maxBoundedGap": 0.072126794,
+        "maxInnerGap": 0.0,
+        "gapCount": 37,
+        "worstTime": 3.5829297661781307,
+        "worstOffset": [
+          1.1,
+          0.8125
+        ],
+        "worstParts": [
+          "lower_l cuffed forearm",
+          "upper_l sleeve"
+        ],
+        "worstInterval": [
+          -0.063935421,
+          0.008191373
+        ]
+      }
+    },
+    "205": {
+      "clip": "sweep_stone",
+      "t": 4.84699226617813,
+      "r": {
+        "frames": 1,
+        "maxHingeError": 4.7e-08,
+        "maxBoundedGap": 0.026699855,
+        "maxInnerGap": 0.0,
+        "gapCount": 21,
+        "worstTime": 4.84699226617813,
+        "worstOffset": [
+          0.8250000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.011409448,
+          0.038109303
+        ]
+      },
+      "l": {
+        "frames": 1,
+        "maxHingeError": 5.9e-08,
+        "maxBoundedGap": 0.031496187,
+        "maxInnerGap": 0.0,
+        "gapCount": 20,
+        "worstTime": 4.84699226617813,
+        "worstOffset": [
+          -1.1,
+          -0.325
+        ],
+        "worstParts": [
+          "gusseted elbow l",
+          "elbow inset core l"
+        ],
+        "worstInterval": [
+          0.026967749,
+          0.058463936
+        ]
+      }
+    },
+    "206": {
+      "clip": "sweep_stone",
+      "t": 5.0819532036781325,
+      "r": {
+        "frames": 1,
+        "maxHingeError": 2.3e-08,
+        "maxBoundedGap": 0.0358895,
+        "maxInnerGap": 0.0,
+        "gapCount": 21,
+        "worstTime": 5.0819532036781325,
+        "worstOffset": [
+          0.9625000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.00685787,
+          0.04274737
+        ]
+      },
+      "l": {
+        "frames": 1,
+        "maxHingeError": 8.9e-08,
+        "maxBoundedGap": 0.012659232,
+        "maxInnerGap": 0.0,
+        "gapCount": 17,
+        "worstTime": 5.0819532036781325,
+        "worstOffset": [
+          -0.9625000000000001,
+          -1.3
+        ],
+        "worstParts": [
+          "gusseted elbow l",
+          "upper_l sleeve"
+        ],
+        "worstInterval": [
+          0.016922118,
+          0.02958135
+        ]
+      }
+    },
+    "221": {
+      "clip": "silent_salute",
+      "t": 0.8139842629432685,
+      "r": {
+        "frames": 1,
+        "maxHingeError": 6.3e-08,
+        "maxBoundedGap": 0.028360201,
+        "maxInnerGap": 0.0,
+        "gapCount": 18,
+        "worstTime": 0.8139842629432685,
+        "worstOffset": [
+          0.9625000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.010205944,
+          0.038566146
+        ]
+      },
+      "l": {
+        "frames": 1,
+        "maxHingeError": 1.1e-07,
+        "maxBoundedGap": 0.038667058,
+        "maxInnerGap": 0.000863916,
+        "gapCount": 40,
+        "worstTime": 0.8139842629432685,
+        "worstOffset": [
+          -0.9625000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow l",
+          "elbow inset core l"
+        ],
+        "worstInterval": [
+          -0.019986617,
+          0.018680441
+        ]
+      }
+    },
+    "223": {
+      "clip": "silent_salute",
+      "t": 0.9649608254432671,
+      "r": {
+        "frames": 1,
+        "maxHingeError": 3.5e-08,
+        "maxBoundedGap": 0.028287072,
+        "maxInnerGap": 0.0,
+        "gapCount": 19,
+        "worstTime": 0.9649608254432671,
+        "worstOffset": [
+          0.9625000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.010210943,
+          0.038498015
+        ]
+      },
+      "l": {
+        "frames": 1,
+        "maxHingeError": 7.2e-08,
+        "maxBoundedGap": 0.040205415,
+        "maxInnerGap": 0.0,
+        "gapCount": 35,
+        "worstTime": 0.9649608254432671,
+        "worstOffset": [
+          -0.41250000000000003,
+          -1.3
+        ],
+        "worstParts": [
+          "gusseted elbow l",
+          "elbow inset core l"
+        ],
+        "worstInterval": [
+          -0.009232789,
+          0.030972627
+        ]
+      }
+    },
+    "225": {
+      "clip": "silent_salute",
+      "t": 1.1149608254432692,
+      "r": {
+        "frames": 1,
+        "maxHingeError": 4.5e-08,
+        "maxBoundedGap": 0.028216263,
+        "maxInnerGap": 0.0,
+        "gapCount": 20,
+        "worstTime": 1.1149608254432692,
+        "worstOffset": [
+          0.9625000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.010219866,
+          0.038436128
+        ]
+      },
+      "l": {
+        "frames": 1,
+        "maxHingeError": 6.6e-08,
+        "maxBoundedGap": 0.037522567,
+        "maxInnerGap": 0.0,
+        "gapCount": 27,
+        "worstTime": 1.1149608254432692,
+        "worstOffset": [
+          -0.8250000000000001,
+          1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow l",
+          "upper_l sleeve"
+        ],
+        "worstInterval": [
+          -0.04494856,
+          -0.007425993
+        ]
+      }
+    },
+    "230": {
+      "clip": "silent_salute",
+      "t": 1.6079295754432685,
+      "r": {
+        "frames": 1,
+        "maxHingeError": 2.6e-08,
+        "maxBoundedGap": 0.029350616,
+        "maxInnerGap": 0.0,
+        "gapCount": 21,
+        "worstTime": 1.6079295754432685,
+        "worstOffset": [
+          0.9625000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.00970204,
+          0.039052656
+        ]
+      },
+      "l": {
+        "frames": 1,
+        "maxHingeError": 5.5e-08,
+        "maxBoundedGap": 0.039845038,
+        "maxInnerGap": 0.0,
+        "gapCount": 24,
+        "worstTime": 1.6079295754432685,
+        "worstOffset": [
+          0.6875,
+          -1.3
+        ],
+        "worstParts": [
+          "upper_l sleeve",
+          "gusseted elbow l"
+        ],
+        "worstInterval": [
+          0.024691171,
+          0.064536209
+        ]
+      }
+    },
+    "235": {
+      "clip": "silent_salute",
+      "t": 2.8169139504432685,
+      "r": {
+        "frames": 1,
+        "maxHingeError": 3.8e-08,
+        "maxBoundedGap": 0.028178478,
+        "maxInnerGap": 0.0,
+        "gapCount": 22,
+        "worstTime": 2.8169139504432685,
+        "worstOffset": [
+          0.9625000000000001,
+          -1.1375
+        ],
+        "worstParts": [
+          "gusseted elbow r",
+          "upper_r sleeve"
+        ],
+        "worstInterval": [
+          0.010225867,
+          0.038404345
+        ]
+      },
+      "l": {
+        "frames": 1,
+        "maxHingeError": 9.4e-08,
+        "maxBoundedGap": 0.043435116,
+        "maxInnerGap": 0.0,
+        "gapCount": 22,
+        "worstTime": 2.8169139504432685,
+        "worstOffset": [
+          -0.55,
+          1.3
+        ],
+        "worstParts": [
+          "lower_l cuffed forearm",
+          "upper_l sleeve"
+        ],
+        "worstInterval": [
+          -0.067738312,
+          -0.024303196
+        ]
+      }
+    }
+  },
+  "gameCheck": false
+}

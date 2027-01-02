@@ -1,0 +1,28 @@
+{
+  "scope": "isolated R3 capture diagnostic compiled; NOT installed, NOT run",
+  "baseJarSha256": "e032b7d81b54c54587e6245115d35c28ab59e94ebb22aa0be7289a6f42906944",
+  "diagnosticCaptureJarSha256": "12a72fea0156c3df64e3545c2bfe182748c8522edb7f3077a1b35eee162f11f7",
+  "sourceSha256": {
+    "GalleryCapture.java": "7c4bac48c283bdbbcb898914cf5a2750134cba99b0a4e27ce730b87ba19bdb06",
+    "GalleryRenderer.java": "102493afc6829ac2fb9ac0066b3624a1f115f2c9bcd4d9af49f9dc76518fb8a7",
+    "GalleryResident.java": "c848e998e35a5fd7b3daa8d92895d029a35e184d8269256f14a1235222ddae7a",
+    "R3Bank.java": "6ae7e64458b8865d43eb97c3725c2eabebe59a994580bdcd68f35df4c2513b53"
+  },
+  "classes": [
+    "dev/lastcitadel/client/combat/tavern/GalleryCapture.class",
+    "dev/lastcitadel/client/combat/tavern/GalleryRenderer.class",
+    "dev/lastcitadel/gameplay/lab/GalleryResident$Kind.class",
+    "dev/lastcitadel/gameplay/lab/GalleryResident$Take.class",
+    "dev/lastcitadel/gameplay/lab/GalleryResident.class",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Atlas.class",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Clip.class",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Frame.class",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Mark.class",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Part.class",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Pose.class",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Raw.class",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Section.class",
+    "dev/lastcitadel/gameplay/lab/R3Bank$Step.class",
+    "dev/lastcitadel/gameplay/lab/R3Bank.class"
+  ]
+}

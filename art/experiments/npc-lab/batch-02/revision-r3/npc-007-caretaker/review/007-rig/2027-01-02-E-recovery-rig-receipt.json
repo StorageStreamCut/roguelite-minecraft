@@ -1,0 +1,100 @@
+{
+    "schema":  "npc-lab.rig-role-receipt/1",
+    "npc":  "NPC-LAB-007-R3",
+    "candidate":  "E: C-derived compact elbow cores; D fan rejected; D duplicate toe tiles retained; local sleeve underside tone",
+    "status":  "TECHNICAL_SOURCE_EXPORT_PASS_GAME_PENDING",
+    "gameRendered":  false,
+    "sourceBlendSHA256":  "ec79efb8d6d26751c724dde7a3e1f7e086406cd119f0cdd5c2e0cc3d753902aa",
+    "poseSHA256":  "0bf708c9980f417d501261f6078d88d46bd3ea0a81367c9d4c41535e069a76c8",
+    "atlasSHA256":  "4b54fc1805beced3ffc00eac62421816731a5f5ac19e017640fcb18c74afdd40",
+    "motionSHA256":  "01fa60032102595910977865bebd5375b070b8b5ae8b0832fc5a1be5eb9036d0",
+    "shapeUVSHA256":  "65ddba22a0645ac5d13319a8bb1c691a89245894636a8b51235da1d4db30b872",
+    "shapeSHA256":  "b4e3cd9a8205d07b3451f0d8e093dc9deb9e652ea2024e3577bd4d9d1ee46986",
+    "CpreviousRigReceiptSHA256":  "a11b44629eb3590e8803e8a61ff19bcd99de3d87ddc3b1d53ae7aa3b71ca6cd5",
+    "DpreviousRigReceiptSHA256":  "98b094d801b95b63737f7f1aca0c6098c8fb73d784d63269576804c07c2ef703",
+    "approvedPartScope":  {
+                              "CposeSHA256":  "c0da93c32751e770c12ac879ac07762077115f23153708cc16d5945e2acae8bf",
+                              "DposeSHA256":  "0bf708c9980f417d501261f6078d88d46bd3ea0a81367c9d4c41535e069a76c8",
+                              "CsourceBlendSHA256":  "e22001fa2b63f93838b428407ebdaaae75d8762393ce5458507dda7a6e26ef28",
+                              "DsourceBlendSHA256":  "ec79efb8d6d26751c724dde7a3e1f7e086406cd119f0cdd5c2e0cc3d753902aa",
+                              "motionSHA256":  "01fa60032102595910977865bebd5375b070b8b5ae8b0832fc5a1be5eb9036d0",
+                              "identityChecks":  {
+                                                     "schema":  true,
+                                                     "npc":  true,
+                                                     "motionSHA256":  true,
+                                                     "coordinateSystem":  true,
+                                                     "bones":  true,
+                                                     "landmarks":  true,
+                                                     "playlist":  true,
+                                                     "clips":  true
+                                                 },
+                              "Cparts":  172,
+                              "Dparts":  174,
+                              "unchangedPartCount":  172,
+                              "changedParts":  [
+
+                                               ],
+                              "addedParts":  [
+                                                 "elbow inset core l",
+                                                 "elbow inset core r"
+                                             ],
+                              "removedParts":  [
+
+                                               ],
+                              "CAtlas":  {
+                                             "file":  "atlas.png",
+                                             "width":  512,
+                                             "height":  256,
+                                             "sha256":  "cf4f3a7526c8165f57a52af35935c8ed53119e59f66bd263e49a6075a3f04033"
+                                         },
+                              "DAtlas":  {
+                                             "file":  "atlas.png",
+                                             "width":  512,
+                                             "height":  256,
+                                             "sha256":  "4b54fc1805beced3ffc00eac62421816731a5f5ac19e017640fcb18c74afdd40"
+                                         },
+                              "approvalScopeChecked":  true,
+                              "gameRendered":  false
+                          },
+    "Blender":  "5.2.2 LTS d13f752e3b9c",
+    "metrics":  {
+                    "rigidParts":  174,
+                    "bones":  19,
+                    "verifiedFaceNormalsUV":  1044,
+                    "maxJointErrorModelUnits":  1.5087822721003935E-05,
+                    "maxBasisElementError":  7.5172041641424769E-07,
+                    "maxEvaluatedVertexErrorBlocks":  1.7881393432617188E-07,
+                    "testedVertices":  55680,
+                    "maxKneeGapBlock":  0,
+                    "maxKneeAnklePivotErrorBlock":  7.623123791142679E-08
+                },
+    "limits":  "C/D and earlier captures preserved. No E native launch, active asset change or claim of game clearance. E role remains technical-only pending native elbow, knee and contact review.",
+    "stageFileSHA256":  {
+                            "build-inputs.json":  "e5e26be57e121d8fb9f5f2b27f66022c41729a4c0edd37d0ded2afe7cffffff4",
+                            "build.log":  "1f948f0ff1fca6cce32c0f6135f74333cdfb1c5812467b8bdf0f3f79440f4069",
+                            "compare-c-e-scope.json":  "5df08680d117293cdd8a7da8b2be1ac40f960f3182b85ca50677b441f97cd03c",
+                            "contract.json":  "02c981900f85864099fe60b36783517c95447ed2da11fcb36c19c53d5a72913e",
+                            "convert.log":  "0bd5e34c263d31eff46e371d9aeb02b399bcff2d4782e6434020e37a15bf2fbe",
+                            "export.log":  "370bddf74bf650a21af10b946b13b5eed27d33caa07f4d4a302c5ed2d0b69174",
+                            "knee-audit.json":  "f7f60528b60e279df2bd5998e01e1f79ac31dbbc7078dbaa4e3ca34c71fc6f7c",
+                            "reopen.log":  "ede7ceac84b1e4e3913645f2448a51f3750f5ca6148b92ee5bfaeb1115ad6548",
+                            "builder\\build_blend.py":  "481f21a59e62983770a55bd5fbc2df23ca379659cb862ac773a76f8025054b7c",
+                            "builder\\rigio.py":  "56fd4b13db4f4ca98bf73b7ac26919a61a169bb5c76a7a7858a7b8a64dc23b3a",
+                            "builder\\verify_source.py":  "d72d7579e3f8c29b9e8e46ef438acc24c3055e06f6688cae623e132105ed1882",
+                            "inputs\\mara-r3-atlas.png":  "4b54fc1805beced3ffc00eac62421816731a5f5ac19e017640fcb18c74afdd40",
+                            "inputs\\motion.json":  "01fa60032102595910977865bebd5375b070b8b5ae8b0832fc5a1be5eb9036d0",
+                            "inputs\\shape-uv.json":  "65ddba22a0645ac5d13319a8bb1c691a89245894636a8b51235da1d4db30b872",
+                            "out\\npc-007-r3.bbmodel":  "8cf9ede96fb79883fc2ffa6f9ada41c57d8a6aa70179f4a963d6fa241f4284d7",
+                            "out\\npc-007-r3.blend":  "ec79efb8d6d26751c724dde7a3e1f7e086406cd119f0cdd5c2e0cc3d753902aa",
+                            "out\\npc-007-r3.geo.json":  "ccc45b331318c7212696de20ed3568b3730f03f67ba9534fa82c8cfeab008865",
+                            "runtime\\atlas.png":  "4b54fc1805beced3ffc00eac62421816731a5f5ac19e017640fcb18c74afdd40",
+                            "runtime\\export-audit.json":  "dd1746add1c85e6c3c17e8fcfb81c59d1c2cf4c9a705691e7a5d38c39f34d7af",
+                            "runtime\\pose.json":  "0bf708c9980f417d501261f6078d88d46bd3ea0a81367c9d4c41535e069a76c8"
+                        },
+    "rigScriptSHA256":  {
+                            "stage_r3_blender52.py":  "c49f3c677cfbba0e2c5a0ab2682fbcd9a6598cfb86dd3540f52183790253b5a1",
+                            "export_minecraft_pose.py":  "a4ce2cf6259ca960a66a88c4e80b9f17841e0c6997479252cf6059c084e87fe6",
+                            "audit_articulations.py":  "37bc5d2b2cc8489e547f8467ec92600515efa2e41aae72c8dc7fdb924f43c0d6",
+                            "compare-candidate-banks.py":  "8a5509b7f12569e6481033db3ca6dfaaeadfd0c7ea134043b997acd3a8c6a88b"
+                        }
+}

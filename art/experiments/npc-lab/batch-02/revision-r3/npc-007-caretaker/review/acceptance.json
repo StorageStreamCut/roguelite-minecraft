@@ -1,0 +1,42 @@
+{
+  "status": "INTERNAL_PASS_6_OF_6",
+  "ownerApproval": "NOT_GRANTED",
+  "sourceBlendSHA256": "ec79efb8d6d26751c724dde7a3e1f7e086406cd119f0cdd5c2e0cc3d753902aa",
+  "poseSHA256": "0bf708c9980f417d501261f6078d88d46bd3ea0a81367c9d4c41535e069a76c8",
+  "atlasSHA256": "4b54fc1805beced3ffc00eac62421816731a5f5ac19e017640fcb18c74afdd40",
+  "motionSHA256": "01fa60032102595910977865bebd5375b070b8b5ae8b0832fc5a1be5eb9036d0",
+  "roleModelRequested": "gpt-6.2-astra/ultra",
+  "actualModelIdentity": "not confirmed",
+  "roles": {
+    "art": {
+      "receipt": "review/final-role-receipts/2027-01-02-E-ec79efb8-art-final-pass.md",
+      "sha256": "ba4ab32fcea489312825358c8daae575a43eb835da35c95ed36f3e13b64dae63",
+      "status": "INTERNAL_PASS"
+    },
+    "geometry": {
+      "receipt": "review/final-role-receipts/native-full-geometry-receipt.md",
+      "sha256": "ba80c15359214098f7c7dc591b27f1a920aea9579971762e48c3250e12c51773",
+      "status": "INTERNAL_PASS"
+    },
+    "materials": {
+      "receipt": "review/final-role-receipts/2027-01-02-E-final-material-pass.md",
+      "sha256": "de77d907a819c56714435b6a4ce433d8322dbe96ce40a2579ae387f23c33d70f",
+      "status": "INTERNAL_PASS"
+    },
+    "rig": {
+      "receipt": "review/final-role-receipts/2027-01-02-E-final-native-rig-receipt.json",
+      "sha256": "ddeaf8500cc0324c4d0ba29a6bfbf50966d364d80be1e00fe2a55a1a33d8e512",
+      "status": "INTERNAL_PASS"
+    },
+    "motion": {
+      "receipt": "review/final-role-receipts/2027-01-02-E-motion-receipt.json",
+      "sha256": "a12fb5aeca71ec55050013edfdbcf6306d86c553e2278836ac992306cfb555f6",
+      "status": "INTERNAL_PASS"
+    },
+    "qa": {
+      "receipt": "review/final-role-receipts/2027-01-02-E-final-native-qa-pass.md",
+      "sha256": "e450d1dd9512effd7ac6298e3487d49808d20ae7c5962062951c3dc80a7b68fe",
+      "status": "INTERNAL_PASS"
+    }
+  }
+}

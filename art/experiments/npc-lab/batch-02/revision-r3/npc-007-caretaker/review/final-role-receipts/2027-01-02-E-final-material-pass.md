@@ -1,0 +1,16 @@
+# NPC Lab R3 LAB-007 Mara · final material role receipt
+2027-01-02 · MATERIAL PASS on frozen E only. Signed materials role.
+
+## Exact identity
+Mara-E-recovery-ec79efb8. Source blend ec79efb8d6d26751c724dde7a3e1f7e086406cd119f0cdd5c2e0cc3d753902aa. Motion SHA 01fa60032102595910977865bebd5375b070b8b5ae8b0832fc5a1be5eb9036d0. Native pose SHA 0bf708c9980f417d501261f6078d88d46bd3ea0a81367c9d4c41535e069a76c8. Native atlas SHA 4b54fc1805beced3ffc00eac62421816731a5f5ac19e017640fcb18c74afdd40. E source UV SHA 65ddba22a0645ac5d13319a8bb1c691a89245894636a8b51235da1d4db30b872. Material source receipt SHA c8ce617b9d7958792d152e72ce4538a2e80e5f599b4723258719213c9b84c5fc and targeted native receipt SHA fcfe89438cb8dc38f5ecd7010edc726a7820c343be722eb21e2f3b39c6c5303f.
+
+## Full-phase native evidence
+Verified frame-index identities and independently examined 61 actual native PNGs (full-phase sampled frames, exact time, camera and SHA in `2027-01-02-E-material-native-sample-index.json`, SHA 27196d9341d555247b02af88962c2c884455e8d58b63174d09e61e0e2d18c16a). All frame CSV rows in 21 indexed folders claim exactly this asset and four SHA values, no variant identity drift. Separate actual 1x body 755 frames and 0.25x body 2183 frames source 0–23.82; path main 394/1615 and right 454/1561 at actual 1x/0.25x, source 0–11.845. Inspected left/right turn, idle, start, walk, braking, three sweep arc phases, salute and return-to-idle samples. Further front work/salute detail 0.25x 998 frames source 12.145–22.195, foot detail slow 198 walking and 30 braking, original PNG closeups and exact comparison targets. Source/index checks and actual pixel crop inspection, not a Blender preview.
+
+- Dark plum cap band uninterrupted in bowed front, side and rear. Rear skin/hair boundary lies beneath band and does not break it; art agrees. No projecting blue triangles at the mantle top, outer slate-green and blue side faces intact.
+- E local right sleeve lower face remains darker than adjacent gusset but reads fabric. Actual sampled E rendered underside RGB 38/48/53 vs C 26/32/36 or 24/31/34, adjacent gusset 44/56/62. No bright accent or D protruding fan observed in all reviewed movement and exact elbow views. Other sleeve pixels/UV unchanged and source 172 C geometry boxes exact.
+- D toe motif removal retained in E native, same matched D/E shoe crop pixel-identical (72,200 pixels, 0 changed). Slow walk/brake closeups show distinct physical dark sole edge, leather shade and upper vamp, not flat uniform boots. Material correction does not change articulation or support soles.
+- Native front work frames show preserved brush shaft/grip/bristle finish and rose on salute. Source independently compared all 168 protected R2 face crops, identical pixels; native E atlas exact and all 1044 ordered face UV rect sets matched with zero mismatches.
+
+## Decision
+MATERIAL PASS for frozen E source, native texture identity, protected materials and sampled actual 1x/0.25x appearance. No further material edit. Full joint, floor support, motion continuity, final video encoding, independent QA and owner approval remain their own gates. Do not treat this role PASS alone as six-role or owner approval. No other NPC or R2 edited.

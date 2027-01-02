@@ -1,0 +1,30 @@
+{
+  "geometry_sha256": "6abdd99c9500c381f5e6d017efbb9abd1df7625f9b44b6a5fe88acc2c549539c",
+  "r2_atlas_sha256": "fedc0653f4bb4d090813b5974db49109353a8db38d90b3e94e63a152c4ea8d6d",
+  "atlas_sha256": "cf4f3a7526c8165f57a52af35935c8ed53119e59f66bd263e49a6075a3f04033",
+  "uv_sha256": "bbaedec979353f9ee6f8d5eabbbaea344d5039870f9dfc534eb504d948cc171b",
+  "size": [
+    512,
+    256
+  ],
+  "elements": 172,
+  "independent_face_islands": 1032,
+  "nonoverlap_includes_gutters": true,
+  "exact_unchanged_R2_faces": 447,
+  "exact_unchanged_tool_flower_yew_faces": 168,
+  "finishes": {
+    "R2_or_new_jaw": 89,
+    "cap": 5,
+    "smock": 17,
+    "shawl": 13,
+    "selvedge": 6,
+    "cuff": 4,
+    "trouser": 14,
+    "gaiter": 6,
+    "fastening": 4,
+    "shoe": 4,
+    "sole": 6,
+    "lining": 4
+  },
+  "status": "SOURCE_READY_NOT_GAME_ACCEPTANCE"
+}

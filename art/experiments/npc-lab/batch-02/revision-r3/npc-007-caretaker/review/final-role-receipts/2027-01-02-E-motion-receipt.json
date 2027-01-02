@@ -1,0 +1,1219 @@
+{
+  "role": "motion, exact E source audit and real Minecraft native direct proof",
+  "status": "MOTION_INTERNAL_PASS",
+  "ownerApproval": "NOT_GRANTED",
+  "scope": "Motion role PASS on exact frozen E. All seven original audited clips retained without change; explicit opposite turn added only for diagnostic variant. At 240 Hz export, 47 predeclared support windows peak drift .00017570 block and abs floor height .00093435 block. 566/566 active floor samples both gloves against shaft; bristle minimum -.00003296 block, 3 separate contact travels .23261/.21890/.14211 block, rose min gap .00281238 block. Independent sampled native support and route confirmed on separate real 1x and quarter-speed captures: fixed main/right +4 blocks and +/-67 yaw, 94 sampled heel/toe/derived-mid anchors per slow route, floor peaks .000853/.000808 block and drifts .000114/.000109 block, one-sample terminal idle excluded from dynamic anchor claim. Native review front slow source frames 62,192,333 and 668 and matched 1x show three short loaded sweeps with both grips, separate quiet rose salute and release; art role concurs. Native source timing gaps explicitly retained (including 1x front max .36992s); no interpolated/synthetic frames added. All 10 direct VFR videos CRC/decoded count and per-frame PTS verified. This is motion internal acceptance; owner approval and project-wide six-role gate separate.",
+  "identity": {
+    "scope": "isolated R3 E only; old files backed up; no client or server started",
+    "asset": "Mara-E-recovery-ec79efb8",
+    "takeKeyPrefix": "E-ec79efb8-",
+    "sourceBlendSHA256": "ec79efb8d6d26751c724dde7a3e1f7e086406cd119f0cdd5c2e0cc3d753902aa",
+    "motionSHA256": "01fa60032102595910977865bebd5375b070b8b5ae8b0832fc5a1be5eb9036d0",
+    "poseSHA256": "0bf708c9980f417d501261f6078d88d46bd3ea0a81367c9d4c41535e069a76c8",
+    "atlasSHA256": "4b54fc1805beced3ffc00eac62421816731a5f5ac19e017640fcb18c74afdd40",
+    "jarSHA256": "12a72fea0156c3df64e3545c2bfe182748c8522edb7f3077a1b35eee162f11f7",
+    "previousFiles": {
+      "active.txt": "d3b582f19db5475bf6dd22e25192d7e16779b2ce2b7157f779e75ac4b819e04d",
+      "take.json": "3595f166761e774f30af0884cf7845082918db47cc7356b2bc1c14d71d5f8f57",
+      "client/mods/lastcitadel-0.1.0.jar": "12a72fea0156c3df64e3545c2bfe182748c8522edb7f3077a1b35eee162f11f7",
+      "server/mods/lastcitadel-0.1.0.jar": "12a72fea0156c3df64e3545c2bfe182748c8522edb7f3077a1b35eee162f11f7",
+      "client/config/iris.properties": "c363c9bda1f66c1315d86190394a17447eaec4957e5d98ae0bcdfe6292fbc267",
+      "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+      "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+      "logs/client.console.log": "877b2ae91f9f7ea0816fd05c4f8eb9cc11430e5dec217e70880630c3f5897cab",
+      "logs/server.console.log": "7e6fa57aec271d08064f2d1e0acb3c5ebbb87d1f76b62ba5cdee3c8af92ffde5",
+      "evidence/client-process.json": "3e8e5d70321784c05afa159a6a315c2ca06603d9620fe4a713524d2a310b38f0",
+      "evidence/server-process.json": "c3432f1de83d1d8fbab665918ff665116b3651f0c47598e7f54a245a740a8723"
+    },
+    "plainShaderProfile": true
+  },
+  "supportAudit": {
+    "path": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/support-audit.json",
+    "sha256": "282667b2ce138db677b5ffe6c434f7716aa1d9000486b206fd0be7718fcab7c5"
+  },
+  "contactAudit": {
+    "path": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/contact-audit.json",
+    "sha256": "741bf68ce37a3d3366d5806394f6b10d720af535ab30f41fb519585a3d7774e2"
+  },
+  "targetIndex": {
+    "path": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/target-index.json",
+    "sha256": "08f2fd0b4982ee5fbb7591a2f0534742d2d8bfa77731ded3622cfe5ce052b050"
+  },
+  "runbook": {
+    "path": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/RUNBOOK-E.md",
+    "sha256": "a5224080c25c454b4d0b6b7f2d02999adf90e77658327b26e50ac59d0dce0d2e"
+  },
+  "runtimeRecords": {
+    "active.txt": "9688e5f433c1c30ee49a65e35612e53764cec1e4d2a67aa9733c1c967adffa32",
+    "client__config__iris.properties": "f5c73bf246ae1249ddcef219e42ef872df46a85b05db3813a7a7ed4a566ebcc0",
+    "client__options.txt": "55db1eb674823c0cfa74ff50a25c8e89e739a4d3c529a18e73e1c6e1de99d3be",
+    "evidence__client-process.json": "66a597b8ae80c97df42b70725ad16d9f8b356ff5ea5bc10a5875bb30c0971bda",
+    "evidence__server-process.json": "16d8ef762876325273b059d4e5e91b725bdd627b16eb3be55029c3b8ed4f42d5",
+    "logs__client.console.log": "2efffeac2deca666c4edfca661874eff17a27701413e4d6b9544561b77dc5edd",
+    "logs__close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+    "logs__server.console.log": "97c9976b49163aa9173a1a13f8ddc91d31a2a9afb9ae4789d913266ccb8bfc33",
+    "logs__server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+    "take.json": "44c9f0622f512c15a2cefe6658ff96d7c336e7bc8613f3a5f2cc0d9df2144041"
+  },
+  "motionWitnessContactSheet": {
+    "path": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/motion-witness-review.jpg",
+    "sha256": "5690568021ae680c73b75e8858190d1fe44cf87f82f5e2cc7180b1cb27761dc6"
+  },
+  "reviewIndexHashes": {
+    "scratch/mara-C-recovery-20270102/motion/capture-stage-e/review-frames/E-ec79efb8-body-main-025x/index.json": "e90e6b790c42bcb6cb4ab1af0d2a7b076a22d1bc7ff922f247edcae94b2fb1d4",
+    "scratch/mara-C-recovery-20270102/motion/capture-stage-e/review-frames/E-ec79efb8-body-main-1x/index.json": "38566b5b1c03d96fcc2afb3b2fdff8739f5368313c00d3c503bf6a4039ec9c94",
+    "scratch/mara-C-recovery-20270102/motion/capture-stage-e/review-frames/E-ec79efb8-feet-stop-025x/index.json": "2d9066612021bbab88007a48cee18883de97ba8f0887e9fdd4f22875b55f2c5e",
+    "scratch/mara-C-recovery-20270102/motion/capture-stage-e/review-frames/E-ec79efb8-feet-walk-025x/index.json": "70e0edac2708f22a5448af8561b2d9ab08fcff07cf4ac612b7c750497c365d43",
+    "scratch/mara-C-recovery-20270102/motion/capture-stage-e/review-frames/E-ec79efb8-path-main-025x/index.json": "9f63169e15615c669f719627995b334422af49f03de954f05cf63542acc46a55",
+    "scratch/mara-C-recovery-20270102/motion/capture-stage-e/review-frames/E-ec79efb8-path-main-1x/index.json": "ba25b1fca64d8bbb6528ce81befd3427c29ad62eb66b7013bba1938a44f10458",
+    "scratch/mara-C-recovery-20270102/motion/capture-stage-e/review-frames/E-ec79efb8-path-right-025x/index.json": "199561270ae5725508fe043becd51494cbe4ec005b7048e311bb1106e1753cff",
+    "scratch/mara-C-recovery-20270102/motion/capture-stage-e/review-frames/E-ec79efb8-path-right-1x/index.json": "fa7c8b89fbade9cabbe53387b8d82c5716b926971487b9bcec66ac4ddb35c0cc",
+    "scratch/mara-C-recovery-20270102/motion/capture-stage-e/review-frames/E-ec79efb8-work-salute-front-025x/index.json": "ffcc9d72d2cf6c84c90f233dae62650171e068d9631c877ec85502cfbd701d30",
+    "scratch/mara-C-recovery-20270102/motion/capture-stage-e/review-frames/E-ec79efb8-work-salute-front-1x/index.json": "9525236799b3a04965583168cf4c73dce7e8c823e84a736c0b9651c7bc90ff56"
+  },
+  "takes": [
+    {
+      "key": "E-ec79efb8-body-c221",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "body",
+      "speed": 0.25,
+      "frames": 2,
+      "sourceSpan": [
+        18.758228515625,
+        18.758984375
+      ],
+      "wallSpanSeconds": 0.027823,
+      "maxSourceGap": 0.0007558593750012221,
+      "medianSourceGap": 0.0007558593750012221,
+      "evidence": "evidence/E-ec79efb8-body-c221",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "791c415b62e69397ab641ba27639150465b514768e4d3f8c0fad357b1d1d1251",
+      "hashes": {
+        "identity.json": "3d799164b3894f25d71102d1ebb0a5719ecbb36d2ec80fcd1e0c349c50324274",
+        "frames.csv": "f275b8e3cf2a52215d93373cd8644fb1224de35ae5fa8f5961a3fa2d0a8211a4",
+        "status.txt": "aab8d7ee283ba69c893d6c80cc9f5b4ad882faf04d5559876aabccb1ab26b7f2",
+        "capture-metrics.json": "c7039b5574f9f0368c524b3c42044c9909bde121fd4b864b1c26c526bcfb0346",
+        "first-native-rgba-sha256.txt": "b6768fe916dcf1013e2ae86edd877f0cd7397fcdd1639d375cad5f72cff94722",
+        "E-ec79efb8-body-c221-server.csv": "7d8d1215b4b65367a13a770822102e3b6e268b080ef5abc753679502b017c435",
+        "00001.png": "9dfacc3165f3166b0cf75ac83598ea0853fcddad95dfe1929fbe895abdee43e7",
+        "00002.png": "2bfc3d8df5791d4768081653a9e18770c1370b1a55df5728422266018fe06e40"
+      },
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 11.5892,
+        "avgPngWriteMs": 160.3583,
+        "maxPngWriteMs": 210.5437,
+        "writerErrors": 0
+      },
+      "video": null
+    },
+    {
+      "key": "E-ec79efb8-body-c223",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "body",
+      "speed": 0.25,
+      "frames": 2,
+      "sourceSpan": [
+        18.909693359374998,
+        18.9099609375
+      ],
+      "wallSpanSeconds": 0.0171543,
+      "maxSourceGap": 0.00026757812500122213,
+      "medianSourceGap": 0.00026757812500122213,
+      "evidence": "evidence/E-ec79efb8-body-c223",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "cba6413fffcb6d37d5dd5a788a345646346afad57db91c96ddecf089ee45ef7f",
+      "hashes": {
+        "identity.json": "bcb58cb5ca1278dbde015eadf45f415e895e4866129221a60feda5315c414e8e",
+        "frames.csv": "8a73499d46e6411a5f79b2a860be9ecd24784959d95f14e21660b5e707bc9b16",
+        "status.txt": "aab8d7ee283ba69c893d6c80cc9f5b4ad882faf04d5559876aabccb1ab26b7f2",
+        "capture-metrics.json": "ea07601feeaec563865d6e9c2a87258c09ea302d3cd2500a46afe61bdce0b9f1",
+        "first-native-rgba-sha256.txt": "3e9871d978852a1407adf4dec68c8ccb32cd58de00f4bdb790a68847d6930777",
+        "E-ec79efb8-body-c223-server.csv": "4251a1500646fbee9a37ea3f805dd16cae2e7aa22d89ddb20f954d1f80fc09a2",
+        "00001.png": "5c09ac99f20a38a94e8b1eb8ed55a7ca3e6a4cb10843430c505fe43c7471c2be",
+        "00002.png": "7af24d9b3aa02d6ea8261d43671bad0db92776bf1b6828778f2a855314af64b6"
+      },
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 5.39,
+        "avgPngWriteMs": 101.53275,
+        "maxPngWriteMs": 130.5943,
+        "writerErrors": 0
+      },
+      "video": null
+    },
+    {
+      "key": "E-ec79efb8-body-c230",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "body",
+      "speed": 0.25,
+      "frames": 1,
+      "sourceSpan": [
+        19.5529296875,
+        19.5529296875
+      ],
+      "wallSpanSeconds": 0.0,
+      "maxSourceGap": 0,
+      "medianSourceGap": 0,
+      "evidence": "evidence/E-ec79efb8-body-c230",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "d87f42264947bd30bb82c4ca831637e0a77ed4eaa85337443c423258fb793fdf",
+      "hashes": {
+        "identity.json": "fdf2f9d7b867c1162061e02d1af88d15f5edc96bb13dc240b7e889c7504c46fd",
+        "frames.csv": "ed31e1831ad0ab19638937e55d027d3144c274f9138cc36b5c6223d712372dc0",
+        "status.txt": "37cd6d36903d046c0ad9cb827e904364ad3b551c1debe2ffd11f9b42917351cc",
+        "capture-metrics.json": "fda86a91ea2629d141b20e034b31c1bee21ac25c42161891ef92500c6fd3cbdd",
+        "first-native-rgba-sha256.txt": "640f95887783538d651ae8c12f0b1ff651ce22022cfe3bbfd9b53358430216c7",
+        "E-ec79efb8-body-c230-server.csv": "f588871057c916a7684859c67ad616ccb7cd91bc18f921907426ac5095cc886c",
+        "00001.png": "fb159b51355347f6fe2b0828db345b2328f94bb554632c190549cf8e8e9b6787"
+      },
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.4372,
+        "avgPngWriteMs": 56.0318,
+        "maxPngWriteMs": 56.0318,
+        "writerErrors": 0
+      },
+      "video": null
+    },
+    {
+      "key": "E-ec79efb8-body-main-025x",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "body",
+      "speed": 0.25,
+      "frames": 2183,
+      "sourceSpan": [
+        0.0017578125,
+        23.82
+      ],
+      "wallSpanSeconds": 95.6253651,
+      "maxSourceGap": 0.18994140625,
+      "medianSourceGap": 0.00830078125,
+      "evidence": "evidence/E-ec79efb8-body-main-025x",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "819b84183f6d0281c616858b850b94a6d99197a571652d0d49dc23fd3c014306",
+      "hashes": {
+        "identity.json": "974dfa264dac6df5f978ca985e556ed20fa2bc43da607aaf708045c819248a88",
+        "frames.csv": "4d101b38ace053e96366963947a6b724734924c111dc32fff6eb060c5fb609bc",
+        "status.txt": "66a6acba9b4c3f21ccd43920b64297e68a89e111dfeaaf56cd2d4b9722398a98",
+        "capture-metrics.json": "5398961c5e02652d1e53c8d6b44873fdcb3a78c7b3ffeb0b56b6f354c5e5ea53",
+        "first-native-rgba-sha256.txt": "57a94add9197db20042919ddaaa4fc3742fff4eb4415330430c49bb953ea620d",
+        "E-ec79efb8-body-main-025x-server.csv": "cbbb43d40601ffbf24cd39a54db4081e5c900872347224040358c93aac17d1ac"
+      },
+      "metrics": {
+        "newDrawsObserved": 3499,
+        "framesCaptured": 2183,
+        "skipRate": 722,
+        "skipPending": 580,
+        "skipRepeatedSource": 14,
+        "maxPendingImages": 13,
+        "maxScreenshotReadbackMs": 374.556,
+        "avgPngWriteMs": 84.48848841044435,
+        "maxPngWriteMs": 1402.1754,
+        "writerErrors": 0
+      },
+      "video": {
+        "path": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-body-main-025x.mp4",
+        "sha256": "ff6c35f9d203638d8a41374cf68b26a98a45d2d414d7ff51a6903e414c0ec85e",
+        "receipt": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-body-main-025x.encode.json",
+        "receiptSHA256": "f2537b66deaad65fd9df82884206266cd84ec4664e4296a1fb38c2dbdeb1e564",
+        "decodedFrames": 2183,
+        "decodedDurationUs": 95262000,
+        "nativeOrderedPngHashesSHA256": "f519a3c954359146e4d60d0e33df0fd353fad518d20b5c80c7dbda2849a875ca",
+        "maxDecodedPTSDeviationMs": 1.1562500000081855,
+        "decodedPTSSpanSeconds": 95.272,
+        "expectedSourceSpanPlaybackSeconds": 95.27296875
+      }
+    },
+    {
+      "key": "E-ec79efb8-body-main-1x",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "body",
+      "speed": 1.0,
+      "frames": 755,
+      "sourceSpan": [
+        0.0080078125,
+        23.82
+      ],
+      "wallSpanSeconds": 23.8978295,
+      "maxSourceGap": 0.291015625,
+      "medianSourceGap": 0.03193359374999982,
+      "evidence": "evidence/E-ec79efb8-body-main-1x",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "9477da0c1a1d23de5a6b75f0910f6cef27133a4094e0495a07ae4bd0e11cbed5",
+      "hashes": {
+        "identity.json": "35b4e378c01c3d79acff0a18a803fb054a006fcac62e2939c29fa2448078865d",
+        "frames.csv": "ac16f8032cdc55449dc43379677410cf867068e03d9aed3554eadf2cf3367a40",
+        "status.txt": "eada5026de933e9113a751e7f70357d5a12dd3a775c84a67331bea5a08ce1731",
+        "capture-metrics.json": "901a1297597dc73ca7763635e03b7a436eb0a16bc690b767b5bb74884c575d1b",
+        "first-native-rgba-sha256.txt": "98e4c4f33cd761b87c8a6bf0833539f6e4cd791809c9a6d744f424badc5e6bdd",
+        "E-ec79efb8-body-main-1x-server.csv": "67e8374bc61f1a842c677dffcbc1493845dfcd81ddb466eae35ccac1b9347dc4"
+      },
+      "metrics": {
+        "newDrawsObserved": 1125,
+        "framesCaptured": 755,
+        "skipRate": 304,
+        "skipPending": 66,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 13,
+        "maxScreenshotReadbackMs": 134.8058,
+        "avgPngWriteMs": 61.239702649006624,
+        "maxPngWriteMs": 392.797,
+        "writerErrors": 0
+      },
+      "video": {
+        "path": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-body-main-1x.mp4",
+        "sha256": "4c0d1f461aa49fa6e5b5e307e9d43d70138874f97f2cf99119745bd7e1f38513",
+        "receipt": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-body-main-1x.encode.json",
+        "receiptSHA256": "1aefd577753bdd78b22c8944275a4f50ce3dd02e7e6ed17a8ee6db9167c7bf89",
+        "decodedFrames": 755,
+        "decodedDurationUs": 23857423,
+        "nativeOrderedPngHashesSHA256": "53804dc782366f7bfb2f5236074a663649a6c93e9e73ea68f16fe4110ca3b9ca",
+        "maxDecodedPTSDeviationMs": 0.10156250000115108,
+        "decodedPTSSpanSeconds": 23.812,
+        "expectedSourceSpanPlaybackSeconds": 23.8119921875
+      }
+    },
+    {
+      "key": "E-ec79efb8-elbow-back-a",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "back",
+      "speed": 0.25,
+      "frames": 1,
+      "sourceSpan": [
+        18.759,
+        18.759
+      ],
+      "wallSpanSeconds": 0.0,
+      "maxSourceGap": 0,
+      "medianSourceGap": 0,
+      "evidence": "evidence/E-ec79efb8-elbow-back-a",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "b897404e275c4214d22525fdd0d8153a02e9757a46c4b6e82683a7f77989a5d3",
+      "hashes": {
+        "identity.json": "cc27e325877bc72868d0d04c88e04fe76fc228810351922d044d83c3bae42d51",
+        "frames.csv": "98d79158dfb9205b7a948aaf7c1668af5d5d41e28d94b6fcb28060f1582fc94a",
+        "status.txt": "37cd6d36903d046c0ad9cb827e904364ad3b551c1debe2ffd11f9b42917351cc",
+        "capture-metrics.json": "8f6337b843d704625617e77d149375f9dc65e830768d2d7c2bc398ec1d79382c",
+        "first-native-rgba-sha256.txt": "f17472995a638a37ef1cc19eafc73cf5b5678c1cc43a2d905121e35f6f5c6325",
+        "E-ec79efb8-elbow-back-a-server.csv": "bb8f8ae7514e6580f46e434c8a54481e621c44f9e7297015389ad12ef3653607",
+        "00001.png": "660a1a27966e626cb1c727bdb0f77045b3cfd9b354310503baf96c957c7e03f4"
+      },
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.6962,
+        "avgPngWriteMs": 41.3752,
+        "maxPngWriteMs": 41.3752,
+        "writerErrors": 0
+      },
+      "video": null
+    },
+    {
+      "key": "E-ec79efb8-elbow-back-b",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "back",
+      "speed": 0.25,
+      "frames": 1,
+      "sourceSpan": [
+        19.553,
+        19.553
+      ],
+      "wallSpanSeconds": 0.0,
+      "maxSourceGap": 0,
+      "medianSourceGap": 0,
+      "evidence": "evidence/E-ec79efb8-elbow-back-b",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "c7976ff29abf8a059fbc6aee9c61f09cf76987917c36af0d61435bfe753240de",
+      "hashes": {
+        "identity.json": "68551ae1d15b5019dec28d16a6afa40b7ff59fa832f091b58ad98f529ce1fbd6",
+        "frames.csv": "4c35de4af0c66024b60bac8916dc3dc036ceb70acc81f95dd5f1d0a6848d9f1c",
+        "status.txt": "37cd6d36903d046c0ad9cb827e904364ad3b551c1debe2ffd11f9b42917351cc",
+        "capture-metrics.json": "8a1dc9ea0786fe7aae92c734911ff7a20d119dac379963d596697bab437fb6f4",
+        "first-native-rgba-sha256.txt": "f09ca615a29d9984b50fc75aad20d16b55711a776d0787185b4565a26625787d",
+        "E-ec79efb8-elbow-back-b-server.csv": "2adcb06df53609b8f96ef81a4e0deb85e26627a90a9060025ba2284dbc908185",
+        "00001.png": "c2f7cb2e31c90b75c2125a717bfe9cc4aaaf04049637c16e25071b1a0697ab51"
+      },
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.5803,
+        "avgPngWriteMs": 57.3163,
+        "maxPngWriteMs": 57.3163,
+        "writerErrors": 0
+      },
+      "video": null
+    },
+    {
+      "key": "E-ec79efb8-elbow-side-a",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "side",
+      "speed": 0.25,
+      "frames": 1,
+      "sourceSpan": [
+        18.759,
+        18.759
+      ],
+      "wallSpanSeconds": 0.0,
+      "maxSourceGap": 0,
+      "medianSourceGap": 0,
+      "evidence": "evidence/E-ec79efb8-elbow-side-a",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "d8bba471834d923fdc44ec9a305d4c0fe49d1f492387192a9bd87f8483cf1ae5",
+      "hashes": {
+        "identity.json": "3c2bea6b98ceeb6d23533b5ad74fd7350dad9f7743877d7f46ec1f4ccbf79e5b",
+        "frames.csv": "ccc22434c6545bcebcda7d8a71ebe25b6f0b0a6d3d42200409e771ae8290eebc",
+        "status.txt": "37cd6d36903d046c0ad9cb827e904364ad3b551c1debe2ffd11f9b42917351cc",
+        "capture-metrics.json": "2d980e0bc9ab7740baa5c829c349ea36a18dd529e11e79b557de442ea5a319dc",
+        "first-native-rgba-sha256.txt": "c00f87efdb6d94940e9377568e9259a30c26c8c0573c03eabb82d77ef1fd8b6e",
+        "E-ec79efb8-elbow-side-a-server.csv": "d526d30c251f69523e583175729f392b08bb1803f1c654f4dbf139584e224bdf",
+        "00001.png": "be287b470a5eba94ee03b53f84c194fb7d3f1e2b683ba3510430f51daac6e473"
+      },
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 7.8921,
+        "avgPngWriteMs": 46.0061,
+        "maxPngWriteMs": 46.0061,
+        "writerErrors": 0
+      },
+      "video": null
+    },
+    {
+      "key": "E-ec79efb8-elbow-side-b",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "side",
+      "speed": 0.25,
+      "frames": 1,
+      "sourceSpan": [
+        19.553,
+        19.553
+      ],
+      "wallSpanSeconds": 0.0,
+      "maxSourceGap": 0,
+      "medianSourceGap": 0,
+      "evidence": "evidence/E-ec79efb8-elbow-side-b",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "f2fbb495768103fabdfaa5ff408c74308cc98845153a777833123685bd705952",
+      "hashes": {
+        "identity.json": "912f3142c80930955199a45331b6d59684a5064b1d736eae6f50206912664ad3",
+        "frames.csv": "201522b02ff7feceadc714defb03d4352e76e03fd74fd0f947ee31dcb77b987f",
+        "status.txt": "37cd6d36903d046c0ad9cb827e904364ad3b551c1debe2ffd11f9b42917351cc",
+        "capture-metrics.json": "9e61a5fc910fac6baebf1ea1d21bf49baa4bfda26680d47584f0854125751e36",
+        "first-native-rgba-sha256.txt": "c66c2af651c840b9bea4bb9495dfc15cb72145e2e68422a8405cde6169ed2017",
+        "E-ec79efb8-elbow-side-b-server.csv": "95c23d8b5c0ff6da1cbf75e130149a91e51df29f7b0586ef3adced499c940548",
+        "00001.png": "43c746e46e4b5d797e60676fc5e0ece6cc50111563bfdffc340979a5b1095999"
+      },
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.2993,
+        "avgPngWriteMs": 35.0594,
+        "maxPngWriteMs": 35.0594,
+        "writerErrors": 0
+      },
+      "video": null
+    },
+    {
+      "key": "E-ec79efb8-feet-right-front",
+      "status": "COMPLETE",
+      "variant": "turn_right",
+      "view": "feet",
+      "speed": 0.25,
+      "frames": 1,
+      "sourceSpan": [
+        11.846,
+        11.846
+      ],
+      "wallSpanSeconds": 0.0,
+      "maxSourceGap": 0,
+      "medianSourceGap": 0,
+      "evidence": "evidence/E-ec79efb8-feet-right-front",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "4c6f03683b99546cf8e4a59055c698156571fa2efe4682d2aff7f7939ddd393a",
+      "hashes": {
+        "identity.json": "89155d3ec982817bed32e1f54ef2acdb1e7341effe66e0b01f793af174b0ebdf",
+        "frames.csv": "ea77b260d6d0781c789fdef360aa7d78da420f7c4d276923dd3170933fe40dc1",
+        "status.txt": "37cd6d36903d046c0ad9cb827e904364ad3b551c1debe2ffd11f9b42917351cc",
+        "capture-metrics.json": "37d6e3a5732afbe7417452d600dfb252988a132c88a03fedb124f6f1bdb292ab",
+        "first-native-rgba-sha256.txt": "ee603a87ff90ebaa4afab4eeaa5d4531d1d03a29f25b2b0374b820f5b0f365d1",
+        "E-ec79efb8-feet-right-front-server.csv": "22d524e8111c378090851acfc9f932472c7fdaca148145331e27ffb7d932a00f",
+        "00001.png": "307d5e7d4f81b1ac548f9523b607369ee2703ac7b57286a0fa68d96d3a8bd600"
+      },
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.2385,
+        "avgPngWriteMs": 33.6591,
+        "maxPngWriteMs": 33.6591,
+        "writerErrors": 0
+      },
+      "video": null
+    },
+    {
+      "key": "E-ec79efb8-feet-stop-025x",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "feet",
+      "speed": 0.25,
+      "frames": 30,
+      "sourceSpan": [
+        8.37849609375,
+        9.45
+      ],
+      "wallSpanSeconds": 4.5084631,
+      "maxSourceGap": 0.21826171875,
+      "medianSourceGap": 0.00927734375,
+      "evidence": "evidence/E-ec79efb8-feet-stop-025x",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "d83b660546b63cbc4305e2832ea2346d6dffa9dd8847e14f583ba336e14d73b0",
+      "hashes": {
+        "identity.json": "c89764740b5a6a8c6a6cfb5fc2eeac67d04a46b475ab2ad0fcaafc9b898bf95d",
+        "frames.csv": "ef8068f0a1008dcb401e930c3775b2ad7fc35ae8b3d885320da28b48344c8b07",
+        "status.txt": "de4cce8543e75262eb34de0c116b5654e2b75287cc3d42d3bee75f472866aeb6",
+        "capture-metrics.json": "74f64e82a5294cb1c7c14f3a75e0e312757b04479803612b17fff4eed063b258",
+        "first-native-rgba-sha256.txt": "ae7d4a53439f8332f58b50045213039384ecff886e0e66d7a4599ec124273719",
+        "E-ec79efb8-feet-stop-025x-server.csv": "408f5531cfdbf176aefec3ae0736a55ab334f2793d83746aa00a89a59d8093cd"
+      },
+      "metrics": {
+        "newDrawsObserved": 97,
+        "framesCaptured": 30,
+        "skipRate": 4,
+        "skipPending": 62,
+        "skipRepeatedSource": 1,
+        "maxPendingImages": 13,
+        "maxScreenshotReadbackMs": 97.7059,
+        "avgPngWriteMs": 350.4661733333333,
+        "maxPngWriteMs": 3599.8506,
+        "writerErrors": 0
+      },
+      "video": {
+        "path": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-feet-stop-025x.mp4",
+        "sha256": "4826a8b81d2a00207883acd335219cc1bae56a89cccc8f965c0d085da0e9d0f4",
+        "receipt": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-feet-stop-025x.encode.json",
+        "receiptSHA256": "85c1b3a1015812b5977335c311cefc3ad8a5f531535193781ccedd61e2b9c74a",
+        "decodedFrames": 30,
+        "decodedDurationUs": 4265867,
+        "nativeOrderedPngHashesSHA256": "0e6ff3652db47e0ac3fec946a1964075d03afc4509ba7bc0116372a40375fdf3",
+        "maxDecodedPTSDeviationMs": 0.2031249999999707,
+        "decodedPTSSpanSeconds": 4.286,
+        "expectedSourceSpanPlaybackSeconds": 4.286015624999997
+      }
+    },
+    {
+      "key": "E-ec79efb8-feet-walk-025x",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "feet",
+      "speed": 0.25,
+      "frames": 198,
+      "sourceSpan": [
+        2.31396484375,
+        4.9
+      ],
+      "wallSpanSeconds": 10.3604643,
+      "maxSourceGap": 0.16728515624999973,
+      "medianSourceGap": 0.0087890625,
+      "evidence": "evidence/E-ec79efb8-feet-walk-025x",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "6efb54d5124c9c46060e90f6bfe3275e242a56790d8a2e7e35536d2e57bf6519",
+      "hashes": {
+        "identity.json": "3023c55e490fe3c99e90241da38ac5203094cf5f5465433a8b21016156886818",
+        "frames.csv": "54df62fef325242835cdda924e0146145c6d82de8aa583c44c8d2e0ec6320a05",
+        "status.txt": "17e8f287f228f3d6ef3e728f17b676795ad3fc1133b51899f8ca71c720534315",
+        "capture-metrics.json": "b5e2ee7ea1c7ed9dd31d610e13e4560029dead0cd9c02506963d2d58dfe8a9a4",
+        "first-native-rgba-sha256.txt": "110f2dad9c11d9d31037f90a6a2d4e561442442ed0d5fa5c068e97c36a8a2ce6",
+        "E-ec79efb8-feet-walk-025x-server.csv": "cd857297091e1713801f9a50287432e1deaf2e3342402a4874da52492717d513"
+      },
+      "metrics": {
+        "newDrawsObserved": 271,
+        "framesCaptured": 198,
+        "skipRate": 46,
+        "skipPending": 12,
+        "skipRepeatedSource": 15,
+        "maxPendingImages": 13,
+        "maxScreenshotReadbackMs": 622.0162,
+        "avgPngWriteMs": 97.01393636363636,
+        "maxPngWriteMs": 1451.8592,
+        "writerErrors": 0
+      },
+      "video": {
+        "path": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-feet-walk-025x.mp4",
+        "sha256": "b934e2195c343910c9b08faf7352352c5d2c61234ad5adb33524fc71f6ecce04",
+        "receipt": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-feet-walk-025x.encode.json",
+        "receiptSHA256": "95d258bef102b8d99f44e08030b3485d3f36902b1c610b670c1991eb620a678c",
+        "decodedFrames": 198,
+        "decodedDurationUs": 10321212,
+        "nativeOrderedPngHashesSHA256": "757b398b2a14313fb90b0c9a2e4cadb2f19e1f0233dc9b6bfd53b1e7387bb82f",
+        "maxDecodedPTSDeviationMs": 0.32812500000112266,
+        "decodedPTSSpanSeconds": 10.344,
+        "expectedSourceSpanPlaybackSeconds": 10.344140625000001
+      }
+    },
+    {
+      "key": "E-ec79efb8-path-main-025x",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "walk-fixed",
+      "speed": 0.25,
+      "frames": 1615,
+      "sourceSpan": [
+        0.003271484375,
+        11.845
+      ],
+      "wallSpanSeconds": 47.370581200000004,
+      "maxSourceGap": 0.06972656250000009,
+      "medianSourceGap": 0.006982421875000089,
+      "evidence": "evidence/E-ec79efb8-path-main-025x",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "bab24ad06cb8c908c027981e1ac9084496f0bbf78adb85630877a249a4efb4a8",
+      "hashes": {
+        "identity.json": "bc085e0bf7682d6b2c4f51fcc2b58478157234947c3c7d479f4ab7432797e4d2",
+        "frames.csv": "f0bf6df86e5bdc49be6ba21f5e1ecaaef58b85e97d8f6a28c4b1d082ec9c1c61",
+        "status.txt": "bb3d9acb5a10e218590f86ac46c64dd2735bef5ba3d79ec9df2552079b04f848",
+        "capture-metrics.json": "9bffd18e6242812db82606bff06ec90461f6e61330292899124a698f16eb46e0",
+        "first-native-rgba-sha256.txt": "449c02849786d1109213075dca821a5d8c23f79899d157ee03e46970b2ea538b",
+        "E-ec79efb8-path-main-025x-server.csv": "76760afddc747d055417d46da92a8756fe9ae7320569a55784404e617a6e4d87"
+      },
+      "metrics": {
+        "newDrawsObserved": 2258,
+        "framesCaptured": 1615,
+        "skipRate": 622,
+        "skipPending": 19,
+        "skipRepeatedSource": 2,
+        "maxPendingImages": 13,
+        "maxScreenshotReadbackMs": 132.1436,
+        "avgPngWriteMs": 45.12839312693499,
+        "maxPngWriteMs": 587.1145,
+        "writerErrors": 0
+      },
+      "video": {
+        "path": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-path-main-025x.mp4",
+        "sha256": "051aeb96240ea8592415543b140784f9999af626cc4d6d59c1ea9fd777408a85",
+        "receipt": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-path-main-025x.encode.json",
+        "receiptSHA256": "5925070e45702321bc1c8106f8409cb73b4ffc66e6cc9e18252d8fd6939c822a",
+        "decodedFrames": 1615,
+        "decodedDurationUs": 47386000,
+        "nativeOrderedPngHashesSHA256": "c6cc1d4ccb6d2a52afcc4e651c5bf671e2c5ea54d6d75911e74aee6a23be0f72",
+        "maxDecodedPTSDeviationMs": 1.1015625000041496,
+        "decodedPTSSpanSeconds": 47.366,
+        "expectedSourceSpanPlaybackSeconds": 47.3669140625
+      },
+      "fixedCameraDistinct": 1,
+      "rootZSpan": [
+        0.5,
+        4.499999716877937
+      ],
+      "rootYawSpan": [
+        0.0,
+        -67.0
+      ]
+    },
+    {
+      "key": "E-ec79efb8-path-main-1x",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "walk-fixed",
+      "speed": 1.0,
+      "frames": 394,
+      "sourceSpan": [
+        0.0099609375,
+        11.845
+      ],
+      "wallSpanSeconds": 11.822179,
+      "maxSourceGap": 0.23398437500000036,
+      "medianSourceGap": 0.02792968749999991,
+      "evidence": "evidence/E-ec79efb8-path-main-1x",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "a3c15a755541a0c8788ca7d20bb41c2c46d316163c17edc7b055c8b272fc2111",
+      "hashes": {
+        "identity.json": "5bcbd3b665d4bcb2ea2ad579c73522afe4c0608048bbf57e28554a37c6b400b2",
+        "frames.csv": "75a21ef287547f99c3187248861545cf3e1a9642af322eeb58f80dcdcde229d8",
+        "status.txt": "a3faedc53926a7d625b388a7dc0f21301c98eb76af65f40e90a661035c2ff130",
+        "capture-metrics.json": "9cde6f44a31d90cbc838c8026a1e4caffe97d9a5fede1a2c917bc9e040a6eec4",
+        "first-native-rgba-sha256.txt": "9ef8765f58c20ac4e065b1f654ccb3de5b9b226318ada7f63161c406246be053",
+        "E-ec79efb8-path-main-1x-server.csv": "52a708c4a0aa015c9e7d24a728d21b7dfdeaf50231d5377fe250e0ee215ad6d2"
+      },
+      "metrics": {
+        "newDrawsObserved": 533,
+        "framesCaptured": 394,
+        "skipRate": 134,
+        "skipPending": 4,
+        "skipRepeatedSource": 1,
+        "maxPendingImages": 13,
+        "maxScreenshotReadbackMs": 141.0708,
+        "avgPngWriteMs": 54.5027269035533,
+        "maxPngWriteMs": 433.1954,
+        "writerErrors": 0
+      },
+      "video": {
+        "path": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-path-main-1x.mp4",
+        "sha256": "a3924d3f1225d541b78a0cc971fb4a15830e953a406dda4c247de0ba5c58cffd",
+        "receipt": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-path-main-1x.encode.json",
+        "receiptSHA256": "f37941bea46f0df9fc40f1178cc825cf1c00d6a942a6e425c90513c15f391837",
+        "decodedFrames": 394,
+        "decodedDurationUs": 11876066,
+        "nativeOrderedPngHashesSHA256": "34fff5cbfddefd6a81eb7642920f9d137cc5b8747a1f3680c8c12df65f077922",
+        "maxDecodedPTSDeviationMs": 0.13281250000041211,
+        "decodedPTSSpanSeconds": 11.835,
+        "expectedSourceSpanPlaybackSeconds": 11.8350390625
+      },
+      "fixedCameraDistinct": 1,
+      "rootZSpan": [
+        0.5,
+        4.499999716877937
+      ],
+      "rootYawSpan": [
+        0.0,
+        -67.0
+      ]
+    },
+    {
+      "key": "E-ec79efb8-path-right-025x",
+      "status": "COMPLETE",
+      "variant": "turn_right",
+      "view": "walk-fixed",
+      "speed": 0.25,
+      "frames": 1561,
+      "sourceSpan": [
+        0.00322265625,
+        11.845
+      ],
+      "wallSpanSeconds": 47.368035600000006,
+      "maxSourceGap": 0.18027343750000036,
+      "medianSourceGap": 0.007031249999999822,
+      "evidence": "evidence/E-ec79efb8-path-right-025x",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "2929688719984559f9fea1340241179f872f7e90faa105bd365fc20741daef1b",
+      "hashes": {
+        "identity.json": "ed49361637cbbe037a263012809a23c38744db36d5b15cd45af62e3e9d287867",
+        "frames.csv": "4b75d38bbfb62607caa8f3ffb3785eb72c702586b601c814fd150c1e9c82b9f5",
+        "status.txt": "5ca4a67d267a95486686202906d580d175db3d2c2fe331e50bbe8ec7fbc754e8",
+        "capture-metrics.json": "a1896ed2c77ff3a38b64caef7ea1647361131b46df813fccd2768f57f712b6f9",
+        "first-native-rgba-sha256.txt": "f834ce1fcac318ba5c6d39abf77accbb34e855622376b5b64e094c6512e52299",
+        "E-ec79efb8-path-right-025x-server.csv": "e397ecc48f0553d496e40566f772b37bf498fb4eabd3baf6af5aec406f910f83"
+      },
+      "metrics": {
+        "newDrawsObserved": 2270,
+        "framesCaptured": 1561,
+        "skipRate": 592,
+        "skipPending": 92,
+        "skipRepeatedSource": 25,
+        "maxPendingImages": 14,
+        "maxScreenshotReadbackMs": 468.6049,
+        "avgPngWriteMs": 50.282256758488145,
+        "maxPngWriteMs": 860.8072,
+        "writerErrors": 0
+      },
+      "video": {
+        "path": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-path-right-025x.mp4",
+        "sha256": "38d87a7d0b243edfa326f51f4e33fbb533999c0864d2e8e0ee26d65491d35435",
+        "receipt": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-path-right-025x.encode.json",
+        "receiptSHA256": "d1437eab609dee75c2592c011d00a0b82d014445fbd21310b298c437a6431680",
+        "decodedFrames": 1561,
+        "decodedDurationUs": 47391905,
+        "nativeOrderedPngHashesSHA256": "909d4cc85846f659d7e0fb946be6d1d346b391c0e016fda67fd717a5058862cd",
+        "maxDecodedPTSDeviationMs": 1.218749999999602,
+        "decodedPTSSpanSeconds": 47.366,
+        "expectedSourceSpanPlaybackSeconds": 47.367109375000005
+      },
+      "fixedCameraDistinct": 1,
+      "rootZSpan": [
+        0.5,
+        4.499999716877937
+      ],
+      "rootYawSpan": [
+        0.0,
+        67.0
+      ]
+    },
+    {
+      "key": "E-ec79efb8-path-right-1x",
+      "status": "COMPLETE",
+      "variant": "turn_right",
+      "view": "walk-fixed",
+      "speed": 1.0,
+      "frames": 454,
+      "sourceSpan": [
+        0.0140625,
+        11.845
+      ],
+      "wallSpanSeconds": 11.8568423,
+      "maxSourceGap": 0.07207031250000018,
+      "medianSourceGap": 0.025000000000000355,
+      "evidence": "evidence/E-ec79efb8-path-right-1x",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "b20c910ca862ecff511b08bcbed4c60b5c8d5b8174aeb69964487a273ff461cb",
+      "hashes": {
+        "identity.json": "3e22d03f1aa4d35f4755d88095e4ceab1594146d74bccc4e886061313765fd70",
+        "frames.csv": "5857167e00542c41173dd4791afb5216c86c518cfbf5dc70285c48f4a1acfd1c",
+        "status.txt": "14356c8a135d320e4647c17961bc36b5338770acd37bd0e3cd62b9cc61ff8dad",
+        "capture-metrics.json": "76e30c8c8014d2e7b45a5eed915cae1ce0f4f8b4aa3d16d8bf751d0f9d480303",
+        "first-native-rgba-sha256.txt": "0f808a34a93a197cd8cd016108f29700eccafc40ca32d753641d214b1c93d708",
+        "E-ec79efb8-path-right-1x-server.csv": "dfc89cdea61651ad740bb31ae73e4a77fab7adb9e73495f9d4eab2721b731244"
+      },
+      "metrics": {
+        "newDrawsObserved": 641,
+        "framesCaptured": 454,
+        "skipRate": 187,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 5,
+        "maxScreenshotReadbackMs": 47.5106,
+        "avgPngWriteMs": 36.85446255506608,
+        "maxPngWriteMs": 221.4021,
+        "writerErrors": 0
+      },
+      "video": {
+        "path": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-path-right-1x.mp4",
+        "sha256": "ab843b7e3a0d87403d8eee51d3323a15d4d5204f3e60ac2c272c256baf38deca",
+        "receipt": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-path-right-1x.encode.json",
+        "receiptSHA256": "7b81e11166d91661504f9f825bc47b2b7c1e1d67c1a9fd648a66b8a83739823b",
+        "decodedFrames": 454,
+        "decodedDurationUs": 11846000,
+        "nativeOrderedPngHashesSHA256": "220c28899346b4ea0e291ecc2701643ab93af0d7679ffa992c679b4a609db69d",
+        "maxDecodedPTSDeviationMs": 0.15625000000007994,
+        "decodedPTSSpanSeconds": 11.831,
+        "expectedSourceSpanPlaybackSeconds": 11.830937500000001
+      },
+      "fixedCameraDistinct": 1,
+      "rootZSpan": [
+        0.5,
+        4.499999716877937
+      ],
+      "rootYawSpan": [
+        0.0,
+        67.0
+      ]
+    },
+    {
+      "key": "E-ec79efb8-salute-outer-back",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "back",
+      "speed": 0.25,
+      "frames": 1,
+      "sourceSpan": [
+        18.9450001,
+        18.9450001
+      ],
+      "wallSpanSeconds": 0.0,
+      "maxSourceGap": 0,
+      "medianSourceGap": 0,
+      "evidence": "evidence/E-ec79efb8-salute-outer-back",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "2d6f235c4ef4887bd06d2d5914db35b467ad48a9ea42cbac48785e755e51040b",
+      "hashes": {
+        "identity.json": "c36a8722dd71e82ed8b02ee36c75ca9566a1c7ec223076ec6a2aaad36fd0a7fa",
+        "frames.csv": "cf2875b52901275273bfabd5657fcc83419105216765bb1e297caa70b7c249ae",
+        "status.txt": "37cd6d36903d046c0ad9cb827e904364ad3b551c1debe2ffd11f9b42917351cc",
+        "capture-metrics.json": "a24fbd65c4a7045ff6815947e918e0a3aa3a6f00009d3677343c84a5d2994e9b",
+        "first-native-rgba-sha256.txt": "53a73c1283850758b249e9cbd46444a97f1a4751a760b0008246db95b1e555ad",
+        "E-ec79efb8-salute-outer-back-server.csv": "37a9e9478d9fee4def735343ec82623cb02050204c18343d7bb2339a6effd76e",
+        "00001.png": "3a3eafe09beffa5c849e330e6d98f97ce3c2b8beb736890cd47cfaf168626d20"
+      },
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 8.8112,
+        "avgPngWriteMs": 39.281,
+        "maxPngWriteMs": 39.281,
+        "writerErrors": 0
+      },
+      "video": null
+    },
+    {
+      "key": "E-ec79efb8-salute-outer-front",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "front",
+      "speed": 0.25,
+      "frames": 2,
+      "sourceSpan": [
+        18.9440001,
+        18.9450001
+      ],
+      "wallSpanSeconds": 0.0154771,
+      "maxSourceGap": 0.0010000000000012221,
+      "medianSourceGap": 0.0010000000000012221,
+      "evidence": "evidence/E-ec79efb8-salute-outer-front",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "e902ace75970aa760eda81b3ceb33799d3f9f11ac9ccb6292fb1a46fc522903c",
+      "hashes": {
+        "identity.json": "37dd67694ff1973802bee6e4ae5789e6ebefde753ecac04859fdb1addb511633",
+        "frames.csv": "73676cc120bf2605368417bce493431de4825a8f3435fe8a2bf50f37116421b4",
+        "status.txt": "aab8d7ee283ba69c893d6c80cc9f5b4ad882faf04d5559876aabccb1ab26b7f2",
+        "capture-metrics.json": "3488bfff6ba37140fa159cf2564f46036a5c72b72ba7b974cbd4ec7893043fef",
+        "first-native-rgba-sha256.txt": "609c21fc292a1423872a9ec79c111cf52775bc356d6f5d2601b85584cf4a9ebd",
+        "E-ec79efb8-salute-outer-front-server.csv": "d5ba5ab9625fc85504e3b5bfc4eeba81c49e7b17a13bebad394b28f7d25bc0a7",
+        "00001.png": "2d63ef3e0430336e30c8601ff01551639e57e74dcfdffd41d02bce3ee6967523",
+        "00002.png": "e7e10e26320f8786258985ad3e306eee56c6be2ca7d4d6eee602a3b871175867"
+      },
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 15.4471,
+        "avgPngWriteMs": 48.8725,
+        "maxPngWriteMs": 63.8185,
+        "writerErrors": 0
+      },
+      "video": null
+    },
+    {
+      "key": "E-ec79efb8-salute-outer-side",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "side",
+      "speed": 0.25,
+      "frames": 2,
+      "sourceSpan": [
+        18.944732521875,
+        18.9450001
+      ],
+      "wallSpanSeconds": 0.0996661,
+      "maxSourceGap": 0.00026757812500122213,
+      "medianSourceGap": 0.00026757812500122213,
+      "evidence": "evidence/E-ec79efb8-salute-outer-side",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "bf235157aa14d05a7b5c3e0f1986b6e551334a632542addf8ec2ff0dea9bec16",
+      "hashes": {
+        "identity.json": "fa1f7ec287aba15c6eca2ad6b273db996863531fd5a88fbf130f8bf328877ea3",
+        "frames.csv": "18663fe6b0933d9e53f9bcf08d3d5da8932a240fcb614df36187ac0d876928fa",
+        "status.txt": "aab8d7ee283ba69c893d6c80cc9f5b4ad882faf04d5559876aabccb1ab26b7f2",
+        "capture-metrics.json": "3714fa728f15f57bde9117b7c535dd22def5ff3e1a4210848b5256b0ca624292",
+        "first-native-rgba-sha256.txt": "731fb15b9bd5e684bae751f26f0939f9e3d0d499b47b99bac08ba9d25df86aac",
+        "E-ec79efb8-salute-outer-side-server.csv": "beb733c28f26039035cef36433fa2cbe977803b18ba291e8756b677a367aa778",
+        "00001.png": "b10ea49bb469951ce1cb2a8a808a17970035d93bf3d5da42fc7c30d971c333d6",
+        "00002.png": "e56961349bfb7eaa2791a38e645aa8c8e3717ae6d4937f0b8bc7658c1e529990"
+      },
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 24.1681,
+        "avgPngWriteMs": 58.20225,
+        "maxPngWriteMs": 76.4103,
+        "writerErrors": 0
+      },
+      "video": null
+    },
+    {
+      "key": "E-ec79efb8-sweep-outer-back",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "back",
+      "speed": 0.25,
+      "frames": 2,
+      "sourceSpan": [
+        16.64448838125,
+        16.6450001
+      ],
+      "wallSpanSeconds": 0.015424799999999999,
+      "maxSourceGap": 0.0005117187500012221,
+      "medianSourceGap": 0.0005117187500012221,
+      "evidence": "evidence/E-ec79efb8-sweep-outer-back",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "c49a84e68cf0dce0a8faaa239e5d054d22e296382372f2e83200ea76cec28830",
+      "hashes": {
+        "identity.json": "d8a7d07877fcb8a32108f13fec14b7da2843abadc61801345b4cd774d03f5480",
+        "frames.csv": "257354996df21ac0153b01f462461bcaba91adbfe4db5dc1f89553fd265733d0",
+        "status.txt": "aab8d7ee283ba69c893d6c80cc9f5b4ad882faf04d5559876aabccb1ab26b7f2",
+        "capture-metrics.json": "5bf355462a506f0f90fe794f54768c91ae4c13389f8851c63e5f0f1427666aae",
+        "first-native-rgba-sha256.txt": "407ce06309ab6a989aeaca8f0bc27ccbc30f7496cd47654ab50981e68bf20efc",
+        "E-ec79efb8-sweep-outer-back-server.csv": "fa4e4c0983839d37d03ff0cb37fe10e3db8713440fc2c5718c524102f3d7f93b",
+        "00001.png": "eccda6754a59dfbd5ee48b7642db0add6326a0e5061a1f50ef20b11e7dd98394",
+        "00002.png": "33bc7515327ecf886426e6c53bab0b335a964694c61b87ae38ee6b2dcd230276"
+      },
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 5.7649,
+        "avgPngWriteMs": 39.9743,
+        "maxPngWriteMs": 47.5414,
+        "writerErrors": 0
+      },
+      "video": null
+    },
+    {
+      "key": "E-ec79efb8-sweep-outer-front",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "front",
+      "speed": 0.25,
+      "frames": 1,
+      "sourceSpan": [
+        16.6450001,
+        16.6450001
+      ],
+      "wallSpanSeconds": 0.0,
+      "maxSourceGap": 0,
+      "medianSourceGap": 0,
+      "evidence": "evidence/E-ec79efb8-sweep-outer-front",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "0bcb025b8045fc65e5089a49f3f778c0d0814069593a3bb232e59a07300a8d59",
+      "hashes": {
+        "identity.json": "b69a173c707187a17615a9c32d6b560e2d4d0c817f64255f3606730e576e88c8",
+        "frames.csv": "5ccc05afe6f299da271349a7a11011202189a3e3dc2b2a11a499c722c60a36f7",
+        "status.txt": "37cd6d36903d046c0ad9cb827e904364ad3b551c1debe2ffd11f9b42917351cc",
+        "capture-metrics.json": "a3451466a28509e0ead30fd93394fb8fdcafe4ad35185e911fbec402ebad76c8",
+        "first-native-rgba-sha256.txt": "c16d35dbee07e97612bf06ad6b17aa00981b6735c61ae2547bb1de657041b571",
+        "E-ec79efb8-sweep-outer-front-server.csv": "c8905d3126edb5908f0a4935de5c744e9dd27bba7b8c453094827b4536517f83",
+        "00001.png": "8c7c68d30b9ca6c6dad8f6457108f7bb80461ac31177ac0c20e0fb2e49216b91"
+      },
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 7.3423,
+        "avgPngWriteMs": 60.1476,
+        "maxPngWriteMs": 60.1476,
+        "writerErrors": 0
+      },
+      "video": null
+    },
+    {
+      "key": "E-ec79efb8-sweep-outer-side",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "side",
+      "speed": 0.25,
+      "frames": 2,
+      "sourceSpan": [
+        16.644244240625,
+        16.6450001
+      ],
+      "wallSpanSeconds": 0.0201441,
+      "maxSourceGap": 0.0007558593750012221,
+      "medianSourceGap": 0.0007558593750012221,
+      "evidence": "evidence/E-ec79efb8-sweep-outer-side",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "23a7124eef6619d0ea8cc4d51c546cecf35ef2af2c5b7e0ecd27328d47af41b7",
+      "hashes": {
+        "identity.json": "fc4feb6673d9e408fc07db4639ba6b0da0cf3742eec1418af0f154e816c2d9ae",
+        "frames.csv": "a5859f26b7bcc17ffe3b765aed64c3088fb9161cbd005670b8433a2eb959ba72",
+        "status.txt": "aab8d7ee283ba69c893d6c80cc9f5b4ad882faf04d5559876aabccb1ab26b7f2",
+        "capture-metrics.json": "4bead6631ddfcde6e0ac57c17a7e42d2531af7c85b413989980f039ae4a4b140",
+        "first-native-rgba-sha256.txt": "b46d82a7ee7309d64b4065af0f2a143c63195d0592a9e27c89451b2b893cc798",
+        "E-ec79efb8-sweep-outer-side-server.csv": "e253b9fd4e1772ec49059a97622e8a12233c3a55c26543095563ced654186f76",
+        "00001.png": "76803d6b351252e61761f2448d124a37f1f0f7ea511fdbcd26955631c16540b0",
+        "00002.png": "3fe24c031756db72e02325166c5b1e30463c0f4e5953b2bcc46900cec2817d21"
+      },
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 18.8219,
+        "avgPngWriteMs": 62.84975,
+        "maxPngWriteMs": 80.6729,
+        "writerErrors": 0
+      },
+      "video": null
+    },
+    {
+      "key": "E-ec79efb8-warmup",
+      "status": "COMPLETE",
+      "variant": "main",
+      "view": "three",
+      "speed": 0.25,
+      "frames": 1,
+      "sourceSpan": [
+        0.05390625,
+        0.05390625
+      ],
+      "wallSpanSeconds": 0.0,
+      "maxSourceGap": 0,
+      "medianSourceGap": 0,
+      "evidence": "evidence/E-ec79efb8-warmup",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "86293b24b203c124bdec873699c3dddb713f32823c8c3a9e144047bddaa90694",
+      "hashes": {
+        "identity.json": "2de72edec13e20cdb16b59700832d9faf6264fc223bc681e3057f7d7d622b92b",
+        "frames.csv": "46ce19148003fb8aa7b86aec8d4f1ce8e209e455d27c4f0bbdb683a6f8ff807c",
+        "status.txt": "37cd6d36903d046c0ad9cb827e904364ad3b551c1debe2ffd11f9b42917351cc",
+        "capture-metrics.json": "0d93319293980024bc4edfcf373c92266047d84323cacac9c44663927dcfc92e",
+        "first-native-rgba-sha256.txt": "7cf8636567bfc8a185e98f22384d972e0f2f2a0822c462842549d8fe9e0f29d4",
+        "E-ec79efb8-warmup-server.csv": "fe5a75a0c1e43192a077e33d5dadc8f5f58e67a71c2e98e0945aae9cbae2f6da",
+        "00001.png": "7167f50db9805ddb19eb1e6d5e9ec05a487fdb2108887fa63b4801f677c2869c"
+      },
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 32.4569,
+        "avgPngWriteMs": 55.1609,
+        "maxPngWriteMs": 55.1609,
+        "writerErrors": 0
+      },
+      "video": null
+    },
+    {
+      "key": "E-ec79efb8-work-salute-front-025x",
+      "status": "COMPLETE",
+      "variant": "turn_right",
+      "view": "body",
+      "speed": 0.25,
+      "frames": 998,
+      "sourceSpan": [
+        12.147734374999999,
+        22.195
+      ],
+      "wallSpanSeconds": 40.1836078,
+      "maxSourceGap": 0.11484375000000036,
+      "medianSourceGap": 0.008203125000001421,
+      "evidence": "evidence/E-ec79efb8-work-salute-front-025x",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "c7b9dae60171f68ead78eb9775dd0d90635f288e445ab5f951b4c89c85629578",
+      "hashes": {
+        "identity.json": "5c888fa4125ef42ff136d8cd41f2bf44847bbe609cfe2f34419d060631812df3",
+        "frames.csv": "a20f940ece3c08e284931d0dfcea40eb03fa465cec3b9cbcfeea33584c2f59d0",
+        "status.txt": "d3a2bf1b49dfbffd6bf71dddb7db0195decb85acade26ff6e57298ea787ac1c9",
+        "capture-metrics.json": "57b9fcf58e71abe56504d2623064f76bfa9941a7718334bcedb67d1d035684f7",
+        "first-native-rgba-sha256.txt": "daa96ff4f59d4174f0f4071834710e81e6ffb2866a78b0aa1039f013dc5d9dcb",
+        "E-ec79efb8-work-salute-front-025x-server.csv": "2a5892cff0ef8f036e487dc6754760f61311519cf1434a1de4b2c4c18bd0e892"
+      },
+      "metrics": {
+        "newDrawsObserved": 1406,
+        "framesCaptured": 998,
+        "skipRate": 302,
+        "skipPending": 104,
+        "skipRepeatedSource": 2,
+        "maxPendingImages": 13,
+        "maxScreenshotReadbackMs": 214.6081,
+        "avgPngWriteMs": 74.2339377755511,
+        "maxPngWriteMs": 1244.1135,
+        "writerErrors": 0
+      },
+      "video": {
+        "path": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-work-salute-front-025x.mp4",
+        "sha256": "028b8189ebd179a3d5421e1730ed1d64c03fdd40085501cbbf0d844cb84f01f5",
+        "receipt": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-work-salute-front-025x.encode.json",
+        "receiptSHA256": "18dcc704159aa1b5bc2f3343f787ffa150022e3b4be732baa82621c70599399b",
+        "decodedFrames": 998,
+        "decodedDurationUs": 40169353,
+        "nativeOrderedPngHashesSHA256": "08a634c9aa8c32d9b1e7864890304e44e16c54532e94e3afa355b11ede00de04",
+        "maxDecodedPTSDeviationMs": 0.9531250000023306,
+        "decodedPTSSpanSeconds": 40.189,
+        "expectedSourceSpanPlaybackSeconds": 40.189062500000006
+      }
+    },
+    {
+      "key": "E-ec79efb8-work-salute-front-1x",
+      "status": "COMPLETE",
+      "variant": "turn_right",
+      "view": "body",
+      "speed": 1.0,
+      "frames": 216,
+      "sourceSpan": [
+        12.148125,
+        22.195
+      ],
+      "wallSpanSeconds": 10.1320251,
+      "maxSourceGap": 0.3699218749999993,
+      "medianSourceGap": 0.03476562499999858,
+      "evidence": "evidence/E-ec79efb8-work-salute-front-1x",
+      "rawFirstRGBAEqualsDecodedPNG": true,
+      "rawFirstRGBA_SHA256": "713057ee930bc5ee39b72c96043a029fe2fe5343d09cb00d1efadffe42c890b8",
+      "hashes": {
+        "identity.json": "3701269a4cea1238e0a15170529521bcaeed08df6ba1b2a05fe81802874c7949",
+        "frames.csv": "916069a90247786276b18b5df76fb57c3c272b2af09bf85cc37ff394f2ae74dd",
+        "status.txt": "4d26720dfc4fe31e5d2a3e7408daf46f6e970c7ea92f146314ebbb9be766889f",
+        "capture-metrics.json": "dad43a220fefccc274f4aad317d424798849113ecf97b9f969236d7afadeb149",
+        "first-native-rgba-sha256.txt": "6a6196a75c534605dcc88310a6f7e1ed622e42a01dc1ddf84bdc398f1074a05c",
+        "E-ec79efb8-work-salute-front-1x-server.csv": "7e57e60bc1b3677274300ed9a8a25069a6c1dd0bfa4ceba5a9ec2656df2256b6"
+      },
+      "metrics": {
+        "newDrawsObserved": 307,
+        "framesCaptured": 216,
+        "skipRate": 51,
+        "skipPending": 38,
+        "skipRepeatedSource": 2,
+        "maxPendingImages": 13,
+        "maxScreenshotReadbackMs": 227.9024,
+        "avgPngWriteMs": 96.79380694444444,
+        "maxPngWriteMs": 499.3884,
+        "writerErrors": 0
+      },
+      "video": {
+        "path": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-work-salute-front-1x.mp4",
+        "sha256": "a2dfaa2376792d2631ce6037cf1ee9ae951027e1e0e2a1b48a797e778ac1747a",
+        "receipt": "scratch/mara-C-recovery-20270102/motion/capture-stage-e/media/E-ec79efb8-work-salute-front-1x.encode.json",
+        "receiptSHA256": "9817b9d284f43b0ac10df100ee087754ccf694335cbe42fa8746d981cc48afcb",
+        "decodedFrames": 216,
+        "decodedDurationUs": 10111514,
+        "nativeOrderedPngHashesSHA256": "6d45ef52d186bf649b9bb305ab894081c9d996d2c260f4164185fbfa676c183f",
+        "maxDecodedPTSDeviationMs": 0.3125000000032685,
+        "decodedPTSSpanSeconds": 10.047,
+        "expectedSourceSpanPlaybackSeconds": 10.046875
+      }
+    }
+  ],
+  "next": "No other NPC until coordinator confirms six role PASS, native evidence and release assets. Owner approval separate."
+}

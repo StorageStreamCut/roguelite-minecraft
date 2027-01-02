@@ -1,0 +1,1249 @@
+{
+  "id": "NPC-LAB-007-R3",
+  "rig": "lastcitadel:npc/humanoid_v1",
+  "units_per_block": 16,
+  "rest_axes": "Y up, -Z forward, character right=-X",
+  "basis": "local degrees applied Rx then Ry then Rz; worldG = parentG @ T(childPivot-parentPivot+poseOffset) @ Rlocal; rigid boxes inherit exactly one joint",
+  "Blender_mapping": "D to Blender: (x,z,y)/16; rig object identity. Bone pose axes differ: use each edit bone matrix_local.",
+  "part_count": 174,
+  "joints": {
+    "root": {
+      "parent": null,
+      "p": [
+        0,
+        0,
+        0
+      ]
+    },
+    "pelvis": {
+      "parent": "root",
+      "p": [
+        0,
+        12.2,
+        0
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "p": [
+        0,
+        12.6,
+        0
+      ]
+    },
+    "head": {
+      "parent": "torso",
+      "p": [
+        0,
+        21.9,
+        0
+      ]
+    },
+    "belt": {
+      "parent": "torso",
+      "p": [
+        0,
+        14.4,
+        0
+      ]
+    },
+    "back": {
+      "parent": "torso",
+      "p": [
+        0,
+        18.75,
+        2.1
+      ]
+    },
+    "upper_r": {
+      "parent": "torso",
+      "p": [
+        -4.38,
+        20.5,
+        0
+      ]
+    },
+    "lower_r": {
+      "parent": "upper_r",
+      "p": [
+        -4.38,
+        16.4,
+        0
+      ]
+    },
+    "grip_r": {
+      "parent": "lower_r",
+      "p": [
+        -4.38,
+        12.2,
+        0
+      ]
+    },
+    "thigh_r": {
+      "parent": "pelvis",
+      "p": [
+        -1.83,
+        12.2,
+        0
+      ]
+    },
+    "shin_r": {
+      "parent": "thigh_r",
+      "p": [
+        -1.83,
+        6.45,
+        0
+      ]
+    },
+    "shoe_r": {
+      "parent": "shin_r",
+      "p": [
+        -1.83,
+        1.2,
+        0
+      ]
+    },
+    "upper_l": {
+      "parent": "torso",
+      "p": [
+        4.38,
+        20.5,
+        0
+      ]
+    },
+    "lower_l": {
+      "parent": "upper_l",
+      "p": [
+        4.38,
+        16.4,
+        0
+      ]
+    },
+    "grip_l": {
+      "parent": "lower_l",
+      "p": [
+        4.38,
+        12.2,
+        0
+      ]
+    },
+    "thigh_l": {
+      "parent": "pelvis",
+      "p": [
+        1.83,
+        12.2,
+        0
+      ]
+    },
+    "shin_l": {
+      "parent": "thigh_l",
+      "p": [
+        1.83,
+        6.45,
+        0
+      ]
+    },
+    "shoe_l": {
+      "parent": "shin_l",
+      "p": [
+        1.83,
+        1.2,
+        0
+      ]
+    },
+    "reed_brush": {
+      "parent": "grip_r",
+      "p": [
+        -4.38,
+        12.2,
+        -1.82
+      ]
+    }
+  },
+  "landmarks": {
+    "heel_back_r": {
+      "bone": "shoe_r",
+      "mesh": "shoe_r stitched full sole",
+      "rest_D": [
+        -1.83,
+        0.0,
+        1.84
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.2,
+        1.84
+      ]
+    },
+    "toe_tip_r": {
+      "bone": "shoe_r",
+      "mesh": "shoe_r stitched full sole",
+      "rest_D": [
+        -1.83,
+        0.0,
+        -3.12
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.2,
+        -3.12
+      ]
+    },
+    "heel_back_l": {
+      "bone": "shoe_l",
+      "mesh": "shoe_l stitched full sole",
+      "rest_D": [
+        1.83,
+        0.0,
+        1.84
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.2,
+        1.84
+      ]
+    },
+    "toe_tip_l": {
+      "bone": "shoe_l",
+      "mesh": "shoe_l stitched full sole",
+      "rest_D": [
+        1.83,
+        0.0,
+        -3.12
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.2,
+        -3.12
+      ]
+    },
+    "primary_shaft": {
+      "bone": "reed_brush",
+      "mesh": "brush worn lower hand wrap",
+      "rest_D": [
+        -4.38,
+        12.22,
+        -1.82
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.02,
+        0.0
+      ]
+    },
+    "auxiliary_shaft": {
+      "bone": "reed_brush",
+      "mesh": "brush worn upper hand wrap",
+      "rest_D": [
+        -4.38,
+        17.2,
+        -1.82
+      ],
+      "offset_from_bone": [
+        0.0,
+        5.0,
+        0.0
+      ]
+    },
+    "shaft_top": {
+      "bone": "reed_brush",
+      "mesh": "brush shaft butt",
+      "rest_D": [
+        -4.38,
+        19.88,
+        -1.82
+      ],
+      "offset_from_bone": [
+        0.0,
+        7.68,
+        0.0
+      ]
+    },
+    "right_palm": {
+      "bone": "grip_r",
+      "mesh": "lower_r glove",
+      "rest_D": [
+        -4.38,
+        12.26,
+        -0.1
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.06,
+        -0.1
+      ]
+    },
+    "right_grip_fingers": {
+      "bone": "grip_r",
+      "mesh": "sweep gripping fingers r",
+      "rest_D": [
+        -4.26,
+        12.2,
+        -1.95
+      ],
+      "offset_from_bone": [
+        0.12,
+        0.0,
+        -1.95
+      ]
+    },
+    "left_palm": {
+      "bone": "grip_l",
+      "mesh": "lower_l glove",
+      "rest_D": [
+        4.38,
+        12.26,
+        -0.1
+      ],
+      "offset_from_bone": [
+        0.0,
+        0.06,
+        -0.1
+      ]
+    },
+    "left_grip_fingers": {
+      "bone": "grip_l",
+      "mesh": "sweep gripping fingers l",
+      "rest_D": [
+        4.26,
+        12.2,
+        -1.95
+      ],
+      "offset_from_bone": [
+        -0.12,
+        0.0,
+        -1.95
+      ]
+    },
+    "rose": {
+      "bone": "torso",
+      "mesh": "rose centre",
+      "rest_D": [
+        2.12,
+        20.68,
+        -3.08
+      ],
+      "offset_from_bone": [
+        2.12,
+        8.08,
+        -3.08
+      ]
+    },
+    "left_thumb": {
+      "bone": "grip_l",
+      "mesh": "lower_l thumb",
+      "rest_D": [
+        3.51,
+        12.4,
+        -1.02
+      ],
+      "offset_from_bone": [
+        -0.87,
+        0.2,
+        -1.02
+      ]
+    }
+  },
+  "bristle_bottom_vertices": [
+    {
+      "mesh": "reed_brush flared split reeds",
+      "bone": "reed_brush",
+      "rest_D": [
+        -7.071741,
+        1.469617,
+        -2.415
+      ],
+      "offset_from_bone": [
+        -2.691741,
+        -10.730383,
+        -0.595
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds",
+      "bone": "reed_brush",
+      "rest_D": [
+        -7.071741,
+        1.469617,
+        -1.155
+      ],
+      "offset_from_bone": [
+        -2.691741,
+        -10.730383,
+        0.665
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds",
+      "bone": "reed_brush",
+      "rest_D": [
+        -6.441395,
+        1.188969,
+        -2.415
+      ],
+      "offset_from_bone": [
+        -2.061395,
+        -11.011031,
+        -0.595
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds",
+      "bone": "reed_brush",
+      "rest_D": [
+        -6.441395,
+        1.188969,
+        -1.155
+      ],
+      "offset_from_bone": [
+        -2.061395,
+        -11.011031,
+        0.665
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 2",
+      "bone": "reed_brush",
+      "rest_D": [
+        -6.310029,
+        1.264221,
+        -2.45
+      ],
+      "offset_from_bone": [
+        -1.930029,
+        -10.935779,
+        -0.63
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 2",
+      "bone": "reed_brush",
+      "rest_D": [
+        -6.310029,
+        1.264221,
+        -1.19
+      ],
+      "offset_from_bone": [
+        -1.930029,
+        -10.935779,
+        0.63
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 2",
+      "bone": "reed_brush",
+      "rest_D": [
+        -5.646758,
+        1.074031,
+        -2.45
+      ],
+      "offset_from_bone": [
+        -1.266758,
+        -11.125969,
+        -0.63
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 2",
+      "bone": "reed_brush",
+      "rest_D": [
+        -5.646758,
+        1.074031,
+        -1.19
+      ],
+      "offset_from_bone": [
+        -1.266758,
+        -11.125969,
+        0.63
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 3",
+      "bone": "reed_brush",
+      "rest_D": [
+        -5.527078,
+        1.073185,
+        -2.415
+      ],
+      "offset_from_bone": [
+        -1.147078,
+        -11.126815,
+        -0.595
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 3",
+      "bone": "reed_brush",
+      "rest_D": [
+        -5.527078,
+        1.073185,
+        -1.155
+      ],
+      "offset_from_bone": [
+        -1.147078,
+        -11.126815,
+        0.665
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 3",
+      "bone": "reed_brush",
+      "rest_D": [
+        -4.843793,
+        0.977155,
+        -2.415
+      ],
+      "offset_from_bone": [
+        -0.463793,
+        -11.222845,
+        -0.595
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 3",
+      "bone": "reed_brush",
+      "rest_D": [
+        -4.843793,
+        0.977155,
+        -1.155
+      ],
+      "offset_from_bone": [
+        -0.463793,
+        -11.222845,
+        0.665
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 4",
+      "bone": "reed_brush",
+      "rest_D": [
+        -4.725,
+        0.9,
+        -2.45
+      ],
+      "offset_from_bone": [
+        -0.345,
+        -11.3,
+        -0.63
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 4",
+      "bone": "reed_brush",
+      "rest_D": [
+        -4.725,
+        0.9,
+        -1.19
+      ],
+      "offset_from_bone": [
+        -0.345,
+        -11.3,
+        0.63
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 4",
+      "bone": "reed_brush",
+      "rest_D": [
+        -4.035,
+        0.9,
+        -2.45
+      ],
+      "offset_from_bone": [
+        0.345,
+        -11.3,
+        -0.63
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 4",
+      "bone": "reed_brush",
+      "rest_D": [
+        -4.035,
+        0.9,
+        -1.19
+      ],
+      "offset_from_bone": [
+        0.345,
+        -11.3,
+        0.63
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 5",
+      "bone": "reed_brush",
+      "rest_D": [
+        -3.916207,
+        0.977155,
+        -2.415
+      ],
+      "offset_from_bone": [
+        0.463793,
+        -11.222845,
+        -0.595
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 5",
+      "bone": "reed_brush",
+      "rest_D": [
+        -3.916207,
+        0.977155,
+        -1.155
+      ],
+      "offset_from_bone": [
+        0.463793,
+        -11.222845,
+        0.665
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 5",
+      "bone": "reed_brush",
+      "rest_D": [
+        -3.232922,
+        1.073185,
+        -2.415
+      ],
+      "offset_from_bone": [
+        1.147078,
+        -11.126815,
+        -0.595
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 5",
+      "bone": "reed_brush",
+      "rest_D": [
+        -3.232922,
+        1.073185,
+        -1.155
+      ],
+      "offset_from_bone": [
+        1.147078,
+        -11.126815,
+        0.665
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 6",
+      "bone": "reed_brush",
+      "rest_D": [
+        -3.113242,
+        1.074031,
+        -2.45
+      ],
+      "offset_from_bone": [
+        1.266758,
+        -11.125969,
+        -0.63
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 6",
+      "bone": "reed_brush",
+      "rest_D": [
+        -3.113242,
+        1.074031,
+        -1.19
+      ],
+      "offset_from_bone": [
+        1.266758,
+        -11.125969,
+        0.63
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 6",
+      "bone": "reed_brush",
+      "rest_D": [
+        -2.449971,
+        1.264221,
+        -2.45
+      ],
+      "offset_from_bone": [
+        1.930029,
+        -10.935779,
+        -0.63
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 6",
+      "bone": "reed_brush",
+      "rest_D": [
+        -2.449971,
+        1.264221,
+        -1.19
+      ],
+      "offset_from_bone": [
+        1.930029,
+        -10.935779,
+        0.63
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 7",
+      "bone": "reed_brush",
+      "rest_D": [
+        -2.318605,
+        1.188969,
+        -2.415
+      ],
+      "offset_from_bone": [
+        2.061395,
+        -11.011031,
+        -0.595
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 7",
+      "bone": "reed_brush",
+      "rest_D": [
+        -2.318605,
+        1.188969,
+        -1.155
+      ],
+      "offset_from_bone": [
+        2.061395,
+        -11.011031,
+        0.665
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 7",
+      "bone": "reed_brush",
+      "rest_D": [
+        -1.688259,
+        1.469617,
+        -2.415
+      ],
+      "offset_from_bone": [
+        2.691741,
+        -10.730383,
+        -0.595
+      ]
+    },
+    {
+      "mesh": "reed_brush flared split reeds 7",
+      "bone": "reed_brush",
+      "rest_D": [
+        -1.688259,
+        1.469617,
+        -1.155
+      ],
+      "offset_from_bone": [
+        2.691741,
+        -10.730383,
+        0.665
+      ]
+    },
+    {
+      "mesh": "reed bristle end 0",
+      "bone": "reed_brush",
+      "rest_D": [
+        -7.052254,
+        1.395033,
+        -2.4
+      ],
+      "offset_from_bone": [
+        -2.672254,
+        -10.804967,
+        -0.58
+      ]
+    },
+    {
+      "mesh": "reed bristle end 0",
+      "bone": "reed_brush",
+      "rest_D": [
+        -7.052254,
+        1.395033,
+        -1.25
+      ],
+      "offset_from_bone": [
+        -2.672254,
+        -10.804967,
+        0.57
+      ]
+    },
+    {
+      "mesh": "reed bristle end 0",
+      "bone": "reed_brush",
+      "rest_D": [
+        -6.532742,
+        1.137145,
+        -2.4
+      ],
+      "offset_from_bone": [
+        -2.152742,
+        -11.062855,
+        -0.58
+      ]
+    },
+    {
+      "mesh": "reed bristle end 0",
+      "bone": "reed_brush",
+      "rest_D": [
+        -6.532742,
+        1.137145,
+        -1.25
+      ],
+      "offset_from_bone": [
+        -2.152742,
+        -11.062855,
+        0.57
+      ]
+    },
+    {
+      "mesh": "reed bristle end 1",
+      "bone": "reed_brush",
+      "rest_D": [
+        -6.278378,
+        1.191855,
+        -2.435
+      ],
+      "offset_from_bone": [
+        -1.898378,
+        -11.008145,
+        -0.615
+      ]
+    },
+    {
+      "mesh": "reed bristle end 1",
+      "bone": "reed_brush",
+      "rest_D": [
+        -6.278378,
+        1.191855,
+        -1.285
+      ],
+      "offset_from_bone": [
+        -1.898378,
+        -11.008145,
+        0.535
+      ]
+    },
+    {
+      "mesh": "reed bristle end 1",
+      "bone": "reed_brush",
+      "rest_D": [
+        -5.725528,
+        1.01648,
+        -2.435
+      ],
+      "offset_from_bone": [
+        -1.345528,
+        -11.18352,
+        -0.615
+      ]
+    },
+    {
+      "mesh": "reed bristle end 1",
+      "bone": "reed_brush",
+      "rest_D": [
+        -5.725528,
+        1.01648,
+        -1.285
+      ],
+      "offset_from_bone": [
+        -1.345528,
+        -11.18352,
+        0.535
+      ]
+    },
+    {
+      "mesh": "reed bristle end 2",
+      "bone": "reed_brush",
+      "rest_D": [
+        -5.483484,
+        1.005017,
+        -2.4
+      ],
+      "offset_from_bone": [
+        -1.103484,
+        -11.194983,
+        -0.58
+      ]
+    },
+    {
+      "mesh": "reed bristle end 2",
+      "bone": "reed_brush",
+      "rest_D": [
+        -5.483484,
+        1.005017,
+        -1.25
+      ],
+      "offset_from_bone": [
+        -1.103484,
+        -11.194983,
+        0.57
+      ]
+    },
+    {
+      "mesh": "reed bristle end 2",
+      "bone": "reed_brush",
+      "rest_D": [
+        -4.910311,
+        0.916285,
+        -2.4
+      ],
+      "offset_from_bone": [
+        -0.530311,
+        -11.283715,
+        -0.58
+      ]
+    },
+    {
+      "mesh": "reed bristle end 2",
+      "bone": "reed_brush",
+      "rest_D": [
+        -4.910311,
+        0.916285,
+        -1.25
+      ],
+      "offset_from_bone": [
+        -0.530311,
+        -11.283715,
+        0.57
+      ]
+    },
+    {
+      "mesh": "reed bristle end 3",
+      "bone": "reed_brush",
+      "rest_D": [
+        -4.67,
+        0.838,
+        -2.435
+      ],
+      "offset_from_bone": [
+        -0.29,
+        -11.362,
+        -0.615
+      ]
+    },
+    {
+      "mesh": "reed bristle end 3",
+      "bone": "reed_brush",
+      "rest_D": [
+        -4.67,
+        0.838,
+        -1.285
+      ],
+      "offset_from_bone": [
+        -0.29,
+        -11.362,
+        0.535
+      ]
+    },
+    {
+      "mesh": "reed bristle end 3",
+      "bone": "reed_brush",
+      "rest_D": [
+        -4.09,
+        0.838,
+        -2.435
+      ],
+      "offset_from_bone": [
+        0.29,
+        -11.362,
+        -0.615
+      ]
+    },
+    {
+      "mesh": "reed bristle end 3",
+      "bone": "reed_brush",
+      "rest_D": [
+        -4.09,
+        0.838,
+        -1.285
+      ],
+      "offset_from_bone": [
+        0.29,
+        -11.362,
+        0.535
+      ]
+    },
+    {
+      "mesh": "reed bristle end 4",
+      "bone": "reed_brush",
+      "rest_D": [
+        -3.849689,
+        0.916285,
+        -2.4
+      ],
+      "offset_from_bone": [
+        0.530311,
+        -11.283715,
+        -0.58
+      ]
+    },
+    {
+      "mesh": "reed bristle end 4",
+      "bone": "reed_brush",
+      "rest_D": [
+        -3.849689,
+        0.916285,
+        -1.25
+      ],
+      "offset_from_bone": [
+        0.530311,
+        -11.283715,
+        0.57
+      ]
+    },
+    {
+      "mesh": "reed bristle end 4",
+      "bone": "reed_brush",
+      "rest_D": [
+        -3.276516,
+        1.005017,
+        -2.4
+      ],
+      "offset_from_bone": [
+        1.103484,
+        -11.194983,
+        -0.58
+      ]
+    },
+    {
+      "mesh": "reed bristle end 4",
+      "bone": "reed_brush",
+      "rest_D": [
+        -3.276516,
+        1.005017,
+        -1.25
+      ],
+      "offset_from_bone": [
+        1.103484,
+        -11.194983,
+        0.57
+      ]
+    },
+    {
+      "mesh": "reed bristle end 5",
+      "bone": "reed_brush",
+      "rest_D": [
+        -3.034472,
+        1.01648,
+        -2.435
+      ],
+      "offset_from_bone": [
+        1.345528,
+        -11.18352,
+        -0.615
+      ]
+    },
+    {
+      "mesh": "reed bristle end 5",
+      "bone": "reed_brush",
+      "rest_D": [
+        -3.034472,
+        1.01648,
+        -1.285
+      ],
+      "offset_from_bone": [
+        1.345528,
+        -11.18352,
+        0.535
+      ]
+    },
+    {
+      "mesh": "reed bristle end 5",
+      "bone": "reed_brush",
+      "rest_D": [
+        -2.481622,
+        1.191855,
+        -2.435
+      ],
+      "offset_from_bone": [
+        1.898378,
+        -11.008145,
+        -0.615
+      ]
+    },
+    {
+      "mesh": "reed bristle end 5",
+      "bone": "reed_brush",
+      "rest_D": [
+        -2.481622,
+        1.191855,
+        -1.285
+      ],
+      "offset_from_bone": [
+        1.898378,
+        -11.008145,
+        0.535
+      ]
+    },
+    {
+      "mesh": "reed bristle end 6",
+      "bone": "reed_brush",
+      "rest_D": [
+        -2.227258,
+        1.137145,
+        -2.4
+      ],
+      "offset_from_bone": [
+        2.152742,
+        -11.062855,
+        -0.58
+      ]
+    },
+    {
+      "mesh": "reed bristle end 6",
+      "bone": "reed_brush",
+      "rest_D": [
+        -2.227258,
+        1.137145,
+        -1.25
+      ],
+      "offset_from_bone": [
+        2.152742,
+        -11.062855,
+        0.57
+      ]
+    },
+    {
+      "mesh": "reed bristle end 6",
+      "bone": "reed_brush",
+      "rest_D": [
+        -1.707746,
+        1.395033,
+        -2.4
+      ],
+      "offset_from_bone": [
+        2.672254,
+        -10.804967,
+        -0.58
+      ]
+    },
+    {
+      "mesh": "reed bristle end 6",
+      "bone": "reed_brush",
+      "rest_D": [
+        -1.707746,
+        1.395033,
+        -1.25
+      ],
+      "offset_from_bone": [
+        2.672254,
+        -10.804967,
+        0.57
+      ]
+    }
+  ],
+  "cape_bindings": [
+    {
+      "name": "shoulder cape back",
+      "bone": "torso"
+    },
+    {
+      "name": "back cypress sprig",
+      "bone": "back"
+    },
+    {
+      "name": "back cypress sprig 2",
+      "bone": "back"
+    },
+    {
+      "name": "cypress stem",
+      "bone": "back"
+    },
+    {
+      "name": "upper_r half cape shoulder",
+      "bone": "upper_r"
+    },
+    {
+      "name": "upper_r cape binding",
+      "bone": "upper_r"
+    },
+    {
+      "name": "upper_l half cape shoulder",
+      "bone": "upper_l"
+    },
+    {
+      "name": "upper_l cape binding",
+      "bone": "upper_l"
+    },
+    {
+      "name": "cape corner return r",
+      "bone": "torso"
+    },
+    {
+      "name": "cape forward shoulder fold r",
+      "bone": "torso"
+    },
+    {
+      "name": "cape underfold lining r",
+      "bone": "torso"
+    },
+    {
+      "name": "cape corner return l",
+      "bone": "torso"
+    },
+    {
+      "name": "cape forward shoulder fold l",
+      "bone": "torso"
+    },
+    {
+      "name": "cape underfold lining l",
+      "bone": "torso"
+    },
+    {
+      "name": "cape lower rear fold r",
+      "bone": "torso"
+    },
+    {
+      "name": "cape lower turned hem r",
+      "bone": "torso"
+    },
+    {
+      "name": "cape lower lining return r",
+      "bone": "torso"
+    },
+    {
+      "name": "cape lower rear fold l",
+      "bone": "torso"
+    },
+    {
+      "name": "cape lower turned hem l",
+      "bone": "torso"
+    },
+    {
+      "name": "cape lower lining return l",
+      "bone": "torso"
+    },
+    {
+      "name": "cape central gathered ridge",
+      "bone": "torso"
+    },
+    {
+      "name": "cape shoulder back fold r",
+      "bone": "upper_r"
+    },
+    {
+      "name": "cape shoulder back fold l",
+      "bone": "upper_l"
+    }
+  ],
+  "cape_rest_aabb": {
+    "min_d": [
+      -5.855847,
+      13.602292,
+      -2.758023
+    ],
+    "max_d": [
+      6.170913,
+      22.00472,
+      3.694165
+    ]
+  },
+  "local_lengths_D": {
+    "thigh_r:shin_r": 5.75,
+    "shin_r:shoe_r": 5.25,
+    "upper_l:lower_l": 4.1,
+    "lower_l:grip_l": 4.2
+  },
+  "knee_pole": "front -Z under flex; knee hinge approximately X. Zero rest flex; authored FK avoids locked leg at load.",
+  "elbow_poles": "back +Z plus side relative to shoulder-target; maintain wrist and hand parent chain while checking true brush auxiliary grasp and salute contact.",
+  "limits": "Rigid FK controls deliberately unconstrained for editing; inspect actual sampled motion and use named support/contact landmarks, not a generic angle clamp.",
+  "source": "source input SHA256 65ddba22a0645ac5d13319a8bb1c691a89245894636a8b51235da1d4db30b872"
+}

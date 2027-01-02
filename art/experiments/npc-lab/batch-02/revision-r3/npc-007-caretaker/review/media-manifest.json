@@ -1,0 +1,146 @@
+{
+  "status": "Verified native footage; draft upload pending",
+  "videos": [
+    {
+      "name": "E-ec79efb8-body-main-025x.mp4",
+      "sha256": "ff6c35f9d203638d8a41374cf68b26a98a45d2d414d7ff51a6903e414c0ec85e",
+      "bytes": 12635343,
+      "decodedFrames": 2183,
+      "take": "E-ec79efb8-body-main-025x",
+      "speed": 0.25,
+      "maxSourceGap": 0.18994140625,
+      "sourceSpan": [
+        0.0017578125,
+        23.82
+      ]
+    },
+    {
+      "name": "E-ec79efb8-body-main-1x.mp4",
+      "sha256": "4c0d1f461aa49fa6e5b5e307e9d43d70138874f97f2cf99119745bd7e1f38513",
+      "bytes": 4467664,
+      "decodedFrames": 755,
+      "take": "E-ec79efb8-body-main-1x",
+      "speed": 1.0,
+      "maxSourceGap": 0.291015625,
+      "sourceSpan": [
+        0.0080078125,
+        23.82
+      ]
+    },
+    {
+      "name": "E-ec79efb8-feet-stop-025x.mp4",
+      "sha256": "4826a8b81d2a00207883acd335219cc1bae56a89cccc8f965c0d085da0e9d0f4",
+      "bytes": 234933,
+      "decodedFrames": 30,
+      "take": "E-ec79efb8-feet-stop-025x",
+      "speed": 0.25,
+      "maxSourceGap": 0.21826171875,
+      "sourceSpan": [
+        8.37849609375,
+        9.45
+      ]
+    },
+    {
+      "name": "E-ec79efb8-feet-walk-025x.mp4",
+      "sha256": "b934e2195c343910c9b08faf7352352c5d2c61234ad5adb33524fc71f6ecce04",
+      "bytes": 1264314,
+      "decodedFrames": 198,
+      "take": "E-ec79efb8-feet-walk-025x",
+      "speed": 0.25,
+      "maxSourceGap": 0.16728515624999973,
+      "sourceSpan": [
+        2.31396484375,
+        4.9
+      ]
+    },
+    {
+      "name": "E-ec79efb8-path-main-025x.mp4",
+      "sha256": "051aeb96240ea8592415543b140784f9999af626cc4d6d59c1ea9fd777408a85",
+      "bytes": 2524732,
+      "decodedFrames": 1615,
+      "take": "E-ec79efb8-path-main-025x",
+      "speed": 0.25,
+      "maxSourceGap": 0.06972656250000009,
+      "sourceSpan": [
+        0.003271484375,
+        11.845
+      ]
+    },
+    {
+      "name": "E-ec79efb8-path-main-1x.mp4",
+      "sha256": "a3924d3f1225d541b78a0cc971fb4a15830e953a406dda4c247de0ba5c58cffd",
+      "bytes": 859033,
+      "decodedFrames": 394,
+      "take": "E-ec79efb8-path-main-1x",
+      "speed": 1.0,
+      "maxSourceGap": 0.23398437500000036,
+      "sourceSpan": [
+        0.0099609375,
+        11.845
+      ]
+    },
+    {
+      "name": "E-ec79efb8-path-right-025x.mp4",
+      "sha256": "38d87a7d0b243edfa326f51f4e33fbb533999c0864d2e8e0ee26d65491d35435",
+      "bytes": 2441540,
+      "decodedFrames": 1561,
+      "take": "E-ec79efb8-path-right-025x",
+      "speed": 0.25,
+      "maxSourceGap": 0.18027343750000036,
+      "sourceSpan": [
+        0.00322265625,
+        11.845
+      ]
+    },
+    {
+      "name": "E-ec79efb8-path-right-1x.mp4",
+      "sha256": "ab843b7e3a0d87403d8eee51d3323a15d4d5204f3e60ac2c272c256baf38deca",
+      "bytes": 853977,
+      "decodedFrames": 454,
+      "take": "E-ec79efb8-path-right-1x",
+      "speed": 1.0,
+      "maxSourceGap": 0.07207031250000018,
+      "sourceSpan": [
+        0.0140625,
+        11.845
+      ]
+    },
+    {
+      "name": "E-ec79efb8-work-salute-front-025x.mp4",
+      "sha256": "028b8189ebd179a3d5421e1730ed1d64c03fdd40085501cbbf0d844cb84f01f5",
+      "bytes": 2569916,
+      "decodedFrames": 998,
+      "take": "E-ec79efb8-work-salute-front-025x",
+      "speed": 0.25,
+      "maxSourceGap": 0.11484375000000036,
+      "sourceSpan": [
+        12.147734374999999,
+        22.195
+      ]
+    },
+    {
+      "name": "E-ec79efb8-work-salute-front-1x.mp4",
+      "sha256": "a2dfaa2376792d2631ce6037cf1ee9ae951027e1e0e2a1b48a797e778ac1747a",
+      "bytes": 879043,
+      "decodedFrames": 216,
+      "take": "E-ec79efb8-work-salute-front-1x",
+      "speed": 1.0,
+      "maxSourceGap": 0.3699218749999993,
+      "sourceSpan": [
+        12.148125,
+        22.195
+      ]
+    }
+  ],
+  "screenshots": {
+    "name": "NPC-007-Mara-R3-E-ec79efb8-native-evidence.zip",
+    "sha256": "8a7e9c2a60c45adf56ad2cff7516d964ad7df6062d5caa05119eb4f199ef269d",
+    "bytes": 6372646,
+    "count": 30
+  },
+  "rawOriginals": {
+    "count": 8425,
+    "onPcManifest": "delivery\\NPC-007-Mara-R3-E-ec79efb8-native-raw-SHA256SUMS.txt",
+    "sha256": "c444427a871990fe058c8d4f0748ee1724c9408f7864bac24740e53b3cec586d"
+  }
+}

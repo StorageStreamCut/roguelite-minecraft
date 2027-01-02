@@ -1,0 +1,74 @@
+{
+  "status": "SOURCE_READY_NOT_GAME_ACCEPTANCE",
+  "revision": "D-local-material",
+  "C_geometry_sha256": "6abdd99c9500c381f5e6d017efbb9abd1df7625f9b44b6a5fe88acc2c549539c",
+  "C_uv_sha256": "bbaedec979353f9ee6f8d5eabbbaea344d5039870f9dfc534eb504d948cc171b",
+  "C_atlas_sha256": "cf4f3a7526c8165f57a52af35935c8ed53119e59f66bd263e49a6075a3f04033",
+  "D_geometry_sha256": "7f78bbd03359fd5d14b24a8134577a1ba3fc457ef3ebc9eedd3b72f4106c265e",
+  "D_uv_sha256": "6aebe8d65a93d5d9999f9884c13a93363338b4ccc5a4bd792753f00e09a46685",
+  "D_atlas_sha256": "18392d93b945427971dc38ab3788424d5cef5fea632f88ee5f607a701567d151",
+  "diff_map_sha256": "4e3562160cc7090fa0e486576d7f1843ba5859ab173cab38c422a7a41530f220",
+  "painter_sha256": "ad0f4b29956b2936b472c78530154b318742c8eb1984c64d57c846744875d8a0",
+  "adapter_sha256": "7230e2e6487d68b65dfa96b5fea8dd64eeff62bc3da39d4c19a44c3f1537efe9",
+  "elements": 174,
+  "independent_face_islands": 1044,
+  "changed_geometry": [
+    "gusseted elbow r",
+    "gusseted elbow l"
+  ],
+  "added_geometry": [
+    "hinge underlap r",
+    "hinge underlap l"
+  ],
+  "preserved_original_uv": 1032,
+  "original_face_pixels_identical": 1028,
+  "protected_r2_face_pixels_identical": 168,
+  "toe_only_changes": [
+    {
+      "name": "shoe_r toe cap",
+      "face": "north",
+      "uv": [
+        247,
+        202,
+        257,
+        205
+      ]
+    },
+    {
+      "name": "shoe_r toe cap",
+      "face": "up",
+      "uv": [
+        325,
+        158,
+        335,
+        163
+      ]
+    },
+    {
+      "name": "shoe_l toe cap",
+      "face": "north",
+      "uv": [
+        325,
+        202,
+        335,
+        205
+      ]
+    },
+    {
+      "name": "shoe_l toe cap",
+      "face": "up",
+      "uv": [
+        351,
+        158,
+        361,
+        163
+      ]
+    }
+  ],
+  "changed_atlas_pixels": 1248,
+  "allowed_pixel_area": 1484,
+  "outside_allowed_pixels_unchanged": true,
+  "nonoverlap_includes_gutters": true,
+  "nearest_edge_gutters": true,
+  "sole_and_shoe_upper_unchanged": true
+}

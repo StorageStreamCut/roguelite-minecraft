@@ -1,0 +1,18 @@
+{
+  "scope": "separate diagnostic only, not owner approval or native PASS",
+  "base_motion_sha256": "d13af86973df13241114e8d9d3891230f03923b1902c58a41782d869b2ead67b",
+  "original_source_sha256": "093f71d610ddce5c471c19d0c0a159e5c7fd421cef97a67c8ae5a5e124632fb4",
+  "shape_sha256": "bbaedec979353f9ee6f8d5eabbbaea344d5039870f9dfc534eb504d948cc171b",
+  "derived_source_sha256": "bf3e6e52f119ddd1bd47879cf1807c89c3d413870182990eb1b0f567e25d91f0",
+  "diagnostic_motion_sha256": "01fa60032102595910977865bebd5375b070b8b5ae8b0832fc5a1be5eb9036d0",
+  "clip": "turn_right",
+  "duration": 2.4,
+  "frames": 145,
+  "reach_error_count": 0,
+  "root_yaws": [
+    0.0,
+    67.0
+  ],
+  "original_seven_clips_identical": true,
+  "playlist_identical": true
+}

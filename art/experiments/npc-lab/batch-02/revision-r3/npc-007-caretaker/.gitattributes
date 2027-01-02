@@ -1,0 +1,5 @@
+# Frozen evidence is SHA-256 identified; preserve exact file bytes in this subtree.
+* -text whitespace=cr-at-eol
+# Preserve two already-signed receipts byte-for-byte, including their original whitespace.
+review/007-qa/2027-01-02-c-native-return.md whitespace=cr-at-eol,-blank-at-eol
+review/final-role-receipts/native-full-geometry-receipt.md whitespace=cr-at-eol,-blank-at-eof
