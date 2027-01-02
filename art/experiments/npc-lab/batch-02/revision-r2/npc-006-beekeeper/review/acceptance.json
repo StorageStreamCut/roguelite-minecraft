@@ -1,0 +1,40 @@
+{
+  "npc": "NPC-LAB-006",
+  "source_sha256": "d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82",
+  "scope": "Frozen V6. Independent art-lab checks only, no Minecraft claim. Owner approval is separate.",
+  "votes": {
+    "art_direction": {
+      "decision": "PASS",
+      "basis": "Reviewed all four true neutral views, 28 actual final Blender pose and equipment frames and eight V6 native-Blender frames. Distinct gauze and weathered workwear, comb and smoker are distinct, late gaze and weight respond to the comb. Correct final nozzle points at comb; broad, eye-level and tracked detail views are complementary. Camera-only clipping return corrected without revising the source."
+    },
+    "geometry": {
+      "decision": "PASS",
+      "basis": "All 192 final editable cuboid fields match geometry ca749c20; inspected four neutral views and final 02-02, 05-02, 06-02 and 07-02. Shape continuity, visible board, grasping thumb, honeycomb and gaiters accepted. Fixed previous cuff and waist contacts."
+    },
+    "materials": {
+      "decision": "PASS",
+      "basis": "Final .blend reopened; packed nearest atlas a6598122 and Blockbench embedded atlas match; 1152 face UVs checked. Actual source frames show matte folded veil with an unblocked face, layers of straw and waxed clothing, timber comb side and separable aged tin/leather. Hard ring grid returned and corrected."
+    },
+    "rig": {
+      "decision": "PASS",
+      "basis": "23 controlled joints and 192 rigid editable cuboids, 1152 face/normal/UV checks, seven Actions plus original world review and 154 actual FK samples. 231 native pump samples; outer board shifts from 0.042932 to 0.030650 block; hinge drift under 0.00000020 block. Padded thumb remains in contact. During pumping nozzle points toward frame (dot 0.96089\u20130.96329)."
+    },
+    "motion": {
+      "decision": "PASS",
+      "basis": "Final V6 0d0bc130. Motion reviewer inspected all 28 final stills. Shoes remain connected in the step, raised comb approaches but does not touch the face, free right arm aims the smoker toward the comb instead of the face. Two unequal thumb-driven strokes preserve the hinge; all selected tool/body overlaps corrected."
+    },
+    "independent_qa": {
+      "decision": "PASS",
+      "basis": "Reopened V6. Compared genuinely different 0/90/180/35 degree R1 and R2 renders at 240 px/block; original workshop timeline camera bindings were disabled only in memory. Decoded every frame of the stationary full-body sequence and inspected 22 phases plus 28 support/work detail frames. Character settles on each boot through start, three cycles, deceleration and turn; both props remain attached. Comb tilts edge-on for inspection and its work surface appears before and after the tilt. Both unequal presses turn toward the working comb instead of the face. Matched tracked tool views show 0, 8, 0, 5.84 and 0 degrees with thumb contact, separate from the stationary shot. A clipped extreme camera overshoot at approach/withdrawal was removed only from the extra tool chapter; the full action remains uncut. Retest of start, middle and end of revised tool footage shows working board, hand and cylinder without grey occlusion.",
+      "limits": "Blender Workbench; no native Minecraft/NeoForge run and no particle/smoke or bee simulation claimed. Full MP4 delivery/decode is recorded separately."
+    }
+  },
+  "internal_gate": "PASS",
+  "owner_approval": "NOT_GRANTED",
+  "full_body_chapter": {
+    "frames": 539,
+    "frames_per_second": 24,
+    "visually_sampled_phases": 22,
+    "full_stream_decoded": true
+  }
+}

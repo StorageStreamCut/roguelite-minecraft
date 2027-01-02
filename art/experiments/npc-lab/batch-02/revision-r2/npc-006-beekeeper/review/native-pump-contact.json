@@ -1,0 +1,35 @@
+{
+  "basis": "real reopened native Blender action, 48Hz, no artificial scene relocation",
+  "source_sha256": "d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82",
+  "clip": "work_bellows",
+  "finger_to_pad_min_blocks": 0.0027345345655140478,
+  "min_time": 3.125,
+  "samples_under_half_model_unit": 231,
+  "thumb_pad_sat_signed_gap_range_blocks": [
+    -0.0007873266708312565,
+    -0.0005667491045376893
+  ],
+  "thumb_pad_sat_nearest_absolute_gap_blocks": -0.0005667491045376893,
+  "samples": 231,
+  "bellows_angle_range_deg": [
+    0.0,
+    7.999955541799461
+  ],
+  "bellows_board_witness_gap_range_blocks": [
+    0.030649515573115616,
+    0.04293209613639355
+  ],
+  "max_hinge_positional_drift_blocks": 1.97686242482388e-07,
+  "nozzle_aim_over_real_pump_angle_gt1deg": {
+    "samples": 74,
+    "dot_to_comb_range": [
+      0.9608895678538829,
+      0.9632898825220764
+    ],
+    "dot_to_face_range": [
+      0.5613151825964451,
+      0.6175317792221904
+    ]
+  },
+  "note": "Vertex/face axes from the native posed boxes; signed SAT gap is positive separation / negative projected overlap, not exact Euclidean distance. Marker and gap do not certify deformation or unseen collisions."
+}

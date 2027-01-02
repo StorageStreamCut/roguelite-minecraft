@@ -1,0 +1,492 @@
+{
+  "id": "NPC-LAB-006-R2",
+  "rig": "lastcitadel:npc/humanoid_v1",
+  "units_per_block": 16,
+  "rest_axes": "Y up, -Z forward, character right=-X",
+  "basis": "local degrees applied Rx then Ry then Rz; worldG = parentG @ T(childPivot-parentPivot+poseOffset) @ Rlocal; rigid boxes inherit exactly one joint",
+  "Blender_mapping": "D to Blender: (x,z,y)/16; rig object identity. Bone pose axes differ: use each edit bone matrix_local.",
+  "part_count": 192,
+  "joints": {
+    "root": {
+      "parent": null,
+      "p": [
+        0,
+        0,
+        0
+      ]
+    },
+    "pelvis": {
+      "parent": "root",
+      "p": [
+        0,
+        12.55,
+        0
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "p": [
+        0,
+        12.78,
+        0
+      ]
+    },
+    "head": {
+      "parent": "torso",
+      "p": [
+        0,
+        22.85,
+        0
+      ]
+    },
+    "belt": {
+      "parent": "torso",
+      "p": [
+        0,
+        13.85,
+        0
+      ]
+    },
+    "back": {
+      "parent": "torso",
+      "p": [
+        0,
+        18.75,
+        2.4
+      ]
+    },
+    "headwear": {
+      "parent": "head",
+      "p": [
+        0,
+        28.25,
+        0
+      ]
+    },
+    "thigh_r": {
+      "parent": "pelvis",
+      "p": [
+        -2.32,
+        12.55,
+        0
+      ]
+    },
+    "shin_r": {
+      "parent": "thigh_r",
+      "p": [
+        -2.32,
+        6.7,
+        0
+      ]
+    },
+    "shoe_r": {
+      "parent": "shin_r",
+      "p": [
+        -2.32,
+        1.35,
+        0
+      ]
+    },
+    "upper_r": {
+      "parent": "torso",
+      "p": [
+        -5.1,
+        21.3,
+        0
+      ]
+    },
+    "lower_r": {
+      "parent": "upper_r",
+      "p": [
+        -5.1,
+        16.65,
+        0
+      ]
+    },
+    "grip_r": {
+      "parent": "lower_r",
+      "p": [
+        -5.1,
+        11.8,
+        -0.22
+      ]
+    },
+    "thigh_l": {
+      "parent": "pelvis",
+      "p": [
+        2.32,
+        12.55,
+        0
+      ]
+    },
+    "shin_l": {
+      "parent": "thigh_l",
+      "p": [
+        2.32,
+        6.7,
+        0
+      ]
+    },
+    "shoe_l": {
+      "parent": "shin_l",
+      "p": [
+        2.32,
+        1.35,
+        0
+      ]
+    },
+    "upper_l": {
+      "parent": "torso",
+      "p": [
+        5.1,
+        21.3,
+        0
+      ]
+    },
+    "lower_l": {
+      "parent": "upper_l",
+      "p": [
+        5.1,
+        16.65,
+        0
+      ]
+    },
+    "grip_l": {
+      "parent": "lower_l",
+      "p": [
+        5.1,
+        11.8,
+        -0.22
+      ]
+    },
+    "comb_frame": {
+      "parent": "grip_l",
+      "p": [
+        5.1,
+        11.8,
+        -0.22
+      ]
+    },
+    "smoker": {
+      "parent": "grip_r",
+      "p": [
+        -5.1,
+        11.8,
+        -0.22
+      ]
+    },
+    "bellows": {
+      "parent": "smoker",
+      "p": [
+        -5.35,
+        8.4,
+        0.32
+      ]
+    },
+    "pump_thumb": {
+      "parent": "grip_r",
+      "p": [
+        -4.9,
+        12.15,
+        1.05
+      ]
+    }
+  },
+  "landmarks": {
+    "heel_back_r": {
+      "bone": "shoe_r",
+      "mesh": "sole_r",
+      "rest_D": [
+        -2.32,
+        0.0,
+        1.75
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.35,
+        1.75
+      ]
+    },
+    "toe_tip_r": {
+      "bone": "shoe_r",
+      "mesh": "sole_r",
+      "rest_D": [
+        -2.32,
+        0.0,
+        -2.73
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.35,
+        -2.73
+      ]
+    },
+    "heel_back_l": {
+      "bone": "shoe_l",
+      "mesh": "sole_l",
+      "rest_D": [
+        2.32,
+        0.0,
+        1.75
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.35,
+        1.75
+      ]
+    },
+    "toe_tip_l": {
+      "bone": "shoe_l",
+      "mesh": "sole_l",
+      "rest_D": [
+        2.32,
+        0.0,
+        -2.73
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.35,
+        -2.73
+      ]
+    },
+    "comb_grip": {
+      "bone": "comb_frame",
+      "mesh": "frame_grip",
+      "rest_D": [
+        5.26,
+        11.77,
+        -0.32
+      ],
+      "offset_from_bone": [
+        0.16,
+        -0.03,
+        -0.1
+      ]
+    },
+    "comb_work_face": {
+      "bone": "comb_frame",
+      "mesh": "broodcomb_relief",
+      "rest_D": [
+        6.72,
+        8.62,
+        -1.86
+      ],
+      "offset_from_bone": [
+        1.62,
+        -3.18,
+        -1.64
+      ]
+    },
+    "comb_lower_wax_edge": {
+      "bone": "comb_frame",
+      "mesh": "cut_wax_edge",
+      "rest_D": [
+        7.23,
+        6.7,
+        -2.13
+      ],
+      "offset_from_bone": [
+        2.13,
+        -5.1,
+        -1.91
+      ]
+    },
+    "smoker_grip": {
+      "bone": "smoker",
+      "mesh": "iron_hanger",
+      "rest_D": [
+        -5.1,
+        11.75,
+        -0.38
+      ],
+      "offset_from_bone": [
+        0.0,
+        -0.05,
+        -0.16
+      ]
+    },
+    "thumb_contact": {
+      "bone": "pump_thumb",
+      "mesh": "pump thumb pad",
+      "rest_D": [
+        -4.9,
+        11.591292,
+        1.124753
+      ],
+      "offset_from_bone": [
+        0.0,
+        -0.558708,
+        0.074753
+      ]
+    },
+    "lever_pad": {
+      "bone": "bellows",
+      "mesh": "bellows thumb paddle",
+      "rest_D": [
+        -4.9,
+        11.606932,
+        1.116547
+      ],
+      "offset_from_bone": [
+        0.45,
+        3.206932,
+        0.796547
+      ]
+    },
+    "outer_board": {
+      "bone": "bellows",
+      "mesh": "bellows_cheek",
+      "rest_D": [
+        -5.35,
+        11.029802,
+        0.83628
+      ],
+      "offset_from_bone": [
+        0.0,
+        2.629802,
+        0.51628
+      ]
+    },
+    "inner_board": {
+      "bone": "smoker",
+      "mesh": "bellows_mount",
+      "rest_D": [
+        -5.35,
+        10.62,
+        0.285
+      ],
+      "offset_from_bone": [
+        -0.25,
+        -1.18,
+        0.505
+      ]
+    },
+    "hinge_rail": {
+      "bone": "smoker",
+      "mesh": "bellows pin hinge rail",
+      "rest_D": [
+        -5.35,
+        8.4,
+        0.32
+      ],
+      "offset_from_bone": [
+        -0.25,
+        -3.4,
+        0.54
+      ]
+    },
+    "nozzle_tip_edge": {
+      "bone": "smoker",
+      "mesh": "black_spout_lip",
+      "rest_D": [
+        -5.69,
+        11.886971,
+        -2.194169
+      ],
+      "offset_from_bone": [
+        -0.59,
+        0.086971,
+        -1.974169
+      ]
+    },
+    "face_witness": {
+      "bone": "head",
+      "mesh": "portrait",
+      "rest_D": [
+        0.0,
+        25.69,
+        -3.1
+      ],
+      "offset_from_bone": [
+        0.0,
+        2.84,
+        -3.1
+      ]
+    },
+    "nozzle_hollow_axis": {
+      "bone": "smoker",
+      "meshes": [
+        "black_spout_lip",
+        "nozzle hollow rail 0",
+        "nozzle hollow rail 1",
+        "nozzle hollow rail 2"
+      ],
+      "rest_D": [
+        -5.35,
+        11.8869734,
+        -2.1941712
+      ],
+      "offset_from_bone": [
+        -0.25,
+        0.0869734,
+        -1.9741712
+      ],
+      "normal_D": [
+        0,
+        0.8910065241883679,
+        -0.45399049973954675
+      ]
+    },
+    "bellows_pivot": {
+      "bone": "bellows",
+      "rest_D": [
+        -5.35,
+        8.4,
+        0.32
+      ],
+      "offset_from_bone": [
+        0,
+        0,
+        0
+      ],
+      "parent": "smoker",
+      "offset_from_parent": [
+        -0.25,
+        -3.4,
+        0.54
+      ]
+    },
+    "pump_thumb_pivot": {
+      "bone": "pump_thumb",
+      "rest_D": [
+        -4.9,
+        12.15,
+        1.05
+      ],
+      "offset_from_bone": [
+        0,
+        0,
+        0
+      ],
+      "parent": "grip_r",
+      "offset_from_parent": [
+        0.2,
+        0.35,
+        1.27
+      ]
+    }
+  },
+  "local_lengths_D": {
+    "thigh_r:shin_r": 5.85,
+    "shin_r:shoe_r": 5.35,
+    "upper_l:lower_l": 4.65,
+    "lower_l:grip_l": 4.854987
+  },
+  "knee_pole": "front -Z under flex; knee hinge approximately X. Zero rest flex; authored FK avoids locked leg at load.",
+  "elbow_poles": "back +Z plus side relative to shoulder-target; maintain wrist and hand parent chain while checking true comb/smoker.",
+  "mechanism": {
+    "bellows_parent": "smoker",
+    "thumb_parent": "grip_r",
+    "bellows_axis_D": [
+      1,
+      0,
+      0
+    ],
+    "open_board_baked_angle_deg": 11,
+    "closing_local_delta_deg": -8,
+    "thumb_local_delta_deg_approx": 48,
+    "description": "Moving outer board and linked thumb lever rotate together about the physical hinge. No separate armature translation of smoker or honeycomb. Thumb follows the paddle from its actual anatomical grip, fixed inner board and pleats remain under smoker."
+  },
+  "limits": "Rigid FK controls deliberately unconstrained for editing; inspect actual sampled motion and use named support/contact landmarks, not a generic angle clamp.",
+  "source": "source input SHA256 ca749c20e31b0f9cbe5789cbedf5fa6e329d52fa6efd527d0b49e1db7e1d8189"
+}

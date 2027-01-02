@@ -1,0 +1,240 @@
+{
+  "labels": {
+    "pump_detail": "\u041c\u0435\u0445\u0430 \u043a\u0440\u0443\u043f\u043d\u043e \u00b7 \u043a\u0430\u043c\u0435\u0440\u0430 \u0441\u043b\u0435\u0434\u0443\u0435\u0442 \u0437\u0430 \u0434\u044b\u043c\u0430\u0440\u0451\u043c",
+    "idle": "\u041f\u043e\u043a\u043e\u0439",
+    "start": "\u0422\u0440\u043e\u0433\u0430\u043d\u0438\u0435",
+    "walk": "\u0425\u043e\u0434\u044c\u0431\u0430",
+    "stop": "\u0422\u043e\u0440\u043c\u043e\u0436\u0435\u043d\u0438\u0435",
+    "turn": "\u041f\u043e\u0432\u043e\u0440\u043e\u0442",
+    "inspect_comb": "\u041e\u0441\u043c\u043e\u0442\u0440 \u0441\u043e\u0442",
+    "work_bellows": "\u041c\u0435\u0445\u0430 \u0434\u044b\u043c\u0430\u0440\u044f"
+  },
+  "actual_source": "npc-006-r2.blend",
+  "native_action_fps": 24.0,
+  "source_render_hz": 24,
+  "res": [
+    768,
+    432
+  ],
+  "phase_matrix_max_error": 0,
+  "action": "PREVIEW | 006 | full sequence",
+  "author_timeline": [
+    {
+      "clip": "idle",
+      "start": 0,
+      "end": 1.7
+    },
+    {
+      "clip": "start",
+      "start": 1.7,
+      "end": 2.9
+    },
+    {
+      "clip": "walk",
+      "start": 2.9,
+      "end": 4.35
+    },
+    {
+      "clip": "walk",
+      "start": 4.35,
+      "end": 5.8
+    },
+    {
+      "clip": "walk",
+      "start": 5.8,
+      "end": 7.25
+    },
+    {
+      "clip": "stop",
+      "start": 7.25,
+      "end": 8.45
+    },
+    {
+      "clip": "turn",
+      "start": 8.45,
+      "end": 10.95
+    },
+    {
+      "clip": "inspect_comb",
+      "start": 10.95,
+      "end": 15.95
+    },
+    {
+      "clip": "work_bellows",
+      "start": 15.95,
+      "end": 20.75
+    },
+    {
+      "clip": "idle",
+      "start": 20.75,
+      "end": 22.45
+    }
+  ],
+  "shots": [
+    {
+      "start": 0,
+      "end": 22.45,
+      "angle": 42,
+      "height": 2.5,
+      "z": 1.07,
+      "center": [
+        0.0,
+        -1.3229999542236328,
+        1.07
+      ],
+      "label": "full",
+      "purpose": "body",
+      "source_frames": [
+        1,
+        539
+      ],
+      "frames": 539,
+      "file": "shot-01.mp4",
+      "conservative_bbox_ndc": [
+        0.021809684112668037,
+        0.8739314079284668,
+        0.014816761016845703,
+        0.9357773661613464
+      ]
+    },
+    {
+      "start": 4.39,
+      "end": 5.33,
+      "angle": 62,
+      "height": 0.91,
+      "z": 0.35,
+      "center": [
+        0.0,
+        -1.274616003036499,
+        0.35
+      ],
+      "label": "walk",
+      "purpose": "feet",
+      "source_frames": [
+        106,
+        128
+      ],
+      "frames": 23,
+      "file": "shot-02.mp4",
+      "conservative_bbox_ndc": null
+    },
+    {
+      "start": 7.32,
+      "end": 8.12,
+      "angle": 48,
+      "height": 0.91,
+      "z": 0.35,
+      "center": [
+        0.0,
+        -2.5273079872131348,
+        0.35
+      ],
+      "label": "stop",
+      "purpose": "feet",
+      "source_frames": [
+        177,
+        195
+      ],
+      "frames": 19,
+      "file": "shot-03.mp4",
+      "conservative_bbox_ndc": null
+    },
+    {
+      "start": 8.6,
+      "end": 9.53,
+      "angle": 48,
+      "height": 0.91,
+      "z": 0.35,
+      "center": [
+        0.0,
+        -2.6459999084472656,
+        0.35
+      ],
+      "label": "turn",
+      "purpose": "feet",
+      "source_frames": [
+        207,
+        229
+      ],
+      "frames": 23,
+      "file": "shot-04.mp4",
+      "conservative_bbox_ndc": null
+    },
+    {
+      "start": 11.85,
+      "end": 15.35,
+      "angle": -38.961356055903444,
+      "height": 1.38,
+      "z": 1.1529755592346191,
+      "center": [
+        -0.025002645328640938,
+        -3.0808026790618896,
+        1.1529755592346191
+      ],
+      "tilt": -0.5719251005981462,
+      "nearcam": 0.085,
+      "label": "inspect_comb",
+      "purpose": "workdetail",
+      "track_bone": null,
+      "tracking_ref": 323.79999999999995,
+      "source_frames": [
+        285,
+        368
+      ],
+      "frames": 84,
+      "file": "shot-05.mp4",
+      "conservative_bbox_ndc": null
+    },
+    {
+      "start": 16.43,
+      "end": 20.174,
+      "angle": -81.00000266869225,
+      "height": 1.3,
+      "z": 1.0713704824447632,
+      "center": [
+        -0.5662707090377808,
+        -2.4175727367401123,
+        1.0713704824447632
+      ],
+      "tilt": 0.1,
+      "nearcam": 0.45,
+      "label": "work_bellows",
+      "purpose": "workdetail",
+      "track_bone": null,
+      "tracking_ref": 441.40000000000003,
+      "source_frames": [
+        395,
+        484
+      ],
+      "frames": 90,
+      "file": "shot-06.mp4",
+      "conservative_bbox_ndc": null
+    },
+    {
+      "start": 17.15,
+      "end": 19.490000000000002,
+      "angle": -105.8844353691789,
+      "height": 0.46,
+      "z": 1.0344115495681763,
+      "center": [
+        -0.6302978992462158,
+        -2.349862575531006,
+        1.0344115495681763
+      ],
+      "tilt": 2.2426659853985362,
+      "nearcam": 0.085,
+      "label": "pump_detail",
+      "purpose": "workdetail",
+      "track_bone": "smoker",
+      "tracking_ref": 441.40000000000003,
+      "source_frames": [
+        413,
+        468
+      ],
+      "frames": 56,
+      "file": "shot-07.mp4",
+      "conservative_bbox_ndc": null
+    }
+  ],
+  "motion_scope": "Blender review of actual re-opened rig, no Minecraft runtime"
+}

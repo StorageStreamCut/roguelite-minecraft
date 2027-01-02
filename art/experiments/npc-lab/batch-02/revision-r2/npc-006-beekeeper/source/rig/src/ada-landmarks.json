@@ -1,0 +1,143 @@
+{
+  "points": {
+    "heel_back_r": {
+      "mesh": "sole_r",
+      "at": [
+        0,
+        -1,
+        1
+      ]
+    },
+    "toe_tip_r": {
+      "mesh": "sole_r",
+      "at": [
+        0,
+        -1,
+        -1
+      ]
+    },
+    "heel_back_l": {
+      "mesh": "sole_l",
+      "at": [
+        0,
+        -1,
+        1
+      ]
+    },
+    "toe_tip_l": {
+      "mesh": "sole_l",
+      "at": [
+        0,
+        -1,
+        -1
+      ]
+    },
+    "comb_grip": {
+      "mesh": "frame_grip",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    "comb_work_face": {
+      "mesh": "broodcomb_relief",
+      "at": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "comb_lower_wax_edge": {
+      "mesh": "cut_wax_edge",
+      "at": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "smoker_grip": {
+      "mesh": "iron_hanger",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    "thumb_contact": {
+      "mesh": "pump thumb pad",
+      "at": [
+        0,
+        0,
+        -1
+      ]
+    },
+    "lever_pad": {
+      "mesh": "bellows thumb paddle",
+      "at": [
+        0,
+        0,
+        1
+      ]
+    },
+    "outer_board": {
+      "mesh": "bellows_cheek",
+      "at": [
+        0,
+        1,
+        -1
+      ]
+    },
+    "inner_board": {
+      "mesh": "bellows_mount",
+      "at": [
+        0,
+        1,
+        1
+      ]
+    },
+    "hinge_rail": {
+      "mesh": "bellows pin hinge rail",
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    "nozzle_tip_edge": {
+      "mesh": "black_spout_lip",
+      "at": [
+        0,
+        1,
+        0
+      ]
+    },
+    "face_witness": {
+      "mesh": "portrait",
+      "at": [
+        0,
+        0,
+        -1
+      ]
+    }
+  },
+  "mechanism": {
+    "bellows_parent": "smoker",
+    "thumb_parent": "grip_r",
+    "bellows_axis_D": [
+      1,
+      0,
+      0
+    ],
+    "open_board_baked_angle_deg": 11,
+    "closing_local_delta_deg": -8,
+    "thumb_local_delta_deg_approx": 48,
+    "description": "Moving outer board and linked thumb lever rotate together about the physical hinge. No separate armature translation of smoker or honeycomb. Thumb follows the paddle from its actual anatomical grip, fixed inner board and pleats remain under smoker."
+  },
+  "nozzle_rails": [
+    "black_spout_lip",
+    "nozzle hollow rail 0",
+    "nozzle hollow rail 1",
+    "nozzle hollow rail 2"
+  ]
+}

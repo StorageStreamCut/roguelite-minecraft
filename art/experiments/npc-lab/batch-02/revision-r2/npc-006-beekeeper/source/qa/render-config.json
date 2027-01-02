@@ -1,0 +1,344 @@
+{
+  "blend": "npc-006-r2.blend",
+  "action": "PREVIEW | 006 | full sequence",
+  "motion": "inputs/motion.json",
+  "shape": "inputs/shape-uv.json",
+  "out": "NEW-REEL",
+  "upsample": 1,
+  "walk_angle": 42,
+  "work_angle": 30,
+  "resolution": [
+    768,
+    432
+  ],
+  "batch_draw": true,
+  "display": "Ада · пасечница",
+  "labels": {
+    "pump_detail": "Меха крупно · камера следует за дымарём",
+    "idle": "Покой",
+    "start": "Трогание",
+    "walk": "Ходьба",
+    "stop": "Торможение",
+    "turn": "Поворот",
+    "inspect_comb": "Осмотр сот",
+    "work_bellows": "Меха дымаря"
+  },
+  "contact_probes": [
+    {
+      "label": "left_hand_v_comb_grip",
+      "from": [
+        "glove_hand_l",
+        "thumb_l",
+        "frame holding fingers"
+      ],
+      "to": [
+        "frame_grip",
+        "top_bar"
+      ]
+    },
+    {
+      "label": "right_hand_v_smoker_handle",
+      "from": [
+        "glove_hand_r",
+        "smoker holding finger seam"
+      ],
+      "to": [
+        "iron_hanger",
+        "hanger_neck",
+        "smoker handle return"
+      ]
+    },
+    {
+      "label": "smoker_v_comb",
+      "from": [
+        "iron_hanger",
+        "hanger_neck",
+        "tin_cylinder_centre",
+        "staved_plate_r",
+        "staved_plate_l",
+        "copper_hoop_base",
+        "copper_hoop_top",
+        "smoker_lid",
+        "smoker_spout",
+        "black_spout_lip",
+        "bellows_mount",
+        "smoker handle return",
+        "smoker raised heat guard",
+        "nozzle hollow rail 0",
+        "nozzle hollow rail 1",
+        "nozzle hollow rail 2",
+        "bellows pin hinge rail",
+        "bellows recessed pleat 0",
+        "bellows recessed pleat 1",
+        "bellows recessed pleat 2",
+        "folded_bellows",
+        "bellows_cheek",
+        "bellows thumb lever",
+        "bellows thumb paddle",
+        "bellows outside folded rail"
+      ],
+      "to": [
+        "frame_grip",
+        "top_bar",
+        "bottom_bar",
+        "side_bar_l",
+        "side_bar_r",
+        "broodcomb_relief",
+        "cut_wax_edge",
+        "frame hand-to-top peg",
+        "wax capped cell group 0",
+        "wax capped cell group 1",
+        "wax capped cell group 2",
+        "wax capped cell group 3",
+        "wax capped cell group 4",
+        "comb removable frame pin"
+      ]
+    },
+    {
+      "label": "comb_v_veil",
+      "from": [
+        "frame_grip",
+        "top_bar",
+        "bottom_bar",
+        "side_bar_l",
+        "side_bar_r",
+        "broodcomb_relief",
+        "cut_wax_edge",
+        "frame hand-to-top peg",
+        "wax capped cell group 0",
+        "wax capped cell group 1",
+        "wax capped cell group 2",
+        "wax capped cell group 3",
+        "wax capped cell group 4",
+        "comb removable frame pin"
+      ],
+      "to": [
+        "straw_crown_low",
+        "straw_crown_mid",
+        "straw_crown_tip",
+        "brim_shelf",
+        "brim_front_step",
+        "brim_back_step",
+        "black_willow_band",
+        "veil_chin_roll",
+        "rolled_veil_left",
+        "cheek_veil_r",
+        "veil_front_fold_r",
+        "veil_guard_r",
+        "cheek_veil_l",
+        "veil_front_fold_l",
+        "veil_guard_l",
+        "brim turned outer edge r",
+        "brim inner lower reed r",
+        "brim turned outer edge l",
+        "brim inner lower reed l",
+        "brim lower turned rear reed",
+        "veil narrow outer pleat r",
+        "hat veil upper attachment r",
+        "veil narrow outer pleat l",
+        "hat veil upper attachment l",
+        "veil nape central fold",
+        "veil rear hanging edge"
+      ],
+      "clips": [
+        "inspect_comb"
+      ]
+    },
+    {
+      "label": "spout_v_veil",
+      "from": [
+        "smoker_spout",
+        "black_spout_lip",
+        "nozzle hollow rail 0",
+        "nozzle hollow rail 1",
+        "nozzle hollow rail 2"
+      ],
+      "to": [
+        "straw_crown_low",
+        "straw_crown_mid",
+        "straw_crown_tip",
+        "brim_shelf",
+        "brim_front_step",
+        "brim_back_step",
+        "black_willow_band",
+        "veil_chin_roll",
+        "rolled_veil_left",
+        "cheek_veil_r",
+        "veil_front_fold_r",
+        "veil_guard_r",
+        "cheek_veil_l",
+        "veil_front_fold_l",
+        "veil_guard_l",
+        "brim turned outer edge r",
+        "brim inner lower reed r",
+        "brim turned outer edge l",
+        "brim inner lower reed l",
+        "brim lower turned rear reed",
+        "veil narrow outer pleat r",
+        "hat veil upper attachment r",
+        "veil narrow outer pleat l",
+        "hat veil upper attachment l",
+        "veil nape central fold",
+        "veil rear hanging edge"
+      ],
+      "clips": [
+        "inspect_comb",
+        "work_bellows"
+      ]
+    },
+    {
+      "label": "articulated_thumb_v_pump_paddle",
+      "from": [
+        "thumb_r",
+        "pump thumb pad"
+      ],
+      "to": [
+        "bellows thumb paddle"
+      ],
+      "clips": [
+        "work_bellows"
+      ]
+    }
+  ],
+  "rig_contract": "review/rig-contract.json",
+  "landmark_pairs": [
+    {
+      "points": [
+        "thumb_contact",
+        "lever_pad"
+      ],
+      "clips": [
+        "work_bellows"
+      ],
+      "label": "thumb_pad_to_lever_pad"
+    },
+    {
+      "points": [
+        "outer_board",
+        "inner_board"
+      ],
+      "clips": [
+        "work_bellows"
+      ],
+      "label": "tracked_outer_board_to_reservoir"
+    }
+  ],
+  "scalar_mesh_distances": [
+    {
+      "label": "mobile_bellows_cheek_to_tin_shell",
+      "clips": [
+        "work_bellows"
+      ],
+      "a": "bellows_cheek",
+      "b": "tin_cylinder_centre"
+    }
+  ],
+  "detail_shots": [
+    {
+      "clip": "inspect_comb",
+      "angle": -23,
+      "height": 1.38,
+      "tilt": 0.13,
+      "nearcam": 0.085,
+      "relative_head": true,
+      "anchors": [
+        [
+          "@head",
+          0.34
+        ],
+        [
+          "broodcomb_relief",
+          0.46
+        ],
+        [
+          "@grip_l",
+          0.2
+        ]
+      ],
+      "trim": [
+        0.18,
+        0.88
+      ]
+    },
+    {
+      "clip": "work_bellows",
+      "angle": -27,
+      "height": 1.3,
+      "tilt": 0.1,
+      "nearcam": 0.45,
+      "anchors": [
+        [
+          "@head",
+          0.14
+        ],
+        [
+          "bellows_cheek",
+          0.46
+        ],
+        [
+          "iron_hanger",
+          0.22
+        ],
+        [
+          "@grip_r",
+          0.18
+        ]
+      ],
+      "trim": [
+        0.1,
+        0.88
+      ]
+    },
+    {
+      "clip": "work_bellows",
+      "display_clip": "pump_detail",
+      "angle": -123,
+      "height": 0.46,
+      "tilt": 0.4,
+      "nearcam": 0.085,
+      "track_bone": "smoker",
+      "local_view_D": [
+        -0.75,
+        -0.16,
+        0.5
+      ],
+      "anchors": [
+        [
+          "bellows thumb paddle",
+          0.38
+        ],
+        [
+          "bellows_cheek",
+          0.33
+        ],
+        [
+          "bellows_mount",
+          0.17
+        ],
+        [
+          "pump thumb pad",
+          0.12
+        ]
+      ],
+      "trim": [
+        0.25,
+        0.7375
+      ]
+    }
+  ],
+  "feet_trim": {
+    "walk": [
+      0.04,
+      0.98
+    ],
+    "turn": [
+      0.15,
+      1.08
+    ],
+    "stop": [
+      0.07,
+      0.87
+    ]
+  },
+  "preview": false
+}

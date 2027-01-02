@@ -10,8 +10,8 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 | LAB-003 | Рута | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-004 | Марек | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-005 | Весна | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
-| LAB-006 | Ада | IN_PROGRESS | All six now revising beekeeper protective gear, weight and craft gestures |
-| LAB-007 | Мара | IN_PROGRESS | Waiting for internal LAB-006 review |
+| LAB-006 | Ада | IN_PROGRESS · INTERNAL PASS 6/6 | Motion/art passed; final videos and draft assets pending |
+| LAB-007 | Мара | IN_PROGRESS | All six now revising cape, tool, distinct stance and sweeping |
 | LAB-008 | Иво | IN_PROGRESS | Waiting for internal LAB-007 review |
 
 ## Checkpoint · LAB-003 C
@@ -29,6 +29,11 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 
 - [C source](npc-005-glassblower/), exact `.blend` `5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033`, `.bbmodel` `260e79f246bc934ce07293a648708d625d93a5783a1c865fafcb9e2af26ed879`, shape `7b421a17`, UV `be323107`, atlas `06d46f40`, motion `8e8e9eb6`. [Six-role acceptance](npc-005-glassblower/review/acceptance.json). QA independently decoded all 468 continuous frames at 24 fps and reviewed 20 phases.
 - Returned and corrected hand/forearm binding, glass bottle covering face, pole collisions and blowpipe visibility. Clear distinctive full-body and optical gestures in actual Blender; [fixed-scale 003–005 lineup](npc-005-glassblower/review/005-r2-lineup-003-005.webp). Source gate passed; 005 three MP4s fully decoded, transfer and draft assets verified. [Recording hashes](npc-005-glassblower/review/recordings.json). All six now advance to 006.
+
+## Checkpoint · LAB-006 V6
+
+- [Final V6 source](npc-006-beekeeper/), `.blend` `d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82`, `.bbmodel` `7166f0a2c260173d6ef298526149d992e42bd7ee7ea7b5d2845995c5e5764a63`, shape `ca749c20`, atlas `a6598122`, motion `0d0bc130`. [Six-role acceptance](npc-006-beekeeper/review/acceptance.json). QA independently decoded all 539 continuous frames at 24 fps and reviewed 22 motion phases plus 28 close angles.
+- Returned real wrist/lever collisions, hard mesh appearance and spout direction. Corrected true thumb-actuated hinge, two different compressions, nozzle toward the comb. Corrected older R1 timeline camera markers in disposable QA copy and close-camera occlusion; original R1 untouched. [Real bellows motion proof](npc-006-beekeeper/review/real-bellows.webp). Full source internal PASS; videos still being packaged, all six now on 007.
 
 ## LAB-003 media
 

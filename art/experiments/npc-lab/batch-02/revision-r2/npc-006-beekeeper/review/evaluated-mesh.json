@@ -1,0 +1,209 @@
+{
+  "source_sha256": "d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82",
+  "sample_hz": 36,
+  "per_phase": {
+    "idle": {
+      "samples": 124,
+      "floor_min_blocks": -1.046818240979519e-07,
+      "support_point_drift_max_blocks": 2.980232238769531e-07,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        4.531960939857527e-08,
+        2.4566833900507845e-08
+      ]
+    },
+    "start": {
+      "samples": 43,
+      "floor_min_blocks": -0.00017708446830511093,
+      "support_point_drift_max_blocks": 0.0023282468820584735,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.0622604601085186,
+        9.388895705342293e-08
+      ]
+    },
+    "walk": {
+      "samples": 156,
+      "floor_min_blocks": -7.606670260429382e-05,
+      "support_point_drift_max_blocks": 0.0005279429110505326,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.0635160505771637,
+        0.06370582431554794
+      ]
+    },
+    "stop": {
+      "samples": 44,
+      "floor_min_blocks": -6.466207560151815e-05,
+      "support_point_drift_max_blocks": 0.00311422344372116,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        2.2279651545886736e-07,
+        0.07343045622110367
+      ]
+    },
+    "turn": {
+      "samples": 90,
+      "floor_min_blocks": -1.284681729885051e-05,
+      "support_point_drift_max_blocks": 0.0023090753294501666,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.06219126656651497,
+        0.06714104861021042
+      ]
+    },
+    "inspect_comb": {
+      "samples": 180,
+      "floor_min_blocks": -1.3800256510876352e-06,
+      "support_point_drift_max_blocks": 7.72025408111686e-07,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        2.479791874065995e-07,
+        2.613815013319254e-07
+      ]
+    },
+    "work_bellows": {
+      "samples": 172,
+      "floor_min_blocks": -1.6253580952252378e-06,
+      "support_point_drift_max_blocks": 7.691438998467807e-07,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        2.2676191235859733e-07,
+        2.808228600770235e-07
+      ]
+    }
+  },
+  "scope": "Blender evaluated visual mesh, not physics simulation or native Minecraft.",
+  "contact_summary": {
+    "left_hand_v_comb_grip": {
+      "idle": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "inspect_comb": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "start": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "stop": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "turn": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "walk": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "work_bellows": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      }
+    },
+    "right_hand_v_smoker_handle": {
+      "idle": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "inspect_comb": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "start": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "stop": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "turn": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "walk": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "work_bellows": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      }
+    },
+    "smoker_v_comb": {
+      "idle": {
+        "min_gap": 0.742088,
+        "max_gap": 0.747856
+      },
+      "inspect_comb": {
+        "min_gap": 0.663334,
+        "max_gap": 0.768657
+      },
+      "start": {
+        "min_gap": 0.730302,
+        "max_gap": 0.742089
+      },
+      "stop": {
+        "min_gap": 0.738412,
+        "max_gap": 0.755211
+      },
+      "turn": {
+        "min_gap": 0.742089,
+        "max_gap": 0.748335
+      },
+      "walk": {
+        "min_gap": 0.724766,
+        "max_gap": 0.765643
+      },
+      "work_bellows": {
+        "min_gap": 0.579527,
+        "max_gap": 0.763446
+      }
+    },
+    "comb_v_veil": {
+      "inspect_comb": {
+        "min_gap": 0.164962,
+        "max_gap": 0.613107
+      }
+    },
+    "spout_v_veil": {
+      "inspect_comb": {
+        "min_gap": 0.557696,
+        "max_gap": 0.582156
+      },
+      "work_bellows": {
+        "min_gap": 0.410117,
+        "max_gap": 0.582157
+      }
+    },
+    "articulated_thumb_v_pump_paddle": {
+      "work_bellows": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      }
+    },
+    "mobile_bellows_cheek_to_tin_shell": {
+      "work_bellows": {
+        "min_gap": 0.117287,
+        "max_gap": 0.127715
+      }
+    },
+    "thumb_pad_to_lever_pad": {
+      "work_bellows": {
+        "min_gap": 0.002742,
+        "max_gap": 0.008678
+      }
+    },
+    "tracked_outer_board_to_reservoir": {
+      "work_bellows": {
+        "min_gap": 0.030649,
+        "max_gap": 0.042932
+      }
+    }
+  }
+}

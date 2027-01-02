@@ -253,6 +253,53 @@
         }
       ],
       "next_step": "Owner review after complete batch"
+    },
+    "006": {
+      "folder": "npc-006-beekeeper",
+      "source_sha256": "d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82",
+      "motion_sha256": "0d0bc130d1524b783c19782f286a802323c88f3ab29d11d2abfff96eb8ef569d",
+      "internal_review": "PASS_6_OF_6",
+      "status": "IN_PROGRESS",
+      "owner_approval": "NOT_GRANTED",
+      "clips": {
+        "idle": {
+          "duration_seconds": 3.4,
+          "loop": true,
+          "sha256": "f23003570fec242f4a63902de5f077fe11437d5012b3c128c28e926788df8358"
+        },
+        "start": {
+          "duration_seconds": 1.2,
+          "loop": false,
+          "sha256": "9ede3be32333dfd883a365c5ace5da2fdf90a554fc009f4beecf8c93a8ff3427"
+        },
+        "walk": {
+          "duration_seconds": 1.45,
+          "loop": true,
+          "sha256": "f2eb4f7ee368b09ecabfc032f032f04d6b46fd438976b4de9c789ade31367045"
+        },
+        "stop": {
+          "duration_seconds": 1.2,
+          "loop": false,
+          "sha256": "c9cb4314d79c3ce25af23523e3fc6bc90c7e4eae151ec5312cf7fd8e524f1f0b"
+        },
+        "turn": {
+          "duration_seconds": 2.5,
+          "loop": false,
+          "sha256": "7a470d5b5ce8b8be43566eaf2f9102facac184f5e38653770c69ef337ff741a9"
+        },
+        "inspect_comb": {
+          "duration_seconds": 5.0,
+          "loop": false,
+          "sha256": "3072acb1d4432b547c8ae581f4140ff65877ff6069fad99125c7cc5c5ca8fce2"
+        },
+        "work_bellows": {
+          "duration_seconds": 4.8,
+          "loop": false,
+          "sha256": "b2b6ed7cdf2c79ce02054c21815fd1de2b9440facd6f77cba9c3807700ea434f"
+        }
+      },
+      "recordings": [],
+      "next_step": "Complete video packaging and draft release assets"
     }
   }
 }
