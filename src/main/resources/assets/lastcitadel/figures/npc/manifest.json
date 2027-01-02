@@ -46,7 +46,9 @@
         ],
         "shoes": [
           "shoe_r",
-          "shoe_l"
+          "shoe_l",
+          "shaft_r",
+          "shaft_l"
         ],
         "accessories": [
           "watch_spear"
@@ -84,7 +86,9 @@
         ],
         "shoes": [
           "shoe_r",
-          "shoe_l"
+          "shoe_l",
+          "shaft_r",
+          "shaft_l"
         ],
         "accessories": [
           "tankard"
@@ -123,7 +127,9 @@
         ],
         "shoes": [
           "shoe_r",
-          "shoe_l"
+          "shoe_l",
+          "shaft_r",
+          "shaft_l"
         ],
         "accessories": [
           "bolt",

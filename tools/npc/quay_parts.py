@@ -260,11 +260,12 @@ def shoes(f, key):
         if key in ("fold", "iron", "gaiters"):
             color, trim = {"fold": ("hide", "russet"), "iron": ("sable", "oil"), "gaiters": ("bark", "cord")}[key]
             boot(f, t, s, 4.38, 6.24 if key == "fold" else 5.32, color, trim)
-            q = f.at("shoe_" + s)
             if key == "iron":
+                q = f.at("shoe_" + s)
                 q("steel_toe", x, 1.24, -2.91, 4.34, 1.09, 1.64, "iron", rx=7, north="plate")
                 q("nail", x + t * 1.56, 1.23, -3.76, 0.36, 0.34, 0.15, "edge")
             if key == "gaiters":
+                q = f.at("shaft_" + s)
                 for j in range(2):
                     q("puttee", x, 4.85 + j * 0.94, 0.08, 4.41, 1.09, 4.62, "linen", t * (7 - j * 11))
         else:

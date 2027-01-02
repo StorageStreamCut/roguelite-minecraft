@@ -21,6 +21,8 @@ def boot(f, t, s, w, high, color, trim):
     q("welt", x, 0.7, -0.65, w - 0.04, 0.27, 5.76, trim, around="seam")
     q("vamp", x, 1.26, -0.75, w - 0.18, 1.1, 5.45, color)
     q("instep", x, 1.93, -0.95, w - 0.35, 0.9, 3.78, color, rx=14)
+    # Same bind origin, but the cuff and buckle follow the shin, not ankle counter-rotation.
+    q = f.node("shaft_" + s, "shin_" + s, f.origins["shoe_" + s])
     q("quarters", x, (high + 1) / 2, 0.06, w - 0.55, high - 1, 4.12, color)
     q("turnover", x, high - 0.32, 0.04, w - 0.06, 1.06, 4.57, color, t * 3)
     q("strap", x, high - 1.08, 0.02, w - 0.27, 0.61, 4.38, trim, -t * 4)
@@ -423,7 +425,7 @@ if __name__ == "__main__":
                             "skirt_r",
                             "skirt_l",
                         ],
-                        "shoes": ["shoe_r", "shoe_l"],
+                        "shoes": ["shoe_r", "shoe_l", "shaft_r", "shaft_l"],
                         "accessories": items,
                     }.items()
                 },

@@ -1,0 +1,222 @@
+diff --git a/src/main/java/dev/lastcitadel/client/combat/tavern/Household.java b/src/main/java/dev/lastcitadel/client/combat/tavern/Household.java
+index 8dd302a..d5ce664 100644
+--- a/src/main/java/dev/lastcitadel/client/combat/tavern/Household.java
++++ b/src/main/java/dev/lastcitadel/client/combat/tavern/Household.java
+@@ -4,7 +4,10 @@ import com.google.gson.Gson;
+ import com.google.gson.JsonObject;
+ import dev.lastcitadel.gameplay.tavern.Gesture;
++import dev.lastcitadel.gameplay.tavern.FloorPlan;
+ import dev.lastcitadel.gameplay.tavern.Motion;
+ import dev.lastcitadel.gameplay.tavern.Role;
+ import java.util.*;
++import net.minecraft.util.Mth;
++import net.minecraft.world.phys.Vec3;
+ import org.joml.Quaternionf;
+ import org.joml.Vector3f;
+@@ -80,24 +83,97 @@ final class Household {
+         }
+
+-        // Keep D's two support intervals. Recompute the planted ankle for the actual heading,
+-        // accounting for the reflected local Z axis. Never add a second yaw to the character.
+-        void steer(Role role, Motion motion, double clock, float weight) {
+-            double t = motion.progress(clock);
+-            float turned = motion.yaw() - motion.facing(role, clock);
+-            float amount = -motion.sweep() / 52;
+-            at("head").y *= amount;
+-            at("torso").y *= amount;
+-            plant("l", 2.34f, turned + motion.sweep() * smooth((t - .09) / .32), weight);
+-            plant("r", -2.34f, turned + motion.sweep() * smooth((t - .45) / .37), weight);
++        // Local ankle targets relative to their bind positions. Lower the pelvis only as far
++        // as required by the longer reach (outside foot on a bend, or a change of grade).
++        void support(Foot right, Foot left) {
++            var root = at("move");
++            var leg = figure.leg;
++            double length = leg.thigh() + leg.shin();
++            for (var foot : List.of(right, left)) {
++                double x = foot.x - root.x * h - foot.sign * leg.hipX(), z = foot.z - root.z * h;
++                double reach = length * length + leg.kneeX() * leg.kneeX() - x*x - z*z;
++                root.y = Math.min(root.y, (float)((foot.lift + Math.sqrt(Math.max(0, reach)) - length) / h));
++            }
++            solve("r", right);
++            solve("l", left);
+         }
+
+-        private void plant(String side, float pivot, float angle, float weight) {
+-            var offset = new Vector3f(pivot, 0, 0).rotateY(angle * RAD);
+-            at("shift_thigh_" + side).set((offset.x - pivot) * weight - at("move").x, 0, offset.z * weight);
+-            float ankle = -at("thigh_" + side).x - at("shin_" + side).x;
+-            angles("shoe_" + side, new Quaternionf().rotateX(ankle * RAD).rotateY(angle * RAD * weight));
++        private void solve(String side, Foot foot) {
++            var root = at("move");
++            var leg = figure.leg;
++            double a = leg.thigh(), b = leg.shin(), lateral = foot.sign * leg.kneeX();
++            double x = foot.x - root.x * h - foot.sign * leg.hipX(), z = foot.z - root.z * h;
++            double y = a + b + root.y * h - foot.lift;
++            double down = Math.sqrt(Math.max(0, x*x + y*y - lateral*lateral));
++            double d = Math.hypot(down, z);
++            float roll = (float)(Math.atan2(x, y) - Math.atan2(lateral, down));
++            float pitch = (float)(Math.atan2(-z, down) + Math.acos(Math.clamp((a*a+d*d-b*b)/(2*a*d), -1, 1)));
++            float knee = (float)-Math.acos(Math.clamp((d*d-a*a-b*b)/(2*a*b), -1, 1));
++            at("shift_thigh_" + side).zero(); // keep the hip attached during weight transfer
++            at("thigh_" + side).set(pitch / RAD, 0, roll / RAD);
++            at("shin_" + side).set(knee / RAD, 0, 0);
++            angles("shoe_" + side, new Quaternionf().rotateX(-pitch-knee).rotateZ(-roll)
++                    .rotateY(foot.yaw * RAD).rotateX(foot.tilt * RAD));
+         }
+     }
+
++    private record Foot(int sign, double x, double lift, double z, float yaw, float tilt) {}
++
++    // Anchor each support in world space, even around bends. The renderer reflects Z once.
++    private static Foot foot(Pose p, int sign, Vec3 delta, float facing, float yaw, double lift, float tilt) {
++        double a = facing * RAD, b = (yaw - facing) * RAD;
++        double pivot = sign * (p.figure.leg.hipX() + p.figure.leg.kneeX());
++        double k = 16 / p.figure.scale;
++        return new Foot(sign, pivot*Math.cos(b) + k*(delta.x*Math.cos(a) + delta.z*Math.sin(a)),
++                lift*p.h + k*delta.y, -pivot*Math.sin(b) + k*(delta.x*Math.sin(a) - delta.z*Math.cos(a)),
++                yaw - facing, tilt);
++    }
++
++    private static Foot stride(Pose p, int sign, FloorPlan.Path path, Vec3 feet, float facing,
++                               double step, double phase, int count, double stop) {
++        double cycle = phase + (sign > 0 ? .5 : 0);
++        int i = count + 2*(int)Math.floor(cycle) - (sign > 0 ? 1 : 0);
++        double swing = Math.max(0, 2*(cycle - Math.floor(cycle)) - 1);
++        if (i < 0) swing = Math.max(0, 2*swing - 1); // both feet start under the hips
++        if (stop >= 0) swing = sign > 0 ? stop : 0;
++        double from = i >= count ? path.length : Math.max(0, i*step);
++        double to = i+2 >= count ? path.length : (i+2)*step;
++        float u = smooth(swing), yaw = path.heading(from);
++        var target = path.at(from).lerp(path.at(to), u);
++        yaw += u * Mth.wrapDegrees(path.heading(to) - yaw);
++        double arc = Math.pow(Math.sin(Math.PI*swing), 2);
++        double lift = stop >= 0 || i < 0 ? 1.48 : 1.96;
++        float tilt = (float)(arc * (stop >= 0 ? -6 : -15*Math.sin(2*Math.PI*swing)));
++        return foot(p, sign, target.subtract(feet), facing, yaw, lift*arc, tilt);
++    }
++
++    private void walk(Pose p, Role role, Motion m, double clock, double age) {
++        var path = FloorPlan.between(m.from(), m.to());
++        // Fit whole half-steps between rests, retaining B's final quarter-stride for STOP.
++        int count = Math.max(1, (int)Math.round(2*path.length / role.stride));
++        double step = (path.length - role.stride/4) / (count - .5);
++        double phase = 0, stop = -1;
++        if (m.kind() == Motion.Kind.WALK) {
++            phase = (m.progress(clock) - 1) * (count - .5) / 2;
++            layer(p, "walk", .9*(phase - Math.floor(phase)), smooth(age / 5));
++            p.at("move").x *= 1.55f;
++            p.at("move").z += .7f * (float)Math.sin(Math.PI * Math.min(1, age/8));
++        } else {
++            layer(p, "stop", age / 20, smooth((Motion.STOP - age) / 3.2));
++            stop = Math.min(1, age / 9);
++            p.at("move").x *= 1.35f;
++        }
++        var feet = m.feet(role, clock);
++        float facing = m.facing(role, clock);
++        p.support(stride(p, -1, path, feet, facing, step, phase, count, stop),
++                  stride(p,  1, path, feet, facing, step, phase, count, stop));
++    }
++
++    private static Foot pivot(Pose p, int sign, Motion m, double t, float facing) {
++        boolean lead = sign * m.sweep() < 0;
++        float u = lead ? smooth((t - .09) / .32) : smooth((t - .45) / .37);
++        return foot(p, sign, Vec3.ZERO, facing, m.yaw() + m.sweep()*u,
++                (lead ? 1.14 : 1.06)*Math.pow(Math.sin(Math.PI*u), 2), 0);
++    }
++
+     private static float smooth(double t) {
+         double u = Math.clamp(t, 0, 1);
+@@ -150,10 +226,16 @@ final class Household {
+         layer(p, "idle", idle, 1);
+         switch (motion.kind()) {
+-            case WALK -> layer(p, "walk", motion.walkSeconds(role, clock), smooth(age / 4));
+-            case STOP -> layer(p, "stop", age / 20, smooth((Motion.STOP - age) / 3.2));
++            case WALK, STOP -> walk(p, role, motion, clock, age);
+             case TURN -> {
+                 float weight = fade(age, Motion.TURN, 3);
++                float head = p.at("head").y, torso = p.at("torso").y;
+                 layer(p, "turn", age / 20, weight);
+-                p.steer(role, motion, clock, weight);
++                float scale = -motion.sweep() / 52;
++                p.at("head").y = head + (p.at("head").y - head) * scale;
++                p.at("torso").y = torso + (p.at("torso").y - torso) * scale;
++                p.at("move").x *= Math.copySign(1.3f, scale);
++                float facing = motion.facing(role, clock);
++                double t = motion.progress(clock);
++                p.support(pivot(p, -1, motion, t, facing), pivot(p, 1, motion, t, facing));
+             }
+             case SIT_DOWN -> layer(p, "sit_down", age / 20, smooth(age / 3.4));
+diff --git a/src/main/java/dev/lastcitadel/client/combat/tavern/PatronRenderer.java b/src/main/java/dev/lastcitadel/client/combat/tavern/PatronRenderer.java
+index 0fdc9d8..37af564 100644
+--- a/src/main/java/dev/lastcitadel/client/combat/tavern/PatronRenderer.java
++++ b/src/main/java/dev/lastcitadel/client/combat/tavern/PatronRenderer.java
+@@ -15,5 +15,7 @@ import net.minecraft.client.renderer.RenderType;
+ import net.minecraft.client.renderer.entity.EntityRenderer;
+ import net.minecraft.client.renderer.entity.EntityRendererProvider;
++import net.minecraft.network.chat.Component;
+ import net.minecraft.resources.ResourceLocation;
++import net.minecraft.util.FormattedCharSequence;
+ import net.minecraft.world.level.ClipContext;
+ import net.minecraft.world.phys.HitResult;
+@@ -84,5 +86,5 @@ public final class PatronRenderer extends EntityRenderer<Patron> {
+         float opacity = (float)Math.clamp(Math.min(clock - line.start(), line.end() - clock) / 4, 0, 1);
+         if (opacity < .05f) return;
+-        float unit = Math.clamp((float)distance * .0035f, .006f, .021f);
++        float unit = Math.clamp((float)distance * .0043f, .006f, .032f);
+         stack.pushPose();
+         stack.translate(0, 2.08 + 14 * unit + .055 * opacity, 0);
+@@ -91,12 +93,29 @@ public final class PatronRenderer extends EntityRenderer<Patron> {
+         var font = getFont();
+         String name = DialogueBook.name(actor.role());
+-        String words = line.words();
+-        int bg = (int)(199 * opacity) << 24 | 0x211710;
++        int width = font.width(line.words());
++        var rows = font.split(Component.literal(line.words()), width <= 184 ? 184 : Math.min(184, width * 2 / 3));
++        int bg = (int)(238 * opacity) << 24 | 0x100e18;
+         int alpha = (int)(255 * opacity) << 24;
+-        font.drawInBatch(name, -font.width(name) / 2f, -10, alpha | 0xffcf84, false, stack.last().pose(),
+-                buffers, Font.DisplayMode.NORMAL, bg, LightTexture.FULL_BRIGHT);
+-        font.drawInBatch(words, -font.width(words) / 2f, 0, alpha | 0xfff4db, false, stack.last().pose(),
+-                buffers, Font.DisplayMode.NORMAL, bg, LightTexture.FULL_BRIGHT);
++        int y = -rows.size() * (font.lineHeight + 2);
++        caption(Component.literal(name).getVisualOrderText(), y, alpha | 0xffde98, bg, stack, buffers);
++        for (var row : rows) {
++            y += font.lineHeight + 2;
++            caption(row, y, alpha | 0xfffcf2, bg, stack, buffers);
++        }
+         stack.popPose();
+     }
++
++    private void caption(FormattedCharSequence row, int y, int color, int bg, PoseStack stack, MultiBufferSource buffers) {
++        var matrix = stack.last().pose();
++        float half = getFont().width(row) / 2f, edge = half + 2;
++        // Font's inline background can blend over the glyphs. Keep a depth-tested gap
++        // behind the text, even if Iris or a batching mod flushes this quad last.
++        var plate = buffers.getBuffer(RenderType.textBackground());
++        float bottom = y + getFont().lineHeight + 1;
++        plate.addVertex(matrix, -edge, y-1, -.5f).setColor(bg).setLight(LightTexture.FULL_BRIGHT);
++        plate.addVertex(matrix, -edge, bottom, -.5f).setColor(bg).setLight(LightTexture.FULL_BRIGHT);
++        plate.addVertex(matrix, edge, bottom, -.5f).setColor(bg).setLight(LightTexture.FULL_BRIGHT);
++        plate.addVertex(matrix, edge, y-1, -.5f).setColor(bg).setLight(LightTexture.FULL_BRIGHT);
++        getFont().drawInBatch(row, -half, y, color, true, matrix, buffers, Font.DisplayMode.NORMAL, 0, LightTexture.FULL_BRIGHT);
++    }
+ }
+diff --git a/src/main/java/dev/lastcitadel/client/combat/tavern/TavernFigure.java b/src/main/java/dev/lastcitadel/client/combat/tavern/TavernFigure.java
+index 2a27c34..d77ebe2 100644
+--- a/src/main/java/dev/lastcitadel/client/combat/tavern/TavernFigure.java
++++ b/src/main/java/dev/lastcitadel/client/combat/tavern/TavernFigure.java
+@@ -23,4 +23,6 @@ final class TavernFigure {
+     final ResourceLocation texture;
+     final float scale, hip;
++    record Leg(float hipX, float kneeX, float thigh, float shin) {}
++    final Leg leg;
+     final String mug;
+     final Set<String> pack = new HashSet<>(), hands = new HashSet<>();
+@@ -92,4 +94,7 @@ final class TavernFigure {
+         }
+         root = Objects.requireNonNull(bones.get("root"));
++        // Symmetric bind pose; the three legacy fits have different cuffs and ankle heights.
++        var knee = bones.get("shin_l").offset;
++        leg = new Leg(bones.get("thigh_l").offset.x, knee.x, -knee.y, -bones.get("shoe_l").offset.y);
+         for (var e : nodes.entrySet()) {
+             var link = e.getValue().getAsJsonObject().get("parent");
