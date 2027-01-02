@@ -1,0 +1,803 @@
+{
+  "scope": "actual exported bank source math240Hz, no game claim",
+  "poseSHA256": "f4d0127d7330bead61cb00ffbb7f4635cf45e4f1b0d5d8126293bc819351dd04",
+  "motionSHA256": "8e8e9eb6eb3cd87ef3f7cf78c7e132232e48b002975a793955a1663fee975974",
+  "predeclaredSHA256": "59a2cd94c5bd9e019ad75dc421cd2bf481bf14f9c20f5a91d5db6d8876862ad7",
+  "landmarkCount": 379,
+  "clips": {
+    "idle": {
+      "samples": 697,
+      "allMarksFinite": true,
+      "maxPairedJointPivotMismatch": 2.749486784738201e-07,
+      "minSoleY": -8.296874101350333e-08,
+      "maxLowestSupportY": 9.093122652200868e-08,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 697,
+          "maxAnchorDrift": 1.935661924515642e-07,
+          "maxFloorAbs": 1.243562269840085e-07,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 697,
+          "maxAnchorDrift": 1.935661924515642e-07,
+          "maxFloorAbs": 1.243562270045085e-07,
+          "passes": true
+        }
+      ],
+      "actualHeldVesselGripSAT": {
+        "sampleCount": 697,
+        "minSignedSeparation": -0.016014842220349615,
+        "maxSignedSeparation": -0.01601467568291196,
+        "intersectingSamples": 697
+      },
+      "actualRightGlovePipeWrapSAT": {
+        "sampleCount": 697,
+        "minSignedSeparation": -0.0318750074099149,
+        "maxSignedSeparation": -0.03187491962174257,
+        "intersectingSamples": 697
+      },
+      "actualBottleHeadClearance": {
+        "sampleCount": 697,
+        "minSignedSeparation": 0.500534716714796,
+        "maxSignedSeparation": 0.5148429737470577,
+        "intersectingSamples": 0
+      },
+      "actualBackTubesHairClearance": {
+        "sampleCount": 697,
+        "minSignedSeparation": 0.049014304892089466,
+        "maxSignedSeparation": 0.07198336191619889,
+        "intersectingSamples": 0
+      },
+      "actualPipeNonMouthHeadClearance": {
+        "sampleCount": 697,
+        "minSignedSeparation": 0.4143090454132883,
+        "maxSignedSeparation": 0.4988861119142095,
+        "intersectingSamples": 0
+      },
+      "actualMouthRailsNoseHairClearance": {
+        "sampleCount": 697,
+        "minSignedSeparation": 0.514791501501345,
+        "maxSignedSeparation": 0.5771412341536948,
+        "intersectingSamples": 0
+      },
+      "actualPipeMinimumVertexYBlocks": 0.21980724345875602
+    },
+    "start": {
+      "samples": 229,
+      "allMarksFinite": true,
+      "maxPairedJointPivotMismatch": 2.3970656745002157e-07,
+      "minSoleY": -0.00018446286504864712,
+      "maxLowestSupportY": 1.2335312499570095e-07,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.147168,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            0.12
+          ],
+          "samples": 28,
+          "maxAnchorDrift": 0.0005522025474782647,
+          "maxFloorAbs": 0.0005521457701912064,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "toe",
+          "normalized": [
+            0.12,
+            0.22
+          ],
+          "samples": 23,
+          "maxAnchorDrift": 0.00021114818324347763,
+          "maxFloorAbs": 0.00018446286504864712,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "heel",
+          "normalized": [
+            0.93,
+            1
+          ],
+          "samples": 16,
+          "maxAnchorDrift": 9.111751670874811e-05,
+          "maxFloorAbs": 5.86507781250023e-05,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            0.55
+          ],
+          "samples": 126,
+          "maxAnchorDrift": 3.6640226632033054e-06,
+          "maxFloorAbs": 3.545851092759668e-06,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "toe",
+          "normalized": [
+            0.55,
+            1
+          ],
+          "samples": 103,
+          "maxAnchorDrift": 3.841425144064193e-05,
+          "maxFloorAbs": 4.2669465625005953e-05,
+          "passes": true
+        }
+      ],
+      "actualHeldVesselGripSAT": {
+        "sampleCount": 229,
+        "minSignedSeparation": -0.016014797220364797,
+        "maxSignedSeparation": -0.01601455026677706,
+        "intersectingSamples": 229
+      },
+      "actualRightGlovePipeWrapSAT": {
+        "sampleCount": 229,
+        "minSignedSeparation": -0.03187500120239653,
+        "maxSignedSeparation": -0.03187462030209334,
+        "intersectingSamples": 229
+      },
+      "actualBottleHeadClearance": {
+        "sampleCount": 229,
+        "minSignedSeparation": 0.5067902433697136,
+        "maxSignedSeparation": 0.5112247090370732,
+        "intersectingSamples": 0
+      },
+      "actualBackTubesHairClearance": {
+        "sampleCount": 229,
+        "minSignedSeparation": 0.05076779189114768,
+        "maxSignedSeparation": 0.06715396982515565,
+        "intersectingSamples": 0
+      },
+      "actualPipeNonMouthHeadClearance": {
+        "sampleCount": 229,
+        "minSignedSeparation": 0.4003093408993425,
+        "maxSignedSeparation": 0.44354057743041636,
+        "intersectingSamples": 0
+      },
+      "actualMouthRailsNoseHairClearance": {
+        "sampleCount": 229,
+        "minSignedSeparation": 0.5161827966291921,
+        "maxSignedSeparation": 0.5301751704703743,
+        "intersectingSamples": 0
+      },
+      "actualPipeMinimumVertexYBlocks": 0.21250382750918745
+    },
+    "walk": {
+      "samples": 289,
+      "allMarksFinite": true,
+      "maxPairedJointPivotMismatch": 2.5738240307383764e-07,
+      "minSoleY": -9.084569062500075e-05,
+      "maxLowestSupportY": 1.922593749999809e-07,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.672,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "heel",
+          "normalized": [
+            0,
+            0.1
+          ],
+          "samples": 29,
+          "maxAnchorDrift": 9.167805751737349e-05,
+          "maxFloorAbs": 9.084569062500075e-05,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0.1,
+            0.41
+          ],
+          "samples": 90,
+          "maxAnchorDrift": 0.0007181387374561564,
+          "maxFloorAbs": 0.0006729965826566648,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "toe",
+          "normalized": [
+            0.41,
+            0.562
+          ],
+          "samples": 43,
+          "maxAnchorDrift": 0.000726124427541,
+          "maxFloorAbs": 0.0005432666574924361,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "toe",
+          "normalized": [
+            0,
+            0.062
+          ],
+          "samples": 18,
+          "maxAnchorDrift": 0.0009661532546702459,
+          "maxFloorAbs": 0.0007343894769548734,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "heel",
+          "normalized": [
+            0.5,
+            0.6
+          ],
+          "samples": 29,
+          "maxAnchorDrift": 0.0009849897682231846,
+          "maxFloorAbs": 0.0007100602312595863,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0.6,
+            0.91
+          ],
+          "samples": 90,
+          "maxAnchorDrift": 0.0010992330662585497,
+          "maxFloorAbs": 0.0010548382219319253,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "toe",
+          "normalized": [
+            0.91,
+            1
+          ],
+          "samples": 26,
+          "maxAnchorDrift": 4.596484603915345e-05,
+          "maxFloorAbs": 7.573428437500362e-05,
+          "passes": true
+        }
+      ],
+      "actualHeldVesselGripSAT": {
+        "sampleCount": 289,
+        "minSignedSeparation": -0.016014825593591953,
+        "maxSignedSeparation": -0.016014247802916888,
+        "intersectingSamples": 289
+      },
+      "actualRightGlovePipeWrapSAT": {
+        "sampleCount": 289,
+        "minSignedSeparation": -0.03187500069131875,
+        "maxSignedSeparation": -0.03187394989179268,
+        "intersectingSamples": 289
+      },
+      "actualBottleHeadClearance": {
+        "sampleCount": 289,
+        "minSignedSeparation": 0.4944452528906824,
+        "maxSignedSeparation": 0.520583520918777,
+        "intersectingSamples": 0
+      },
+      "actualBackTubesHairClearance": {
+        "sampleCount": 289,
+        "minSignedSeparation": 0.046639421264156294,
+        "maxSignedSeparation": 0.06724902948756306,
+        "intersectingSamples": 0
+      },
+      "actualPipeNonMouthHeadClearance": {
+        "sampleCount": 289,
+        "minSignedSeparation": 0.40030933045053685,
+        "maxSignedSeparation": 0.5031209663392552,
+        "intersectingSamples": 0
+      },
+      "actualMouthRailsNoseHairClearance": {
+        "sampleCount": 289,
+        "minSignedSeparation": 0.49676705305064095,
+        "maxSignedSeparation": 0.5824833178515471,
+        "intersectingSamples": 0
+      },
+      "actualPipeMinimumVertexYBlocks": 0.1494619670125
+    },
+    "stop": {
+      "samples": 253,
+      "allMarksFinite": true,
+      "maxPairedJointPivotMismatch": 2.723260977821791e-07,
+      "minSoleY": -5.712217500000033e-05,
+      "maxLowestSupportY": 2.2999375e-07,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.188832,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "heel",
+          "normalized": [
+            0,
+            0.24
+          ],
+          "samples": 61,
+          "maxAnchorDrift": 2.9502636399211195e-05,
+          "maxFloorAbs": 2.9488546309987956e-05,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0.24,
+            1
+          ],
+          "samples": 192,
+          "maxAnchorDrift": 2.3703741931639023e-05,
+          "maxFloorAbs": 1.5454984375000002e-05,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "toe",
+          "normalized": [
+            0,
+            0.1
+          ],
+          "samples": 26,
+          "maxAnchorDrift": 0.0001239394711588074,
+          "maxFloorAbs": 5.712217500000033e-05,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "heel",
+          "normalized": [
+            0.8,
+            0.97
+          ],
+          "samples": 43,
+          "maxAnchorDrift": 0.0001683500329017961,
+          "maxFloorAbs": 5.194618437500027e-05,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0.97,
+            1
+          ],
+          "samples": 8,
+          "maxAnchorDrift": 0.0002457137185568123,
+          "maxFloorAbs": 0.00024571029818951855,
+          "passes": true
+        }
+      ],
+      "actualHeldVesselGripSAT": {
+        "sampleCount": 253,
+        "minSignedSeparation": -0.016014825819220965,
+        "maxSignedSeparation": -0.01601464690794141,
+        "intersectingSamples": 253
+      },
+      "actualRightGlovePipeWrapSAT": {
+        "sampleCount": 253,
+        "minSignedSeparation": -0.03187501452195677,
+        "maxSignedSeparation": -0.03187467246890456,
+        "intersectingSamples": 253
+      },
+      "actualBottleHeadClearance": {
+        "sampleCount": 253,
+        "minSignedSeparation": 0.502017628625523,
+        "maxSignedSeparation": 0.5072950817149806,
+        "intersectingSamples": 0
+      },
+      "actualBackTubesHairClearance": {
+        "sampleCount": 253,
+        "minSignedSeparation": 0.047872610328088344,
+        "maxSignedSeparation": 0.06715394152411061,
+        "intersectingSamples": 0
+      },
+      "actualPipeNonMouthHeadClearance": {
+        "sampleCount": 253,
+        "minSignedSeparation": 0.4003094392412217,
+        "maxSignedSeparation": 0.49093836079027614,
+        "intersectingSamples": 0
+      },
+      "actualMouthRailsNoseHairClearance": {
+        "sampleCount": 253,
+        "minSignedSeparation": 0.5033354726640227,
+        "maxSignedSeparation": 0.5590995020376583,
+        "intersectingSamples": 0
+      },
+      "actualPipeMinimumVertexYBlocks": 0.21157286352500002
+    },
+    "turn": {
+      "samples": 529,
+      "allMarksFinite": true,
+      "maxPairedJointPivotMismatch": 2.475196915551434e-07,
+      "minSoleY": -2.213968125e-05,
+      "maxLowestSupportY": 4.883125e-08,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.0,
+        -82.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            0.1
+          ],
+          "samples": 53,
+          "maxAnchorDrift": 0.00021364164400943452,
+          "maxFloorAbs": 0.0001615677780831136,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0.34,
+            0.68
+          ],
+          "samples": 180,
+          "maxAnchorDrift": 3.229790402204835e-05,
+          "maxFloorAbs": 2.213968125e-05,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0.93,
+            1
+          ],
+          "samples": 37,
+          "maxAnchorDrift": 0.00023791014118811941,
+          "maxFloorAbs": 0.00014459891521784288,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            0.39
+          ],
+          "samples": 206,
+          "maxAnchorDrift": 0.0001936867829052841,
+          "maxFloorAbs": 0.00012046063951659302,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0.66,
+            1
+          ],
+          "samples": 180,
+          "maxAnchorDrift": 0.00032889815944566733,
+          "maxFloorAbs": 0.0001803337372608007,
+          "passes": true
+        }
+      ],
+      "actualHeldVesselGripSAT": {
+        "sampleCount": 529,
+        "minSignedSeparation": -0.016014833738809735,
+        "maxSignedSeparation": -0.016014685994694806,
+        "intersectingSamples": 529
+      },
+      "actualRightGlovePipeWrapSAT": {
+        "sampleCount": 529,
+        "minSignedSeparation": -0.031875031710693294,
+        "maxSignedSeparation": -0.031874919687366374,
+        "intersectingSamples": 529
+      },
+      "actualBottleHeadClearance": {
+        "sampleCount": 529,
+        "minSignedSeparation": 0.5058090058447132,
+        "maxSignedSeparation": 0.5160620152022533,
+        "intersectingSamples": 0
+      },
+      "actualBackTubesHairClearance": {
+        "sampleCount": 529,
+        "minSignedSeparation": 0.050767791891147676,
+        "maxSignedSeparation": 0.09851523038704016,
+        "intersectingSamples": 0
+      },
+      "actualPipeNonMouthHeadClearance": {
+        "sampleCount": 529,
+        "minSignedSeparation": 0.41595796335459134,
+        "maxSignedSeparation": 0.49768990152738224,
+        "intersectingSamples": 0
+      },
+      "actualMouthRailsNoseHairClearance": {
+        "sampleCount": 529,
+        "minSignedSeparation": 0.517521157916568,
+        "maxSignedSeparation": 0.5759191797886066,
+        "intersectingSamples": 0
+      },
+      "actualPipeMinimumVertexYBlocks": 0.22744985901874995
+    },
+    "inspect_glass": {
+      "samples": 1141,
+      "allMarksFinite": true,
+      "maxPairedJointPivotMismatch": 3.0246166679396266e-07,
+      "minSoleY": -5.275531249999999e-07,
+      "maxLowestSupportY": 2.4745625e-07,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 1141,
+          "maxAnchorDrift": 5.108611827144416e-07,
+          "maxFloorAbs": 3.6921867338401813e-07,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 1141,
+          "maxAnchorDrift": 9.393245150263153e-07,
+          "maxFloorAbs": 5.275531249999999e-07,
+          "passes": true
+        }
+      ],
+      "actualHeldVesselGripSAT": {
+        "sampleCount": 1141,
+        "minSignedSeparation": -0.01601490843941429,
+        "maxSignedSeparation": -0.016007316974244106,
+        "intersectingSamples": 1141
+      },
+      "actualRightGlovePipeWrapSAT": {
+        "sampleCount": 1141,
+        "minSignedSeparation": -0.03187502506022778,
+        "maxSignedSeparation": -0.031874884457243464,
+        "intersectingSamples": 1141
+      },
+      "actualBottleHeadClearance": {
+        "sampleCount": 1141,
+        "minSignedSeparation": 0.20292884369303346,
+        "maxSignedSeparation": 0.5537034816469981,
+        "intersectingSamples": 0
+      },
+      "actualBackTubesHairClearance": {
+        "sampleCount": 1141,
+        "minSignedSeparation": 0.03178685175419252,
+        "maxSignedSeparation": 0.08555936121908558,
+        "intersectingSamples": 0
+      },
+      "actualPipeNonMouthHeadClearance": {
+        "sampleCount": 1141,
+        "minSignedSeparation": 0.3750220396431486,
+        "maxSignedSeparation": 0.49654684484745265,
+        "intersectingSamples": 0
+      },
+      "actualMouthRailsNoseHairClearance": {
+        "sampleCount": 1141,
+        "minSignedSeparation": 0.4567709979255754,
+        "maxSignedSeparation": 0.5738219205953053,
+        "intersectingSamples": 0
+      },
+      "actualPipeMinimumVertexYBlocks": 0.2274499190220564,
+      "heldGlassFocus": {
+        "primary": {
+          "sampleCount": 128,
+          "minSignedSeparation": 0.22539968846047467,
+          "maxSignedSeparation": 0.2256085516621357,
+          "intersectingSamples": 0
+        },
+        "secondary": {
+          "sampleCount": 77,
+          "minSignedSeparation": 0.20505589864956125,
+          "maxSignedSeparation": 0.20760314594678447,
+          "intersectingSamples": 0
+        }
+      }
+    },
+    "blow_test": {
+      "samples": 973,
+      "allMarksFinite": true,
+      "maxPairedJointPivotMismatch": 2.673530174788167e-07,
+      "minSoleY": -2.6627125e-06,
+      "maxLowestSupportY": 2.6514687499999996e-07,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 973,
+          "maxAnchorDrift": 2.7097333318901672e-06,
+          "maxFloorAbs": 2.636253125e-06,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 973,
+          "maxAnchorDrift": 2.8148631067172088e-06,
+          "maxFloorAbs": 2.6627125e-06,
+          "passes": true
+        }
+      ],
+      "actualHeldVesselGripSAT": {
+        "sampleCount": 973,
+        "minSignedSeparation": -0.016014830429209426,
+        "maxSignedSeparation": -0.016014637045621616,
+        "intersectingSamples": 973
+      },
+      "actualRightGlovePipeWrapSAT": {
+        "sampleCount": 973,
+        "minSignedSeparation": -0.031875070125318705,
+        "maxSignedSeparation": -0.031866168958740226,
+        "intersectingSamples": 973
+      },
+      "actualBottleHeadClearance": {
+        "sampleCount": 973,
+        "minSignedSeparation": 0.45811054792774253,
+        "maxSignedSeparation": 0.5105636433257015,
+        "intersectingSamples": 0
+      },
+      "actualBackTubesHairClearance": {
+        "sampleCount": 973,
+        "minSignedSeparation": 0.050037567918281824,
+        "maxSignedSeparation": 0.10639705171054306,
+        "intersectingSamples": 0
+      },
+      "actualPipeNonMouthHeadClearance": {
+        "sampleCount": 973,
+        "minSignedSeparation": 0.009507720117595285,
+        "maxSignedSeparation": 0.41596026472079395,
+        "intersectingSamples": 0
+      },
+      "actualMouthRailsNoseHairClearance": {
+        "sampleCount": 973,
+        "minSignedSeparation": 0.003156635423384631,
+        "maxSignedSeparation": 0.5369046084848205,
+        "intersectingSamples": 0
+      },
+      "actualPipeMinimumVertexYBlocks": 0.19742821228683383,
+      "mouthpieceContact": {
+        "contact": {
+          "samples": 353,
+          "openingToLipMin": 0.0034374318785132855,
+          "openingToLipMax": 0.006348689773614291,
+          "axisDotMin": -0.9828292007317173,
+          "axisDotMax": -0.9827727382762813,
+          "actualRailTopCenterErrorMax": 6.662783593823664e-16,
+          "closestRailRimPlaneMin": -0.002248631178904518,
+          "closestRailRimPlaneMax": 0.0006116847630191317,
+          "passes": true
+        },
+        "breath": {
+          "samples": 72,
+          "openingToLipMin": 0.0034374318785132855,
+          "openingToLipMax": 0.003445409273640564,
+          "axisDotMin": -0.9828270607278122,
+          "axisDotMax": -0.9828238902117232,
+          "actualRailTopCenterErrorMax": 6.662783593823664e-16,
+          "closestRailRimPlaneMin": -0.002248631178904518,
+          "closestRailRimPlaneMax": -0.0022191945377290382,
+          "passes": true
+        },
+        "roll": {
+          "samples": 65,
+          "openingToLipMin": 0.004329307604147202,
+          "openingToLipMax": 0.006204104755223518,
+          "axisDotMin": -0.9828245830116469,
+          "axisDotMax": -0.9828239734542911,
+          "actualRailTopCenterErrorMax": 4.477603233993732e-16,
+          "closestRailRimPlaneMin": -0.001324758591302093,
+          "closestRailRimPlaneMax": 0.0005697110788717291,
+          "passes": true
+        }
+      }
+    }
+  },
+  "maxDeclaredWindowFloorError": 0.0010548382219319253,
+  "maxDeclaredWindowDrift": 0.0010992330662585497,
+  "failedDeclaredWindows": []
+}

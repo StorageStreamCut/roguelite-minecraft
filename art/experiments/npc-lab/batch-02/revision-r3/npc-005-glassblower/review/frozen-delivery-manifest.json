@@ -1,0 +1,136 @@
+{
+  "status": "local-stage-only; no Git/draft writes",
+  "identity": {
+    "sourceBlendSHA256": "7ee65658e6b74b26a0384253f18962edadc0726bd5ded548c63a7388e70fc245",
+    "poseSHA256": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+    "atlasSHA256": "284d69ee1c41889d117c04100d404ba443dcd01d1f9c299787a3ee561e8c24d9",
+    "motionSHA256": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+    "jarSHA256": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88"
+  },
+  "ownerApproval": "NOT_GRANTED",
+  "finalRoleReceipts": {
+    "art": [
+      "receipts/005-art/2027-01-02-Vesna-A-7ee65658-art-final-pass.md",
+      "434fc5c5a441441807f8fe2e463c6f7967465076c83c2271fdada3bd48537800"
+    ],
+    "materials": [
+      "receipts/005-materials/2027-01-02-Vesna-A-final-material-pass.md",
+      "5c2bbde18b3a7b3fca5dde36fe456aba42a6ece2ebee8dffea9fc96b47e99560"
+    ],
+    "rig": [
+      "receipts/005-rig/2027-01-02-Vesna-A-final-native-rig-receipt.json",
+      "ee8487922f4c86dd41204f29f1862d4afccff967efc189023d7487267510d303"
+    ],
+    "motion": [
+      "receipts/005-motion/2027-01-02-Vesna-A-motion-receipt.json",
+      "31371f669592a084c1521e770c6b46e1befa2b13457770831ef46d3865542cb6"
+    ],
+    "qa": [
+      "receipts/005-qa/2027-01-02-Vesna-A-final-native-qa-pass.md",
+      "f4f4dec3f2c5f28cf327dfeb2fcf4b8db6be39fa193822ad8bb1604ba5df2b51"
+    ],
+    "geometry": [
+      "receipts/005-geometry/native-full-geometry-receipt-A.md",
+      "1876b0ddfd7542f623d8fe6e4658ff52e1af558cdb5bb570cd1e582881666009"
+    ]
+  },
+  "curatedZip": {
+    "name": "NPC-005-Vesna-R3-A-7ee65658-native-evidence.zip",
+    "sha256": "f7f755e1a39446c7e28ede316d1110d54e49b3d3ea3e0dc31c983848f5d6d21c",
+    "size": 10762174,
+    "originalPNGCount": 56
+  },
+  "videoAssets": [
+    {
+      "name": "Vesna-R3-A-7ee65658-body-main-025x.mp4",
+      "size": 10201229,
+      "sha256": "978f0a673a20193d4dedbb02f1c199aee597f6e70f01bd401791c00a7aff0819",
+      "frames": 3032
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-body-main-1x.mp4",
+      "size": 3718742,
+      "sha256": "7043edee1aa6e1f539744d4f9252b9f8f5220eb73f79f0101cebb91af03ffe23",
+      "frames": 783
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-feet-brake-turn-main-025x.mp4",
+      "size": 1143639,
+      "sha256": "2b341d4c545bb665c81da99fbce42bd4fc91f3282067dbb69780ba99cccb4683",
+      "frames": 455
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-feet-brake-turn-opposite-025x.mp4",
+      "size": 1370746,
+      "sha256": "1cddfd8ceff8a4f11c08cc5a6f8b5b3fc8523493e125c7e6cd89eec3b978b945",
+      "frames": 534
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-feet-walk-025x.mp4",
+      "size": 916871,
+      "sha256": "969456b243964d0278fdd4d155eb7c67645099c898a16dba6d3fde66952e0f97",
+      "frames": 464
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-glass-detail-025x.mp4",
+      "size": 1754566,
+      "sha256": "b49d5c97aee7574ed4ed2aa3ee7092f629e16f9366fc8d32d43c866b38a64820",
+      "frames": 668
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-glass-detail-1x.mp4",
+      "size": 617330,
+      "sha256": "f40f2b989c0bb1973638c65ae9d29564c6d93f5ef2dd86989675a66109059384",
+      "frames": 112
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-path-main-025x.mp4",
+      "size": 2167488,
+      "sha256": "cccd563bba19334e0c68ea7a9ac9eb356f79fda0cd5ecbddd2297b5280f5fb46",
+      "frames": 1454
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-path-main-1x.mp4",
+      "size": 741481,
+      "sha256": "d7467c7784a4a757b5e1d24f5001c843ff1bdaff7b5f125b2cb04d7c80e20d9b",
+      "frames": 348
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-path-opposite-025x.mp4",
+      "size": 1563931,
+      "sha256": "1fd1702916bf73acc2d826e443aeb69bd6eb5ddcf56f34cf2ea6a8082ec46e84",
+      "frames": 851
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-path-opposite-1x.mp4",
+      "size": 770007,
+      "sha256": "ec2a5da8f840f1cf9e7f5e06f6c539f94c16795b852c644523193dd3ceed0686",
+      "frames": 367
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-pipe-detail-025x.mp4",
+      "size": 1422686,
+      "sha256": "3cbd294efcc2e5d4868c26f4a6da13c9b2b3187d0acbc2df98038b8b0a9e668b",
+      "frames": 501
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-pipe-detail-1x.mp4",
+      "size": 410604,
+      "sha256": "95658cde4cefb2bb34e96499c8c243061eac3733ded4e0eb80195effdfbb9d36",
+      "frames": 41
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-pipe-wide-025x.mp4",
+      "size": 1148365,
+      "sha256": "9968195631086e70b1dd4c49d85de4f80f3a15631336cfd316a2b0edc4be3105",
+      "frames": 399
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-pipe-wide-1x.mp4",
+      "size": 496200,
+      "sha256": "adea15d0f2fe7df207c78fb97cfd17e6444c2fa54785c7d2423d611b761b0772",
+      "frames": 157
+    }
+  ],
+  "rawManifestSHA256": "b1828a2d58269f9623c293e6c35ef96f9b2f46386cde3cabea7e1b2908c0edec"
+}

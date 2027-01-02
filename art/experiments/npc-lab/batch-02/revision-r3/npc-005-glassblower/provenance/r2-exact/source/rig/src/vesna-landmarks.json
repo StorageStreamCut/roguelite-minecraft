@@ -1,0 +1,19 @@
+{
+ "points":{
+  "heel_back_r":{"mesh":"shoe_r welt","at":[0,-1,1]},
+  "toe_tip_r":{"mesh":"shoe_r welt","at":[0,-1,-1]},
+  "heel_back_l":{"mesh":"welt","at":[0,-1,1]},
+  "toe_tip_l":{"mesh":"welt","at":[0,-1,-1]},
+  "bottle_rim":{"mesh":"rolled_lip","at":[0,1,0]},
+  "bottle_neck":{"mesh":"neck","at":[0,0,0]},
+  "bottle_shoulder":{"mesh":"shoulder","at":[0,0,-1]},
+  "bottle_foot":{"mesh":"bottle_foot","at":[0,-1,0]},
+  "left_fingers":{"mesh":"bottle neck fingers","at":[0,0,-1]},
+  "right_glove_contact":{"mesh":"closed glove gripping fingers","at":[0,0,-1]},
+  "right_thumb":{"mesh":"lower_r thumb","at":[0,-1,0]},
+  "pipe_wrap":{"mesh":"work_pipe grip wrap","at":[0,0,0]},
+  "hot_gather":{"mesh":"work_pipe hot gather","at":[0,0,0]}
+ },
+ "work_pipe":{"rails":["work_pipe mouthpiece rail 0","work_pipe mouthpiece rail 1","work_pipe mouthpiece rail 2","work_pipe mouthpiece rail 3"]},
+ "lips":{"mesh":"face","north_uv_relative":[0.5,0.6875],"comment":"Material artist verified real 32x32 painted face lip seam at x16/y22, row24/25 obsolete; edge-coordinate mapping to north face."}
+}

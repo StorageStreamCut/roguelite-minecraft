@@ -1,0 +1,2321 @@
+{
+  "npc": "LAB-005",
+  "status": "R2_EXACT_NATIVE_DIAGNOSTIC_NOT_R3_PASS",
+  "ownerApproval": "NOT_GRANTED",
+  "identity": {
+    "scope": "isolated Vesna exact R2 source native baseline only (R2 repository immutable); old files backed up; no client or server started",
+    "asset": "Vesna-R2-native-baseline-5d0da9de",
+    "takeKeyPrefix": "Vesna-R2-5d0da9de-",
+    "sourceBlendSHA256": "5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033",
+    "motionSHA256": "8e8e9eb6eb3cd87ef3f7cf78c7e132232e48b002975a793955a1663fee975974",
+    "poseSHA256": "24a81aa6e82723ff8d532551296919ddddab3838b651db5600d78a951d7d0b45",
+    "atlasSHA256": "06d46f404a66f84a57bdbe9e617b95a5a9537e65b6dd6aca29d3d51d3d7841bd",
+    "jarSHA256": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88",
+    "previousFiles": {
+      "active.txt": "9915601ea02adcc253e4316fcb42a0ed2f7696ac2252843b01b4f7ca6dcb9478",
+      "take.json": "3b7f57cc532fc58a47d6570e135dfe1fbdd8eafcee5189b0dddce2b8b4faa2f0",
+      "client/mods/lastcitadel-0.1.0.jar": "e615c1fbc2600c4cf59c328ae635772fd63d618b1d115f918291e393d0baf23e",
+      "server/mods/lastcitadel-0.1.0.jar": "e615c1fbc2600c4cf59c328ae635772fd63d618b1d115f918291e393d0baf23e",
+      "client/config/iris.properties": "0091e2cf028243410455be0650db14753caad9e958fd9c07cefd05cadc7bfe49",
+      "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+      "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+      "logs/client.console.log": "dd779b37ca2d6588ebdff361839dc1155be4761e363054fb3074e93896961973",
+      "logs/server.console.log": "1419f2efeaee669c7403e68d9e6293c3ebac23a4e6ee8240a8add96dc1d72632",
+      "evidence/client-process.json": "8a20a71620100648eabe6406cd72d7741ec9ef24372ed96a957e4a074477ebd7",
+      "evidence/server-process.json": "ea7d1be93f6e3c92c7529baeed573c2b21dc0a1969f1d6feb090ce95970840cf"
+    },
+    "plainShaderProfile": true
+  },
+  "targetIndexSHA256": "cf156b6e52fa3f90af9885ca5dc9e50f5350bdcab05344ed0f1170d19dd89379",
+  "nativeTakeCount": 80,
+  "nativePngCount": 102,
+  "nativeTakes": [
+    {
+      "take": "Vesna-R2-5d0da9de-warmup",
+      "identityHash": "d81db0902040d3274e31d9719b70e441d1178956fb989da7b040f10951b77cc8",
+      "framesCsvSha256": "0340db7b4c9211a18901c2803be78f4748a17759ae9a02ecb1b299ef5a4f851b",
+      "serverCsvSha256": "562b0883ae7e454363f0a5a72f31ff9cd784718342bef5c2299b70e0f59b71fa",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "29e88137a960e45e7668f55ef5e7337049383f4ff9116730b1aec118c7bba786",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "8270e260ca18bf21322885cec2adbea3e09e34253c9a1fe78a20985bd6cb51bc",
+          "sourceSec": 0.01171875
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 18.6325,
+        "avgPngWriteMs": 48.3498,
+        "maxPngWriteMs": 48.3498,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-turn-upper-authored-feet",
+      "identityHash": "6b59cd49bc535f5a7ee546314b7a2aed1ad906f0c6ee2bb43e87188dbca6e383",
+      "framesCsvSha256": "7cf9810e729f2ffcf23d5828f1f823daf41866f40a3891f0084b0bb20a32152c",
+      "serverCsvSha256": "3fe51aff3b8c9fdb34528d74d48d7caddfa2ff22df7d4e2057ca391c47b02f64",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "88f2bdd0b4262983a6d3e580ef6829864d1d46fb5ad0642ac62e3b0011af1052",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "7eecc482af8db0efcda537f0e93d9bdf6a0201bd143d63ef46f58ee6f6fb9d03",
+          "sourceSec": 7.85
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 7.1912,
+        "avgPngWriteMs": 42.6208,
+        "maxPngWriteMs": 42.6208,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-turn-upper-authored-vesna-feet-detail",
+      "identityHash": "e0db6c038318f434009f515f31f44fefe351dd7c4c05ad0aedf5bd9e30d3c2ac",
+      "framesCsvSha256": "48c91b0221bf635da1002dd10efb20f8ec22a14e74db10cabea10f820c21e8a0",
+      "serverCsvSha256": "4dc14f609ce303223907e8fba34b8616dc947d96b923a97521df2004ae92dcba",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "2317d40896de75a29c498f5db256b9423bf4de91f7e748a1fc874f2a78466d6d",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "c91d9ff06463c6796ef912f7fdd429363a4901265f33e2dde9dc2f70fac57603",
+          "sourceSec": 7.85
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 25.0477,
+        "avgPngWriteMs": 52.0663,
+        "maxPngWriteMs": 52.0663,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-turn-upper-authored-vesna-path",
+      "identityHash": "01e5f08e2698c1a4065ab547cd81f56020fa9dc9333864379cd139c839d561e9",
+      "framesCsvSha256": "a4e1f7098d7b4ec2aef49e4673d1da9471a86ef2489c16b3395309492d3ce276",
+      "serverCsvSha256": "b2b4f9c353c07e6871ab16ab3c3da8f689ce987cfc0c66eaa28d0a35e60cac46",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "cdb49b6b1033c46fdb88e833ca5ad8c2944e3b537445c59742dbdf569ab67e36",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "db1166288dc3d06faeec3bbffcb8b1f0821721015057bc8c992b0bbeb6fcdfe8",
+          "sourceSec": 7.85
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.1598,
+        "avgPngWriteMs": 43.7727,
+        "maxPngWriteMs": 43.7727,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-turn-upper-export-feet",
+      "identityHash": "1dcbed365ee82f1b21bbbf3e13a97fd4c8ac1f48ad68fb04053816172e82661a",
+      "framesCsvSha256": "09447a336c71a2661ee3cdf03f3da027c3bbba5edb40b51c2ab9bf2fd61dc087",
+      "serverCsvSha256": "9fd25c9c4d023bd55723a5f725ebaf6c9cf09f81d2f051cf73ed1880779f8b1f",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "d46437d14dcdacb914bd147c54781b70159e2835e2fbef192415ec2133ab1b24",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f411d22739ed67d635387e187bdedeb07bd83a15563eb741e7adf30a3cf6f981",
+          "sourceSec": 7.8624765624999995
+        },
+        {
+          "name": "00002.png",
+          "sha256": "bacc59160b5c9bef27bbcbec3b71797a917936c9275f8dcf469dc08adb2850dd",
+          "sourceSec": 7.8625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 2.4636,
+        "avgPngWriteMs": 30.9968,
+        "maxPngWriteMs": 37.9546,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-turn-upper-export-vesna-feet-detail",
+      "identityHash": "a871cfadd0d963ca4711a5a3a5f99d135fb6ac5a8286f8344ce9c7b584c7d893",
+      "framesCsvSha256": "b310f8e8a1e142aee2491f76f77c1b9847df2ca5043e8f5aaac03a5148a30c8d",
+      "serverCsvSha256": "31abfe3a7c9869d4b047b30d8886aca93450a3dca5028887b06f9071799ae879",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "7ec9c4702b84767e41552761bc3188676308f91823dde5cb08c65ddf9f4203be",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "560712c4898ee69bcd4ea0966300772677a22f914cd0caf509e478471f3dc454",
+          "sourceSec": 7.8625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.3636,
+        "avgPngWriteMs": 43.0675,
+        "maxPngWriteMs": 43.0675,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-turn-upper-export-vesna-path",
+      "identityHash": "4def27ffcd2f6af66018fb2fddfd445a3aefe1460430fabe376605e0e426222f",
+      "framesCsvSha256": "4db0ceca879417f7bf2d93fe88e862b0e6ce7d761521cea282145a4e3d770114",
+      "serverCsvSha256": "270a3b8728a4030ad2a84b01c8f133321f8edd32d10424065c12f1d711f0e200",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "d293b9c3dc81db2411faf3c4fca2eef3bb5a10353dcfa088f46d5507cbf94d07",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "8c4a53e8b6030f7b6e176adee35a3968a676701c93274757c1aa6944dd7fb751",
+          "sourceSec": 7.8625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.6807,
+        "avgPngWriteMs": 43.6395,
+        "maxPngWriteMs": 43.6395,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-turn-sole-worst-feet",
+      "identityHash": "ad4153af5c6343a99d99be98ef4afea1ce615a7904cbbd504b522c7bba900815",
+      "framesCsvSha256": "1072a642b03d8d5d0c1c2dbbe99dba8b59df5209184edeb6056bac5b23277acb",
+      "serverCsvSha256": "9ee789fb53ec2210577403d6cdc0ab038a7d49f4c45fc8a11a34562ba294a826",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "de4b2994555553f02328bd8488b9a1cde33e1c8474fdaac8cc9723671522cbfc",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "1e9c86e211fdd139492ee37f7e4fc19a3662331b6447f73a5994e756a5cf8013",
+          "sourceSec": 8.507333333
+        },
+        {
+          "name": "00002.png",
+          "sha256": "23da0234419de46bf2f1588c7200ca573909d3c1e49949e7825a9ad4b735a1fd",
+          "sourceSec": 8.508333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 2.7239,
+        "avgPngWriteMs": 27.3582,
+        "maxPngWriteMs": 32.0963,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-turn-sole-worst-vesna-feet-detail",
+      "identityHash": "c3d293bea06734e89a5cecb77ea7c45a282c683909a3f707ce50081696fa41c0",
+      "framesCsvSha256": "0342c940035d3013499574646c0b9215c6da9e5096141de77e378efaed140f7f",
+      "serverCsvSha256": "35b3ae627168667bfc298953e22fc7650c0219f1ba99a54b3833cd1dbd4d547f",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "510c85cc56e40d6129f7da63e97a6a2f34b568dd1dfc77066cc0c20f174de441",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f78d3b03316db5b838fc9bcc57d7d0a06adb9097f8eff286a147e62b883d9351",
+          "sourceSec": 8.507333333
+        },
+        {
+          "name": "00002.png",
+          "sha256": "9cd8350a7d277336f7fbdbfdae3dbad2926f8f099b22f0d39dfd0590a0aa162c",
+          "sourceSec": 8.508333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 2.519,
+        "avgPngWriteMs": 30.37965,
+        "maxPngWriteMs": 35.3806,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-turn-sole-worst-vesna-path",
+      "identityHash": "50b2f270aefb03dc8c34bdca24f646aef6330d37906e94bff9cf07354b4cfecc",
+      "framesCsvSha256": "ec88d647f67dc253d17af717ccace883250d0c562c8aa707755526b3b3955817",
+      "serverCsvSha256": "d225054b4d283a91016ca08388dbce22a41921358019fabd1a3e034db1953f12",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "43d300cec52ea447de1bf6a27c659863f22948cd53f69acc6e8c39e6e4702a07",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b45caace6d157cd32aa8eed77959002115947f0e3b122f54b62b7db5078f05b1",
+          "sourceSec": 8.508333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.6702,
+        "avgPngWriteMs": 42.1471,
+        "maxPngWriteMs": 42.1471,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-turn-approach-feet",
+      "identityHash": "ec64af45e86468878a42f65ee46d3bdd74c2fee2ffb807c35caab6206fed9616",
+      "framesCsvSha256": "328f659a40a47bc90597445394e76b4ebbc24a708c0a287cc18d13931c28d119",
+      "serverCsvSha256": "af0b6fe76bbab057584ccc97254a85d4bb9fe9506ff30ce2f87044aac2a70a96",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "aaaed6fc8acd8ca789972526b9b5d09e85b250d3a87f080cbfc7ed500071bb5f",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "1f476b8fe951e13a02da8eff7ccc713c6d9c8d861bbe56d9d82c18c7125755c0",
+          "sourceSec": 7.65
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.4366,
+        "avgPngWriteMs": 39.7057,
+        "maxPngWriteMs": 39.7057,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-ankle-walk-r-feet",
+      "identityHash": "a44d40c3df712aca6d35243cd41e2e1617ebe11e825b367d993e5e19c764fb8c",
+      "framesCsvSha256": "05f0fbf1c7621ca87376bdc77640c31743e19fef5b58f562563b0e0c8daf8134",
+      "serverCsvSha256": "4e43e6202090a34e9c991192d911097c9b38e2303e15dd9a9cdb91e1faf3a426",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "c0886d178e74dad1baef98c0aaee1002b525e9fcd843769231049654a0483981",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "e09f7d548ce06edbad1fe5c4804443f1831bc7ff514c50b32f2fc71bc5d00fac",
+          "sourceSec": 3.2537526045
+        },
+        {
+          "name": "00002.png",
+          "sha256": "5f6afe225bb053a4ccb183d8fca9141061102e25f682fb55c52a1780874cc777",
+          "sourceSec": 3.254166667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 3.2878,
+        "avgPngWriteMs": 35.75175,
+        "maxPngWriteMs": 42.0845,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-ankle-walk-r-vesna-feet-detail",
+      "identityHash": "d46f0ae7aed1278d1804e5bd68c58bc959ce28fb2961e3ba669a525ca9be3e4a",
+      "framesCsvSha256": "56cc5619cda2d5545ab636623b0ce82257cda3a51a8c5f620aca0dc6fad68644",
+      "serverCsvSha256": "ecb537a5be209c27892452c1e1711b99517c920dc6975baa4b7297c7fa73e1ce",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "bf387dc7f02187fcbf01408c11e8e353ba6c21f690b8770a63f107ded2da01bc",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "5ccc9ee3a366b8ccea06aacdbc419fa6ae31921a7e44e222e90f501eaad24c96",
+          "sourceSec": 3.2533619794999997
+        },
+        {
+          "name": "00002.png",
+          "sha256": "6758eb35f03cf30f5f3e6d1dacc42cb8140b7d10b55d32b4db2615d5c2e8edce",
+          "sourceSec": 3.254166667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 3.0483,
+        "avgPngWriteMs": 35.39425,
+        "maxPngWriteMs": 41.3038,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-knee-walk-r-front",
+      "identityHash": "5e54edadaa3cb674782327f2b17b41f59bc6dc860faac5a1624272aaefb438ac",
+      "framesCsvSha256": "dc3d8dc5aad2da7c27184cd6254ec596a08fbb186f0b4227929d04f7324a8f43",
+      "serverCsvSha256": "0dec642763375f595e9edcd4c4e439624e98003c82be654d11abe9bff53c4884",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "d066975a63221d3b3da5257c7c58b619536c84ba1363546193f7ffcc10a099be",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "648fc84d546531e9d8806772833387748bd2493a30e1f9c374de7973ac97a2a8",
+          "sourceSec": 3.566666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.1494,
+        "avgPngWriteMs": 33.8966,
+        "maxPngWriteMs": 33.8966,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-knee-walk-r-three",
+      "identityHash": "82c1978eb24d876612a047bf6f08c176efc45d76a4c0533bc860060da357edda",
+      "framesCsvSha256": "32c5038732dbc12acbcbc4014fff9adb132767935e3beee345173ef4d6254aec",
+      "serverCsvSha256": "83508cb424a9beb141d357f0aa4c43b56b4c9399cbeccd8d3923056d3b05cc58",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "0d9accd918f5ce3771b1a52d3204c73da73212d5fceb79cb5d73af23bf7f6932",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "235a280742074ce2a1141c39d03f9fafcfe3b9c8d6d2c11b72632d723937af74",
+          "sourceSec": 3.566666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.8395,
+        "avgPngWriteMs": 63.5173,
+        "maxPngWriteMs": 63.5173,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-knee-walk-l-front",
+      "identityHash": "2b3187f4ead046461fb57fd4f0e828c85e272fbbc53ee2bfc92e21ad9458f25b",
+      "framesCsvSha256": "5f317444114020c0796f601b8a609937cdd32533fd5dab1f19e694c18c197bf6",
+      "serverCsvSha256": "ce1bc4179bff59a5293c01baa7dc3c506090fb8b1f699500b4f25e8c5cc371a3",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "bfda67174f37787a758d408daf47d45123cb5b89a1b6a2b5fd55ef8fd7d6a436",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "179d3c398bc8af7b090272b2d7695a2d4fbfa134d864176b338daf0295c39a6d",
+          "sourceSec": 2.9616953125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "e5cdca3b4b952acc5d0d421b75db67242f8c8c6a8dfefd7ee133c817786857fc",
+          "sourceSec": 2.9625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 2.5508,
+        "avgPngWriteMs": 29.77565,
+        "maxPngWriteMs": 34.7434,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-knee-walk-l-three",
+      "identityHash": "46b7fe106b87b2fc26bd8801f8d8830d9a18410896c1ccb57f27f7e05f86ce89",
+      "framesCsvSha256": "e75cda5f5815c8c5369382d24f9689d4c86b1c48ca823f883bd335e6f14b308e",
+      "serverCsvSha256": "0d1b74e13d00c5e3fd558a6ccf09eac3d24c10543b62424280ecc54d6a1c9d07",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a0244d4eb1e067ef292febe030ff423ebc981c72f023a34df33a0b70c1633267",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "9ce72c3262d61e00c2b14a4cd7ac490882546d64aa2922183f75578a1bbff39c",
+          "sourceSec": 2.9625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.7653,
+        "avgPngWriteMs": 46.0841,
+        "maxPngWriteMs": 46.0841,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-knee-turn-r-broad-front",
+      "identityHash": "a53571b818dcc621d3f805287c7b8348f1734cc491243dc8a65e59074c7f1680",
+      "framesCsvSha256": "52bfa2b809255740966fc0938be98406dd98ab1be149c9349cfc06746b605ab4",
+      "serverCsvSha256": "75429cd7bd0ffa93f431b43f753d820d76c2ee47bcb383a21de6b020eed68b72",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "73e9f1268ff4237e459a863c484cbc4b1db4bead152edfdbca7650331cd6c1e2",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "db55b28cd04a8b5064dca88d7f7b3b3ced8e554ccb680a4b030d25ead1353a63",
+          "sourceSec": 8.966666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.1731,
+        "avgPngWriteMs": 37.4734,
+        "maxPngWriteMs": 37.4734,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-knee-turn-r-broad-feet",
+      "identityHash": "3229b5dcde8f2e9a89d483d5820a0bdc190861021215daedba25d4114e9e0ea7",
+      "framesCsvSha256": "8b2f535b094accb1ad525386987dc27b96caeefbe082c95042aeafd8c3941a28",
+      "serverCsvSha256": "a2ac260d0bc230bf284e2d9609d3feb977182fd0e1c9188f9fa69e30d3e12cc3",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "1f9a096f2906d850511a673e8c94d7a9e899fc83e7f69a78804ecfd5e46fdec0",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "257507028a9d74df70d9290dec14271ebc167b98dc7140c48422688b9224226b",
+          "sourceSec": 8.966666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.3956,
+        "avgPngWriteMs": 33.9949,
+        "maxPngWriteMs": 33.9949,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-knee-turn-l-broad-front",
+      "identityHash": "43718a3f55ce1c35daf94cdd8502d1516fbc1792535f4fba8c2d37db25690a51",
+      "framesCsvSha256": "23f50091361a77c70c088c0f4ac8b15cb84ff30629221299595d0bec81ec5d7c",
+      "serverCsvSha256": "6e5d8c14842b304a6506ced156467b0b4c1dd8a8772c98ed20a7079c0d49fd91",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "388868cd97507a8049bda5d9dd6dd9745f949f015b0fbf145a435cd327aebcba",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "25bca01847836762d0abd48007ab60c5febb9e467be2fd9f8cd587455b851c0a",
+          "sourceSec": 8.008333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.3424,
+        "avgPngWriteMs": 62.5562,
+        "maxPngWriteMs": 62.5562,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-knee-turn-l-broad-feet",
+      "identityHash": "4059fa523bf4c1b177ee53e0006a89fc01c6fd20d1cdb91a2a1cccdb7f5dc64e",
+      "framesCsvSha256": "e61b61601d75ec46fb396c5e5ee84701f621d88019f2ef9d8c1a1d7de0b493e9",
+      "serverCsvSha256": "298c67f054a87e97589cbf52e31177db907e00696ac0b3fc76394e761f862a1a",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "c571774b03fddf2a3e908e08b58d82559cf5d6394c97bcf2a2723ea2d7a4bbf5",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "ceabd6cb3f462a2f8fdb8b5676f7e21f0103a5ba42bcdbec3bca79af3787db76",
+          "sourceSec": 8.008333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.9362,
+        "avgPngWriteMs": 36.208,
+        "maxPngWriteMs": 36.208,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-ankle-walk-l-feet",
+      "identityHash": "f9b9399c01be6196f996733774c526d4e151c586ee4f0cd91587c79572f14271",
+      "framesCsvSha256": "1d7413f3c85788bcf208be7aeb0f499d307e165e967e429e59a84d261b7ef613",
+      "serverCsvSha256": "5e45f5a529f5f2194db14bfb6251a7f738096dbff00873b4770add6a48d367fb",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "ac0b61d60ea036813f7b97e6156fc58ed313f503cf7b6ce3aa59219ace8cb39b",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "3152b4bb3eab63d612bbbefb02136754abbccbb2b955cdacaaa246ab9d104053",
+          "sourceSec": 2.65
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.2523,
+        "avgPngWriteMs": 36.6961,
+        "maxPngWriteMs": 36.6961,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-ankle-walk-l-vesna-feet-detail",
+      "identityHash": "b70a40a4125f75496ee329f0da6c71dedce446a9c8b86fa334e98f0e375579ed",
+      "framesCsvSha256": "1848da37b1da69ddc81ae6fc56c1610f737eae7517175e56326f0ddc4e85fe64",
+      "serverCsvSha256": "722edb3347bf731ec1917babe5e879dae26f8b8b3ea61db3511afbc91d60e196",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "5935e2d2c5608a36b9361461cf6670c11de596380d8cb9e2888d223058500aa5",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "9c932e68462ffa5ed8a7551e6630237fc4cd95af63cfc9889c5bad4357165cf6",
+          "sourceSec": 2.6499765625
+        },
+        {
+          "name": "00002.png",
+          "sha256": "d09f8e452ee0fe7e224346e24cd5f352fef7362a1bbe32b7ccc60be27602fdf0",
+          "sourceSec": 2.65
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 3.5438,
+        "avgPngWriteMs": 44.9722,
+        "maxPngWriteMs": 55.7893,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-ankle-brake-feet",
+      "identityHash": "481cc72e5d4d292e51f473658b54ee39c52ccf3f76b5d2d007a24f7a436ff434",
+      "framesCsvSha256": "13e5f74e77477e7c7f966e41ba5a0f2fbf9f353a82ab9f57833e33bc60a804fd",
+      "serverCsvSha256": "c6124e87ae4ad5eaa88f383deb0d9b7cb6686b402a8eae192ed16ec0e031ba1f",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "4694fe3f2e0ca5150ef697ba5ea003135d8bd4343182e4c2c03970a1de92576e",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "ad3206475fdd2e102f0c9557d38f4dd8b14a5360bf77d15c96c9d78b628dddf0",
+          "sourceSec": 6.4375
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.7769,
+        "avgPngWriteMs": 33.8384,
+        "maxPngWriteMs": 33.8384,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-ankle-brake-vesna-feet-detail",
+      "identityHash": "9bc2978b0fffd03ca79ba3ef095f6b2b645edf29cb6d6bed5e228259b2d6532d",
+      "framesCsvSha256": "f963fccd0b7a21ad5c17884d76218b83faabc6f3928f804b8cd905de565dfa8c",
+      "serverCsvSha256": "9b8dafdaf87440f9a30429ad659349b395909e0b34b27c6a4fc87f44d7c163b5",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "fedf603d7e596512f006a0eb706498a0bb1ab0ae3a506adc564585c94d076611",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "12ac3d236846ec944eebe51512218b931bea2b3d43550738d7b3b1b79527c8e6",
+          "sourceSec": 6.4375
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 1.9875,
+        "avgPngWriteMs": 37.6983,
+        "maxPngWriteMs": 37.6983,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-ankle-turn-l-feet",
+      "identityHash": "99c7b987a73359917e8ca619a3c4f1ac2d8faa25e3177ec71acdc1cce3478351",
+      "framesCsvSha256": "58a30ce35326ce1342de54c0034a90c8252e2225a034f9200a6a5380223ebced",
+      "serverCsvSha256": "8f368bfddae13d46620183f4438e03002c1b19a99761337508dd1c6c01b72636",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a64e177f715932a40b75d5f2bc2592dceba56f25b30e2a69494ff17852013947",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "551ee2751ff0a7ab160482f49541d3b38c23782bd03cbfc59b4073173dc8ed5c",
+          "sourceSec": 8.295833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.1875,
+        "avgPngWriteMs": 35.0904,
+        "maxPngWriteMs": 35.0904,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-ankle-turn-l-vesna-feet-detail",
+      "identityHash": "660d2cdd53209528c8735d367e0264a0007702c08a6d1f42dbf43725a77ed545",
+      "framesCsvSha256": "324bba960627f253c5335c27d06308232cacae6789b7247d292f01225c195b5b",
+      "serverCsvSha256": "cc57d139d0bf7328a79efc501528c84236562eae8cfdd927f71aeda98b89216a",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a09bd2bc33e60beff23ae1dc959b6e3a6d0e61a2875aa3f064f34ec38664387e",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "17c63af2f678359a64c7ce81e0ec6560fba0e4dbb3938ab46c5f67e9afe7eca3",
+          "sourceSec": 8.295833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.8729,
+        "avgPngWriteMs": 34.2852,
+        "maxPngWriteMs": 34.2852,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-ankle-turn-r-feet",
+      "identityHash": "2bfbb586dad31ecf0bffb35c087fed58422901203d78fab9bcacde877ece6915",
+      "framesCsvSha256": "7819e3cd468429068f29eb12abf9ad472a924556865cefb6b907d6c0890b8584",
+      "serverCsvSha256": "ed7874b4765411d1ef5088fb9b61241c4763a6859ca6c42fa8a1a8f5622b79c4",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "86fd99000d21a49b15a6150c17548227a086419436129ab2787c39e72766fb8d",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "3a70c2b63bc49e70a6e67b6469abcc4b9c4403241a9b6df99772520f7bcc6e65",
+          "sourceSec": 8.8625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.5661,
+        "avgPngWriteMs": 32.728,
+        "maxPngWriteMs": 32.728,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-ankle-turn-r-vesna-feet-detail",
+      "identityHash": "c0ff2472a4cc7b6e08cda0635eda7db23760e6e926bcabd92bc693425f0b445a",
+      "framesCsvSha256": "45c84b99e8f765eb55400f6283a784a5e6e679fa9f434f890a6d96afcfc57b94",
+      "serverCsvSha256": "e29ce7b5a9300a700944d0b988d94213730468fbec50fc0d058c5cdeacda4f88",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "2f851360f6771c683a49c1da4ac069b1da5746e11eccebf0eb9ed098301da28d",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "9fda918585d35c39bb45663e4581a5610163c7cddf981eaf505931b0cb687893",
+          "sourceSec": 8.8625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.9023,
+        "avgPngWriteMs": 40.6285,
+        "maxPngWriteMs": 40.6285,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-elbow-inspect-l-front",
+      "identityHash": "546022fdbdbcf49c47ea6ef560b121e17c08ca6620b94cbec36769d27c8789a1",
+      "framesCsvSha256": "4e07e706878b9472d6675d5f8a2dac9829f78931c00f09ece742793544ca1cea",
+      "serverCsvSha256": "42410777617ffc47ef2716450b0f532926a1ce702a5e2b6a6aa329ebe069595c",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "691c774ee5a4942c8a87300e5caafb22bd903a7b3f46620f1845639b5deea9b8",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "6ac6a250e0a487447b428f2232b30075f3e7797919828d08483129e67bf6a3e6",
+          "sourceSec": 13.158333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.6003,
+        "avgPngWriteMs": 40.5168,
+        "maxPngWriteMs": 40.5168,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-elbow-inspect-l-back",
+      "identityHash": "469b73b91927da35a3e5534c5ea6001740bdf72fe8e10435c7ab3e39c9cbbadf",
+      "framesCsvSha256": "5777d580bf1fbab8a0976129a7f5a56fea11262a11934ad62b233ffc7805c467",
+      "serverCsvSha256": "d8f58dfc25f86a9a102af00951fecd792376b0ca37910ce28e0b4d59ef405aff",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "6cd2ed096ba273303af598aee0df22ea81393eeaa412540dce5094200b9e05d9",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "ecec5c48462b8052eec1452a296fa5c196e10193f18d5bd176abc5665c4c363c",
+          "sourceSec": 13.158333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.1716,
+        "avgPngWriteMs": 39.9241,
+        "maxPngWriteMs": 39.9241,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-elbow-inspect-l-vesna-glass",
+      "identityHash": "df55c462ef807af39d246c46170ae85fa83d5398b84375a7befe50aff5c8d788",
+      "framesCsvSha256": "43e202e1252b4c04e32353f7dcb25269c1a40b599ba0ab972dbda934f91d9596",
+      "serverCsvSha256": "719bd83f1075904997ad531a7cc65f190dfd922a1c89fe90f5bf4e01fd57bd1c",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "230071d4afce95437746fb33daafebcd28ae6f5c3fe7f9f3227cda41e396cab4",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "bdb454e1dbae84c71644c6d376cd4e271f955e693c81a1e5f631c8c046b15546",
+          "sourceSec": 13.158333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.0147,
+        "avgPngWriteMs": 41.9167,
+        "maxPngWriteMs": 41.9167,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-elbow-inspect-l-vesna-glass-alt",
+      "identityHash": "a0b4a314674d524f7debb6e72b623cceb693b4801c0943918e0f0f3d42635b75",
+      "framesCsvSha256": "dace6d7b970db12713201be098366dd487655df4718e59b5b6958114fe2e47bf",
+      "serverCsvSha256": "ab27382adf40cceab980a21eb56a7d26f686c27624d2db76605f7de3155837a6",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "944750a402129dc8134e83704ee71aa5e94341604930bbb137b39e0648d387a2",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "aa3ba023ade439478f2e63022edb16c790b229ce36cffe212b6c331683ffba0d",
+          "sourceSec": 13.157333333
+        },
+        {
+          "name": "00002.png",
+          "sha256": "4236562f289da04944970a1a971bbf55b921b44197b96f7122d01d6ed0e6f46d",
+          "sourceSec": 13.158333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 2.3408,
+        "avgPngWriteMs": 38.2445,
+        "maxPngWriteMs": 44.3392,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-elbow-blow-r-front",
+      "identityHash": "362bde4b17ba571603fc12db9480c6dc295919628239f046cda8e2b11423e329",
+      "framesCsvSha256": "b6a1970047095a264fba0e266cb686ccbd582f4d28905163dd3a362873025743",
+      "serverCsvSha256": "63c63f67a7b568cef6ce6c9ba1249fcc4eace0fdc811cf12fe353d0ddf8ef8ba",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "058c124c1d02354646d98141862f48decb17ed077a7115edff40c37f1a3ca776",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "5c495a6964ee65416810552db533e0190d32e700b0c94c9de138d87b0b650288",
+          "sourceSec": 17.345833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 1.9237,
+        "avgPngWriteMs": 38.1082,
+        "maxPngWriteMs": 38.1082,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-elbow-blow-r-back",
+      "identityHash": "585306d8fc658403671f7e63bcb4c2edeeb6909959f78c1e50352b9fbd793938",
+      "framesCsvSha256": "bcf97ea3093f5cdc658f4e11849807b4d6e00cb54c870619212c34adcb0bf007",
+      "serverCsvSha256": "a9fc33fcfdb6c934708c12f526b8372f6b94fa558d64cf765110c9ca59f7a3fe",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "53845a7b9d1521f4b4cef683690bcd79f6be35f37c716fe9ed0af7c7c50eb494",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "3eadc1b13604dafd81055d29a7c9af05a17cace5c44528e96d26117a85604be4",
+          "sourceSec": 17.345833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.1763,
+        "avgPngWriteMs": 43.6022,
+        "maxPngWriteMs": 43.6022,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-elbow-blow-r-vesna-pipe",
+      "identityHash": "dfbd0b6d94541de4e6d4282cdc70a85c6e335dbff6fe826040c98e756f629b9b",
+      "framesCsvSha256": "29716abe138f7b5dbcd1f7d6a306a4623c1cefe039f8575fd0212f72e19d5e6a",
+      "serverCsvSha256": "396bd012ced7170b13557a6abdc3905d5d4cab1736cb0acc77a3a2f4922fc04e",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "5fb15dcc59c5f6c399d4c7f0410079a4c2418b25fd638282e0f6bcdfbda0a7f4",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "1c53167105aa92ee0b33390715f440168d52b64c119b117bf781faa5b9b34337",
+          "sourceSec": 17.345833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.3244,
+        "avgPngWriteMs": 48.607,
+        "maxPngWriteMs": 48.607,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-elbow-blow-r-vesna-pipe-alt",
+      "identityHash": "4ba48b734588fc12add9585c0ac93487b9fde2d7a557034208c317ec5759c2dc",
+      "framesCsvSha256": "8fe4d3ff22d9f2a4576c3ae8849f466dd1a9c1f55febb094962a73e1564fa4a3",
+      "serverCsvSha256": "1b08078dffc97ba65f8a6b05e654fed6a5deab2fe312500c3b27e3c0722dd900",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "555ef94008d76abb5fc846e069b9d25753b16a9bc9004e51bf9938aac494ba51",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "37879795bb091bf807c713ef99c88cb514b395e39b3e2e8c20b377cb748e7f73",
+          "sourceSec": 17.345833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.4809,
+        "avgPngWriteMs": 45.4161,
+        "maxPngWriteMs": 45.4161,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-wrist-blow-r-front",
+      "identityHash": "07e491f1c3ed6ed13c02a9c676b237d9f6b6ac07bb2474f9dd4f231be7df3332",
+      "framesCsvSha256": "9975a01ce331fefa07d0530ea09b4e53a0490c225a51793e1b5ea9ce21576116",
+      "serverCsvSha256": "002c1ac3680ee915662485567a5b785d72b6b5a330ca26ffbd84a65282e3ea9d",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "5d68aa4556a6ce5ec73380a6d7e9c10250571c66f19fc6dee35ac4effd159ffd",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "1c2fb1ed8b67b64ba4fab94c8bc1a7ea3c9861d396255a05c545dacf01a121ed",
+          "sourceSec": 16.25
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.6305,
+        "avgPngWriteMs": 38.2694,
+        "maxPngWriteMs": 38.2694,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-wrist-blow-r-vesna-pipe",
+      "identityHash": "d78584ddc49a7487e5bd0c040eb894f505c2db526ed3460138c9dd769157a0ed",
+      "framesCsvSha256": "48b745f1a8723eb12ca390aae0e577f316ccfed37aa41ae2f2210fb5e530b059",
+      "serverCsvSha256": "9b4ba451e6fb09c48f7d5dae64f40013de2fcc4ed65057fb1d4d99289c5e9c07",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "69e07f2921555ad3b253ea0ea9e85de668e7a12ef281458efe68726abe5d1e47",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "ccab8d49bb62e502ca1bfa0816c7d5c83818b413b807da017a63411d83611905",
+          "sourceSec": 16.2491953125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "cd81e4db17aeee7f1c587e7312cf41f3d8e8bf1123032f5bb26f1b7004007543",
+          "sourceSec": 16.25
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 10.113,
+        "avgPngWriteMs": 48.31295,
+        "maxPngWriteMs": 55.2363,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-wrist-blow-r-vesna-pipe-alt",
+      "identityHash": "9136d48f5fcb44d3a3730193cbbad546a9e7944b133b0fdbbad2f4c64e8f9afc",
+      "framesCsvSha256": "360c63cf7b57d220881d7a04d91b8712ad38d30e15573580c5370f0ffe61d07c",
+      "serverCsvSha256": "c288b4c933f8c1adccad050b88089adaf2ea582195a2a3caf4423282754df30d",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "3f3dea7b2b56dfc6b1d74cc547e25e1f1cc6343a350ab273b6d6d8237762b700",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "7830b1dca6f9e36e237487d5e59a2000e6b93306870beb66c3c05bbcb902706c",
+          "sourceSec": 16.25
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.9658,
+        "avgPngWriteMs": 45.1305,
+        "maxPngWriteMs": 45.1305,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-glass-primary-vesna-glass",
+      "identityHash": "16d10242d2fdc74687d376a0a51fca571a8183fb909c97089f1ae0b2a4a15153",
+      "framesCsvSha256": "ee6fa56a9250975c40b814e958e4cfac4c22b8d21c510af97f8f17a9fcd4c4e8",
+      "serverCsvSha256": "3731fdcf31f5f921a8451e4c617c47b8bf8a811df8f159bd33cbf31bcb3a2c89",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "bfc2fcd52ec112185d170f931df1beb21846897741cbe8c24ca38e639cfaa607",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "689ac8db2cd489180a336c295bae73a6738e18831ed58605cd275bc35eef6e91",
+          "sourceSec": 11.45
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.7298,
+        "avgPngWriteMs": 47.5729,
+        "maxPngWriteMs": 47.5729,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-glass-primary-vesna-glass-alt",
+      "identityHash": "2802535b2dda11670902ee1358d669e36b1c9ccbe965315414f77651792d7281",
+      "framesCsvSha256": "521f64ccfaae34736d2703f29cdcd84c41cac537f5085952a9740ecc2d085467",
+      "serverCsvSha256": "0a5cfc5a7a60413f85cee8fccb1f2e86d69a1a44116941ed67cb42e146867a65",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "eaedde22aee78cf0121e4843daec0d5d9068b32bb29be26251046f9da64a5d10",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "4a19374b880ce0130aa68a14e016b99714488271918cf841271693cee61042eb",
+          "sourceSec": 11.4499765625
+        },
+        {
+          "name": "00002.png",
+          "sha256": "4a19374b880ce0130aa68a14e016b99714488271918cf841271693cee61042eb",
+          "sourceSec": 11.45
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 6.5468,
+        "avgPngWriteMs": 45.33675,
+        "maxPngWriteMs": 48.7022,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-glass-primary-back",
+      "identityHash": "aec91e0247f1215308076b2cc87393fbeb07fd2054ed87274756c13a2b5fc9e1",
+      "framesCsvSha256": "f071ac7c803be339f3aa38daee67f19ca6cbdcc610c8baa5b36cffecceff158e",
+      "serverCsvSha256": "b3f039537a0d56084c77207bf0924ea671ac79c5e298a91a4a11557fd447c13b",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "669bbea5eff4b9a9ef938c8a96e316b6138cec8598b1282c806c5615f19dd076",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "aba1226a4d6f786731a6238e352589e9d8e4e3b66501c61469e3e7c2e037ae47",
+          "sourceSec": 11.45
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.3205,
+        "avgPngWriteMs": 37.3456,
+        "maxPngWriteMs": 37.3456,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-glass-secondary-vesna-glass",
+      "identityHash": "5cf7f9136ae8c2a5a2f01604aa3c06d53520c3a771aa1f5582a3aa6641e3d914",
+      "framesCsvSha256": "b456e45e6abb639bef927e568f88cf8e175a3a9a3092d1ca61741f1eead5cdfa",
+      "serverCsvSha256": "b8ad6ddc83f0bad78b2f2c0fc0c0d305a5bf141b64d6303f62f33f62069dd689",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "8690b5f3ae274afa9aec4fb63f3524c482e08ea54b5816b89fe442b840204b0c",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "4daeb79b9d18e4d5276fae764e5c533924917e87f4bd235d287d8914e434476b",
+          "sourceSec": 12.34978125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "fd9822979c4d768f85f6531bd1eb32aa52f2887777bea8364d6d3ab0b47ac92c",
+          "sourceSec": 12.35
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 4.4518,
+        "avgPngWriteMs": 37.40385,
+        "maxPngWriteMs": 43.4219,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-glass-secondary-vesna-glass-alt",
+      "identityHash": "39defa1637fbf859339aa7b87c1c4f2f7fe09d70e3540b14c4ae0a664e447691",
+      "framesCsvSha256": "72f19ceae00b6d984acd3dfb2be748acffd7912ec15b893e63e1a04cea5dab45",
+      "serverCsvSha256": "f7c40f5e2ba0e8c0c07e74fd5cc167807d4225314359ef91a23a91538deab250",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "36e36a667958f379296e3fda78fbfcc477d6217751841b0ac2f0ee26c9d9fbb8",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "cd2f0f241faff0260175587a3f3ac4e9c9f8216c642a73466b12d4d033ebb02c",
+          "sourceSec": 12.35
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.7848,
+        "avgPngWriteMs": 44.277,
+        "maxPngWriteMs": 44.277,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-glass-face-min-vesna-glass",
+      "identityHash": "ba86bf05d1b8b84d888971729c6a1c0dee21b9f8560ca8cf66b3f15f14f128d8",
+      "framesCsvSha256": "59110d651006c4e59886f82e8292ed485a99d250f60feda245ba508417945f97",
+      "serverCsvSha256": "310be176f0e4ce588c9c7f4cd3b8fd19f2af3f721c9420c6e8a0ac05154363fe",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "3c63c8620427a8233c16a7dff09e80e57e3bebbe3bccfa860f502010bfe192f1",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "95a9cb4cd1266eee51a45a2892e1fe989a5166aaf018b21a5b8b9d306dd95ccd",
+          "sourceSec": 12.625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.363,
+        "avgPngWriteMs": 42.9721,
+        "maxPngWriteMs": 42.9721,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-glass-face-min-vesna-glass-alt",
+      "identityHash": "bbe57f2b4aeb95feb7e25e0b04ffdda7a69f544aa0adcabd2b625e0b743a4358",
+      "framesCsvSha256": "2266935e15535ad394017011086a2da266e97bc47b466c2ac1666ed42c1d0f64",
+      "serverCsvSha256": "f9c0b24c0dca952c93c93707060f7d93e8ec41f0dff4fe5265b7a5514d913365",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "fae0155af441cb8336f27c20b6d9d8391807791f6fb74637c8483f1d89507903",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "ce37d6b89b80c42dd82ea7c9c6518d72d465d45c2df44188649b2751c98249ee",
+          "sourceSec": 12.62478125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "b5e45fc9bd24a6bae7ecdf174465402ec060ec59b0be2d3cdccf9720d577b520",
+          "sourceSec": 12.625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 3.4537,
+        "avgPngWriteMs": 41.5028,
+        "maxPngWriteMs": 47.8925,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-glass-goggle-min-vesna-glass",
+      "identityHash": "e52d6b54231c3fe19d9e2d3efee586fdde7e3f35230b8b473646b71d83b1afaf",
+      "framesCsvSha256": "6463da8974dd116eeec8c96d40b1616640122e2008bcfce50b73c52eb029214c",
+      "serverCsvSha256": "4f69b3fa88dcccffd17a86ae1999ef40fba5fb69027393475ce70807f5934811",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "9d3b2c7de22798cf7195d49c4327e0ff99c31e9ce77b25142eb1aa157ee19f03",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f31c7d83516b89f58919ebf36e6bc251b924633a287845f63edaadc94eb1e183",
+          "sourceSec": 11.0375
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.8255,
+        "avgPngWriteMs": 42.2093,
+        "maxPngWriteMs": 42.2093,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-glass-goggle-min-vesna-glass-alt",
+      "identityHash": "c97ae3e73fa72d3af219882c0e061b5999a2e68c1b2951c21ee6f72e01539f58",
+      "framesCsvSha256": "1e6334802991bc63c9722611d305e949f3fb52486a70bd74801817b777a769a9",
+      "serverCsvSha256": "9832d53f67f6184a091e75c5d7b11b85ebf973e3f3265f56df6818e74679d6bf",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "973ea4a9fcaacae59aa2b07554dfc1c4b17dda090e9de81c74d1af00d0cfc2d1",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "5a06adb944f889ffbf8a2bfed64477512b8cbd2ccc0454b0768c452742e41050",
+          "sourceSec": 11.0375
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.492,
+        "avgPngWriteMs": 42.5134,
+        "maxPngWriteMs": 42.5134,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-back-hair-min-back",
+      "identityHash": "e13b269fc8df0c7bb64bd9ad5828374f93b4766f4afa1896598ef76cee63b91a",
+      "framesCsvSha256": "9689b4ba5b28ae8271d898b437b3aa0cd7bef4b6143b86155765ab80e8c23ace",
+      "serverCsvSha256": "7be17eba26f0aab7814cb8e4b789cbff45deac784e9b524edbc733faede60077",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "72ce9c647db9e3aef61b1d7d2b9acee87df2ada0c55a416ce2c4bdb34d082790",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b2d19fd1f86d8ecf8865d080137830f4c480947f26d92458c473159cdb5aceca",
+          "sourceSec": 11.291666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.5792,
+        "avgPngWriteMs": 40.743,
+        "maxPngWriteMs": 40.743,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-back-hair-min-side",
+      "identityHash": "3ea69fd160aebe42f9a27e45f83d4e04192ad42c79b701f50fab9c26c076fdf3",
+      "framesCsvSha256": "040074473a1da97aead9bfcb3d6859d03a42dd52b54dbd00cf35a3928608ece6",
+      "serverCsvSha256": "48f1c322925dbf64d56d1a6331531e33763d1749efbbbc0c9296e2072fdf9120",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "19dfab8bc61eca2cc2eb01e523bd766f8439aee54e63f8c8b8c721a5f9d86235",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f773e3a7c2ddbc659f21b805f449ffa7df7416bb75fac4267bc386d2cb95685c",
+          "sourceSec": 11.291666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.5383,
+        "avgPngWriteMs": 41.4805,
+        "maxPngWriteMs": 41.4805,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-back-hair-min-three",
+      "identityHash": "1a934fa2166b524b1a682706ed9b7dda31c8a3761becb2cdf6f8ff9bece6ed9f",
+      "framesCsvSha256": "37bd13126e1b413f00c6410eab8dbcb44e6958a5dda98686f581f2e39fa71e9f",
+      "serverCsvSha256": "35b3a3c6a383c6d614eda18b18cb471d47ee73ea765709733bd94f3473d0735a",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "febfe7c124df5c09d5400661d8190acd521bf72f77408dd1893923821981b511",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f20726ed912a59a7425e47af5a581c43131cdc50f2dc9546c60d4bb41336a301",
+          "sourceSec": 11.291666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.9596,
+        "avgPngWriteMs": 48.8228,
+        "maxPngWriteMs": 48.8228,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-glass-raise-vesna-glass",
+      "identityHash": "0d6974cea27c362196ab6d8afcad7650a7824b7479136491d7a6f8f2af1eed01",
+      "framesCsvSha256": "67cfc6b7a5674c698fd650e3cb487c734291504fb22b32a0229f171d2d2c108a",
+      "serverCsvSha256": "1d8d49f7de5c6c14cab5af6576bc773aeae43e32f27d9b8e703e53777134e7f7",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "66c7521b874c30a4be0bb7ec4a9e0dde55595011dafc732f00ffad414d2bbe37",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f2f1b5a96b11db1974ed142ce2241cd7e9b8489708bd981923317b018987e072",
+          "sourceSec": 10.649195312500002
+        },
+        {
+          "name": "00002.png",
+          "sha256": "50f3131f8538f8f64c462cca2e87005918708f5c0eeba0c70c6f1f5ca38009a3",
+          "sourceSec": 10.65
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 2.4767,
+        "avgPngWriteMs": 39.00215,
+        "maxPngWriteMs": 45.259,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-lip-min-front",
+      "identityHash": "e8cd8bd1d704c0d675b4c11ae141929accc03e71802b131403b49fd79aefcd36",
+      "framesCsvSha256": "7d57b74102ce1c328bd7a8103cf3ac07a1cf13532150a000a68ed9faebf02b67",
+      "serverCsvSha256": "998f9ad470987c81a3ffd7975d79778c6a5dd49c91139f3dea575d2f2c98fc5b",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "c5accc6d803900605e76e951b3e8fe85cd8c44d4c247b7d8545956785a2a6bb4",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "ac8aeeda1b50ceba0bdfa69605fcfb7ee3f615f4267231b09200afe5a3b40284",
+          "sourceSec": 15.7916432295
+        },
+        {
+          "name": "00002.png",
+          "sha256": "ac8aeeda1b50ceba0bdfa69605fcfb7ee3f615f4267231b09200afe5a3b40284",
+          "sourceSec": 15.791666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 3.5483,
+        "avgPngWriteMs": 32.04555,
+        "maxPngWriteMs": 37.3533,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-lip-min-vesna-pipe",
+      "identityHash": "5b1bcef0253cbcdf8ea69979a5b984acf0814ddb3bcf47132e4b136829297123",
+      "framesCsvSha256": "5e5c6f226edceff26cfffd8791b4b73da88f7e13e0ee952861b242bf8f681612",
+      "serverCsvSha256": "bf991370b28c9645ee044c08aee42d4aebb37ea7ca27be9225156413b09268b5",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "89e35c3e57351b6a4a1405211b87a4ef855e4d9437061315f8937f94da683bdd",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "e2f78e5cc5fe1dd71f1c4ef5f40ddc21beb997f2da339dce08ebc8d8d0ccbd50",
+          "sourceSec": 15.7908619795
+        },
+        {
+          "name": "00002.png",
+          "sha256": "e2f78e5cc5fe1dd71f1c4ef5f40ddc21beb997f2da339dce08ebc8d8d0ccbd50",
+          "sourceSec": 15.791666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 1.9825,
+        "avgPngWriteMs": 38.93165,
+        "maxPngWriteMs": 45.0911,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-lip-min-vesna-pipe-alt",
+      "identityHash": "96aa325cbc7aa8297add44adff04683314b4d264c954ce5c4c75fbb10cfe6536",
+      "framesCsvSha256": "aded0a6d1f11e8d2e29aac54f913e28c8469efc2c4954fdd22967c5710b97827",
+      "serverCsvSha256": "4dc49e44fc1f52dc08b75ebc7c4d31e266b497103f3f6854657e369c70cec8cc",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "1549009d6f2b496ef84fcee731be33d1251a8ef54b3753dd1e742c9513de139f",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "4245317888e0a6bc587f2ea5dcd2441176c3831c6715eca37581f6255707695e",
+          "sourceSec": 15.791666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.2418,
+        "avgPngWriteMs": 49.689,
+        "maxPngWriteMs": 49.689,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-lip-min-vesna-pipe-wide",
+      "identityHash": "bcc21d1e7e18ec0780a7c077a060c0f9061b3b5fd4a16b8f20a0b1fb8ab33067",
+      "framesCsvSha256": "323c5b5c60356af52a0bf7204e999345b8e8324488b089e39239e1c07ab5ce42",
+      "serverCsvSha256": "65c37ce5d564e06dbee2c9c1447424fa8bbff6ede106c0ac85e8b60b03e722e3",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "dc35c8ea7f07aff52229ccbe062c87614c70eb5966e198bbc95ea22ff1576015",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "853ee29cc0e43b9ca1a223c3046e072eb59cc6f0421991f3b181f1eae4d10eb5",
+          "sourceSec": 15.791666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.4914,
+        "avgPngWriteMs": 42.4599,
+        "maxPngWriteMs": 42.4599,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-breath-vesna-pipe",
+      "identityHash": "95b2e20f2a28bc7ee98a239f8a34c02bfcbd515fd39ab65a4115fae32d6544e4",
+      "framesCsvSha256": "2230e25649813bdcde95de6963d3006f66bb6dc82690829ec03bd16103e23ba6",
+      "serverCsvSha256": "35528d80999bd25897ac25a64038e14899bbb84f1d9f2a00da72f05153dd590b",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "2a51706964488baee5a712d975dd6d7bde6c5fe6e49f208ac9a86b3f8dc87ed0",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "db010bb0b24a4adc88b491d11f3c50042b9d4a30302640b2682a82183b04a08a",
+          "sourceSec": 15.86
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.136,
+        "avgPngWriteMs": 45.2297,
+        "maxPngWriteMs": 45.2297,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-breath-vesna-pipe-alt",
+      "identityHash": "9b48a926c82626f1b7ed4a957ceba510889399c0ee11af795cee66ea9403d2d7",
+      "framesCsvSha256": "23e6fd9b1c4327583ae41b117790d965d2abba13963605959c5c2ef2e1dad317",
+      "serverCsvSha256": "6dedb41a824958e7418b60997c487079acda2dc0f49d29e78578f8fd24884192",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "08293e171661c70998d7d160e1d6267f9ec2b3d86a2b6d3fbd4e4c1fc0e789e2",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "7fb3ef691e8144947ca2f3b9be759efa42e66e9f072d9c11cc770ed1b69cfd6f",
+          "sourceSec": 15.86
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.8831,
+        "avgPngWriteMs": 47.4625,
+        "maxPngWriteMs": 47.4625,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-breath-vesna-pipe-wide",
+      "identityHash": "e421cb0adc3275ac170f6ca04bff4fea2562264644a24d3ef2ac6fdf958dfc40",
+      "framesCsvSha256": "42d3f6aa3b367b252d8534d671fa6ed8c6d3a24654cf807d3c95ee0db530bbae",
+      "serverCsvSha256": "a76fcdabf4d1a57e0a7d3fdf0da032f0beaff20cfc1a63de16ff9bee3e7353ca",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "8e62f11869ad72715247aba79a1b2aa950d611eaf20196762bf79011e21bcb3a",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "d314cc2525832b0edd3be49f92c7d3b9300078750827b5ac3ecb122c4f4e29ea",
+          "sourceSec": 15.8595859375
+        },
+        {
+          "name": "00002.png",
+          "sha256": "e2d7b32bf43abeeb1d0afad4190ab26674cd3f14ca0e14d9bcad0af173179086",
+          "sourceSec": 15.86
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 3.5742,
+        "avgPngWriteMs": 45.1608,
+        "maxPngWriteMs": 49.7919,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-face-rim-vesna-pipe",
+      "identityHash": "ebf963cfff4b7a549690aeb5ba762e07b402183b1d70376ef77c9552dd6cf5e0",
+      "framesCsvSha256": "24f2b9c401b7159c0942970d46fca53460c74c02ad815055f28f2d8921a4a131",
+      "serverCsvSha256": "934c9fc3c134518f36ef0c62ea2dd118346a96d3566f54aa0fd436e2ef96ec75",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "0ce5ec0517f3d228e63bf09675ded7380007fb8978fe947df38f9f0fc1674a3e",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "9a0a89306f541d108d235b5385d8253ac12386e76a5d36187cf2d3884029e486",
+          "sourceSec": 15.99978125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "8c6fc8a440def7baf457f92cd31acfb3d0ee876112996df952b6e3d597c2c1b4",
+          "sourceSec": 16.0
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 6.0977,
+        "avgPngWriteMs": 52.4174,
+        "maxPngWriteMs": 67.6808,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-face-rim-vesna-pipe-alt",
+      "identityHash": "a269f13586a75fb0b9cb9a05576842013cec2dbf7cb6f841194370289259c02f",
+      "framesCsvSha256": "1dcde91df53604f4944b7740c74e8879f03df58d37bea4e1fc676a1acedababc",
+      "serverCsvSha256": "c7b3fa054a7f2f8a74fc16916264118262f9481bf16fdabe48d4295d38b83744",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "0fd6712de9a0e4ab0c2fc73b3c61d0ef8976e06ba9613d15274f62cbc8d32251",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f77a997c11953bd9476c2681a4984bc6d57bb24f54c00454fe4a4bfd71b171ce",
+          "sourceSec": 15.9999765625
+        },
+        {
+          "name": "00002.png",
+          "sha256": "ef16feed12b2218837b310790336b4acc39891cdc9b6b25860a4843f1811a76f",
+          "sourceSec": 16.0
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 4.7992,
+        "avgPngWriteMs": 41.2742,
+        "maxPngWriteMs": 46.0002,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-nose-min-front",
+      "identityHash": "5c8138983d8defdbba172d672a236f81856c99d038f5383c9a54e6fbaac06c93",
+      "framesCsvSha256": "46722faf2f000d75bb79e26a11a6f989133407aaf7e07171afc841265cd6fc41",
+      "serverCsvSha256": "fd3d4bae382224a8c0dddc7948e5a5a7895ff15bc4afd35b113097d1d4367391",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "6e1eb7bead86b4fbc72b80badda84c30b8447c96453795cd368ea02a082bdc03",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b2542c200f4534dd09a5f81fad0f7d404c2b8018eb4f45b90eff7a4d5ef1592f",
+          "sourceSec": 16.479166667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.0106,
+        "avgPngWriteMs": 41.2492,
+        "maxPngWriteMs": 41.2492,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-nose-min-vesna-pipe",
+      "identityHash": "a83a00a13ee2685f60aa33ffc62e27a3085e8c6ba63b4ac6145b9b56be5142ab",
+      "framesCsvSha256": "12f80dd0f9c0a126f0eec150af251d550a47dbbed6077fd2520593cbc382210d",
+      "serverCsvSha256": "6dfc4f3c2fc42b339e5f037a11547de4bf9a6b2d7b4eee7ad10e328945a4b45d",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "317d470862e4cb013603a40154d393d299bcdf60b1e58519d799066b65d802a2",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f9d0a557f299763e26eb1ac9f2e377a61c35d71cf6565b4b1d474e2556e155d0",
+          "sourceSec": 16.479166667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.4035,
+        "avgPngWriteMs": 56.0421,
+        "maxPngWriteMs": 56.0421,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-nose-min-vesna-pipe-alt",
+      "identityHash": "8c226cd5cd58ff01495276d2dd50f12011ecfd5be6e19479cea35ee47f122ee6",
+      "framesCsvSha256": "d2c53deab3d9449aeeaac41a448983c7fc1394a8f7bc79b9ac89774c189d955c",
+      "serverCsvSha256": "d60cd3ca516efa6ddf360f85c8046ed1ff32577ffe9bf86a22f84096019cca50",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "8aea34cfefdf4063f1640e514745208f915fca9fd2391f45b5760c68d4a338ff",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "844e59b02e34ad4f070d2b0952d0be9664f93ef611e5ba78c87299cd9f9447ad",
+          "sourceSec": 16.479166667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.6863,
+        "avgPngWriteMs": 55.9675,
+        "maxPngWriteMs": 55.9675,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-roll-vesna-pipe",
+      "identityHash": "3558e57891ef03d11bc2b54bae31e4815f9ccb77130134c03de8a5598f5f490d",
+      "framesCsvSha256": "fe02ac7ba9b1a2e870ef95da0ef08c34dfc17372db904a2f6516a842e7f11981",
+      "serverCsvSha256": "a6849d48255594a06a15f4d737ebd3729ada373252b7a42f20751f4d69a42160",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "4468d4c62c8dba5c00a8a875ebc1f07f97b2eaea8d4af446e490dbb4adf73899",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "ccb053bf270f2c403f3ced0fb0592b8bc50d225387f5025bb4323e049309a79d",
+          "sourceSec": 16.35
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.466,
+        "avgPngWriteMs": 44.2237,
+        "maxPngWriteMs": 44.2237,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-roll-vesna-pipe-alt",
+      "identityHash": "7ef80d35027505a223b25d85337e0e47929d278f028d85af445ec9e831f757fd",
+      "framesCsvSha256": "b30e9d1dbf49bd1d9f4bb15acc30d95c336ba55b6a3b07448f2c3ddb52e5ca0b",
+      "serverCsvSha256": "a6787167f3d7c623905053cc80ddbaadc00125a899fc6e80ef1ca6a2c5e0e439",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "bf8f9833357727acd481954a81b56cb8dd94e71861f0a8e296746ff7e79a610a",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "eb983158e6b068d6bcccfa9ba6e9a426706f899dacc24de01988a7744d287c73",
+          "sourceSec": 16.35
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.8442,
+        "avgPngWriteMs": 87.5061,
+        "maxPngWriteMs": 87.5061,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-roll-vesna-pipe-wide",
+      "identityHash": "d0f39fc9c1adb32fed4823852b7569585f78048f95214b1c52e533d51095b904",
+      "framesCsvSha256": "68fa0f23753fcba75830729b15f7ea6ea373d551c4a461db778912734a34a6a4",
+      "serverCsvSha256": "620a8c9f99c4da25c7a92f74a05f2481e51991a7942aa83d278d59375ea712bd",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "fbd373bc7df8e9028ed7a403a8969f4147c390b9eb9d164dcf9080044d563813",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "cb8d13562cf8a3c418d6815d3d38abe40b5ad69db82663268b67f977f9998385",
+          "sourceSec": 16.3491953125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "e20bfb754d804685e6020895717780fdb82fb55702edff510b63053a5b6383d0",
+          "sourceSec": 16.35
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 5.3497,
+        "avgPngWriteMs": 49.9569,
+        "maxPngWriteMs": 63.5297,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-roll-back",
+      "identityHash": "31d973fffa7d575a0364261bab711b9f22a56e20d6221877a236cb09c3ac9386",
+      "framesCsvSha256": "3f5e07467db33f5537e5c67164864e48e91bba7368bedc6c7bc97477ae58bf87",
+      "serverCsvSha256": "1cd767a21ed25f3aff4d6f88d4bc6ba6aec6c09d28fb7a635593d678536efb95",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "20f34615836f7159bb12231677bcf3dcf5a79d4f8051e9c502e7894e54b5f70f",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "0b10bfff910badfbc254056a596128c62aee0545a99a8c386de60232a481e7aa",
+          "sourceSec": 16.349
+        },
+        {
+          "name": "00002.png",
+          "sha256": "851147dececf03809aa087c29a263f8096ea619f87643491563ad1dbdfce2a68",
+          "sourceSec": 16.35
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 55.8802,
+        "avgPngWriteMs": 69.6424,
+        "maxPngWriteMs": 102.553,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-prepare-vesna-pipe-wide",
+      "identityHash": "f90225895eb44192ed5e9b56e4f2e9221d332745e8fd69943c85e7bd50c766df",
+      "framesCsvSha256": "1efe8c84c009299d43d6835fb43066ac4ae871e5828416d75c9a28cadef4719a",
+      "serverCsvSha256": "c984c5f5c69b364160736dce188ac4333a3a0d659e9365c091694eeb7198cb1c",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "e6dce76f52d4d87ed64a26fbd683c361b9a4c8dc29066534d26ad178fcad5acb",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "6bc8f2359596cd285c7879d618092496554929bb64df3d4efd940d401a537016",
+          "sourceSec": 14.55
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.1036,
+        "avgPngWriteMs": 54.1225,
+        "maxPngWriteMs": 54.1225,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-release-vesna-pipe-wide",
+      "identityHash": "eba9036ac4516329db130b4b4ee465b01014ffbe985b778011aeb3a6312ca06d",
+      "framesCsvSha256": "4516a13abc72fcc4e4f05176dd770f33cf5c034c9cf39e4a219c8c1e2d1d5033",
+      "serverCsvSha256": "bb96105c5d25d29cddbd42ce89b37be48d33c597fac0cfb7439c42c61cba1239",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "60114420456c95824435844bf2c71a2c3a0a85c5e405b8ccd80364be05ab0bc8",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "c9b70c555ed3e9bca8ff74beec7e78b576c858bb919299a1dcded5fce9e63166",
+          "sourceSec": 17.345833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.7843,
+        "avgPngWriteMs": 66.9645,
+        "maxPngWriteMs": 66.9645,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-walk-distal-three",
+      "identityHash": "3d89027ce944ef276131f088a78dab9433af6de8dd75d392fc5c51de2932ea28",
+      "framesCsvSha256": "1d08c2118c04b8e8a7ad16ca369821d6d619aac571d4cf36e28bb5e10596159a",
+      "serverCsvSha256": "720fa2eb38c0c773e2b365b1b2eb4cca94358adda760ae66ae961eb218bda21e",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "53b07591e212ab5be996e2e9eb98dc6e6d6593b025f69aa8b7572c460dcf6313",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "2b4389f49d39e996b7724d168c867141e84f71becb2a6942038797f7f91c6555",
+          "sourceSec": 3.45
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.5522,
+        "avgPngWriteMs": 60.0571,
+        "maxPngWriteMs": 60.0571,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-walk-distal-vesna-path",
+      "identityHash": "e3ea32a6f80e714a68b6584a8deeff33c9568be51cde2bbdbd8c30512a787efb",
+      "framesCsvSha256": "51fd4bf868b8994d9f6fb793eb2c4c86923fbff85fccf2bcbf7fdc8a98330c57",
+      "serverCsvSha256": "5ff1f1bff2f5b523b1ff52760c92da2c2b3a2e01465d121c2359e3f6a6de77e3",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "58966954a81afe9e3987063c70792f71bdd3983c841371e5a90443c673b5308e",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "c7935b5e2c94cbb14091464ab38abdff00cb10809642f843b314da2a8d6bb92d",
+          "sourceSec": 3.4490000000000003
+        },
+        {
+          "name": "00002.png",
+          "sha256": "59edfd219799764ba2878e6569b2650da9ad83d72bb68fc1fb3c308ada0df3dc",
+          "sourceSec": 3.45
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 5.4746,
+        "avgPngWriteMs": 54.6332,
+        "maxPngWriteMs": 65.8795,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-walk-distal-vesna-feet-path",
+      "identityHash": "d06d986bea77a350eefb80616eddc456905542a7f8f7cf64aef8027b66f5806f",
+      "framesCsvSha256": "75c53bda8dd9a65bcb686afa8a116aae833b8330f5c0ee515e2087ffb1add581",
+      "serverCsvSha256": "fa2c9137541e3f21f9f6f203f4d7bdf1d7f92cf926e8f7041230fe35459dff22",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a3e2cb35473724783eb891c6c2f19f040c6ed1d644332a9133f4a474e6c9f6e2",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "df65dc42efcdef0f6ebf452f7b54120270ec97c666bb570080686e019fa9e8b3",
+          "sourceSec": 3.45
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 9.4287,
+        "avgPngWriteMs": 66.4524,
+        "maxPngWriteMs": 66.4524,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-floor-min-three",
+      "identityHash": "4cebc193a4f2e033caf17deedb1888b0843b385f7187899d6906d27794709128",
+      "framesCsvSha256": "84c6804a2ebd74389f732deea0d4fd078b9ddae0ef0a3f2d54c99fdf215de2c9",
+      "serverCsvSha256": "8ba4ee8b1f7dbe00060b96d8e20d49524010eff96bf67cf071dea08d05155a7a",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a3fdc7815ed98a09b828f45501ac8cdbc68d3bd248f6aa25c1b58ecef94f68e6",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "2e57bc468fbc786ab2caadb27bc5a802d66f88f079f25cf133a0570cc1680dd9",
+          "sourceSec": 3.025
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.7191,
+        "avgPngWriteMs": 69.3932,
+        "maxPngWriteMs": 69.3932,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-floor-min-vesna-path",
+      "identityHash": "c0f3e925137af4e2c8e198bd69c57c5a5c2b6f33db132342044fbc5844d59b81",
+      "framesCsvSha256": "1534d2fbca3e63c392ba38812e78cc8925509c7bbae17cdf50f3eaa0b20f468e",
+      "serverCsvSha256": "14c2dbcec6d3665fffe268a8639a99e3ab0e2e327d94dbb7498cdad3e637a2ee",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "6ff00dcd7b47372779821a6234b3ed900bd6b24dc8febd1f447b82c74be25638",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "2ba24df89cc4bd2ca88d161777ad8c4c87681e250a3f57527bae12b534141300",
+          "sourceSec": 3.025
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.3198,
+        "avgPngWriteMs": 51.2561,
+        "maxPngWriteMs": 51.2561,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-pipe-floor-min-vesna-feet-path",
+      "identityHash": "4bd9133be6fe29bad9a89e5b30ae77242af2e0f38dc1372dd022c9fd54507c8d",
+      "framesCsvSha256": "6e93741a85fbb139bf6fe8fc9df9a75629445c85d5c0499c5a6eb7dba773a87b",
+      "serverCsvSha256": "cfc26b3b523c061acccb8752a81b10b8b8cb4d82ec74a148d73bde54764204da",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "c106c5d98b2194948906617308baa6d28562d4c6fdb4eaab9fc4d5469a4f4759",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "99e3820cfe4a6bcc2e18f178bd5012fefa5f5301a9f9fb8c17d5df369eda4915",
+          "sourceSec": 3.025
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 1.9079,
+        "avgPngWriteMs": 44.2017,
+        "maxPngWriteMs": 44.2017,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-neutral-front",
+      "identityHash": "b67c3c1d361daf18fe5a83de1f00ab4f3a7a0df7a9fd0f4d72aa9562a43759db",
+      "framesCsvSha256": "9d6776545cf75eb159a2ea911b79894c955d260de066505a90cea82465b35f99",
+      "serverCsvSha256": "e5b958be2d100b5cac05f15c975da96cadf061a3d047de8d04dd5557f969cc9b",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "1058575f5fce6f950135d998d97ad516e29b239ddf8012f6ee94f9e5c1dddfbd",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "a243533cb6118cb82eb86b07d4e469c533c102278bb68d513530a7c621cda936",
+          "sourceSec": 0.7
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 6.4516,
+        "avgPngWriteMs": 68.0197,
+        "maxPngWriteMs": 68.0197,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-neutral-side",
+      "identityHash": "eda29f74dce4055989d89a936d930a49f74ad195b66b5bd4ce330b408410ddc9",
+      "framesCsvSha256": "6549eb56a6dcf4008f7d09e98e1e8310eaef6ce74e4cc4b2764df5d3a304794f",
+      "serverCsvSha256": "9c94c2b5968e5d8e5f02d2b36d2430bf0c84a9b7a67aa243c136bdae8e987728",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "9c61ef4ec675eefdf0e953f1240eeea2efc3db8007ee928782bd42d87b6f3efa",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "80267a2632ddc7efc33373302d1d9c9218dfe63ea744d19936a247e6d09ecf44",
+          "sourceSec": 0.699
+        },
+        {
+          "name": "00002.png",
+          "sha256": "778341a0d1174165480f680590ad3285e82dc04eee06c4f4f68c154055e0ec46",
+          "sourceSec": 0.7
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 1.9343,
+        "avgPngWriteMs": 39.38145,
+        "maxPngWriteMs": 47.29,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Vesna-R2-5d0da9de-neutral-back",
+      "identityHash": "06beb23a4bf0543ca0dcea1e05b613b0a8ad25e1f5cc87f96db8f76bec821826",
+      "framesCsvSha256": "c6f4cddbaca71bc01788306a5e192c070126641dab3b91262e5bdd74a8a5a68b",
+      "serverCsvSha256": "d5109e0282d092b86a2c35368c8ee54c85f2b2f502f32e3a69ba870b8abe10ec",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "73f5e583d153e38dc76dfba0d031e044978df21f94dfee58f2456ecf7ef6476b",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "0d92259b555da8f8c49cd58e86a321ed2bcaed7682014a05e2a889645ddf0c7a",
+          "sourceSec": 0.7
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.1721,
+        "avgPngWriteMs": 52.1306,
+        "maxPngWriteMs": 52.1306,
+        "writerErrors": 0
+      }
+    }
+  ],
+  "logs": {
+    "baseline-runtime-records/evidence/client-process.json": "6e6728fdc680f31440875a6466be52f772fa72213e37cd09826301e02dad0d20",
+    "baseline-runtime-records/evidence/server-process.json": "13a7c475b66e384f6feb9523431202a83fa5e125854bea5567b5e8801b41e2eb",
+    "baseline-runtime-records/logs/client.console.log": "489f6d559af258ee52912b13d02ae6af1aeed6de11f540a63abfa42a9109bd55",
+    "baseline-runtime-records/logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+    "baseline-runtime-records/logs/server.console.log": "25e28115ff200b02a17aef5fad92574415de4753614322588ed0c4a90e073b94",
+    "baseline-runtime-records/logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d"
+  },
+  "stop": {
+    "serverPID": 21492,
+    "clientPID": 23332,
+    "verifiedStopped": true,
+    "productionPID1976StillPresent": true,
+    "port25684NoListener": true
+  },
+  "originalRouteBlocks": 2.352,
+  "scope": "Target-only stills, native baseline only, visual-return decision separate; no full native proof/owner approval. R2/Mara/Ruta/Marek immutable."
+}

@@ -1,0 +1,19 @@
+# LAB-005 Vesna, glassblower - R2 source material audit for R3
+Status: SOURCE_AUDITED_NOT_GAME_PASS. Existing R2 V4 retained; owner NOT_GRANTED. No material edit.
+
+Exact immutable R2 inputs in npc-005-glassblower:
+blend 5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033
+BB ce7b6d7782febbebcd3d0cb3fbc7d89c211f5df17d8a1bbf89a0c3d0adb32616
+atlas 06d46f404a66f84a57bdbe9e617b95a5a9537e65b6dd6aca29d3d51d3d7841bd
+shape-uv be323107087b9d172680a98046603990f441d0830163702ee8fb16f11bfcb5ff
+geometry raw CRLF 57a5337f8f227cd33063f85659bd1b3023132f86d7c6d0ef587e4e1ef96cf598; normalized LF 7b421a178ebb8475a8cefa15255be69c79e980cd258efb0047534a22681a70f6 equals manifest.
+motion 8e8e9eb6eb3cd87ef3f7cf78c7e132232e48b002975a793955a1663fee975974
+painter 0c1c2f4b62158fd31fc9a3509d2a006f603c2ecf1a53f42f317aa14963e20e00
+R2 acceptance f3d954a68764bed251c7867fe337c18df138ed6cb7eae811379c5dc77478de1d; prior PASS is Blender only, not owner/game acceptance. R3 REGISTRY SHA0ed31cc48fbe30ef32a1fb4f2114f206809cd88349554cf38451d2cd56d14b87 read; Mara/Ruta/Marek all internal gates before LAB-005.
+
+Independent read-only audit: 155 original boxes, 20 joints exactly match shape without UV, one 512x256 RGB atlas, 930 UV faces, 52554 covered face pixels, 82514 padded occupied pixels, zero overlap/edge violations or gutter mismatches. BB embedded PNG bytes identical and all 930 exported per-face rectangles match. Opened exact .blend read-only with Blender 5.2.2, exit0, packed atlas 21187 bytes SHA above and image texture Closest independently confirmed; original blend SHA unchanged after. No save or rendering. Visually inspected original atlas and 005-before-after.webp SHAe21d703ac35d7c7cb6935e2d37178a8f95fd87880246cb1dae2a0bdbd93c821f and 005-motion-poses.webp SHAc617ca6e1db05d81e8a98e22265ddf7fd7da7f62755202d0005fb685217ae457; Blender Workbench only.
+
+Approved D reference a6ad1a79: d-to-b.md SHA717bf908287e5eb969e55cf0f4776250e393621ae3b1db075e05a657e5bb8a36; actual cook BB f19dc586699c04ea2ee1b10b7b41a3c8a7420f09daabdd0b937b35279e5269f5. Viewed actual D native harbour 1x time6s / .25x time24s paired frames and last-round same times. Video SHA c21e6a4c26eb99f40d2e2b4f34789cddb1bf9aabb5f7ea98c962ef5fdad833f9, cd35a168b5dcf5bb1033ff0a68e10a71664d7aa6f83d8e1f9fe380d8c60d0c46, b362c2c97fd0906fae881aa9218c4378461012891c57805f03f575cb7e9cd582, 794c45b971520ac2dd23c137522c68a1d5abcf5f0b70bdfcbc6aebba6b0b6d12. Walk-v2 91bcc5b5 README, BB and atlas hashes, actual comparison SHA58959f50c65ce63a894a83bfa5313e72f22e770efd844b84042786191c4d2d42 viewed. Keep differentiated weighted props and cloth/metal/skin texture, not copied rank trim.
+
+Vesna protected identity: 1.90b broad heat-conditioned stance, dense cool blue/teal workshirt, localized soot/scorched chestnut heavy asymmetric apron, plum breeches, red scarf, linen cuffs, gray hair/copper hairpin/goggle frame and smoke lenses, massive dark right leather gauntlet vs left wrapped bare hand, matte brown boots/sole. Distinct annealed turquoise bottle facets/light rim/darker side/base reflection in left grip; working iron tube, copper mouthhole and nonemissive amber hot gather/green collar in right grip; two separate spare pipes behind shoulder. Original 32x32 face NORTH [73,1,105,33] lip pixels rows21-22 (23 shading), old24-25 skin, approved anchor (0,25.27625,-3.24). Do not alter portrait or mouth contact. Source Blender pipe contact file 5ffd08daf6766651340d8fbff778cf5df098fb222c4d053b992927f255f7fba5 cannot substitute for gameplay.
+Native proof needed for elbow/ankle/shoe/hem, scalp, left glass/eye line and right full tube/mouth contact/glove, separate hot/cool glass, both work angles and back tube clearance. No visual native defect claim until exact actual frames. No R2, active runtime, prior or other NPC edits. Signed materials role (model unconfirmed).

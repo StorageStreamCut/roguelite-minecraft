@@ -1,0 +1,27 @@
+* -text whitespace=cr-at-eol
+/receipts/005-art/2027-01-02-Vesna-A-7ee65658-art-final-pass.md -whitespace
+/receipts/005-geometry/A-native-cross-bone-rays.py -whitespace
+/receipts/005-geometry/A-native-prop-sat-tail.py -whitespace
+/receipts/005-geometry/A-native-prop-sat.py -whitespace
+/source/capture/capture-baseline/write_baseline_receipt.py -whitespace
+/source/capture/capture-candidate-A/audit_native_elbow_supplement.py -whitespace
+/source/capture/capture-candidate-A/audit_native_motion.py -whitespace
+/source/capture/capture-candidate-A/audit_native_target.py -whitespace
+/source/capture/capture-candidate-A/write_motion_receipt.py -whitespace
+/source/geometry/A-cross-bone-rays.py -whitespace
+/source/geometry/A-native-cross-bone-rays.py -whitespace
+/source/geometry/A-native-prop-key-clearance.py -whitespace
+/source/geometry/A-native-prop-sat-tail.py -whitespace
+/source/geometry/A-native-prop-sat.py -whitespace
+/source/geometry/A-prop-sat.py -whitespace
+/source/geometry/baseline-cross-bone-rays.py -whitespace
+/source/geometry/baseline-prop-sat-blow-only.py -whitespace
+/source/geometry/baseline-prop-sat.py -whitespace
+/source/geometry/candidate-A-core-projection-v2.py -whitespace
+/source/geometry/candidate-A-core-projection.py -whitespace
+/source/geometry/candidate-A-cross-bone-trial.py -whitespace
+/source/geometry/candidate-A-inner-core-trial.py -whitespace
+/source/geometry/cuff-projection-trials.py -whitespace
+/source/geometry/sleeve-projection-trials-v2.py -whitespace
+/source/geometry/sleeve-projection-trials-v3.py -whitespace
+/source/geometry/sleeve-projection-trials.py -whitespace

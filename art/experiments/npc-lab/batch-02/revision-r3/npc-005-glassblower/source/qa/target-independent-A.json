@@ -1,0 +1,823 @@
+{
+  "scope": "exact targeted native QA only",
+  "poseSHA256": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+  "indexSHA256": "e04b672ada123036aa51aab7438973f15ed43f88001f7b9148567e25e9d79c00",
+  "takes": 81,
+  "nativePNGs": 98,
+  "epochs": 81,
+  "actors": 81,
+  "maxTerminalTimeError": 0,
+  "maxLandmarkAbsParityError": 2.613828087305592e-07,
+  "results": {
+    "Vesna-R3-A-7ee65658-turn-upper-export-feet": {
+      "frames": 2,
+      "firstSha256": "1810faf4b2cb38a737cf5541258785521a69bdabcbe4148d539dc83e8283bdc1",
+      "lastSha256": "b75c1b21fdea52483e315a8d47d197358fa1f96498cd45aeabe110f088ce811e",
+      "firstSource": 7.8620859375,
+      "lastSource": 7.8625,
+      "maxLandmarkAbsError": 2.1520010307085613e-07,
+      "framesCsvSHA256": "3e9f8728055915a29baa91997ff2512e40158b12a827f2840271626ed7118599",
+      "serverCsvSHA256": "56679b66d92c9d1ddda495ad4ca156a6084ed2271e69894111cefb53cc7ddf06"
+    },
+    "Vesna-R3-A-7ee65658-turn-upper-export-vesna-feet-detail": {
+      "frames": 2,
+      "firstSha256": "b80868926ba1519ee2a4b2dbc647ca3f63f7ef00428f6e0fb1c1ed87dd974c31",
+      "lastSha256": "4324b707bb2fa1b4d1b9b83c6cd6322f9226dbc30711820f4fbf8628c0d6c997",
+      "firstSource": 7.8614999999999995,
+      "lastSource": 7.8625,
+      "maxLandmarkAbsError": 2.5370887613007653e-07,
+      "framesCsvSHA256": "c67654f91cd91de5a2f98424a491a39f8a968eee23a75dff7db6425073bb9e37",
+      "serverCsvSHA256": "92803ba4f6f3ff6d8962a93a6633c737a9f27fecbb05a4905f9f09cba50c63c1"
+    },
+    "Vesna-R3-A-7ee65658-turn-upper-export-vesna-path": {
+      "frames": 1,
+      "firstSha256": "ef91f785ef7cd20d16e3d167c791e63817a5c0788111d892bce491f875da4646",
+      "lastSha256": "ef91f785ef7cd20d16e3d167c791e63817a5c0788111d892bce491f875da4646",
+      "firstSource": 7.8625,
+      "lastSource": 7.8625,
+      "maxLandmarkAbsError": 2.0388181098951463e-07,
+      "framesCsvSHA256": "222f6e9ee26737269b0a656527b49c7c481f16a02f1157f19a0170d7b605de2f",
+      "serverCsvSHA256": "af3ff0bd39ae03ef140c12a8b8f22aa55ec2b8e7549b2edd078d65fe5c708b6d"
+    },
+    "Vesna-R3-A-7ee65658-turn-sole-worst-feet": {
+      "frames": 1,
+      "firstSha256": "40983808ab1811a3c6b9664671ae6292fb28044c5c8b425ee91343a3a8763b95",
+      "lastSha256": "40983808ab1811a3c6b9664671ae6292fb28044c5c8b425ee91343a3a8763b95",
+      "firstSource": 8.508333333,
+      "lastSource": 8.508333333,
+      "maxLandmarkAbsError": 1.7424841303181893e-07,
+      "framesCsvSHA256": "5aa62ea91bad255d89984342e2086b8686377c73cac75ce10d8657c5b7056839",
+      "serverCsvSHA256": "d3c9cde100504f688d827d1acb9312cc2a82825da88ddd500ba23fae85bafdc2"
+    },
+    "Vesna-R3-A-7ee65658-turn-sole-worst-vesna-feet-detail": {
+      "frames": 1,
+      "firstSha256": "497c94080a78a30caf292addba6a7c2c8d3b8656f16c58fc5439a3e5017d3637",
+      "lastSha256": "497c94080a78a30caf292addba6a7c2c8d3b8656f16c58fc5439a3e5017d3637",
+      "firstSource": 8.508333333,
+      "lastSource": 8.508333333,
+      "maxLandmarkAbsError": 1.7424841303181893e-07,
+      "framesCsvSHA256": "88b3ee51ade0383f70df86e9220b753dfcc6d2f02dc828329d07e9f61d59e416",
+      "serverCsvSHA256": "b68e1f51a5c3e845aec932d81e54a59f4f3d3df0c166b295e335b927dffd2146"
+    },
+    "Vesna-R3-A-7ee65658-ankle-turn-l-feet": {
+      "frames": 1,
+      "firstSha256": "58542bd78730f06a1578273d5ba153ba4bdb26655563825b9ceaa75eb008abb0",
+      "lastSha256": "58542bd78730f06a1578273d5ba153ba4bdb26655563825b9ceaa75eb008abb0",
+      "firstSource": 8.295833333,
+      "lastSource": 8.295833333,
+      "maxLandmarkAbsError": 2.1302243169429858e-07,
+      "framesCsvSHA256": "fee36f913ca2b25f0e116b657e6c86a6c16cad3d1d03c8dd170c837a24acb45f",
+      "serverCsvSHA256": "a9f7d5778b5b5abea6ae12cce980a794b74b8398c2c700c2b2638213e78dfc0e"
+    },
+    "Vesna-R3-A-7ee65658-ankle-turn-l-vesna-feet-detail": {
+      "frames": 1,
+      "firstSha256": "be6df2dad0d0fd23cf9c4d58deaf4d887f37bb2be7a2812363acd8fc2b234ac2",
+      "lastSha256": "be6df2dad0d0fd23cf9c4d58deaf4d887f37bb2be7a2812363acd8fc2b234ac2",
+      "firstSource": 8.295833333,
+      "lastSource": 8.295833333,
+      "maxLandmarkAbsError": 2.1302243169429858e-07,
+      "framesCsvSHA256": "156c0c70f9f3a2b241873902ed84d24461e5e5f85d578a34b12616a308a2f131",
+      "serverCsvSHA256": "bd1de32c99db3f7545bf30760a3641dc969458e31875c2265c4c30cc8d844417"
+    },
+    "Vesna-R3-A-7ee65658-ankle-turn-r-feet": {
+      "frames": 1,
+      "firstSha256": "53e9bac600553576d671a2954802ccbf4a6ef2deee01504dd732bdbc48a476b1",
+      "lastSha256": "53e9bac600553576d671a2954802ccbf4a6ef2deee01504dd732bdbc48a476b1",
+      "firstSource": 8.8625,
+      "lastSource": 8.8625,
+      "maxLandmarkAbsError": 1.6451042483822675e-07,
+      "framesCsvSHA256": "5201af8d44c9e101731e830bd97e654f89605ce8191020c786391fadf9192c58",
+      "serverCsvSHA256": "6e71ffd83d692a56908b82791d3a22e9d31646f117cb7abfd7ea5e1d17e34a1f"
+    },
+    "Vesna-R3-A-7ee65658-ankle-turn-r-vesna-feet-detail": {
+      "frames": 1,
+      "firstSha256": "1a36deedf51257b67bbaa331159a9a394cae2eaeab48b35c3b1241ec2de3f340",
+      "lastSha256": "1a36deedf51257b67bbaa331159a9a394cae2eaeab48b35c3b1241ec2de3f340",
+      "firstSource": 8.8625,
+      "lastSource": 8.8625,
+      "maxLandmarkAbsError": 1.6451042483822675e-07,
+      "framesCsvSHA256": "c94d296b1851ebb4814d62e6bbe39c689a60b1b523ee421cdc57346f4682ec36",
+      "serverCsvSHA256": "a7696e927e72553ab2d4545b617db0ae907d201faba510854641e9ce66a579f0"
+    },
+    "Vesna-R3-A-7ee65658-ankle-turn-new-max-feet": {
+      "frames": 1,
+      "firstSha256": "c20090abafb496665f21fc8aa1afa1824bd810dc969f81a67bf2137fb472b940",
+      "lastSha256": "c20090abafb496665f21fc8aa1afa1824bd810dc969f81a67bf2137fb472b940",
+      "firstSource": 8.841666667,
+      "lastSource": 8.841666667,
+      "maxLandmarkAbsError": 1.7924409689840104e-07,
+      "framesCsvSHA256": "3225e746b78cd46ff1d913e56b72e6a5101ed849ce6e9ad68ddf0ccf4ef2b865",
+      "serverCsvSHA256": "00c04a368960ccfed2498fc0e6637adc0a407b1186d5fd0568e423f640211276"
+    },
+    "Vesna-R3-A-7ee65658-ankle-turn-new-max-vesna-feet-detail": {
+      "frames": 1,
+      "firstSha256": "25f65f2eb9b7332a6a6f8e213089000051ade7d91a4e9acd2aca4925634ed2af",
+      "lastSha256": "25f65f2eb9b7332a6a6f8e213089000051ade7d91a4e9acd2aca4925634ed2af",
+      "firstSource": 8.841666667,
+      "lastSource": 8.841666667,
+      "maxLandmarkAbsError": 1.7924409689840104e-07,
+      "framesCsvSHA256": "5c5e0030ddca5728f8724be87664df750350372edadb88610f8dcd9606bc8c00",
+      "serverCsvSHA256": "058f13e8fb9834a7b96c47a3cba5bbbcec35c7823b8b369ea4b827bb2ffe8681"
+    },
+    "Vesna-R3-A-7ee65658-turn-hot-gather-boot-min-vesna-path": {
+      "frames": 1,
+      "firstSha256": "5fec05f9af9e2d0ee842d34e4ec22361ae869f04ac3f386a90317b12bece6dbe",
+      "lastSha256": "5fec05f9af9e2d0ee842d34e4ec22361ae869f04ac3f386a90317b12bece6dbe",
+      "firstSource": 7.591666667,
+      "lastSource": 7.591666667,
+      "maxLandmarkAbsError": 1.7992564949054213e-07,
+      "framesCsvSHA256": "7e3fac524a7e5514371c5a98d22ef765de06f76668c61eb59ff0c59cd1c830e2",
+      "serverCsvSHA256": "0b61f1bee5170e6817662cb2d0e1a5e494ed20cdddce4be471fad0ad80789abc"
+    },
+    "Vesna-R3-A-7ee65658-turn-hot-gather-boot-min-vesna-feet-detail": {
+      "frames": 1,
+      "firstSha256": "ae48e59e589ce264fc72ae45eee96330ebd35a8cfaf08bb9a2a80231617ca48c",
+      "lastSha256": "ae48e59e589ce264fc72ae45eee96330ebd35a8cfaf08bb9a2a80231617ca48c",
+      "firstSource": 7.591666667,
+      "lastSource": 7.591666667,
+      "maxLandmarkAbsError": 1.7992564949054213e-07,
+      "framesCsvSHA256": "c17a16662b870dd71d2763b2fc6e5d6da9440a45b679230f81ae6266b77527f0",
+      "serverCsvSHA256": "a8b1c1ffd5e2b0fbf0d11d7aee79c6313e8edbf946294cd32703c44701222f0c"
+    },
+    "Vesna-R3-A-7ee65658-knee-turn-r-broad-front": {
+      "frames": 1,
+      "firstSha256": "fec084a5d468aa3c10bdd1b8b9bcf5fb3adb4d433d98ef06ba296ac3614636af",
+      "lastSha256": "fec084a5d468aa3c10bdd1b8b9bcf5fb3adb4d433d98ef06ba296ac3614636af",
+      "firstSource": 8.966666667,
+      "lastSource": 8.966666667,
+      "maxLandmarkAbsError": 1.7075855396342376e-07,
+      "framesCsvSHA256": "d0354b2ea8a7b6c28dcd44fa7b6966cafba33aaced2bfee293f7ed257f557cea",
+      "serverCsvSHA256": "7751a1cc15da75eb4df90d72377711a9f7f624a569c972740eab18f5fdda04e9"
+    },
+    "Vesna-R3-A-7ee65658-knee-turn-r-broad-feet": {
+      "frames": 1,
+      "firstSha256": "6e2149e2e788f910f7e0fa6ec39342ad1d5f83be7482a1fe43aad90f6162af9f",
+      "lastSha256": "6e2149e2e788f910f7e0fa6ec39342ad1d5f83be7482a1fe43aad90f6162af9f",
+      "firstSource": 8.966666667,
+      "lastSource": 8.966666667,
+      "maxLandmarkAbsError": 1.7075855396342376e-07,
+      "framesCsvSHA256": "32ad4cbe50ef2e35343343b5123d0b24a6b4c4553bb70689054f8767eabaa45b",
+      "serverCsvSHA256": "f862f6607b734c26bb0d0f98c3e813c8110db29a6569eb6dd2ae167f85e1bb28"
+    },
+    "Vesna-R3-A-7ee65658-knee-turn-l-broad-front": {
+      "frames": 2,
+      "firstSha256": "b5fca5e2d9cd3d12bd2be915412de01255b16667e329a1ad98f05bdf1fceae14",
+      "lastSha256": "2a71cf32a5ddb92b0b068fe0db9bbf230d55681d57f167792ff48e0ac77f6911",
+      "firstSource": 8.008114583,
+      "lastSource": 8.008333333,
+      "maxLandmarkAbsError": 2.1302243169429858e-07,
+      "framesCsvSHA256": "f1f47784dab6d5c840b48bc876e43cd57655b81bcfbbc7e10472d08390d28eb7",
+      "serverCsvSHA256": "185e6602614d739793c8ddbe5de3699b95a4d278d074f658b8482864fe2d6971"
+    },
+    "Vesna-R3-A-7ee65658-knee-turn-l-broad-feet": {
+      "frames": 2,
+      "firstSha256": "5c5f914d91ee943b72b3a695aa42460fb25584aa89ea41f382d8bc291c5c857c",
+      "lastSha256": "a026fc33fb202a61fa6380b67d09d70ec12395772011c7cc46da2a3573803dfb",
+      "firstSource": 8.0083098955,
+      "lastSource": 8.008333333,
+      "maxLandmarkAbsError": 2.1302243169429858e-07,
+      "framesCsvSHA256": "6fe19e996bfb2ba0432bc68dd37740029061c2611293bdeb1da840475cecf570",
+      "serverCsvSHA256": "ef8eae3b896a5d5dd6b03db58ec4c2e115dbd94ad5e680925127a6d4956a65e9"
+    },
+    "Vesna-R3-A-7ee65658-opposite-turn-upper-export-feet": {
+      "frames": 1,
+      "firstSha256": "be0124b4da66899b9046c60fe0f73f89acd4f7f33c4706c926be1f0f3b5db259",
+      "lastSha256": "be0124b4da66899b9046c60fe0f73f89acd4f7f33c4706c926be1f0f3b5db259",
+      "firstSource": 7.8625,
+      "lastSource": 7.8625,
+      "maxLandmarkAbsError": 1.634199264799463e-07,
+      "framesCsvSHA256": "7c46d7c345f0acc637f1cec742404e389c59a3ad4282f2873ca74ec99a3bc6fc",
+      "serverCsvSHA256": "e0e29c6c12548f6d7728ca3f9700a6521305830601f90bd1cb9ec985dfd064a7"
+    },
+    "Vesna-R3-A-7ee65658-opposite-turn-upper-export-vesna-feet-detail": {
+      "frames": 1,
+      "firstSha256": "eed7eb8dd9d87c47702fa43cbfa2f505aa78b61a1b74ccd97866946844356927",
+      "lastSha256": "eed7eb8dd9d87c47702fa43cbfa2f505aa78b61a1b74ccd97866946844356927",
+      "firstSource": 7.8625,
+      "lastSource": 7.8625,
+      "maxLandmarkAbsError": 1.634199264799463e-07,
+      "framesCsvSHA256": "04fdd80a904b65ee52f19a64f23dd4ece3a589e33b6ca18c4d41bbb094748a65",
+      "serverCsvSHA256": "a631e1ea26e7dae4641e2d81f751dcf7b70368f38f1a7bf14bd44654499144af"
+    },
+    "Vesna-R3-A-7ee65658-opposite-turn-upper-export-vesna-path": {
+      "frames": 1,
+      "firstSha256": "990afce695e043868aa27f2bac7aa911d163ded51dce9b7aa081c0a5d196933b",
+      "lastSha256": "990afce695e043868aa27f2bac7aa911d163ded51dce9b7aa081c0a5d196933b",
+      "firstSource": 7.8625,
+      "lastSource": 7.8625,
+      "maxLandmarkAbsError": 1.634199264799463e-07,
+      "framesCsvSHA256": "d62fe0d98f48d82b3aa7de6a8e3440a320b543939184b3e9cab2a73345679e30",
+      "serverCsvSHA256": "eaff02b9851f55b538e72b4a066740e950df1c6bca7d95c0569037ed0af235e9"
+    },
+    "Vesna-R3-A-7ee65658-opposite-turn-sole-worst-feet": {
+      "frames": 1,
+      "firstSha256": "c84f8be9c641a6ee105e10a745d795e4f5ad0b20752adcabdc96b4bc67cc2db3",
+      "lastSha256": "c84f8be9c641a6ee105e10a745d795e4f5ad0b20752adcabdc96b4bc67cc2db3",
+      "firstSource": 8.508333333,
+      "lastSource": 8.508333333,
+      "maxLandmarkAbsError": 1.89740944733785e-07,
+      "framesCsvSHA256": "a5a5c3b614385ab92cec2ded538b578d55cdc536229e7ce02e7b04ab9f212483",
+      "serverCsvSHA256": "a6e269b49b42115b1b21ee8cbf0d7a5e7e1885472a5b729e33787d1a6e4cd142"
+    },
+    "Vesna-R3-A-7ee65658-opposite-turn-sole-worst-vesna-feet-detail": {
+      "frames": 1,
+      "firstSha256": "920e42435107c635a793b0887710d50a046d059b0bd592c86fb0e3e29776a6ce",
+      "lastSha256": "920e42435107c635a793b0887710d50a046d059b0bd592c86fb0e3e29776a6ce",
+      "firstSource": 8.508333333,
+      "lastSource": 8.508333333,
+      "maxLandmarkAbsError": 1.89740944733785e-07,
+      "framesCsvSHA256": "0c6bf7a577d57bfa9c062103f978bf89d618d3b98dec75b573e313fdef9120f4",
+      "serverCsvSHA256": "cbd92b921edf60a52780c729f43c94da3b1c1baa07125ab3cefcbb3e8c827305"
+    },
+    "Vesna-R3-A-7ee65658-opposite-ankle-turn-l-feet": {
+      "frames": 1,
+      "firstSha256": "152a1d61767afe4da6c2e832f1d919f706b076ccb5d330885abc32e88c7a341d",
+      "lastSha256": "152a1d61767afe4da6c2e832f1d919f706b076ccb5d330885abc32e88c7a341d",
+      "firstSource": 8.295833333,
+      "lastSource": 8.295833333,
+      "maxLandmarkAbsError": 1.471352106818813e-07,
+      "framesCsvSHA256": "ca40d93ced9f49a96baf1d54f9263eaaacbb66367558bf97abb1781f8f182fba",
+      "serverCsvSHA256": "04d236c1127520ee48b213a8b8aa12a6137ef2db105c292732ab31cad320bc45"
+    },
+    "Vesna-R3-A-7ee65658-opposite-ankle-turn-l-vesna-feet-detail": {
+      "frames": 1,
+      "firstSha256": "2445dd1cec917fc44eb65ec9bd9d6916697f1a2fc4d71021eff3786cd1a3001c",
+      "lastSha256": "2445dd1cec917fc44eb65ec9bd9d6916697f1a2fc4d71021eff3786cd1a3001c",
+      "firstSource": 8.295833333,
+      "lastSource": 8.295833333,
+      "maxLandmarkAbsError": 1.471352106818813e-07,
+      "framesCsvSHA256": "30f854845ec7e7291292c728d7da92f311d29e830d6323a4de6e73502ef69f76",
+      "serverCsvSHA256": "bf536bc3599bffe1a7d46278d7b09b2f289aae49182840a394e03a3cfb87ce49"
+    },
+    "Vesna-R3-A-7ee65658-opposite-ankle-turn-r-feet": {
+      "frames": 2,
+      "firstSha256": "7f6b7f001da9c2abc0bec4c6f4b1dcbfcedc388862fac6b02d3bc714c6b65572",
+      "lastSha256": "8d1f8811da7d4288920e5a34958e6f1a093f211d7f04665e99d4b255c1b5dbc7",
+      "firstSource": 8.861695312500002,
+      "lastSource": 8.8625,
+      "maxLandmarkAbsError": 2.0371246023387357e-07,
+      "framesCsvSHA256": "5bc516d9d8b0314c0d94a131f4dc8c054f1de00d94e71f7348605e4d68503714",
+      "serverCsvSHA256": "5b5e5a860f3016baf7f3a135ddbe097de3a1a68117796ce0033b7d2ad0507a71"
+    },
+    "Vesna-R3-A-7ee65658-opposite-ankle-turn-r-vesna-feet-detail": {
+      "frames": 1,
+      "firstSha256": "be9b9c52063739f26967c61c24aeb87c5acdfbe4b6654cc941766a4e06b5a200",
+      "lastSha256": "be9b9c52063739f26967c61c24aeb87c5acdfbe4b6654cc941766a4e06b5a200",
+      "firstSource": 8.8625,
+      "lastSource": 8.8625,
+      "maxLandmarkAbsError": 1.7806118535190762e-07,
+      "framesCsvSHA256": "68fa092e89c7c5f2654b645193a9d8a204257cc72d037e8b19a0b1880b1eb96a",
+      "serverCsvSHA256": "3ebe6b96992422ff951be6a1cc61ed5ed43c973c7301bd16b03c2adfda5704d8"
+    },
+    "Vesna-R3-A-7ee65658-opposite-ankle-turn-new-max-feet": {
+      "frames": 2,
+      "firstSha256": "65b7daf3fca8baf6f698b1795b29c29133532ff17ab3ef07ffc8efe3dace7651",
+      "lastSha256": "ef7d4406ca18294c81f979d29579a712f0c3d612ed2c771fabd1b1ba4158d0b8",
+      "firstSource": 8.841252604500001,
+      "lastSource": 8.841666667,
+      "maxLandmarkAbsError": 2.613828087305592e-07,
+      "framesCsvSHA256": "68d1f85f35bd10f2749c0b24edc32051298c8152e833145f350047b74949ebf5",
+      "serverCsvSHA256": "894b6d6240003f544160d80097caa40ecb9b60adb93701573dc2dfd4891d0493"
+    },
+    "Vesna-R3-A-7ee65658-opposite-ankle-turn-new-max-vesna-feet-detail": {
+      "frames": 1,
+      "firstSha256": "9c1f6f4c815cbec06ad525ba8d87f2298be0e7996f5a0942e17200b899583e1e",
+      "lastSha256": "9c1f6f4c815cbec06ad525ba8d87f2298be0e7996f5a0942e17200b899583e1e",
+      "firstSource": 8.841666667,
+      "lastSource": 8.841666667,
+      "maxLandmarkAbsError": 2.613828087305592e-07,
+      "framesCsvSHA256": "79fdb1bb7e69a7b03a1a8fd8df785c6bc64683b3fe1f1b958f544a3fd66ba4d8",
+      "serverCsvSHA256": "d79ba2d3f1aa3885ad8c80df94c780f974d62af2fed5f5a512d50e64d0d42264"
+    },
+    "Vesna-R3-A-7ee65658-opposite-turn-hot-gather-boot-min-vesna-path": {
+      "frames": 1,
+      "firstSha256": "5d0175b3f97eee3e78a34b89523487f6413efe797943129af9cf9786cdaa783b",
+      "lastSha256": "5d0175b3f97eee3e78a34b89523487f6413efe797943129af9cf9786cdaa783b",
+      "firstSource": 8.370833333,
+      "lastSource": 8.370833333,
+      "maxLandmarkAbsError": 2.047893730150463e-07,
+      "framesCsvSHA256": "678a89f6a5d0fe324b98887155532e792945d79615d5963a7707847f455e2361",
+      "serverCsvSHA256": "ad8512fdfb90153d8108061f5cd09ec1041122bb0e424a129ba3221d73c5e41a"
+    },
+    "Vesna-R3-A-7ee65658-opposite-turn-hot-gather-boot-min-vesna-feet-detail": {
+      "frames": 1,
+      "firstSha256": "57a6ba5ee8f5b472fa996eab5fa847afca4f10e6e8dbfbd15c3b018b6395febb",
+      "lastSha256": "57a6ba5ee8f5b472fa996eab5fa847afca4f10e6e8dbfbd15c3b018b6395febb",
+      "firstSource": 8.370833333,
+      "lastSource": 8.370833333,
+      "maxLandmarkAbsError": 2.047893730150463e-07,
+      "framesCsvSHA256": "a1ce16d718b8184250cc401d9ee3049505433576261834ee06b120cef186e0e4",
+      "serverCsvSHA256": "8abd07ea7cb0060e33b0641815f5fb66578beb73887419ff9717930c49236f4b"
+    },
+    "Vesna-R3-A-7ee65658-opposite-knee-turn-r-broad-front": {
+      "frames": 1,
+      "firstSha256": "8f1b09bce508b3cd47d56e07ae483b46857ab06009b8aae45e90cb3977dce057",
+      "lastSha256": "8f1b09bce508b3cd47d56e07ae483b46857ab06009b8aae45e90cb3977dce057",
+      "firstSource": 8.966666667,
+      "lastSource": 8.966666667,
+      "maxLandmarkAbsError": 1.669313292040897e-07,
+      "framesCsvSHA256": "4b75a63e8cb05a564b8d4b2d440981b3bcb5b24a7820da7ee8633efed4303189",
+      "serverCsvSHA256": "27adbf33d97efd83609cebb6d8ace220342f12a80c306118ccaeeabab1b1c7ee"
+    },
+    "Vesna-R3-A-7ee65658-opposite-knee-turn-r-broad-feet": {
+      "frames": 1,
+      "firstSha256": "127cc8d1c0c4f7360399a424d68cacd13d3fcab570862e40215ae1f4c6f9b56a",
+      "lastSha256": "127cc8d1c0c4f7360399a424d68cacd13d3fcab570862e40215ae1f4c6f9b56a",
+      "firstSource": 8.966666667,
+      "lastSource": 8.966666667,
+      "maxLandmarkAbsError": 1.669313292040897e-07,
+      "framesCsvSHA256": "6aea76c88c8086158d36f02465f0e88429c8996f6aac4a33703e84b7e8ea050b",
+      "serverCsvSHA256": "2d0902a0d2859c95959eed2051e5afd064794cc1ec157971c9774fdc5e75c1f0"
+    },
+    "Vesna-R3-A-7ee65658-opposite-knee-turn-l-broad-front": {
+      "frames": 1,
+      "firstSha256": "ad87c0283a61d528e300cb04d4cddb36f9f6055c2b187d189a3d010ca1222fe5",
+      "lastSha256": "ad87c0283a61d528e300cb04d4cddb36f9f6055c2b187d189a3d010ca1222fe5",
+      "firstSource": 8.008333333,
+      "lastSource": 8.008333333,
+      "maxLandmarkAbsError": 1.471352106818813e-07,
+      "framesCsvSHA256": "9a52edaca24e7a9c4e3bfa5a3ea27c44b09ce1f4531b50cb7cf207cb6b42cc97",
+      "serverCsvSHA256": "e8ee0cc3680df7220ede7869fe641f636404391f41d0da172b55f75f1d0fc8e4"
+    },
+    "Vesna-R3-A-7ee65658-opposite-knee-turn-l-broad-feet": {
+      "frames": 1,
+      "firstSha256": "c5f1b93ad6cd6e8054b6fcbd9fe486e78308490f2d36de85c57ee6b18ab01371",
+      "lastSha256": "c5f1b93ad6cd6e8054b6fcbd9fe486e78308490f2d36de85c57ee6b18ab01371",
+      "firstSource": 8.008333333,
+      "lastSource": 8.008333333,
+      "maxLandmarkAbsError": 1.471352106818813e-07,
+      "framesCsvSHA256": "20d73a58463fb502327c68c1187fc9a9153187b599906c613c409ef65e429c39",
+      "serverCsvSHA256": "d230409110c4a05e7fa039a8afe5dbc237bc685c000d9dfd3cd4a8e7e901b678"
+    },
+    "Vesna-R3-A-7ee65658-turn-upper-authored-vesna-feet-detail": {
+      "frames": 1,
+      "firstSha256": "44c21d12f0ee61493ad797cc830cdbbe7f1e696cb0d41677b2f94692c92e4595",
+      "lastSha256": "44c21d12f0ee61493ad797cc830cdbbe7f1e696cb0d41677b2f94692c92e4595",
+      "firstSource": 7.85,
+      "lastSource": 7.85,
+      "maxLandmarkAbsError": 2.0486305629674462e-07,
+      "framesCsvSHA256": "eef7ef227e99e4e6b9d6dede786739ef10ab95c7c7891a8f710cd1834136569d",
+      "serverCsvSHA256": "4d0a8f6e2ee7809fcf715f177120079c218a95f08d973a804fcf46309890b19e"
+    },
+    "Vesna-R3-A-7ee65658-ankle-walk-r-feet": {
+      "frames": 1,
+      "firstSha256": "79ee675042ec41c3961fb6da043c9e9f92d824426d080d0437925cfc6c98fb48",
+      "lastSha256": "79ee675042ec41c3961fb6da043c9e9f92d824426d080d0437925cfc6c98fb48",
+      "firstSource": 3.254166667,
+      "lastSource": 3.254166667,
+      "maxLandmarkAbsError": 1.9626722291832266e-07,
+      "framesCsvSHA256": "b7dd9482d67965f2cdef9c233c1b3c33ed1f4cdc535a25f54853531248027e4f",
+      "serverCsvSHA256": "71a17a6d27ad392cf71b161c740677d5ef2d067898e19eee27ab0aa75cf7e1e3"
+    },
+    "Vesna-R3-A-7ee65658-ankle-walk-r-vesna-feet-detail": {
+      "frames": 1,
+      "firstSha256": "08a67caa9cbf03e0d7c477df0a0dc2b1e866b0fe21339b081fa47f12057c6f66",
+      "lastSha256": "08a67caa9cbf03e0d7c477df0a0dc2b1e866b0fe21339b081fa47f12057c6f66",
+      "firstSource": 3.254166667,
+      "lastSource": 3.254166667,
+      "maxLandmarkAbsError": 1.9626722291832266e-07,
+      "framesCsvSHA256": "cd5127ee968d02f135a34826e2b4f5d5beee8c33a33b17581440cdf260b6e1fc",
+      "serverCsvSHA256": "b0e1a731d561f45833dd2b5890ca60fdced030580cead9b0ec388621a018a30b"
+    },
+    "Vesna-R3-A-7ee65658-ankle-walk-l-vesna-feet-detail": {
+      "frames": 1,
+      "firstSha256": "6c4911a2a821ae0bbd25d806e56b2a18db74251fc96bd34f9f81525cbd9bb196",
+      "lastSha256": "6c4911a2a821ae0bbd25d806e56b2a18db74251fc96bd34f9f81525cbd9bb196",
+      "firstSource": 2.65,
+      "lastSource": 2.65,
+      "maxLandmarkAbsError": 1.886486415969557e-07,
+      "framesCsvSHA256": "45ae7d8fba08533c03a6b156637ee91d265581cce359f50d9ab525359123f13f",
+      "serverCsvSHA256": "27c393631529a952ebf7428ec518d1f482fd6905a10bff19254cd6724b4049bc"
+    },
+    "Vesna-R3-A-7ee65658-ankle-brake-feet": {
+      "frames": 1,
+      "firstSha256": "a12da1ff84f731675315ef26acb6d5bebdeb735dba7be2c9fc1f9c372fa757a5",
+      "lastSha256": "a12da1ff84f731675315ef26acb6d5bebdeb735dba7be2c9fc1f9c372fa757a5",
+      "firstSource": 6.4375,
+      "lastSource": 6.4375,
+      "maxLandmarkAbsError": 1.654031933639999e-07,
+      "framesCsvSHA256": "29580f6f91756ad3e5766001d8bf954c0adb786ca59b54c6922f5ac1db24492b",
+      "serverCsvSHA256": "fe933bb80013ee1492d7e48ef821bf1470a28e43fa164d1a0114a06eac72ae93"
+    },
+    "Vesna-R3-A-7ee65658-ankle-brake-vesna-feet-detail": {
+      "frames": 1,
+      "firstSha256": "62bedb86f56b868d4f58066023269e0ffa1e6577f23b9a9e963028906fe7a4ea",
+      "lastSha256": "62bedb86f56b868d4f58066023269e0ffa1e6577f23b9a9e963028906fe7a4ea",
+      "firstSource": 6.4375,
+      "lastSource": 6.4375,
+      "maxLandmarkAbsError": 1.654031933639999e-07,
+      "framesCsvSHA256": "61d46021273bd96b977527b3cc8503166a866a79b7c17b91aa79bde0c6d116fc",
+      "serverCsvSHA256": "e0efe0057899ec234948d41505db86e66e8d6c1e968736dc2863a79740f56c8b"
+    },
+    "Vesna-R3-A-7ee65658-knee-walk-r-front": {
+      "frames": 1,
+      "firstSha256": "ca503f66ae109ede4ada2a0e896906efb82990e33f8e443b8e174ce36cb045a8",
+      "lastSha256": "ca503f66ae109ede4ada2a0e896906efb82990e33f8e443b8e174ce36cb045a8",
+      "firstSource": 3.566666667,
+      "lastSource": 3.566666667,
+      "maxLandmarkAbsError": 1.8784605515520525e-07,
+      "framesCsvSHA256": "f35d97d89440f0dd3e2ea49ed9939a262aba7b6e390896e142e065ed1553c647",
+      "serverCsvSHA256": "dbbdf7c695289cb2ff7469065b37f393a1345ab68511446f3dbb496c7af9ea79"
+    },
+    "Vesna-R3-A-7ee65658-knee-walk-r-three": {
+      "frames": 1,
+      "firstSha256": "0cc3b7f4e827891270d1dcc07475e81f1b0efaae8adaebc2447e3e4e5fee1b3d",
+      "lastSha256": "0cc3b7f4e827891270d1dcc07475e81f1b0efaae8adaebc2447e3e4e5fee1b3d",
+      "firstSource": 3.566666667,
+      "lastSource": 3.566666667,
+      "maxLandmarkAbsError": 1.8784605515520525e-07,
+      "framesCsvSHA256": "76f385b0d2f2a7ed558881a3be12e7a1f61ba11dae650236603f143a94aa71a7",
+      "serverCsvSHA256": "992edac6645c24bb69567cfa7dcec0a77dc93f4994f1c2d56f3b6d194bb67329"
+    },
+    "Vesna-R3-A-7ee65658-knee-walk-l-front": {
+      "frames": 2,
+      "firstSha256": "38486d4d8201e9ad383147776230151c8e2b82b956a7c7670de64e89f2c19f7b",
+      "lastSha256": "8bd390e96806b20a73593d58e1b1006edf1975d7109e0b8b81478976a6ad7d16",
+      "firstSource": 2.9615,
+      "lastSource": 2.9625,
+      "maxLandmarkAbsError": 1.6456158391520148e-07,
+      "framesCsvSHA256": "36be03421e45dc7b414679ed78de65aa72817ffe330fe7c9aeb85057d6f4ca50",
+      "serverCsvSHA256": "3470fe33e55a2f7ab1ceab3d33c62946c6bf84313f036840050c4ed88bc2d5bc"
+    },
+    "Vesna-R3-A-7ee65658-knee-walk-l-three": {
+      "frames": 1,
+      "firstSha256": "bfd8e960c6c48023fd42dbbebdff00f79d8f5b79583a410b9fc5aaee7c1d7887",
+      "lastSha256": "bfd8e960c6c48023fd42dbbebdff00f79d8f5b79583a410b9fc5aaee7c1d7887",
+      "firstSource": 2.9625,
+      "lastSource": 2.9625,
+      "maxLandmarkAbsError": 1.610307549526624e-07,
+      "framesCsvSHA256": "35189ec7d412fe1a230fd7ef4ed2067dbd2c0fcbcba3024d59b8498f310462a0",
+      "serverCsvSHA256": "bb0625e7e7ee33efcabbab05dce5c620be21262548fd4f6d53d8b9dcebecd50e"
+    },
+    "Vesna-R3-A-7ee65658-elbow-inspect-l-front": {
+      "frames": 2,
+      "firstSha256": "9f20005281e0c4828ee1722c6ac55dd9c3c3d7c166f42061f40b34ec3d6a4625",
+      "lastSha256": "613c49c5bf538ec66d5d0f65d8983d93a16af6fdf8600d727fde9de097be4270",
+      "firstSource": 13.157528645500001,
+      "lastSource": 13.158333333,
+      "maxLandmarkAbsError": 1.533728806180079e-07,
+      "framesCsvSHA256": "384b205b3cd875ad277c48c8369490a6e7a5160d97922f86eb7d39c87ca3e04b",
+      "serverCsvSHA256": "4827ca2d3eb9afaebb6b81131b7f0b78ef4b1f125ecba7475615f2039c91571a"
+    },
+    "Vesna-R3-A-7ee65658-elbow-inspect-l-back": {
+      "frames": 1,
+      "firstSha256": "a5da20c769ae6be9f59f5bc7bbba9d57804756ef47c9ad57a477ff32babe0c3e",
+      "lastSha256": "a5da20c769ae6be9f59f5bc7bbba9d57804756ef47c9ad57a477ff32babe0c3e",
+      "firstSource": 13.158333333,
+      "lastSource": 13.158333333,
+      "maxLandmarkAbsError": 1.507526263822001e-07,
+      "framesCsvSHA256": "0b934c88cc72539e407fb6c748591739f4c9936eaf82be890b5511e51ff9e318",
+      "serverCsvSHA256": "4e795732933a1ecc88209152c9390b5ee556a137fb754eb2dfe407dab425601b"
+    },
+    "Vesna-R3-A-7ee65658-elbow-inspect-l-vesna-glass": {
+      "frames": 1,
+      "firstSha256": "75fd6e3a6a4fa6bba4924ca978d4fc457adf5c9045c577b24963d06c325db01b",
+      "lastSha256": "75fd6e3a6a4fa6bba4924ca978d4fc457adf5c9045c577b24963d06c325db01b",
+      "firstSource": 13.158333333,
+      "lastSource": 13.158333333,
+      "maxLandmarkAbsError": 1.507526263822001e-07,
+      "framesCsvSHA256": "934c43df57a021d2490e88adc36df0a49e706183da674909f8e6e25e3a1830c7",
+      "serverCsvSHA256": "37bdf237e31d8a795ea106aed2810d2f0fd545d96c5fbbb31467cebb17d64ad4"
+    },
+    "Vesna-R3-A-7ee65658-elbow-inspect-l-vesna-glass-alt": {
+      "frames": 1,
+      "firstSha256": "8e900711401ae4689c8f0c2f2080df38c745805f9688ab63101c4cb50603ecba",
+      "lastSha256": "8e900711401ae4689c8f0c2f2080df38c745805f9688ab63101c4cb50603ecba",
+      "firstSource": 13.158333333,
+      "lastSource": 13.158333333,
+      "maxLandmarkAbsError": 1.507526263822001e-07,
+      "framesCsvSHA256": "6c7e656ca47e10792027ab6d6aca94bae54872b359e593ba9172c32cea1310ff",
+      "serverCsvSHA256": "825bb1ff66d1d69562c6bf369927a3b39c3042ee521b42b55523918170821700"
+    },
+    "Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-front": {
+      "frames": 1,
+      "firstSha256": "2eb761da89d5f4eb11827f75a895a8cb03302a225ab301b073f500d59d695a76",
+      "lastSha256": "2eb761da89d5f4eb11827f75a895a8cb03302a225ab301b073f500d59d695a76",
+      "firstSource": 11.066666667,
+      "lastSource": 11.066666667,
+      "maxLandmarkAbsError": 2.1048730047823483e-07,
+      "framesCsvSHA256": "83495782e96d892e137b81e37ed81d5ad3b13c2eaa77ad8a2a02500f39ed6bc0",
+      "serverCsvSHA256": "10d14af26328d148670dd8fd47f8011492f392115c17226e0dab43a8624f128e"
+    },
+    "Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-back": {
+      "frames": 2,
+      "firstSha256": "e7a5c7732ab2d6c81b6e5ffef64bf781dcad1251dc32120de08d1e8e8f8ce94e",
+      "lastSha256": "ec8978bd5fb59be5f12654adf715d4f1c3971f9a16ee5f530fa2342e9b06940f",
+      "firstSource": 11.0666432295,
+      "lastSource": 11.066666667,
+      "maxLandmarkAbsError": 2.1689643858735508e-07,
+      "framesCsvSHA256": "12fa0abc4a1bdcb81a668e73de1ec6e072ea13536b138f37f1209b5c916bcf99",
+      "serverCsvSHA256": "7ec32566d52f51e1298fb546cb0443126f057f1b386285e4ea54968efaa71078"
+    },
+    "Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-vesna-glass": {
+      "frames": 1,
+      "firstSha256": "ec12ff8aff61f0a40665bcbf4a6c526f57f65d371a2b5801fad9930919138178",
+      "lastSha256": "ec12ff8aff61f0a40665bcbf4a6c526f57f65d371a2b5801fad9930919138178",
+      "firstSource": 11.066666667,
+      "lastSource": 11.066666667,
+      "maxLandmarkAbsError": 2.1048730047823483e-07,
+      "framesCsvSHA256": "ff095aa1e750dc0ccbc5ad2bc0e9d5654dd0207c05d7a45c9c5a6be1cc343cec",
+      "serverCsvSHA256": "92625b88ea23af6e7a6ba8a52cc6d7cb91b0762f84edf194e70c3ccf3b2e831a"
+    },
+    "Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-vesna-glass-alt": {
+      "frames": 1,
+      "firstSha256": "01e8fab8ae4e0753b4dc22043c4c3d619c575115e1d6e70506155768e3f08417",
+      "lastSha256": "01e8fab8ae4e0753b4dc22043c4c3d619c575115e1d6e70506155768e3f08417",
+      "firstSource": 11.066666667,
+      "lastSource": 11.066666667,
+      "maxLandmarkAbsError": 2.1048730047823483e-07,
+      "framesCsvSHA256": "0f0e23e6242604ba22247aab2bcf54c092785713104ef97c536c5e938824ec02",
+      "serverCsvSHA256": "347282dfa53bc1bc44ea6e86f2925c0e5d1bf1340d8a2ca6dec77a4dced319e2"
+    },
+    "Vesna-R3-A-7ee65658-elbow-blow-r-front": {
+      "frames": 1,
+      "firstSha256": "6a37dcf240859207137995f7879d47b7824300d9c5ac16ccf8219c94a9f46225",
+      "lastSha256": "6a37dcf240859207137995f7879d47b7824300d9c5ac16ccf8219c94a9f46225",
+      "firstSource": 17.345833333,
+      "lastSource": 17.345833333,
+      "maxLandmarkAbsError": 1.5132539488149632e-07,
+      "framesCsvSHA256": "971cd4f1b49c51fc88ccc331157a5fecae24b1b0bac61bf842fb4c1fbe68c50e",
+      "serverCsvSHA256": "52ac0e9e184fbf1220a27f1ce97f6b356d7221c195fe2025ad8e20444122eb97"
+    },
+    "Vesna-R3-A-7ee65658-elbow-blow-r-back": {
+      "frames": 2,
+      "firstSha256": "29213630e79dcc8e079a63878629c5944e20b4535c7bda9aba9672812e838e95",
+      "lastSha256": "48b981534124b3182f7c5d2dab37f1256992d54278acd493d7e9a24bde54addf",
+      "firstSource": 17.3454192705,
+      "lastSource": 17.345833333,
+      "maxLandmarkAbsError": 1.5132539488149632e-07,
+      "framesCsvSHA256": "9f11ccd543e2f6eec20b92efdc813ba218425cd6f38310960c27123225adfa51",
+      "serverCsvSHA256": "28cd913e17197e041b210daff85c945873185dd9aaec0abb02f0dac0ea295f15"
+    },
+    "Vesna-R3-A-7ee65658-elbow-blow-r-vesna-pipe-alt": {
+      "frames": 1,
+      "firstSha256": "90c32b693ebcd8317e3c9edc15f9868d849ddd9912d457dc75cd429f04eaf24b",
+      "lastSha256": "90c32b693ebcd8317e3c9edc15f9868d849ddd9912d457dc75cd429f04eaf24b",
+      "firstSource": 17.345833333,
+      "lastSource": 17.345833333,
+      "maxLandmarkAbsError": 1.5132539488149632e-07,
+      "framesCsvSHA256": "ab60aa6b312af1604b4d47b247902f76994fbccbb8582ee1b6e3b556b9b58efd",
+      "serverCsvSHA256": "8d022461c62d2f596a3ecb0524dc86655e9c2c8e3bd4f6a72f4cd76fa14cdde7"
+    },
+    "Vesna-R3-A-7ee65658-elbow-blow-r-new-max-front": {
+      "frames": 1,
+      "firstSha256": "792294f13c89e3071a53e9cf5cc1dd48276ed2ea4d6a38e8a4526ace71af2622",
+      "lastSha256": "792294f13c89e3071a53e9cf5cc1dd48276ed2ea4d6a38e8a4526ace71af2622",
+      "firstSource": 17.4875,
+      "lastSource": 17.4875,
+      "maxLandmarkAbsError": 1.5640942763184285e-07,
+      "framesCsvSHA256": "4a0c3530c3bc44feb22f4467e8bb79b0855a854bd921918f8829cf19e52630a2",
+      "serverCsvSHA256": "9c8096acd4f9fc099c2d81c7207a148f1fa5d27cd95e7cf8d0e98ff15789914e"
+    },
+    "Vesna-R3-A-7ee65658-elbow-blow-r-new-max-back": {
+      "frames": 1,
+      "firstSha256": "db0b46a695ce852e296bc35a7fa8fae1ffe7a0bc8cac9599b70f166d63d4c318",
+      "lastSha256": "db0b46a695ce852e296bc35a7fa8fae1ffe7a0bc8cac9599b70f166d63d4c318",
+      "firstSource": 17.4875,
+      "lastSource": 17.4875,
+      "maxLandmarkAbsError": 1.5640942763184285e-07,
+      "framesCsvSHA256": "62d92869241f60076af37e7b55fcd92f6f139c0c552ce20165ac823a551e128a",
+      "serverCsvSHA256": "afbfd88a31d821fa6c0cd1d60a293cbaa76d21c047863c136da50c9899254dbe"
+    },
+    "Vesna-R3-A-7ee65658-elbow-blow-r-new-max-vesna-pipe": {
+      "frames": 1,
+      "firstSha256": "84e4925f712162eccafb5b0f703dcc812219d7a8633045cc80e217d534c0e551",
+      "lastSha256": "84e4925f712162eccafb5b0f703dcc812219d7a8633045cc80e217d534c0e551",
+      "firstSource": 17.4875,
+      "lastSource": 17.4875,
+      "maxLandmarkAbsError": 1.5640942763184285e-07,
+      "framesCsvSHA256": "42ce0a40570a2950002413ca647e798cdfd709b67fe8291dd699f68ebbb5ecfb",
+      "serverCsvSHA256": "3612524cc524fd7d3437e75e59bb76bac86e05186879665ba7cfd52df7aa3bc1"
+    },
+    "Vesna-R3-A-7ee65658-elbow-blow-r-new-max-vesna-pipe-alt": {
+      "frames": 2,
+      "firstSha256": "b13092112c3a996beca7ad9e0072e7265a2a0e5b9cfd2f0d290827e7fd474fbb",
+      "lastSha256": "c0b74d020f2ecad4b5c28e22f40e0106c3cd985954f0cd9176f83acfba863fc5",
+      "firstSource": 17.487085937499998,
+      "lastSource": 17.4875,
+      "maxLandmarkAbsError": 2.100183849051973e-07,
+      "framesCsvSHA256": "5bedea760920df17c4195da172c9890bffa3bd0f30b3efbe945e622298733a19",
+      "serverCsvSHA256": "a569a600bcb8b21bb1f71de22d82e03aa70e18557fd1b80e3be25c77701c5999"
+    },
+    "Vesna-R3-A-7ee65658-wrist-blow-r-vesna-pipe": {
+      "frames": 2,
+      "firstSha256": "f8044e701802856656125a335e631c93853c5687dd2379cf1e4777b54e0efd98",
+      "lastSha256": "22d5fe7d3f2ac8bcbf4eb14465002c20cc969fb13d0a60b84af1377d811c5978",
+      "firstSource": 16.2499765625,
+      "lastSource": 16.25,
+      "maxLandmarkAbsError": 2.060306911744192e-07,
+      "framesCsvSHA256": "09bdb8cdf35bdc5d9b23d437b3129335f321486111de5f4270bead8649d534af",
+      "serverCsvSHA256": "4a1ab89b4fee5bcc87fab9e3070396966b6da16df7d81f5aafb48db31080cfbb"
+    },
+    "Vesna-R3-A-7ee65658-wrist-blow-r-vesna-pipe-alt": {
+      "frames": 1,
+      "firstSha256": "45c0238d451e1053e8faba726bd166ad8e2d94afc3c43bb36e8c1eb9061ba8f1",
+      "lastSha256": "45c0238d451e1053e8faba726bd166ad8e2d94afc3c43bb36e8c1eb9061ba8f1",
+      "firstSource": 16.25,
+      "lastSource": 16.25,
+      "maxLandmarkAbsError": 1.9992921806988306e-07,
+      "framesCsvSHA256": "8adebf0c9c375ac2a767110bcba11ed0950bb2f4ba58bc4497d3eab4852b9db5",
+      "serverCsvSHA256": "3a5ce198c525c47cc6392b4c36d5ac6139468c0b22c2e790e0fa770275430e1e"
+    },
+    "Vesna-R3-A-7ee65658-glass-primary-vesna-glass": {
+      "frames": 1,
+      "firstSha256": "e3d221c0c21cbefbf6dbe020fc74f00991dbd471d6fa03d4df38633c9c973bff",
+      "lastSha256": "e3d221c0c21cbefbf6dbe020fc74f00991dbd471d6fa03d4df38633c9c973bff",
+      "firstSource": 11.45,
+      "lastSource": 11.45,
+      "maxLandmarkAbsError": 1.793067809785498e-07,
+      "framesCsvSHA256": "6fc07da7154db2452212a68eac074be3523f7a2ddbef39196730eccee9f68243",
+      "serverCsvSHA256": "63ed0e53462294ddf04f786ce751744fd4dabf5e2907f8807b3fae2bc8eaee39"
+    },
+    "Vesna-R3-A-7ee65658-glass-primary-vesna-glass-alt": {
+      "frames": 2,
+      "firstSha256": "32fd12b9a48ed20ee4006f6b06c3e1f953d21130f65744944829f6c0816fa96b",
+      "lastSha256": "32fd12b9a48ed20ee4006f6b06c3e1f953d21130f65744944829f6c0816fa96b",
+      "firstSource": 11.449,
+      "lastSource": 11.45,
+      "maxLandmarkAbsError": 1.793067809785498e-07,
+      "framesCsvSHA256": "63027983443f06a60364f4168ae70b1993c4c52b8edba25777427d2ee42c8740",
+      "serverCsvSHA256": "54202f1776e978159db523ef7e8a9fd95c53c47e91f6884406e2cb3e0bd8f8d3"
+    },
+    "Vesna-R3-A-7ee65658-glass-secondary-vesna-glass-alt": {
+      "frames": 1,
+      "firstSha256": "4c766ab53f8460772e980f80d7a5928dd1f341cb1298894dcff75215bc4f40cb",
+      "lastSha256": "4c766ab53f8460772e980f80d7a5928dd1f341cb1298894dcff75215bc4f40cb",
+      "firstSource": 12.35,
+      "lastSource": 12.35,
+      "maxLandmarkAbsError": 1.7628730120122782e-07,
+      "framesCsvSHA256": "303fbbbb8d63d689b65c5555e7ed1f598437d9fe2d1c07df56ce18a235a84f65",
+      "serverCsvSHA256": "b896766f71d0112cc9ce5313f147f0cd5c24a871d359e93ee128f8d306cd8696"
+    },
+    "Vesna-R3-A-7ee65658-glass-face-min-vesna-glass-alt": {
+      "frames": 2,
+      "firstSha256": "60041050a20afa9fc6e9e521426ee45e401ba75504f6f9eb7a48fd50dcaafc10",
+      "lastSha256": "67e8ede9167c3e1083f7f6a389d95a0f7d4ffad5768ae1458d9bfcab1ab5a584",
+      "firstSource": 12.624,
+      "lastSource": 12.625,
+      "maxLandmarkAbsError": 2.448255287390566e-07,
+      "framesCsvSHA256": "16077f4afba10210ec6d0e8cdc1e89555ecd2680004968dd5750de70b13624c4",
+      "serverCsvSHA256": "0b7c83900afd927c958dfda8b5d20eb63a62f0a0d6690ed3cd16a0e5f71c5d76"
+    },
+    "Vesna-R3-A-7ee65658-glass-goggle-min-vesna-glass-alt": {
+      "frames": 1,
+      "firstSha256": "b9bf8d4a80ffe5836eb281b1f963f68f2bf81e696137c9262bf6973c25dbb90d",
+      "lastSha256": "b9bf8d4a80ffe5836eb281b1f963f68f2bf81e696137c9262bf6973c25dbb90d",
+      "firstSource": 11.0375,
+      "lastSource": 11.0375,
+      "maxLandmarkAbsError": 2.0311632908942556e-07,
+      "framesCsvSHA256": "4d3f6ac573f6dc74205535f9915e31e006a644a0b76697c66e963f3c3721012d",
+      "serverCsvSHA256": "9f58bfd67613a7880d06ec9bc5ad768e030609c60281cda2e29350a546e1152a"
+    },
+    "Vesna-R3-A-7ee65658-back-hair-min-back": {
+      "frames": 2,
+      "firstSha256": "3d9da1b462a62cdd804bc5ed5e26f88ed8a354e9cd0fac7cc772dfcdfef6cce6",
+      "lastSha256": "3d9da1b462a62cdd804bc5ed5e26f88ed8a354e9cd0fac7cc772dfcdfef6cce6",
+      "firstSource": 11.290666667,
+      "lastSource": 11.291666667,
+      "maxLandmarkAbsError": 1.793067809785498e-07,
+      "framesCsvSHA256": "915b6418c9d022584ac3cd0eb7805a33512e9f62c9fcf80f8f0835a43cc49e06",
+      "serverCsvSHA256": "874086b09d2813b87e5fbb3bb00fbfb75b7deccbf99b3ddd96ade30bc96614d5"
+    },
+    "Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe": {
+      "frames": 1,
+      "firstSha256": "889dbb363d5ca1eeb2a76d3fa5db33b16fd96673cffeeda0de962fea03af21b5",
+      "lastSha256": "889dbb363d5ca1eeb2a76d3fa5db33b16fd96673cffeeda0de962fea03af21b5",
+      "firstSource": 15.791666667,
+      "lastSource": 15.791666667,
+      "maxLandmarkAbsError": 2.005975403562843e-07,
+      "framesCsvSHA256": "318119e097596ef2248f15314013f12d8540104811dd948f69eda18dad2dd0eb",
+      "serverCsvSHA256": "5f36ba8912a749b261cbe60ba7d958a808f7effe0d3ae923e0b1c885f9785dba"
+    },
+    "Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe-alt": {
+      "frames": 1,
+      "firstSha256": "98f66385c424b71c366c281ce3a5dc5a9a1494bf7c27099a53d485b32464899e",
+      "lastSha256": "98f66385c424b71c366c281ce3a5dc5a9a1494bf7c27099a53d485b32464899e",
+      "firstSource": 15.791666667,
+      "lastSource": 15.791666667,
+      "maxLandmarkAbsError": 2.005975403562843e-07,
+      "framesCsvSHA256": "1e6a7580af258e87d1dde19e37df0145892d3c8061b624260220a4e47f777202",
+      "serverCsvSHA256": "87684392ff2d273d5ef8fbd181d57d20f52763ceb1b32f6f389b4365cfc17a74"
+    },
+    "Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe-wide": {
+      "frames": 1,
+      "firstSha256": "483a5779885c92da7a3cf7548fa20fac410cbc3cd18cc7b1ac8d2690e9b51414",
+      "lastSha256": "483a5779885c92da7a3cf7548fa20fac410cbc3cd18cc7b1ac8d2690e9b51414",
+      "firstSource": 15.791666667,
+      "lastSource": 15.791666667,
+      "maxLandmarkAbsError": 2.005975403562843e-07,
+      "framesCsvSHA256": "65fca45c1ca93f10b3ea27443841a01d0c7e0058c05d3d7f0050d0b84d9f96ce",
+      "serverCsvSHA256": "d2b51e34a8a0ae8ca0f07c0594860991b333e9dad7aadc46594ef4a5a9981f8d"
+    },
+    "Vesna-R3-A-7ee65658-pipe-breath-vesna-pipe-wide": {
+      "frames": 1,
+      "firstSha256": "84bdf3632568cc048526c1f13db9d0bccc11b55403b329baa9fc8e7a655c83c1",
+      "lastSha256": "84bdf3632568cc048526c1f13db9d0bccc11b55403b329baa9fc8e7a655c83c1",
+      "firstSource": 15.86,
+      "lastSource": 15.86,
+      "maxLandmarkAbsError": 2.0169073877696064e-07,
+      "framesCsvSHA256": "a6ec387b1038e08a2e08cf5491b6c121a3e7c2898c68212f2ad04afedcfdac9d",
+      "serverCsvSHA256": "d495ab5792b6b89a1d7fd4cc3bc39b6de7153463a4f1192e28b725edb28c200f"
+    },
+    "Vesna-R3-A-7ee65658-pipe-face-rim-vesna-pipe-alt": {
+      "frames": 1,
+      "firstSha256": "778e1d0681b58d4b77f505636aa11b5dcb8e66845aa576d6008f17c354356f58",
+      "lastSha256": "778e1d0681b58d4b77f505636aa11b5dcb8e66845aa576d6008f17c354356f58",
+      "firstSource": 16.0,
+      "lastSource": 16.0,
+      "maxLandmarkAbsError": 1.5994407931430032e-07,
+      "framesCsvSHA256": "7e5f3f7b7791a68c878145b7df4bcf1cce4ac838e308add9eaa3069dce682f09",
+      "serverCsvSHA256": "667d0861084f394a0c38c70720aaf847a24457d25d5e424231ef8ac1b8b3b3e5"
+    },
+    "Vesna-R3-A-7ee65658-pipe-nose-min-vesna-pipe-alt": {
+      "frames": 2,
+      "firstSha256": "45f9586061906391c83f42e760714d2542dcc2f69e0b23581c0384f57c79933f",
+      "lastSha256": "412cacbfb9ce6b63184efc208db813d6d4d9f2a3f609493a47c0d91de28cc1fc",
+      "firstSource": 16.478166667,
+      "lastSource": 16.479166667,
+      "maxLandmarkAbsError": 2.0091823671464226e-07,
+      "framesCsvSHA256": "addc5f13a1e3c649afd624d7001a710bbdc69713b99e7b69f640b01861406063",
+      "serverCsvSHA256": "ccf3b1a8782dc5a38e85605e2351f0b512cc51b9077cd53bdb5fa6582b87e095"
+    },
+    "Vesna-R3-A-7ee65658-pipe-floor-min-vesna-path": {
+      "frames": 1,
+      "firstSha256": "b3bee6cce5a99f19204370c25ca79930b1180ce6ac4002f9323698dc3a8a8224",
+      "lastSha256": "b3bee6cce5a99f19204370c25ca79930b1180ce6ac4002f9323698dc3a8a8224",
+      "firstSource": 3.025,
+      "lastSource": 3.025,
+      "maxLandmarkAbsError": 1.9745858992337162e-07,
+      "framesCsvSHA256": "3e098366c269b95359effb5e7097200cb663c9b60f781b8921bec7ee707a1db6",
+      "serverCsvSHA256": "d6236141fa58b9311885b7377b47f4b9aceb91d8b45cf5ab70640bd687a22fd8"
+    },
+    "Vesna-R3-A-7ee65658-pipe-floor-min-vesna-feet-path": {
+      "frames": 2,
+      "firstSha256": "dd6d70f00d837bcca1d80e40c7b252844e11482bd7a22f73457a41b20cb8ddea",
+      "lastSha256": "05e0fe21a18b8518641eb2415d24daf722e89d4d7b44cff393255b1006afba2d",
+      "firstSource": 3.024,
+      "lastSource": 3.025,
+      "maxLandmarkAbsError": 2.2921449271962047e-07,
+      "framesCsvSHA256": "23c97dd32f98e46915e8911bb3a70eca7a9be63fda3c46e9dc1ab9c70bad9fc1",
+      "serverCsvSHA256": "7083301bf3f8b6537a31760b9a901cc66572224e716ad2b9c2433f2209fdbb45"
+    },
+    "Vesna-R3-A-7ee65658-neutral-front": {
+      "frames": 1,
+      "firstSha256": "b429dbcef50184121f0dac1e679dac7769bb6de3fb4276bf6894c174c4c88770",
+      "lastSha256": "b429dbcef50184121f0dac1e679dac7769bb6de3fb4276bf6894c174c4c88770",
+      "firstSource": 0.7,
+      "lastSource": 0.7,
+      "maxLandmarkAbsError": 1.6877423547612125e-07,
+      "framesCsvSHA256": "83c5ca516e251a4e92494d45919d109532966f5e4dfe14debce70b2ffce72902",
+      "serverCsvSHA256": "46b28d88dd1c94fa18eeff8fd1492c3caf953202a581f56ea8727db8b719790e"
+    },
+    "Vesna-R3-A-7ee65658-neutral-side": {
+      "frames": 1,
+      "firstSha256": "b23bd5336510605783cf821855684e8f63cbe75d4bbb023a7e42dd9a0ca10049",
+      "lastSha256": "b23bd5336510605783cf821855684e8f63cbe75d4bbb023a7e42dd9a0ca10049",
+      "firstSource": 0.7,
+      "lastSource": 0.7,
+      "maxLandmarkAbsError": 1.6877423547612125e-07,
+      "framesCsvSHA256": "57ecef0e3f83391d4894b221070ffe0f61d4b63a99c3e5bccf294aa28d20af91",
+      "serverCsvSHA256": "b31e46fe3760267408246fe22cf397ce74ed01209fdbb8d7fbd36291537dbc68"
+    },
+    "Vesna-R3-A-7ee65658-neutral-back": {
+      "frames": 1,
+      "firstSha256": "476bb5bc2cc609ee804ef7551e207c65d42eeea682ad40e55436536a543fb413",
+      "lastSha256": "476bb5bc2cc609ee804ef7551e207c65d42eeea682ad40e55436536a543fb413",
+      "firstSource": 0.7,
+      "lastSource": 0.7,
+      "maxLandmarkAbsError": 1.6877423547612125e-07,
+      "framesCsvSHA256": "abd0fb3a3fa87c6652c5c5d101e01c050b4da78347bf43abb373f1cbcbc23a8b",
+      "serverCsvSHA256": "81529613342e65f42181d720596674ccff529ed3ebce816f847ae7aca0159131"
+    },
+    "Vesna-R3-A-7ee65658-pipe-roll-vesna-pipe-alt": {
+      "frames": 1,
+      "firstSha256": "64429fe2a1702df4a4cea08c0a593d5a269d89985bfbd0655b6efd62dff591a5",
+      "lastSha256": "64429fe2a1702df4a4cea08c0a593d5a269d89985bfbd0655b6efd62dff591a5",
+      "firstSource": 16.35,
+      "lastSource": 16.35,
+      "maxLandmarkAbsError": 1.8939755364044686e-07,
+      "framesCsvSHA256": "faae20f5ad1d7890ce6d747b569ca73eb1d1f185ebb86da019f262cc58843701",
+      "serverCsvSHA256": "9e8a0bdb48ddf61edcdd5c6abb789f10274c9a683547aa1153bfc204a2727e86"
+    },
+    "Vesna-R3-A-7ee65658-pipe-roll-vesna-pipe-wide": {
+      "frames": 1,
+      "firstSha256": "d3b3382607e64c0a30aa3286e13cb9d4e0032994a358d37645986023b9aa1710",
+      "lastSha256": "d3b3382607e64c0a30aa3286e13cb9d4e0032994a358d37645986023b9aa1710",
+      "firstSource": 16.35,
+      "lastSource": 16.35,
+      "maxLandmarkAbsError": 1.8939755364044686e-07,
+      "framesCsvSHA256": "b1e6f6bbff7627bd49b9c0557da39d7b342edd8b6867dd9d1f7064a3956e8077",
+      "serverCsvSHA256": "a1fb4b0200dc5577ef58c960261d4bc2102af172be768f6b1d8a40eeb7faf83f"
+    },
+    "Vesna-R3-A-7ee65658-warmup": {
+      "frames": 1,
+      "firstSha256": "bcb605acec228be948bd41fcc37e937bdaff67c7faa9d57a34de86ca6ba5bf07",
+      "lastSha256": "bcb605acec228be948bd41fcc37e937bdaff67c7faa9d57a34de86ca6ba5bf07",
+      "firstSource": 0.00234375,
+      "lastSource": 0.00234375,
+      "maxLandmarkAbsError": 2.1143161177406e-07,
+      "framesCsvSHA256": "6fdc3cf5b3a1a383338d41eb6aaa5dee04bed840fba4e3287644d00c56d8e57c",
+      "serverCsvSHA256": "6e5298eab960043720e89bab2e0838be800835cc3ef14fc2577aa271bbe80f31"
+    }
+  }
+}

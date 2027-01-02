@@ -1,0 +1,421 @@
+{
+  "scope": "Vesna exact R2 authored support windows from explicit source ST=.562, cadence1.2 and right-first turn; no fitting to measured data. True sole edge/flat corners.",
+  "sourceMotionSHA256": "8e8e9eb6eb3cd87ef3f7cf78c7e132232e48b002975a793955a1663fee975974",
+  "windows": {
+    "idle": [
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      }
+    ],
+    "start": [
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.12
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "toe",
+        "normalized": [
+          0.12,
+          0.22
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "heel",
+        "normalized": [
+          0.93,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.55
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "toe",
+        "normalized": [
+          0.55,
+          1
+        ]
+      }
+    ],
+    "walk": [
+      {
+        "foot": "r",
+        "kind": "heel",
+        "normalized": [
+          0,
+          0.1
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0.1,
+          0.41
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "toe",
+        "normalized": [
+          0.41,
+          0.562
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "toe",
+        "normalized": [
+          0,
+          0.062
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "heel",
+        "normalized": [
+          0.5,
+          0.6
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0.6,
+          0.91
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "toe",
+        "normalized": [
+          0.91,
+          1
+        ]
+      }
+    ],
+    "stop": [
+      {
+        "foot": "r",
+        "kind": "heel",
+        "normalized": [
+          0,
+          0.24
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0.24,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "toe",
+        "normalized": [
+          0,
+          0.1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "heel",
+        "normalized": [
+          0.8,
+          0.97
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0.97,
+          1
+        ]
+      }
+    ],
+    "turn": [
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.1
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0.34,
+          0.68
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0.93,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.39
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0.66,
+          1
+        ]
+      }
+    ],
+    "turn_right": [
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0.34,
+          0.68
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0.93,
+          1
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.39
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0.66,
+          1
+        ]
+      }
+    ],
+    "inspect_glass": [
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      }
+    ],
+    "blow_test": [
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "marks": {
+    "r": {
+      "heel": [
+        "heel_back_r",
+        "welt_bottom_r_1",
+        "welt_bottom_r_3"
+      ],
+      "toe": [
+        "toe_tip_r",
+        "welt_bottom_r_0",
+        "welt_bottom_r_2"
+      ],
+      "flat": [
+        "heel_back_r",
+        "welt_bottom_r_1",
+        "welt_bottom_r_3",
+        "heel_center_r",
+        "toe_tip_r",
+        "welt_bottom_r_0",
+        "welt_bottom_r_2",
+        "toe_center_r",
+        "welt_midsole_r"
+      ]
+    },
+    "l": {
+      "heel": [
+        "heel_back_l",
+        "welt_bottom_l_1",
+        "welt_bottom_l_3"
+      ],
+      "toe": [
+        "toe_tip_l",
+        "welt_bottom_l_0",
+        "welt_bottom_l_2"
+      ],
+      "flat": [
+        "heel_back_l",
+        "welt_bottom_l_1",
+        "welt_bottom_l_3",
+        "heel_center_l",
+        "toe_tip_l",
+        "welt_bottom_l_0",
+        "welt_bottom_l_2",
+        "toe_center_l",
+        "welt_midsole_l"
+      ]
+    }
+  },
+  "maximumAbsoluteFloorErrorBlocks": 0.00125,
+  "maximumTotalAnchorDisplacementBlocks": 0.003125,
+  "maximumPenetrationBlocks": 0.00125,
+  "inspect": {
+    "clip": "inspect_glass",
+    "primary": [
+      1.97,
+      2.5
+    ],
+    "secondary": [
+      2.91,
+      3.23
+    ],
+    "glassHeadSAT": "All bottle actual cuboids versus selected face/nose/hair, positive separation (not pixel projection). Eye/gaze visual native."
+  },
+  "blow": {
+    "clip": "blow_test",
+    "contact": [
+      1.38,
+      2.85
+    ],
+    "breath": [
+      1.72,
+      2.02
+    ],
+    "roll": [
+      2.2,
+      2.47
+    ],
+    "maxOpeningToLipsBlocks": 0.0065,
+    "maximumNormalDot": -0.97,
+    "maxShallowRimFacePlanePenetrationBlocks": 0.003125,
+    "maximumRimPlaneGapBlocks": 0.0125,
+    "basis": "authored ba=1 and actual hole center, axis vs lip plane; source endgap .055–.100D (0.0034375–0.00625b), approved R2 shallow rim penetration −.0022487b, max separation .0088768b"
+  },
+  "globalMainSequence": [
+    [
+      "idle",
+      0,
+      1.45
+    ],
+    [
+      "start",
+      1.45,
+      2.4
+    ],
+    [
+      "walk",
+      2.4,
+      3.6
+    ],
+    [
+      "walk",
+      3.6,
+      4.8
+    ],
+    [
+      "walk",
+      4.8,
+      6
+    ],
+    [
+      "stop",
+      6,
+      7.05
+    ],
+    [
+      "turn",
+      7.05,
+      9.25
+    ],
+    [
+      "inspect_glass",
+      9.25,
+      14
+    ],
+    [
+      "blow_test",
+      14,
+      18.05
+    ],
+    [
+      "idle",
+      18.05,
+      19.5
+    ]
+  ]
+}

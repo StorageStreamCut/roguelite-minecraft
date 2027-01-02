@@ -1,0 +1,1354 @@
+﻿{
+  "scope": "frozen Vesna geometry and authored pose; ray gaps are quantitative diagnostics, not rendered visibility. Pelvis local translation deliberate; other joint pivots coincide.",
+  "poseSHA256": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+  "shapeSHA256": "cfebda43e2957ff4228adee2a4c71738f11f76ec25d63ba9d894dbd3669bb257",
+  "motionSHA256": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+  "samples": 938,
+  "maxRigidJointMismatchB": 3.024616994663431e-07,
+  "maxAuthoredPelvisOffsetB": 0.055482754243160244,
+  "regions": {
+    "knee": [
+      [
+        "thigh",
+        "shin"
+      ],
+      1.65,
+      1.8,
+      0.065
+    ],
+    "ankle": [
+      [
+        "shin",
+        "shoe"
+      ],
+      1.58,
+      1.62,
+      0.065
+    ],
+    "elbow": [
+      [
+        "upper",
+        "lower"
+      ],
+      1.45,
+      1.7,
+      0.065
+    ]
+  },
+  "clips": {
+    "idle": {
+      "knee": {
+        "r": {
+          "samples": 141,
+          "maxBoundedGapB": 0.0690391614900743,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 2.41666667,
+          "worstOffsetD": [
+            1.65,
+            1.3499999999999999
+          ],
+          "boxNames": [
+            "thigh_r breeches",
+            "thigh_r fire_apron_tasset",
+            "thigh_r tasset_trim",
+            "thigh_r tasset_trim 2",
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "right tasset formed hem",
+            "right tasset side drape",
+            "right fold returning tongue",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 141,
+          "maxBoundedGapB": 0.0690391614900743,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 2.41666667,
+          "worstOffsetD": [
+            -1.65,
+            1.3499999999999999
+          ],
+          "boxNames": [
+            "breeches",
+            "fire_apron_tasset",
+            "thigh_l tasset_trim",
+            "tasset_trim",
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "left folded apron facing",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 141,
+          "maxBoundedGapB": 0.09714886134952345,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.83333333,
+          "worstOffsetD": [
+            -1.58,
+            -1.215
+          ],
+          "boxNames": [
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "shoe_r toe_box",
+            "shoe_r seamed_toe_cap",
+            "shoe_r welt",
+            "shoe_r heel_scallop",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 141,
+          "maxBoundedGapB": 0.09714886113769902,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.83333333,
+          "worstOffsetD": [
+            1.58,
+            -1.215
+          ],
+          "boxNames": [
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "toe_box",
+            "seamed_toe_cap",
+            "welt",
+            "heel_scallop",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 141,
+          "maxBoundedGapB": 0.1535845861809016,
+          "inner49MaxBoundedGapB": 0.11966474165855628,
+          "worstAtSec": 2.41666667,
+          "worstOffsetD": [
+            1.45,
+            -0.42500000000000004
+          ],
+          "boxNames": [
+            "upper_r rolled_work_sleeve",
+            "upper_r rolled_linen_cuff",
+            "upper_r seam_on_cuff",
+            "lower_r forearm",
+            "kiln_gauntlet",
+            "lower_r gauntlet_binding",
+            "gauntlet_binding",
+            "shoulder shaping r",
+            "gauntlet wrist flange",
+            "gauntlet reinforced outer guard",
+            "gauntlet brass stud",
+            "elbow inner bridge r"
+          ]
+        },
+        "l": {
+          "samples": 141,
+          "maxBoundedGapB": 0.11780373047522258,
+          "inner49MaxBoundedGapB": 0.11780373047522258,
+          "worstAtSec": 0.72916667,
+          "worstOffsetD": [
+            -0.725,
+            -1.275
+          ],
+          "boxNames": [
+            "rolled_work_sleeve",
+            "rolled_linen_cuff",
+            "seam_on_cuff",
+            "forearm",
+            "cloth_wrap",
+            "shoulder shaping l",
+            "elbow inner bridge l"
+          ]
+        }
+      }
+    },
+    "start": {
+      "knee": {
+        "r": {
+          "samples": 47,
+          "maxBoundedGapB": 0.1635770900534466,
+          "inner49MaxBoundedGapB": 0.01590859899270662,
+          "worstAtSec": 0.66666667,
+          "worstOffsetD": [
+            -1.65,
+            -1.35
+          ],
+          "boxNames": [
+            "thigh_r breeches",
+            "thigh_r fire_apron_tasset",
+            "thigh_r tasset_trim",
+            "thigh_r tasset_trim 2",
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "right tasset formed hem",
+            "right tasset side drape",
+            "right fold returning tongue",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 47,
+          "maxBoundedGapB": 0.1616535893875986,
+          "inner49MaxBoundedGapB": 0.009848477181197468,
+          "worstAtSec": 0.6875,
+          "worstOffsetD": [
+            1.65,
+            -0.9
+          ],
+          "boxNames": [
+            "breeches",
+            "fire_apron_tasset",
+            "thigh_l tasset_trim",
+            "tasset_trim",
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "left folded apron facing",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 47,
+          "maxBoundedGapB": 0.22618048253483788,
+          "inner49MaxBoundedGapB": 0.0018514117942753311,
+          "worstAtSec": 0.75,
+          "worstOffsetD": [
+            1.58,
+            1.62
+          ],
+          "boxNames": [
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "shoe_r toe_box",
+            "shoe_r seamed_toe_cap",
+            "shoe_r welt",
+            "shoe_r heel_scallop",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 47,
+          "maxBoundedGapB": 0.12746043619469175,
+          "inner49MaxBoundedGapB": 0.01877757225586431,
+          "worstAtSec": 0.95,
+          "worstOffsetD": [
+            1.58,
+            -1.215
+          ],
+          "boxNames": [
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "toe_box",
+            "seamed_toe_cap",
+            "welt",
+            "heel_scallop",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 47,
+          "maxBoundedGapB": 0.15366311610808975,
+          "inner49MaxBoundedGapB": 0.13284340679926887,
+          "worstAtSec": 0.33333333,
+          "worstOffsetD": [
+            1.45,
+            -0.42500000000000004
+          ],
+          "boxNames": [
+            "upper_r rolled_work_sleeve",
+            "upper_r rolled_linen_cuff",
+            "upper_r seam_on_cuff",
+            "lower_r forearm",
+            "kiln_gauntlet",
+            "lower_r gauntlet_binding",
+            "gauntlet_binding",
+            "shoulder shaping r",
+            "gauntlet wrist flange",
+            "gauntlet reinforced outer guard",
+            "gauntlet brass stud",
+            "elbow inner bridge r"
+          ]
+        },
+        "l": {
+          "samples": 47,
+          "maxBoundedGapB": 0.11400336971590344,
+          "inner49MaxBoundedGapB": 0.11400336971590344,
+          "worstAtSec": 0.29166667,
+          "worstOffsetD": [
+            -0.725,
+            -1.275
+          ],
+          "boxNames": [
+            "rolled_work_sleeve",
+            "rolled_linen_cuff",
+            "seam_on_cuff",
+            "forearm",
+            "cloth_wrap",
+            "shoulder shaping l",
+            "elbow inner bridge l"
+          ]
+        }
+      }
+    },
+    "walk": {
+      "knee": {
+        "r": {
+          "samples": 59,
+          "maxBoundedGapB": 0.1620687070745988,
+          "inner49MaxBoundedGapB": 0.03196827574132849,
+          "worstAtSec": 1.16666667,
+          "worstOffsetD": [
+            -1.65,
+            -1.35
+          ],
+          "boxNames": [
+            "thigh_r breeches",
+            "thigh_r fire_apron_tasset",
+            "thigh_r tasset_trim",
+            "thigh_r tasset_trim 2",
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "right tasset formed hem",
+            "right tasset side drape",
+            "right fold returning tongue",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 59,
+          "maxBoundedGapB": 0.16160238035544428,
+          "inner49MaxBoundedGapB": 0.03194201592273305,
+          "worstAtSec": 0.5625,
+          "worstOffsetD": [
+            1.65,
+            -1.35
+          ],
+          "boxNames": [
+            "breeches",
+            "fire_apron_tasset",
+            "thigh_l tasset_trim",
+            "tasset_trim",
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "left folded apron facing",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 59,
+          "maxBoundedGapB": 0.13321617995465682,
+          "inner49MaxBoundedGapB": 0.03093246768765693,
+          "worstAtSec": 0.9375,
+          "worstOffsetD": [
+            1.58,
+            -1.215
+          ],
+          "boxNames": [
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "shoe_r toe_box",
+            "shoe_r seamed_toe_cap",
+            "shoe_r welt",
+            "shoe_r heel_scallop",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 59,
+          "maxBoundedGapB": 0.1340604949966127,
+          "inner49MaxBoundedGapB": 0.031015063878884107,
+          "worstAtSec": 0.33333333,
+          "worstOffsetD": [
+            -1.58,
+            -1.215
+          ],
+          "boxNames": [
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "toe_box",
+            "seamed_toe_cap",
+            "welt",
+            "heel_scallop",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 59,
+          "maxBoundedGapB": 0.15819198173093882,
+          "inner49MaxBoundedGapB": 0.1329435542533553,
+          "worstAtSec": 0.52083333,
+          "worstOffsetD": [
+            1.45,
+            -0.85
+          ],
+          "boxNames": [
+            "upper_r rolled_work_sleeve",
+            "upper_r rolled_linen_cuff",
+            "upper_r seam_on_cuff",
+            "lower_r forearm",
+            "kiln_gauntlet",
+            "lower_r gauntlet_binding",
+            "gauntlet_binding",
+            "shoulder shaping r",
+            "gauntlet wrist flange",
+            "gauntlet reinforced outer guard",
+            "gauntlet brass stud",
+            "elbow inner bridge r"
+          ]
+        },
+        "l": {
+          "samples": 59,
+          "maxBoundedGapB": 0.11843691683363938,
+          "inner49MaxBoundedGapB": 0.11843691683363938,
+          "worstAtSec": 0.5,
+          "worstOffsetD": [
+            -0.725,
+            -1.275
+          ],
+          "boxNames": [
+            "rolled_work_sleeve",
+            "rolled_linen_cuff",
+            "seam_on_cuff",
+            "forearm",
+            "cloth_wrap",
+            "shoulder shaping l",
+            "elbow inner bridge l"
+          ]
+        }
+      }
+    },
+    "stop": {
+      "knee": {
+        "r": {
+          "samples": 52,
+          "maxBoundedGapB": 0.16151793447514887,
+          "inner49MaxBoundedGapB": 0.009755498100931757,
+          "worstAtSec": 0.20833333,
+          "worstOffsetD": [
+            1.65,
+            -1.35
+          ],
+          "boxNames": [
+            "thigh_r breeches",
+            "thigh_r fire_apron_tasset",
+            "thigh_r tasset_trim",
+            "thigh_r tasset_trim 2",
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "right tasset formed hem",
+            "right tasset side drape",
+            "right fold returning tongue",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 52,
+          "maxBoundedGapB": 0.15884315140489386,
+          "inner49MaxBoundedGapB": 0.012807617841107642,
+          "worstAtSec": 0.16666667,
+          "worstOffsetD": [
+            1.65,
+            -1.35
+          ],
+          "boxNames": [
+            "breeches",
+            "fire_apron_tasset",
+            "thigh_l tasset_trim",
+            "tasset_trim",
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "left folded apron facing",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 52,
+          "maxBoundedGapB": 0.10431579794461399,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.0625,
+          "worstOffsetD": [
+            -1.58,
+            -1.215
+          ],
+          "boxNames": [
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "shoe_r toe_box",
+            "shoe_r seamed_toe_cap",
+            "shoe_r welt",
+            "shoe_r heel_scallop",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 52,
+          "maxBoundedGapB": 0.1329574982466737,
+          "inner49MaxBoundedGapB": 0.03324764619357161,
+          "worstAtSec": 0.27083333,
+          "worstOffsetD": [
+            -1.58,
+            -1.215
+          ],
+          "boxNames": [
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "toe_box",
+            "seamed_toe_cap",
+            "welt",
+            "heel_scallop",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 52,
+          "maxBoundedGapB": 0.14482183606261878,
+          "inner49MaxBoundedGapB": 0.13284345891040775,
+          "worstAtSec": 0.375,
+          "worstOffsetD": [
+            1.45,
+            0.0
+          ],
+          "boxNames": [
+            "upper_r rolled_work_sleeve",
+            "upper_r rolled_linen_cuff",
+            "upper_r seam_on_cuff",
+            "lower_r forearm",
+            "kiln_gauntlet",
+            "lower_r gauntlet_binding",
+            "gauntlet_binding",
+            "shoulder shaping r",
+            "gauntlet wrist flange",
+            "gauntlet reinforced outer guard",
+            "gauntlet brass stud",
+            "elbow inner bridge r"
+          ]
+        },
+        "l": {
+          "samples": 52,
+          "maxBoundedGapB": 0.11535931201746547,
+          "inner49MaxBoundedGapB": 0.11535931201746547,
+          "worstAtSec": 0.58333333,
+          "worstOffsetD": [
+            -0.725,
+            -1.275
+          ],
+          "boxNames": [
+            "rolled_work_sleeve",
+            "rolled_linen_cuff",
+            "seam_on_cuff",
+            "forearm",
+            "cloth_wrap",
+            "shoulder shaping l",
+            "elbow inner bridge l"
+          ]
+        }
+      }
+    },
+    "turn": {
+      "knee": {
+        "r": {
+          "samples": 107,
+          "maxBoundedGapB": 0.277105190122289,
+          "inner49MaxBoundedGapB": 0.01289342276823044,
+          "worstAtSec": 1.64583333,
+          "worstOffsetD": [
+            -1.65,
+            -1.8
+          ],
+          "boxNames": [
+            "thigh_r breeches",
+            "thigh_r fire_apron_tasset",
+            "thigh_r tasset_trim",
+            "thigh_r tasset_trim 2",
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "right tasset formed hem",
+            "right tasset side drape",
+            "right fold returning tongue",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 107,
+          "maxBoundedGapB": 0.15724309572858094,
+          "inner49MaxBoundedGapB": 0.02527786134352,
+          "worstAtSec": 0.95833333,
+          "worstOffsetD": [
+            1.65,
+            -0.9
+          ],
+          "boxNames": [
+            "breeches",
+            "fire_apron_tasset",
+            "thigh_l tasset_trim",
+            "tasset_trim",
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "left folded apron facing",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 107,
+          "maxBoundedGapB": 0.3168542167608427,
+          "inner49MaxBoundedGapB": 0.030051574900298875,
+          "worstAtSec": 1.375,
+          "worstOffsetD": [
+            -1.58,
+            -1.62
+          ],
+          "boxNames": [
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "shoe_r toe_box",
+            "shoe_r seamed_toe_cap",
+            "shoe_r welt",
+            "shoe_r heel_scallop",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 107,
+          "maxBoundedGapB": 0.27925314094392967,
+          "inner49MaxBoundedGapB": 0.034304178481114875,
+          "worstAtSec": 0.66666667,
+          "worstOffsetD": [
+            -1.58,
+            -1.215
+          ],
+          "boxNames": [
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "toe_box",
+            "seamed_toe_cap",
+            "welt",
+            "heel_scallop",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 107,
+          "maxBoundedGapB": 0.14395363208239037,
+          "inner49MaxBoundedGapB": 0.11678966452323006,
+          "worstAtSec": 1.85416667,
+          "worstOffsetD": [
+            1.45,
+            0.0
+          ],
+          "boxNames": [
+            "upper_r rolled_work_sleeve",
+            "upper_r rolled_linen_cuff",
+            "upper_r seam_on_cuff",
+            "lower_r forearm",
+            "kiln_gauntlet",
+            "lower_r gauntlet_binding",
+            "gauntlet_binding",
+            "shoulder shaping r",
+            "gauntlet wrist flange",
+            "gauntlet reinforced outer guard",
+            "gauntlet brass stud",
+            "elbow inner bridge r"
+          ]
+        },
+        "l": {
+          "samples": 107,
+          "maxBoundedGapB": 0.11378165978536511,
+          "inner49MaxBoundedGapB": 0.11378165978536511,
+          "worstAtSec": 2.04166667,
+          "worstOffsetD": [
+            -0.725,
+            -1.275
+          ],
+          "boxNames": [
+            "rolled_work_sleeve",
+            "rolled_linen_cuff",
+            "seam_on_cuff",
+            "forearm",
+            "cloth_wrap",
+            "shoulder shaping l",
+            "elbow inner bridge l"
+          ]
+        }
+      }
+    },
+    "inspect_glass": {
+      "knee": {
+        "r": {
+          "samples": 229,
+          "maxBoundedGapB": 0.07030620400490126,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.66666667,
+          "worstOffsetD": [
+            1.65,
+            1.3499999999999999
+          ],
+          "boxNames": [
+            "thigh_r breeches",
+            "thigh_r fire_apron_tasset",
+            "thigh_r tasset_trim",
+            "thigh_r tasset_trim 2",
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "right tasset formed hem",
+            "right tasset side drape",
+            "right fold returning tongue",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 229,
+          "maxBoundedGapB": 0.06903912829872783,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 4.72916667,
+          "worstOffsetD": [
+            -1.65,
+            1.3499999999999999
+          ],
+          "boxNames": [
+            "breeches",
+            "fire_apron_tasset",
+            "thigh_l tasset_trim",
+            "tasset_trim",
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "left folded apron facing",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 229,
+          "maxBoundedGapB": 0.10177102995655224,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.4375,
+          "worstOffsetD": [
+            -1.58,
+            -1.62
+          ],
+          "boxNames": [
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "shoe_r toe_box",
+            "shoe_r seamed_toe_cap",
+            "shoe_r welt",
+            "shoe_r heel_scallop",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 229,
+          "maxBoundedGapB": 0.10232522988206051,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 4.33333333,
+          "worstOffsetD": [
+            1.58,
+            -1.62
+          ],
+          "boxNames": [
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "toe_box",
+            "seamed_toe_cap",
+            "welt",
+            "heel_scallop",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 229,
+          "maxBoundedGapB": 0.1445060210811848,
+          "inner49MaxBoundedGapB": 0.11622256076626913,
+          "worstAtSec": 1.04166667,
+          "worstOffsetD": [
+            1.45,
+            0.0
+          ],
+          "boxNames": [
+            "upper_r rolled_work_sleeve",
+            "upper_r rolled_linen_cuff",
+            "upper_r seam_on_cuff",
+            "lower_r forearm",
+            "kiln_gauntlet",
+            "lower_r gauntlet_binding",
+            "gauntlet_binding",
+            "shoulder shaping r",
+            "gauntlet wrist flange",
+            "gauntlet reinforced outer guard",
+            "gauntlet brass stud",
+            "elbow inner bridge r"
+          ]
+        },
+        "l": {
+          "samples": 229,
+          "maxBoundedGapB": 0.16700416567794615,
+          "inner49MaxBoundedGapB": 0.16612770922369402,
+          "worstAtSec": 3.97916667,
+          "worstOffsetD": [
+            1.45,
+            -0.42500000000000004
+          ],
+          "boxNames": [
+            "rolled_work_sleeve",
+            "rolled_linen_cuff",
+            "seam_on_cuff",
+            "forearm",
+            "cloth_wrap",
+            "shoulder shaping l",
+            "elbow inner bridge l"
+          ]
+        }
+      }
+    },
+    "blow_test": {
+      "knee": {
+        "r": {
+          "samples": 196,
+          "maxBoundedGapB": 0.08943803762688424,
+          "inner49MaxBoundedGapB": 0.003276190036184401,
+          "worstAtSec": 1.91666667,
+          "worstOffsetD": [
+            1.65,
+            1.3499999999999999
+          ],
+          "boxNames": [
+            "thigh_r breeches",
+            "thigh_r fire_apron_tasset",
+            "thigh_r tasset_trim",
+            "thigh_r tasset_trim 2",
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "right tasset formed hem",
+            "right tasset side drape",
+            "right fold returning tongue",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 196,
+          "maxBoundedGapB": 0.15273068930544165,
+          "inner49MaxBoundedGapB": 0.006335507184282108,
+          "worstAtSec": 2.22916667,
+          "worstOffsetD": [
+            1.65,
+            -0.9
+          ],
+          "boxNames": [
+            "breeches",
+            "fire_apron_tasset",
+            "thigh_l tasset_trim",
+            "tasset_trim",
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "left folded apron facing",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 196,
+          "maxBoundedGapB": 0.10952075432015619,
+          "inner49MaxBoundedGapB": 0.0031237871370288156,
+          "worstAtSec": 1.72916667,
+          "worstOffsetD": [
+            -1.58,
+            -1.215
+          ],
+          "boxNames": [
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "shoe_r toe_box",
+            "shoe_r seamed_toe_cap",
+            "shoe_r welt",
+            "shoe_r heel_scallop",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 196,
+          "maxBoundedGapB": 0.11103704361076219,
+          "inner49MaxBoundedGapB": 0.004706842634772466,
+          "worstAtSec": 1.75,
+          "worstOffsetD": [
+            -1.58,
+            -1.215
+          ],
+          "boxNames": [
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "toe_box",
+            "seamed_toe_cap",
+            "welt",
+            "heel_scallop",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 196,
+          "maxBoundedGapB": 0.1956291734938192,
+          "inner49MaxBoundedGapB": 0.1956291734938192,
+          "worstAtSec": 3.02083333,
+          "worstOffsetD": [
+            1.0875000000000001,
+            0.0
+          ],
+          "boxNames": [
+            "upper_r rolled_work_sleeve",
+            "upper_r rolled_linen_cuff",
+            "upper_r seam_on_cuff",
+            "lower_r forearm",
+            "kiln_gauntlet",
+            "lower_r gauntlet_binding",
+            "gauntlet_binding",
+            "shoulder shaping r",
+            "gauntlet wrist flange",
+            "gauntlet reinforced outer guard",
+            "gauntlet brass stud",
+            "elbow inner bridge r"
+          ]
+        },
+        "l": {
+          "samples": 196,
+          "maxBoundedGapB": 0.11376228032324755,
+          "inner49MaxBoundedGapB": 0.11376228032324755,
+          "worstAtSec": 0.0,
+          "worstOffsetD": [
+            -0.725,
+            -1.275
+          ],
+          "boxNames": [
+            "rolled_work_sleeve",
+            "rolled_linen_cuff",
+            "seam_on_cuff",
+            "forearm",
+            "cloth_wrap",
+            "shoulder shaping l",
+            "elbow inner bridge l"
+          ]
+        }
+      }
+    },
+    "turn_right": {
+      "knee": {
+        "r": {
+          "samples": 107,
+          "maxBoundedGapB": 0.1572430805903828,
+          "inner49MaxBoundedGapB": 0.02527787665593435,
+          "worstAtSec": 0.95833333,
+          "worstOffsetD": [
+            -1.65,
+            -0.9
+          ],
+          "boxNames": [
+            "thigh_r breeches",
+            "thigh_r fire_apron_tasset",
+            "thigh_r tasset_trim",
+            "thigh_r tasset_trim 2",
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "right tasset formed hem",
+            "right tasset side drape",
+            "right fold returning tongue",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 107,
+          "maxBoundedGapB": 0.27710509346913637,
+          "inner49MaxBoundedGapB": 0.01289342349956045,
+          "worstAtSec": 1.64583333,
+          "worstOffsetD": [
+            1.65,
+            -1.8
+          ],
+          "boxNames": [
+            "breeches",
+            "fire_apron_tasset",
+            "thigh_l tasset_trim",
+            "tasset_trim",
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "left folded apron facing",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 107,
+          "maxBoundedGapB": 0.2792531174420156,
+          "inner49MaxBoundedGapB": 0.03430417670067685,
+          "worstAtSec": 0.66666667,
+          "worstOffsetD": [
+            1.58,
+            -1.215
+          ],
+          "boxNames": [
+            "shin_r knitted_knee_gusset",
+            "shin_r boot_shaft",
+            "shin_r boot_mouth",
+            "shin_r boot_strap",
+            "shoe_r toe_box",
+            "shoe_r seamed_toe_cap",
+            "shoe_r welt",
+            "shoe_r heel_scallop",
+            "boot shaft side guard r",
+            "boot toe strap buckle r"
+          ]
+        },
+        "l": {
+          "samples": 107,
+          "maxBoundedGapB": 0.3168542159155535,
+          "inner49MaxBoundedGapB": 0.03005157481872527,
+          "worstAtSec": 1.375,
+          "worstOffsetD": [
+            1.58,
+            -1.62
+          ],
+          "boxNames": [
+            "knitted_knee_gusset",
+            "boot_shaft",
+            "boot_mouth",
+            "boot_strap",
+            "toe_box",
+            "seamed_toe_cap",
+            "welt",
+            "heel_scallop",
+            "boot shaft side guard l",
+            "boot toe strap buckle l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 107,
+          "maxBoundedGapB": 0.15398104983038646,
+          "inner49MaxBoundedGapB": 0.11562327528963195,
+          "worstAtSec": 1.97916667,
+          "worstOffsetD": [
+            1.45,
+            -0.42500000000000004
+          ],
+          "boxNames": [
+            "upper_r rolled_work_sleeve",
+            "upper_r rolled_linen_cuff",
+            "upper_r seam_on_cuff",
+            "lower_r forearm",
+            "kiln_gauntlet",
+            "lower_r gauntlet_binding",
+            "gauntlet_binding",
+            "shoulder shaping r",
+            "gauntlet wrist flange",
+            "gauntlet reinforced outer guard",
+            "gauntlet brass stud",
+            "elbow inner bridge r"
+          ]
+        },
+        "l": {
+          "samples": 107,
+          "maxBoundedGapB": 0.11376231178345297,
+          "inner49MaxBoundedGapB": 0.11376231178345297,
+          "worstAtSec": 0.02083333,
+          "worstOffsetD": [
+            -0.725,
+            -1.275
+          ],
+          "boxNames": [
+            "rolled_work_sleeve",
+            "rolled_linen_cuff",
+            "seam_on_cuff",
+            "forearm",
+            "cloth_wrap",
+            "shoulder shaping l",
+            "elbow inner bridge l"
+          ]
+        }
+      }
+    }
+  },
+  "jointOffsetsB": {
+    "idle": {
+      "pelvis": 0.015625031062500017,
+      "torso": 9.430402961277763e-08,
+      "head": 2.050303141251592e-07,
+      "belt": 6.082762527182078e-08,
+      "back": 1.5033296375998866e-07,
+      "upper_r": 1.897743698858018e-07,
+      "lower_r": 2.644708612011919e-07,
+      "grip_r": 2.7494871832719286e-07,
+      "work_pipe": 1.572513930233668e-07,
+      "upper_l": 2.0270619813433346e-07,
+      "lower_l": 2.525930110943998e-07,
+      "grip_l": 2.4078868664763363e-07,
+      "vessel": 1.3659674638792113e-07,
+      "thigh_r": 4.8713588195332716e-08,
+      "shin_r": 4.144886958413748e-08,
+      "shoe_r": 3.650306332630875e-08,
+      "thigh_l": 4.8713588195332716e-08,
+      "shin_l": 4.144886958413748e-08,
+      "shoe_l": 3.650306332630875e-08
+    },
+    "start": {
+      "pelvis": 0.05513033829802945,
+      "torso": 8.761207108871675e-08,
+      "head": 1.844325121457632e-07,
+      "belt": 6.164414010671123e-08,
+      "back": 1.5033296376183493e-07,
+      "upper_r": 2.1436743468663883e-07,
+      "lower_r": 2.3249472786987418e-07,
+      "grip_r": 2.397065839336392e-07,
+      "work_pipe": 1.3446500009851857e-07,
+      "upper_l": 1.84856068407623e-07,
+      "lower_l": 2.2789855893230373e-07,
+      "grip_l": 1.9464715424354152e-07,
+      "vessel": 1.2769817728995316e-07,
+      "thigh_r": 7.943087352987397e-08,
+      "shin_r": 5.465131837262561e-08,
+      "shoe_r": 3.674497735522485e-08,
+      "thigh_l": 7.342223243912253e-08,
+      "shin_l": 4.6147976536834834e-08,
+      "shoe_l": 3.3846635378949827e-08
+    },
+    "walk": {
+      "pelvis": 0.055482754243160244,
+      "torso": 1.0847493958249479e-07,
+      "head": 2.214453763582397e-07,
+      "belt": 6.082762527324672e-08,
+      "back": 1.5033296376183493e-07,
+      "upper_r": 1.74962388859977e-07,
+      "lower_r": 2.5293050574531843e-07,
+      "grip_r": 2.573824175110303e-07,
+      "work_pipe": 1.5732248935626135e-07,
+      "upper_l": 1.792300671733264e-07,
+      "lower_l": 2.3233907701131606e-07,
+      "grip_l": 2.373424021615943e-07,
+      "vessel": 1.1796046422104359e-07,
+      "thigh_r": 5.8990142579375254e-08,
+      "shin_r": 6.20458657281807e-08,
+      "shoe_r": 3.567871500908615e-08,
+      "thigh_l": 7.753824667439423e-08,
+      "shin_l": 5.581410098216253e-08,
+      "shoe_l": 3.7853670794987593e-08
+    },
+    "stop": {
+      "pelvis": 0.055130338950506286,
+      "torso": 1.1466500112503693e-07,
+      "head": 1.7431506582380392e-07,
+      "belt": 6.000000007944095e-08,
+      "back": 1.403566885130446e-07,
+      "upper_r": 1.5918698993802143e-07,
+      "lower_r": 2.2981792418331118e-07,
+      "grip_r": 2.7232609777894154e-07,
+      "work_pipe": 1.566610633866304e-07,
+      "upper_l": 1.9048835628468047e-07,
+      "lower_l": 1.8523625366277493e-07,
+      "grip_l": 2.503441526331433e-07,
+      "vessel": 1.0796327506543882e-07,
+      "thigh_r": 8.490093034000045e-08,
+      "shin_r": 4.6455550418768687e-08,
+      "shoe_r": 3.279381909012164e-08,
+      "thigh_l": 6.706854314235361e-08,
+      "shin_l": 5.045540648314525e-08,
+      "shoe_l": 4.416080566990672e-08
+    },
+    "turn": {
+      "pelvis": 0.03947409083372678,
+      "torso": 1.0623117476217142e-07,
+      "head": 2.0643374385768963e-07,
+      "belt": 6.164413999949429e-08,
+      "back": 1.403566885150221e-07,
+      "upper_r": 1.6790171084175413e-07,
+      "lower_r": 2.475197131813025e-07,
+      "grip_r": 2.411483088612756e-07,
+      "work_pipe": 1.8054401469579837e-07,
+      "upper_l": 1.9578780538830758e-07,
+      "lower_l": 2.2207387208973098e-07,
+      "grip_l": 2.3077052536754665e-07,
+      "vessel": 1.3649039945439097e-07,
+      "thigh_r": 8.580962066381784e-08,
+      "shin_r": 6.274760334846684e-08,
+      "shoe_r": 3.618642053603132e-08,
+      "thigh_l": 8.448956350180373e-08,
+      "shin_l": 5.287781647758542e-08,
+      "shoe_l": 3.8133925700942225e-08
+    },
+    "inspect_glass": {
+      "pelvis": 0.02792989636462689,
+      "torso": 1.0121542633642998e-07,
+      "head": 2.1380016791484965e-07,
+      "belt": 6.082762538275844e-08,
+      "back": 1.4999999997655777e-07,
+      "upper_r": 1.9349596601103672e-07,
+      "lower_r": 2.5610144190633686e-07,
+      "grip_r": 2.588153203817013e-07,
+      "work_pipe": 1.5686844014975247e-07,
+      "upper_l": 3.024616994663431e-07,
+      "lower_l": 2.3164186277137555e-07,
+      "grip_l": 2.7150605012766866e-07,
+      "vessel": 2.5384673359246627e-07,
+      "thigh_r": 7.631558393434395e-08,
+      "shin_r": 4.965401784372167e-08,
+      "shoe_r": 3.537502759459113e-08,
+      "thigh_l": 6.764828909250128e-08,
+      "shin_l": 4.923522537151866e-08,
+      "shoe_l": 3.5724449998805975e-08
+    },
+    "blow_test": {
+      "pelvis": 0.041921636661647374,
+      "torso": 1.0473896121877262e-07,
+      "head": 1.8571764270468606e-07,
+      "belt": 6.403124245441095e-08,
+      "back": 1.4999999997655777e-07,
+      "upper_r": 2.510082079316669e-07,
+      "lower_r": 2.256032296798607e-07,
+      "grip_r": 2.669613824153691e-07,
+      "work_pipe": 2.2429524761199171e-07,
+      "upper_l": 1.9989718684521375e-07,
+      "lower_l": 2.543451449188865e-07,
+      "grip_l": 2.673530429548983e-07,
+      "vessel": 1.3600168960119605e-07,
+      "thigh_r": 7.587121592332768e-08,
+      "shin_r": 5.670569746203689e-08,
+      "shoe_r": 3.6273160718283226e-08,
+      "thigh_l": 7.69079260893907e-08,
+      "shin_l": 5.055272622660848e-08,
+      "shoe_l": 3.796558627005701e-08
+    },
+    "turn_right": {
+      "pelvis": 0.03947409083372678,
+      "torso": 1.0299544875052453e-07,
+      "head": 1.839962740205152e-07,
+      "belt": 6.082762527324672e-08,
+      "back": 1.4999999997655777e-07,
+      "upper_r": 1.9198085916395648e-07,
+      "lower_r": 2.6828179603605525e-07,
+      "grip_r": 2.520743340333942e-07,
+      "work_pipe": 1.550526806485019e-07,
+      "upper_l": 2.1441586508780123e-07,
+      "lower_l": 2.760043538785371e-07,
+      "grip_l": 2.3695968378873004e-07,
+      "vessel": 1.606844053212195e-07,
+      "thigh_r": 8.570268494252204e-08,
+      "shin_r": 5.31053640053239e-08,
+      "shoe_r": 3.348240266992848e-08,
+      "thigh_l": 8.580962066381784e-08,
+      "shin_l": 5.384041269652968e-08,
+      "shoe_l": 3.778796983112594e-08
+    }
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "scope": "actual native CSV evidence; sparse windows disclosed; no synthetic frames",
+  "exactIdentity": {
+    "scope": "isolated Vesna exact R3-A target-only native install; old files backed up; no client or server started",
+    "asset": "Vesna-R3-A-7ee65658",
+    "takeKeyPrefix": "Vesna-R3-A-7ee65658-",
+    "sourceBlendSHA256": "7ee65658e6b74b26a0384253f18962edadc0726bd5ded548c63a7388e70fc245",
+    "motionSHA256": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+    "poseSHA256": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+    "atlasSHA256": "284d69ee1c41889d117c04100d404ba443dcd01d1f9c299787a3ee561e8c24d9",
+    "jarSHA256": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88",
+    "previousFiles": {
+      "active.txt": "08e46458d7ff5e1a9bb0424d74b8610dd0124ea034e33dad2871d4d4348b55fc",
+      "take.json": "4af6d4e303660ecc8c3cd5d1515f0166f4e23dd088fe6f0c0d6a624660739923",
+      "client/mods/lastcitadel-0.1.0.jar": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88",
+      "server/mods/lastcitadel-0.1.0.jar": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88",
+      "client/config/iris.properties": "429c5acf459e92931ab090f30f1337a2ff5b1731bf75aac158470436e0c9b4ab",
+      "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+      "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+      "logs/client.console.log": "489f6d559af258ee52912b13d02ae6af1aeed6de11f540a63abfa42a9109bd55",
+      "logs/server.console.log": "25e28115ff200b02a17aef5fad92574415de4753614322588ed0c4a90e073b94",
+      "evidence/client-process.json": "6e6728fdc680f31440875a6466be52f772fa72213e37cd09826301e02dad0d20",
+      "evidence/server-process.json": "13a7c475b66e384f6feb9523431202a83fa5e125854bea5567b5e8801b41e2eb"
+    },
+    "plainShaderProfile": true
+  },
+  "takeCount": 2,
+  "takes": {
+    "Vesna-R3-A-7ee65658-elbow-inspect-l-flicker-glass": {
+      "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-flicker-glass",
+      "identity": {
+        "atlasSHA256": "284d69ee1c41889d117c04100d404ba443dcd01d1f9c299787a3ee561e8c24d9",
+        "duration": 19.500000417232513,
+        "motionSHA256": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+        "asset": "Vesna-R3-A-7ee65658",
+        "sourceBlendSHA256": "7ee65658e6b74b26a0384253f18962edadc0726bd5ded548c63a7388e70fc245",
+        "variant": "main",
+        "poseSHA256": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+        "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-flicker-glass",
+        "view": "vesna-glass",
+        "speed": 0.25,
+        "from": 12.85,
+        "until": 13.45,
+        "maxCaptureHz": 60,
+        "losslessPngCompressionLevel": 1,
+        "losslessPngFilter": 0,
+        "pngWriterThreads": 2
+      },
+      "frameCount": 79,
+      "firstRGBAEqualsPNG": true,
+      "firstRgbaSha256": "1d8bb6659ab74392d22f52d4b595f69db1c7a10a19fc49d1a9122e79a07f463b",
+      "frameCsvSha256": "3775c01e23018c5a9a786d50e9115480f21ddfa784df0c9a393e3da891e9e16c",
+      "serverCsvSha256": "9f88dce04f70a341424b225c373fc41cf83410103e7d734cc20ff801f0e84835",
+      "captureMetrics": {
+        "newDrawsObserved": 112,
+        "framesCaptured": 79,
+        "skipRate": 33,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 6,
+        "maxScreenshotReadbackMs": 33.927,
+        "avgPngWriteMs": 58.04267594936709,
+        "maxPngWriteMs": 119.216,
+        "writerErrors": 0
+      },
+      "sourceSpan": [
+        12.85390625,
+        13.45
+      ],
+      "wallDurationSeconds": 2.3951995999999998,
+      "expectedPlaybackSpan": 2.3843749999999986,
+      "maxSourceGap": 0.019335937500001066,
+      "medianSourceGap": 0.007617187500000178,
+      "cameraPositionDistinct": 1,
+      "support": {
+        "testedWindows": [
+          {
+            "clip": "inspect_glass",
+            "segmentStart": 9.25,
+            "foot": "r",
+            "kind": "flat",
+            "range": [
+              9.25,
+              14.0
+            ],
+            "sampleCount": 79,
+            "maxAbsFloor": 3.6884108567392104e-07,
+            "maxTotalAnchorDrift": 4.637127231797487e-07,
+            "passes": true
+          },
+          {
+            "clip": "inspect_glass",
+            "segmentStart": 9.25,
+            "foot": "l",
+            "kind": "flat",
+            "range": [
+              9.25,
+              14.0
+            ],
+            "sampleCount": 79,
+            "maxAbsFloor": 5.255951691651717e-07,
+            "maxTotalAnchorDrift": 8.993276831758259e-07,
+            "passes": true
+          }
+        ],
+        "undersampledWindows": [],
+        "minimumSoleVertexYAboveFloor": -5.255951691651717e-07,
+        "maxLowestSupportYAboveFloor": 5.7069343029070296e-08,
+        "maxFloorAbs": 5.255951691651717e-07,
+        "maxDrift": 8.993276831758259e-07,
+        "failedWindows": []
+      },
+      "actualHeldVesselGripSAT": {
+        "sampleCount": 79,
+        "minSignedSeparation": -0.016014792129947435,
+        "maxSignedSeparation": -0.016010218836267194,
+        "intersectingSamples": 79
+      },
+      "actualRightGlovePipeWrapSAT": {
+        "sampleCount": 79,
+        "minSignedSeparation": -0.03187503447076229,
+        "maxSignedSeparation": -0.03187492644129209,
+        "intersectingSamples": 79
+      },
+      "actualBottleHeadClearance": {
+        "sampleCount": 79,
+        "minSignedSeparation": 0.21128106342767894,
+        "maxSignedSeparation": 0.30457313044813916,
+        "intersectingSamples": 0
+      },
+      "actualBackTubesHairClearance": {
+        "sampleCount": 79,
+        "minSignedSeparation": 0.038160180084806525,
+        "maxSignedSeparation": 0.08538190630014086,
+        "intersectingSamples": 0
+      },
+      "actualPipeNonMouthHeadClearance": {
+        "sampleCount": 79,
+        "minSignedSeparation": 0.38044556698167964,
+        "maxSignedSeparation": 0.39752855174537804,
+        "intersectingSamples": 0
+      },
+      "actualMouthRailsNoseHairClearance": {
+        "sampleCount": 79,
+        "minSignedSeparation": 0.46125874776444425,
+        "maxSignedSeparation": 0.4942127160848018,
+        "intersectingSamples": 0
+      },
+      "actualPipeMinimumVertexYBlocks": 0.23333241045475006,
+      "heldGlassFocus": {},
+      "root": {
+        "clientDelta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "clientYawDelta": 0.0,
+        "serverDelta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "serverYawDelta": 0.0,
+        "serverTickRows": 55
+      }
+    },
+    "Vesna-R3-A-7ee65658-elbow-inspect-l-flicker-glass-alt": {
+      "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-flicker-glass-alt",
+      "identity": {
+        "atlasSHA256": "284d69ee1c41889d117c04100d404ba443dcd01d1f9c299787a3ee561e8c24d9",
+        "duration": 19.500000417232513,
+        "motionSHA256": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+        "asset": "Vesna-R3-A-7ee65658",
+        "sourceBlendSHA256": "7ee65658e6b74b26a0384253f18962edadc0726bd5ded548c63a7388e70fc245",
+        "variant": "main",
+        "poseSHA256": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+        "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-flicker-glass-alt",
+        "view": "vesna-glass-alt",
+        "speed": 0.25,
+        "from": 12.85,
+        "until": 13.45,
+        "maxCaptureHz": 60,
+        "losslessPngCompressionLevel": 1,
+        "losslessPngFilter": 0,
+        "pngWriterThreads": 2
+      },
+      "frameCount": 77,
+      "firstRGBAEqualsPNG": true,
+      "firstRgbaSha256": "bf0d93aebe1cda434ab7f714b6d923d0460fdd10831438a7cba0b1bc774b25c6",
+      "frameCsvSha256": "e6a76f321d9ea609adf23c7fba058ac6a48a53e7be33c8b81212a8be9fb3204e",
+      "serverCsvSha256": "918acd9f51bb11df06ba866ba78400235c895acd76c013a06a52a416c8e496cd",
+      "captureMetrics": {
+        "newDrawsObserved": 103,
+        "framesCaptured": 77,
+        "skipRate": 26,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 13,
+        "maxScreenshotReadbackMs": 105.6413,
+        "avgPngWriteMs": 73.85738831168831,
+        "maxPngWriteMs": 332.9111,
+        "writerErrors": 0
+      },
+      "sourceSpan": [
+        12.851953125,
+        13.45
+      ],
+      "wallDurationSeconds": 2.6180744,
+      "expectedPlaybackSpan": 2.3921874999999986,
+      "maxSourceGap": 0.02519531249999929,
+      "medianSourceGap": 0.007031249999999822,
+      "cameraPositionDistinct": 1,
+      "support": {
+        "testedWindows": [
+          {
+            "clip": "inspect_glass",
+            "segmentStart": 9.25,
+            "foot": "r",
+            "kind": "flat",
+            "range": [
+              9.25,
+              14.0
+            ],
+            "sampleCount": 77,
+            "maxAbsFloor": 3.631806180237618e-07,
+            "maxTotalAnchorDrift": 4.7838529051957e-07,
+            "passes": true
+          },
+          {
+            "clip": "inspect_glass",
+            "segmentStart": 9.25,
+            "foot": "l",
+            "kind": "flat",
+            "range": [
+              9.25,
+              14.0
+            ],
+            "sampleCount": 77,
+            "maxAbsFloor": 5.25812708929152e-07,
+            "maxTotalAnchorDrift": 9.192166258687869e-07,
+            "passes": true
+          }
+        ],
+        "undersampledWindows": [],
+        "minimumSoleVertexYAboveFloor": -5.25812708929152e-07,
+        "maxLowestSupportYAboveFloor": 1.1671656352518767e-07,
+        "maxFloorAbs": 5.25812708929152e-07,
+        "maxDrift": 9.192166258687869e-07,
+        "failedWindows": []
+      },
+      "actualHeldVesselGripSAT": {
+        "sampleCount": 77,
+        "minSignedSeparation": -0.01601477285776983,
+        "maxSignedSeparation": -0.016010171340406342,
+        "intersectingSamples": 77
+      },
+      "actualRightGlovePipeWrapSAT": {
+        "sampleCount": 77,
+        "minSignedSeparation": -0.031875038210305615,
+        "maxSignedSeparation": -0.0318749227196672,
+        "intersectingSamples": 77
+      },
+      "actualBottleHeadClearance": {
+        "sampleCount": 77,
+        "minSignedSeparation": 0.2112120372495593,
+        "maxSignedSeparation": 0.30457313044813916,
+        "intersectingSamples": 0
+      },
+      "actualBackTubesHairClearance": {
+        "sampleCount": 77,
+        "minSignedSeparation": 0.03816019052105829,
+        "maxSignedSeparation": 0.0855914290589434,
+        "intersectingSamples": 0
+      },
+      "actualPipeNonMouthHeadClearance": {
+        "sampleCount": 77,
+        "minSignedSeparation": 0.38057867746239094,
+        "maxSignedSeparation": 0.39752855174537804,
+        "intersectingSamples": 0
+      },
+      "actualMouthRailsNoseHairClearance": {
+        "sampleCount": 77,
+        "minSignedSeparation": 0.4612579651779433,
+        "maxSignedSeparation": 0.4942127160848018,
+        "intersectingSamples": 0
+      },
+      "actualPipeMinimumVertexYBlocks": 0.23333241045475006,
+      "heldGlassFocus": {},
+      "root": {
+        "clientDelta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "clientYawDelta": 0.0,
+        "serverDelta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "serverYawDelta": 0.0,
+        "serverTickRows": 55
+      }
+    }
+  }
+}

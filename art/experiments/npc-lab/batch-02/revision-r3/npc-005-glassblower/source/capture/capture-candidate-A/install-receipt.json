@@ -1,0 +1,24 @@
+{
+  "scope": "isolated Vesna exact R3-A target-only native install; old files backed up; no client or server started",
+  "asset": "Vesna-R3-A-7ee65658",
+  "takeKeyPrefix": "Vesna-R3-A-7ee65658-",
+  "sourceBlendSHA256": "7ee65658e6b74b26a0384253f18962edadc0726bd5ded548c63a7388e70fc245",
+  "motionSHA256": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+  "poseSHA256": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+  "atlasSHA256": "284d69ee1c41889d117c04100d404ba443dcd01d1f9c299787a3ee561e8c24d9",
+  "jarSHA256": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88",
+  "previousFiles": {
+    "active.txt": "08e46458d7ff5e1a9bb0424d74b8610dd0124ea034e33dad2871d4d4348b55fc",
+    "take.json": "4af6d4e303660ecc8c3cd5d1515f0166f4e23dd088fe6f0c0d6a624660739923",
+    "client/mods/lastcitadel-0.1.0.jar": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88",
+    "server/mods/lastcitadel-0.1.0.jar": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88",
+    "client/config/iris.properties": "429c5acf459e92931ab090f30f1337a2ff5b1731bf75aac158470436e0c9b4ab",
+    "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+    "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+    "logs/client.console.log": "489f6d559af258ee52912b13d02ae6af1aeed6de11f540a63abfa42a9109bd55",
+    "logs/server.console.log": "25e28115ff200b02a17aef5fad92574415de4753614322588ed0c4a90e073b94",
+    "evidence/client-process.json": "6e6728fdc680f31440875a6466be52f772fa72213e37cd09826301e02dad0d20",
+    "evidence/server-process.json": "13a7c475b66e384f6feb9523431202a83fa5e125854bea5567b5e8801b41e2eb"
+  },
+  "plainShaderProfile": true
+}

@@ -1,0 +1,165 @@
+{
+  "scope": "R3 derived local material staging; source audit only, not game PASS",
+  "geometrySHA256": "e2e0d8721ab6ce53ac3915cf8f4b18f31cd4a55c68ae932a7ea3d25bb73128d8",
+  "previousUVSHA256": "be323107087b9d172680a98046603990f441d0830163702ee8fb16f11bfcb5ff",
+  "previousAtlasSHA256": "06d46f404a66f84a57bdbe9e617b95a5a9537e65b6dd6aca29d3d51d3d7841bd",
+  "painterSHA256": "0c1c2f4b62158fd31fc9a3509d2a006f603c2ecf1a53f42f317aa14963e20e00",
+  "shapeUVSHA256": "cfebda43e2957ff4228adee2a4c71738f11f76ec25d63ba9d894dbd3669bb257",
+  "atlasSHA256": "284d69ee1c41889d117c04100d404ba443dcd01d1f9c299787a3ee561e8c24d9",
+  "diffMaskSHA256": "f542f7ba96a0bc6bac841f3cf322abb2a2717390d5ffc7c886d583130123d074",
+  "oldUVFacesUnchanged": 930,
+  "changedOldFaceCount": 0,
+  "allOldPixelsAndGuttersIdentical": true,
+  "allUnrelatedPixelsIdentical": true,
+  "gutterCheck": true,
+  "geometryChangedParts": [
+    "upper_r rolled_work_sleeve",
+    "upper_r rolled_linen_cuff",
+    "upper_r seam_on_cuff",
+    "rolled_work_sleeve",
+    "rolled_linen_cuff",
+    "seam_on_cuff"
+  ],
+  "newParts": [
+    "elbow inner bridge r",
+    "elbow inner bridge l"
+  ],
+  "newFaces": [
+    {
+      "part": "elbow inner bridge r",
+      "face": "north",
+      "rect": [
+        1,
+        240,
+        6,
+        243
+      ],
+      "material": "linen"
+    },
+    {
+      "part": "elbow inner bridge r",
+      "face": "south",
+      "rect": [
+        9,
+        240,
+        14,
+        243
+      ],
+      "material": "linen"
+    },
+    {
+      "part": "elbow inner bridge r",
+      "face": "east",
+      "rect": [
+        17,
+        240,
+        23,
+        243
+      ],
+      "material": "linen"
+    },
+    {
+      "part": "elbow inner bridge r",
+      "face": "west",
+      "rect": [
+        26,
+        240,
+        32,
+        243
+      ],
+      "material": "linen"
+    },
+    {
+      "part": "elbow inner bridge r",
+      "face": "up",
+      "rect": [
+        35,
+        240,
+        40,
+        246
+      ],
+      "material": "linen"
+    },
+    {
+      "part": "elbow inner bridge r",
+      "face": "down",
+      "rect": [
+        43,
+        240,
+        48,
+        246
+      ],
+      "material": "linen"
+    },
+    {
+      "part": "elbow inner bridge l",
+      "face": "north",
+      "rect": [
+        51,
+        240,
+        56,
+        243
+      ],
+      "material": "linen"
+    },
+    {
+      "part": "elbow inner bridge l",
+      "face": "south",
+      "rect": [
+        59,
+        240,
+        64,
+        243
+      ],
+      "material": "linen"
+    },
+    {
+      "part": "elbow inner bridge l",
+      "face": "east",
+      "rect": [
+        67,
+        240,
+        73,
+        243
+      ],
+      "material": "linen"
+    },
+    {
+      "part": "elbow inner bridge l",
+      "face": "west",
+      "rect": [
+        76,
+        240,
+        82,
+        243
+      ],
+      "material": "linen"
+    },
+    {
+      "part": "elbow inner bridge l",
+      "face": "up",
+      "rect": [
+        85,
+        240,
+        90,
+        246
+      ],
+      "material": "linen"
+    },
+    {
+      "part": "elbow inner bridge l",
+      "face": "down",
+      "rect": [
+        93,
+        240,
+        98,
+        246
+      ],
+      "material": "linen"
+    }
+  ],
+  "totalChangedPixels": 524,
+  "allowedPixels": 524,
+  "parts": 157,
+  "joints": 20
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "Vesna-R3-A-7ee65658",
+  "motionVisualPass": true,
+  "scope": "Animation role internal acceptance; owner NOT_GRANTED. Selected actual native chronological PNG visual witnesses and actual telemetry/PTS, not a claim every raw frame visually reviewed or interpolation.",
+  "source": "7ee65658e6b74b26a0384253f18962edadc0726bd5ded548c63a7388e70fc245",
+  "pose": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+  "atlas": "284d69ee1c41889d117c04100d404ba443dcd01d1f9c299787a3ee561e8c24d9",
+  "motion": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+  "visualWitnessIndexSHA256": "5b953750f1273f225e205d9452ea6fba3fbd6a5f7d1ea88352c4221719fb9fcf",
+  "viewed": [
+    "locomotion.jpg",
+    "work-actual-1x.jpg",
+    "work-actual-025x.jpg",
+    "exact targeted original/A former upper turn min, former sole, corrected opposite, hot gather/boot min actual fixed view, both cuff and work targets",
+    "actual pipe-wide-1x/00068.png breath source15.865625",
+    "actual pipe-wide-1x/00085.png roll source16.346875"
+  ],
+  "wideDirectActualFrameWitnesses": {
+    "breathSHA256": "4ad3eed8ba12372282e24eaa9e930d17d571a0a6bf6057d83f8788c87fd5375f",
+    "rollSHA256": "fcf800ab908422a79ea51707d08ff21d1d8f9f7247ed5b1da65793b3e7ed254f"
+  },
+  "findings": [
+    "Fixed world route blue z2 marker visible. Actual server displacement2.351999968290329 blocks, +.351999968b beyond marker center within z2 block, opposite yaw±82. Cautious shortened occupational stride, physical start/brake and alternating three-step turn, independent boots; original visible fused toes removed.",
+    "Left turquoise vessel stays held and is raised towards light near eye, rotates in two distinct primary and secondary phases without face penetration. Right gauntlet holds complete hollow tube, hot gather clear of floor/boot. Tube mouth reaches painted lip below nose, breath then roll then lowers; native real hollow opening/axis/rim plane telemetry and actual source clearance pass. Props independent and unchanged hand assignment.",
+    "Right original turn retained except necessary planted radial offset and mirrored diagnostic, six original nonturn clips exact, actual native source no footwear intersection and measured foot anchors pass. No motion-role blocker."
+  ],
+  "nativeAuditSHA256": "876d6f913c7a376e0e03afcb38c9e5fa7283c95b22133a803ea7dab2ab0ffe9c",
+  "mediaManifestSHA256": "8eb95ccf269fbef69e1610806ad34afd8a3978ba7d357e0ce77399724b8d1d09",
+  "nativeNumberedFrames": 10420,
+  "fullDecodedFrames": 10166,
+  "supplementalNativeFrames": 156,
+  "targetNativeFrames": 98,
+  "derivedDiagnosticPngCopiesExcluded": 17,
+  "maxDecodedPTSDeviationMs": 1.6875,
+  "directCaptureGapCaveat": {
+    "pipeDetail1xFrames": 41,
+    "pipeDetail1xMaxSourceGap": 0.5046875,
+    "pipeWide1xFrames": 157,
+    "pipeWide1xMaxSourceGap": 0.07109375,
+    "pipeDetail025xFrames": 501,
+    "pipeDetail025xMaxSourceGap": 0.033984375,
+    "body1xFrames": 783,
+    "body1xMaxSourceGap": 0.053125,
+    "oppositePath025xMaxGap": 0.2869140625,
+    "note": "Parent and independent QA accepted complementary actual dense slow lip detail plus direct wide/body1x. All measured capture gaps preserved in VFR, no synthesized/duplicated encoded frames or post-speed conversion. No retake solely density."
+  },
+  "stopVerification": {
+    "server7924Gone": true,
+    "client24000Gone": true,
+    "production1976Alive": true,
+    "isolatedPort25684ListenerGone": true,
+    "serverAllDimensionsSaved": true,
+    "clientStoppingLog": true
+  }
+}

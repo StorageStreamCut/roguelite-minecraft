@@ -1,0 +1,124 @@
+{
+  "scope": "Vesna A exact source geometry/motion/export comparison; native evidence separate",
+  "sourceBlendSHA256": "7ee65658e6b74b26a0384253f18962edadc0726bd5ded548c63a7388e70fc245",
+  "poseSHA256": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+  "atlasSHA256": "284d69ee1c41889d117c04100d404ba443dcd01d1f9c299787a3ee561e8c24d9",
+  "shapeUVSHA256": "cfebda43e2957ff4228adee2a4c71738f11f76ec25d63ba9d894dbd3669bb257",
+  "motionSHA256": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+  "originalCuboids": 155,
+  "unchangedOriginalCuboids": 149,
+  "changes": {
+    "upper_r rolled_work_sleeve": [
+      "c",
+      "s"
+    ],
+    "upper_r rolled_linen_cuff": [
+      "c",
+      "s"
+    ],
+    "upper_r seam_on_cuff": [
+      "c",
+      "s"
+    ],
+    "rolled_work_sleeve": [
+      "c",
+      "s"
+    ],
+    "rolled_linen_cuff": [
+      "c",
+      "s"
+    ],
+    "seam_on_cuff": [
+      "c",
+      "s"
+    ]
+  },
+  "added": [
+    "elbow inner bridge l",
+    "elbow inner bridge r"
+  ],
+  "removed": [],
+  "originalUVFaces": 930,
+  "changedExistingUVFaces": 0,
+  "bones": 20,
+  "identicalActualLandmarks": 379,
+  "originalPlaylistExact": true,
+  "clips": {
+    "idle": {
+      "sourceExact": true,
+      "runtimeExact": true,
+      "frameCount": 141,
+      "maxElementError": 0.0,
+      "changedBoneMaxElement": {}
+    },
+    "start": {
+      "sourceExact": true,
+      "runtimeExact": true,
+      "frameCount": 47,
+      "maxElementError": 0.0,
+      "changedBoneMaxElement": {}
+    },
+    "walk": {
+      "sourceExact": true,
+      "runtimeExact": true,
+      "frameCount": 59,
+      "maxElementError": 0.0,
+      "changedBoneMaxElement": {}
+    },
+    "stop": {
+      "sourceExact": true,
+      "runtimeExact": true,
+      "frameCount": 52,
+      "maxElementError": 0.0,
+      "changedBoneMaxElement": {}
+    },
+    "turn": {
+      "sourceExact": false,
+      "runtimeExact": false,
+      "frameCount": 107,
+      "maxElementError": 0.16384748000000002,
+      "changedBoneMaxElement": {
+        "pelvis": 0.002865010000000001,
+        "torso": 0.0028650199999999976,
+        "head": 0.002865069999999999,
+        "belt": 0.0028650199999999976,
+        "back": 0.002865070000000001,
+        "upper_r": 0.0028649599999999997,
+        "lower_r": 0.002864950000000005,
+        "grip_r": 0.0028649599999999997,
+        "work_pipe": 0.0028649599999999997,
+        "upper_l": 0.0028649599999999997,
+        "lower_l": 0.0028649599999999997,
+        "grip_l": 0.002864950000000005,
+        "vessel": 0.002864950000000005,
+        "thigh_r": 0.16384748000000002,
+        "shin_r": 0.15403153,
+        "shoe_r": 0.10780642,
+        "thigh_l": 0.018869579999999997,
+        "shin_l": 0.02100578000000003,
+        "shoe_l": 4.655000000000001e-05
+      }
+    },
+    "inspect_glass": {
+      "sourceExact": true,
+      "runtimeExact": true,
+      "frameCount": 229,
+      "maxElementError": 0.0,
+      "changedBoneMaxElement": {}
+    },
+    "blow_test": {
+      "sourceExact": true,
+      "runtimeExact": true,
+      "frameCount": 196,
+      "maxElementError": 0.0,
+      "changedBoneMaxElement": {}
+    }
+  },
+  "oppositeTurn": {
+    "duration": 2.2,
+    "frames": 107,
+    "mainYaw": -82.0,
+    "rightYaw": 82.0,
+    "sameTrajectoryOppositeYaw": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "npc": "NPC-LAB-005",
+  "source_sha256": "5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033",
+  "scope": "Frozen V4; independent art-lab checks only, no Minecraft claim. Owner approval is separate.",
+  "votes": {
+    "geometry": {
+      "decision": "PASS",
+      "basis": "Geometry 7b421a17; checked 155 cuboids and four actual neutral and work and support poses; broad V-shaped figure, separate glass and pipe. Articulated knees and apron remain visually attached. Both grips read separately."
+    },
+    "materials": {
+      "decision": "PASS",
+      "basis": "Reviewed actual neutral views and final C work contact sheet, correct atlas 06d46f40 with closest sampling, 930/930 UV and PNG match. The cool vessel, copper mouthpiece and warm gather separate from the sleeve, glove and boots."
+    },
+    "rig": {
+      "decision": "PASS",
+      "basis": "Reopened exact final .blend. 20 controlled joints, 155 editable rigid cuboids and 930 faces with normals and UV; left grip holds vessel, right grip holds working tube. Seven local clips plus separate review. 154 FK samples and separate 195-sample lip/opening test; minimum gap 0.003437 block. Only intentional shallow lip rim intersection."
+    },
+    "motion": {
+      "decision": "PASS",
+      "basis": "Frozen 8e8e9eb6. Artist inspected all 25 final motion stills, especially 03-02 at the feet, 05-02 glass with a visible gap to the head, and 06-02 working tube at the lip rather than nose. Raised feet stay joined to shin and pipe never rests on floor in the walk; full tool is visible."
+    },
+    "art_direction": {
+      "decision": "PASS",
+      "basis": "Viewed four final neutral views, all 25 final motion phase frames and separate close-up sheet. Two opposing work angles at -40/+42 show the eyes alongside the raised vessel and the opening at the lips with the complete heated tube. Gauntlet and glass remain on separate hands. Common-scale identity compared to 003\u2013004. Review is Blender only."
+    },
+    "independent_qa": {
+      "decision": "PASS",
+      "basis": "Reopened bind-03/V4. Matched four neutral C and R1 renders in world coordinates. Reviewed final 25 phase frames, foot and work close-ups, plus decoded every frame of the 468-frame continuous source take and sampled 20 actual action phases. Legs place and leave each supporting shoe, tube stays off the floor through start, three cycles, stop and turn; gaze and held glass move together. The working rod reaches the mouth on the right, with nozzle, glove and warm tip visible. Glass never obscures the eye at the selected close viewpoint. Back tubes clear hair, glass stays in the grip; mouth-point gap 0.003437 block at contact. Full-body world camera is fixed and physically unscaled.",
+      "limits": "Blender Workbench; no native Minecraft/NeoForge run. The separate final MP4 timing and decoder receipts are produced after encoding."
+    }
+  },
+  "internal_gate": "PASS",
+  "owner_approval": "NOT_GRANTED",
+  "full_body_chapter": {
+    "frames": 468,
+    "frames_per_second": 24,
+    "visually_sampled_phases": 20,
+    "full_stream_decoded": true
+  }
+}

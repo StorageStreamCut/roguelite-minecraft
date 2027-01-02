@@ -1,0 +1,105 @@
+{
+  "npc": "LAB-005 Vesna glassblower",
+  "revision": "R3",
+  "candidate": "A",
+  "role": "rig",
+  "model": "not confirmed",
+  "verdict": "TECHNICAL_SOURCE_EXPORT_PASS_NATIVE_PENDING",
+  "ownerApproval": "NOT_GRANTED",
+  "baseReceiptSHA256": "a9840e19a4bf87e96f0eaa2df154a8e8c20707229758736dc861e09047d6729d",
+  "stage": "scratch/vesna-R3-recovery-20270102/stage-vesna-r3-A-b52",
+  "sourceBlendSHA256": "7ee65658e6b74b26a0384253f18962edadc0726bd5ded548c63a7388e70fc245",
+  "poseSHA256": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+  "sourceShapeSHA256": "e2e0d8721ab6ce53ac3915cf8f4b18f31cd4a55c68ae932a7ea3d25bb73128d8",
+  "geometryDeltaSHA256": "74e6d8e532bf23fc6e628f6cd856f243c059f9374d3fe5ec540c8507c8c3bea3",
+  "shapeUVSHA256": "cfebda43e2957ff4228adee2a4c71738f11f76ec25d63ba9d894dbd3669bb257",
+  "atlasSHA256": "284d69ee1c41889d117c04100d404ba443dcd01d1f9c299787a3ee561e8c24d9",
+  "motionSHA256": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+  "contractSHA256": "a72f307a77199f65db04742b6d683d5c24980889500018e3069637211da33988",
+  "converterCompatibility": "Blender5.2.2 staged exact R2 converters; only assigned action slot channelbags and staged output R3 names; same validated exporter; existing source not edited",
+  "compare": {
+    "path": "compare-r2-A.json",
+    "sha256": "b372fd7d18d4bb3bd9c3e786923b1fcb5086b282116aacf6761f53c13c8114f3",
+    "originalBoxes": 155,
+    "unchangedOriginalBoxes": 149,
+    "newBoxes": 2,
+    "changes": [
+      "upper_r rolled_work_sleeve",
+      "upper_r rolled_linen_cuff",
+      "upper_r seam_on_cuff",
+      "rolled_work_sleeve",
+      "rolled_linen_cuff",
+      "seam_on_cuff"
+    ],
+    "allOriginal930UVFacesExact": true,
+    "bonesUnchanged": 20,
+    "actualMarksUnchanged": 379,
+    "sixNonTurnClipsExactSourceAndRuntime": true,
+    "originalPlaylistAndMainRootTrajectoryExact": true,
+    "bothTurnsOppositeYawDegrees": [
+      -82,
+      82
+    ],
+    "bothTurnDurationSec": 2.2,
+    "turnRuntimeFrames": 107
+  },
+  "reopen": {
+    "sha256": "aee73c64cf311a074abc15a1b3089e5e6cc30aca580eaa92ac3110d5426a739b",
+    "models": 157,
+    "bones": 20,
+    "normalsUVFaces": 942,
+    "maxFKD": 0.000008342028709005134,
+    "maxBasisError": 6.929646243492016e-7
+  },
+  "export": {
+    "sha256": "db8a90df3674a9e1c98cd4a87d1bc7ce72ac925281d1c35d162c83fd8fd53ee7",
+    "eightClips": 8,
+    "samples": 938,
+    "comparedVertices": 50240,
+    "maxErrorBlocks": 2.84710657660447e-7
+  },
+  "jointAudit": {
+    "sha256": "997b71c35738c624ff87d30fecb06ccf2c556dd8fdc05312044ab4d7c8a7838a",
+    "maxRigidPivotBlocks": 3.024616994663431e-7,
+    "maxAuthoredPelvisOffsetBlocks": 0.055482754243160244,
+    "broadBoundedRayMaxima": [
+      [
+        "knee",
+        0.277105190122289,
+        "turn",
+        "r",
+        1.64583333
+      ],
+      [
+        "ankle",
+        0.3168542167608427,
+        "turn",
+        "r",
+        1.375
+      ],
+      [
+        "elbow",
+        0.1956291734938192,
+        "blow_test",
+        "r",
+        3.02083333
+      ]
+    ],
+    "limitation": "Broad union ray includes separate decorative folds and same-bone intervals. Independent geometry core and native target review required."
+  },
+  "props": {
+    "sha256": "89f1be084c6b6ac26c97aa5529d4e4ce8658742f26d7401553b0aa5cabe16e86",
+    "samples": 938,
+    "leftGripAllOverlap": true,
+    "rightGripAllOverlap": true,
+    "vesselHeadMinB": 0.20292884369303343,
+    "backTubeHairMinB": 0.03178685175418133,
+    "pipeFloorMinB": 0.1494619670125,
+    "lipOpeningMinB": 0.003437431878495627,
+    "lipOpeningMinAtSec": 1.79166667,
+    "openingNormalDotLipNormal": -0.9828239192564904,
+    "sourceOnly": true
+  },
+  "gameRendered": false,
+  "notes": "Preserves all379 actual landmarks, exact two-grip separation between vessel and pipe, actual mouth and rail geometry, back equipment/hair. Source-only technical PASS is not game or owner approval. No activation/launch. R2 immutable."
+}

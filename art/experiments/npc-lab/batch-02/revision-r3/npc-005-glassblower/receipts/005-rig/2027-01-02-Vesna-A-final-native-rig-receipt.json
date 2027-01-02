@@ -1,0 +1,100 @@
+{
+  "npc": "LAB-005 Vesna glassblower",
+  "revision": "R3",
+  "candidate": "A",
+  "role": "rig",
+  "model": "not confirmed by interface",
+  "verdict": "PASS_INTERNAL_RIG_ONLY",
+  "ownerApproval": "NOT_GRANTED",
+  "sourceBlendSHA256": "7ee65658e6b74b26a0384253f18962edadc0726bd5ded548c63a7388e70fc245",
+  "poseSHA256": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+  "atlasSHA256": "284d69ee1c41889d117c04100d404ba443dcd01d1f9c299787a3ee561e8c24d9",
+  "motionSHA256": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+  "technicalReceiptSHA256": "66cfea5d24dc1ff0daf3f6716c5b4acd833b4548da6cdfbcc6c90734faddf285",
+  "nativeAudit": {
+    "path": "scratch/vesna-R3-recovery-20270102/rig-native-review-A/native-rig-A.json",
+    "sha256": "4e6ea8fb55655737dd6aae9980ce901712e72f7df5e473349b3d34d8f0f13560",
+    "scriptSHA256": "73c2819ccc592933b304df1d368b18792f880ca89bd4b21eded1fa7d85993403",
+    "exitCode": 0,
+    "takes": 98,
+    "timedTakes": 17,
+    "primaryTimedTakes": 15,
+    "supplementalTimedElbowTakes": 2,
+    "pending": 0,
+    "actualNativeFrameCount": 10420,
+    "worldLandmarksPerFrame": 379,
+    "worldLandmarkComparisons": 3949180,
+    "uniqueNativeClipTimestamps": 9930,
+    "maxWorldParityBlocks": 3.8579867702428294e-7,
+    "maxActualPairedPivotGapBlocks": 3.7961421028030043e-7,
+    "maxNonPelvisFrozenPivotGapBlocks": 2.8587379070200385e-7,
+    "bootPairSATCountPerActualTimestamp": 100,
+    "bootIntersectingRows": 0,
+    "minBootSeparationBlocks": {
+      "main": 0.006876216958044523,
+      "opposite": 0.006876214485322385
+    },
+    "bothActualGripSAT": {
+      "samples": 10420,
+      "leftSeparated": 0,
+      "rightSeparated": 0,
+      "leftWorstB": -0.016007072207040354,
+      "rightWorstB": -0.03186588270174638
+    },
+    "minimumActualClearanceBlocks": {
+      "vesselHead": 0.20292887445191105,
+      "backHair": 0.03178674078624047,
+      "pipeHead": 0.009507497510030966,
+      "railsNoseHair": 0.0031565566940468595,
+      "hotBoot": 0.01613783295095267
+    },
+    "clearanceIntersectingRows": 0,
+    "minPipeVertexHeightAboveFloorB": 0.14946196973323822,
+    "maxNativeSolePenetrationBlocks": 0.00017941377882380038,
+    "maxSupportFloorAbsBlocks": 0.0010211297776550055,
+    "maxSupportDriftBlocks": 0.0013235802128073128,
+    "coveredWindows": 287,
+    "failedSupportedWindows": 0,
+    "undersampledWindows": 6,
+    "undersamplingExplanation": "Six instances across four short authored windows: start r flat [1.45,1.564] slow witnesses 18/18/17 rows max .000579b; walk l toe [4.692,4.8] slow 9/17/14/6 rows max .000076b; walk l toe [4.8,4.8744] slow 9/12/6 rows max .001114b drift; stop l flat [7.0185,7.05] all five slow witnesses 5 rows max .000370b. One 1x window had 0, remaining sparse windows 1 row; alternative native captures provide measured witness. No synthetic rows.",
+    "actualGlassPrimary": {
+      "samples": 187,
+      "passes": 187,
+      "minVesselHeadClearanceB": 0.22540616772486788
+    },
+    "actualGlassSecondary": {
+      "samples": 114,
+      "passes": 114,
+      "minVesselHeadClearanceB": 0.2050678787631881
+    },
+    "mouthContact": {
+      "samples": 749,
+      "passes": 749,
+      "minGapB": 0.0034373390420123617,
+      "maxGapB": 0.006348634615058421,
+      "axisDotMin": -0.9828291646045902,
+      "axisDotMax": -0.9827729680146433,
+      "actualRailTopCenterErrorMaxB": 1.6160258212865063e-7,
+      "rimPlaneMinB": -0.0022486985407198625,
+      "rimPlaneMaxB": 0.0006112939853819054
+    },
+    "mouthBreath": {
+      "samples": 153,
+      "passes": 153
+    },
+    "mouthRoll": {
+      "samples": 145,
+      "passes": 145
+    }
+  },
+  "visualReview": {
+    "nativeTargetFrames": 24,
+    "actualJointExtremeAndGlassLipFrames": 12,
+    "findings": "Native exact targeted former/new turn collision, ankle and max flex cuff/wrist views, glass lift and breathing/rolling pipe action. No visible open joint, external hinge fan, boot crossing, hair/back equipment clipping or pipe floor strike at inspected target/extreme frames. Pipe opening aligns actual painted lips, not nose. Both hands remain on their distinct tools. No false clearance assertion from overlapping projected silhouettes: actual physical separation checked by SAT and actual corners.",
+    "targetSheetSHA256": "a077992ea4d40ce454d01aadbd1201e1281d11a1ccf5bbf80dc9bc42491e2d99",
+    "targetIndexSHA256": "8421acd252370b4108763798bbf3b8cd243eb2653e038721b093009c1e678d35",
+    "extremeSheetSHA256": "203a1f91759b0bdaa0c3b298dacc73141840fef36413a907f18d15a096e10264",
+    "extremeIndexSHA256": "ea56e8a2deea9feef11bd5d52c58435c9e8888c2ac0877d5bc791c9379a0b096"
+  },
+  "limitations": "Footwear and hot gather-vs-boots SAT reconstructed exact frozen runtime cuboids at actual native clip clocks after verifying actual world marks, not game collision physics. Direct native actual 8-corner grips/vessel/head/back/hair/pipe/rails and finite rim-plane measurement. Shallow intentional lip rim penetration only within approved source tolerances. R2/prior NPC immutable; no launch/activation by rig role."
+}

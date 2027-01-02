@@ -1,0 +1,554 @@
+{
+  "scope": "Curated unchanged original screenshots from exact returned R2 and final A native gameplay; raw manifest covers all 10420 A numbered PNG, not all images in this ZIP. No generated frames.",
+  "identity": {
+    "sourceBlendSHA256": "7ee65658e6b74b26a0384253f18962edadc0726bd5ded548c63a7388e70fc245",
+    "poseSHA256": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+    "atlasSHA256": "284d69ee1c41889d117c04100d404ba443dcd01d1f9c299787a3ee561e8c24d9",
+    "motionSHA256": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+    "jarSHA256": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88"
+  },
+  "screenshots": [
+    {
+      "file": "evidence/Vesna-R2-5d0da9de-turn-upper-export-vesna-feet-detail/00001.png",
+      "sha256": "560712c4898ee69bcd4ea0966300772677a22f914cd0caf509e478471f3dc454",
+      "bytes": 228330,
+      "sourceTime": 7.8625,
+      "variant": "main",
+      "asset": "Vesna-R2-native-baseline-5d0da9de"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-turn-upper-export-vesna-feet-detail/00002.png",
+      "sha256": "4324b707bb2fa1b4d1b9b83c6cd6322f9226dbc30711820f4fbf8628c0d6c997",
+      "bytes": 226362,
+      "sourceTime": 7.8625,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R2-5d0da9de-turn-sole-worst-vesna-feet-detail/00002.png",
+      "sha256": "9cd8350a7d277336f7fbdbfdae3dbad2926f8f099b22f0d39dfd0590a0aa162c",
+      "bytes": 186782,
+      "sourceTime": 8.508333333,
+      "variant": "main",
+      "asset": "Vesna-R2-native-baseline-5d0da9de"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-turn-sole-worst-vesna-feet-detail/00001.png",
+      "sha256": "497c94080a78a30caf292addba6a7c2c8d3b8656f16c58fc5439a3e5017d3637",
+      "bytes": 185834,
+      "sourceTime": 8.508333333,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R2-5d0da9de-elbow-inspect-l-vesna-glass/00001.png",
+      "sha256": "bdb454e1dbae84c71644c6d376cd4e271f955e693c81a1e5f631c8c046b15546",
+      "bytes": 166007,
+      "sourceTime": 13.158333333,
+      "variant": "main",
+      "asset": "Vesna-R2-native-baseline-5d0da9de"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-elbow-inspect-l-vesna-glass/00001.png",
+      "sha256": "75fd6e3a6a4fa6bba4924ca978d4fc457adf5c9045c577b24963d06c325db01b",
+      "bytes": 164353,
+      "sourceTime": 13.158333333,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R2-5d0da9de-elbow-blow-r-vesna-pipe-alt/00001.png",
+      "sha256": "37879795bb091bf807c713ef99c88cb514b395e39b3e2e8c20b377cb748e7f73",
+      "bytes": 182947,
+      "sourceTime": 17.345833333,
+      "variant": "main",
+      "asset": "Vesna-R2-native-baseline-5d0da9de"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-elbow-blow-r-vesna-pipe-alt/00001.png",
+      "sha256": "90c32b693ebcd8317e3c9edc15f9868d849ddd9912d457dc75cd429f04eaf24b",
+      "bytes": 182857,
+      "sourceTime": 17.345833333,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R2-5d0da9de-ankle-walk-r-feet/00002.png",
+      "sha256": "5f6afe225bb053a4ccb183d8fca9141061102e25f682fb55c52a1780874cc777",
+      "bytes": 159848,
+      "sourceTime": 3.254166667,
+      "variant": "main",
+      "asset": "Vesna-R2-native-baseline-5d0da9de"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-ankle-walk-r-feet/00001.png",
+      "sha256": "79ee675042ec41c3961fb6da043c9e9f92d824426d080d0437925cfc6c98fb48",
+      "bytes": 159208,
+      "sourceTime": 3.254166667,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R2-5d0da9de-ankle-brake-feet/00001.png",
+      "sha256": "ad3206475fdd2e102f0c9557d38f4dd8b14a5360bf77d15c96c9d78b628dddf0",
+      "bytes": 121670,
+      "sourceTime": 6.4375,
+      "variant": "main",
+      "asset": "Vesna-R2-native-baseline-5d0da9de"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-ankle-brake-feet/00001.png",
+      "sha256": "a12da1ff84f731675315ef26acb6d5bebdeb735dba7be2c9fc1f9c372fa757a5",
+      "bytes": 121528,
+      "sourceTime": 6.4375,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R2-5d0da9de-knee-walk-r-front/00001.png",
+      "sha256": "648fc84d546531e9d8806772833387748bd2493a30e1f9c374de7973ac97a2a8",
+      "bytes": 172966,
+      "sourceTime": 3.566666667,
+      "variant": "main",
+      "asset": "Vesna-R2-native-baseline-5d0da9de"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-knee-walk-r-front/00001.png",
+      "sha256": "ca503f66ae109ede4ada2a0e896906efb82990e33f8e443b8e174ce36cb045a8",
+      "bytes": 172767,
+      "sourceTime": 3.566666667,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R2-5d0da9de-glass-primary-vesna-glass-alt/00002.png",
+      "sha256": "4a19374b880ce0130aa68a14e016b99714488271918cf841271693cee61042eb",
+      "bytes": 268503,
+      "sourceTime": 11.45,
+      "variant": "main",
+      "asset": "Vesna-R2-native-baseline-5d0da9de"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-glass-primary-vesna-glass-alt/00002.png",
+      "sha256": "32fd12b9a48ed20ee4006f6b06c3e1f953d21130f65744944829f6c0816fa96b",
+      "bytes": 268015,
+      "sourceTime": 11.45,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R2-5d0da9de-pipe-lip-min-vesna-pipe-alt/00001.png",
+      "sha256": "4245317888e0a6bc587f2ea5dcd2441176c3831c6715eca37581f6255707695e",
+      "bytes": 185341,
+      "sourceTime": 15.791666667,
+      "variant": "main",
+      "asset": "Vesna-R2-native-baseline-5d0da9de"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe-alt/00001.png",
+      "sha256": "98f66385c424b71c366c281ce3a5dc5a9a1494bf7c27099a53d485b32464899e",
+      "bytes": 185140,
+      "sourceTime": 15.791666667,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R2-5d0da9de-neutral-side/00002.png",
+      "sha256": "778341a0d1174165480f680590ad3285e82dc04eee06c4f4f68c154055e0ec46",
+      "bytes": 225626,
+      "sourceTime": 0.7,
+      "variant": "main",
+      "asset": "Vesna-R2-native-baseline-5d0da9de"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-neutral-side/00001.png",
+      "sha256": "b23bd5336510605783cf821855684e8f63cbe75d4bbb023a7e42dd9a0ca10049",
+      "bytes": 226189,
+      "sourceTime": 0.7,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-opposite-turn-upper-export-vesna-feet-detail/00001.png",
+      "sha256": "eed7eb8dd9d87c47702fa43cbfa2f505aa78b61a1b74ccd97866946844356927",
+      "bytes": 230879,
+      "sourceTime": 7.8625,
+      "variant": "turn_right",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-opposite-turn-sole-worst-vesna-feet-detail/00001.png",
+      "sha256": "920e42435107c635a793b0887710d50a046d059b0bd592c86fb0e3e29776a6ce",
+      "bytes": 182301,
+      "sourceTime": 8.508333333,
+      "variant": "turn_right",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-turn-hot-gather-boot-min-vesna-feet-detail/00001.png",
+      "sha256": "ae48e59e589ce264fc72ae45eee96330ebd35a8cfaf08bb9a2a80231617ca48c",
+      "bytes": 220343,
+      "sourceTime": 7.591666667,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-opposite-turn-hot-gather-boot-min-vesna-feet-detail/00001.png",
+      "sha256": "57a6ba5ee8f5b472fa996eab5fa847afca4f10e6e8dbfbd15c3b018b6395febb",
+      "bytes": 163907,
+      "sourceTime": 8.370833333,
+      "variant": "turn_right",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-vesna-glass/00001.png",
+      "sha256": "ec12ff8aff61f0a40665bcbf4a6c526f57f65d371a2b5801fad9930919138178",
+      "bytes": 172146,
+      "sourceTime": 11.066666667,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-vesna-glass-alt/00001.png",
+      "sha256": "01e8fab8ae4e0753b4dc22043c4c3d619c575115e1d6e70506155768e3f08417",
+      "bytes": 267649,
+      "sourceTime": 11.066666667,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-elbow-blow-r-new-max-vesna-pipe-alt/00002.png",
+      "sha256": "c0b74d020f2ecad4b5c28e22f40e0106c3cd985954f0cd9176f83acfba863fc5",
+      "bytes": 181897,
+      "sourceTime": 17.4875,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-glass-secondary-vesna-glass-alt/00001.png",
+      "sha256": "4c766ab53f8460772e980f80d7a5928dd1f341cb1298894dcff75215bc4f40cb",
+      "bytes": 260460,
+      "sourceTime": 12.35,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-glass-goggle-min-vesna-glass-alt/00001.png",
+      "sha256": "b9bf8d4a80ffe5836eb281b1f963f68f2bf81e696137c9262bf6973c25dbb90d",
+      "bytes": 268196,
+      "sourceTime": 11.0375,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-back-hair-min-back/00002.png",
+      "sha256": "3d9da1b462a62cdd804bc5ed5e26f88ed8a354e9cd0fac7cc772dfcdfef6cce6",
+      "bytes": 136844,
+      "sourceTime": 11.291666667,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-pipe-roll-vesna-pipe-alt/00001.png",
+      "sha256": "64429fe2a1702df4a4cea08c0a593d5a269d89985bfbd0655b6efd62dff591a5",
+      "bytes": 184639,
+      "sourceTime": 16.35,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-pipe-roll-vesna-pipe-wide/00001.png",
+      "sha256": "d3b3382607e64c0a30aa3286e13cb9d4e0032994a358d37645986023b9aa1710",
+      "bytes": 258255,
+      "sourceTime": 16.35,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-pipe-floor-min-vesna-feet-path/00002.png",
+      "sha256": "05e0fe21a18b8518641eb2415d24daf722e89d4d7b44cff393255b1006afba2d",
+      "bytes": 186079,
+      "sourceTime": 3.025,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-neutral-front/00001.png",
+      "sha256": "b429dbcef50184121f0dac1e679dac7769bb6de3fb4276bf6894c174c4c88770",
+      "bytes": 156618,
+      "sourceTime": 0.7,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-neutral-back/00001.png",
+      "sha256": "476bb5bc2cc609ee804ef7551e207c65d42eeea682ad40e55436536a543fb413",
+      "bytes": 148136,
+      "sourceTime": 0.7,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-elbow-inspect-l-flicker-glass/00040.png",
+      "sha256": "2404d87b5f3191aaff82fd1694cdb7460e09d4de7b4ab8370a79cab67dba64b2",
+      "bytes": 163812,
+      "sourceTime": 13.1591796875,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-elbow-inspect-l-flicker-glass/00079.png",
+      "sha256": "e9f712cb29c78ed7fe7a6290dfa6336eda28489f71a293fcea068f8b7699fd73",
+      "bytes": 168692,
+      "sourceTime": 13.45,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-elbow-inspect-l-flicker-glass-alt/00046.png",
+      "sha256": "6c9ca63ace564ea21ca7e6319f79d8a0878dbfc87802b9c4cf4e3233cbb05a3c",
+      "bytes": 253286,
+      "sourceTime": 13.154296875,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-elbow-inspect-l-flicker-glass-alt/00077.png",
+      "sha256": "4290bac1403659bb60f6318a8377b5bcad63c094e5a3ba0e046dea3f815a77d3",
+      "bytes": 256104,
+      "sourceTime": 13.45,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-path-main-1x/00001.png",
+      "sha256": "9392e6e391c950dbce86bd90a4014f40d622e5109879d984e52dfd282b0e2f5e",
+      "bytes": 223781,
+      "sourceTime": 0.0046875,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-path-main-1x/00260.png",
+      "sha256": "4c7182cc9a301ae7c8c4fcf74c87473af9505b4a0f7bf3353c217914f515dd70",
+      "bytes": 227664,
+      "sourceTime": 7.05234375,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-path-main-1x/00348.png",
+      "sha256": "dce587217005f5d9126835af108cfbd35950a093b433f4b369ba2b22e37ee733",
+      "bytes": 225810,
+      "sourceTime": 9.25,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-path-opposite-1x/00367.png",
+      "sha256": "0fa9f665d2fe2fad7a5e8462db88712a6fe7046facf9bb9c195a9ac262a61b53",
+      "bytes": 231712,
+      "sourceTime": 9.25,
+      "variant": "turn_right",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-path-main-025x/00681.png",
+      "sha256": "2d626d653b3d3946fae6efd028e1d8ec85b0c78edb2a6526e020f2c64b1caa23",
+      "bytes": 222357,
+      "sourceTime": 4.4017578125,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-path-opposite-025x/00630.png",
+      "sha256": "9a075b430e2a9c32def2caa7c3d2631dc50e685701b12d7994320b67c0d6b754",
+      "bytes": 228773,
+      "sourceTime": 7.8609375,
+      "variant": "turn_right",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-feet-walk-025x/00263.png",
+      "sha256": "fa2b4f1ada3e7af2f3d7cc978d7873745860ef3ba6fadcebe3b3f1e71e24014b",
+      "bytes": 185884,
+      "sourceTime": 3.0257812499999996,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-feet-walk-025x/00298.png",
+      "sha256": "40a45f23ec260ebc850eb2f7ae7776aacb550d578c78012a1d2e0de8b73a6702",
+      "bytes": 182049,
+      "sourceTime": 3.2533203124999996,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-feet-brake-turn-main-025x/00294.png",
+      "sha256": "9a8b543e79ba3b6cb14de1cd5e783819b6af9b0b7c5129564b6a1c7580ffa3f2",
+      "bytes": 128603,
+      "sourceTime": 7.865429687500001,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-feet-brake-turn-opposite-025x/00416.png",
+      "sha256": "99387f06cdc9ea259cf2d349d1df74b208b9e8e1f2785681ac78cb64cb0bcc7e",
+      "bytes": 134536,
+      "sourceTime": 8.5099609375,
+      "variant": "turn_right",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-glass-detail-1x/00056.png",
+      "sha256": "3fa24a64af755e3c1ae1417d8926757f98cbdca19dedec92a97059fbbab63874",
+      "bytes": 268331,
+      "sourceTime": 11.4453125,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-glass-detail-025x/00423.png",
+      "sha256": "9732d8db1376c61cf45253b0eb95b8a3b6478b39641fadb971508e85ffbd6bf1",
+      "bytes": 260926,
+      "sourceTime": 12.35,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-pipe-detail-1x/00021.png",
+      "sha256": "b456bfb295c94f5c375c87c0a8505235aa9ca856a067d80c6f29c0e8504fa284",
+      "bytes": 184396,
+      "sourceTime": 15.94734375,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-pipe-detail-025x/00184.png",
+      "sha256": "b741a7bcdeb4b81e9afadacb4abc6d5335028631fcee7a7b5c79f1c1c03fa007",
+      "bytes": 185088,
+      "sourceTime": 15.7996875,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-pipe-detail-025x/00273.png",
+      "sha256": "4b6cd208407993d15e9b5c13f107bed5cbaf113907bfa96ef19fcf26c7f53621",
+      "bytes": 184317,
+      "sourceTime": 16.348515624999997,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-pipe-wide-1x/00066.png",
+      "sha256": "82693fbfa78afe9c12164e365174809db0dbf8ddd162ac1685552d1be8d50861",
+      "bytes": 258644,
+      "sourceTime": 15.809375,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "file": "evidence/Vesna-R3-A-7ee65658-pipe-wide-025x/00304.png",
+      "sha256": "4cd5777faa3d4a9e336972ad4f95fc860f9a4e8acc06a17fcb148908de0cd4e3",
+      "bytes": 258701,
+      "sourceTime": 16.339453125,
+      "variant": "main",
+      "asset": "Vesna-R3-A-7ee65658"
+    }
+  ],
+  "nativeTakes": 98,
+  "numberedAFrames": 10420,
+  "videos": [
+    {
+      "name": "Vesna-R3-A-7ee65658-body-main-025x.mp4",
+      "size": 10201229,
+      "sha256": "978f0a673a20193d4dedbb02f1c199aee597f6e70f01bd401791c00a7aff0819",
+      "frames": 3032
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-body-main-1x.mp4",
+      "size": 3718742,
+      "sha256": "7043edee1aa6e1f539744d4f9252b9f8f5220eb73f79f0101cebb91af03ffe23",
+      "frames": 783
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-feet-brake-turn-main-025x.mp4",
+      "size": 1143639,
+      "sha256": "2b341d4c545bb665c81da99fbce42bd4fc91f3282067dbb69780ba99cccb4683",
+      "frames": 455
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-feet-brake-turn-opposite-025x.mp4",
+      "size": 1370746,
+      "sha256": "1cddfd8ceff8a4f11c08cc5a6f8b5b3fc8523493e125c7e6cd89eec3b978b945",
+      "frames": 534
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-feet-walk-025x.mp4",
+      "size": 916871,
+      "sha256": "969456b243964d0278fdd4d155eb7c67645099c898a16dba6d3fde66952e0f97",
+      "frames": 464
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-glass-detail-025x.mp4",
+      "size": 1754566,
+      "sha256": "b49d5c97aee7574ed4ed2aa3ee7092f629e16f9366fc8d32d43c866b38a64820",
+      "frames": 668
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-glass-detail-1x.mp4",
+      "size": 617330,
+      "sha256": "f40f2b989c0bb1973638c65ae9d29564c6d93f5ef2dd86989675a66109059384",
+      "frames": 112
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-path-main-025x.mp4",
+      "size": 2167488,
+      "sha256": "cccd563bba19334e0c68ea7a9ac9eb356f79fda0cd5ecbddd2297b5280f5fb46",
+      "frames": 1454
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-path-main-1x.mp4",
+      "size": 741481,
+      "sha256": "d7467c7784a4a757b5e1d24f5001c843ff1bdaff7b5f125b2cb04d7c80e20d9b",
+      "frames": 348
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-path-opposite-025x.mp4",
+      "size": 1563931,
+      "sha256": "1fd1702916bf73acc2d826e443aeb69bd6eb5ddcf56f34cf2ea6a8082ec46e84",
+      "frames": 851
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-path-opposite-1x.mp4",
+      "size": 770007,
+      "sha256": "ec2a5da8f840f1cf9e7f5e06f6c539f94c16795b852c644523193dd3ceed0686",
+      "frames": 367
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-pipe-detail-025x.mp4",
+      "size": 1422686,
+      "sha256": "3cbd294efcc2e5d4868c26f4a6da13c9b2b3187d0acbc2df98038b8b0a9e668b",
+      "frames": 501
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-pipe-detail-1x.mp4",
+      "size": 410604,
+      "sha256": "95658cde4cefb2bb34e96499c8c243061eac3733ded4e0eb80195effdfbb9d36",
+      "frames": 41
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-pipe-wide-025x.mp4",
+      "size": 1148365,
+      "sha256": "9968195631086e70b1dd4c49d85de4f80f3a15631336cfd316a2b0edc4be3105",
+      "frames": 399
+    },
+    {
+      "name": "Vesna-R3-A-7ee65658-pipe-wide-1x.mp4",
+      "size": 496200,
+      "sha256": "adea15d0f2fe7df207c78fb97cfd17e6444c2fa54785c7d2423d611b761b0772",
+      "frames": 157
+    }
+  ]
+}

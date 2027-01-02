@@ -1,0 +1,58 @@
+{
+  "status": "SOURCE_TURN_CLEARANCE_FROZEN_WAITING_FINAL_GEOMETRY_EXPORT_QA_NOT_ACTIVATED",
+  "scope": "LAB-005 Vesna only; R2 baseline native and prior three NPCs preserved; no final role or owner approval.",
+  "baseline": {
+    "source": "5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033",
+    "pose": "24a81aa6e82723ff8d532551296919ddddab3838b651db5600d78a951d7d0b45",
+    "originalMotion": "8e8e9eb6eb3cd87ef3f7cf78c7e132232e48b002975a793955a1663fee975974",
+    "nativeTargetIndex": "cf156b6e52fa3f90af9885ca5dc9e50f5350bdcab05344ed0f1170d19dd89379",
+    "nativeMotionReceipt": "392f59bd5a6f5b57b01e6a92f2f4e560b509c21f08e874bcb3a68ab5754862aa",
+    "takes": 80,
+    "png": 102,
+    "oldTurnMinSignedGapBlocks": -0.08968554279147134,
+    "oldSoleMinSignedGapBlocks": -0.03000125690061262,
+    "actualStopped": {
+      "server21492Gone": true,
+      "client23332Gone": true,
+      "production1976Alive": true,
+      "port25684ListenerGone": true
+    }
+  },
+  "sourceMotion": {
+    "relativePath": "scratch/vesna-R3-recovery-20270102/motion/motion-r3-A-turn-clearance.json",
+    "sha256": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+    "receiptSHA256": "ce33079d7ef1da3b71ccc5afecfd1d13108df0af72c6fe8840117c3a23156d82",
+    "pureRadiusReceipt": "8bef2662046ebad4f8ef6de1e3fa32567b414072d6d56a4c736d45b780e63c7b",
+    "radiusD": 1.725,
+    "radiusBlocks": 0.1078125,
+    "oldShapeDirectMinimumClearanceBlocks": 0.006904200690829976,
+    "oldShapeDirectIntersectingPairs": 0,
+    "turnDurationSeconds": 2.2,
+    "turnYawDegrees": [
+      -82,
+      82
+    ],
+    "preservedSixOtherClips": true,
+    "preservedPlaylist": true,
+    "preservedMainRootTrajectory": true,
+    "exactInitialFinalPoses": true,
+    "mainExtraLiftD": 0,
+    "mainPelvisAdjustmentD": 0.04584
+  },
+  "supportWork": {
+    "predeclareSHA256": "59a2cd94c5bd9e019ad75dc421cd2bf481bf14f9c20f5a91d5db6d8876862ad7",
+    "sourceOriginalAugmentedAuditSHA256": "6870c53d0e7fd4dafc14745e1ebf07b629977181fc0c01884e277fda69d2619f",
+    "referenceSamplesReceiptSHA256": "88d06b98dff64151f5f4889859c992f7c825a1290c07e8b86c22532817b370c6"
+  },
+  "capture": {
+    "stage": "scratch/vesna-R3-recovery-20270102/motion/capture-candidate-A",
+    "overlaySHA256": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88",
+    "focusedTargetScriptSHA256": "6522c99bac444060800be3e7720740be89573544fbedeaa3e0447706eda8de7c",
+    "plannedTargetStillCount": 66,
+    "plannedTimedTakes": 15,
+    "routeBlocks": 2.352,
+    "nominalMarkerBlocks": 2,
+    "overshootMarkerCenterBlocks": 0.352
+  },
+  "remaining": "Exact final local cuff/forearm geometry and atlas freeze, rig export new pose and 379 marks, SAT all footwear on final exported bank, stance and actual both grips/true hollow lip contact/clearance audit, independent QA and root GO for target-only actual native capture; then visual GO, full 1x/.25x captures, VFR verified media, role acceptance. D free observed25.74GB; no deletion by motion."
+}

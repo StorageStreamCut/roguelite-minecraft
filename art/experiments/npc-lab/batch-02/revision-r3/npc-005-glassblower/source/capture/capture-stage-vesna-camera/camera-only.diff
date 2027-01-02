@@ -1,0 +1,22 @@
+--- fast/GalleryCapture.java
++++ vesna/GalleryCapture.java
+@@ -34,6 +34,19 @@
+   ang=heading+(v.equals("marek-optics")?10.492:v.equals("marek-optics-alt")?-38:v.equals("marek-vial")?40:-35);
+   r=v.equals("marek-optics")?1.55:1.82;lift=v.equals("marek-optics")?-.72:v.equals("marek-optics-alt")?-.18:.36;
+  }
++ // LAB-005 camera-only choices, previous modes unchanged.
++ if(v.equals("vesna-path")){target=a.anchor().add(0,.99,1.176);ang=90;r=4.4;lift=.22;}
++ else if(v.equals("vesna-feet-path")){target=a.anchor().add(0,.35,1.176);ang=90;r=3.30;lift=.14;}
++ else if(v.equals("vesna-feet-detail")){target=root.add(0,.34,0);ang=-a.facing(t)+38;r=1.52;lift=.34;}
++ // Based on exact original R2 actor-local head/held-vessel/pipe opening and hot-gather positions.
++ else if(v.equals("vesna-glass")||v.equals("vesna-glass-alt")||v.equals("vesna-pipe")||v.equals("vesna-pipe-alt")||v.equals("vesna-pipe-wide")){
++  double heading=-a.facing(t),horiz=Math.toRadians(heading),co=Math.cos(horiz),si=Math.sin(horiz);
++  boolean glass=v.startsWith("vesna-glass"),wide=v.equals("vesna-pipe-wide");
++  double localX=glass?-.21:.24,localZ=glass?.17:.47;
++  target=root.add(co*localX+si*localZ,glass?1.54:wide?1.10:1.28,-si*localX+co*localZ);
++  ang=heading+(v.equals("vesna-glass")?-40:v.equals("vesna-glass-alt")?32:v.equals("vesna-pipe-alt")?-36:42);
++  r=glass?1.75:wide?2.45:1.87;lift=glass?.10:wide?.04:.15;
++ }
+  double rad=Math.toRadians(ang);var eye=target.add(Math.sin(rad)*r,lift,Math.cos(rad)*r);var d=target.subtract(eye);float y=(float)Math.toDegrees(Math.atan2(-d.x,d.z));float p=(float)-Math.toDegrees(Math.atan2(d.y,Math.sqrt(d.x*d.x+d.z*d.z)));
+  var cam=m.player;cam.setPos(eye.x,eye.y-cam.getEyeHeight(),eye.z);cam.xo=cam.xOld=cam.getX();cam.yo=cam.yOld=cam.getY();cam.zo=cam.zOld=cam.getZ();cam.setYRot(y);cam.setXRot(p);cam.yRotO=y;cam.xRotO=p;
+  }catch(Throwable e){write(R3Bank.BASE.resolve("evidence/client-error.txt"),"pre "+e);}}

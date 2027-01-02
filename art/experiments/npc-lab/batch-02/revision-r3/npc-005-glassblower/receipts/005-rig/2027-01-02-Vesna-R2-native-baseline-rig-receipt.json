@@ -1,0 +1,95 @@
+{
+  "npc": "LAB-005 Vesna glassblower",
+  "revision": "R3",
+  "candidate": "R2 immutable V4 reference; fresh native-export baseline",
+  "role": "rig",
+  "model": "not confirmed",
+  "verdict": "TECHNICAL_RUNTIME_EXPORT_BASELINE_READY_NOT_NATIVE_PASS",
+  "ownerApproval": "NOT_GRANTED",
+  "r2Commit": "3f6e48d31a78221a6c4a96b60d4c76775ac5e0aa",
+  "source": "scratch/vesna-R2-native-baseline-20270102/git-exact/art/experiments/npc-lab/batch-02/revision-r2/npc-005-glassblower",
+  "blendSHA256": "5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033",
+  "shapeUVSHA256": "be323107087b9d172680a98046603990f441d0830163702ee8fb16f11bfcb5ff",
+  "atlasSHA256": "06d46f404a66f84a57bdbe9e617b95a5a9537e65b6dd6aca29d3d51d3d7841bd",
+  "motionSHA256": "8e8e9eb6eb3cd87ef3f7cf78c7e132232e48b002975a793955a1663fee975974",
+  "originalExport": {
+    "path": "scratch/vesna-R2-native-baseline-20270102/runtime",
+    "poseSHA256": "24a81aa6e82723ff8d532551296919ddddab3838b651db5600d78a951d7d0b45",
+    "originalContractSHA256": "6c3d1daca9a59bbf28bdda86193486cab5140dd27941459c0a22d28344e96aa4",
+    "auditSHA256": "0b1ce726bb536245b6f2bc07a88e4563312934647a28c9858afef76019665895",
+    "blender": "5.2.2 LTS (original source independently approved internal Blender, read-only no resave)",
+    "rigidCuboids": 155,
+    "bones": 20,
+    "faceUVs": 930,
+    "landmarks": 15,
+    "clips": 7,
+    "bakedFrames": 831,
+    "comparedVertices": 43400,
+    "maxEvaluatedVertexErrorBlocks": 2.84710657660447e-7
+  },
+  "augmentedSeparate": {
+    "path": "scratch/vesna-R2-native-baseline-20270102/runtime-augmented",
+    "poseSHA256": "f4d0127d7330bead61cb00ffbb7f4635cf45e4f1b0d5d8126293bc819351dd04",
+    "contractSHA256": "ae7de8b4a3a9abfed978182d6d190be391860399d3d986de1e349ce2aa734968",
+    "auditSHA256": "cecd3dd24e6dd2a9a02b98dd74560c24eb5270793697e170dce1368c62d0652e",
+    "landmarks": 379,
+    "originalMarksPreserved": 15,
+    "strictAllOtherPoseKeysIdentical": true
+  },
+  "jointAudit": {
+    "path": "scratch/vesna-R2-native-baseline-20270102/baseline-joint-ray-audit.json",
+    "sha256": "5b5f312d363cb85c92a724025eba6ee27dac4064b6f814ad0a00e9888798dc38",
+    "maxRigidPivotB": 3.024616994663431e-7,
+    "authoredPelvisOffsetB": 0.055482754243160244,
+    "broadRayWarning": [
+      [
+        "knee",
+        0.16357709,
+        "start",
+        "r",
+        0.66666667
+      ],
+      [
+        "ankle",
+        0.32425626,
+        "turn",
+        "r",
+        0.85416667
+      ],
+      [
+        "elbow",
+        0.19647127,
+        "blow_test",
+        "r",
+        3.35416667
+      ]
+    ],
+    "limit": "Broad rays include peripheral and same-bone decorative intervals; independent geometry core crossbone and native target review required."
+  },
+  "propAudit": {
+    "path": "scratch/vesna-R2-native-baseline-20270102/baseline-prop-audit.json",
+    "sha256": "a07f11750bbc00908b00722ecb1af2cd3271549481415a0694ce236acf1c7c50",
+    "samples": 831,
+    "leftGripAllOverlap": true,
+    "rightGripAllOverlap": true,
+    "vesselHeadMinB": 0.20292884369303343,
+    "backTubeHairMinB": 0.03178685175418133,
+    "pipeFloorMinB": 0.1494619670125,
+    "lipOpeningMinB": 0.003437431878495627,
+    "lipOpeningMinAtSec": 1.79166667,
+    "openingNormalDotLipNormal": -0.9828239192564904,
+    "sourceOnly": true
+  },
+  "referenceReview": {
+    "approvedDContactSheetSHA256": "1ca692f87dbd6a96e0c60f37b2b8dbd7e69d227c3e37542d996e2d3b905a458e",
+    "originalR2SheetSHA256": "9251a7914fb7d62a59f151409241c6ef4c65def904ffe290e31994edc44b1761",
+    "originalR2VideosSHA256": [
+      "0ef1d9ef679c3fe3d705569ccee2b039ba93ce3c0e5bc4952b6cced048e467a3",
+      "5fee7f5a408f8fbe95d1baf418cc49927e010428e1659bc9eef8c027a55b3b79",
+      "b2e9ab65b225e95b6c276044aa852c51e336e0765e63085ded524cbe538317fd"
+    ],
+    "observed": "Approved D references weighted handling and deliberate grip transitions. Original Workbench 1×/.25× source sample broad heat-conditioned stance, asymmetric heavy right gauntlet vs left turquoise vessel, rear tubes and distinct raised glass inspection/pipe lip gesture. Preserve. Not native game."
+  },
+  "gameRendered": false,
+  "notes": "Original baseline and distinct augmented export only. R2 unchanged, no game launch/activation, no owner approval. Need actual MC target and QA."
+}

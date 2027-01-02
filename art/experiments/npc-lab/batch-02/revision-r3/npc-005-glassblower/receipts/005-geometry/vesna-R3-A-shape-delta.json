@@ -1,0 +1,325 @@
+{
+  "scope": "exact R2 geometry only; no native PASS",
+  "source_shape_sha256": "57a5337f8f227cd33063f85659bd1b3023132f86d7c6d0ef587e4e1ef96cf598",
+  "candidate_shape_sha256": "e2e0d8721ab6ce53ac3915cf8f4b18f31cd4a55c68ae932a7ea3d25bb73128d8",
+  "preserved_original_parts": 149,
+  "changed": [
+    {
+      "name": "upper_r rolled_work_sleeve",
+      "before": {
+        "n": "upper_r rolled_work_sleeve",
+        "b": "upper_r",
+        "c": [
+          -5.46,
+          20.0,
+          0.0
+        ],
+        "s": [
+          3.54,
+          4.33,
+          4.01
+        ],
+        "m": "blue",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": "sleeve"
+      },
+      "after": {
+        "n": "upper_r rolled_work_sleeve",
+        "b": "upper_r",
+        "c": [
+          -5.46,
+          20.4,
+          0.0
+        ],
+        "s": [
+          3.54,
+          3.53,
+          4.01
+        ],
+        "m": "blue",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": "sleeve"
+      }
+    },
+    {
+      "name": "upper_r rolled_linen_cuff",
+      "before": {
+        "n": "upper_r rolled_linen_cuff",
+        "b": "upper_r",
+        "c": [
+          -5.46,
+          18.0,
+          0.03
+        ],
+        "s": [
+          3.63,
+          1.28,
+          4.04
+        ],
+        "m": "linen",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": "cuff"
+      },
+      "after": {
+        "n": "upper_r rolled_linen_cuff",
+        "b": "upper_r",
+        "c": [
+          -5.46,
+          18.2,
+          0.03
+        ],
+        "s": [
+          2.7588,
+          1.024,
+          3.0704
+        ],
+        "m": "linen",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": "cuff"
+      }
+    },
+    {
+      "name": "upper_r seam_on_cuff",
+      "before": {
+        "n": "upper_r seam_on_cuff",
+        "b": "upper_r",
+        "c": [
+          -5.46,
+          17.71,
+          -2.07
+        ],
+        "s": [
+          3.02,
+          0.29,
+          0.12
+        ],
+        "m": "plum",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": null
+      },
+      "after": {
+        "n": "upper_r seam_on_cuff",
+        "b": "upper_r",
+        "c": [
+          -5.46,
+          18.038,
+          -1.5852
+        ],
+        "s": [
+          2.2952,
+          0.29,
+          0.12
+        ],
+        "m": "plum",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": null
+      }
+    },
+    {
+      "name": "rolled_work_sleeve",
+      "before": {
+        "n": "rolled_work_sleeve",
+        "b": "upper_l",
+        "c": [
+          5.46,
+          20.0,
+          0.0
+        ],
+        "s": [
+          3.4,
+          4.33,
+          4.01
+        ],
+        "m": "blue",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": "sleeve"
+      },
+      "after": {
+        "n": "rolled_work_sleeve",
+        "b": "upper_l",
+        "c": [
+          5.46,
+          20.4,
+          0.0
+        ],
+        "s": [
+          3.4,
+          3.53,
+          4.01
+        ],
+        "m": "blue",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": "sleeve"
+      }
+    },
+    {
+      "name": "rolled_linen_cuff",
+      "before": {
+        "n": "rolled_linen_cuff",
+        "b": "upper_l",
+        "c": [
+          5.46,
+          18.0,
+          0.03
+        ],
+        "s": [
+          3.42,
+          1.28,
+          4.04
+        ],
+        "m": "linen",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": "cuff"
+      },
+      "after": {
+        "n": "rolled_linen_cuff",
+        "b": "upper_l",
+        "c": [
+          5.46,
+          18.2,
+          0.03
+        ],
+        "s": [
+          2.5992,
+          1.024,
+          3.0704
+        ],
+        "m": "linen",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": "cuff"
+      }
+    },
+    {
+      "name": "seam_on_cuff",
+      "before": {
+        "n": "seam_on_cuff",
+        "b": "upper_l",
+        "c": [
+          5.46,
+          17.71,
+          -2.07
+        ],
+        "s": [
+          3.02,
+          0.29,
+          0.12
+        ],
+        "m": "plum",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": null
+      },
+      "after": {
+        "n": "seam_on_cuff",
+        "b": "upper_l",
+        "c": [
+          5.46,
+          18.038,
+          -1.5852
+        ],
+        "s": [
+          2.2952,
+          0.29,
+          0.12
+        ],
+        "m": "plum",
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "sp": null
+      }
+    }
+  ],
+  "added": [
+    {
+      "n": "elbow inner bridge r",
+      "b": "upper_r",
+      "c": [
+        -5.46,
+        17.5,
+        0
+      ],
+      "s": [
+        1.7,
+        1.0,
+        1.9
+      ],
+      "m": "linen",
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "sp": "inner_cuff"
+    },
+    {
+      "n": "elbow inner bridge l",
+      "b": "upper_l",
+      "c": [
+        5.46,
+        17.5,
+        0
+      ],
+      "s": [
+        1.7,
+        1.0,
+        1.9
+      ],
+      "m": "linen",
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "sp": "inner_cuff"
+    }
+  ],
+  "joint_count": 20,
+  "proof_axis_trial": "9ab002ed50e021a5914a2e6aa1a6a0738b15929458861746d4a52d6ef649a933",
+  "proof_projection": "673f7bf4a4188a9cb05771905ec6bcad2844fd7516d6527b5c2507563be79168"
+}

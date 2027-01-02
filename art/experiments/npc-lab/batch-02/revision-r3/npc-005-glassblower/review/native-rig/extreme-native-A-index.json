@@ -1,0 +1,126 @@
+[
+  [
+    "knee_r",
+    {
+      "angle": 68.77724451518735,
+      "frame": 854,
+      "local": 0.9169920563697813,
+      "source": 5.7169921875,
+      "take": "Vesna-R3-A-7ee65658-body-main-025x",
+      "pngSha256": "fa0270563dbe8bfbce973e7237743c2167ba744103f61e8049489978c314f5f4"
+    }
+  ],
+  [
+    "knee_l",
+    {
+      "angle": 68.79938757114516,
+      "frame": 194,
+      "local": 0.32968736886978167,
+      "source": 5.1296875,
+      "take": "Vesna-R3-A-7ee65658-path-main-1x",
+      "pngSha256": "c1f78e2a87976942807c5bc6423d1596e6532e9f0a4a776036d9cf632b565348"
+    }
+  ],
+  [
+    "ankle_r",
+    {
+      "angle": 40.690452829619744,
+      "frame": 696,
+      "local": 1.2304686188697822,
+      "source": 8.28046875,
+      "take": "Vesna-R3-A-7ee65658-path-opposite-025x",
+      "pngSha256": "10507b15c7cbe46fe5dd3f1d1ac929b69ffc268f5d0242b2b51289750f03c5c6"
+    }
+  ],
+  [
+    "ankle_l",
+    {
+      "angle": 42.977748701586236,
+      "frame": 1,
+      "local": 0.4374998211860657,
+      "source": 6.4375,
+      "take": "Vesna-R3-A-7ee65658-ankle-brake-feet",
+      "pngSha256": "a12da1ff84f731675315ef26acb6d5bebdeb735dba7be2c9fc1f9c372fa757a5"
+    }
+  ],
+  [
+    "elbow_r",
+    {
+      "angle": 102.2950360099696,
+      "frame": 168,
+      "local": 1.164843571186065,
+      "source": 15.16484375,
+      "take": "Vesna-R3-A-7ee65658-pipe-wide-025x",
+      "pngSha256": "cb72d651134b955bd7e71c00d3c60cacfbb514504c3d482e1907533e91d3e5cd"
+    }
+  ],
+  [
+    "elbow_l",
+    {
+      "angle": 129.93746808358273,
+      "frame": 1603,
+      "local": 1.2501951336860664,
+      "source": 10.5001953125,
+      "take": "Vesna-R3-A-7ee65658-body-main-025x",
+      "pngSha256": "d0a2df691f5b8f0d22b0fda763cb31d8d5fb74a052cad22532d6578d1849cd04"
+    }
+  ],
+  [
+    "wrist_r",
+    {
+      "angle": 91.350194165575,
+      "frame": 368,
+      "local": 3.0207810711860645,
+      "source": 17.02078125,
+      "take": "Vesna-R3-A-7ee65658-pipe-detail-025x",
+      "pngSha256": "33a49e612c882e18ad770e9e5702ef42b8cfe2ea58d6db8384c2147151d4245e"
+    }
+  ],
+  [
+    "wrist_l",
+    {
+      "angle": 13.27753168175626,
+      "frame": 666,
+      "local": 0.6664061665534975,
+      "source": 4.26640625,
+      "take": "Vesna-R3-A-7ee65658-path-main-025x",
+      "pngSha256": "bef5f7e5f6d9ceca5b237adb0092f4fa4a34e459c6426db2dd221ba86e76fde2"
+    }
+  ],
+  [
+    "primary",
+    {
+      "take": "Vesna-R3-A-7ee65658-glass-detail-025x",
+      "frame": 356,
+      "source": 11.746484375,
+      "pngSha256": "631448e2f4874e9c603ea0d5abb2095e46a0bdfe5a190e0fea9e05c39f110a17"
+    }
+  ],
+  [
+    "secondary",
+    {
+      "take": "Vesna-R3-A-7ee65658-glass-detail-025x",
+      "frame": 399,
+      "source": 12.1630859375,
+      "pngSha256": "8d37b9920cd689e065171a10d76a892f234236fae0f0b10c812b2a200ad4bc7c"
+    }
+  ],
+  [
+    "breath",
+    {
+      "take": "Vesna-R3-A-7ee65658-pipe-detail-025x",
+      "frame": 217,
+      "source": 16.0014453125,
+      "pngSha256": "b96874eec2167aca90e7752677e9d73930d3650b6574e113f6369f3b05796b1b"
+    }
+  ],
+  [
+    "roll",
+    {
+      "take": "Vesna-R3-A-7ee65658-pipe-detail-025x",
+      "frame": 250,
+      "source": 16.206328125,
+      "pngSha256": "f23152b32254934d3a6c09150538cbfac2968237595648dbf29f1f4fb87e7135"
+    }
+  ]
+]

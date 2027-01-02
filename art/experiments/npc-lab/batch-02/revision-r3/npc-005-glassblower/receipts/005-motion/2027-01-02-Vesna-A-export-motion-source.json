@@ -1,0 +1,47 @@
+{
+  "status": "SOURCE_EXPORT_MOTION_TECHNICAL_PASS_WAITING_QA_NATIVE_TARGET_FREEZE",
+  "scope": "LAB-005 Vesna R3 A exact final export only. Actual native acceptance not yet issued.",
+  "source": "7ee65658e6b74b26a0384253f18962edadc0726bd5ded548c63a7388e70fc245",
+  "pose": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+  "atlas": "284d69ee1c41889d117c04100d404ba443dcd01d1f9c299787a3ee561e8c24d9",
+  "motion": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+  "landmarkCount": 379,
+  "footwearAuditSHA256": "d144912c13318dbd2b79f67d278e74f0817d15d252db8aa0916934eed6cd129b",
+  "supportWorkAuditSHA256": "79db4953464ee79cbfe926032b96a6a415ff4f146a780ffb7d54510138dbbaa0",
+  "footwear": {
+    "testedPairsPerSample": 100,
+    "samplesPerTurn": 529,
+    "allEightClipsIntersectingSamples": 0,
+    "turnMinClearanceBlocks": [
+      0.006876216940079172,
+      0.006876214467438135
+    ],
+    "turnMinLocalSec": 0.8125,
+    "turnMinGlobalSec": 7.8625
+  },
+  "support": {
+    "maxWindowFloorAbsBlocks": 0.0010548382219319253,
+    "maxWindowDriftBlocks": 0.0010992330662585497,
+    "turnMaxFloorAbsBlocks": 0.00018357303639375856,
+    "turnMaxDriftBlocks": 0.0003490444228366106,
+    "failedWindows": []
+  },
+  "work": {
+    "allGripOverlap": true,
+    "bottleHeadMinGap": 0.20292884369303346,
+    "backTubesHairMinGap": 0.03178685175419252,
+    "pipeMinFloorClearance": 0.1494619670125,
+    "nonMouthPipeHeadMinGap": 0.009507720117595285,
+    "railNoseHairMinGap": 0.003156635423384631,
+    "actualHollowTopCenterErrorMax": 6.662783593823664e-16,
+    "contactSamples": 353,
+    "breathSamples": 72,
+    "rollSamples": 65,
+    "openingToLipMin": 0.0034374318785132855,
+    "openingToLipMax": 0.006348689773614291,
+    "axisDotMax": -0.9827727382762813,
+    "shallowRimPlaneMin": -0.002248631178904518,
+    "shallowRimPlaneMax": 0.0006116847630191317
+  },
+  "nativeNext": "QA freeze exact source/pose/atlas/motion plus overlay d47e0ebd, final target76 stills+warmup script5abb1b6996fca1b0c80304d3ca22db9e0a12f4acc5d1174b3fc6427ffadcc371. No install or activation pending exact GO. Prop clearance from unchanged landmarks passes; independent geometry actual new sleeve/forearm vs prop SAT separate. Full only after all visual roles and QA/root GO."
+}

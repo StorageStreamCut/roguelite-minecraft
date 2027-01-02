@@ -1,0 +1,169 @@
+{
+  "scope": "exact runtime exported all actual shin+shoe footwear cuboids per side, 240Hz source math only; SAT positive separation lower bound",
+  "poseSHA256": "24a81aa6e82723ff8d532551296919ddddab3838b651db5600d78a951d7d0b45",
+  "motionSHA256": "8e8e9eb6eb3cd87ef3f7cf78c7e132232e48b002975a793955a1663fee975974",
+  "results": {
+    "idle": {
+      "samples": 697,
+      "testedPairsPerSample": 1,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 1.125,
+        "gap": 0.02562485077499943,
+        "parts": [
+          "shoe_r welt",
+          "welt"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "start": {
+      "samples": 229,
+      "testedPairsPerSample": 1,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.8333333333333334,
+        "gap": 0.02562208152656903,
+        "parts": [
+          "shoe_r welt",
+          "welt"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "walk": {
+      "samples": 289,
+      "testedPairsPerSample": 1,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.6041666666666666,
+        "gap": 0.025622709716693615,
+        "parts": [
+          "shoe_r welt",
+          "welt"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "stop": {
+      "samples": 253,
+      "testedPairsPerSample": 1,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.3125,
+        "gap": 0.02559835420153231,
+        "parts": [
+          "shoe_r welt",
+          "welt"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {
+        "0.4166666666666667": {
+          "gap": 0.0377908056241312,
+          "parts": [
+            "shoe_r welt",
+            "welt"
+          ],
+          "intersectionPairs": 0
+        }
+      }
+    },
+    "turn": {
+      "samples": 529,
+      "testedPairsPerSample": 1,
+      "intersectingSamples": 166,
+      "intersectionPairsOverAllSamples": 166,
+      "worst": {
+        "localSec": 1.4583333333333333,
+        "gap": -0.03000125690061262,
+        "parts": [
+          "shoe_r welt",
+          "welt"
+        ],
+        "intersectionPairs": 1
+      },
+      "exactFormerNativeTargets": {
+        "0.8": {
+          "gap": -0.029999599720392952,
+          "parts": [
+            "shoe_r welt",
+            "welt"
+          ],
+          "intersectionPairs": 1
+        },
+        "0.8125": {
+          "gap": -0.030000058637808868,
+          "parts": [
+            "shoe_r welt",
+            "welt"
+          ],
+          "intersectionPairs": 1
+        },
+        "1.2083333333333333": {
+          "gap": 0.04463289746044413,
+          "parts": [
+            "shoe_r welt",
+            "welt"
+          ],
+          "intersectionPairs": 0
+        },
+        "1.4375": {
+          "gap": -0.029769270222337673,
+          "parts": [
+            "shoe_r welt",
+            "welt"
+          ],
+          "intersectionPairs": 1
+        },
+        "1.75": {
+          "gap": 0.036042017742828204,
+          "parts": [
+            "shoe_r welt",
+            "welt"
+          ],
+          "intersectionPairs": 0
+        }
+      }
+    },
+    "inspect_glass": {
+      "samples": 1141,
+      "testedPairsPerSample": 1,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.625,
+        "gap": 0.025624860450000453,
+        "parts": [
+          "shoe_r welt",
+          "welt"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "blow_test": {
+      "samples": 973,
+      "testedPairsPerSample": 1,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 3.8958333333333335,
+        "gap": 0.02562486000627373,
+        "parts": [
+          "shoe_r welt",
+          "welt"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    }
+  }
+}

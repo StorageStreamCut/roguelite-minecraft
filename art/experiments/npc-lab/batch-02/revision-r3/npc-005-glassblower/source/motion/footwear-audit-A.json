@@ -1,0 +1,226 @@
+{
+  "scope": "exact runtime exported all actual shin+shoe footwear cuboids per side, 240Hz source math only; SAT positive separation lower bound",
+  "poseSHA256": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+  "motionSHA256": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+  "results": {
+    "idle": {
+      "samples": 697,
+      "testedPairsPerSample": 100,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 1.125,
+        "gap": 0.02562485077499943,
+        "parts": [
+          "shoe_r welt",
+          "welt"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "start": {
+      "samples": 229,
+      "testedPairsPerSample": 100,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.8333333333333334,
+        "gap": 0.02562208152656903,
+        "parts": [
+          "shoe_r welt",
+          "welt"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "walk": {
+      "samples": 289,
+      "testedPairsPerSample": 100,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.6041666666666666,
+        "gap": 0.025622709716693615,
+        "parts": [
+          "shoe_r welt",
+          "welt"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "stop": {
+      "samples": 253,
+      "testedPairsPerSample": 100,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.3125,
+        "gap": 0.02559835420153231,
+        "parts": [
+          "shoe_r welt",
+          "welt"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {
+        "0.4166666666666667": {
+          "gap": 0.03059965590885877,
+          "parts": [
+            "shoe_r toe_box",
+            "welt"
+          ],
+          "intersectionPairs": 0
+        }
+      }
+    },
+    "turn": {
+      "samples": 529,
+      "testedPairsPerSample": 100,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.8125,
+        "gap": 0.006876216940079172,
+        "parts": [
+          "shoe_r welt",
+          "welt"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {
+        "0.8": {
+          "gap": 0.006878431189541678,
+          "parts": [
+            "shoe_r welt",
+            "welt"
+          ],
+          "intersectionPairs": 0
+        },
+        "0.8125": {
+          "gap": 0.006876216940079172,
+          "parts": [
+            "shoe_r welt",
+            "welt"
+          ],
+          "intersectionPairs": 0
+        },
+        "1.2083333333333333": {
+          "gap": 0.09949747422687527,
+          "parts": [
+            "shin_r knitted_knee_gusset",
+            "boot_mouth"
+          ],
+          "intersectionPairs": 0
+        },
+        "1.4375": {
+          "gap": 0.048753915875271,
+          "parts": [
+            "shoe_r welt",
+            "welt"
+          ],
+          "intersectionPairs": 0
+        },
+        "1.75": {
+          "gap": 0.039442188084771276,
+          "parts": [
+            "shoe_r welt",
+            "welt"
+          ],
+          "intersectionPairs": 0
+        }
+      }
+    },
+    "inspect_glass": {
+      "samples": 1141,
+      "testedPairsPerSample": 100,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.625,
+        "gap": 0.025624860450000453,
+        "parts": [
+          "shoe_r welt",
+          "welt"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "blow_test": {
+      "samples": 973,
+      "testedPairsPerSample": 100,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 3.8958333333333335,
+        "gap": 0.02562486000627373,
+        "parts": [
+          "shoe_r welt",
+          "welt"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "turn_right": {
+      "samples": 529,
+      "testedPairsPerSample": 100,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.8125,
+        "gap": 0.006876214467438135,
+        "parts": [
+          "shoe_r welt",
+          "welt"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {
+        "0.8": {
+          "gap": 0.0068784206456919406,
+          "parts": [
+            "shoe_r welt",
+            "welt"
+          ],
+          "intersectionPairs": 0
+        },
+        "0.8125": {
+          "gap": 0.006876214467438135,
+          "parts": [
+            "shoe_r welt",
+            "welt"
+          ],
+          "intersectionPairs": 0
+        },
+        "1.2083333333333333": {
+          "gap": 0.09949746180054914,
+          "parts": [
+            "shin_r boot_mouth",
+            "knitted_knee_gusset"
+          ],
+          "intersectionPairs": 0
+        },
+        "1.4375": {
+          "gap": 0.04875391217881453,
+          "parts": [
+            "shoe_r welt",
+            "welt"
+          ],
+          "intersectionPairs": 0
+        },
+        "1.75": {
+          "gap": 0.03944219213701859,
+          "parts": [
+            "shoe_r welt",
+            "welt"
+          ],
+          "intersectionPairs": 0
+        }
+      }
+    }
+  }
+}

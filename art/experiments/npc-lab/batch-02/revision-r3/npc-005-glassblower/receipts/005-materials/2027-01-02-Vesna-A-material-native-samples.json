@@ -1,0 +1,931 @@
+{
+  "scope": "material review from original native PNGs, not continuous animation QA",
+  "identity": {
+    "asset": "Vesna-R3-A-7ee65658",
+    "source_blend_sha256": "7ee65658e6b74b26a0384253f18962edadc0726bd5ded548c63a7388e70fc245",
+    "motion_sha256": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+    "pose_sha256": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+    "atlas_sha256": "284d69ee1c41889d117c04100d404ba443dcd01d1f9c299787a3ee561e8c24d9"
+  },
+  "fullTakes": [
+    {
+      "take": "body-main-1x",
+      "csv": "evidence\\Vesna-R3-A-7ee65658-body-main-1x\\frames.csv",
+      "csvSHA256": "e49e6915ce9eab18a57c481471900a79386e2805e4f8d21467af73b4c3e6b0da",
+      "rows": 783,
+      "observedMinSec": "0.0109375",
+      "observedMaxSec": "19.5",
+      "samples": [
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-1x\\00028.png",
+          "sha256": "8010b394d2b464ceb0620183afb228cef22d8154acef1c990ae3536ab1297d74",
+          "source_sec": "0.6953125",
+          "clip": "idle"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-1x\\00078.png",
+          "sha256": "3d425d6014bfc5d1b4350a1304900fe395298284e39edd9e2ed7b42c3f927f9a",
+          "source_sec": "1.903125",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-1x\\00120.png",
+          "sha256": "8fccdb60fbb2ad932903e203b47e2ad1f038b09d795caac5ce7e9cc7af85aa4f",
+          "source_sec": "2.9609375",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-1x\\00145.png",
+          "sha256": "9e83bd97184a4af719709c73374ebe749b4fa792be218d70ec4aefee94e0c18d",
+          "source_sec": "3.5640625",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-1x\\00214.png",
+          "sha256": "19c9f20d3c53d54e217ea9f0d978ab67fdf8ecbc8ae791d4a510993191330f7c",
+          "source_sec": "5.2921875",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-1x\\00260.png",
+          "sha256": "9ab4a71c7e42f961644f8983a9dfb17bcdeac0f54c01ce38752a4e713808c49f",
+          "source_sec": "6.44609375",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-1x\\00316.png",
+          "sha256": "0375fa93e32d009efc25620ac337f67b98006bcfa122e940153400112a30d044",
+          "source_sec": "7.85234375",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-1x\\00342.png",
+          "sha256": "78e5aca36cceee15265f83ca82b800de3de717d069db768241fa1e3f792410ed",
+          "source_sec": "8.503125",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-1x\\00445.png",
+          "sha256": "87fcca1a00fec831b99d816bda25d74adfba6ed2713259e08ae707ba9f826e01",
+          "source_sec": "11.0640625",
+          "clip": "inspect_glass"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-1x\\00529.png",
+          "sha256": "ae8575927263af0c9f01354ef9a3cc3b9c07d1d72b97a59ea44a78c675ccb440",
+          "source_sec": "13.159375",
+          "clip": "inspect_glass"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-1x\\00653.png",
+          "sha256": "658fadcdd8c7805c9005ed2f5b071c5b80609c772d91640676486e75281e8160",
+          "source_sec": "16.2453125",
+          "clip": "blow_test"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-1x\\00759.png",
+          "sha256": "511ba441afc7989e33d0a4a3cdf3b96142988a22e1d30d3c4d1b552a406f5056",
+          "source_sec": "18.915625",
+          "clip": "idle"
+        }
+      ]
+    },
+    {
+      "take": "body-main-025x",
+      "csv": "evidence\\Vesna-R3-A-7ee65658-body-main-025x\\frames.csv",
+      "csvSHA256": "b1e2bddcc579553bd1d345f26c02432ed423a1e878d8ace316dfaa3f989b35c1",
+      "rows": 3032,
+      "observedMinSec": "0.001171875",
+      "observedMaxSec": "19.5",
+      "samples": [
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-025x\\00111.png",
+          "sha256": "1be132204a6f5e29a88b71f88496e1f56694f9c15472a354faa3efaa6ef680cd",
+          "source_sec": "0.7009765625",
+          "clip": "idle"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-025x\\00306.png",
+          "sha256": "2ddf7cc60930a58bf1fcb93eabb67f482782b2cf7026a6d24233705e1bc87e42",
+          "source_sec": "1.89921875",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-025x\\00472.png",
+          "sha256": "1b67ce6a6208b6e75ba08f36ccbbea1f03aea7ecb9c099c7b83c637ad52225e9",
+          "source_sec": "2.96484375",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-025x\\00567.png",
+          "sha256": "eb969df5d54380a910f0cda061be32282c0c430673d0eeb35a2c297a23f69428",
+          "source_sec": "3.5662109375",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-025x\\00789.png",
+          "sha256": "ee19c2a9ea4e4d5eac6706c3365a0f4ab7f82e0baf527741f58ea39352fb8efe",
+          "source_sec": "5.2990234375",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-025x\\00972.png",
+          "sha256": "c9f25d12f46cf096f1e062cb6367e0774aa98f2fec7682a877affd09142c97cf",
+          "source_sec": "6.4384765625",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-025x\\01183.png",
+          "sha256": "38105d70e30c211751408024f9fc76320aa3a17338a78dd4964b62dc9c7b98d4",
+          "source_sec": "7.86328125",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-025x\\01285.png",
+          "sha256": "51618b811b7d3890277dabfcacf5d4f1bb9c558fc16c60025a127aa8613343d9",
+          "source_sec": "8.510546875",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-025x\\01690.png",
+          "sha256": "ba4dc3955314f014a824b40d4e264f9a1ca79757d31583c4d33429de4613a5fb",
+          "source_sec": "11.06484375",
+          "clip": "inspect_glass"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-025x\\02023.png",
+          "sha256": "c9a6f8ecaf48f13c7edcad386b586e7e41a990114b89a7f4bd3515861d6f1c47",
+          "source_sec": "13.1599609375",
+          "clip": "inspect_glass"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-025x\\02516.png",
+          "sha256": "875ae9595e5810ea09ffde8a387f1f48541cf941b66e7c213d7fef588975d99d",
+          "source_sec": "16.248828125",
+          "clip": "blow_test"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-body-main-025x\\02938.png",
+          "sha256": "16ca0857879b7d6fb5ab0560b8358cca718709f5e97db376015a3ed99e7d283a",
+          "source_sec": "18.9015625",
+          "clip": "idle"
+        }
+      ]
+    },
+    {
+      "take": "path-main-1x",
+      "csv": "evidence\\Vesna-R3-A-7ee65658-path-main-1x\\frames.csv",
+      "csvSHA256": "19af925d1d51dc770600793290dd7ee83f1bf5c106c740d50f8f2d4360d6bdc8",
+      "rows": 348,
+      "observedMinSec": "0.0046875",
+      "observedMaxSec": "9.25",
+      "samples": [
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-main-1x\\00077.png",
+          "sha256": "1c30adc3f7978918283368915ba026017a96f95a9ccb50ed3a62e324ef1a76ab",
+          "source_sec": "1.90234375",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-main-1x\\00142.png",
+          "sha256": "ed6048449df2793045fe99ff0201df68edbca0168eff165e6484df617172f46e",
+          "source_sec": "3.55078125",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-main-1x\\00240.png",
+          "sha256": "e59cbc10b6d35ffd6a07969edbe4b849731ec91301aefdd2f397a3dd35de5fa6",
+          "source_sec": "6.4421875",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-main-1x\\00318.png",
+          "sha256": "099376190e62611455ece8dca2cd0a5247ed3857f478ed710ad66c419af35a4b",
+          "source_sec": "8.5109375",
+          "clip": "turn"
+        }
+      ]
+    },
+    {
+      "take": "path-opposite-1x",
+      "csv": "evidence\\Vesna-R3-A-7ee65658-path-opposite-1x\\frames.csv",
+      "csvSHA256": "616e60a602eb41f95d10ef70f6ee129d46c57649a787253169f8c36ec1c43702",
+      "rows": 367,
+      "observedMinSec": "0.0140625",
+      "observedMaxSec": "9.25",
+      "samples": [
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-opposite-1x\\00073.png",
+          "sha256": "fd5eff9a699898cb8e3d20048cce5a0570fa51d1a231ec4e18029e0c1a12c8fb",
+          "source_sec": "1.89765625",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-opposite-1x\\00140.png",
+          "sha256": "d30737e8594822c3eb3c38646027ee954cf5bdf143c4ca7849a8dba5eb6e02e4",
+          "source_sec": "3.55625",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-opposite-1x\\00254.png",
+          "sha256": "4d4c6b224cab7fbdea8e7648ef97d9cb53b6c831dcfbfc56aee1b95cdc3c4d77",
+          "source_sec": "6.43984375",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-opposite-1x\\00337.png",
+          "sha256": "46670852385c18c5be97b1a5a49b35db5a9445228c5b55df755e3b63b8a55e22",
+          "source_sec": "8.51328125",
+          "clip": "turn_right"
+        }
+      ]
+    },
+    {
+      "take": "path-main-025x",
+      "csv": "evidence\\Vesna-R3-A-7ee65658-path-main-025x\\frames.csv",
+      "csvSHA256": "07ecc06dc94150a9d96d17b742e9f20dfec740b35739424e328c0488cc56b6bc",
+      "rows": 1454,
+      "observedMinSec": "0.0029296875",
+      "observedMaxSec": "9.25",
+      "samples": [
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-main-025x\\00297.png",
+          "sha256": "b82a785df567182b26fe377d08de7163315e827baa8ddb58f8c5d1bca28c278e",
+          "source_sec": "1.9005859375",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-main-025x\\00556.png",
+          "sha256": "042db6752c1eae5d6fbe2a0d3fbb3666236aae943d515fb5bcf524364bbba63d",
+          "source_sec": "3.567578125",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-main-025x\\00997.png",
+          "sha256": "23f99bd0708fecebab32bc3ef34568c9a488a22abe37b391605ad126eba85242",
+          "source_sec": "6.43515625",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-main-025x\\01335.png",
+          "sha256": "67d57ada4903b6e573cbacdde37c417a10ff2a9a7e21fc27cb6401aa890f9ed9",
+          "source_sec": "8.5123046875",
+          "clip": "turn"
+        }
+      ]
+    },
+    {
+      "take": "path-opposite-025x",
+      "csv": "evidence\\Vesna-R3-A-7ee65658-path-opposite-025x\\frames.csv",
+      "csvSHA256": "c43ec1b5a8baa10eeb461307ca69f0f9796aa82fe8772bd4166591c460eb48df",
+      "rows": 851,
+      "observedMinSec": "0.003515625",
+      "observedMaxSec": "9.25",
+      "samples": [
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-opposite-025x\\00127.png",
+          "sha256": "c477225ac4e0138fea0d44797739dc8e25c2dd1647a4c694d2d0573c1a0f2050",
+          "source_sec": "1.901171875",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-opposite-025x\\00233.png",
+          "sha256": "4986a4a205376890d75e45b2ff91f06faf4801080892d03a7efbad3f9a416d94",
+          "source_sec": "3.5630859375",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-opposite-025x\\00401.png",
+          "sha256": "5a27cccb7f2fc2679145cc05f29c06c9d84be213a72a4ab4c19c25341c19b8b8",
+          "source_sec": "6.4369140625",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-path-opposite-025x\\00733.png",
+          "sha256": "4631419440f625313c080d5a08df2d34580fc23576c8579f2f97227bcda97f9a",
+          "source_sec": "8.51171875",
+          "clip": "turn_right"
+        }
+      ]
+    },
+    {
+      "take": "feet-walk-025x",
+      "csv": "evidence\\Vesna-R3-A-7ee65658-feet-walk-025x\\frames.csv",
+      "csvSHA256": "4a512d5b379c39a4c64f41ed7bf5ea0f677887f7402c179d0af7bc86d5f110d9",
+      "rows": 464,
+      "observedMinSec": "1.4005859374999998",
+      "observedMaxSec": "4.8",
+      "samples": [
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-feet-walk-025x\\00082.png",
+          "sha256": "1715a9f4eb4a903210b79f0a4fbbb7a8b02189436e329ad89c1d9265e032c0a9",
+          "source_sec": "1.8994140625",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-feet-walk-025x\\00252.png",
+          "sha256": "4afe29c78b6f917f7ee842955c66d4da4895b2603afdd4fa807ad9224327af13",
+          "source_sec": "2.9626953125",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-feet-walk-025x\\00345.png",
+          "sha256": "226a8c51ce8d6228793c2f3276c0211437737a3bdaec9013743c9def60194504",
+          "source_sec": "3.5630859375",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-feet-walk-025x\\00448.png",
+          "sha256": "3c8b4eaac1c2ede9cb258cdf20dddebaddeff5abdb9b1a32a233039042963c08",
+          "source_sec": "4.697070312499999",
+          "clip": "walk"
+        }
+      ]
+    },
+    {
+      "take": "feet-brake-turn-main-025x",
+      "csv": "evidence\\Vesna-R3-A-7ee65658-feet-brake-turn-main-025x\\frames.csv",
+      "csvSHA256": "b778ce1ae468329d2c8374028d9111773ffcf0db0d5c51b7df9d6eda3811456f",
+      "rows": 455,
+      "observedMinSec": "5.900585937500001",
+      "observedMaxSec": "9.25",
+      "samples": [
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-feet-brake-turn-main-025x\\00079.png",
+          "sha256": "c218e31e56d69fc04ea339dc41ca105042021bee9a4460f8be13100efe6e8446",
+          "source_sec": "6.43828125",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-feet-brake-turn-main-025x\\00294.png",
+          "sha256": "9a8b543e79ba3b6cb14de1cd5e783819b6af9b0b7c5129564b6a1c7580ffa3f2",
+          "source_sec": "7.865429687500001",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-feet-brake-turn-main-025x\\00384.png",
+          "sha256": "8035d3414767cdd1da806c53413fafe359146e0902256a255eb68f18db40069d",
+          "source_sec": "8.5109375",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-feet-brake-turn-main-025x\\00413.png",
+          "sha256": "8dfd2a8489c884bcb218c8ffb0c14a0683c641dcb6a5d38ac1498ef8fd195225",
+          "source_sec": "8.84453125",
+          "clip": "turn"
+        }
+      ]
+    },
+    {
+      "take": "feet-brake-turn-opposite-025x",
+      "csv": "evidence\\Vesna-R3-A-7ee65658-feet-brake-turn-opposite-025x\\frames.csv",
+      "csvSHA256": "6ffb82721f527e7a9b429b2afdbcb4639b32e80b946e0e36188110a124965595",
+      "rows": 534,
+      "observedMinSec": "5.901953125",
+      "observedMaxSec": "9.25",
+      "samples": [
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-feet-brake-turn-opposite-025x\\00086.png",
+          "sha256": "5c5dda6014c477cd312498697e58fe641e122e0d4d47a28d8a6046fb736a45af",
+          "source_sec": "6.4365234375",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-feet-brake-turn-opposite-025x\\00311.png",
+          "sha256": "3e88129d560082cd4f475a698eafe9c3ebc662acb2fbb130e22c72cac4818eb0",
+          "source_sec": "7.86328125",
+          "clip": "turn_right"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-feet-brake-turn-opposite-025x\\00416.png",
+          "sha256": "99387f06cdc9ea259cf2d349d1df74b208b9e8e1f2785681ac78cb64cb0bcc7e",
+          "source_sec": "8.5099609375",
+          "clip": "turn_right"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-feet-brake-turn-opposite-025x\\00469.png",
+          "sha256": "5d524c2220b3fabec0925338ace33299ae6e127c59f01b94ea56c741648097ed",
+          "source_sec": "8.841210937500001",
+          "clip": "turn_right"
+        }
+      ]
+    },
+    {
+      "take": "glass-detail-1x",
+      "csv": "evidence\\Vesna-R3-A-7ee65658-glass-detail-1x\\frames.csv",
+      "csvSHA256": "466cd238ac45e0ff76989406eeed39eb07eaeb5de9062cd2a8565ccfc43afbcb",
+      "rows": 112,
+      "observedMinSec": "9.26484375",
+      "observedMaxSec": "14.0",
+      "samples": [
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-glass-detail-1x\\00015.png",
+          "sha256": "b9cb91c6689d16eef5ac388b73f01c1cdab613d718f5387af8267d4a72a3ade8",
+          "source_sec": "9.69765625",
+          "clip": "inspect_glass"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-glass-detail-1x\\00047.png",
+          "sha256": "a63ca761abb0f83b398ab08f1ebe228c1125e9e62f87550229bdca2ff3c752c3",
+          "source_sec": "11.078125",
+          "clip": "inspect_glass"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-glass-detail-1x\\00081.png",
+          "sha256": "8d1245995263bc4b074b293904afcad24754aefd0ac62fa2f8965c27f81e228c",
+          "source_sec": "12.61171875",
+          "clip": "inspect_glass"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-glass-detail-1x\\00105.png",
+          "sha256": "97f641776754616ad9196d9cec3b2a828a01b3a7fd9be45764b92078b41a0501",
+          "source_sec": "13.68203125",
+          "clip": "inspect_glass"
+        }
+      ]
+    },
+    {
+      "take": "glass-detail-025x",
+      "csv": "evidence\\Vesna-R3-A-7ee65658-glass-detail-025x\\frames.csv",
+      "csvSHA256": "561604734b63460d8f374133d754cacbe9b71c1df9849f806b3e2ca6b686cd8f",
+      "rows": 668,
+      "observedMinSec": "9.2517578125",
+      "observedMaxSec": "14.0",
+      "samples": [
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-glass-detail-025x\\00072.png",
+          "sha256": "2db3a59b7b0fd45eca8136f1422ca6236b1def5341b744b9edb6c5db0e8facc8",
+          "source_sec": "9.70078125",
+          "clip": "inspect_glass"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-glass-detail-025x\\00271.png",
+          "sha256": "54087e14d61b66bf7643f9f2962f16572a72a340df2187c65414b88773b7e52b",
+          "source_sec": "11.06953125",
+          "clip": "inspect_glass"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-glass-detail-025x\\00460.png",
+          "sha256": "a00e392a088ef41c7f344c6df501ecae9b43e3ddad8526609b2bf10b32cfe4d0",
+          "source_sec": "12.6251953125",
+          "clip": "inspect_glass"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-glass-detail-025x\\00620.png",
+          "sha256": "cb2146162d84d383f44698b529e965b749578c5b3b906d212a4b34643927cf57",
+          "source_sec": "13.6990234375",
+          "clip": "inspect_glass"
+        }
+      ]
+    },
+    {
+      "take": "pipe-detail-1x",
+      "csv": "evidence\\Vesna-R3-A-7ee65658-pipe-detail-1x\\frames.csv",
+      "csvSHA256": "da9b518f3791ec00d90c1897abcff39cd2cfbdf7c63b071648aa4bc9806108c2",
+      "rows": 41,
+      "observedMinSec": "14.62",
+      "observedMaxSec": "17.9",
+      "samples": [
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-detail-1x\\00004.png",
+          "sha256": "097714ad5d2fa22a17548ba5f1d445918a0ffc7cb23131e8646b1bd96d11317e",
+          "source_sec": "14.710624999999999",
+          "clip": "blow_test"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-detail-1x\\00021.png",
+          "sha256": "b456bfb295c94f5c375c87c0a8505235aa9ca856a067d80c6f29c0e8504fa284",
+          "source_sec": "15.94734375",
+          "clip": "blow_test"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-detail-1x\\00026.png",
+          "sha256": "fa794eafce669319f81698d6089f9941e2f8ce9d60f85df09f153cc95e693c00",
+          "source_sec": "16.24265625",
+          "clip": "blow_test"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-detail-1x\\00034.png",
+          "sha256": "aa8acd2ec34956f1734681c7be721c454226f1e8a5c0e5267a999b605bb7e749",
+          "source_sec": "17.470781249999998",
+          "clip": "blow_test"
+        }
+      ]
+    },
+    {
+      "take": "pipe-detail-025x",
+      "csv": "evidence\\Vesna-R3-A-7ee65658-pipe-detail-025x\\frames.csv",
+      "csvSHA256": "979fe6ac1a7c5a657abd082c3918248c8771fb9cc2d75b730aa8025c2970c5e0",
+      "rows": 501,
+      "observedMinSec": "14.6205859375",
+      "observedMaxSec": "17.9",
+      "samples": [
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-detail-025x\\00012.png",
+          "sha256": "b615e8bc37d382af2c136eb19623815d850fc105f9e20a28be4a3e927d6a27db",
+          "source_sec": "14.696562499999999",
+          "clip": "blow_test"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-detail-025x\\00183.png",
+          "sha256": "b741a7bcdeb4b81e9afadacb4abc6d5335028631fcee7a7b5c79f1c1c03fa007",
+          "source_sec": "15.791289062499999",
+          "clip": "blow_test"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-detail-025x\\00257.png",
+          "sha256": "69f455e106b73c1b8dbb791caece703bdf5a84657e6e667a37a61a2ecd254e9a",
+          "source_sec": "16.247929687499997",
+          "clip": "blow_test"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-detail-025x\\00435.png",
+          "sha256": "33d38d77c84b783958dfb141421ca62f305ecfe28286344dedcfe61222c41194",
+          "source_sec": "17.485429687499998",
+          "clip": "blow_test"
+        }
+      ]
+    },
+    {
+      "take": "pipe-wide-1x",
+      "csv": "evidence\\Vesna-R3-A-7ee65658-pipe-wide-1x\\frames.csv",
+      "csvSHA256": "1a45bad43741ea20f531775e85988f7e951f79c2bda3fbbddb1d59ea40c9a4fe",
+      "rows": 157,
+      "observedMinSec": "14.00703125",
+      "observedMaxSec": "18.05",
+      "samples": [
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-wide-1x\\00019.png",
+          "sha256": "6aed631091a3ebc7b5eb22e79f8dbb247a00064e772d6a53b63b9948533f7351",
+          "source_sec": "14.51015625",
+          "clip": "blow_test"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-wide-1x\\00065.png",
+          "sha256": "f5e83e122c238ae0ab94d83bcdfa28683a9c4ac52081a4d64677f2677cb98544",
+          "source_sec": "15.77734375",
+          "clip": "blow_test"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-wide-1x\\00082.png",
+          "sha256": "15afba4ff433fa70475e6f0690a33a5fac5e3b49866f5a1fe20e882dffc3666c",
+          "source_sec": "16.26171875",
+          "clip": "blow_test"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-wide-1x\\00132.png",
+          "sha256": "343aa899c28e118d060194f7eeefb9b0c10fe533ca1fc08dc41baa3a1fb89c04",
+          "source_sec": "17.4921875",
+          "clip": "blow_test"
+        }
+      ]
+    },
+    {
+      "take": "pipe-wide-025x",
+      "csv": "evidence\\Vesna-R3-A-7ee65658-pipe-wide-025x\\frames.csv",
+      "csvSHA256": "1381490499e18eaa1a18bc9b4cd86c94942ee4ff60c89ac59a7a46abce226d4a",
+      "rows": 399,
+      "observedMinSec": "14.00390625",
+      "observedMaxSec": "18.05",
+      "samples": [
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-wide-025x\\00080.png",
+          "sha256": "d06dadc9fad870832ade89db1585629e9ed6988b1fffa4b4da3c74b1d610cbef",
+          "source_sec": "14.5005859375",
+          "clip": "blow_test"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-wide-025x\\00239.png",
+          "sha256": "2b55058efbdff210a4bd3e888b9e4bc147775d5a6a42dd6972e8c3827aa46789",
+          "source_sec": "15.7912109375",
+          "clip": "blow_test"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-wide-025x\\00290.png",
+          "sha256": "e9183eaad07c52f53114060298465e08f43d0172b84e5aae398a47c302d50057",
+          "source_sec": "16.248046875",
+          "clip": "blow_test"
+        },
+        {
+          "png": "evidence\\Vesna-R3-A-7ee65658-pipe-wide-025x\\00385.png",
+          "sha256": "75687e41be4e8d772d11731da26b2abd00e707bd8f3102acaad76911999ff2e9",
+          "source_sec": "17.479296875",
+          "clip": "blow_test"
+        }
+      ]
+    }
+  ],
+  "targeted": [
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-turn-upper-export-vesna-feet-detail\\00002.png",
+      "sha256": "4324b707bb2fa1b4d1b9b83c6cd6322f9226dbc30711820f4fbf8628c0d6c997",
+      "source_sec": 7.8625,
+      "take": "Vesna-R3-A-7ee65658-turn-upper-export-vesna-feet-detail"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-turn-sole-worst-vesna-feet-detail\\00001.png",
+      "sha256": "497c94080a78a30caf292addba6a7c2c8d3b8656f16c58fc5439a3e5017d3637",
+      "source_sec": 8.508333333,
+      "take": "Vesna-R3-A-7ee65658-turn-sole-worst-vesna-feet-detail"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-ankle-turn-l-vesna-feet-detail\\00001.png",
+      "sha256": "be6df2dad0d0fd23cf9c4d58deaf4d887f37bb2be7a2812363acd8fc2b234ac2",
+      "source_sec": 8.295833333,
+      "take": "Vesna-R3-A-7ee65658-ankle-turn-l-vesna-feet-detail"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-ankle-turn-r-vesna-feet-detail\\00001.png",
+      "sha256": "1a36deedf51257b67bbaa331159a9a394cae2eaeab48b35c3b1241ec2de3f340",
+      "source_sec": 8.8625,
+      "take": "Vesna-R3-A-7ee65658-ankle-turn-r-vesna-feet-detail"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-ankle-turn-new-max-vesna-feet-detail\\00001.png",
+      "sha256": "25f65f2eb9b7332a6a6f8e213089000051ade7d91a4e9acd2aca4925634ed2af",
+      "source_sec": 8.841666667,
+      "take": "Vesna-R3-A-7ee65658-ankle-turn-new-max-vesna-feet-detail"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-turn-hot-gather-boot-min-vesna-feet-detail\\00001.png",
+      "sha256": "ae48e59e589ce264fc72ae45eee96330ebd35a8cfaf08bb9a2a80231617ca48c",
+      "source_sec": 7.591666667,
+      "take": "Vesna-R3-A-7ee65658-turn-hot-gather-boot-min-vesna-feet-detail"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-knee-turn-r-broad-feet\\00001.png",
+      "sha256": "6e2149e2e788f910f7e0fa6ec39342ad1d5f83be7482a1fe43aad90f6162af9f",
+      "source_sec": 8.966666667,
+      "take": "Vesna-R3-A-7ee65658-knee-turn-r-broad-feet"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-knee-turn-l-broad-feet\\00002.png",
+      "sha256": "a026fc33fb202a61fa6380b67d09d70ec12395772011c7cc46da2a3573803dfb",
+      "source_sec": 8.008333333,
+      "take": "Vesna-R3-A-7ee65658-knee-turn-l-broad-feet"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-opposite-turn-upper-export-vesna-feet-detail\\00001.png",
+      "sha256": "eed7eb8dd9d87c47702fa43cbfa2f505aa78b61a1b74ccd97866946844356927",
+      "source_sec": 7.8625,
+      "take": "Vesna-R3-A-7ee65658-opposite-turn-upper-export-vesna-feet-detail"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-opposite-turn-sole-worst-vesna-feet-detail\\00001.png",
+      "sha256": "920e42435107c635a793b0887710d50a046d059b0bd592c86fb0e3e29776a6ce",
+      "source_sec": 8.508333333,
+      "take": "Vesna-R3-A-7ee65658-opposite-turn-sole-worst-vesna-feet-detail"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-opposite-ankle-turn-l-vesna-feet-detail\\00001.png",
+      "sha256": "2445dd1cec917fc44eb65ec9bd9d6916697f1a2fc4d71021eff3786cd1a3001c",
+      "source_sec": 8.295833333,
+      "take": "Vesna-R3-A-7ee65658-opposite-ankle-turn-l-vesna-feet-detail"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-opposite-ankle-turn-r-vesna-feet-detail\\00001.png",
+      "sha256": "be9b9c52063739f26967c61c24aeb87c5acdfbe4b6654cc941766a4e06b5a200",
+      "source_sec": 8.8625,
+      "take": "Vesna-R3-A-7ee65658-opposite-ankle-turn-r-vesna-feet-detail"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-opposite-ankle-turn-new-max-vesna-feet-detail\\00001.png",
+      "sha256": "9c1f6f4c815cbec06ad525ba8d87f2298be0e7996f5a0942e17200b899583e1e",
+      "source_sec": 8.841666667,
+      "take": "Vesna-R3-A-7ee65658-opposite-ankle-turn-new-max-vesna-feet-detail"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-opposite-turn-hot-gather-boot-min-vesna-feet-detail\\00001.png",
+      "sha256": "57a6ba5ee8f5b472fa996eab5fa847afca4f10e6e8dbfbd15c3b018b6395febb",
+      "source_sec": 8.370833333,
+      "take": "Vesna-R3-A-7ee65658-opposite-turn-hot-gather-boot-min-vesna-feet-detail"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-opposite-knee-turn-r-broad-feet\\00001.png",
+      "sha256": "127cc8d1c0c4f7360399a424d68cacd13d3fcab570862e40215ae1f4c6f9b56a",
+      "source_sec": 8.966666667,
+      "take": "Vesna-R3-A-7ee65658-opposite-knee-turn-r-broad-feet"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-opposite-knee-turn-l-broad-feet\\00001.png",
+      "sha256": "c5f1b93ad6cd6e8054b6fcbd9fe486e78308490f2d36de85c57ee6b18ab01371",
+      "source_sec": 8.008333333,
+      "take": "Vesna-R3-A-7ee65658-opposite-knee-turn-l-broad-feet"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-turn-upper-authored-vesna-feet-detail\\00001.png",
+      "sha256": "44c21d12f0ee61493ad797cc830cdbbe7f1e696cb0d41677b2f94692c92e4595",
+      "source_sec": 7.85,
+      "take": "Vesna-R3-A-7ee65658-turn-upper-authored-vesna-feet-detail"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-ankle-walk-r-vesna-feet-detail\\00001.png",
+      "sha256": "08a67caa9cbf03e0d7c477df0a0dc2b1e866b0fe21339b081fa47f12057c6f66",
+      "source_sec": 3.254166667,
+      "take": "Vesna-R3-A-7ee65658-ankle-walk-r-vesna-feet-detail"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-ankle-walk-l-vesna-feet-detail\\00001.png",
+      "sha256": "6c4911a2a821ae0bbd25d806e56b2a18db74251fc96bd34f9f81525cbd9bb196",
+      "source_sec": 2.65,
+      "take": "Vesna-R3-A-7ee65658-ankle-walk-l-vesna-feet-detail"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-knee-walk-r-front\\00001.png",
+      "sha256": "ca503f66ae109ede4ada2a0e896906efb82990e33f8e443b8e174ce36cb045a8",
+      "source_sec": 3.566666667,
+      "take": "Vesna-R3-A-7ee65658-knee-walk-r-front"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-knee-walk-r-three\\00001.png",
+      "sha256": "0cc3b7f4e827891270d1dcc07475e81f1b0efaae8adaebc2447e3e4e5fee1b3d",
+      "source_sec": 3.566666667,
+      "take": "Vesna-R3-A-7ee65658-knee-walk-r-three"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-knee-walk-l-front\\00002.png",
+      "sha256": "8bd390e96806b20a73593d58e1b1006edf1975d7109e0b8b81478976a6ad7d16",
+      "source_sec": 2.9625,
+      "take": "Vesna-R3-A-7ee65658-knee-walk-l-front"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-knee-walk-l-three\\00001.png",
+      "sha256": "bfd8e960c6c48023fd42dbbebdff00f79d8f5b79583a410b9fc5aaee7c1d7887",
+      "source_sec": 2.9625,
+      "take": "Vesna-R3-A-7ee65658-knee-walk-l-three"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-elbow-inspect-l-vesna-glass\\00001.png",
+      "sha256": "75fd6e3a6a4fa6bba4924ca978d4fc457adf5c9045c577b24963d06c325db01b",
+      "source_sec": 13.158333333,
+      "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-vesna-glass"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-elbow-inspect-l-vesna-glass-alt\\00001.png",
+      "sha256": "8e900711401ae4689c8f0c2f2080df38c745805f9688ab63101c4cb50603ecba",
+      "source_sec": 13.158333333,
+      "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-vesna-glass-alt"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-vesna-glass\\00001.png",
+      "sha256": "ec12ff8aff61f0a40665bcbf4a6c526f57f65d371a2b5801fad9930919138178",
+      "source_sec": 11.066666667,
+      "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-vesna-glass"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-vesna-glass-alt\\00001.png",
+      "sha256": "01e8fab8ae4e0753b4dc22043c4c3d619c575115e1d6e70506155768e3f08417",
+      "source_sec": 11.066666667,
+      "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-vesna-glass-alt"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-elbow-blow-r-vesna-pipe-alt\\00001.png",
+      "sha256": "90c32b693ebcd8317e3c9edc15f9868d849ddd9912d457dc75cd429f04eaf24b",
+      "source_sec": 17.345833333,
+      "take": "Vesna-R3-A-7ee65658-elbow-blow-r-vesna-pipe-alt"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-elbow-blow-r-new-max-vesna-pipe\\00001.png",
+      "sha256": "84e4925f712162eccafb5b0f703dcc812219d7a8633045cc80e217d534c0e551",
+      "source_sec": 17.4875,
+      "take": "Vesna-R3-A-7ee65658-elbow-blow-r-new-max-vesna-pipe"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-elbow-blow-r-new-max-vesna-pipe-alt\\00002.png",
+      "sha256": "c0b74d020f2ecad4b5c28e22f40e0106c3cd985954f0cd9176f83acfba863fc5",
+      "source_sec": 17.4875,
+      "take": "Vesna-R3-A-7ee65658-elbow-blow-r-new-max-vesna-pipe-alt"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-wrist-blow-r-vesna-pipe\\00002.png",
+      "sha256": "22d5fe7d3f2ac8bcbf4eb14465002c20cc969fb13d0a60b84af1377d811c5978",
+      "source_sec": 16.25,
+      "take": "Vesna-R3-A-7ee65658-wrist-blow-r-vesna-pipe"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-wrist-blow-r-vesna-pipe-alt\\00001.png",
+      "sha256": "45c0238d451e1053e8faba726bd166ad8e2d94afc3c43bb36e8c1eb9061ba8f1",
+      "source_sec": 16.25,
+      "take": "Vesna-R3-A-7ee65658-wrist-blow-r-vesna-pipe-alt"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-glass-primary-vesna-glass\\00001.png",
+      "sha256": "e3d221c0c21cbefbf6dbe020fc74f00991dbd471d6fa03d4df38633c9c973bff",
+      "source_sec": 11.45,
+      "take": "Vesna-R3-A-7ee65658-glass-primary-vesna-glass"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-glass-primary-vesna-glass-alt\\00002.png",
+      "sha256": "32fd12b9a48ed20ee4006f6b06c3e1f953d21130f65744944829f6c0816fa96b",
+      "source_sec": 11.45,
+      "take": "Vesna-R3-A-7ee65658-glass-primary-vesna-glass-alt"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-glass-secondary-vesna-glass-alt\\00001.png",
+      "sha256": "4c766ab53f8460772e980f80d7a5928dd1f341cb1298894dcff75215bc4f40cb",
+      "source_sec": 12.35,
+      "take": "Vesna-R3-A-7ee65658-glass-secondary-vesna-glass-alt"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-glass-face-min-vesna-glass-alt\\00002.png",
+      "sha256": "67e8ede9167c3e1083f7f6a389d95a0f7d4ffad5768ae1458d9bfcab1ab5a584",
+      "source_sec": 12.625,
+      "take": "Vesna-R3-A-7ee65658-glass-face-min-vesna-glass-alt"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-glass-goggle-min-vesna-glass-alt\\00001.png",
+      "sha256": "b9bf8d4a80ffe5836eb281b1f963f68f2bf81e696137c9262bf6973c25dbb90d",
+      "source_sec": 11.0375,
+      "take": "Vesna-R3-A-7ee65658-glass-goggle-min-vesna-glass-alt"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-back-hair-min-back\\00002.png",
+      "sha256": "3d9da1b462a62cdd804bc5ed5e26f88ed8a354e9cd0fac7cc772dfcdfef6cce6",
+      "source_sec": 11.291666667,
+      "take": "Vesna-R3-A-7ee65658-back-hair-min-back"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe\\00001.png",
+      "sha256": "889dbb363d5ca1eeb2a76d3fa5db33b16fd96673cffeeda0de962fea03af21b5",
+      "source_sec": 15.791666667,
+      "take": "Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe-alt\\00001.png",
+      "sha256": "98f66385c424b71c366c281ce3a5dc5a9a1494bf7c27099a53d485b32464899e",
+      "source_sec": 15.791666667,
+      "take": "Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe-alt"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe-wide\\00001.png",
+      "sha256": "483a5779885c92da7a3cf7548fa20fac410cbc3cd18cc7b1ac8d2690e9b51414",
+      "source_sec": 15.791666667,
+      "take": "Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe-wide"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-pipe-breath-vesna-pipe-wide\\00001.png",
+      "sha256": "84bdf3632568cc048526c1f13db9d0bccc11b55403b329baa9fc8e7a655c83c1",
+      "source_sec": 15.86,
+      "take": "Vesna-R3-A-7ee65658-pipe-breath-vesna-pipe-wide"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-pipe-face-rim-vesna-pipe-alt\\00001.png",
+      "sha256": "778e1d0681b58d4b77f505636aa11b5dcb8e66845aa576d6008f17c354356f58",
+      "source_sec": 16.0,
+      "take": "Vesna-R3-A-7ee65658-pipe-face-rim-vesna-pipe-alt"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-pipe-nose-min-vesna-pipe-alt\\00002.png",
+      "sha256": "412cacbfb9ce6b63184efc208db813d6d4d9f2a3f609493a47c0d91de28cc1fc",
+      "source_sec": 16.479166667,
+      "take": "Vesna-R3-A-7ee65658-pipe-nose-min-vesna-pipe-alt"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-pipe-floor-min-vesna-path\\00001.png",
+      "sha256": "b3bee6cce5a99f19204370c25ca79930b1180ce6ac4002f9323698dc3a8a8224",
+      "source_sec": 3.025,
+      "take": "Vesna-R3-A-7ee65658-pipe-floor-min-vesna-path"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-pipe-floor-min-vesna-feet-path\\00002.png",
+      "sha256": "05e0fe21a18b8518641eb2415d24daf722e89d4d7b44cff393255b1006afba2d",
+      "source_sec": 3.025,
+      "take": "Vesna-R3-A-7ee65658-pipe-floor-min-vesna-feet-path"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-neutral-front\\00001.png",
+      "sha256": "b429dbcef50184121f0dac1e679dac7769bb6de3fb4276bf6894c174c4c88770",
+      "source_sec": 0.7,
+      "take": "Vesna-R3-A-7ee65658-neutral-front"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-neutral-side\\00001.png",
+      "sha256": "b23bd5336510605783cf821855684e8f63cbe75d4bbb023a7e42dd9a0ca10049",
+      "source_sec": 0.7,
+      "take": "Vesna-R3-A-7ee65658-neutral-side"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-neutral-back\\00001.png",
+      "sha256": "476bb5bc2cc609ee804ef7551e207c65d42eeea682ad40e55436536a543fb413",
+      "source_sec": 0.7,
+      "take": "Vesna-R3-A-7ee65658-neutral-back"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-pipe-roll-vesna-pipe-alt\\00001.png",
+      "sha256": "64429fe2a1702df4a4cea08c0a593d5a269d89985bfbd0655b6efd62dff591a5",
+      "source_sec": 16.35,
+      "take": "Vesna-R3-A-7ee65658-pipe-roll-vesna-pipe-alt"
+    },
+    {
+      "png": "evidence\\Vesna-R3-A-7ee65658-pipe-roll-vesna-pipe-wide\\00001.png",
+      "sha256": "d3b3382607e64c0a30aa3286e13cb9d4e0032994a358d37645986023b9aa1710",
+      "source_sec": 16.35,
+      "take": "Vesna-R3-A-7ee65658-pipe-roll-vesna-pipe-wide"
+    }
+  ],
+  "targetIndexSHA256": "e04b672ada123036aa51aab7438973f15ed43f88001f7b9148567e25e9d79c00",
+  "warmup": {
+    "png": "evidence\\Vesna-R3-A-7ee65658-warmup\\00001.png",
+    "sha256": "bcb605acec228be948bd41fcc37e937bdaff67c7faa9d57a34de86ca6ba5bf07"
+  }
+}

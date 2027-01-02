@@ -1,0 +1,809 @@
+{
+  "scope": "exact Vesna R3 A native target only; no owner approval",
+  "identity": {
+    "scope": "isolated Vesna exact R3-A target-only native install; old files backed up; no client or server started",
+    "asset": "Vesna-R3-A-7ee65658",
+    "takeKeyPrefix": "Vesna-R3-A-7ee65658-",
+    "sourceBlendSHA256": "7ee65658e6b74b26a0384253f18962edadc0726bd5ded548c63a7388e70fc245",
+    "motionSHA256": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+    "poseSHA256": "b2a10f0cf558a8ddd0011ea3d3551c789e58544c45ab503172fc1974379c2ff7",
+    "atlasSHA256": "284d69ee1c41889d117c04100d404ba443dcd01d1f9c299787a3ee561e8c24d9",
+    "jarSHA256": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88",
+    "previousFiles": {
+      "active.txt": "08e46458d7ff5e1a9bb0424d74b8610dd0124ea034e33dad2871d4d4348b55fc",
+      "take.json": "4af6d4e303660ecc8c3cd5d1515f0166f4e23dd088fe6f0c0d6a624660739923",
+      "client/mods/lastcitadel-0.1.0.jar": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88",
+      "server/mods/lastcitadel-0.1.0.jar": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88",
+      "client/config/iris.properties": "429c5acf459e92931ab090f30f1337a2ff5b1731bf75aac158470436e0c9b4ab",
+      "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+      "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+      "logs/client.console.log": "489f6d559af258ee52912b13d02ae6af1aeed6de11f540a63abfa42a9109bd55",
+      "logs/server.console.log": "25e28115ff200b02a17aef5fad92574415de4753614322588ed0c4a90e073b94",
+      "evidence/client-process.json": "6e6728fdc680f31440875a6466be52f772fa72213e37cd09826301e02dad0d20",
+      "evidence/server-process.json": "13a7c475b66e384f6feb9523431202a83fa5e125854bea5567b5e8801b41e2eb"
+    },
+    "plainShaderProfile": true
+  },
+  "targets": [
+    {
+      "take": "Vesna-R3-A-7ee65658-turn-upper-export-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 7.8625,
+      "actual": 7.8625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-turn-upper-export-feet\\00002.png",
+      "sha256": "b75c1b21fdea52483e315a8d47d197358fa1f96498cd45aeabe110f088ce811e",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-turn-upper-export-vesna-feet-detail",
+      "variant": "main",
+      "view": "vesna-feet-detail",
+      "target": 7.8625,
+      "actual": 7.8625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-turn-upper-export-vesna-feet-detail\\00002.png",
+      "sha256": "4324b707bb2fa1b4d1b9b83c6cd6322f9226dbc30711820f4fbf8628c0d6c997",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-turn-upper-export-vesna-path",
+      "variant": "main",
+      "view": "vesna-path",
+      "target": 7.8625,
+      "actual": 7.8625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-turn-upper-export-vesna-path\\00001.png",
+      "sha256": "ef91f785ef7cd20d16e3d167c791e63817a5c0788111d892bce491f875da4646",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-turn-sole-worst-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.508333333,
+      "actual": 8.508333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-turn-sole-worst-feet\\00001.png",
+      "sha256": "40983808ab1811a3c6b9664671ae6292fb28044c5c8b425ee91343a3a8763b95",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-turn-sole-worst-vesna-feet-detail",
+      "variant": "main",
+      "view": "vesna-feet-detail",
+      "target": 8.508333333,
+      "actual": 8.508333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-turn-sole-worst-vesna-feet-detail\\00001.png",
+      "sha256": "497c94080a78a30caf292addba6a7c2c8d3b8656f16c58fc5439a3e5017d3637",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-ankle-turn-l-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.295833333,
+      "actual": 8.295833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-ankle-turn-l-feet\\00001.png",
+      "sha256": "58542bd78730f06a1578273d5ba153ba4bdb26655563825b9ceaa75eb008abb0",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-ankle-turn-l-vesna-feet-detail",
+      "variant": "main",
+      "view": "vesna-feet-detail",
+      "target": 8.295833333,
+      "actual": 8.295833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-ankle-turn-l-vesna-feet-detail\\00001.png",
+      "sha256": "be6df2dad0d0fd23cf9c4d58deaf4d887f37bb2be7a2812363acd8fc2b234ac2",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-ankle-turn-r-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.8625,
+      "actual": 8.8625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-ankle-turn-r-feet\\00001.png",
+      "sha256": "53e9bac600553576d671a2954802ccbf4a6ef2deee01504dd732bdbc48a476b1",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-ankle-turn-r-vesna-feet-detail",
+      "variant": "main",
+      "view": "vesna-feet-detail",
+      "target": 8.8625,
+      "actual": 8.8625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-ankle-turn-r-vesna-feet-detail\\00001.png",
+      "sha256": "1a36deedf51257b67bbaa331159a9a394cae2eaeab48b35c3b1241ec2de3f340",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-ankle-turn-new-max-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.841666667,
+      "actual": 8.841666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-ankle-turn-new-max-feet\\00001.png",
+      "sha256": "c20090abafb496665f21fc8aa1afa1824bd810dc969f81a67bf2137fb472b940",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-ankle-turn-new-max-vesna-feet-detail",
+      "variant": "main",
+      "view": "vesna-feet-detail",
+      "target": 8.841666667,
+      "actual": 8.841666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-ankle-turn-new-max-vesna-feet-detail\\00001.png",
+      "sha256": "25f65f2eb9b7332a6a6f8e213089000051ade7d91a4e9acd2aca4925634ed2af",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-turn-hot-gather-boot-min-vesna-path",
+      "variant": "main",
+      "view": "vesna-path",
+      "target": 7.591666667,
+      "actual": 7.591666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-turn-hot-gather-boot-min-vesna-path\\00001.png",
+      "sha256": "5fec05f9af9e2d0ee842d34e4ec22361ae869f04ac3f386a90317b12bece6dbe",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-turn-hot-gather-boot-min-vesna-feet-detail",
+      "variant": "main",
+      "view": "vesna-feet-detail",
+      "target": 7.591666667,
+      "actual": 7.591666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-turn-hot-gather-boot-min-vesna-feet-detail\\00001.png",
+      "sha256": "ae48e59e589ce264fc72ae45eee96330ebd35a8cfaf08bb9a2a80231617ca48c",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-knee-turn-r-broad-front",
+      "variant": "main",
+      "view": "front",
+      "target": 8.966666667,
+      "actual": 8.966666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-knee-turn-r-broad-front\\00001.png",
+      "sha256": "fec084a5d468aa3c10bdd1b8b9bcf5fb3adb4d433d98ef06ba296ac3614636af",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-knee-turn-r-broad-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.966666667,
+      "actual": 8.966666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-knee-turn-r-broad-feet\\00001.png",
+      "sha256": "6e2149e2e788f910f7e0fa6ec39342ad1d5f83be7482a1fe43aad90f6162af9f",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-knee-turn-l-broad-front",
+      "variant": "main",
+      "view": "front",
+      "target": 8.008333333,
+      "actual": 8.008333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-knee-turn-l-broad-front\\00002.png",
+      "sha256": "2a71cf32a5ddb92b0b068fe0db9bbf230d55681d57f167792ff48e0ac77f6911",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-knee-turn-l-broad-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.008333333,
+      "actual": 8.008333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-knee-turn-l-broad-feet\\00002.png",
+      "sha256": "a026fc33fb202a61fa6380b67d09d70ec12395772011c7cc46da2a3573803dfb",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-turn-upper-export-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 7.8625,
+      "actual": 7.8625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-turn-upper-export-feet\\00001.png",
+      "sha256": "be0124b4da66899b9046c60fe0f73f89acd4f7f33c4706c926be1f0f3b5db259",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-turn-upper-export-vesna-feet-detail",
+      "variant": "turn_right",
+      "view": "vesna-feet-detail",
+      "target": 7.8625,
+      "actual": 7.8625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-turn-upper-export-vesna-feet-detail\\00001.png",
+      "sha256": "eed7eb8dd9d87c47702fa43cbfa2f505aa78b61a1b74ccd97866946844356927",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-turn-upper-export-vesna-path",
+      "variant": "turn_right",
+      "view": "vesna-path",
+      "target": 7.8625,
+      "actual": 7.8625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-turn-upper-export-vesna-path\\00001.png",
+      "sha256": "990afce695e043868aa27f2bac7aa911d163ded51dce9b7aa081c0a5d196933b",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-turn-sole-worst-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.508333333,
+      "actual": 8.508333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-turn-sole-worst-feet\\00001.png",
+      "sha256": "c84f8be9c641a6ee105e10a745d795e4f5ad0b20752adcabdc96b4bc67cc2db3",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-turn-sole-worst-vesna-feet-detail",
+      "variant": "turn_right",
+      "view": "vesna-feet-detail",
+      "target": 8.508333333,
+      "actual": 8.508333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-turn-sole-worst-vesna-feet-detail\\00001.png",
+      "sha256": "920e42435107c635a793b0887710d50a046d059b0bd592c86fb0e3e29776a6ce",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-ankle-turn-l-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.295833333,
+      "actual": 8.295833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-ankle-turn-l-feet\\00001.png",
+      "sha256": "152a1d61767afe4da6c2e832f1d919f706b076ccb5d330885abc32e88c7a341d",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-ankle-turn-l-vesna-feet-detail",
+      "variant": "turn_right",
+      "view": "vesna-feet-detail",
+      "target": 8.295833333,
+      "actual": 8.295833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-ankle-turn-l-vesna-feet-detail\\00001.png",
+      "sha256": "2445dd1cec917fc44eb65ec9bd9d6916697f1a2fc4d71021eff3786cd1a3001c",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-ankle-turn-r-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.8625,
+      "actual": 8.8625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-ankle-turn-r-feet\\00002.png",
+      "sha256": "8d1f8811da7d4288920e5a34958e6f1a093f211d7f04665e99d4b255c1b5dbc7",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-ankle-turn-r-vesna-feet-detail",
+      "variant": "turn_right",
+      "view": "vesna-feet-detail",
+      "target": 8.8625,
+      "actual": 8.8625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-ankle-turn-r-vesna-feet-detail\\00001.png",
+      "sha256": "be9b9c52063739f26967c61c24aeb87c5acdfbe4b6654cc941766a4e06b5a200",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-ankle-turn-new-max-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.841666667,
+      "actual": 8.841666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-ankle-turn-new-max-feet\\00002.png",
+      "sha256": "ef7d4406ca18294c81f979d29579a712f0c3d612ed2c771fabd1b1ba4158d0b8",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-ankle-turn-new-max-vesna-feet-detail",
+      "variant": "turn_right",
+      "view": "vesna-feet-detail",
+      "target": 8.841666667,
+      "actual": 8.841666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-ankle-turn-new-max-vesna-feet-detail\\00001.png",
+      "sha256": "9c1f6f4c815cbec06ad525ba8d87f2298be0e7996f5a0942e17200b899583e1e",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-turn-hot-gather-boot-min-vesna-path",
+      "variant": "turn_right",
+      "view": "vesna-path",
+      "target": 8.370833333,
+      "actual": 8.370833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-turn-hot-gather-boot-min-vesna-path\\00001.png",
+      "sha256": "5d0175b3f97eee3e78a34b89523487f6413efe797943129af9cf9786cdaa783b",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-turn-hot-gather-boot-min-vesna-feet-detail",
+      "variant": "turn_right",
+      "view": "vesna-feet-detail",
+      "target": 8.370833333,
+      "actual": 8.370833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-turn-hot-gather-boot-min-vesna-feet-detail\\00001.png",
+      "sha256": "57a6ba5ee8f5b472fa996eab5fa847afca4f10e6e8dbfbd15c3b018b6395febb",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-knee-turn-r-broad-front",
+      "variant": "turn_right",
+      "view": "front",
+      "target": 8.966666667,
+      "actual": 8.966666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-knee-turn-r-broad-front\\00001.png",
+      "sha256": "8f1b09bce508b3cd47d56e07ae483b46857ab06009b8aae45e90cb3977dce057",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-knee-turn-r-broad-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.966666667,
+      "actual": 8.966666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-knee-turn-r-broad-feet\\00001.png",
+      "sha256": "127cc8d1c0c4f7360399a424d68cacd13d3fcab570862e40215ae1f4c6f9b56a",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-knee-turn-l-broad-front",
+      "variant": "turn_right",
+      "view": "front",
+      "target": 8.008333333,
+      "actual": 8.008333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-knee-turn-l-broad-front\\00001.png",
+      "sha256": "ad87c0283a61d528e300cb04d4cddb36f9f6055c2b187d189a3d010ca1222fe5",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-opposite-knee-turn-l-broad-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.008333333,
+      "actual": 8.008333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-opposite-knee-turn-l-broad-feet\\00001.png",
+      "sha256": "c5f1b93ad6cd6e8054b6fcbd9fe486e78308490f2d36de85c57ee6b18ab01371",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-turn-upper-authored-vesna-feet-detail",
+      "variant": "main",
+      "view": "vesna-feet-detail",
+      "target": 7.85,
+      "actual": 7.85,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-turn-upper-authored-vesna-feet-detail\\00001.png",
+      "sha256": "44c21d12f0ee61493ad797cc830cdbbe7f1e696cb0d41677b2f94692c92e4595",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-ankle-walk-r-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 3.254166667,
+      "actual": 3.254166667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-ankle-walk-r-feet\\00001.png",
+      "sha256": "79ee675042ec41c3961fb6da043c9e9f92d824426d080d0437925cfc6c98fb48",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-ankle-walk-r-vesna-feet-detail",
+      "variant": "main",
+      "view": "vesna-feet-detail",
+      "target": 3.254166667,
+      "actual": 3.254166667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-ankle-walk-r-vesna-feet-detail\\00001.png",
+      "sha256": "08a67caa9cbf03e0d7c477df0a0dc2b1e866b0fe21339b081fa47f12057c6f66",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-ankle-walk-l-vesna-feet-detail",
+      "variant": "main",
+      "view": "vesna-feet-detail",
+      "target": 2.65,
+      "actual": 2.65,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-ankle-walk-l-vesna-feet-detail\\00001.png",
+      "sha256": "6c4911a2a821ae0bbd25d806e56b2a18db74251fc96bd34f9f81525cbd9bb196",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-ankle-brake-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 6.4375,
+      "actual": 6.4375,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-ankle-brake-feet\\00001.png",
+      "sha256": "a12da1ff84f731675315ef26acb6d5bebdeb735dba7be2c9fc1f9c372fa757a5",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-ankle-brake-vesna-feet-detail",
+      "variant": "main",
+      "view": "vesna-feet-detail",
+      "target": 6.4375,
+      "actual": 6.4375,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-ankle-brake-vesna-feet-detail\\00001.png",
+      "sha256": "62bedb86f56b868d4f58066023269e0ffa1e6577f23b9a9e963028906fe7a4ea",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-knee-walk-r-front",
+      "variant": "main",
+      "view": "front",
+      "target": 3.566666667,
+      "actual": 3.566666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-knee-walk-r-front\\00001.png",
+      "sha256": "ca503f66ae109ede4ada2a0e896906efb82990e33f8e443b8e174ce36cb045a8",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-knee-walk-r-three",
+      "variant": "main",
+      "view": "three",
+      "target": 3.566666667,
+      "actual": 3.566666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-knee-walk-r-three\\00001.png",
+      "sha256": "0cc3b7f4e827891270d1dcc07475e81f1b0efaae8adaebc2447e3e4e5fee1b3d",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-knee-walk-l-front",
+      "variant": "main",
+      "view": "front",
+      "target": 2.9625,
+      "actual": 2.9625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-knee-walk-l-front\\00002.png",
+      "sha256": "8bd390e96806b20a73593d58e1b1006edf1975d7109e0b8b81478976a6ad7d16",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-knee-walk-l-three",
+      "variant": "main",
+      "view": "three",
+      "target": 2.9625,
+      "actual": 2.9625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-knee-walk-l-three\\00001.png",
+      "sha256": "bfd8e960c6c48023fd42dbbebdff00f79d8f5b79583a410b9fc5aaee7c1d7887",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-front",
+      "variant": "main",
+      "view": "front",
+      "target": 13.158333333,
+      "actual": 13.158333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-elbow-inspect-l-front\\00002.png",
+      "sha256": "613c49c5bf538ec66d5d0f65d8983d93a16af6fdf8600d727fde9de097be4270",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-back",
+      "variant": "main",
+      "view": "back",
+      "target": 13.158333333,
+      "actual": 13.158333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-elbow-inspect-l-back\\00001.png",
+      "sha256": "a5da20c769ae6be9f59f5bc7bbba9d57804756ef47c9ad57a477ff32babe0c3e",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-vesna-glass",
+      "variant": "main",
+      "view": "vesna-glass",
+      "target": 13.158333333,
+      "actual": 13.158333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-elbow-inspect-l-vesna-glass\\00001.png",
+      "sha256": "75fd6e3a6a4fa6bba4924ca978d4fc457adf5c9045c577b24963d06c325db01b",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-vesna-glass-alt",
+      "variant": "main",
+      "view": "vesna-glass-alt",
+      "target": 13.158333333,
+      "actual": 13.158333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-elbow-inspect-l-vesna-glass-alt\\00001.png",
+      "sha256": "8e900711401ae4689c8f0c2f2080df38c745805f9688ab63101c4cb50603ecba",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-front",
+      "variant": "main",
+      "view": "front",
+      "target": 11.066666667,
+      "actual": 11.066666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-front\\00001.png",
+      "sha256": "2eb761da89d5f4eb11827f75a895a8cb03302a225ab301b073f500d59d695a76",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-back",
+      "variant": "main",
+      "view": "back",
+      "target": 11.066666667,
+      "actual": 11.066666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-back\\00002.png",
+      "sha256": "ec8978bd5fb59be5f12654adf715d4f1c3971f9a16ee5f530fa2342e9b06940f",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-vesna-glass",
+      "variant": "main",
+      "view": "vesna-glass",
+      "target": 11.066666667,
+      "actual": 11.066666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-vesna-glass\\00001.png",
+      "sha256": "ec12ff8aff61f0a40665bcbf4a6c526f57f65d371a2b5801fad9930919138178",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-vesna-glass-alt",
+      "variant": "main",
+      "view": "vesna-glass-alt",
+      "target": 11.066666667,
+      "actual": 11.066666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-elbow-inspect-l-new-max-vesna-glass-alt\\00001.png",
+      "sha256": "01e8fab8ae4e0753b4dc22043c4c3d619c575115e1d6e70506155768e3f08417",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-elbow-blow-r-front",
+      "variant": "main",
+      "view": "front",
+      "target": 17.345833333,
+      "actual": 17.345833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-elbow-blow-r-front\\00001.png",
+      "sha256": "6a37dcf240859207137995f7879d47b7824300d9c5ac16ccf8219c94a9f46225",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-elbow-blow-r-back",
+      "variant": "main",
+      "view": "back",
+      "target": 17.345833333,
+      "actual": 17.345833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-elbow-blow-r-back\\00002.png",
+      "sha256": "48b981534124b3182f7c5d2dab37f1256992d54278acd493d7e9a24bde54addf",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-elbow-blow-r-vesna-pipe-alt",
+      "variant": "main",
+      "view": "vesna-pipe-alt",
+      "target": 17.345833333,
+      "actual": 17.345833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-elbow-blow-r-vesna-pipe-alt\\00001.png",
+      "sha256": "90c32b693ebcd8317e3c9edc15f9868d849ddd9912d457dc75cd429f04eaf24b",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-elbow-blow-r-new-max-front",
+      "variant": "main",
+      "view": "front",
+      "target": 17.4875,
+      "actual": 17.4875,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-elbow-blow-r-new-max-front\\00001.png",
+      "sha256": "792294f13c89e3071a53e9cf5cc1dd48276ed2ea4d6a38e8a4526ace71af2622",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-elbow-blow-r-new-max-back",
+      "variant": "main",
+      "view": "back",
+      "target": 17.4875,
+      "actual": 17.4875,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-elbow-blow-r-new-max-back\\00001.png",
+      "sha256": "db0b46a695ce852e296bc35a7fa8fae1ffe7a0bc8cac9599b70f166d63d4c318",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-elbow-blow-r-new-max-vesna-pipe",
+      "variant": "main",
+      "view": "vesna-pipe",
+      "target": 17.4875,
+      "actual": 17.4875,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-elbow-blow-r-new-max-vesna-pipe\\00001.png",
+      "sha256": "84e4925f712162eccafb5b0f703dcc812219d7a8633045cc80e217d534c0e551",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-elbow-blow-r-new-max-vesna-pipe-alt",
+      "variant": "main",
+      "view": "vesna-pipe-alt",
+      "target": 17.4875,
+      "actual": 17.4875,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-elbow-blow-r-new-max-vesna-pipe-alt\\00002.png",
+      "sha256": "c0b74d020f2ecad4b5c28e22f40e0106c3cd985954f0cd9176f83acfba863fc5",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-wrist-blow-r-vesna-pipe",
+      "variant": "main",
+      "view": "vesna-pipe",
+      "target": 16.25,
+      "actual": 16.25,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-wrist-blow-r-vesna-pipe\\00002.png",
+      "sha256": "22d5fe7d3f2ac8bcbf4eb14465002c20cc969fb13d0a60b84af1377d811c5978",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-wrist-blow-r-vesna-pipe-alt",
+      "variant": "main",
+      "view": "vesna-pipe-alt",
+      "target": 16.25,
+      "actual": 16.25,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-wrist-blow-r-vesna-pipe-alt\\00001.png",
+      "sha256": "45c0238d451e1053e8faba726bd166ad8e2d94afc3c43bb36e8c1eb9061ba8f1",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-glass-primary-vesna-glass",
+      "variant": "main",
+      "view": "vesna-glass",
+      "target": 11.45,
+      "actual": 11.45,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-glass-primary-vesna-glass\\00001.png",
+      "sha256": "e3d221c0c21cbefbf6dbe020fc74f00991dbd471d6fa03d4df38633c9c973bff",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-glass-primary-vesna-glass-alt",
+      "variant": "main",
+      "view": "vesna-glass-alt",
+      "target": 11.45,
+      "actual": 11.45,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-glass-primary-vesna-glass-alt\\00002.png",
+      "sha256": "32fd12b9a48ed20ee4006f6b06c3e1f953d21130f65744944829f6c0816fa96b",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-glass-secondary-vesna-glass-alt",
+      "variant": "main",
+      "view": "vesna-glass-alt",
+      "target": 12.35,
+      "actual": 12.35,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-glass-secondary-vesna-glass-alt\\00001.png",
+      "sha256": "4c766ab53f8460772e980f80d7a5928dd1f341cb1298894dcff75215bc4f40cb",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-glass-face-min-vesna-glass-alt",
+      "variant": "main",
+      "view": "vesna-glass-alt",
+      "target": 12.625,
+      "actual": 12.625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-glass-face-min-vesna-glass-alt\\00002.png",
+      "sha256": "67e8ede9167c3e1083f7f6a389d95a0f7d4ffad5768ae1458d9bfcab1ab5a584",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-glass-goggle-min-vesna-glass-alt",
+      "variant": "main",
+      "view": "vesna-glass-alt",
+      "target": 11.0375,
+      "actual": 11.0375,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-glass-goggle-min-vesna-glass-alt\\00001.png",
+      "sha256": "b9bf8d4a80ffe5836eb281b1f963f68f2bf81e696137c9262bf6973c25dbb90d",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-back-hair-min-back",
+      "variant": "main",
+      "view": "back",
+      "target": 11.291666667,
+      "actual": 11.291666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-back-hair-min-back\\00002.png",
+      "sha256": "3d9da1b462a62cdd804bc5ed5e26f88ed8a354e9cd0fac7cc772dfcdfef6cce6",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe",
+      "variant": "main",
+      "view": "vesna-pipe",
+      "target": 15.791666667,
+      "actual": 15.791666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe\\00001.png",
+      "sha256": "889dbb363d5ca1eeb2a76d3fa5db33b16fd96673cffeeda0de962fea03af21b5",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe-alt",
+      "variant": "main",
+      "view": "vesna-pipe-alt",
+      "target": 15.791666667,
+      "actual": 15.791666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe-alt\\00001.png",
+      "sha256": "98f66385c424b71c366c281ce3a5dc5a9a1494bf7c27099a53d485b32464899e",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe-wide",
+      "variant": "main",
+      "view": "vesna-pipe-wide",
+      "target": 15.791666667,
+      "actual": 15.791666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-pipe-lip-min-vesna-pipe-wide\\00001.png",
+      "sha256": "483a5779885c92da7a3cf7548fa20fac410cbc3cd18cc7b1ac8d2690e9b51414",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-pipe-breath-vesna-pipe-wide",
+      "variant": "main",
+      "view": "vesna-pipe-wide",
+      "target": 15.86,
+      "actual": 15.86,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-pipe-breath-vesna-pipe-wide\\00001.png",
+      "sha256": "84bdf3632568cc048526c1f13db9d0bccc11b55403b329baa9fc8e7a655c83c1",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-pipe-face-rim-vesna-pipe-alt",
+      "variant": "main",
+      "view": "vesna-pipe-alt",
+      "target": 16.0,
+      "actual": 16.0,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-pipe-face-rim-vesna-pipe-alt\\00001.png",
+      "sha256": "778e1d0681b58d4b77f505636aa11b5dcb8e66845aa576d6008f17c354356f58",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-pipe-nose-min-vesna-pipe-alt",
+      "variant": "main",
+      "view": "vesna-pipe-alt",
+      "target": 16.479166667,
+      "actual": 16.479166667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-pipe-nose-min-vesna-pipe-alt\\00002.png",
+      "sha256": "412cacbfb9ce6b63184efc208db813d6d4d9f2a3f609493a47c0d91de28cc1fc",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-pipe-floor-min-vesna-path",
+      "variant": "main",
+      "view": "vesna-path",
+      "target": 3.025,
+      "actual": 3.025,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-pipe-floor-min-vesna-path\\00001.png",
+      "sha256": "b3bee6cce5a99f19204370c25ca79930b1180ce6ac4002f9323698dc3a8a8224",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-pipe-floor-min-vesna-feet-path",
+      "variant": "main",
+      "view": "vesna-feet-path",
+      "target": 3.025,
+      "actual": 3.025,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-pipe-floor-min-vesna-feet-path\\00002.png",
+      "sha256": "05e0fe21a18b8518641eb2415d24daf722e89d4d7b44cff393255b1006afba2d",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-neutral-front",
+      "variant": "main",
+      "view": "front",
+      "target": 0.7,
+      "actual": 0.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-neutral-front\\00001.png",
+      "sha256": "b429dbcef50184121f0dac1e679dac7769bb6de3fb4276bf6894c174c4c88770",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-neutral-side",
+      "variant": "main",
+      "view": "side",
+      "target": 0.7,
+      "actual": 0.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-neutral-side\\00001.png",
+      "sha256": "b23bd5336510605783cf821855684e8f63cbe75d4bbb023a7e42dd9a0ca10049",
+      "asset": "Vesna-R3-A-7ee65658"
+    },
+    {
+      "take": "Vesna-R3-A-7ee65658-neutral-back",
+      "variant": "main",
+      "view": "back",
+      "target": 0.7,
+      "actual": 0.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Vesna-R3-A-7ee65658-neutral-back\\00001.png",
+      "sha256": "476bb5bc2cc609ee804ef7551e207c65d42eeea682ad40e55436536a543fb413",
+      "asset": "Vesna-R3-A-7ee65658"
+    }
+  ]
+}

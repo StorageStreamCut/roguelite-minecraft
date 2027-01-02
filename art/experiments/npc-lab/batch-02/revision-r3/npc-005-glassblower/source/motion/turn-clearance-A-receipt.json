@@ -1,0 +1,66 @@
+{
+  "scope": "Vesna A turn-only source, no game/owner approval",
+  "originalMotionSHA256": "8e8e9eb6eb3cd87ef3f7cf78c7e132232e48b002975a793955a1663fee975974",
+  "motionSHA256": "193df42f90552e4343cc180c4080015dc7b3192f2c30a92ee0466df6fc65e178",
+  "sourceShapeUVSHA256": "be323107087b9d172680a98046603990f441d0830163702ee8fb16f11bfcb5ff",
+  "originalChoreographSHA256": "6e93b4af6a94c68ebfa8444c4919be2120d46cad7638c666b7e30c7c0df650f7",
+  "adapterSHA256": "1f564690c8565a811abc5b91cf66bb4dae282e5df82ebf0d608a57d4b92ea488",
+  "pureRadiusCheckSHA256": "8bef2662046ebad4f8ef6de1e3fa32567b414072d6d56a4c736d45b780e63c7b",
+  "originalSixOtherClipsExact": true,
+  "playlistExactlyRetained": true,
+  "originalRegenerationExactlyRetained": {
+    "idle": true,
+    "start": true,
+    "walk": true,
+    "stop": true,
+    "turn": true,
+    "inspect_glass": true,
+    "blow_test": true
+  },
+  "intermediatePlantedRadialOffsetD": 1.725,
+  "intermediatePlantedRadialOffsetBlocks": 0.1078125,
+  "method": "Original right-first three deliberate steps, -82 degrees unchanged trajectory, right radial outward offset eases with first swing .10-.34, fixed planted .34-.68, retracts with last swing .68-.93; no extra lift. Opposite mirrors same two IK chains, body turn lead/sway only, left vessel and right pipe stay assigned. Exact initial/final pose.",
+  "turns": {
+    "turn": {
+      "frames": 89,
+      "duration": 2.2,
+      "yawEnd": -82.0,
+      "rootTrajectoryRetainedOrMirroredExactly": true,
+      "exactInitialAndFinalPose": true,
+      "IKReachErrors": [],
+      "changedJointMaxEulerDifferenceVsOriginalDegrees": {
+        "thigh_l": 1.0938575996444877,
+        "shoe_l": 1.3658948956636439,
+        "thigh_r": 12.706832332953795,
+        "shoe_r": 14.084963618628912,
+        "shin_l": 2.3389302473139297,
+        "shin_r": 12.870191072353975
+      },
+      "maxPelvisAdjustmentD": 0.04583999999999999
+    },
+    "turn_right": {
+      "frames": 89,
+      "duration": 2.2,
+      "yawEnd": 82.0,
+      "rootTrajectoryRetainedOrMirroredExactly": true,
+      "exactInitialAndFinalPose": true,
+      "IKReachErrors": [],
+      "changedJointMaxEulerDifferenceVsOriginalDegrees": {
+        "thigh_l": 26.625046096730046,
+        "shoe_l": 28.79414917204014,
+        "thigh_r": 25.985662025299643,
+        "shoe_r": 29.049950860478237,
+        "shin_l": 46.70202464699897,
+        "lower_r": 15.82358901054372,
+        "pelvis": 6.3975195193137155,
+        "upper_l": 20.624939998986665,
+        "lower_l": 21.03786181368012,
+        "shin_r": 43.56977143298665,
+        "torso": 15.12576609630071,
+        "head": 28.799999999999997,
+        "upper_r": 20.55438114476814
+      },
+      "maxPelvisAdjustmentD": 1.16
+    }
+  }
+}
