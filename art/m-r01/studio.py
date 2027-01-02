@@ -143,7 +143,8 @@ def create():
     image.pack()
     image.filepath = '//export/textures/entity/soldier.png'
     mat = bpy.data.materials.new('Dyers · iron, cloth and ash')
-    mat.use_nodes = True
+    if mat.node_tree is None:
+        mat.use_nodes = True
     graph = mat.node_tree
     shader = next(n for n in graph.nodes if n.type == 'BSDF_PRINCIPLED')
     shader.inputs['Roughness'].default_value = .87

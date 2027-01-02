@@ -155,7 +155,7 @@ def gait(name, u):
     right = ((-.39 if run else -.245)+(.546 if run else .302)*swing,
              .119+.087*weight, .216+.044*cos(a-.35))
     left = ((-.319 if run else -.215)-(.737 if run else .477)*swing,
-            -.089+.105*twist, -.185+.057*cos(a+.2))
+            -.089+.105*twist, -.321+.057*cos(a+.2))
     cape = ((.866 if run else .485)+(.118 if run else .074)*sin(2*a-1.1),
             .05-(.141 if run else .108)*sin(a-.49), -.031-.102*cos(a-.66))
     return assemble(hip, torso, head, right, left, legs, cape)
@@ -184,8 +184,8 @@ def turn(sign, u):
     return assemble((.37*shift, 12+.183*dip, .34*sin(pi*u)**2),
                     add(REST, (.047*dip, .192*lead, .084*shift)),
                     add(GAZE, (.034*dip, .464*eye, .042*shift)),
-                    add(GUARD, (.105*shift, .135*lead, .075*dip)),
-                    add(FIST, (-.159*shift, .185*lead, -.068*dip)), legs,
+                    add(GUARD, (.105*shift, .135*lead, .075*dip+.037*abs(lead))),
+                    add(FIST, (-.159*shift, .185*lead, -.068*dip-.164*beat(u,.08,.3,.74,.94))), legs,
                     add(DRAPE, (.176*dip, -.116*lead, -.204*lead+.067*shift)))
 
 
@@ -199,7 +199,7 @@ def hurt(f):
                     add(REST, (-.346*recoil+.154*brace, -.259*recoil, .104*recoil)),
                     add(GAZE, (-.39*snap+.213*brace, -.307*snap, .087*recoil)),
                     add(GUARD, (-.47*drag+.179*brace, .16*drag, .24*drag)),
-                    add(FIST, (-.694*recoil, .145*recoil, -.138*drag)),
+                    add(FIST, (-.694*recoil, .145*recoil, -.138*drag-.205*recoil)),
                     [boot(s, -z, z) for s in SIDES],
                     add(DRAPE, (.319*drag, -.23*drag, .09*brace)))
 
@@ -218,7 +218,8 @@ def attack(f):
     torso = add(REST, (-.168*load+.244*drive+.044*settle,
                        .404*load-.624*drive-.21*settle, .103*load-.129*drive))
     gaze = add(GAZE, (-.079*load+.097*drive, .09*load-.089*drive, -.058*drive))
-    fist = add(FIST, (-.721*load+.892*drive, .144*load-.235*drive, -.192*drive))
+    # Open the off-hand away from the flaring hem as the torso turns through.
+    fist = add(FIST, (-.721*load+.804*drive, .144*load+.093*drive, -.435*drive))
     pitch = curve(f, (0, GUARD[0]), (6, -.168), (21, -1.625), (29, -1.854),
                   (33, -1.769), (38, -.663), (39, -.331), (46, .294), (55, .217),
                   (72, .265), (98, -.411), (113, -.304), (129, GUARD[0]))
@@ -250,8 +251,9 @@ def death(f, corners):
             -.035-.118*fall, -.025-.115*sprawl)
     right = add(GUARD, (-.493*shock+.155*fold-.081*sprawl, .177*fold+.068*sprawl,
                         .271*shock+1.314*sprawl))
-    left = add(FIST, (-.727*shock+.298*fold-.662*sprawl, -.48*sprawl, -1.093*sprawl))
-    cape = (DRAPE[0]*(1-fall)+.39*fold-1.56*fall, .09*(1-fall), -.027*(1-fall))
+    left = add(FIST, (-.727*shock+.298*fold-.662*sprawl, -.48*sprawl, -1.093*sprawl-.065*fold))
+    # Sweep the long fly clear of the rear boot before it hits the cobbles.
+    cape = (DRAPE[0]*(1-fall)+.39*fold-1.53*fall, .09*(1-fall)-.35*fall, -.027*(1-fall))
     pose = assemble(hip, torso, head, right, left, legs, cape)
     # Stop the shoulders at the actual floor. Solve the leg angle back from
     # the reduced hip height, keeping both heels braced as the helmet settles.
@@ -438,7 +440,7 @@ def main():
     encoded = (json.dumps(bake(corners), allow_nan=False, separators=(',', ':'))+'\n').encode()
     audit(json.loads(encoded), corners)
     if args.check:
-        check(OUTPUT.read_bytes() == encoded, f'stale bake: {OUTPUT}')
+        check(OUTPUT.read_bytes().replace(b'\r\n', b'\n') == encoded, f'stale bake: {OUTPUT}')
     else:
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         OUTPUT.write_bytes(encoded)

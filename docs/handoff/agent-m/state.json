@@ -1,12 +1,12 @@
 {
-  "stage": "M-R01/in-game-review",
-  "checkpointSha": "151a811e027d6b49343617929ef6a6ea551031bc",
+  "stage": "M-R01/framebuffer",
+  "checkpointSha": "b7bb79a4505df6b5548ea39658eccd86255a9a20",
   "branch": "feature/mob-art",
   "baseSha": "0df3a7271aa236572f5843d63819e8f6a400a4a3",
   "standSha": "3aec3d23f6c339e1c43f4cd310faa9e56c6330de",
   "cSha": "157528acf01354325530a292bde18984a05870c6",
-  "done": ["contract and skills", "3 silhouettes", "74 boxes and atlas", "8 clips + Blender QA and re-open", "isolated Grey Noon smoke"],
+  "done": ["contract and skills", "3 silhouettes", "74 boxes and atlas", "8 clips + Blender QA and re-open", "56-frame Grey Noon test", "off-hand and cape clearance"],
   "paths": [".m-local/stand/art/knell/noon", ".m-local/record.ps1", "art/m-r01", "docs/handoff/agent-m"],
-  "todo": ["inspect real frames", "Release videos", "B contract"],
-  "next": "python -B art/m-r01/motion.py --check"
+  "todo": ["verify full take", "Release videos", "B contract"],
+  "next": "python -B art/m-r01/contact.py"
 }
