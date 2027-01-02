@@ -1,7 +1,7 @@
 # Серебро · R-LOBBY-NIGHT
 
-**A · WAITING_FOR_APPROVAL · 02.01.2027**  
-На приёмке находится интеграция ночи в Tidewatch на [коде A 3c7bf926](https://github.com/StorageStreamCut/roguelite-minecraft/commit/3c7bf9262f6d55d04ea38a760f152aee3146e132). Владелец ранее одобрил палитру B-R05 и интеграцию двора B-R04.
+**A · APPROVED · 02.01.2027**  
+Владелец одобрил интеграцию ночи в Tidewatch на [коде A 3c7bf926](https://github.com/StorageStreamCut/roguelite-minecraft/commit/3c7bf9262f6d55d04ea38a760f152aee3146e132). Владелец ранее одобрил палитру B-R05 и интеграцию двора B-R04.
 
 [Скачать интерактивный альбом](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/r-lobby-night-3c7bf926/R-LOBBY-NIGHT-3c7bf926.html) · [Пройти через Врата, 20,67 с](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/r-lobby-night-3c7bf926/R-LOBBY-NIGHT-3c7bf926.mp4) · [Протокол и откат](checks.md) · [Release Assets](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/r-lobby-night-3c7bf926) · [SHA-256](release.sha256)
 

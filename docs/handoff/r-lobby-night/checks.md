@@ -1,6 +1,6 @@
 # Протокол показа «Серебро»
 
-**R-LOBBY-NIGHT · WAITING_FOR_APPROVAL · A · 02.01.2027**  
+**R-LOBBY-NIGHT · APPROVED · A · 02.01.2027**  
 [Альбом](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/r-lobby-night-3c7bf926/R-LOBBY-NIGHT-3c7bf926.html) · [Запись Minecraft](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/r-lobby-night-3c7bf926/R-LOBBY-NIGHT-3c7bf926.mp4) · [Опись сессий](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/r-lobby-night-3c7bf926/R-LOBBY-NIGHT-3c7bf926-manifest.json) · [Суммы файлов публикации](release.sha256)
 
 ## Что показано
@@ -54,7 +54,7 @@
 | Исходный LastCitadel-GreyNoon-0.2.zip | `a86aeb867bf7150391d493ca33ff0864dcb905b2148a7aa6b4d59b970139440d` |
 | Прежний JAR B-R04 | `d7f516e9c7beb9fe115d1fa5d632824a844185bb1af10dff2ef560b7bf699b5c` |
 
-Локально в `build/R-LOBBY-NIGHT-3c7bf926/` находятся `index.html`, `profile/`, `profile.sha256` и `rollback/`. В `build/libs` остался прежний JAR B-R04. Кандидат показа находится в `profile/client/mods` и `profile/server/mods`. [Скрипт подготовки](../../../tools/tide_night_profile.py) привязан к этой версии. Профиль предназначен для приёмки. Финальная поставка не выполнялась.
+Локально в `build/R-LOBBY-NIGHT-3c7bf926/` находятся `index.html`, `profile/`, `profile.sha256` и `rollback/`. В `build/libs` остался прежний JAR B-R04. Кандидат показа находится в `profile/client/mods` и `profile/server/mods`. [Скрипт подготовки](../../../tools/tide_night_profile.py) привязан к этой версии. Профиль предназначен для приёмки. Финальная поставка не выполнялась. В неизменяемых файлах показа сохранён статус на момент записи.
 
 Для отката в копии стенда вернуть прежний JAR на обеих сторонах и прежние `iris.properties` и Grey Noon из [комплекта отката](rollback.sha256). Перезапуск сервера и повторный вход возвращают прежний тип лобби с 12 600 и `minecraft:overworld`. Исходные регионы и данные игроков заменять не требуется.
 
@@ -66,4 +66,4 @@
 
 [Видео](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/r-lobby-night-3c7bf926/R-LOBBY-NIGHT-3c7bf926.mp4) длится 20,67 с. H.264, 1280 × 720, 30 кадр/с, без звука. На 620 выходных кадров приходится 508 выборок из буфера игры, между ними удерживался предыдущий кадр. Пропусков очереди 0, наибольший интервал — 28 кадров. [Тайминг](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/r-lobby-night-3c7bf926/R-LOBBY-NIGHT-3c7bf926.tsv) · [Параметры и суммы кадров](frames.tsv). MP4 хранится только в Release Assets и в локальной исходной записи. Публикация помечена как предварительный показ.
 
-**Ожидается решение владельца только по R-LOBBY-NIGHT.** Интеграция B-R06 потребует отдельного задания после приёмки ночи. D-R05 не затронут.
+**Владелец одобрил R-LOBBY-NIGHT по показу fb5abe83.** Интеграция B-R06 потребует отдельного задания после приёмки ночи. D-R05 не затронут.
