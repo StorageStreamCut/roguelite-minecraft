@@ -1,4 +1,4 @@
-"""Reproduce B-R06 in a fresh dev copy. Never switch branches or write to an A checkout."""
+"""Stage the pinned B-R06 base with the current Holt UI in a fresh dev copy. Never edit A."""
 from argparse import ArgumentParser
 import hashlib
 import io
@@ -17,7 +17,20 @@ PROPOSAL = "docs/handoff/b-r06/station-for-a.diff"
 INPUTS = ("src", "gradle", "gradlew", "gradlew.bat", "gradle.properties", "build.gradle",
           "settings.gradle", "tools/verify_jar.py")
 STAND = "3ca9b54be6082f035096ba4213a10d9673cda728f65bf82b4535af7049c488e3"
-DRIVER = DEV + "gameplay/tavern/HoltChecks.java"
+SCREEN = DEV + "client/combat/tavern/HoltScreen.java"
+FOCUS = GAME + "client/combat/tavern/PatronFocus.java"
+
+
+def overlay(driver):
+    files = {SCREEN: ROOT / SCREEN, FOCUS: ROOT / FOCUS}
+    if driver:
+        files[DEV + "gameplay/tavern/" + driver] = Path(__file__).with_name(driver)
+    return files
+
+
+def digest_of(files):
+    manifest = "".join(f"{h}  {name}\n" for name, h in sorted(files.items()))
+    return hashlib.sha256(manifest.encode("utf-8")).hexdigest()
 
 
 def git(*args):
@@ -29,8 +42,8 @@ def require(ok, message):
         raise SystemExit(message)
 
 
-def verify(out, checks):
-    """Hash only inputs. The separate observer was absent from the accepted build."""
+def verify(out, driver):
+    """Verify the preview overlay first, then compare the underlying 1,979 inputs to accept03."""
     digests = {}
     for name in INPUTS:
         entry = out / name
@@ -43,30 +56,39 @@ def verify(out, checks):
                     and b"\0" not in data[:8000]:
                 data = data.replace(b"\r\n", b"\n")
             digests[rel] = hashlib.sha256(data).hexdigest()
-    if checks:
-        driver = Path(__file__).with_name("HoltChecks.java").read_bytes().replace(b"\r\n", b"\n")
-        require(digests.pop(DRIVER, None) == hashlib.sha256(driver).hexdigest(), "Check driver differs")
-    manifest = "".join(f"{h}  {name}\n" for name, h in sorted(digests.items()))
-    digest = hashlib.sha256(manifest.encode("utf-8")).hexdigest()
-    print(len(digests), "inputs, SHA-256", digest)
+    actual = digest_of(digests)
+    print(len(digests), "inputs, SHA-256", actual)
+    if not driver and actual == STAND:
+        print("Archived accept03 without the UI correction")
+        return
+    for name, path in overlay(driver).items():
+        data = path.read_bytes().replace(b"\r\n", b"\n")
+        require(digests.pop(name, None) == hashlib.sha256(data).hexdigest(), "Preview differs: " + name)
+    for name in (SCREEN, FOCUS):
+        digests[name] = hashlib.sha256(git("show", B + ":" + name)).hexdigest()
+    digest = digest_of(digests)
     require(len(digests) == 1979 and digest == STAND, "Not the accept03 source tree")
 
 
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("out", type=Path)
-    parser.add_argument("--checks", action="store_true", help="Include the opt-in two-client probe in src/dev")
+    probe = parser.add_mutually_exclusive_group()
+    probe.add_argument("--review", dest="driver", action="store_const", const="HoltReview.java",
+                       help="Use this checkout's dev screen and the isolated framebuffer review")
+    probe.add_argument("--checks", dest="driver", action="store_const", const="HoltChecks.java",
+                       help="Use this checkout's dev screen and the optional two-client checks")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--preview-contract", action="store_true", help="Apply the proposed station rule only in this copy")
-    action.add_argument("--verify-only", action="store_true", help="Read an existing accept03 tree without changing it")
+    action.add_argument("--verify-only", action="store_true", help="Check a UI stage or the archived accept03 base without writing")
     args = parser.parse_args()
     out = args.out.resolve()
     if args.verify_only:
-        verify(out, args.checks)
+        verify(out, args.driver)
         return
     require(not out.exists(), "Use a fresh destination")
     b = git("rev-parse", "--verify", B + "^{commit}").decode().strip()
-    require(not args.checks or args.preview_contract, "The probe expects --preview-contract")
+    require(not args.driver or args.preview_contract, "The probe expects --preview-contract")
     require(git("merge-base", b, BASE).decode().strip() == BASE, "Wrong B lineage")
     out.mkdir(parents=True)
     data = git("archive", "--format=zip", A, "--", *INPUTS)
@@ -120,14 +142,13 @@ def main():
         require(core.count(old) == 1, "Unexpected station context")
         (out / target).write_bytes(core.replace(old, new))
         require(b"MarkerType.TAVERN &&" in (out / target).read_bytes(), "Station preview was not applied")
-    if args.checks:
-        probe = Path(__file__).with_name("HoltChecks.java")
-        (out / DRIVER).write_bytes(probe.read_bytes())
+    for name, source in overlay(args.driver).items():
+        (out / name).write_bytes(source.read_bytes())
     with (out / "gradle.properties").open("a", encoding="utf-8", newline="\n") as props:
         props.write(f"\ncoreCommit={A}\ngameplayCommit={b}\n")
-    print("A", A, "B", b, "preview-contract", args.preview_contract, "pins", len(pins), "checks", args.checks)
+    print("A", A, "B", b, "preview-contract", args.preview_contract, "pins", len(pins), "driver", args.driver)
     if args.preview_contract:
-        verify(out, args.checks)
+        verify(out, args.driver)
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.gameplay.tavern.DialogueBook;
 import dev.lastcitadel.gameplay.tavern.Patron;
+import dev.lastcitadel.gameplay.tavern.Role;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.phys.EntityHitResult;
@@ -34,11 +35,12 @@ public final class PatronFocus {
         String name = DialogueBook.name(p.role());
         int cx = g.guiWidth() / 2, y = g.guiHeight() / 2 + 19;
         int left = cx - (mc.font.width(name) + 10 + mc.font.width(key)) / 2;
-        g.fill(left - 5, y - 3, 2 * cx - left + 5, y + 11, 0xb51b130e);
-        g.drawString(mc.font, name, left, y, 0xfff9ecd4);
+        boolean framed = p.role() != Role.HOLT;
+        if (framed) g.fill(left - 5, y - 3, 2 * cx - left + 5, y + 11, 0xb51b130e);
+        g.drawString(mc.font, name, left, y, 0xfff9ecd4, framed);
         int x = left + mc.font.width(name);
         g.fill(x + 4, y + 3, x + 6, y + 5, 0xffc88246);
-        g.drawString(mc.font, key, x + 10, y, 0xffffc37a);
+        g.drawString(mc.font, key, x + 10, y, 0xffffc37a, framed);
     }
 
     @SubscribeEvent public static void release(ClientTickEvent.Pre event) {

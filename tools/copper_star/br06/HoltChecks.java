@@ -303,43 +303,39 @@ public final class HoltChecks {
                 next(8);
             }
             case 8 -> {
-                if (!(mc.screen instanceof HoltScreen) || age < 8) return;
-                click(mc, "Еда и напитки");
+                if (!(mc.screen instanceof HoltScreen screen) || age < 8) return;
+                check(screen.children().size() == 3, "use opens the three offers directly");
+                var menu = screen.getMenu();
+                oldButton = menu.button(HOST ? STEW : PIE);
+                click(mc, HOST ? "Похлёбка" : "Пирог");
                 next(9);
             }
             case 9 -> {
-                if (age < 7) return;
-                var menu = ((HoltScreen) mc.screen).getMenu();
-                oldButton = menu.button(HOST ? STEW : PIE);
-                click(mc, HOST ? "Похлёбка" : "Пирог");
-                next(10);
-            }
-            case 10 -> {
                 if (age < 9) return;
                 var menu = ((HoltScreen) mc.screen).getMenu();
                 if (menu.choice() != (HOST ? STEW : PIE)) return;
                 if (!HOST) frame(mc, "peer-pie");
                 mc.gameMode.handleInventoryButtonClick(menu.containerId, oldButton);
                 log("replayed original button " + oldButton);
-                next(11);
+                next(10);
             }
-            case 11 -> {
+            case 10 -> {
                 if (age < 12) return;
                 var menu = ((HoltScreen) mc.screen).getMenu();
                 check(menu.choice() == (HOST ? STEW : PIE) && !menu.replaced(), "first choice survives repeated input");
                 if (HOST) click(mc, "Взвар");
-                next(12);
+                next(11);
             }
-            case 12 -> {
+            case 11 -> {
                 if (age < 10) return;
                 var menu = ((HoltScreen) mc.screen).getMenu();
                 if (HOST && (!verified || menu.choice() != BREW || !menu.replaced())) return;
                 if (!HOST && age < 260) return;
                 check(menu.choice() == (HOST ? BREW : PIE), "client choice " + menu.choice());
                 mc.screen.onClose();
-                next(13);
+                next(12);
             }
-            case 13 -> {
+            case 12 -> {
                 if (age < 10 || HOST && mc.getConnection().getOnlinePlayers().size() != 1) return;
                 check(mc.screen == null, "normal close");
                 next(99);
