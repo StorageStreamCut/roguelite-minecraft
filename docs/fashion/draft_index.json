@@ -1,0 +1,1923 @@
+{
+  "schema": 1,
+  "units": 16,
+  "atlas": [
+    128,
+    128
+  ],
+  "models": {
+    "triband_puddle_track": {
+      "num": 1,
+      "code": "F01-01",
+      "id": "triband_puddle_track",
+      "name_ru": "Широкие треники с тройным кантом",
+      "category": "track_pants",
+      "slot": "legs",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 19,
+      "tris": 228,
+      "bbox_min": [
+        -6.57,
+        0.0,
+        -4.11
+      ],
+      "bbox_max": [
+        6.57,
+        13.5,
+        3.09
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/triband_puddle_track.bbmodel",
+        "blend": "art/fashion/sources/triband_puddle_track.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/triband_puddle_track.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/triband_puddle_track.png",
+        "render_4view": "docs/handoff/fashion/renders/triband_puddle_track.webp",
+        "render_classes": "docs/handoff/fashion/renders/triband_puddle_track_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "b94fe45fcf7893ccf3ad2bc107fdfc994f23929bc1d998d8dde6ee0274a3ac1d",
+        "figure_json": "06c7e5aa3f2a4b53843af231fb1b57d222251aeb6623a604656075219a49d539",
+        "texture": "b55f95cbb829f304306556834df963142463b6b3ca39dd249e54c16d1572a087",
+        "render_classes": "476f0e2a17273db0aad839e495d9a24303ab64fd18911ee497ce112061112259",
+        "blend": "a2086ef9093b8a763b2578a39ebf5da236039d273230e4e97fa8e8a6a9da521a",
+        "render_4view": "3e23da92178ac01b1d92cbb981802c9acdc3b9cb7ade478a8362ab27814bc4cc"
+      },
+      "blend_bytes": 116527,
+      "blender_qa": {
+        "tris": 228,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "breakaway_snap_wide": {
+      "num": 2,
+      "code": "F01-02",
+      "id": "breakaway_snap_wide",
+      "name_ru": "Разъёмные треники на кнопках",
+      "category": "track_pants",
+      "slot": "legs",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 41,
+      "tris": 492,
+      "bbox_min": [
+        -6.08,
+        0.0,
+        -3.37
+      ],
+      "bbox_max": [
+        6.08,
+        13.5,
+        2.92
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/breakaway_snap_wide.bbmodel",
+        "blend": "art/fashion/sources/breakaway_snap_wide.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/breakaway_snap_wide.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/breakaway_snap_wide.png",
+        "render_4view": "docs/handoff/fashion/renders/breakaway_snap_wide.webp",
+        "render_classes": "docs/handoff/fashion/renders/breakaway_snap_wide_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "66c623930821716bd834e5e1fd3794130b02ef0fae3f0c3cb7c2c783edc06b3c",
+        "figure_json": "a4cc30de32a639a77d3ce7d3d6f036b9bb060c49c15e8daca130c16b4f48c212",
+        "texture": "a053cb12bb92c8ffe2556bce94c0b0278bfb5b5719e644cf093b7af96224b496",
+        "render_classes": "baed9131a70e1b7d9e178c3682c6c52dac235e09992ec774f70cf2abbcf33ca8",
+        "blend": "49b96b39385a3fc1f292fb6a50d66c0a2f9afdd10497e957e1586bbf2ce875f6",
+        "render_4view": "70a52f68b8ff170ea067ff6072ee00fbe15e77c649e97df6e0302f5e043c00a2"
+      },
+      "blend_bytes": 120658,
+      "blender_qa": {
+        "tris": 492,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "ultra_baggy_skater": {
+      "num": 16,
+      "code": "F02-01",
+      "id": "ultra_baggy_skater",
+      "name_ru": "Ультраширокие скейт-джинсы 90-х",
+      "category": "jeans",
+      "slot": "legs",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -7.38,
+        0.0,
+        -4.46
+      ],
+      "bbox_max": [
+        7.38,
+        13.5,
+        3.7
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/ultra_baggy_skater.bbmodel",
+        "blend": "art/fashion/sources/ultra_baggy_skater.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/ultra_baggy_skater.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/ultra_baggy_skater.png",
+        "render_4view": "docs/handoff/fashion/renders/ultra_baggy_skater.webp",
+        "render_classes": "docs/handoff/fashion/renders/ultra_baggy_skater_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "a7363b35fdb9929037e0ea808e58adac09d8942cb8324a53e7da11860a11155f",
+        "figure_json": "9d158d34676a24795bf5603f92c5993856d770d0823864b864a8bbe7073d7045",
+        "texture": "dd94cb2ab6e75d1cf4b11c761958eed7e66b40d16b30363bc1c264538089b364",
+        "render_classes": "e99b1434003509efa0513a17cf36775e22c4d792a103af13727e4f6bcc6387ec",
+        "blend": "ca0448f737b7c3a6eb186f1ab67599914a8f1d022f463d29c8b9d3e90c00ae27",
+        "render_4view": "777326356f7b49215f78d76649dbc47e392d50773b94e6f56b24e55bb9cef64c"
+      },
+      "blend_bytes": 117523,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "knee_shred_distressed": {
+      "num": 18,
+      "code": "F02-03",
+      "id": "knee_shred_distressed",
+      "name_ru": "Рваные гранж-джинсы с бахромой",
+      "category": "jeans",
+      "slot": "legs",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 11,
+      "tris": 132,
+      "bbox_min": [
+        -5.75,
+        0.15,
+        -2.93
+      ],
+      "bbox_max": [
+        5.75,
+        13.5,
+        2.92
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/knee_shred_distressed.bbmodel",
+        "blend": "art/fashion/sources/knee_shred_distressed.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/knee_shred_distressed.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/knee_shred_distressed.png",
+        "render_4view": "docs/handoff/fashion/renders/knee_shred_distressed.webp",
+        "render_classes": "docs/handoff/fashion/renders/knee_shred_distressed_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "cd62838e3e2c7e26fc0c6afe9b79b1b6af7221472e2307eee8f6e77d48e185aa",
+        "figure_json": "b157d7c99defd40131e1419e48756d2db11a109a72067711fdfb5d17e98acc6b",
+        "texture": "ec1a4431a8e65af27053089e933bd48abf44db83c4f544550c25482ea6437323",
+        "render_classes": "9c4232e6d70e266f8cf2f642ef027f9d155d4d27776c0fd04409e35f16b6fb36",
+        "blend": "026cddf4bc05982bd1b49fa067623e5efa189951d2210b591bdad1a1230f4252",
+        "render_4view": "d2fa3977c59a1ae2e1c659fe63346d442bbeafc58e53a0fd29b48dc019c0e6dc"
+      },
+      "blend_bytes": 112671,
+      "blender_qa": {
+        "tris": 132,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "bellows_8pocket_cargo": {
+      "num": 31,
+      "code": "F03-01",
+      "id": "bellows_8pocket_cargo",
+      "name_ru": "Тяжёлые карго на 8 карманов",
+      "category": "cargo_tech",
+      "slot": "legs",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 17,
+      "tris": 204,
+      "bbox_min": [
+        -7.12,
+        0.75,
+        -3.44
+      ],
+      "bbox_max": [
+        7.12,
+        13.5,
+        3.04
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/bellows_8pocket_cargo.bbmodel",
+        "blend": "art/fashion/sources/bellows_8pocket_cargo.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/bellows_8pocket_cargo.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/bellows_8pocket_cargo.png",
+        "render_4view": "docs/handoff/fashion/renders/bellows_8pocket_cargo.webp",
+        "render_classes": "docs/handoff/fashion/renders/bellows_8pocket_cargo_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "50ab0761e95faa3b0355cd12eff28f8d88f7314655655b9bfbea89131df37089",
+        "figure_json": "e1d3a40e1655b71dcd9a80b578a9b1b48a37f07af459754abc1d6712965b5c88",
+        "texture": "dcf9ff4b0435b9ca973122b699f23bf72649c5e880ced74f4f00aabf8bdf2e70",
+        "render_classes": "0b0e7092a3cab0d89f7ce5c6ef5cd0e21f10d63f75dde13e705f2592da673a44",
+        "blend": "32681d305acdbff1eb8a027bc99bdf5463bf755fbad71af766a211507f6edeed",
+        "render_4view": "b87ca81b4e33bfeca7b9654189268bd0879d69b65a75b81eeeb1f6d6a695e7c1"
+      },
+      "blend_bytes": 114695,
+      "blender_qa": {
+        "tris": 204,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "paratrooper_balloon": {
+      "num": 32,
+      "code": "F03-02",
+      "id": "paratrooper_balloon",
+      "name_ru": "Широченные парашютные брюки",
+      "category": "cargo_tech",
+      "slot": "legs",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 11,
+      "tris": 132,
+      "bbox_min": [
+        -8.12,
+        0.75,
+        -3.95
+      ],
+      "bbox_max": [
+        8.12,
+        13.5,
+        3.48
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/paratrooper_balloon.bbmodel",
+        "blend": "art/fashion/sources/paratrooper_balloon.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/paratrooper_balloon.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/paratrooper_balloon.png",
+        "render_4view": "docs/handoff/fashion/renders/paratrooper_balloon.webp",
+        "render_classes": "docs/handoff/fashion/renders/paratrooper_balloon_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "574b26d312b8133832c927947f1184bca90366ca76c66d23199bef9692f3d4ca",
+        "figure_json": "2121262fec232b85a54c8d63047cc70e2050fe4f5468e4d56672b4c193f238a1",
+        "texture": "e1f0f528346055cc8088b97c6e25239800aa414093c9d7b386b87dd2b7ae9ae2",
+        "render_classes": "a8f486abbe872f0db4c21be4919d0c97866adcb0231c9591fcfe9607c7a25569",
+        "blend": "aae483aeea5d6376bcdccb0db93b734b1e7a2ac196ef3c3f02140296fcd7e389",
+        "render_4view": "020a76d7e2b17373015e14e949f84ee9c31f2b5ba77bcb2b108f6a58841c6724"
+      },
+      "blend_bytes": 112556,
+      "blender_qa": {
+        "tris": 132,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "modular_sling_tech": {
+      "num": 33,
+      "code": "F03-03",
+      "id": "modular_sling_tech",
+      "name_ru": "Модульные техвир-брюки с кобурой",
+      "category": "cargo_tech",
+      "slot": "legs",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 11,
+      "tris": 132,
+      "bbox_min": [
+        -6.62,
+        0.75,
+        -2.83
+      ],
+      "bbox_max": [
+        6.62,
+        13.5,
+        2.83
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/modular_sling_tech.bbmodel",
+        "blend": "art/fashion/sources/modular_sling_tech.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/modular_sling_tech.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/modular_sling_tech.png",
+        "render_4view": "docs/handoff/fashion/renders/modular_sling_tech.webp",
+        "render_classes": "docs/handoff/fashion/renders/modular_sling_tech_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "34675e8f67cd2269b04558ea95eb0ebec54b5b1712078cf3782bfa1e29dd676b",
+        "figure_json": "dca1994ad5cec46d5b328dd068984606e8deedd59adb4b14ff7d8ddb905510cc",
+        "texture": "117d0b5f8dbc27ff5c523af277b10824b83306aeb32ebd298f16361a31dabece",
+        "render_classes": "c0d3abf9ce42d24b3bbce695dbe9d9f6c50fa5c8407e54a5cba1c34070fd0a7f",
+        "blend": "6277fc3be5c39158daa6a026b533e4d043d8fa71295a42c557549756b3b941c1",
+        "render_4view": "5e8abcdc0164db64b3480516ba3a8566eab1d0774d62d80a81fad87f7c127ad0"
+      },
+      "blend_bytes": 110201,
+      "blender_qa": {
+        "tris": 132,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "croptop_biker_leather": {
+      "num": 46,
+      "code": "F04-01",
+      "id": "croptop_biker_leather",
+      "name_ru": "Укороченная косуха с высоким воротом",
+      "category": "leather_denim_jkt",
+      "slot": "torso_outer",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 12,
+      "tris": 144,
+      "bbox_min": [
+        -8.38,
+        10.58,
+        -3.42
+      ],
+      "bbox_max": [
+        8.38,
+        27.44,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/croptop_biker_leather.bbmodel",
+        "blend": "art/fashion/sources/croptop_biker_leather.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/croptop_biker_leather.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/croptop_biker_leather.png",
+        "render_4view": "docs/handoff/fashion/renders/croptop_biker_leather.webp",
+        "render_classes": "docs/handoff/fashion/renders/croptop_biker_leather_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "2b1397089571ba21b5943267b9b88e84bf7b9dd263dec0c17c255a7fc3c2f7ba",
+        "figure_json": "93096cfa57c40d62b4bd497d7f16c2f055ef88a0296f59e655b4e89a67117a62",
+        "texture": "907ceba2e216defb2200af126a47d94ab0f02183efac100c131fd53702f4c61f",
+        "render_classes": "32fb9c7b00b42ff7a2d754f7fd07284b6bbae070e49ab8d956756b4dca2d847e",
+        "blend": "e7a76f376ec146eb36374e3010a0344279070fb613db5566ab03edfd6f2c389a",
+        "render_4view": "d3644b517aa54bc1039f684244e7266e9a93e0f2940ec5488527eb3f749e9f19"
+      },
+      "blend_bytes": 115167,
+      "blender_qa": {
+        "tris": 144,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "boxy_detroit_fade": {
+      "num": 47,
+      "code": "F04-02",
+      "id": "boxy_detroit_fade",
+      "name_ru": "Вытертая канвасная куртка Detroit",
+      "category": "leather_denim_jkt",
+      "slot": "torso_outer",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 8,
+      "tris": 96,
+      "bbox_min": [
+        -8.58,
+        10.58,
+        -3.39
+      ],
+      "bbox_max": [
+        8.58,
+        25.6,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/boxy_detroit_fade.bbmodel",
+        "blend": "art/fashion/sources/boxy_detroit_fade.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/boxy_detroit_fade.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/boxy_detroit_fade.png",
+        "render_4view": "docs/handoff/fashion/renders/boxy_detroit_fade.webp",
+        "render_classes": "docs/handoff/fashion/renders/boxy_detroit_fade_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "7c1fe7eef522341b190ee3b72e11ac4db7f816b5a5933a821a19cb1dad34992f",
+        "figure_json": "d8fc5e3cc77e005e535d288aa3bc401b82d0c516914718b1a5f72234eb975295",
+        "texture": "aeda0df3dd829903fcb8fdc202f6584bbc84a63eb0355d05875c6cf795847f4d",
+        "render_classes": "4f0b4bf8a676720d8b8228d8c32be7cf300db321a02d6ff01a02db2f1d32aaea",
+        "blend": "56902b10a2ae0b5ba55f523291738d9bdc56350259c611899fef61eebec21665",
+        "render_4view": "7f7d69c96f1a4df78d4aaad0fe54813248fa6f0cae036a8beba2cd549c8d519d"
+      },
+      "blend_bytes": 114466,
+      "blender_qa": {
+        "tris": 96,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "cocoon_distressed_denim": {
+      "num": 48,
+      "code": "F04-03",
+      "id": "cocoon_distressed_denim",
+      "name_ru": "Джинсовка-кокон с опущенным плечом",
+      "category": "leather_denim_jkt",
+      "slot": "torso_outer",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -9.34,
+        10.58,
+        -3.8
+      ],
+      "bbox_max": [
+        9.34,
+        25.6,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/cocoon_distressed_denim.bbmodel",
+        "blend": "art/fashion/sources/cocoon_distressed_denim.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/cocoon_distressed_denim.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/cocoon_distressed_denim.png",
+        "render_4view": "docs/handoff/fashion/renders/cocoon_distressed_denim.webp",
+        "render_classes": "docs/handoff/fashion/renders/cocoon_distressed_denim_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "95b21e3eaca66e00ef19dfac87f5f2778a6e895eb545c24d57e27f8fae4adc82",
+        "figure_json": "cba910b0c61155b37826ce57b37d940bffc64f2dfa3c8ad0d07cd5d7fc5bb926",
+        "texture": "ae39f04a367c6294638ce317f14ed915a855e7c0c440d0c94adf49736e514ebf",
+        "render_classes": "54440c0e0c8fe2d50cf2d63ba7d48a4eb26af4309852b71da4a7edc6d69f5fe3",
+        "blend": "b2f41d34f8084c20a4412e01aa2747c413534a751572524a0bff4cab668fab0e",
+        "render_4view": "4d421010417238ee9dbfe07e00d8511bc49b05300f3369026ce81f169d12b952"
+      },
+      "blend_bytes": 116371,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "retro_firebird_boxy": {
+      "num": 61,
+      "code": "F05-01",
+      "id": "retro_firebird_boxy",
+      "name_ru": "Олимпийка Firebird со стоячим воротом",
+      "category": "track_jackets",
+      "slot": "torso_outer",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 12,
+      "tris": 144,
+      "bbox_min": [
+        -8.83,
+        10.58,
+        -3.15
+      ],
+      "bbox_max": [
+        8.83,
+        26.3,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/retro_firebird_boxy.bbmodel",
+        "blend": "art/fashion/sources/retro_firebird_boxy.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/retro_firebird_boxy.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/retro_firebird_boxy.png",
+        "render_4view": "docs/handoff/fashion/renders/retro_firebird_boxy.webp",
+        "render_classes": "docs/handoff/fashion/renders/retro_firebird_boxy_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "8b9d620235fb82485ca7445909ad1644e3429063499a2ca3b1ef1ce168b3e87e",
+        "figure_json": "3abdf1dbdaaa72382046778827317ddb530548f32f8aee7f13ac525ae0f852eb",
+        "texture": "bec4c3485220b0e0c3ea519f0c7b130be917d431ba69727a4ccd6a0a78526551",
+        "render_classes": "9429d9ecb90ae610935733f798929cef5e0e9410301e9d8b99a2596b0733a014",
+        "blend": "ef59c308ef9dbac0033487839805779acc4621b79ec4af861a3fe9d8f36f0519",
+        "render_4view": "473e6ffa47f67c1f6095e765359f84b823453dfbf70566567f7b7e48b70f47bb"
+      },
+      "blend_bytes": 114400,
+      "blender_qa": {
+        "tris": 144,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "heavy_boxy_zip_hoodie": {
+      "num": 76,
+      "code": "F06-01",
+      "id": "heavy_boxy_zip_hoodie",
+      "name_ru": "Тяжёлый oversized zip-hoodie с двойным капюшоном",
+      "category": "hoodies_zips",
+      "slot": "torso_inner",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 8,
+      "tris": 96,
+      "bbox_min": [
+        -9.34,
+        10.58,
+        -3.09
+      ],
+      "bbox_max": [
+        9.34,
+        27.5,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/heavy_boxy_zip_hoodie.bbmodel",
+        "blend": "art/fashion/sources/heavy_boxy_zip_hoodie.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/heavy_boxy_zip_hoodie.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/heavy_boxy_zip_hoodie.png",
+        "render_4view": "docs/handoff/fashion/renders/heavy_boxy_zip_hoodie.webp",
+        "render_classes": "docs/handoff/fashion/renders/heavy_boxy_zip_hoodie_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "1b2d52cc5b05c6955d4e3af8c8b1870d6af94138cf8f0edf88477af4f2f8aecb",
+        "figure_json": "61f4963fa4f8869abfbd0a83ed29856a952a8b2074b9a79b20aa96f2373b88ab",
+        "texture": "dbb87fcac09f6a8865256941924619b627ffcea4cd8cbe789f685fdaa24c46c0",
+        "render_classes": "2fe875be440d775839b560207c227bf696c1aaeb42155bbdd6980cef1f88e79e",
+        "blend": "67b8d6e21986b2ed41141f3ce1141cec6cb1c39c0e9834e5cdfab7b55a33e376",
+        "render_4view": "8a7d1aa485216d816cc42df8b67842a705ce46d200e64e2879761c55c13c30a2"
+      },
+      "blend_bytes": 116180,
+      "blender_qa": {
+        "tris": 96,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "fullzip_face_balaclava": {
+      "num": 78,
+      "code": "F06-03",
+      "id": "fullzip_face_balaclava",
+      "name_ru": "Zip-худи с маской до макушки",
+      "category": "hoodies_zips",
+      "slot": "torso_inner",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -8.78,
+        10.58,
+        -4.6
+      ],
+      "bbox_max": [
+        8.78,
+        27.6,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/fullzip_face_balaclava.bbmodel",
+        "blend": "art/fashion/sources/fullzip_face_balaclava.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/fullzip_face_balaclava.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/fullzip_face_balaclava.png",
+        "render_4view": "docs/handoff/fashion/renders/fullzip_face_balaclava.webp",
+        "render_classes": "docs/handoff/fashion/renders/fullzip_face_balaclava_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "4fdc83cb6b169d92917a51fbb2fbc6c5783a5175166636bb87f8a8c4c2626eb8",
+        "figure_json": "720934e6674da69f65fbabb5fb5135c6f1552db89c2abf5b01e933ecf5976dff",
+        "texture": "77f4b6f0d3f31216a51a4e6577771969b78c44950e7c47cc9d94999007b87275",
+        "render_classes": "ab191d09460f25f8248510437641f60960f19eb5091c1012cd7b62ea9c9ccc6a",
+        "blend": "3ce397375c1644231dbc9f9f538c78843d4be151311811e3fe4dd83ea8501c6a",
+        "render_4view": "6b9e5eadc9c22f82f4a5027633d6b142425e3c46a05e4fab75a71c8b3013f31b"
+      },
+      "blend_bytes": 112767,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "mesh_cyber_layered_tee": {
+      "num": 91,
+      "code": "F07-01",
+      "id": "mesh_cyber_layered_tee",
+      "name_ru": "Сетчатый кибер-лонгслив поверх футболки",
+      "category": "tees_knits",
+      "slot": "torso_inner",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 8,
+      "tris": 96,
+      "bbox_min": [
+        -8.58,
+        6.2,
+        -2.77
+      ],
+      "bbox_max": [
+        8.58,
+        24.5,
+        2.77
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/mesh_cyber_layered_tee.bbmodel",
+        "blend": "art/fashion/sources/mesh_cyber_layered_tee.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/mesh_cyber_layered_tee.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/mesh_cyber_layered_tee.png",
+        "render_4view": "docs/handoff/fashion/renders/mesh_cyber_layered_tee.webp",
+        "render_classes": "docs/handoff/fashion/renders/mesh_cyber_layered_tee_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "55e0b0e0c243f412fea3ab76080dfc279074a3f927633e661c3148cd056a751a",
+        "figure_json": "1105dd25d37b17001760c818e14ec9e263439e1718ed5c371fbff6564d5ff92b",
+        "texture": "642ab6b3a9bea3b33720e4c32ea1ee885832cd26ce3a8374332d6af2cb646655",
+        "render_classes": "9f100dc0ddc3e2a194e40572b2fc4a7e583436f0e01e5eafb72f9f1cb8a92762",
+        "blend": "4679af3be74aca664fa45ddebd523bbc0043f80087a268abbd82410f7eb8cf81",
+        "render_4view": "81eca9adb744846f2838005f3efac50401728eb56cd3a19d3965607bbeac752c"
+      },
+      "blend_bytes": 113784,
+      "blender_qa": {
+        "tris": 96,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "monolith_wool_overcoat": {
+      "num": 106,
+      "code": "F08-01",
+      "id": "monolith_wool_overcoat",
+      "name_ru": "Пальто-«дом» Yohji в пол",
+      "category": "coats_trenches",
+      "slot": "torso_over",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 6,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -9.95,
+        1.4,
+        -4.35
+      ],
+      "bbox_max": [
+        9.95,
+        25.4,
+        3.95
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Длинный подол (<Y=5): нужен сплит на 4 панели и ограничение маха ног при беге."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/monolith_wool_overcoat.bbmodel",
+        "blend": "art/fashion/sources/monolith_wool_overcoat.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/monolith_wool_overcoat.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/monolith_wool_overcoat.png",
+        "render_4view": "docs/handoff/fashion/renders/monolith_wool_overcoat.webp",
+        "render_classes": "docs/handoff/fashion/renders/monolith_wool_overcoat_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "926ab0054676e26c67dd31ee9a22f803b4459c5b8c0371b23c6cceac37ee8caa",
+        "figure_json": "63e82296d7bef611550578b65b7b068503b3536592d6401bec648c84d1189287",
+        "texture": "bff178acda2b36d9b863131ab16cf108913d567001fbd0f7d2c772be63f58e14",
+        "render_classes": "def95ad85b36ccf6d629a59e1689fd724478f446996d9ea7e619e1d7d51e3238",
+        "blend": "a51ee6c67941814dca3f50b44b4d1abb8dc4a018cc1d41201527e00e5d224fd6",
+        "render_4view": "ae9fc0ea344a776b2ddf2384c412d98747f667e2321e39df644aed262baee739"
+      },
+      "blend_bytes": 117560,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "riot_archive_bomber": {
+      "num": 121,
+      "code": "F09-01",
+      "id": "riot_archive_bomber",
+      "name_ru": "Патчворк-бомбер с нашивками",
+      "category": "puffers_bombers",
+      "slot": "torso_outer",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 8,
+      "tris": 96,
+      "bbox_min": [
+        -9.44,
+        10.58,
+        -3.6
+      ],
+      "bbox_max": [
+        9.44,
+        24.4,
+        3.6
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/riot_archive_bomber.bbmodel",
+        "blend": "art/fashion/sources/riot_archive_bomber.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/riot_archive_bomber.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/riot_archive_bomber.png",
+        "render_4view": "docs/handoff/fashion/renders/riot_archive_bomber.webp",
+        "render_classes": "docs/handoff/fashion/renders/riot_archive_bomber_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "5780fcf1f4cd5a3e712f8a55074d29e58cf40b47eee0318d310865c76fd76d45",
+        "figure_json": "a973c64e308bdfb992cd43f8b04fb7fc2bb91c983ecde610fcc17911e9447690",
+        "texture": "9e0a50116b4ec044ccbd7eacec010188d06816d19eb8e8006a36a79fce07361b",
+        "render_classes": "f5907b561aebacc4eff16845c7b77f14bf9a5ca5bf4202004506125b7b3fc120",
+        "blend": "0084fa0c4b27d501fe20be50315b06cf1fde5e76a0dcd371ea8607761388720c",
+        "render_4view": "2db86308317a6ef4c383affb8ea8c47a6a770022a6f74dfdf582c6776fc2f821"
+      },
+      "blend_bytes": 112193,
+      "blender_qa": {
+        "tris": 96,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "sculpture_bubble_puffer": {
+      "num": 122,
+      "code": "F09-02",
+      "id": "sculpture_bubble_puffer",
+      "name_ru": "Скульптурный мега-пуховик 4 секции",
+      "category": "puffers_bombers",
+      "slot": "torso_outer",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 16,
+      "tris": 192,
+      "bbox_min": [
+        -10.14,
+        10.58,
+        -4.1
+      ],
+      "bbox_max": [
+        10.14,
+        24.29,
+        4.1
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/sculpture_bubble_puffer.bbmodel",
+        "blend": "art/fashion/sources/sculpture_bubble_puffer.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/sculpture_bubble_puffer.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/sculpture_bubble_puffer.png",
+        "render_4view": "docs/handoff/fashion/renders/sculpture_bubble_puffer.webp",
+        "render_classes": "docs/handoff/fashion/renders/sculpture_bubble_puffer_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "088909387687b49c1135f5470958ef1aac8c1af4f4c0740016e3d5acfe5201b4",
+        "figure_json": "897520fd27f8fa6dc7beb80c7a4ec97abdd0209fbb5450bb7d2a723a01b319e5",
+        "texture": "afc04ec35eb7f123aa67bf209ce55b1f6310df9eec88205006997154c08e057e",
+        "render_classes": "68c81331e509f9681581cf342cb54f6086230eaefc0b60e0cea6131f23d38160",
+        "blend": "17ab889a90e0628d58ddfdae509fe0f761e5ddf2ab7c8106ba723dccb94bd7c6",
+        "render_4view": "132e8df9516f898a7edab9fb7c96d096235c1f6d481e57fa57639de1f42ff003"
+      },
+      "blend_bytes": 120612,
+      "blender_qa": {
+        "tris": 192,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "shark_mega_sneaker": {
+      "num": 136,
+      "code": "F10-01",
+      "id": "shark_mega_sneaker",
+      "name_ru": "Высокие архивные кроссовки с зубастой подошвой",
+      "category": "footwear",
+      "slot": "feet",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 24,
+      "tris": 288,
+      "bbox_min": [
+        -5.1,
+        0.0,
+        -4.58
+      ],
+      "bbox_max": [
+        5.1,
+        11.75,
+        2.67
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Высокое голенище (>Y=6.5): скрывать внутреннюю часть голени (skin cull) и стыковать с puddle-штанами."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/shark_mega_sneaker.bbmodel",
+        "blend": "art/fashion/sources/shark_mega_sneaker.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/shark_mega_sneaker.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/shark_mega_sneaker.png",
+        "render_4view": "docs/handoff/fashion/renders/shark_mega_sneaker.webp",
+        "render_classes": "docs/handoff/fashion/renders/shark_mega_sneaker_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "5ae3594f4da2d7c936aed03079ca3986794f781f0f9ee64e4aa6537dfad1d213",
+        "figure_json": "2fef6894d8d9e412c7b5dd01497590bcaecaf7bf8cd15682a7b0483477470e9e",
+        "texture": "7f64d99dcc4b7ecd1dfb87ff7b1c4e5708cbfc3b1bbb59044b3349883687c822",
+        "render_classes": "348aa09062b7d29501c6426dda971e6affb5cf7fce64dd6472c8ca772e627221",
+        "blend": "4ebf40b010043e02a223f750b171b2aa5ad491b4c731d361888f58b3d09c1e2b",
+        "render_4view": "99f3cac62952e92e2b27f780ec5036f3e1a1e4403534c7eb4226d609eb0dc09a"
+      },
+      "blend_bytes": 114554,
+      "blender_qa": {
+        "tris": 288,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "tabi_split_platform": {
+      "num": 137,
+      "code": "F10-02",
+      "id": "tabi_split_platform",
+      "name_ru": "Ботинки с раздвоенным мыском",
+      "category": "footwear",
+      "slot": "feet",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 8,
+      "tris": 96,
+      "bbox_min": [
+        -5.08,
+        0.0,
+        -4.58
+      ],
+      "bbox_max": [
+        5.08,
+        8.15,
+        2.67
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Высокое голенище (>Y=6.5): скрывать внутреннюю часть голени (skin cull) и стыковать с puddle-штанами."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/tabi_split_platform.bbmodel",
+        "blend": "art/fashion/sources/tabi_split_platform.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/tabi_split_platform.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/tabi_split_platform.png",
+        "render_4view": "docs/handoff/fashion/renders/tabi_split_platform.webp",
+        "render_classes": "docs/handoff/fashion/renders/tabi_split_platform_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "48abb08340e61ccc7459849e2d6ac23233eb1cf41c0f3b2059e38a9051688d0a",
+        "figure_json": "c22882984009f46652542ec609957762d8092ad9da9bfcb778430f19680af00b",
+        "texture": "b802769cf3e41c3d60ba046b3e41ac5dfdd77db1101c67bd834c22208a36f04c",
+        "render_classes": "b3a5ab093fc94e4b80afd9c43b779c3c36c31b7d9c70c9fb765c4796bd22a9b6",
+        "blend": "8e9c858ff4d8adc7228454c7bdc1c12a974311f0aaf8bb9bafdc08325579082b",
+        "render_4view": "a22e3f30d1a571e3250fc4f8ee4559cf85acc0bdbb32e77bb2fbcfbb7dd075d1"
+      },
+      "blend_bytes": 108209,
+      "blender_qa": {
+        "tris": 96,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "rib_knit_balaclava": {
+      "num": 151,
+      "code": "F11-01",
+      "id": "rib_knit_balaclava",
+      "name_ru": "Вязаная балаклава с прорезями",
+      "category": "headwear",
+      "slot": "head",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 5,
+      "tris": 60,
+      "bbox_min": [
+        -4.6,
+        22.6,
+        -4.87
+      ],
+      "bbox_max": [
+        4.6,
+        32.6,
+        4.6
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          -0.4
+        ],
+        "ranger": [
+          0,
+          0.6,
+          0.0
+        ],
+        "mage": [
+          0,
+          -2.6,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/rib_knit_balaclava.bbmodel",
+        "blend": "art/fashion/sources/rib_knit_balaclava.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/rib_knit_balaclava.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/rib_knit_balaclava.png",
+        "render_4view": "docs/handoff/fashion/renders/rib_knit_balaclava.webp",
+        "render_classes": "docs/handoff/fashion/renders/rib_knit_balaclava_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "468b70f691721548217bb59ebd7623a6fae72104c49e47c64da713c516d1039d",
+        "figure_json": "67ac1f50e57bb4aca13ad98e2d2c1e25119136d4d0ff0fd99ec9d2772b3195d8",
+        "texture": "1679e8470314f1908ea4382548e4524ede1f4b1a8bace02a1d5dd9fe1bf2c373",
+        "render_classes": "45fb0c025938c7e595d36afffcea116aa9ff9f99fc84d8c9196cce702081bcb8",
+        "blend": "d4109e1d024a7bda1f98290c144f113d61ec2dd4c64eca9b053daa1a92ce20c2",
+        "render_4view": "7dce8d68a2970c7d96aa08713fd9b1f9d9f90be01118e4497ca0040f5b753480"
+      },
+      "blend_bytes": 107545,
+      "blender_qa": {
+        "tris": 60,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "crossbody_utility_rig": {
+      "num": 166,
+      "code": "F12-01",
+      "id": "crossbody_utility_rig",
+      "name_ru": "Кроссбоди-подсумок с пряжкой-коброй",
+      "category": "bags_belts",
+      "slot": "back_bag",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 15,
+      "tris": 180,
+      "bbox_min": [
+        -4.8,
+        12.7,
+        -4.52
+      ],
+      "bbox_max": [
+        4.3,
+        23.9,
+        2.82
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.8
+        ],
+        "ranger": [
+          0,
+          0.2,
+          0.5
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.3
+        ],
+        "priest": [
+          0,
+          0.2,
+          0.6
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/crossbody_utility_rig.bbmodel",
+        "blend": "art/fashion/sources/crossbody_utility_rig.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/crossbody_utility_rig.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/crossbody_utility_rig.png",
+        "render_4view": "docs/handoff/fashion/renders/crossbody_utility_rig.webp",
+        "render_classes": "docs/handoff/fashion/renders/crossbody_utility_rig_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "e15288e446abb2b1d67e63a6392eb35084d67ffec3e2a45bf5b8b3827b894ea2",
+        "figure_json": "5e009b7d672b02fdb689f8722a9a0bbd8fe204f1bffdc2429fd9e88a50245e6c",
+        "texture": "c8dc752d75db0937f843f411436b258681a8a4d65cc2b686383349fc575408d2",
+        "render_classes": "94e0a0794d1a5620551f12b4f71ef1584b3f9b85acd05b1b7291bd39424ba8eb",
+        "blend": "4ae96c73657448367269d637744a9da6f5e27640a79866b0643a7c066ccc3267",
+        "render_4view": "a17a4a9b844174d3613552fd83674b3b5f549087fea818fadcb2cb6fc4fce45a"
+      },
+      "blend_bytes": 106268,
+      "blender_qa": {
+        "tris": 180,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "wrap_shield_visor": {
+      "num": 196,
+      "code": "F14-01",
+      "id": "wrap_shield_visor",
+      "name_ru": "Сверхширокие изогнутые очки-маска",
+      "category": "face_neck",
+      "slot": "face_acc",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -5.1,
+        27.1,
+        -5.19
+      ],
+      "bbox_max": [
+        5.1,
+        29.7,
+        3.0
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.2,
+          -1.6
+        ],
+        "ranger": [
+          0,
+          -0.3,
+          -2.2
+        ],
+        "mage": [
+          0,
+          -2.0,
+          -0.2
+        ],
+        "priest": [
+          0,
+          0.3,
+          -1.1
+        ]
+      },
+      "collisions": [
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/wrap_shield_visor.bbmodel",
+        "blend": "art/fashion/sources/wrap_shield_visor.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/wrap_shield_visor.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/wrap_shield_visor.png",
+        "render_4view": "docs/handoff/fashion/renders/wrap_shield_visor.webp",
+        "render_classes": "docs/handoff/fashion/renders/wrap_shield_visor_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "1555d85d8575733250b9c3fb87f4f850f191f04d2eb3767a064f0752996c6069",
+        "figure_json": "bfe61e690875a4515a04d5638dde6de2869877d1f3bcff2c4366d633eaa6292e",
+        "texture": "118f36a6e389ea97045b9f071f678e3adc01db53f49d3af2c068cad961e732e3",
+        "render_classes": "61c3d44b87f86a9cc7834fafbabeab0b94c1d5b7a5ef3d0af97888b5ae9eb515",
+        "blend": "a92873b8bfdb36cfb48ae88f8d3b15a23380f091badbc64165e3abedb9033908",
+        "render_4view": "049e670b7141accdb60c5528ebba1d71f73efa0d1b32f77aebd50b8fb8676a37"
+      },
+      "blend_bytes": 101734,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "diy_studded_crust_vest": {
+      "num": 211,
+      "code": "F15-01",
+      "id": "diy_studded_crust_vest",
+      "name_ru": "Панк-жилетка «crust» в заплатах и булавках",
+      "category": "diy_subculture",
+      "slot": "torso_outer",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -5.7,
+        11.4,
+        -3.56
+      ],
+      "bbox_max": [
+        5.7,
+        24.4,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/diy_studded_crust_vest.bbmodel",
+        "blend": "art/fashion/sources/diy_studded_crust_vest.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/diy_studded_crust_vest.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/diy_studded_crust_vest.png",
+        "render_4view": "docs/handoff/fashion/renders/diy_studded_crust_vest.webp",
+        "render_classes": "docs/handoff/fashion/renders/diy_studded_crust_vest_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "1ee4c0c24c6d2f274f6e3a924ca0d486b347455aaed939fff0903c125e7d30ec",
+        "figure_json": "6739e1584ac589a92287a39834193a3a3c0410e6d1c837f6d9cd09fde0a958b3",
+        "texture": "f29ca5f7cf095af8627ab648cc3945a9cf5693e3733884d55a82507b4feaad40",
+        "render_classes": "01c3e3be209f7d91f001839a7c2c3cfc61127261424eb183ff8dd3338c09dfe6",
+        "blend": "8e29a1251da85c7f37a1fbb1b7336c04aa9fe86d25ddc5e12571e7cf00e0347a",
+        "render_4view": "fa064a42521a21473f58e0eade3d63fe7c547d88bc02e7d1b78d015c2872f669"
+      },
+      "blend_bytes": 106867,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "cdg_sculpt_bump_coat": {
+      "num": 226,
+      "code": "F16-01",
+      "id": "cdg_sculpt_bump_coat",
+      "name_ru": "Скульптурный жакет с объёмными наростами",
+      "category": "avant_garde",
+      "slot": "full_look",
+      "priority_3d": true,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -9.3,
+        8.3,
+        -4.0
+      ],
+      "bbox_max": [
+        9.0,
+        25.8,
+        3.6
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/cdg_sculpt_bump_coat.bbmodel",
+        "blend": "art/fashion/sources/cdg_sculpt_bump_coat.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/cdg_sculpt_bump_coat.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/cdg_sculpt_bump_coat.png",
+        "render_4view": "docs/handoff/fashion/renders/cdg_sculpt_bump_coat.webp",
+        "render_classes": "docs/handoff/fashion/renders/cdg_sculpt_bump_coat_classes.webp"
+      },
+      "sha256": {
+        "bbmodel": "4d9bc0b54824bcc83c681e9f3c89e63a9f66e6f92ea58e7a24812d9e82e5ea10",
+        "figure_json": "d849474d1ad663d77e60e6d7252abd45bd7ec2ef39eed08cff1d15b8ea285df3",
+        "texture": "470d76cc338203da7a8a3e41b53c3397660f311feb281d10eefa96a87d376670",
+        "render_classes": "b4c51626dcc5d5699ae95687bbeb111aaab22210a2f6d975b2b6afea22c9871d",
+        "blend": "2e0da23f1454c4277acb749ce5c5356aa78361a8d39143b9a1695367b93a8082",
+        "render_4view": "511b63bac55bddd711b940194b61afa4316047d17d1de8b6e8a9cdb1ac996d84"
+      },
+      "blend_bytes": 112653,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    }
+  }
+}
