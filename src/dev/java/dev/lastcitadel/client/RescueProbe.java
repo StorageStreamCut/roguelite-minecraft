@@ -76,14 +76,14 @@ final class RescueProbe {
                 return false;
             }
             if (tick < confirmAt) return false;
-            if (!(mc.screen instanceof ChoicesScreen shop)
+            if (!(mc.screen instanceof MerchantScreen shop)
                     || !(shop.getFocused() instanceof CitadelScreen.KeyedControl c) || !key.equals(c.focusKey()))
                 throw new IllegalStateException("Changed revive target before Enter");
             input.verifyFocus();
             shot.accept("second-target");
             boolean review = shop.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
             shop.keyReleased(GLFW.GLFW_KEY_ENTER, 0, 0);
-            paid = review && input.click("Подтвердить");
+            paid = review && input.click("Купить");
             if (!paid) throw new IllegalStateException("Enter did not activate revive");
             LastCitadel.LOG.info("LC_TEST second revive target={} wallet={} cost={}",
                     recipient.name(), coins, target.price());

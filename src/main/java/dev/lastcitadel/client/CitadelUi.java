@@ -6,13 +6,12 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import org.joml.Quaternionf;
 import static dev.lastcitadel.api.Contract.*;
 
-/** Small local panels, Minecraft's pixel font and the existing icon atlas. Coordinates use line centres. */
+/** Shared menu surfaces, Minecraft's pixel font and the existing icon atlas. Coordinates use line centres. */
 public final class CitadelUi implements AutoCloseable {
     // tools/ui/export.cjs reads this order to build both texture atlases.
     public enum Art {
@@ -32,18 +31,19 @@ public final class CitadelUi implements AutoCloseable {
     private final Font font = Minecraft.getInstance().font;
     private final ResourceLocation atlas;
 
-    @FunctionalInterface
-    public interface Contrast {
-        int luma(int x, int y, int width, int height, int span);
-    }
-    private final Contrast contrast;
+    private final float opacity;
+    public final int extraX, extraY;
 
-    public CitadelUi(GuiGraphics graphics, UiViewport area) {
-        this(graphics, area, null);
-    }
+    public CitadelUi(GuiGraphics graphics, UiViewport area) { this(graphics, area, 1); }
 
-    public CitadelUi(GuiGraphics graphics, UiViewport area, Contrast contrast) {
-        this.contrast = contrast;
+    CitadelUi(GuiGraphics graphics, UiViewport area, float alpha) {
+        opacity = alpha;
+        extraX = (int)Math.ceil(area.left() / area.scale()) + 1;
+        extraY = (int)Math.ceil(area.top() / area.scale()) + 1;
+        if (alpha < 1) {
+            graphics.flush();
+            graphics.setColor(1, 1, 1, alpha);
+        }
         g = graphics;
         width = area.width();
         height = area.height();
@@ -54,7 +54,9 @@ public final class CitadelUi implements AutoCloseable {
     }
 
     @Override public void close() {
+        g.flush();
         g.pose().popPose();
+        if (opacity < 1) g.setColor(1, 1, 1, 1);
         RenderSystem.disableBlend();
     }
 
@@ -63,8 +65,13 @@ public final class CitadelUi implements AutoCloseable {
     }
 
     public void row(int x, int y, int w, int h, boolean selected, boolean hot) {
-        if (selected || hot)
-            g.fill(x, y, x + w, y + h, selected ? theme.selection + (hot ? 0x20000000 : 0) : 0x38ffffff);
+        if (!selected && !hot) return;
+        int color = selected ? theme.key : theme.paper;
+        MenuSurface.wash(this, x, y, w, h, MenuSurface.alpha(color, hot ? 59 : 38), 0);
+        if (selected) {
+            g.fill(x, y + 3, x + 1, y + h - 3, theme.key);
+            MenuSurface.diamond(this, x, y + h / 2, 2, theme.key);
+        }
     }
 
     public void image(ResourceLocation path, int x, int y, int w, int h) {
@@ -80,14 +87,12 @@ public final class CitadelUi implements AutoCloseable {
         int cell = symbol.ordinal();
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        boolean dark = bright(x, y, size);
-        if (dark) g.setColor(.16f, .18f, .2f, opacity);
-        else if (opacity < 1) g.setColor(1, 1, 1, opacity);
+        if (opacity < 1) g.setColor(1, 1, 1, this.opacity * opacity);
         try {
             g.blit(atlas, x - size / 2, y - size / 2, size, size,
                     cell % 8 * 192f, cell / 8 * 192f, 192, 192, 1536, 1536);
         } finally {
-            if (dark || opacity < 1) g.setColor(1, 1, 1, 1);
+            if (opacity < 1) g.setColor(1, 1, 1, this.opacity);
         }
     }
 
@@ -139,44 +144,36 @@ public final class CitadelUi implements AutoCloseable {
         if (font.width(s) > max) s = font.plainSubstrByWidth(s, Math.max(0, max - font.width("…"))) + "…";
         int span = font.width(s);
         int left = x - span * anchor / 2;
-        if (contrast == null) g.drawString(font, s, left, y - 4, color, false);
-        else drawLine(Component.literal(s).getVisualOrderText(), left, y, span, color);
+        g.drawString(font, s, left, y - 4, color, false);
     }
 
-    /** Where a label crosses a bright object, switch the ink of just those glyphs.
-     * Midtones follow the line so small texture changes do not alternate colours. */
     private void drawLine(FormattedCharSequence text, int x, int y, int span, int color) {
-        if (contrast == null) {
-            g.drawString(font, text, x, y - 4, color, false);
-            return;
-        }
-        int threshold = bright(x + span / 2, y, span) ? 112 : 130;
-        var dark = Style.EMPTY.withColor(darkInk(color) & 0x00ffffff);
-        FormattedCharSequence adaptive = sink -> {
-            int[] cursor = {x};
-            return text.accept((index, style, code) -> {
-                int advance = font.width(FormattedCharSequence.codepoint(code, style));
-                int center = cursor[0] + advance / 2;
-                cursor[0] += advance;
-                boolean useDark = contrast.luma(center, y, width, height, advance) > threshold;
-                return sink.accept(index, useDark ? dark : style, code);
-            });
-        };
-        g.drawString(font, adaptive, x, y - 4, color, false);
+        g.drawString(font, text, x, y - 4, color, false);
     }
 
-    public boolean bright(int x, int y, int span) {
-        return contrast != null && contrast.luma(x, y, width, height, span) > 120;
+    public void title(String s, int x, int cy, int max) {
+        float size = Math.min(2f, max / (float)Math.max(1, measure(s)));
+        scaled(s, x, cy, max, theme.paper, Math.max(1, size));
     }
 
-    public int ink(int x, int y, int span, int color) {
-        return bright(x, y, span) ? darkInk(color) : color;
+    public void scaled(String s, int x, int cy, int max, int color, float scale) {
+        var pose = g.pose();
+        pose.pushPose();
+        pose.translate(x, cy - Math.round(4 * scale), 0);
+        pose.scale(scale, scale, 1);
+        label(s, 0, 4, (int)Math.ceil(max / scale), color);
+        pose.popPose();
     }
 
-    private static int darkInk(int color) {
-        if (color == UiTheme.DANGER) return 0xff480505;
-        if (color == UiTheme.SUCCESS) return 0xff002a16;
-        return 0xff080b0f;
+    public void section(String s, int x, int y, int width) {
+        label(s, x, y, width, theme.key);
+        int start = x + measure(s) + 10;
+        if (start + 8 < x + width) MenuSurface.wash(this, start, y, x + width - start, 1, MenuSurface.alpha(theme.key, 122), 0);
+    }
+
+    public void subheading(String s, int x, int y, int max) {
+        MenuSurface.diamond(this, x + 3, y, 3, theme.key);
+        label(s, x + 13, y, max - 13, theme.key);
     }
 
     public List<FormattedCharSequence> wrap(String s, int max) {

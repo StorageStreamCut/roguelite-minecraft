@@ -87,8 +87,8 @@ public final class Profiles {
         var list = new ArrayList<Option>();
         switch (panel) {
             case RELICS -> {
-                // B's general catalog also includes the four final drops. Reserve their IDs
-                // even when locked, so the equipment list cannot expose or repeat them.
+                // Send only unlocked boss drops. The keeper cannot expose either the general catalog
+                // or locked names and effects, even to a client that inspects the packet.
                 var known = new HashSet<ResourceLocation>();
                 var relics = game.content().uniques(world).values().stream()
                         .sorted(java.util.Comparator.comparing(RewardDef::classId)).toList();
@@ -97,8 +97,6 @@ public final class Profiles {
                     if (known.add(item.id()) && p.relics().contains(item.id()))
                         list.add(equipment(item, r.classId(), "Реликвия"));
                 }
-                for (var w : game.content().weapons())
-                    if (known.add(w.display().id())) list.add(equipment(w.display(), w.classId(), "Оружие"));
             }
             case ARMORY -> {
                 var weapons = game.content().weapons();

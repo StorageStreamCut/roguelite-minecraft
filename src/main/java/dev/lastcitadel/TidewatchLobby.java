@@ -1,13 +1,17 @@
 package dev.lastcitadel;
 
 import com.google.common.base.Suppliers;
+import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParser;
 import com.google.gson.JsonDeserializer;
 import dev.lastcitadel.api.WorldContentManifest;
 import dev.lastcitadel.api.WorldContentManifest.*;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -42,14 +46,54 @@ public final class TidewatchLobby {
 
     public static Point origin() { return MAP.get().workshop().origin(); }
 
+    /** Convert the published local point exactly once. PlacedRoom markers are already absolute. */
+    private static final Supplier<Marker> PORTAL = Suppliers.memoize(() -> {
+        var map = MAP.get();
+        var portal = map.template().markers().stream().filter(m -> m.type() == MarkerType.PORTAL)
+                .filter(m -> m.tag().equals("kingdom")).findFirst().orElseThrow();
+        return new Marker(portal.type(), map.workshop().origin().plus(portal.at()), portal.tag());
+    });
+
+    public static Marker portal() { return PORTAL.get(); }
+
+    private static final Gson JSON = new GsonBuilder().registerTypeAdapter(ResourceLocation.class,
+            (JsonDeserializer<ResourceLocation>) (json, type, context) ->
+                    ResourceLocation.parse(json.getAsString())).create();
+
+    /** A preinstalled QA-B02 dimension is a save, never a request to stamp a structure over it. */
+    public static boolean external(Path save) {
+        var manifest = save.resolve("lastcitadel/tidewatch.json");
+        if (Files.notExists(manifest)) return false;
+        String storage = "dimensions/lastcitadel/tidewatch/region";
+        try {
+            if (!Files.isRegularFile(manifest) || Files.size(manifest) > 65536)
+                throw new IOException("Missing or oversized manifest");
+            try (var reader = Files.newBufferedReader(manifest)) {
+                var json = JsonParser.parseReader(reader).getAsJsonObject();
+                var view = json.getAsJsonObject("spawnView");
+                if (!MAP.get().equals(JSON.fromJson(json, Export.class))
+                        || !DIMENSION.toString().equals(json.get("dimension").getAsString())
+                        || !storage.equals(json.get("storage").getAsString())
+                        || view.get("yaw").getAsFloat() != YAW || view.get("pitch").getAsFloat() != PITCH)
+                    throw new IOException("Wrong dimension, placement or markers");
+            }
+            // Regions are editable after import. Compare the delivery hashes before the first boot only.
+            for (int x = -1; x <= 0; x++) for (int z = -1; z <= 0; z++) {
+                Path region = save.resolve(storage).resolve("r." + x + "." + z + ".mca");
+                if (!Files.isRegularFile(region) || Files.size(region) <= 8192)
+                    throw new IOException("Missing or empty " + region);
+            }
+            return true;
+        } catch (IOException | RuntimeException error) {
+            throw new IllegalStateException("Invalid Tidewatch-A save. Refusing NBT placement at " + manifest, error);
+        }
+    }
+
     private static Export load() {
-        var gson = new GsonBuilder().registerTypeAdapter(ResourceLocation.class,
-                (JsonDeserializer<ResourceLocation>) (json, type, context) ->
-                        ResourceLocation.parse(json.getAsString())).create();
         String path = "/data/lastcitadel/gameplay/tidewatch.json";
         try (var reader = new InputStreamReader(Objects.requireNonNull(
                 TidewatchLobby.class.getResourceAsStream(path), path), StandardCharsets.UTF_8)) {
-            var map = gson.fromJson(reader, Export.class);
+            var map = JSON.fromJson(reader, Export.class);
             var w = map.workshop();
             var t = map.template();
             if (map.schema() != SCHEMA || !KINGDOM.equals(map.worldId()) || w.dataVersion() != 3955

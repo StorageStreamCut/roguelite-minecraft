@@ -54,38 +54,46 @@ final class OutcomeScreen extends CitadelScreen {
         else super.onClose();
     }
 
-    @Override protected int panelWidth() { return panel() == Panel.TRAVEL ? 224 : 282; }
-    @Override protected int panelHeight() { return panel() == Panel.TRAVEL ? 62 : 148; }
+    @Override protected int panelWidth() { return 640; }
+    @Override protected int panelHeight() { return 360; }
+    @Override protected int centre() { return 461; }
+    @Override protected MenuSurface.Style surface() {
+        return panel() == Panel.TRAVEL ? MenuSurface.Style.CLEAR : MenuSurface.Style.HALL;
+    }
 
     @Override protected void build() {
         if (panel() == Panel.TRAVEL) return;
-        button(9, 108, 128, 19, "В свой мир", true, false, "", () -> send(Verb.EXIT));
-        button(145, 108, 128, 19, "К группе", true, true, "", () -> open(Panel.PARTY));
+        button(36, 269, 125, 25, "В свой мир", true, false, "Выйти из цитадели", () -> send(Verb.EXIT));
+        button(170, 269, 125, 25, "К группе", true, true, "", () -> open(Panel.PARTY));
     }
 
     @Override protected void content(CitadelUi ui) {
         if (panel() == Panel.TRAVEL) {
-            String state = terrain.active() ? "Загружаем местность" : view.run().phase() == Phase.RETURNING
-                    ? "Возвращение в цитадель" : "Готовим следующий зал";
-            ui.center(state, 112, 14, 208, ui.theme.paper);
-            ui.center(view.message().isBlank() ? "· · ·" : view.message(), 112, 31, 208, ui.theme.key);
-            footer(terrain.active() ? "Esc  ·  Скрыть экран загрузки" : "Ожидаем группу");
+            String text = "Готовим следующий зал";
+            ui.scaled(text, 320 - Math.round(ui.measure(text) * .75f), 180, 400, ui.theme.highlight, 1.5f);
             return;
         }
         boolean victory = view.result() == Result.VICTORY;
-        ui.header(title.getString());
-        ui.center(Words.name(view.party().worldId()) + "  ·  " + Words.difficulty(view.party().difficulty()),
-                141, 33, 263, ui.theme.label);
-        ui.center(Words.result(view.result()), 141, 50, 263, victory ? UiTheme.SUCCESS : UiTheme.DANGER);
+        int color = victory ? ui.theme.key : UiTheme.DANGER;
+        ui.subheading("Итог забега", 37, 57, 245);
+        String title = Words.result(view.result());
+        float size = Math.min(3, 268f / Math.max(1, ui.measure(title)));
+        ui.scaled(title, 35, 91, 274, victory ? UiTheme.SUCCESS : UiTheme.DANGER, size);
+        ui.label(Words.name(view.party().worldId()) + "   /   " + Words.difficulty(view.party().difficulty()),
+                37, 123, 275, ui.theme.label);
         String message = victory && !view.message().isBlank() ? "Реликвия  ·  " + view.message()
                 : view.result() == Result.DISCONNECTED ? "Время возвращения истекло. Награда недоступна."
                 : "Отряд вернулся в цитадель";
-        ui.center(message, 141, 64, 263, ui.theme.paper);
+        ui.lines(ui.wrap(message, 268), 37, 151, false, ui.theme.paper);
         if (!view.options().isEmpty()) {
             var report = view.options().getFirst();
-            ui.center("Испытание «" + report.name() + "»", 141, 82, 263, ui.theme.key);
-            ui.center(report.description(), 141, 95, 263, ui.theme.paper);
+            ui.section("Испытание «" + report.name() + "»", 37, 197, 264);
+            ui.lines(ui.wrap(report.description(), 258), 37, 219, false, ui.theme.paper);
         }
+        int y = 163 + (int)(2 * Math.sin((Util.getMillis() % 5000) * Math.PI / 2500));
+        MenuSurface.disc(ui, centre(), y, 81, ui.theme.base, color, true);
+        ui.art(victory ? CitadelUi.Art.CROWN : CitadelUi.Art.KING, centre(), y, 116);
+        MenuSurface.dais(ui, centre(), 270, 103, color);
         footer("Новый забег начнётся с нуля");
     }
 }

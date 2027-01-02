@@ -1,5 +1,8 @@
 package dev.lastcitadel.core.instance;
 
+import dev.lastcitadel.StationFocus;
+import dev.lastcitadel.TidePortal;
+import dev.lastcitadel.TidewatchLobby;
 import dev.lastcitadel.api.WorldContentManifest.Marker;
 import dev.lastcitadel.api.WorldContentManifest.MarkerType;
 import dev.lastcitadel.api.WorldContentManifest.Point;
@@ -20,6 +23,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import static dev.lastcitadel.api.Contract.NONE;
 import static dev.lastcitadel.core.instance.RoomPlacement.pos;
@@ -39,6 +43,8 @@ final class ArenaObjects implements AutoCloseable {
     private final Map<UUID, Entity> bound = new HashMap<>();
     private final Map<UUID, Station> stations = new HashMap<>();
     private final Map<UUID, Station> routes = new HashMap<>();
+    // The Tidewatch marker owns no entity. In-run route stations keep their independent UUIDs.
+    private Marker aperture;
     private boolean closed;
 
     ArenaObjects(ServerLevel level, RoomLease lease, Address address) {
@@ -76,11 +82,17 @@ final class ArenaObjects implements AutoCloseable {
 
     void open(List<Marker> markers) {
         for (Marker m : markers) {
+            if (m.type() == MarkerType.PORTAL && address.runId().equals(NONE) && lease.permanent()) {
+                if (aperture != null || address.node() != -1 || !m.equals(TidewatchLobby.portal())
+                        || !lease.safe(pos(m.at())) || !TidePortal.intact(level, pos(m.at())))
+                    throw new IllegalStateException("Missing or invalid PORTAL/kingdom in Tidewatch");
+                aperture = m;
+                continue;
+            }
             String title = switch (m.type()) {
-                case PORTAL -> address.runId().equals(NONE) ? "Начать забег" : null;
+                case PORTAL -> address.runId().equals(NONE) ? "Портал" : null;
                 case BARRACKS -> "Казармы · класс";
                 case ARMORY -> "Оружейная";
-                case TRAINING -> "Тренировочный двор";
                 case TAVERN -> "Таверна";
                 case RELICS -> "Хранитель реликвий";
                 case TAILOR -> "Портной";
@@ -101,24 +113,28 @@ final class ArenaObjects implements AutoCloseable {
     private Station station(Marker marker, String title) {
         var feet = Vec3.atBottomCenterOf(pos(marker.at()));
         var hit = EntityType.INTERACTION.create(level);
-        var label = EntityType.TEXT_DISPLAY.create(level);
-        if (hit == null || label == null || !lease.safe(pos(marker.at())))
+        var label = title.isEmpty() ? null : EntityType.TEXT_DISPLAY.create(level);
+        if (hit == null || (!title.isEmpty() && label == null) || !lease.safe(pos(marker.at())))
             throw new IllegalStateException("Unavailable station at " + marker);
         var box = hit.saveWithoutId(new CompoundTag());
         box.putFloat("height", 1.65f);
         box.putFloat("width", 1.0f);
         hit.load(box);
         hit.setPos(feet);
-        var text = label.saveWithoutId(new CompoundTag());
-        text.putString("billboard", "center");
-        var caption = Component.literal("[" + title + "]").withColor(0xFFDC94);
-        text.putString("text", Component.Serializer.toJson(caption, level.registryAccess()));
-        text.putInt("background", 0xD91B142E);
-        label.load(text);
-        label.setPos(feet.add(0, 1.35, 0));
-        if (!bind(hit) || !bind(label) || !level.addFreshEntity(hit) || !level.addFreshEntity(label)) {
+        if (marker.type() == MarkerType.MERCHANT) StationFocus.MERCHANT.mark(hit);
+        if (label != null) {
+            var text = label.saveWithoutId(new CompoundTag());
+            text.putString("billboard", "center");
+            var caption = Component.literal("[" + title + "]").withColor(0xFFDC94);
+            text.putString("text", Component.Serializer.toJson(caption, level.registryAccess()));
+            text.putInt("background", 0xD91B142E);
+            label.load(text);
+            label.setPos(feet.add(0, 1.35, 0));
+        }
+        if (!bind(hit) || !level.addFreshEntity(hit)
+                || (label != null && (!bind(label) || !level.addFreshEntity(label)))) {
             remove(hit);
-            remove(label);
+            if (label != null) remove(label);
             throw new IllegalStateException("Cannot create station at " + marker);
         }
         var station = new Station(marker, hit, label);
@@ -129,7 +145,8 @@ final class ArenaObjects implements AutoCloseable {
     private boolean reachable(ServerPlayer p, Station station) {
         var hit = station.hit();
         return p.level() == level && p.isAlive() && !p.isSpectator() && present(hit.getUUID())
-                && p.distanceToSqr(hit) <= REACH_SQR && p.hasLineOfSight(hit);
+                && p.distanceToSqr(hit) <= REACH_SQR
+                && p.hasLineOfSight(hit);
     }
 
     Optional<Marker> clicked(ServerPlayer p, Entity target) {
@@ -138,7 +155,16 @@ final class ArenaObjects implements AutoCloseable {
                 ? Optional.of(station.marker()) : Optional.empty();
     }
 
+    Optional<Marker> apertureHit(ServerPlayer p, BlockHitResult claimed) {
+        if (claimed == null || aperture == null || !eligibleForPortal(p)
+                || !lease.contains(p.blockPosition()) || !lease.safe(pos(aperture.at()))) return Optional.empty();
+        return TidePortal.aimed(p, pos(aperture.at()), claimed) ? Optional.of(aperture) : Optional.empty();
+    }
+
     boolean near(ServerPlayer p, MarkerType type) {
+        if (type == MarkerType.PORTAL && aperture != null)
+            return eligibleForPortal(p) && lease.contains(p.blockPosition()) && lease.safe(pos(aperture.at()))
+                    && TidePortal.near(p, pos(aperture.at()));
         return stations.values().stream().anyMatch(s -> s.marker().type() == type && reachable(p, s));
     }
 
@@ -188,6 +214,7 @@ final class ArenaObjects implements AutoCloseable {
         for (var s : stations.values()) {
             var hit = s.hit();
             boolean gate = s.marker().type() == MarkerType.PORTAL;
+            if (gate && address.runId().equals(NONE)) continue; // Readiness is party-specific.
             level.sendParticles(gate ? ParticleTypes.PORTAL : ParticleTypes.END_ROD, hit.getX(),
                     hit.getY() + .6, hit.getZ(), gate ? 12 : 1, .2, .4, .2, gate ? .25 : .008);
         }
@@ -200,10 +227,11 @@ final class ArenaObjects implements AutoCloseable {
     private void remove(Station s) {
         stations.remove(s.hit().getUUID());
         remove(s.hit());
-        remove(s.label());
+        if (s.label() != null) remove(s.label());
     }
 
     void clearStations() {
+        aperture = null;
         routes.clear();
         List.copyOf(stations.values()).forEach(this::remove);
     }

@@ -1,29 +1,29 @@
 package dev.lastcitadel.client;
 
-import dev.lastcitadel.client.classselect.WeaponPreview;
-import dev.lastcitadel.gameplay.Hero;
 import static dev.lastcitadel.api.Contract.*;
 import static dev.lastcitadel.client.CitadelUi.*;
 
-/** Entry, roster, invitation directory and launch portal use one server party snapshot. */
+/** Entry, roster and invitations. The live player on the right is a local inspection target. */
 final class PartyScreen extends CitadelScreen {
-    private int page;
     private static final int PAGE = 5;
+    private int page;
 
     PartyScreen(View view) { super(view); }
 
-    @Override protected int panelWidth() { return panel() == Panel.NONE ? 248 : super.panelWidth(); }
-    @Override protected int panelHeight() { return panel() == Panel.NONE ? 102 : super.panelHeight(); }
+    @Override protected int panelWidth() { return 640; }
+    @Override protected int panelHeight() { return 360; }
+    @Override protected int centre() { return 457; }
 
     @Override protected void build() {
         if (panel() == Panel.NONE) {
-            button(9, 60, 113, 20, "Войти в цитадель", true, true, "", () -> send(Verb.ENTER));
-            button(126, 60, 113, 20, "Остаться в мире", true, false, "", this::onClose);
-            return;
+            button(36, 212, 153, 26, "Войти в цитадель", true, true, "", () -> send(Verb.ENTER));
+            button(194, 212, 123, 26, "Остаться в мире", true, false, "", this::onClose);
+        } else {
+            groupTabs();
+            if (panel() == Panel.DIRECTORY) directory();
+            else controls();
         }
-        groupTabs();
-        if (panel() == Panel.DIRECTORY) directory();
-        else controls();
+        rotateModel(349, 43, 216, 245);
     }
 
     private void directory() {
@@ -40,15 +40,15 @@ final class PartyScreen extends CitadelScreen {
             String hint = join ? eligible ? "Присоединиться к группе " + c.name() : "Сначала выйдите из своей группы"
                     : sent ? "Ждём ответа от " + c.name() : !leader() ? "Приглашать может лидер"
                     : !eligible ? "В отряде уже четыре игрока" : "Пригласить игрока " + c.name();
-            control(8, 41 + i % PAGE * 19, 308, 17, c.id(), name, eligible, hint,
-                    () -> send(join ? Verb.JOIN : Verb.INVITE, c.id(), EMPTY, 0)).primary(join);
+            control(27, 98 + i % PAGE * 35, 285, 30, c.id(), name, eligible, hint,
+                    () -> send(join ? Verb.JOIN : Verb.INVITE, c.id(), EMPTY, 0)).custom();
         }
         if (last > 0) {
-            button(8, 138, 25, 19, "<", page > 0, false, "Назад", () -> { page--; refreshControls(); });
-            button(77, 138, 25, 19, ">", page < last, false, "Далее", () -> { page++; refreshControls(); });
+            button(26, 294, 26, 22, "<", page > 0, false, "Назад", () -> { page--; refreshControls(); });
+            button(96, 294, 26, 22, ">", page < last, false, "Далее", () -> { page++; refreshControls(); });
         }
-        button(110, 138, 99, 19, "Обновить", true, false, "Обновить список", () -> send(Verb.SYNC));
-        button(213, 138, 103, 19, "Назад", true, false, "К группе", this::onClose);
+        button(132, 294, 92, 22, "Обновить", true, false, "Обновить список", () -> send(Verb.SYNC));
+        button(230, 294, 82, 22, "Назад", true, false, "К группе", this::onClose);
     }
 
     private void difficulty(int step) {
@@ -60,7 +60,7 @@ final class PartyScreen extends CitadelScreen {
         var me = self();
         var party = view.party();
         if (leader() && view.options().size() > 1) {
-            button(172, 25, 144, 16, Words.name(party.worldId()), true, false, "Сменить мир", () -> {
+            button(25, 228, 144, 21, Words.name(party.worldId()), true, false, "Сменить мир", () -> {
                 var worlds = view.options();
                 int current = 0;
                 while (current < worlds.size() && !worlds.get(current).id().equals(party.worldId())) current++;
@@ -69,35 +69,20 @@ final class PartyScreen extends CitadelScreen {
         }
         if (leader()) {
             String hint = "Смена сложности сбросит готовность всей группы";
-            button(172, 45, 22, 17, "Предыдущая сложность", true, false, hint,
+            button(178, 228, 22, 21, "Предыдущая сложность", true, false, hint,
                     () -> difficulty(-1)).caption("<");
-            button(294, 45, 22, 17, "Следующая сложность", true, false, hint,
+            button(288, 228, 22, 21, "Следующая сложность", true, false, hint,
                     () -> difficulty(1)).caption(">");
         }
         boolean chosen = !me.classId().equals(EMPTY);
-        button(172, 112, 144, 19, me.ready() ? "Снять готовность" : "Я готов",
+        button(25, 266, 144, 24, me.ready() ? "Снять готовность" : "Я готов",
                 chosen, !me.ready(), chosen ? "" : "Сначала выберите класс",
                 () -> send(Verb.READY, NONE, EMPTY, me.ready() ? 0 : 1));
-        button(8, 138, 85, 19, "В свой мир", true, false, "Покинуть цитадель и вернуть свои вещи",
+        button(177, 266, 134, 24, "В лобби", true, false, "", this::onClose).caption("Закрыть");
+        button(25, 302, 100, 19, "В свой мир", true, false, "Покинуть цитадель и вернуть свои вещи",
                 () -> send(Verb.EXIT)).plain();
         if (party.players().size() > 1)
-            button(96, 138, 110, 19, "Выйти из группы", true, false, "", () -> send(Verb.LEAVE)).plain();
-        if (panel() == Panel.PORTAL) {
-            button(209, 138, 107, 19, "Начать", canStart(), true, canStart() ? "Войти в первый зал" : launchHint(),
-                    () -> send(Verb.START)).caption("Начать забег");
-        } else {
-            button(209, 138, 107, 19, "В лобби", true, false, "", this::onClose).caption("Закрыть");
-        }
-    }
-
-    private boolean canStart() {
-        return panel() == Panel.PORTAL && leader() && view.run().phase() == Phase.READY;
-    }
-
-    @Override protected boolean acceptPreview() {
-        if (!canStart()) return false;
-        send(Verb.START);
-        return true;
+            button(177, 302, 134, 19, "Выйти из группы", true, false, "", () -> send(Verb.LEAVE)).plain();
     }
 
     private String launchHint() {
@@ -118,53 +103,69 @@ final class PartyScreen extends CitadelScreen {
     }
 
     @Override protected void content(CitadelUi ui) {
+        PlayerPreview.draw(ui, centre(), 270, previewAngle);
+        ui.center(minecraft.player == null ? "" : minecraft.player.getGameProfile().getName(),
+                centre(), 298, 230, ui.theme.paper);
         if (panel() == Panel.NONE) {
-            ui.header(title.getString());
-            ui.label("Проклятое королевство  ·  1–4 игрока", 10, 32, 228, ui.theme.key);
-            ui.label("Ваши вещи вернутся при выходе.", 10, 45, 228, ui.theme.label);
+            ui.subheading("Проклятое королевство   /   1–4 игрока", 37, 100, 285);
+            ui.title(title.getString(), 36, 131, 295);
+            ui.label("Соберите группу и выберите класс в цитадели.", 37, 166, 285, ui.theme.paper);
+            ui.label("Ваши вещи вернутся при выходе.", 37, 182, 285, ui.theme.label);
+            footer("Мышь   Повернуть персонажа       Esc   Остаться в мире");
             return;
         }
         var party = view.party();
         int count = party.players().size();
         if (panel() == Panel.DIRECTORY) {
             int total = party.contacts().size();
-            ui.label("Игроки в цитадели  ·  " + total, 10, 32, 217, ui.theme.key);
-            if (total > PAGE) ui.center((page + 1) + "/" + Math.ceilDiv(total, PAGE), 55, 147, 42, ui.theme.paper);
-            if (total == 0) ui.center("Нет свободных игроков и приглашений", 162, 85, 304, ui.theme.label);
+            ui.title("Игроки", 26, 61, 190);
+            ui.section("В цитадели   " + total, 27, 84, 280);
+            if (total > PAGE) ui.center((page + 1) + "/" + Math.ceilDiv(total, PAGE), 74, 305, 42, ui.theme.paper);
+            if (total == 0) {
+                ui.art(Art.GROUP, 55, 180, 39);
+                ui.label("Нет свободных игроков и приглашений", 92, 180, 224, ui.theme.label);
+            }
+            for (int i = page * PAGE; i < Math.min(total, (page + 1) * PAGE); i++) {
+                var c = party.contacts().get(i);
+                int y = 113 + i % PAGE * 35;
+                boolean sent = view.options().stream().anyMatch(o -> o.target().equals(c.id()));
+                boolean hot = c.id().equals(pointedKey());
+                ui.row(27, y - 15, 285, 30, c.invitedMe(), hot);
+                ui.art(c.invitedMe() ? Art.BANNER : Art.GROUP, 44, y, 19);
+                ui.label(c.name(), 64, y, 137, ui.theme.paper);
+                ui.right(c.invitedMe() ? "Принять" : sent ? "Приглашён" : "Пригласить", 301, y, 94,
+                        c.invitedMe() ? UiTheme.SUCCESS : sent ? ui.theme.subtle : ui.theme.key);
+            }
             footer(!leader() ? "Приглашать может лидер" : count == 4 ? "Группа в полном составе"
-                    : total == 0 ? "Список обновится автоматически" : "Tab  ·  Выбор     Esc  ·  К группе");
+                    : total == 0 ? "Список обновится автоматически" : "Tab   Выбор     Esc   К группе");
             return;
         }
-
+        ui.title("Отряд", 26, 60, 120);
         long ready = party.players().stream().filter(m -> m.ready() && m.connected()).count();
-        ui.label("Состав " + count + "/4", 10, 33, 75, ui.theme.key);
-        ui.right("Готовы " + ready + "/" + count, 159, 33, 73, ui.theme.label);
+        ui.right("Готовы  " + ready + " / " + count, 309, 61, 120, ui.theme.key);
         for (int i = 0; i < 4; i++) {
-            int y = 52 + i * 22;
+            int y = 94 + i * 30;
             if (i >= count) {
-                ui.label("–", 15, y, 10, ui.theme.subtle);
-                ui.label("Свободное место", 31, y, 120, ui.theme.subtle);
+                MenuSurface.diamond(ui, 42, y, 2, ui.theme.steel);
+                ui.label("Свободное место", 62, y, 160, ui.theme.subtle);
                 continue;
             }
             var m = party.players().get(i);
             boolean captain = m.id().equals(party.leaderId());
-            ui.art(captain ? Art.CROWN : crest(m.classId()), 18, y, 16);
-            ui.label(m.name(), 31, y - 5, 129, m.id().equals(self().id()) ? ui.theme.highlight : ui.theme.paper);
-            ui.label(Words.name(m.classId()), 31, y + 5, 71, ui.theme.label);
+            ui.art(crest(m.classId()), 42, y, 25);
+            ui.label(m.name(), 62, y - 6, 125, m.id().equals(self().id()) ? ui.theme.highlight : ui.theme.paper);
+            ui.label(Words.name(m.classId()) + (captain ? "   ·   Лидер" : ""), 62, y + 6, 158, ui.theme.label);
+            if (captain) ui.art(Art.CROWN, 68 + Math.min(ui.measure(m.name()), 125) + 4, y - 6, 13);
             String state = !m.connected() ? "Нет связи" : m.ready() ? "Готов" : "Не готов";
-            ui.right(state, 159, y + 5, 56, !m.connected() ? UiTheme.DANGER : m.ready() ? UiTheme.SUCCESS : ui.theme.key);
+            ui.right(state, 309, y, 82, !m.connected() ? UiTheme.DANGER : m.ready() ? UiTheme.SUCCESS : ui.theme.key);
         }
+        ui.section("Мир", 27, 216, 140);
+        ui.section("Сложность", 178, 216, 130);
         if (!leader() || view.options().size() <= 1)
-            ui.center(Words.name(party.worldId()), 244, 33, 144, ui.theme.key);
-        ui.center(Words.difficulty(party.difficulty()), 244, 53, 96, ui.theme.paper);
-        Hero hero = Hero.find(self().classId());
-        if (hero == null) ui.center("Выберите класс", 244, 80, 144, ui.theme.label);
-        else {
-            WeaponPreview.kit(ui, hero, 204, 80, 30);
-            ui.label(hero.title, 235, 80, 80, ui.theme.paper);
-        }
-        if (!view.message().isBlank()) ui.center(view.message(), 244, 102, 144, ui.theme.key);
-        else if (!leader()) ui.center("Сложность у лидера", 244, 102, 144, ui.theme.label);
+            ui.label(Words.name(party.worldId()), 27, 239, 141, ui.theme.paper);
+        ui.center(Words.difficulty(party.difficulty()), 244, 239, 80, ui.theme.paper);
+        if (!view.message().isBlank()) ui.center(view.message(), centre(), 316, 258, ui.theme.key);
+        else if (!leader()) ui.center("Сложность выбирает лидер", centre(), 316, 215, ui.theme.label);
         footer(launchHint());
     }
 }

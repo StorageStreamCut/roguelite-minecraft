@@ -202,20 +202,14 @@ public final class CombatHud {
         if (inCitadel(mc,view) || self(view) != null) event.setCanceled(true);
     }
 
-    private static final HudContrast CONTRAST = new HudContrast();
-
     @SubscribeEvent public static void draw(RenderGuiEvent.Post event) {
         var mc = Minecraft.getInstance();
         var view = ClientBridge.current().orElse(null);
         var member = self(view);
-        if (member == null) {
-            CONTRAST.close();
-            return;
-        }
+        if (member == null) return;
         if (mc.screen != null || mc.options.hideGui) return;
         var g = event.getGuiGraphics();
-        CONTRAST.sample();
-        try (var ui = new CitadelUi(g, UiViewport.hud(g.guiWidth(), g.guiHeight()), CONTRAST::luma)) {
+        try (var ui = new CitadelUi(g, UiViewport.hud(g.guiWidth(), g.guiHeight()))) {
             paint(ui, view, member, DETAILS.isDown());
             if (member.life() == Life.ALIVE && mc.options.getCameraType().isFirstPerson())
                 reticle(ui, mc, member);
@@ -226,7 +220,7 @@ public final class CombatHud {
         int x = ui.width / 2, y = ui.height / 2;
         boolean enemy = mc.crosshairPickEntity instanceof dev.lastcitadel.gameplay.Revenant;
         boolean station = mc.crosshairPickEntity instanceof net.minecraft.world.entity.Interaction;
-        int color = ui.ink(x, y, 4, enemy ? UiTheme.DANGER : station ? ui.theme.key : ui.theme.paper);
+        int color = enemy ? UiTheme.DANGER : station ? ui.theme.key : ui.theme.paper;
         ui.g.fill(x - 1, y - 1, x + 1, y + 1, color);
         if (station) {
             ui.center(mc.options.keyUse.getTranslatedKeyMessage().getString(), x, y + 13, 144, ui.theme.key);
@@ -245,7 +239,7 @@ public final class CombatHud {
 
     private static void charge(CitadelUi ui, float progress, int color) {
         int x = ui.width / 2, y = ui.height / 2 + 8;
-        ui.g.fill(x - 8, y, x - 8 + Math.round(16 * progress), y + 1, ui.ink(x, y, 16, color));
+        ui.g.fill(x - 8, y, x - 8 + Math.round(16 * progress), y + 1, color);
     }
 
     private static String effect(ResourceLocation id) {
@@ -259,8 +253,7 @@ public final class CombatHud {
     }
 
     public static void paint(GuiGraphics g, View view, Member member, boolean expanded) {
-        CONTRAST.sample();
-        try (var ui = new CitadelUi(g, UiViewport.hud(g.guiWidth(), g.guiHeight()), CONTRAST::luma)) {
+        try (var ui = new CitadelUi(g, UiViewport.hud(g.guiWidth(), g.guiHeight()))) {
             paint(ui, view, member, expanded);
         }
     }
@@ -290,9 +283,7 @@ public final class CombatHud {
     private static void bar(CitadelUi ui, int x, int y, int width, int height, float health, boolean ally) {
         if (health <= 0) return;
         int length = Math.clamp(Math.round(width * health), 1, width);
-        boolean bright = ui.bright(x + length / 2, y + height / 2, length);
-        int color = ally ? (bright ? ui.theme.ally : ui.theme.allyLight)
-                : (bright ? ui.theme.health : ui.theme.healthLight);
+        int color = ally ? ui.theme.allyLight : ui.theme.healthLight;
         ui.g.fill(x, y, x + length, y + height, color);
     }
 

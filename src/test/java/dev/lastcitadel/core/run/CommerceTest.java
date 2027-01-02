@@ -242,7 +242,7 @@ class CommerceTest {
         var f = rewardRoute(target);
         // A third member misses the initial kit and only returns as this node resolves.
         f.group(List.of(a, b, f.c));
-        f.ok(a, Verb.START);
+        f.throughGate(a);
         f.engine.disconnect(f.c);
         f.engine.tick();
         enterRewardNode(f, target);
@@ -363,7 +363,7 @@ class CommerceTest {
         var newcomer = f.c;
         assertTrue(f.read(newcomer).relics().isEmpty());
         f.group(List.of(a, newcomer));
-        f.ok(a, Verb.START);
+        f.throughGate(a);
         f.engine.tick();
         assertNotEquals(h.arenas.getFirst().run, f.ctx(a).runId());
         assertEquals(0, f.ctx(a).wallet().balance());
@@ -398,7 +398,7 @@ class CommerceTest {
         f.group(List.of(a));
         f.open(a, Panel.RELICS);
         assertTrue(f.v(a).options().stream().anyMatch(o -> o.id().equals(relic) && !o.enabled()));
-        f.ok(a, Verb.START);
+        f.throughGate(a);
         f.engine.tick();
         enterRewardNode(f, NodeType.CHEST_GOLD);
         f.cappedRewards.put(a, Set.of(id("test_reward_1"), id("test_reward_2")));

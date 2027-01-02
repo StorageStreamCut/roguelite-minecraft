@@ -201,9 +201,14 @@ final class EngineHarness implements Platform {
             assertEquals(Result.OK, act(player, Verb.READY, 1));
         }
     }
+    Result portal(UUID player) {
+        engine.interact(player, NONE, -1, new Marker(MarkerType.PORTAL, new Point(1, 1, 1), "kingdom"));
+        return v(player).result();
+    }
+    void throughGate(UUID player) { assertEquals(Result.OK, portal(player)); }
     void start(int count) {
         group(users.subList(0, count));
-        ok(a, Verb.START);
+        throughGate(a);
         engine.tick();
         assertEquals(Phase.ACTIVE_NODE, v(a).run().phase());
     }

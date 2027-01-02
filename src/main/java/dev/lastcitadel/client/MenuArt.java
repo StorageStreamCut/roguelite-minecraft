@@ -26,7 +26,7 @@ public final class MenuArt {
             case "short_bow" -> Art.BOW;
             case "dagger" -> Art.DAGGER;
             case "staff" -> Art.STAFF;
-            case "wand" -> Art.WAND;
+            case "wand" -> Art.BOOK;
             case "sword_shield" -> Art.SWORD_SHIELD;
             case "battle_axe" -> Art.BATTLE_AXE;
             case "arbalest" -> Art.ARBALEST;

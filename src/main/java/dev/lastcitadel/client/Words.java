@@ -11,7 +11,7 @@ final class Words {
         if (!me.ready()) return "Подтвердите готовность кнопкой «Я готов»";
         if (phase != Phase.READY) return "Ждём готовности остальных участников";
         if (!leader) return "Ждём старта от лидера";
-        return panel == Panel.PORTAL ? "Нажмите «Начать забег»"
+        return panel == Panel.PORTAL ? "ПКМ по порталу  ·  Начать забег"
                 : "Подойдите к порталу и нажмите ПКМ";
     }
 

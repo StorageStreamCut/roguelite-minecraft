@@ -26,7 +26,9 @@ class ProfilesTest {
         var data = new ProfileData();
         var profiles = new Profiles(data, content);
         var basic = profiles.options(PLAYER, KINGDOM, Panel.RELICS, EMPTY);
-        assertEquals(List.of(FixtureGameplay.STARTER), basic.stream().map(Option::id).toList());
+        assertTrue(basic.isEmpty());
+        assertTrue(profiles.options(PLAYER, KINGDOM, Panel.ARMORY, EMPTY).stream()
+                .anyMatch(o -> o.id().equals(FixtureGameplay.STARTER)));
         assertFalse(data.isDirty());
 
         var found = id("test_relic_1");
@@ -34,7 +36,7 @@ class ProfilesTest {
         var saved = ProfileData.decode(data.save(new CompoundTag(), null));
         var reloaded = new Profiles(saved, content);
         var opened = reloaded.options(PLAYER, KINGDOM, Panel.RELICS, EMPTY);
-        assertEquals(List.of(found, FixtureGameplay.STARTER), opened.stream().map(Option::id).toList());
+        assertEquals(List.of(found), opened.stream().map(Option::id).toList());
         assertTrue(opened.stream().noneMatch(Option::enabled));
         assertEquals(basic, reloaded.options(new UUID(2, 2), KINGDOM, Panel.RELICS, EMPTY));
         assertTrue(reloaded.options(PLAYER, KINGDOM, Panel.ARMORY, EMPTY).stream().noneMatch(o -> o.id().equals(found)));

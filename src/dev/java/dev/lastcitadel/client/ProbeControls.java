@@ -2,6 +2,8 @@ package dev.lastcitadel.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.lastcitadel.LastCitadel;
+import dev.lastcitadel.TidePortal;
+import dev.lastcitadel.TidewatchLobby;
 import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.api.Contract.Result;
 import java.util.ArrayDeque;
@@ -113,8 +115,8 @@ final class ProbeControls {
     }
 
     void confirmBuy() {
-        if (!click("Купить") || !click("Подтвердить"))
-            throw new IllegalStateException("Missing merchant confirmation");
+        if (!click("Купить"))
+            throw new IllegalStateException("Missing merchant purchase action");
     }
 
     void stop() {
@@ -123,6 +125,26 @@ final class ProbeControls {
         mc.options.keyLeft.setDown(false);
         mc.options.keyRight.setDown(false);
         mc.options.keyDown.setDown(false);
+    }
+
+    boolean lobbyGate(boolean use) {
+        if (mc.screen != null) return false;
+        if (!mc.level.dimension().location().equals(TidewatchLobby.DIMENSION))
+            return !use || interact("Портал"); // Small fixture world.
+        var at = TidewatchLobby.portal().at();
+        var marker = new BlockPos(at.x(), at.y(), at.z());
+        var player = mc.player;
+        stop();
+        if (!TidePortal.near(player, marker)) {
+            aimAt(Vec3.atBottomCenterOf(waypoint(mc.level, player.blockPosition(), marker)).add(0, 1.5, 0));
+            mc.options.keyUp.setDown(true);
+            return false;
+        }
+        aimAt(TidePortal.centre(marker));
+        if (!(mc.hitResult instanceof net.minecraft.world.phys.BlockHitResult hit)
+                || !TidePortal.aimed(player, marker, hit)) return false;
+        if (use) mc.gameMode.useItemOn(player, InteractionHand.MAIN_HAND, hit);
+        return true;
     }
 
     boolean interact(String label) {

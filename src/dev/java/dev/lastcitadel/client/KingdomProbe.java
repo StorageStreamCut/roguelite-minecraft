@@ -174,9 +174,9 @@ public final class KingdomProbe {
             case CLOSE -> { if (r.phase() != Phase.READY || !input.click("В лобби")) return; }
             case GATE -> {
                 if (coop != null && !coop.captain()) { go(Step.BATTLE, v); return; }
-                if (!input.interact("Начать забег")) return;
+                if (!input.lobbyGate(true)) return;
             }
-            case START -> { if (v.panel() != Panel.PORTAL || !input.click("Начать")) return; }
+            case START -> { if (v.run().runId().equals(NONE)) return; }
             case BATTLE -> {
                 if (campaign != null) {
                     if (run == null) {

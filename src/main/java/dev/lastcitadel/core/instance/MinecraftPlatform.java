@@ -28,6 +28,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import static dev.lastcitadel.api.Contract.*;
 import static dev.lastcitadel.core.instance.RoomPlacement.pos;
@@ -152,6 +153,16 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
                     run, node, kind, seed, area.slot(), area.plan().rooms().size(), entry);
             return new Space(address, area);
         });
+    }
+
+    public boolean portal(RunEngine engine, ServerPlayer player, BlockHitResult hit) {
+        UUID id = player.getUUID();
+        if (lobby == null || occupied.get(id) != lobby || player.level() != lobbyLevel
+                || !lobby.area.lease().permanent() || !engine.joined(id) || !ready()) return false;
+        var marker = lobby.objects.apertureHit(player, hit);
+        if (marker.isEmpty()) return false;
+        engine.interact(id, NONE, -1, marker.get());
+        return true;
     }
 
     public boolean interact(RunEngine engine, ServerPlayer player, Entity target) {

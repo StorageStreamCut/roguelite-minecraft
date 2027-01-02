@@ -1,6 +1,7 @@
 package dev.lastcitadel.core.instance;
 
 import dev.lastcitadel.TidewatchLobby;
+import dev.lastcitadel.gameplay.TideGate;
 import dev.lastcitadel.api.WorldContentManifest.PlacedRoom;
 import dev.lastcitadel.api.WorldContentManifest.Point;
 import dev.lastcitadel.core.instance.Plans.Plan;
@@ -23,6 +24,7 @@ import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.properties.Half;
@@ -44,6 +46,8 @@ public final class RoomPlacement {
     private int index;
     private Slice slice;
     private CompletableFuture<CompoundTag> island;
+    private boolean inspectIsland;
+    private boolean verifyGate;
     private final Set<BlockPos> required = new HashSet<>();
     private final Set<BlockPos> reached = new HashSet<>();
     private final ArrayDeque<BlockPos> queue = new ArrayDeque<>();
@@ -58,7 +62,7 @@ public final class RoomPlacement {
             if (plan.rooms().size() != 1 || first.rotation() != 0 || !first.min().equals(TidewatchLobby.origin())
                     || !level.dimension().equals(MinecraftPlatform.TIDEWATCH))
                 throw new IllegalArgumentException("Invalid B-R01 destination");
-            island = readIsland(level);
+            inspectIsland = true;
         }
         for (PlacedRoom room : plan.rooms()) {
             room.markers().forEach(m -> required.add(pos(m.at())));
@@ -66,7 +70,7 @@ public final class RoomPlacement {
         }
     }
 
-    // Decode the large, single-palette export while its chunk tickets load. Only the
+    // Decode the large, single-palette export once on a fresh dimension. Only the
     // immutable resource is read off-thread. Register, place and inspect blocks on the server.
     private static CompletableFuture<CompoundTag> readIsland(ServerLevel level) {
         var path = TidewatchLobby.STRUCTURE.withPrefix("structure/").withSuffix(".nbt");
@@ -81,6 +85,7 @@ public final class RoomPlacement {
                         || tag.getList("blocks", Tag.TAG_COMPOUND).size() != 220877
                         || tag.getList("palette", Tag.TAG_COMPOUND).size() != 1165 || tag.contains("palettes"))
                     throw new IllegalArgumentException("Unexpected B-R01 export " + path);
+                TidewatchGate.prepareSeed(tag);
                 return tag;
             } catch (IOException error) {
                 throw new UncheckedIOException("Cannot read " + path, error);
@@ -91,6 +96,18 @@ public final class RoomPlacement {
     /** Returns true only after a real, walkable route to every marker and socket has been found. */
     public boolean step() {
         if (!level.getServer().isSameThread()) throw new IllegalStateException("Off-thread placement");
+        if (inspectIsland) {
+            // RoomLease has loaded all chunks. Never overlay authored regions, including on restart.
+            inspectIsland = false;
+            verifyGate = true;
+            boolean external = TidewatchLobby.external(level.getServer().getWorldPath(LevelResource.ROOT));
+            if (external || !level.isEmptyBlock(TideGate.anchor(TidewatchGate.marker()))
+                    || !level.isEmptyBlock(pos(plan.spawn()).below())) {
+                index = plan.rooms().size();
+            } else {
+                island = readIsland(level);
+            }
+        }
         if (index < plan.rooms().size()) {
             if (slice == null) {
                 if (island != null && !island.isDone()) return false;
@@ -102,6 +119,10 @@ public final class RoomPlacement {
                 index++;
             }
             return false;
+        }
+        if (verifyGate) {
+            TidewatchGate.verify(level);
+            verifyGate = false;
         }
         if (required.isEmpty()) return true;
         if (reached.isEmpty()) {

@@ -12,8 +12,11 @@ import net.minecraft.resources.ResourceLocation;
 import org.lwjgl.glfw.GLFW;
 import static dev.lastcitadel.api.Contract.*;
 
-/** Server snapshots, native focus and mouse hit targets for the compact Citadel panels. */
+/** Native focus, server snapshots and a shared local grid for all menu surfaces. */
 public abstract class CitadelScreen extends Screen {
+    private final MenuMotion motion = new MenuMotion();
+    private float openness;
+    private long changedAt = -1000;
     protected View view;
     protected int ticks;
     protected UiViewport area;
@@ -86,33 +89,39 @@ public abstract class CitadelScreen extends Screen {
     }
 
     @Override protected final void init() {
-        area = UiViewport.panel(width, height, panelWidth(), panelHeight());
+        area = panelWidth() == 640 && panelHeight() == 360 ? UiViewport.full(width, height)
+                : UiViewport.panel(width, height, panelWidth(), panelHeight());
         pointed = null;
         build();
-        if (panel() != Panel.TRAVEL) {
-            control(area.width() - 114, 4, 109, 17, THEME_SWITCH, "Сменить тему", true, "",
+        if (themeControl()) {
+            control(area.width() - (full() ? 142 : 114), full() ? 15 : 4, full() ? 123 : 109, 17, THEME_SWITCH, "Сменить тему", true, "",
                     ThemeSettings::toggle).plain();
         }
     }
 
     protected int panelWidth() { return 324; }
     protected int panelHeight() { return 178; }
+    protected boolean themeControl() { return panel() != Panel.TRAVEL; }
+    private boolean full() { return panelWidth() == 640; }
+    protected MenuSurface.Style surface() {
+        return full() ? MenuSurface.Style.HALL : MenuSurface.Style.FLOATING;
+    }
+    protected int centre() { return 320; }
     protected abstract void build();
     protected abstract void content(CitadelUi ui);
 
-    /** PARTY, CLASS and DIRECTORY have distinct v1 option lists, but share one strip and footprint. */
     protected final void groupTabs() {
         var current = panel();
         boolean roster = current == Panel.PARTY || current == Panel.PORTAL;
         boolean unassigned = self().classId().equals(EMPTY);
         boolean invite = view.party().contacts().stream().anyMatch(Contact::invitedMe);
-        button(6, 4, 59, 17, "К группе", !roster, false, "Состав и готовность",
+        int x = full() ? 26 : 6, y = full() ? 13 : 4;
+        button(x, y, 56, 20, "К группе", !roster, false, "Состав и готовность",
                 () -> open(Panel.PARTY)).caption("Группа").tab(roster);
-        button(67, 4, 84, 17, unassigned ? "Выбрать класс" : "Сменить класс", current != Panel.CLASS,
+        button(x + 62, y, 70, 20, unassigned ? "Выбрать класс" : "Сменить класс", current != Panel.CLASS,
                 unassigned, "Снаряжение и способности", () -> open(Panel.CLASS))
-                .caption(current == Panel.CLASS ? "Класс" : unassigned ? "Выбрать класс" : "Сменить класс")
-                .tab(current == Panel.CLASS);
-        button(153, 4, 54, 17, invite ? "Есть приглашение" : "Игроки", current != Panel.DIRECTORY,
+                .caption("Классы").tab(current == Panel.CLASS);
+        button(x + 138, y, 64, 20, invite ? "Есть приглашение" : "Игроки", current != Panel.DIRECTORY,
                 invite, invite ? "Вас пригласили в группу" : "Игроки и приглашения",
                 () -> open(Panel.DIRECTORY)).caption(invite ? "Игроки!" : "Игроки").tab(current == Panel.DIRECTORY);
     }
@@ -147,8 +156,12 @@ public abstract class CitadelScreen extends Screen {
     }
 
     /** The large preview is a native focus target. Rotation never sends an intent. */
-    protected final void rotateModel(int x, int y, int w, int h) {
-        control(x, y, w, h, ROTATION, "Повернуть оружие", true,
+    protected final Action rotateModel(int x, int y, int w, int h) {
+        boolean avatar = switch (panel()) {
+            case NONE, PARTY, CLASS, DIRECTORY, TAILOR -> true;
+            default -> false;
+        };
+        return control(x, y, w, h, ROTATION, avatar ? "Повернуть персонажа" : "Повернуть оружие", true,
                 "Тяните мышью  ·  Щелчок или Enter для поворота",
                 () -> previewAngle = (previewAngle + 30) % 360).plain().caption("");
     }
@@ -163,6 +176,13 @@ public abstract class CitadelScreen extends Screen {
     protected final void send(Verb verb) { send(verb, NONE, EMPTY, 0); }
     protected final void open(Panel panel) { send(Verb.OPEN, NONE, EMPTY, panel.ordinal()); }
     protected final boolean pending() { return !waiting.equals(NONE); }
+
+    /** Local subpages (a price card or a wardrobe tab) never relinquish the server view. */
+    protected final void transition() {
+        changedAt = net.minecraft.Util.getMillis();
+        clearFocus();
+        refreshControls();
+    }
 
     protected final void footer(String note) {
         footer = note;
@@ -181,7 +201,8 @@ public abstract class CitadelScreen extends Screen {
         else if (pointed != null && pointed.key == THEME_SWITCH)
             footer("Сменить тему на «" + ui.theme.other().title + "»");
         else if (pointed != null && !pointed.tip.isBlank()) footer(pointed.tip);
-        ui.center(footer, ui.width / 2, ui.height - 11, ui.width - 14, footerColor);
+        if (panel() != Panel.TRAVEL)
+            ui.center(footer, ui.width / 2, ui.height - (full() ? 16 : 11), ui.width - 24, footerColor);
     }
 
     @Override public void tick() {
@@ -245,6 +266,17 @@ public abstract class CitadelScreen extends Screen {
     }
 
     @Override public final void render(GuiGraphics g, int mx, int my, float delta) {
+        paint(g, mx, my, delta, motion.enter());
+    }
+
+    @Override public final void removed() {
+        motion.retire(this);
+        super.removed();
+    }
+
+    final void paint(GuiGraphics g, int mx, int my, float delta, float opacity) {
+        float turn = MenuMotion.ease(net.minecraft.Util.getMillis() - changedAt, 164);
+        openness = opacity;
         pointed = getFocused() instanceof Action a ? a : null;
         boolean suppress = pointed != null && !pointed.isMouseOver(mx, my);
         if (pointed == null) {
@@ -255,7 +287,8 @@ public abstract class CitadelScreen extends Screen {
                 }
             }
         }
-        try (var ui = new CitadelUi(g, area)) {
+        try (var ui = new CitadelUi(g, area, opacity * (.6f + .4f * turn))) {
+            if (turn < 1) g.pose().translate(0, 4 * (1 - turn), 0);
             drawing = ui;
             footer("Tab  ·  Далее     Esc  ·  Закрыть");
             super.render(g, suppress ? -1 : mx, suppress ? -1 : my, delta);
@@ -266,7 +299,7 @@ public abstract class CitadelScreen extends Screen {
     @Override public final void renderBackground(GuiGraphics g, int mx, int my, float delta) {
         // The framework can ask for a background without a full render.
         if (drawing == null) return;
-        drawing.panel();
+        MenuSurface.backdrop(drawing, surface(), centre(), openness);
         content(drawing);
     }
 
@@ -281,7 +314,7 @@ public abstract class CitadelScreen extends Screen {
         private final Object key;
         private final String tip;
         private final int x, y, w, h;
-        private boolean primary, plain, custom, selectedTab;
+        private boolean primary, plain, custom, selectedTab, secondary;
         private String visibleName;
         private boolean turned;
 
@@ -302,6 +335,10 @@ public abstract class CitadelScreen extends Screen {
         public Action primary(boolean value) { primary = value; return this; }
         public Action plain() { plain = true; return this; }
         public Action custom() { custom = true; return this; }
+        public Action rightClick() { secondary = true; return this; }
+        @Override protected boolean isValidClickButton(int button) {
+            return secondary && button == GLFW.GLFW_MOUSE_BUTTON_RIGHT || super.isValidClickButton(button);
+        }
         public Action caption(String text) { visibleName = text; return this; }
         public Action tab(boolean selected) { plain = true; selectedTab = selected; return this; }
         @Override public void onClick(double x, double y, int button) {
@@ -333,7 +370,10 @@ public abstract class CitadelScreen extends Screen {
             boolean hot = active && isHoveredOrFocused();
             int cy = y + h / 2;
             if (key == ROTATION) {
-                if (hot) ui.row(x, y, w, h, false, true);
+                if (hot) {
+                    MenuSurface.diamond(ui, x + 3, cy, 2, ui.theme.key);
+                    MenuSurface.diamond(ui, x + w - 3, cy, 2, ui.theme.key);
+                }
             } else if (key == THEME_SWITCH) {
                 String shortcut = ClientNetwork.THEME.isUnbound() ? ""
                         : ClientNetwork.THEME.getTranslatedKeyMessage().getString() + " · ";
@@ -341,14 +381,19 @@ public abstract class CitadelScreen extends Screen {
                 ui.right(ui.measure(label) <= w - 6 ? label : ui.theme.title, x + w - 5, cy, w - 6,
                         hot ? ui.theme.highlight : ui.theme.subtle);
             } else {
-                if (selectedTab || hot || !plain) {
-                    int fill = selectedTab ? 0x40ffffff : !active ? 0x24ffffff
-                            : primary ? hot ? ui.theme.actionHot : ui.theme.action : hot ? 0xff616a6a : 0xd5434a4b;
-                    g.fill(x, y, x + w, y + h, fill);
-                }
+                if (plain) {
+                    if (selectedTab || hot) {
+                        int c = selectedTab ? ui.theme.key : ui.theme.label;
+                        int base = y + h - 1;
+                        MenuSurface.wash(ui, x, base, w / 2, 1, 0, c);
+                        MenuSurface.wash(ui, x + w / 2, base, w / 2, 1, c, 0);
+                        MenuSurface.diamond(ui, x + w / 2, base, 2, c);
+                    }
+                } else MenuSurface.action(ui, x, y, w, h, active && primary, hot);
                 int color = selectedTab ? ui.theme.key : !active ? ui.theme.subtle
-                        : hot ? ui.theme.highlight : primary && plain ? UiTheme.SUCCESS : ui.theme.paper;
-                ui.center(visibleName, x + w / 2, cy, w - 6, color);
+                        : primary && !plain ? ui.theme.base : hot ? ui.theme.highlight
+                        : primary ? UiTheme.SUCCESS : ui.theme.paper;
+                ui.center(visibleName, x + w / 2, cy, w - 8, color);
             }
         }
     }

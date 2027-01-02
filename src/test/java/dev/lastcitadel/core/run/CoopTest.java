@@ -20,6 +20,48 @@ class CoopTest {
     private final EngineHarness h = new EngineHarness(true);
     private final UUID a = h.a, b = h.b, c = h.c;
 
+    @Test void lobbyGateRequiresAReadyLeaderInReachAndOnlyStartsOnce() {
+        var gate = new Marker(MarkerType.PORTAL, new Point(1, 1, 1), "kingdom");
+        h.group(List.of(a, b));
+        h.act(b, Verb.READY, 0);
+        h.engine.interact(a, NONE, -1, gate);
+        assertEquals(Result.NOT_READY, h.v(a).result());
+        assertTrue(h.arenas.isEmpty());
+        h.act(b, Verb.READY, 1);
+        h.engine.interact(b, NONE, -1, gate);
+        assertEquals(Result.FORBIDDEN, h.v(b).result());
+        h.engine.interact(a, UUID.randomUUID(), -1, gate);
+        h.engine.interact(a, NONE, 0, gate);
+        assertTrue(h.arenas.isEmpty());
+        h.tooFar.add(a);
+        h.engine.interact(a, NONE, -1, gate);
+        assertTrue(h.arenas.isEmpty());
+        h.tooFar.clear();
+        h.engine.interact(a, NONE, -1, gate);
+        assertEquals(Panel.TRAVEL, h.v(a).panel());
+        assertEquals(Panel.TRAVEL, h.v(b).panel());
+        assertEquals(h.v(a).run().runId(), h.v(b).run().runId());
+        h.engine.interact(a, NONE, -1, gate);
+        h.engine.tick();
+        assertEquals(1, h.arenas.size());
+        assertEquals(Phase.ACTIVE_NODE, h.v(b).run().phase());
+        assertEquals(1, h.starts.get(a));
+        assertEquals(1, h.starts.get(b));
+    }
+
+    @Test void trainingHasNoModalAndAnOldPanelRequestCannotStartTheRun() {
+        h.group(List.of(a));
+        var training = new Marker(MarkerType.TRAINING, new Point(2, 1, 1), "");
+        h.engine.interact(a, NONE, -1, training);
+        assertNotEquals(Panel.TRAINING, h.v(a).panel());
+        for (Panel panel : List.of(Panel.PORTAL, Panel.TRAINING)) {
+            var open = h.v(a).intent(Verb.OPEN, NONE, EMPTY, panel.ordinal());
+            assertEquals(Result.WRONG_PHASE, h.engine.request(a, open));
+            assertNotEquals(panel, h.v(a).panel());
+        }
+        assertTrue(h.arenas.isEmpty());
+    }
+
     @Test void exitMarkerChecksLobbyDistanceAndCannotRemoveRunMember() {
         var exit = new Marker(MarkerType.EXIT, new Point(1, 1, 1), "");
         h.group(List.of(a, b));
@@ -33,7 +75,7 @@ class CoopTest {
         assertFalse(h.inLobby.contains(b));
         assertFalse(h.v(a).party().players().getFirst().ready());
         h.act(a, Verb.READY, 1);
-        h.ok(a, Verb.START);
+        h.throughGate(a);
         h.engine.tick();
         h.engine.interact(a, NONE, -1, exit);
         assertTrue(h.engine.joined(a));
@@ -43,7 +85,7 @@ class CoopTest {
     @Test void reconnectDuringFirstLoadRestoresLobbyAndGivesOneStarter() {
         h.nextStatus = Platform.Status.PREPARING;
         h.group(List.of(a));
-        h.ok(a, Verb.START);
+        h.throughGate(a);
         h.engine.disconnect(a);
         h.inLobby.clear();
         h.login(a);
@@ -63,7 +105,7 @@ class CoopTest {
         assertEquals("Без смертей", h.v(a).message());
         assertEquals("Без торговцев", h.v(b).message());
         for (var player : List.of(a, b)) assertEquals(Result.OK, h.act(player, Verb.READY, 1));
-        h.ok(a, Verb.START);
+        h.throughGate(a);
         h.engine.tick();
         h.progress(a);
         h.clear(a);
@@ -91,8 +133,10 @@ class CoopTest {
         assertEquals(Result.OK, h.act(a, Verb.CHALLENGE, NONE, Profiles.SURVIVOR, 0));
         assertEquals(Result.OK, h.act(a, Verb.READY, 1));
         var start = h.v(a).intent(Verb.START, NONE, EMPTY, 0);
-        assertEquals(Result.OK, h.engine.request(a, start));
+        assertEquals(Result.FORBIDDEN, h.engine.request(a, start));
         assertEquals(Result.DUPLICATE, h.engine.request(a, start));
+        assertTrue(h.arenas.isEmpty());
+        h.throughGate(a);
         assertEquals(1, h.arenas.size());
         h.engine.tick();
         var run = h.ctx(a);
@@ -132,7 +176,7 @@ class CoopTest {
         assertEquals(3, h.handlerCleanup);
         assertEquals(size, h.cleanups);
         assertTrue(h.arenas.stream().allMatch(s -> s.closed && s.portals.isEmpty()));
-        h.ok(a, Verb.START);
+        h.throughGate(a);
         h.engine.tick();
         assertNotEquals(run.runId(), h.ctx(a).runId());
         assertEquals(0, h.ctx(a).wallet().balance());
@@ -178,9 +222,9 @@ class CoopTest {
             assertTrue(h.read(player).relics().isEmpty());
             h.open(player, Panel.PARTY);
         }
-        assertEquals(Result.NOT_READY, h.act(a, Verb.START, 0));
+        assertEquals(Result.NOT_READY, h.portal(a));
         for (var player : group) assertEquals(Result.OK, h.act(player, Verb.READY, 1));
-        h.ok(a, Verb.START);
+        h.throughGate(a);
         h.engine.tick();
         var fresh = h.ctx(a);
         assertNotEquals(old.runId(), fresh.runId());
@@ -214,12 +258,12 @@ class CoopTest {
         h.group(List.of(a,b));
         h.arrive(c);
         assertEquals(Result.NO_INVITE, h.act(c, Verb.JOIN, a, EMPTY, 0));
-        assertEquals(Result.FORBIDDEN, h.act(b, Verb.START, 0));
+        assertEquals(Result.FORBIDDEN, h.portal(b));
         assertEquals(Result.FORBIDDEN, h.act(b, Verb.DIFFICULTY, 2));
         var delayed = h.v(b).intent(Verb.READY, NONE, EMPTY, 1);
         assertEquals(Result.OK, h.act(a, Verb.DIFFICULTY, 1));
         assertEquals(Result.STALE, h.engine.request(b, delayed));
-        assertEquals(Result.NOT_READY, h.act(a, Verb.START, 0));
+        assertEquals(Result.NOT_READY, h.portal(a));
         assertTrue(h.v(a).party().players().stream().noneMatch(Member::ready));
         assertEquals(Result.OK, h.act(a, Verb.INVITE, c, EMPTY, 0));
         h.tick(h.rules.inviteTimeout());
@@ -379,7 +423,7 @@ class CoopTest {
 
     @Test void firstArrivalInActiveNodeStartsOnceWithoutResumingAnAbsentFighter() {
         h.group(List.of(a, b));
-        h.ok(a, Verb.START);
+        h.throughGate(a);
         h.engine.disconnect(b);
         h.engine.tick();
         h.login(b);
@@ -394,7 +438,7 @@ class CoopTest {
     @ParameterizedTest @ValueSource(booleans = {true, false})
     void firstArrivalAfterObjectiveWaitsForActiveNode(boolean resolving) {
         h.group(List.of(a,b));
-        h.ok(a, Verb.START);
+        h.throughGate(a);
         h.engine.disconnect(b);
         h.engine.tick();
         var id = h.ctx(a).runId();
@@ -434,7 +478,7 @@ class CoopTest {
     @ParameterizedTest @ValueSource(booleans = {false, true})
     void completedPreparationWaitsForReconnectWithoutTimingOut(boolean nextNode) {
         h.group(List.of(a));
-        h.ok(a, Verb.START);
+        h.throughGate(a);
         if (nextNode) {
             h.engine.tick();
             h.clear(a);
@@ -463,7 +507,7 @@ class CoopTest {
     @Test void stalledPreparationStillTimesOutWhileEveryoneIsOffline() {
         h.group(List.of(a));
         h.nextStatus = Platform.Status.PREPARING;
-        h.ok(a, Verb.START);
+        h.throughGate(a);
         h.engine.disconnect(a);
         h.tick(h.rules.prepareTimeout());
         assertTrue(h.arenas.getFirst().closed);
@@ -475,7 +519,7 @@ class CoopTest {
 
     @Test void preparedArenaNeverStartsAfterTheLastSeatExpires() {
         h.group(List.of(a));
-        h.ok(a, Verb.START);
+        h.throughGate(a);
         h.engine.disconnect(a);
         h.tick(h.rules.reconnectTimeout() - 1);
         assertFalse(h.arenas.getFirst().closed);
@@ -540,7 +584,7 @@ class CoopTest {
         assertTrue(h.inLobby.containsAll(List.of(a, b)));
         assertEquals(Result.OK, h.act(a, Verb.READY, 1));
         assertEquals(Result.OK, h.act(b, Verb.READY, 1));
-        h.ok(a, Verb.START);
+        h.throughGate(a);
         h.engine.tick();
         assertNotEquals(run, h.ctx(b).runId());
         assertEquals(h.ctx(a).runId(), h.ctx(b).runId());
@@ -551,7 +595,7 @@ class CoopTest {
     @Test void twoRunsNeverShareMembershipMoneyOrEntities() {
         h.start(2);
         h.group(List.of(c,h.d));
-        h.ok(c, Verb.START);
+        h.throughGate(c);
         h.engine.tick();
         assertNotEquals(h.ctx(a).runId(), h.ctx(c).runId());
         assertFalse(h.ctx(a).alive(c));
@@ -577,10 +621,10 @@ class CoopTest {
     @Test void rejectedArenaAndTimeoutNeverStrandPlayers() {
         h.group(List.of(a));
         h.rejectReserve = true;
-        assertEquals(Result.NO_SPACE, h.act(a, Verb.START, 0));
+        assertEquals(Result.NO_SPACE, h.portal(a));
         h.rejectReserve = false;
         h.nextStatus = Platform.Status.PREPARING;
-        h.ok(a, Verb.START);
+        h.throughGate(a);
         h.tick(h.rules.prepareTimeout());
         assertEquals(Result.TIMEOUT, h.v(a).result());
         assertTrue(h.arenas.getFirst().closed);

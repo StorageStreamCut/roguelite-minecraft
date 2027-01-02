@@ -125,6 +125,11 @@ public final class RunEngine {
     }
 
     public Result request(UUID actor, Intent intent) {
+        return request(actor, intent, false);
+    }
+
+    // Only the station callback can supply this authority. Never derive it from a packet or a panel.
+    private Result request(UUID actor, Intent intent, boolean portalHit) {
         checkThread();
         if (!online.containsKey(actor)) return Result.FORBIDDEN;
         var window = windows.get(actor);
@@ -134,7 +139,7 @@ public final class RunEngine {
         var before = membership.get(actor);
         if (result == Result.OK) {
             try {
-                result = dispatch(actor, before, intent);
+                result = dispatch(actor, before, intent, portalHit);
             } catch (RuntimeException problem) {
                 fault(before, problem);
                 result = Result.FAILED;
@@ -149,7 +154,7 @@ public final class RunEngine {
         return result;
     }
 
-    private Result dispatch(UUID actor, Party p, Intent in) {
+    private Result dispatch(UUID actor, Party p, Intent in, boolean portalHit) {
         if (in.verb() == Verb.SYNC) return Result.OK;
         if (p == null) {
             if (in.verb() != Verb.ENTER || !in.partyId().equals(NONE) || !in.runId().equals(NONE)
@@ -247,7 +252,7 @@ public final class RunEngine {
                 p.reset();
                 yield Result.OK;
             }
-            case START -> start(p);
+            case START -> portalHit ? start(p) : Result.FORBIDDEN;
             default -> Result.WRONG_PHASE;
         };
     }
@@ -292,7 +297,13 @@ public final class RunEngine {
                 if (!owns(actor, run, node)) return;
                 result = p.run.interact(s, marker);
             } else {
-                if (!run.equals(NONE) || !host.nearLobby(actor, marker.type())) return;
+                if (!s.online || !run.equals(NONE) || node != -1 || !host.nearLobby(actor, marker.type())) return;
+                if (marker.type() == MarkerType.TRAINING) return;
+                if (marker.type() == MarkerType.PORTAL) {
+                    // Reuse request throttling, party checks and the single publish path.
+                    request(actor, view(actor, NONE, Result.OK).intent(Verb.START, NONE, EMPTY, 0), true);
+                    return;
+                }
                 if (marker.type() == MarkerType.EXIT) {
                     host.exit(actor);
                     detach(p, actor);
@@ -300,10 +311,8 @@ public final class RunEngine {
                     return;
                 }
                 Panel panel = switch (marker.type()) {
-                    case PORTAL -> Panel.PORTAL;
                     case BARRACKS -> Panel.CLASS;
                     case ARMORY -> Panel.ARMORY;
-                    case TRAINING -> Panel.TRAINING;
                     case TAVERN -> Panel.TAVERN;
                     case RELICS -> Panel.RELICS;
                     case TAILOR -> Panel.TAILOR;
@@ -318,9 +327,7 @@ public final class RunEngine {
     }
     private Result lobbyPanel(Seat s, Panel panel) {
         MarkerType required = switch (panel) {
-            case PORTAL -> MarkerType.PORTAL;
             case ARMORY -> MarkerType.ARMORY;
-            case TRAINING -> MarkerType.TRAINING;
             case TAVERN -> MarkerType.TAVERN;
             case RELICS -> MarkerType.RELICS;
             case TAILOR -> MarkerType.TAILOR;

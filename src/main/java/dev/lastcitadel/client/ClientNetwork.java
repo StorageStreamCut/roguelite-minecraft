@@ -45,6 +45,7 @@ public final class ClientNetwork {
 
     @SubscribeEvent public static void login(ClientPlayerNetworkEvent.LoggingIn event) {
         ClientBridge.clear();
+        MenuMotion.clear();
         REWARDS.clear();
         PRESS.reset();
         themeDown = false;
@@ -152,8 +153,8 @@ public final class ClientNetwork {
         REWARDS.receive(view);
         if (view.run().phase().lobby()) hintTicks = 0;
         var current = mc.screen instanceof CitadelScreen screen ? screen : null;
-        // The legacy station still sends TAVERN. Acknowledge it once without opening a party or services UI.
-        if (view.panel() == Panel.TAVERN) {
+        // Acknowledge older v1 snapshots without opening a station modal.
+        if (view.panel() == Panel.TAVERN || view.panel() == Panel.TRAINING || view.panel() == Panel.PORTAL) {
             if (current != null) mc.setScreen(null);
             if (view.result() == Result.OK) send(view.intent(Verb.CLOSE, NONE, EMPTY, 0));
             else hint(Words.result(view.result()));
@@ -181,9 +182,12 @@ public final class ClientNetwork {
         mc.setScreen(switch (view.panel()) {
             case CLASS -> view.options().stream().anyMatch(o -> Hero.find(o.id()) != null)
                     ? new ClassScreen(view) : new ChoicesScreen(view);
-            case PARTY, PORTAL, DIRECTORY -> new PartyScreen(view);
-            case TRAINING -> new StationScreen(view);
+            case PARTY, DIRECTORY -> new PartyScreen(view);
+            case ARMORY, RELICS -> new GalleryScreen(view);
+            case TAILOR -> new TailorScreen(view);
+            case CHALLENGES -> new ChallengeScreen(view);
             case ROUTE -> new RouteScreen(view);
+            case SHOP -> new MerchantScreen(view);
             case REWARD -> new RewardScreen(view, REWARDS);
             case RESULT, TRAVEL -> new OutcomeScreen(view);
             default -> new ChoicesScreen(view);
@@ -198,5 +202,6 @@ public final class ClientNetwork {
         PRESS.reset();
         REWARDS.clear();
         ClientBridge.clear();
+        MenuMotion.clear();
     }
 }

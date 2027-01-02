@@ -62,7 +62,7 @@ public final class JourneyProbe {
             case 4 -> { if (v.panel() != Panel.PARTY || !click(mc, "Я готов")) return; }
             case 5 -> { if (v.run().phase() != Phase.READY || !click(mc, "В лобби")) return; }
             case 6 -> { if (!interact(mc, true)) return; }
-            case 7 -> { if (v.panel() != Panel.PORTAL || !click(mc, "Начать")) return; }
+            case 7 -> { if (v.run().runId().equals(NONE)) return; }
             case 8 -> {
                 if (v.run().phase() != Phase.ACTIVE_NODE || v.run().current() != 0 || v.run().wallet() != 0
                         || v.run().runId().equals(NONE) || !interact(mc, false)) return;
@@ -85,7 +85,7 @@ public final class JourneyProbe {
             }
             case 13 -> {
                 if (v.panel() != Panel.SHOP || !click(mc, "Тестовый предмет")) return;
-                if (!click(mc, "Купить") || !click(mc, "Подтвердить"))
+                if (!click(mc, "Купить"))
                     throw new IllegalStateException("Missing buyer confirmation");
             }
             case 14 -> {
@@ -126,10 +126,10 @@ public final class JourneyProbe {
 
     private static boolean interact(Minecraft mc, boolean lobby) {
         if (mc.screen != null) return false;
+        if (lobby) return new ProbeControls(mc).lobbyGate(true);
         var p = mc.player;
         var entity = mc.level.getEntitiesOfClass(Interaction.class, p.getBoundingBox().inflate(64)).stream()
                 .filter(hit -> hit.getId() != lastEntity)
-                .filter(hit -> !lobby || hit.distanceToSqr(10.5, 81, 17.5) < 0.1)
                 .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
         if (entity == null) return false;
         double dx = entity.getX() - p.getX(), dz = entity.getZ() - p.getZ();

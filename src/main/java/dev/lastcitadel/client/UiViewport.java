@@ -10,6 +10,12 @@ public record UiViewport(int width, int height, float scale, float left, float t
         return new UiViewport(width, height, s, (guiWidth - width * s) / 2, (guiHeight - height * s) / 2);
     }
 
+    /** A stable 16:9 safe area. The gradient extends into the margins at any aspect ratio. */
+    public static UiViewport full(int guiWidth, int guiHeight) {
+        float scale = Math.min(guiWidth / 640f, guiHeight / 360f);
+        return new UiViewport(640, 360, scale, (guiWidth - 640 * scale) / 2, (guiHeight - 360 * scale) / 2);
+    }
+
     /** At 720p and 1080p one HUD pixel is exactly two and three physical pixels respectively. */
     public static UiViewport hud(int guiWidth, int guiHeight) {
         float s = Math.min(guiWidth / 640f, guiHeight / 360f);

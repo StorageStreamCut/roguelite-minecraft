@@ -133,7 +133,12 @@ public final class ServerSession implements AutoCloseable {
     }
 
     @SubscribeEvent public void block(PlayerInteractEvent.RightClickBlock event) {
-        if (joined(event.getEntity())) event.setUseBlock(TriState.FALSE);
+        if (!(event.getEntity() instanceof ServerPlayer player) || !joined(player)) return;
+        event.setUseBlock(TriState.FALSE);
+        if (event.getHand() == InteractionHand.MAIN_HAND && platform.portal(engine, player, event.getHitVec())) {
+            event.setCancellationResult(InteractionResult.SUCCESS);
+            event.setCanceled(true);
+        }
     }
 
     @SubscribeEvent public void pickup(ItemEntityPickupEvent.Pre event) {

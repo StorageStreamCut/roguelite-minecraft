@@ -36,7 +36,7 @@ public final class UiReview {
     private int stage, claimedStage, previewIndex, station, stationSince;
     private ChoiceKey folded;
     private static final String[] PREVIEWS = {"warrior", "ranger", "mage", "priest"};
-    private static final Panel[] STATIONS = {Panel.ARMORY, Panel.TRAINING,
+    private static final Panel[] STATIONS = {Panel.ARMORY,
             Panel.CHALLENGES, Panel.TAILOR, Panel.RELICS};
 
     private UiReview(Minecraft mc) {
@@ -144,12 +144,11 @@ public final class UiReview {
                     delay(9);
                     return;
                 }
-                if (!input.interact("Начать забег")) return;
+                if (!input.lobbyGate(false)) return;
+                input.stop();
             }
             case 8 -> {
-                if (view.panel() != Panel.PORTAL) return;
-                if (!pair("portal")) return;
-                if (!input.click("Начать")) return;
+                if (!pair("portal") || !input.lobbyGate(true)) return;
             }
             case 9 -> {
                 if (r.phase() != Phase.ACTIVE_NODE) return;
@@ -353,28 +352,25 @@ public final class UiReview {
             if (input.click("Завершить покупки")) delay(10);
             return;
         }
-        if (shop == 0) {
+        if (shop == 0 || shop == 2) {
+            if (shop == 0 && !pair("shop")) return;
+            if (shop == 2 && view.run().wallet() != before)
+                throw new IllegalStateException("Escape did not cancel purchase");
             var item = view.options().stream().filter(o -> o.enabled() && o.target().equals(NONE))
                     .findFirst().orElseThrow();
             before = view.run().wallet();
             cost = item.price();
             if (!input.click(item.name())) return;
         } else if (shop == 1) {
-            if (!pair("shop")) return;
-            key(GLFW.GLFW_KEY_ENTER);
-        } else if (shop == 2) {
-            if (!pair("confirm")) return;
+            if (!pair("offer")) return;
             key(GLFW.GLFW_KEY_ESCAPE);
         } else if (shop == 3) {
-            if (view.run().wallet() != before || !input.click("Купить"))
-                throw new IllegalStateException("Escape did not cancel purchase");
-        } else if (shop == 4) {
-            if (!input.click("Подтвердить")) throw new IllegalStateException("Missing payment button");
+            input.confirmBuy();
         } else {
             if (view.run().wallet() == before) return;
             if (view.run().wallet() != before - cost) throw new IllegalStateException("Wrong debit");
             if (!pair("paid")) return;
-            LastCitadel.LOG.info("LC_UI confirmed balance={} cost={} left={}", before, cost, view.run().wallet());
+            LastCitadel.LOG.info("LC_UI paid balance={} cost={} left={}", before, cost, view.run().wallet());
             bought = true;
         }
         shop++;

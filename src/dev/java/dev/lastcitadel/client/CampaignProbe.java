@@ -153,11 +153,11 @@ final class CampaignProbe {
                 .min(Comparator.comparingInt(n -> priority(n.type(), me))).orElseThrow();
         require(target.layer() == path.size(), "Layer skipped");
         if (!(mc.screen instanceof RouteScreen map)) return;
-        var star = RouteLayout.place(nodes, map.width, map.height).stream()
+        var star = RouteLayout.place(nodes, map.area.width(), map.area.height()).stream()
                 .filter(s -> s.node().id() == target.id()).findFirst().orElseThrow();
-        if (preview(tick, button -> button.getX() + button.getWidth() / 2 == star.x()
-                && button.getY() + button.getHeight() / 2 == star.y())) return;
-        if (!map.mouseClicked(star.x(), star.y(), 0)) return;
+        int x = map.area.x(star.x()), y = map.area.y(star.y());
+        if (preview(tick, button -> button.getRectangle().containsPoint(x, y))) return;
+        if (!map.mouseClicked(x, y, 0)) return;
         input.stop();
         shot.accept("map-" + run.stage());
         LastCitadel.LOG.info("LC_TEST campaign map={} options={} next={} type={} wallet={}",
