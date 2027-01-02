@@ -1,8 +1,8 @@
 # QA-A01.2 · Витрина над торговцем
 
-**WAITING_FOR_APPROVAL · 02.01.2027** · [Код a2a22881](https://github.com/StorageStreamCut/roguelite-minecraft/commit/a2a228817c4aba51031a6200b2f4deb994f53dde) · [Протокол и SHA](checks.md) · [Release Assets](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/qa-a01-2-shop-a2a22881) · [SHA256SUMS](SHA256SUMS)
+**APPROVED · 02.01.2027** · [Код a2a22881](https://github.com/StorageStreamCut/roguelite-minecraft/commit/a2a228817c4aba51031a6200b2f4deb994f53dde) · [Протокол и SHA](checks.md) · [Release Assets](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/qa-a01-2-shop-a2a22881) · [SHA256SUMS](SHA256SUMS)
 
-Решение требуется только по правкам витрины, карточки и выхода через портал. [Одобрение исходного показа](https://github.com/StorageStreamCut/roguelite-minecraft/commit/5a9fdbdda18514100beef576edfe41e9cd9b60c1) сохранено.
+Владелец одобрил [показ `65362664a030958f79d189c054c0e34c3aed23bb`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/65362664a030958f79d189c054c0e34c3aed23bb) на коде `a2a22881` — витрину над торговцем, карточку покупки и выход через портал. [Одобрение исходного показа](https://github.com/StorageStreamCut/roguelite-minecraft/commit/5a9fdbdda18514100beef576edfe41e9cd9b60c1) сохранено.
 
 ## С чего начать
 

@@ -1,10 +1,10 @@
 # QA-A01.2 · Протокол проверки витрины
 
-**WAITING_FOR_APPROVAL · 02.01.2027** · [Сборка из a2a22881](https://github.com/StorageStreamCut/roguelite-minecraft/commit/a2a228817c4aba51031a6200b2f4deb994f53dde) · [Записи и исходные PNG](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/qa-a01-2-shop-a2a22881) · [Опись с SHA-256 и событиями клиентов](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/qa-a01-2-shop-a2a22881/QA-A01.2-a2a22881-manifest.json)
+**APPROVED · 02.01.2027** · [Сборка из a2a22881](https://github.com/StorageStreamCut/roguelite-minecraft/commit/a2a228817c4aba51031a6200b2f4deb994f53dde) · [Записи и исходные PNG](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/qa-a01-2-shop-a2a22881) · [Опись с SHA-256 и событиями клиентов](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/qa-a01-2-shop-a2a22881/QA-A01.2-a2a22881-manifest.json)
 
 ## Что проверялось
 
-Цель приёмки — витрина над NPC, карточка одного предложения и выход через портал в торговом зале. Прежнее [одобрение QA-A01.2](https://github.com/StorageStreamCut/roguelite-minecraft/commit/5a9fdbdda18514100beef576edfe41e9cd9b60c1) относится к показу `828e542a` на коде `25b6b113`. В этой передаче меняются только доказательства и документация. Правки витрины ждут отдельного решения.
+Цель приёмки — витрина над NPC, карточка одного предложения и выход через портал в торговом зале. Прежнее [одобрение QA-A01.2](https://github.com/StorageStreamCut/roguelite-minecraft/commit/5a9fdbdda18514100beef576edfe41e9cd9b60c1) относится к показу `828e542a` на коде `25b6b113`. В этой передаче меняются только доказательства и документация. Владелец одобрил [показ `65362664a030958f79d189c054c0e34c3aed23bb`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/65362664a030958f79d189c054c0e34c3aed23bb) на коде `a2a22881` в полном объёме этой проверки.
 
 | Контрольная точка | Значение |
 |---|---|
