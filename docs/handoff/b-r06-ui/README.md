@@ -1,6 +1,8 @@
 # B-R06 · Меню Хольта с первого ПКМ
 
-**WAITING_FOR_APPROVAL · 02.01.2027**
+**APPROVED · 02.01.2027**
+
+Владелец одобрил исправленное меню Хольта по [показу `c75a2b97`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/c75a2b974c0a6d70f489cf0af7b7766d37ebd8dc).
 
 [Ролик, 8 с · MP4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-b-r06-ui/LastCitadel-B-R06-Holt-UI.mp4) · [Кадры](index.html) · [Проверки и SHA](checks.md) · [Передача A](https://github.com/StorageStreamCut/roguelite-minecraft/blob/feature/gameplay-content/docs/contracts.md#b-r06--обслуживание-у-хольта-в-медной-звезде)
 
@@ -26,6 +28,6 @@
 
 - [Сборка интерфейса B](https://github.com/StorageStreamCut/roguelite-minecraft/commit/a7adc13af28610ed1c54fba8b920a85f039effac) меняет экран стенда и подсказку при наведении. Прежнее видео с разговором остаётся [в архиве](https://github.com/StorageStreamCut/roguelite-minecraft/tree/e67735185ab37444cf03138de87e956be1185286/docs/handoff/b-r06). Для оценки текущего интерфейса использовать ролик выше.
 - При успешном `claim()` для Хольта показать список сразу. `words()` и имя жителя не выводить в качестве заголовка. Координаты привязать к проекции Хольта, при нехватке места сменить сторону. Закрытие по Esc, ЛКМ вне списка или при отходе сохраняет заказ. Снятие доступно через ПКМ по выбранной строке или Delete.
-- Каталог, длительность и величина эффектов, личный резерв и правило одной замены сохранены. [Два клиента](loopback.txt) проверяют личный выбор и имитацию списания. Рабочий экран, хранение в сессии, подтверждённый старт, действие бонуса и очистка остаются за A после решения владельца.
+- Каталог, длительность и величина эффектов, личный резерв и правило одной замены сохранены. [Два клиента](loopback.txt) проверяют личный выбор и имитацию списания. Рабочий экран, хранение в сессии, подтверждённый старт, действие бонуса и очистка остаются за A.
 
 Локально открыть `D:\LastCitadel-B\build\BR06-UI\index.html`. В этой же папке лежит MP4, а в `originals\raw` на ПК владельца — 240 исходных PNG. В Git входят компактные WebP, журналы проверок и контрольные суммы. [Релиз](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/media-b-r06-ui) привязан к проверенному коду.

@@ -2,6 +2,8 @@
 
 [Обзор](README.md) · [Видео](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-b-r06-ui/LastCitadel-B-R06-Holt-UI.mp4) · [Один клиент](ui.txt) · [Два клиента](loopback.txt) · [Суммы файлов ревью](SHA256SUMS)
 
+**APPROVED · 02.01.2027.** Владелец одобрил исправленное меню Хольта по [показу `c75a2b97`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/c75a2b974c0a6d70f489cf0af7b7766d37ebd8dc). Решение относится к меню на стенде B. Интеграция в основную сборку остаётся за A.
+
 ## Исходники и стенд
 
 В начале проверки HEAD ветки `feature/gameplay-content`, `origin/feature/gameplay-content`, удалённая ветка и тег [media-b-r06-ui](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/media-b-r06-ui) совпали с [`a7adc13af28610ed1c54fba8b920a85f039effac`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/a7adc13af28610ed1c54fba8b920a85f039effac). Дерево было чистым. Тег обозначает проверенный интерфейс. Отчёт и кадры добавлены позже.
