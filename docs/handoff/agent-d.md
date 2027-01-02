@@ -1,5 +1,15 @@
 # LastCitadel · Агент D
 
+## D-M01 · Утопший тюремщик
+
+**WAITING_FOR_APPROVAL** · 02.01.2027 · `feature/mob-art-jailer` · [содержимое `8e641bf5efcc9217ff8f46cbe5bb9ca451ceacdc`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/8e641bf5efcc9217ff8f46cbe5bb9ca451ceacdc) от одобренного D-R05 `7b32666fd2f357df06fb0af7601c261e119d85fe`.
+
+[Четыре ракурса с игроком, SHA-256 и проверки](d-m01/README.md) · [1×](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-d-m01/D-M01-Grey-Noon-1x.mp4) · [0,25×](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-d-m01/D-M01-Grey-Noon-025x.mp4) · [исходники, figure и контракт B](../../art/d-m01/README.md).
+
+Один обычный моб `lastcitadel:drowned_jailer`. Сверены D-R05, C-R04/C-R05 и M-R01 v2.1. Blender 5.3.1: высота 2,254 блока, нейтраль, 32 кости, 209 кубоидов, UV и подошвы проверены; на 145+201 отсчётах дрейф опоры < 0,0000004 блока. В Minecraft Grey Noon сняты нейтраль, idle и пять шагов, камера фиксирована. Видео только в Release Assets `media-d-m01`, обе SHA-256 совпали. Проверены состав и CRC локальных JAR. Интеграция в бой и runtime не выполнялись. Для B нужен иерархический путь чтения figure. Смерть — по контракту M, исчезновение в пепле.
+
+**Чекпоинт.** Копия `C:/Users/Vergi/LC-D-M01`, материалы стенда `%LOCALAPPDATA%/Temp/opencode/lc-d-m01/d-m01/{neutral,take01}`. Клиенты завершены. В профилях стенда сохранены Fast, 10 FPS, 2 чанка, минимальные частицы. Контекст `6084d510`: карточка D предшествует D-R05, ориентир — фактический HEAD и эта передача. В чекпоинте меняется только `docs/handoff/agent-d.md`. Блокеров показа нет. Ждать решения владельца по первой модели; новые мобы и анимации требуют отдельного назначения.
+
 ## D-R05 · Гарнизон Прилива
 
 **APPROVED** · 02.01.2027 · `feature/npc-art` · [Модели и шесть кадров `a2800799bca6e7cb1348640e04ac1e14f08a36f2`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/a2800799bca6e7cb1348640e04ac1e14f08a36f2)
