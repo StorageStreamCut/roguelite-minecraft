@@ -1,0 +1,16 @@
+{
+  "fps": 60,
+  "segments": {
+    "walk": 48,
+    "attack": 129
+  },
+  "attackContact": 39,
+  "attackIntervals": 129,
+  "sourceFigureSha256": "693c7e3f5537da566999ae77733fa75c369e1fa70a3f94aa25fe598593453587",
+  "sourceTextureSha256": "d83c409749d9f5b90afb11c87bb15af823344af10c96436b30c6c32978d59978",
+  "planFrames": 548,
+  "models": [
+    "v2.1",
+    "v3-trial"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "captureFrames": 548,
+  "rawSha256": "ebcdb12b2b950bb2b89c770f6efd42e55a7fb43c39f8683facb50af89b6756b8",
+  "outputs": {
+    "M-R01-v3-trial-heavy-walk.mp4": {
+      "frames": 360,
+      "seconds": 12.0,
+      "bytes": 2382351,
+      "sha256": "629e461db990de595c0088110938a44958d7306f77e09989c4d2027115d58a4d"
+    },
+    "M-R01-v3-trial-one-handed-strike.mp4": {
+      "frames": 325,
+      "seconds": 10.83,
+      "bytes": 1107299,
+      "sha256": "4edcf02c172a6920409c087f104386c900fa4520db4eb8885b54c74fc4b0a953"
+    }
+  },
+  "layout": "v2.1 left / v3 right; 1x section followed by 0.25x section"
+}
