@@ -1,0 +1,27 @@
+{
+  "stage": "M-R01/v2.1-review",
+  "status": "WAITING_FOR_APPROVAL",
+  "v1Review": "a076e804ce1610de7fb2433fa02f3ff80f079520",
+  "v1Rejected": "7fe30f24ba0f3446ee5fc8c29785a0861a28f0ea",
+  "resumeSha": "2673511fbc98045f705e476ebc8943e39f252f05",
+  "v2Superseded": "3d887db4fa26fe47781df4f322be11e22ce155d2",
+  "v2Checkpoint": "3d59ffa7c52591d3fce51aa65ddd685f9cba1236",
+  "contentSha": "17455552d5b55c0f27e815e000f3955a39c4f501",
+  "branch": "feature/mob-art",
+  "baseSha": "0df3a7271aa236572f5843d63819e8f6a400a4a3",
+  "standSha": "3aec3d23f6c339e1c43f4cd310faa9e56c6330de",
+  "bReviewedSha": "8aff0c7cad0497844c117046ee19d8a34dc2be93",
+  "cSha": "157528acf01354325530a292bde18984a05870c6",
+  "sha256": {
+    "atlas": "d83c409749d9f5b90afb11c87bb15af823344af10c96436b30c6c32978d59978",
+    "figureLF": "693c7e3f5537da566999ae77733fa75c369e1fa70a3f94aa25fe598593453587",
+    "motionLF": "0bb59405b0d59df51798bbff14353f227ae2cc493d1a2327a20be8d427191bfa"
+  },
+  "release": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/media-m-r01-v2-1",
+  "checksums": "docs/handoff/agent-m/v2/SHA256SUMS",
+  "done": ["v1 retained; visual rejected", "512px paint + relief; 492 UV faces", "v2.1: fixed crest clipping, 269 stitch sites checked", "8 unchanged clips, 641 contact poses, 4487 Blender matrices", "LC-M Grey Noon 1382 frames, 8 paired views, 4 attack angles", "B JAR scope checked", "QA-I03: decoded 683 + 2732 frames; HTTPS downloads verified against SHA-256"],
+  "paths": ["art/m-r01/v2", "art/m-r01/export/motion/soldier.json", "docs/handoff/agent-m/v2", ".m-local/desktop.py", ".m-local/film/capture/film.rgba", ".m-local/media-v2-1"],
+  "todo": ["Await owner's visual decision on v2.1. No production hookup, pool changes or additional mobs."],
+  "integrationNote": "B runtime takes logical 128 UVs with 512px PNG. B offline validator expects a 128px PNG; coordinate any change with B after approval.",
+  "next": "python -B art/m-r01/v2/inspect_asset.py"
+}
