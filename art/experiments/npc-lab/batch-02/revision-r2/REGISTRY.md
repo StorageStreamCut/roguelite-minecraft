@@ -9,7 +9,7 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 |---|---|---|---|
 | LAB-003 | Рута | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-004 | Марек | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
-| LAB-005 | Весна | IN_PROGRESS · INTERNAL PASS 6/6 | Motion/art passed; final videos and draft assets pending |
+| LAB-005 | Весна | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-006 | Ада | IN_PROGRESS | All six now revising beekeeper protective gear, weight and craft gestures |
 | LAB-007 | Мара | IN_PROGRESS | Waiting for internal LAB-006 review |
 | LAB-008 | Иво | IN_PROGRESS | Waiting for internal LAB-007 review |
@@ -28,7 +28,7 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 ## Checkpoint · LAB-005 C / V4
 
 - [C source](npc-005-glassblower/), exact `.blend` `5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033`, `.bbmodel` `260e79f246bc934ce07293a648708d625d93a5783a1c865fafcb9e2af26ed879`, shape `7b421a17`, UV `be323107`, atlas `06d46f40`, motion `8e8e9eb6`. [Six-role acceptance](npc-005-glassblower/review/acceptance.json). QA independently decoded all 468 continuous frames at 24 fps and reviewed 20 phases.
-- Returned and corrected hand/forearm binding, glass bottle covering face, pole collisions and blowpipe visibility. Clear distinctive full-body and optical gestures in actual Blender; [fixed-scale 003–005 lineup](npc-005-glassblower/review/005-r2-lineup-003-005.webp). Source gate passed; 005 final MP4 encoding and transfer still pending. All six now advance to 006.
+- Returned and corrected hand/forearm binding, glass bottle covering face, pole collisions and blowpipe visibility. Clear distinctive full-body and optical gestures in actual Blender; [fixed-scale 003–005 lineup](npc-005-glassblower/review/005-r2-lineup-003-005.webp). Source gate passed; 005 three MP4s fully decoded, transfer and draft assets verified. [Recording hashes](npc-005-glassblower/review/recordings.json). All six now advance to 006.
 
 ## LAB-003 media
 
@@ -47,6 +47,14 @@ Draft assets; access for the repository owner, not publicly published.
 Draft assets; access for the repository owner, not publicly published.
 
 [Per-clip exact source registry](CLIPS.json): duration, canonical per-clip digest and internal review state.
+
+## LAB-005 media
+
+- [NPC-005-Vesna-R2-1x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-005-Vesna-R2-1x.mp4) — asset `987978636`, 1,529,041 bytes, `sha256:0ef1d9ef679c3fe3d705569ccee2b039ba93ce3c0e5bc4952b6cced048e467a3`.
+- [NPC-005-Vesna-R2-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-005-Vesna-R2-025x.mp4) — asset `987979225`, 3,028,921 bytes, `sha256:5fee7f5a408f8fbe95d1baf418cc49927e010428e1659bc9eef8c027a55b3b79`.
+- [NPC-005-Vesna-R2-Feet-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-005-Vesna-R2-Feet-025x.mp4) — asset `987979835`, 476,175 bytes, `sha256:b2e9ab65b225e95b6c276044aa852c51e336e0765e63085ded524cbe538317fd`.
+
+Draft assets; access for the repository owner, not publicly published.
 
 ## Owner's quality gate
 Each role examines actual D-R01–R04 .blend/.bbmodel/atlases, authentic 1×/0.25× D videos, approved walk-v2 actual source and playback, and prior Batch 02 footage before authoring. Differences in height and build must be visibly structural (not uniform scaled torsos); layered geometry and directional texture/materials, individual front/back/profile/three-quarter silhouettes. Every character's idle/start/walk/stop/turn and occupation actions revised with visible weight transfer, head/torso engagement, secured props, heel/toe contact, individual cadence, no masking by camera. Matched before/after, common light and scale, full body and close feet, normal and quarter speed. Clearly label Blender vs native Minecraft. Store source/compact images/hashes and verified release asset references; MP4 never in Git. Each NPC's handoff will record all six sign-offs and exact remaining limitations.

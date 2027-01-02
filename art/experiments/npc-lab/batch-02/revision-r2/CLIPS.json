@@ -175,7 +175,7 @@
       "source_sha256": "5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033",
       "motion_sha256": "8e8e9eb6eb3cd87ef3f7cf78c7e132232e48b002975a793955a1663fee975974",
       "internal_review": "PASS_6_OF_6",
-      "status": "IN_PROGRESS",
+      "status": "WAITING_FOR_APPROVAL",
       "owner_approval": "NOT_GRANTED",
       "clips": {
         "idle": {
@@ -214,8 +214,45 @@
           "sha256": "da96764080f2bc047bdef741c9ad8a5d516dbcfe08c60a313093b7072a99a787"
         }
       },
-      "recordings": [],
-      "next_step": "Complete video packaging and draft release assets"
+      "recordings": [
+        {
+          "file": "NPC-005-Vesna-R2-1x.mp4",
+          "sha256": "0ef1d9ef679c3fe3d705569ccee2b039ba93ce3c0e5bc4952b6cced048e467a3",
+          "bytes": 1529041,
+          "fully_decoded": true,
+          "expected_seconds": 27.916666666666668,
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1",
+          "duration": "27.916667",
+          "nb_frames": "670"
+        },
+        {
+          "file": "NPC-005-Vesna-R2-025x.mp4",
+          "sha256": "5fee7f5a408f8fbe95d1baf418cc49927e010428e1659bc9eef8c027a55b3b79",
+          "bytes": 3028921,
+          "fully_decoded": true,
+          "expected_seconds": 111.66666666666667,
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1",
+          "duration": "111.666667",
+          "nb_frames": "2680"
+        },
+        {
+          "file": "NPC-005-Vesna-R2-Feet-025x.mp4",
+          "sha256": "b2e9ab65b225e95b6c276044aa852c51e336e0765e63085ded524cbe538317fd",
+          "bytes": 476175,
+          "fully_decoded": true,
+          "expected_seconds": 10.666666666666666,
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1",
+          "duration": "10.666667",
+          "nb_frames": "256"
+        }
+      ],
+      "next_step": "Owner review after complete batch"
     }
   }
 }
