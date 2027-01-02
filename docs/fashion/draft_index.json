@@ -3976,6 +3976,966 @@
         "neg_scale": 0,
         "bad_uv": 0
       }
+    },
+    "bondage_strap_cargo": {
+      "num": 34,
+      "code": "F03-04",
+      "id": "bondage_strap_cargo",
+      "name_ru": "Бондаж-карго с поперечными стропами",
+      "category": "cargo_tech",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 13,
+      "tris": 156,
+      "bbox_min": [
+        -6.92,
+        0.15,
+        -2.96
+      ],
+      "bbox_max": [
+        6.92,
+        13.5,
+        2.96
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/bondage_strap_cargo.bbmodel",
+        "blend": "art/fashion/sources/bondage_strap_cargo.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/bondage_strap_cargo.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/bondage_strap_cargo.png",
+        "render_4view": "docs/handoff/fashion/renders/bondage_strap_cargo.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "1a01b3595fddbfddd53995956f02d7750a1b4c41ae0a4b2bc320bb5d5b41539a",
+        "figure_json": "b021c152f5058faf2a114dcecea759c9a997734267251c2356b442bafe0fdd00",
+        "texture": "9cef32707f5e9b5b6fc8ebb8dca6303a80685bfb222f229ff0634231c5b05fca",
+        "blend": "7331d77acc4656e7496ef176beea1dc0010647518fc222479daf0f320f87c87a",
+        "render_4view": "ed3859782fcc1d17ffdecbc8da9eb5bd18c390203b6b30e254ca24dfa8465b8a"
+      },
+      "blend_bytes": 115106,
+      "blender_qa": {
+        "tris": 156,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "camo_woodland_baggy": {
+      "num": 35,
+      "code": "F03-05",
+      "id": "camo_woodland_baggy",
+      "name_ru": "Мешковатые камуфляжные карго",
+      "category": "cargo_tech",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 21,
+      "tris": 252,
+      "bbox_min": [
+        -7.62,
+        0.0,
+        -4.29
+      ],
+      "bbox_max": [
+        7.62,
+        13.5,
+        3.26
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/camo_woodland_baggy.bbmodel",
+        "blend": "art/fashion/sources/camo_woodland_baggy.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/camo_woodland_baggy.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/camo_woodland_baggy.png",
+        "render_4view": "docs/handoff/fashion/renders/camo_woodland_baggy.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "c0d9c2ccd85b1289495c016afbe4ba9a425c8d1fcc9311b41edb053a83fc2416",
+        "figure_json": "36a3bed9c6f13ac77a74c34bead1d2a330a415d683b4309ce11145da11c83f3b",
+        "texture": "882d7f1a24863a2aba45bffb83b67758862429a7c6f1932cbb23fe4ca78b473d",
+        "blend": "018b8530360751a750faaf6f130c02152052fcfef667a614468d1b02b8fc36a6",
+        "render_4view": "e6dae7da0e7c61ba1db6633199e83de989e5024aa191bcaf92710aa858d4d619"
+      },
+      "blend_bytes": 118068,
+      "blender_qa": {
+        "tris": 252,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "accordion_zip_cargo": {
+      "num": 36,
+      "code": "F03-06",
+      "id": "accordion_zip_cargo",
+      "name_ru": "Карго с молниями-гармошками",
+      "category": "cargo_tech",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 13,
+      "tris": 156,
+      "bbox_min": [
+        -6.62,
+        0.15,
+        -3.23
+      ],
+      "bbox_max": [
+        6.62,
+        13.5,
+        2.83
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/accordion_zip_cargo.bbmodel",
+        "blend": "art/fashion/sources/accordion_zip_cargo.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/accordion_zip_cargo.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/accordion_zip_cargo.png",
+        "render_4view": "docs/handoff/fashion/renders/accordion_zip_cargo.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "7550ffa8a202663fdd95b25f71f21395221d5a5b1b8fe29e5d7127d8e4245e69",
+        "figure_json": "e9ed7b8233903745cbf26a26a2f6a03ed4a10ff12e18bbd35c84fe3894dea518",
+        "texture": "95b981dbf92dbb5264248fbf23ce44fe1dc863799471dfbd6f004b55427e04f0",
+        "blend": "4fdf83de7c341440baf1349ca5e08dece25d7855658d2e209cb4d66971eed57c",
+        "render_4view": "ea7867ad61721538fd370b33a26701a8d966ef53918eed6a4915833cac3c69a3"
+      },
+      "blend_bytes": 112864,
+      "blender_qa": {
+        "tris": 156,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "snow_ripstop_cargo": {
+      "num": 37,
+      "code": "F03-07",
+      "id": "snow_ripstop_cargo",
+      "name_ru": "Бело-дымчатые снежные парашютки",
+      "category": "cargo_tech",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 11,
+      "tris": 132,
+      "bbox_min": [
+        -7.92,
+        0.75,
+        -3.86
+      ],
+      "bbox_max": [
+        7.92,
+        13.5,
+        3.39
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/snow_ripstop_cargo.bbmodel",
+        "blend": "art/fashion/sources/snow_ripstop_cargo.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/snow_ripstop_cargo.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/snow_ripstop_cargo.png",
+        "render_4view": "docs/handoff/fashion/renders/snow_ripstop_cargo.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "c03fb2baf676404d01d39299b17cf6becb64fa5f45515392bda311b83842a87c",
+        "figure_json": "3efbdb00d63834705d0dbe828b6cd326ed29b45ca06a3e7695451fa304211891",
+        "texture": "c4f823c28ef3c674d0e1a29e2b21826cfad8ba90212f341f8b777163307932d2",
+        "blend": "db7c334fc63b41306f21f08397263d4bdb03aab4fbbab571cb5fcca8decbe3d5",
+        "render_4view": "4d631c0c26588fffb0aa3c76b7b3710cb2879d492f095059f08bfaf691fc3271"
+      },
+      "blend_bytes": 112144,
+      "blender_qa": {
+        "tris": 132,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "wrap_skirt_cargo": {
+      "num": 38,
+      "code": "F03-08",
+      "id": "wrap_skirt_cargo",
+      "name_ru": "Карго-брюки с передней панелью-фартуком",
+      "category": "cargo_tech",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 8,
+      "tris": 96,
+      "bbox_min": [
+        -7.03,
+        0.15,
+        -3.48
+      ],
+      "bbox_max": [
+        7.03,
+        13.5,
+        3.0
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/wrap_skirt_cargo.bbmodel",
+        "blend": "art/fashion/sources/wrap_skirt_cargo.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/wrap_skirt_cargo.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/wrap_skirt_cargo.png",
+        "render_4view": "docs/handoff/fashion/renders/wrap_skirt_cargo.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "224e4eb724b6f2ed8bc8b2f228386fb78f7c62642b422ecc91cb6850bd358d03",
+        "figure_json": "054518a70086c7951ff3792afcf782ede656c8857a5d3a3366f4c44d0ebb819e",
+        "texture": "12b77c249e0b2a6aa61ec38e18fe78823ed31d3a1311e15349db0ca970a89214",
+        "blend": "9bfb4b1344204db4e4f9cd70b894e4a0fb42c7e8f4e6e5f8b853fbdb7632e11c",
+        "render_4view": "3e12750d98390ad17bdd81c9519b148cec9781e830d08fcb784976af107fa22e"
+      },
+      "blend_bytes": 110697,
+      "blender_qa": {
+        "tris": 96,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "wide_canvas_fatigue": {
+      "num": 39,
+      "code": "F03-09",
+      "id": "wide_canvas_fatigue",
+      "name_ru": "Винтажные милитари-фатиги",
+      "category": "cargo_tech",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -7.12,
+        0.15,
+        -3.04
+      ],
+      "bbox_max": [
+        7.12,
+        13.5,
+        3.04
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/wide_canvas_fatigue.bbmodel",
+        "blend": "art/fashion/sources/wide_canvas_fatigue.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/wide_canvas_fatigue.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/wide_canvas_fatigue.png",
+        "render_4view": "docs/handoff/fashion/renders/wide_canvas_fatigue.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "e7a44d40e2e6c6f38669eaa841f16c76b6e4d80c4431c4b4193d7831e24e5fe2",
+        "figure_json": "925c216fba396464fa52b6fe096458468de33c66c009cae85aa3a7b4a38479a4",
+        "texture": "085b4d1199e7e74720bf7b35373071329901c575a52635103b533adea811e92c",
+        "blend": "6da442676a3e5a1016510fb49cdf2f3fc6a8c3e4b93d42332d85e3510e3ed2e8",
+        "render_4view": "ecc368ce89110dcbcb6d51002c2da01fb97b44dc49b73f76fdcac0f8398c99e5"
+      },
+      "blend_bytes": 110502,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "asym_pocket_shell": {
+      "num": 40,
+      "code": "F03-10",
+      "id": "asym_pocket_shell",
+      "name_ru": "Асимметричные shell-брюки",
+      "category": "cargo_tech",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 10,
+      "tris": 120,
+      "bbox_min": [
+        -6.83,
+        0.75,
+        -2.94
+      ],
+      "bbox_max": [
+        6.83,
+        13.5,
+        2.92
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/asym_pocket_shell.bbmodel",
+        "blend": "art/fashion/sources/asym_pocket_shell.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/asym_pocket_shell.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/asym_pocket_shell.png",
+        "render_4view": "docs/handoff/fashion/renders/asym_pocket_shell.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "d6dac638f1ea270b4ab48d9086d13fc115d3780bebc68e94d29816f77d483080",
+        "figure_json": "9668d07426d73cf25f7986948f1ad7417a4c87d6449ab907d2bad372f66c5534",
+        "texture": "28cc59ef708036609c282ec4dcca4d1a70df9daa05e506750cff7148368f297b",
+        "blend": "e275c83f906526daf113747888a5e6eb9fa4ee76320bb3baebf84393863f5a1c",
+        "render_4view": "a548652311bc0e52d72cee33577a5daf35b7f6556eff27bf67b597eab572b0bb"
+      },
+      "blend_bytes": 110552,
+      "blender_qa": {
+        "tris": 120,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "cordura_moto_cargo": {
+      "num": 41,
+      "code": "F03-11",
+      "id": "cordura_moto_cargo",
+      "name_ru": "Карго с защитой голени cordura",
+      "category": "cargo_tech",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 11,
+      "tris": 132,
+      "bbox_min": [
+        -7.22,
+        0.75,
+        -3.56
+      ],
+      "bbox_max": [
+        7.22,
+        13.5,
+        3.09
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/cordura_moto_cargo.bbmodel",
+        "blend": "art/fashion/sources/cordura_moto_cargo.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/cordura_moto_cargo.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/cordura_moto_cargo.png",
+        "render_4view": "docs/handoff/fashion/renders/cordura_moto_cargo.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "c3db32812933fde245a4d151ef1e50068525af3d9aaaa69e382bcac8f12653d1",
+        "figure_json": "e4f08be1a3abdac17cf8ebbd1618ce91bb692a7285fb545a82dde515e7bb092f",
+        "texture": "b06786e781577b36d6909cc4ff9553e2f25fd92985d5e5c0df8f18c84545054e",
+        "blend": "5210cc98cf39941e0a141876a927d106a70f019f73971fd8ba85cc4100a64105",
+        "render_4view": "fc3ea0d24114a0d3b549f612edc60d33038201fb3979c935f04b9acf5e37e51d"
+      },
+      "blend_bytes": 111183,
+      "blender_qa": {
+        "tris": 132,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "cropped_draw_cargo": {
+      "num": 42,
+      "code": "F03-12",
+      "id": "cropped_draw_cargo",
+      "name_ru": "Укороченные карго-бермуды ниже колена",
+      "category": "cargo_tech",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -7.72,
+        3.2,
+        -3.33
+      ],
+      "bbox_max": [
+        7.72,
+        13.5,
+        3.33
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/cropped_draw_cargo.bbmodel",
+        "blend": "art/fashion/sources/cropped_draw_cargo.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/cropped_draw_cargo.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/cropped_draw_cargo.png",
+        "render_4view": "docs/handoff/fashion/renders/cropped_draw_cargo.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "89a6a7664a4537ec65186b926fb938fa3dea42095c33efb2156d3ca132fcb7a5",
+        "figure_json": "f288ccfb781ee15c5fbbec6b43ee3651da5ea55c90f63e0f6abfb6cbf69a1e63",
+        "texture": "e968cb75c0ac51f9ff81626279da31bd6e923d21545ecf81494077347e520b3d",
+        "blend": "25c1e878af7222c8c79a8e359c108c3118832b0e8d717a75ab040f917c0d25ed",
+        "render_4view": "1597a3feb6d243604359cc69ee8dfdca4223e353129a4c6435f0143d4e5f5e66"
+      },
+      "blend_bytes": 113045,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "utility_d_ring_web": {
+      "num": 43,
+      "code": "F03-13",
+      "id": "utility_d_ring_web",
+      "name_ru": "Техно-брюки с подвесными карманами",
+      "category": "cargo_tech",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 15,
+      "tris": 180,
+      "bbox_min": [
+        -6.62,
+        0.15,
+        -3.23
+      ],
+      "bbox_max": [
+        6.62,
+        13.5,
+        2.83
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/utility_d_ring_web.bbmodel",
+        "blend": "art/fashion/sources/utility_d_ring_web.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/utility_d_ring_web.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/utility_d_ring_web.png",
+        "render_4view": "docs/handoff/fashion/renders/utility_d_ring_web.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "0a1bf71bf83013ec5803ba7ebf32b347489e1391f6f8ab2f454a98f811bd0a72",
+        "figure_json": "b6ea19bc3853e2c741490edeefdbb6701400b532be4191fffaf796797b8f93b5",
+        "texture": "9822284d924cd758b6be2ad35996c4f7c76db107771c6669933ae1cd3a9be806",
+        "blend": "962c26eca2f306c86d1c5bb50790d818e4c0e077ac056bf9b47927e17cd8c523",
+        "render_4view": "f204454b3ea627bf1a9a6bfe0d9df10ccff25f6ebe1e1e94256f077d6ac51cee"
+      },
+      "blend_bytes": 113896,
+      "blender_qa": {
+        "tris": 180,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "reflect_tape_para": {
+      "num": 44,
+      "code": "F03-14",
+      "id": "reflect_tape_para",
+      "name_ru": "Парашютки со светоотражающим кантом",
+      "category": "cargo_tech",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 19,
+      "tris": 228,
+      "bbox_min": [
+        -8.03,
+        0.0,
+        -4.46
+      ],
+      "bbox_max": [
+        8.03,
+        13.5,
+        3.43
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/reflect_tape_para.bbmodel",
+        "blend": "art/fashion/sources/reflect_tape_para.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/reflect_tape_para.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/reflect_tape_para.png",
+        "render_4view": "docs/handoff/fashion/renders/reflect_tape_para.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "490318b31338a1cfbe1a3ef74d349ad30d40890269d0ac9dac385607fa3e1a07",
+        "figure_json": "058dbfa5049875fe4fd51b9c2f0508237f710eec509285f6ab49b0c15b25b47c",
+        "texture": "598e92157681c83c9f02c5a03d03e4b8a5addce190591c5addceb2c56eeab991",
+        "blend": "07f39d408c0efad6a5667cdaac46ea85f95424c49ce6d1c2eafdbc0e5024131e",
+        "render_4view": "9366a6406e0c4094b0725dc6bb92cd2f333c98d479d635c4795e90bf11d491cd"
+      },
+      "blend_bytes": 118756,
+      "blender_qa": {
+        "tris": 228,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "wax_linen_field": {
+      "num": 45,
+      "code": "F03-15",
+      "id": "wax_linen_field",
+      "name_ru": "Полевые брюки из вощёного льна",
+      "category": "cargo_tech",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -7.22,
+        0.15,
+        -3.09
+      ],
+      "bbox_max": [
+        7.22,
+        13.5,
+        3.09
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/wax_linen_field.bbmodel",
+        "blend": "art/fashion/sources/wax_linen_field.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/wax_linen_field.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/wax_linen_field.png",
+        "render_4view": "docs/handoff/fashion/renders/wax_linen_field.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "86a6f4b988422ac7df06ac4f977749afdf6911ca7d2d8319dbea3520ea196a2a",
+        "figure_json": "517e8c67a2bc606fa0eee7a298f29695e5fd7aa2a582f8493a14f00388283774",
+        "texture": "fe6c5775ef664ac76354c827919849afb9424cef9b62913fc12732a58bff66a0",
+        "blend": "bd6e60d0307a17f193383e23083d5c21a17bf076bb20473d94761b7811b90de2",
+        "render_4view": "90f0ed8e9b12fe38b72bd6b57d2cfccc87d45ec21e0cf7a207a022de57a3344c"
+      },
+      "blend_bytes": 110425,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
     }
   }
 }
