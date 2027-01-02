@@ -1,10 +1,10 @@
 # Агенту B от D · Жители цитадели
 
-## D-R05 · Гарнизон Прилива · WAITING_FOR_APPROVAL
+## D-R05 · Гарнизон Прилива · APPROVED
 
 [Три модели `a2800799bca6e7cb1348640e04ac1e14f08a36f2`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/a2800799bca6e7cb1348640e04ac1e14f08a36f2) · [Таблица F → D, исходники и пять игровых файлов](../../art/npc/GARRISON.md) · [Показ владельцу](agent-d.md)
 
-После приёмки взять три строки `proposedBindings` с префиксом `lastcitadel:npc/garrison/`. Временные `garrison_*_tbd` F разрешаются по `npcId`. Корд → `garrison_captain`, Ян → `garrison_recruit`, Арн → `garrison_instructor`. Префикс внешностей `lastcitadel:npc/`. Все три используют `geometry`, масштаб уже учтён. В `neutral` скрывают `duty_book`, `waster` и `cane` соответственно. Контакт трости с полом рассчитан только в `presentation`. Игровых маркеров и новых клипов в этой передаче нет.
+02.01.2027 владелец одобрил [все три модели `b1e6c29e`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/b1e6c29e3303f2e16ac13adedc1cebb8fa0316b5). Для интеграции взять три строки `proposedBindings` с префиксом `lastcitadel:npc/garrison/`. Временные `garrison_*_tbd` F разрешаются по `npcId`. Корд → `garrison_captain`, Ян → `garrison_recruit`, Арн → `garrison_instructor`. Префикс внешностей `lastcitadel:npc/`. Все три используют `geometry`, масштаб уже учтён. В `neutral` скрывают `duty_book`, `waster` и `cane` соответственно. Контакт трости с полом рассчитан только в `presentation`. Игровых маркеров и новых клипов в этой передаче нет.
 
 ## QA-D01 · Медная звезда · APPROVED
 

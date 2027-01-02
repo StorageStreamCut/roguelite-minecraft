@@ -2,13 +2,13 @@
 
 ## D-R05 · Гарнизон Прилива
 
-**WAITING_FOR_APPROVAL** · 02.01.2027 · `feature/npc-art` · [Модели и шесть кадров `a2800799bca6e7cb1348640e04ac1e14f08a36f2`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/a2800799bca6e7cb1348640e04ac1e14f08a36f2)
+**APPROVED** · 02.01.2027 · `feature/npc-art` · [Модели и шесть кадров `a2800799bca6e7cb1348640e04ac1e14f08a36f2`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/a2800799bca6e7cb1348640e04ac1e14f08a36f2)
 
 [Локальная галерея](npc/garrison/index.html) · [Со спины](npc/garrison/rear.png) · [Нейтральная стойка рядом с игроком](npc/garrison/neutral.png) · [Исходники, ID и крепления](../../art/npc/GARRISON.md) · [Blender](../../art/npc/garrison.blend)
 
 ![Тренировочный двор. Слева направо — Корд, Ян, Арн. Кадр Minecraft](npc/garrison/front.png)
 
-**Владельцу:** оценить, различимы ли три роли без предметов в руках и читаются ли детали на общем плане. Крупные планы: [Корд с журналом](npc/garrison/captain.png), [Ян с учебным клинком](npc/garrison/recruit.png), [Арн с тростью](npc/garrison/instructor.png). В локальной галерее — клавиши 1–6, щелчок по кадру открывает масштаб 1:1.
+**Решение владельца:** 02.01.2027 одобрены все три модели из [передачи `b1e6c29e3303f2e16ac13adedc1cebb8fa0316b5`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/b1e6c29e3303f2e16ac13adedc1cebb8fa0316b5): [Корд с журналом](npc/garrison/captain.png), [Ян с учебным клинком](npc/garrison/recruit.png), [Арн с тростью](npc/garrison/instructor.png). В локальной галерее — клавиши 1–6, щелчок по кадру открывает масштаб 1:1.
 
 ### Результат и проверки
 
@@ -17,7 +17,7 @@
 - Съёмка через `Screenshot.takeScreenshot` в Minecraft Java 1.21.1, NeoForge 21.1.269, Java 21.0.13.1. Локальная копия `coop.1` с ресурсами D и стендом, скомпилированным ECJ. Открытие старого сохранения целиком завершилось по тайм-ауту; в игровом лобби подпись станции перекрывала модели. Для итоговых кадров использованы четыре файла регионов [B-R01 `4941b54`](https://github.com/StorageStreamCut/roguelite-minecraft/tree/4941b540f05b6a282775808e392d04c1a16eec25/art/tidewatch/world/LastCitadel-BR01) в отдельном Creative-профиле с новыми метаданными, без шейдеров. Клиент завершился штатно. В журнале были сообщения о расхождении версий LWJGL и нативных библиотек, звуках козьего рога и `Sampler2`. Ошибок загрузки моделей не обнаружено.
 - В проверочном JAR без стенда сверены CRC и все 14 ресурсов NPC, нет классов стенда, `fixture` и исходников. `git diff --check` прошёл. Проверены шесть PNG, переключение кадров и масштаб галереи. Context Mode работал локально через stdio; CLI Codex недоступен.
 
-**Границы:** статический клиентский показ. Анимация трости, интерактивные NPC, маршруты и кооп не проверялись. [Передача B](d-to-b.md) подготовлена для ревью. Дальше — решение владельца по трём моделям.
+**Границы:** статический клиентский показ. Анимация трости, интерактивные NPC, маршруты и кооп не проверялись. [Передача B для интеграции](d-to-b.md).
 
 ---
 
