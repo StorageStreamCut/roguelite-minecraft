@@ -1,0 +1,52 @@
+{
+  "id": "NPC-LAB-007",
+  "status": "WAITING_FOR_APPROVAL",
+  "source": {
+    "Mara.bbmodel": "e29ac88009dfa8600b3164392b398298eb4aeed4b526dc21f75015b131dda9eb",
+    "Mara.blend": "fb6db9dd2119313928238d6b8165c2c68901b6c8b091c6ffa1ff601aaf08a95b",
+    "Mara-atlas.png": "3cd75ff36ecdaa167f3ec0d86338b4f4947f53820129f37401056b9475e74ea9"
+  },
+  "review_engine": "Blender 4.3.2 Workbench, not Minecraft",
+  "source_samples": {
+    "native_fps": 96,
+    "frames": 1816
+  },
+  "clips_s": {
+    "idle": 3.2,
+    "start_walk": 2.6,
+    "walk": 1.3,
+    "stop_walk": 2.6,
+    "inspect_reeds": 3.8,
+    "silent_salute": 4.3
+  },
+  "media": [
+    {
+      "file": "NPC-007-Mara-1x.mp4",
+      "sha256": "8f0664439e2b61568da9a56355b51551bf5afe9b0b397108a38fe21de685d719",
+      "bytes": 998308,
+      "fully_decoded": true,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 640,
+      "avg_frame_rate": "24/1",
+      "duration": "18.916667",
+      "nb_frames": "454"
+    },
+    {
+      "file": "NPC-007-Mara-025x.mp4",
+      "sha256": "15fea565e9dec0c1fd1144c8132a77f274cc43b06a0d5d722bb26d95b5b38266",
+      "bytes": 2481612,
+      "fully_decoded": true,
+      "codec_name": "h264",
+      "width": 960,
+      "height": 640,
+      "avg_frame_rate": "24/1",
+      "duration": "75.666667",
+      "nb_frames": "1816"
+    }
+  ],
+  "limits": [
+    "No Minecraft runtime or Blockbench GUI test in this artist package.",
+    "Contact check is sampled, not an all-pairs collision proof."
+  ]
+}
