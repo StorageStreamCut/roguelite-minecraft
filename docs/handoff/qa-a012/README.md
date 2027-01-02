@@ -1,6 +1,8 @@
 # QA-A01.2 · Интерфейс и TideGate
 
-**WAITING_FOR_APPROVAL · 02.01.2027** · [Код `25b6b113`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/25b6b11390d7d1b63466c1d48d34d9fa2f64a41a) · [Протокол и версии](checks.md) · [10 роликов](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/qa-a01-2-25b6b113) · [71 пара PNG](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/qa-a01-2-25b6b113/QA-A01.2-25b6b113-screens.zip)
+**APPROVED · 02.01.2027** · [Код `25b6b113`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/25b6b11390d7d1b63466c1d48d34d9fa2f64a41a) · [Протокол и версии](checks.md) · [10 роликов](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/qa-a01-2-25b6b113) · [71 пара PNG](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/qa-a01-2-25b6b113/QA-A01.2-25b6b113-screens.zip)
+
+Владелец одобрил [показ `828e542a`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/828e542ade2a875eca8dae3cf19be2a05cdf3675) для QA-A01.2. В архивном протоколе сохранён статус на момент передачи материалов. Все 14 файлов релиза и их контрольные суммы остались прежними.
 
 ## Старт у настоящего портала
 
@@ -91,4 +93,4 @@
 - В архиве 142 исходных снимка из игры. В каждой паре есть кадр 1280 × 720 с GUI ×2 и кадр 1920 × 1080 с GUI ×4. Здесь приведены 20 компактных копий меньшего разрешения.
 - [Состав запусков и SHA-256 исходных кадров](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/qa-a01-2-25b6b113/QA-A01.2-25b6b113-manifest.json) · [Суммы файлов релиза](SHA256SUMS) · [Суммы WebP](previews.sha256) · [План проверки](../../test-plan.md#qa-a012).
 
-Проверенный код A — `25b6b11390d7d1b63466c1d48d34d9fa2f64a41a`. SHA-256 исходного JAR — `22f1b45e3413ef35f41f358d6a0cfec6d1df00ccdc11ca496cfad456ca8cca9b`. Все записи относятся к этой версии. Ждём решения владельца только по QA-A01.2.
+Проверенный код A — `25b6b11390d7d1b63466c1d48d34d9fa2f64a41a`. SHA-256 исходного JAR — `22f1b45e3413ef35f41f358d6a0cfec6d1df00ccdc11ca496cfad456ca8cca9b`. Все записи относятся к этой версии.

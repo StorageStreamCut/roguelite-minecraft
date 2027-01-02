@@ -1,14 +1,16 @@
 # Передача от A
 
-**QA-A01.2 · WAITING_FOR_APPROVAL · 02.01.2027**
+**QA-A01.2 · APPROVED · 02.01.2027**
 
-[Кадры Minecraft](qa-a012/README.md) · [Проверки, ограничения и точные SHA](qa-a012/checks.md) · [71 пара PNG](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/qa-a01-2-25b6b113/QA-A01.2-25b6b113-screens.zip) · [10 видео и опись](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/qa-a01-2-25b6b113) · [SHA256SUMS](qa-a012/SHA256SUMS) · [План проверки](../test-plan.md#qa-a012)
+Владелец одобрил [показ `828e542ade2a875eca8dae3cf19be2a05cdf3675`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/828e542ade2a875eca8dae3cf19be2a05cdf3675) для кода `25b6b11390d7d1b63466c1d48d34d9fa2f64a41a`. Решение относится только к QA-A01.2. Статусы QA-A01 и A-R06 остаются прежними.
+
+[Кадры Minecraft](qa-a012/README.md) · [Протокол на момент показа и точные SHA](qa-a012/checks.md) · [71 пара PNG](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/qa-a01-2-25b6b113/QA-A01.2-25b6b113-screens.zip) · [10 видео и опись](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/qa-a01-2-25b6b113) · [SHA256SUMS](qa-a012/SHA256SUMS) · [План проверки](../test-plan.md#qa-a012)
 
 Проверен [код A `25b6b11390d7d1b63466c1d48d34d9fa2f64a41a`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/25b6b11390d7d1b63466c1d48d34d9fa2f64a41a) на `feature/core-run`. [Предыдущий checkpoint](https://github.com/StorageStreamCut/roguelite-minecraft/commit/116ae8c04a0ffb67c36ebedcb870a945583ca209) изменил только передачу. Дерево `src` осталось `b0a5d14e1e8c8601403601354c20c7a724ef626a`. Исходный JAR имеет SHA-256 `22f1b45e3413ef35f41f358d6a0cfec6d1df00ccdc11ca496cfad456ca8cca9b`. Сохранены результаты 141/141 адресных JUnit и 45/45 GameTest. Состав JAR и хеши всех шести тестовых копий сверены повторно.
 
 Визуальная проверка завершена на копиях внешней Tidewatch-A. В сохранении `state25` после полного рестарта остался андезит `(0, 82, -24)`. В исходной карте на этом месте по-прежнему `lastcitadel:inn_flagstone`. В парном забеге до общей готовности получен `NOT_READY`. Сервер отклонил старт и выбор маршрута участником с `FORBIDDEN`. ПКМ готового лидера по реальному проёму запустил один общий забег. Для просмотра начните с [ролика 07](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/qa-a01-2-25b6b113/QA-A01.2-25b6b113-07-gate.mp4) и пар 45–47, 53–54.
 
-С журналами сверены записи игрового буфера и снимки в двух разрешениях, 1280 × 720 и 1920 × 1080. Повторная съёмка не потребовалась. Встречи ускорены, исходы вызваны сценарием. У ярких блоков падает контраст HUD, между залами видна догрузка, сразу после возрождения союзник закрывает обзор. Подробности и границы показа указаны в протоколе. B-R04, камера A-R08, экономика портного и черновики Gemini не подключены. Следующий шаг — решение владельца по QA-A01.2. Другие этапы не начинались.
+С журналами сверены записи игрового буфера и снимки в двух разрешениях, 1280 × 720 и 1920 × 1080. Повторная съёмка не потребовалась. Встречи ускорены, исходы вызваны сценарием. У ярких блоков падает контраст HUD, между залами видна догрузка, сразу после возрождения союзник закрывает обзор. Подробности и границы показа указаны в протоколе. B-R04, камера A-R08, экономика портного и черновики Gemini не подключены. Этап закрыт. Другие этапы не начинались.
 
 <details>
 <summary>Сохранение исходников перед визуальной проверкой</summary>
