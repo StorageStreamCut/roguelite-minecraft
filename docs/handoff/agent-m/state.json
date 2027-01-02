@@ -1,11 +1,12 @@
 {
-  "stage": "M-R01/contract",
+  "stage": "M-R01/in-game-review",
+  "checkpointSha": "151a811e027d6b49343617929ef6a6ea551031bc",
   "branch": "feature/mob-art",
   "baseSha": "0df3a7271aa236572f5843d63819e8f6a400a4a3",
   "standSha": "3aec3d23f6c339e1c43f4cd310faa9e56c6330de",
   "cSha": "157528acf01354325530a292bde18984a05870c6",
-  "done": ["AGENTS, TZ, ADR, QA-I03", "Revenant/SOLDIER and C identity", "Grey Noon map and reference frames", "Blender background and JDK 21"],
-  "paths": [".m-local/stand/art/knell/noon", "art/m-r01", "docs/handoff/agent-m"],
-  "todo": ["silhouettes", "rig and assets", "isolated capture", "Release videos", "B contract"],
-  "next": "git -C .m-local/stand status -sb"
+  "done": ["contract and skills", "3 silhouettes", "74 boxes and atlas", "8 clips + Blender QA and re-open", "isolated Grey Noon smoke"],
+  "paths": [".m-local/stand/art/knell/noon", ".m-local/record.ps1", "art/m-r01", "docs/handoff/agent-m"],
+  "todo": ["inspect real frames", "Release videos", "B contract"],
+  "next": "python -B art/m-r01/motion.py --check"
 }
