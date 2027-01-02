@@ -1,0 +1,130 @@
+{
+  "release": {
+    "id": 507515710,
+    "name": "NPC Lab - Batch 02 Revision R3 - IN_PROGRESS",
+    "tag_name": "npc-lab-batch02-r3",
+    "draft": true,
+    "prerelease": true,
+    "target_commitish": "2253beeb12c574c18d1f0204dd2590105fad939f",
+    "html_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/untagged-283407b8f5670363e659"
+  },
+  "sourceCommit": "bcd3f309b716bf3174989636e88f0b1e6df000ae",
+  "assets": [
+    {
+      "id": 989505449,
+      "name": "Ruta-R3-B-74af1c52-body-main-025x.mp4",
+      "size": 10119063,
+      "digest": "sha256:0e868793a03ac70662562d20038189f02189c368f85f7d11a7416e2ce00e20c0",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Ruta-R3-B-74af1c52-body-main-025x.mp4"
+    },
+    {
+      "id": 989505863,
+      "name": "Ruta-R3-B-74af1c52-body-main-1x.mp4",
+      "size": 3612009,
+      "digest": "sha256:0b5879a8f8bbc8726d61f3c06f8bd4883fe6b0911033118c3a229f32c2bd2937",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Ruta-R3-B-74af1c52-body-main-1x.mp4"
+    },
+    {
+      "id": 989506708,
+      "name": "Ruta-R3-B-74af1c52-buff-detail-025x.mp4",
+      "size": 2309635,
+      "digest": "sha256:0566d5c43541dcfaa9cb74296a2d58585fff36a3bdc2335bc0367ea54343e219",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Ruta-R3-B-74af1c52-buff-detail-025x.mp4"
+    },
+    {
+      "id": 989507097,
+      "name": "Ruta-R3-B-74af1c52-buff-detail-1x.mp4",
+      "size": 815343,
+      "digest": "sha256:3842d7fa51cc50a9e1e8107430fe642cce3aeeefb3a6fb2a35bcc662ee6aad09",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Ruta-R3-B-74af1c52-buff-detail-1x.mp4"
+    },
+    {
+      "id": 989507313,
+      "name": "Ruta-R3-B-74af1c52-feet-brake-turn-main-025x.mp4",
+      "size": 1277376,
+      "digest": "sha256:873d1d982f1e2c686d9575274f346792f14bf0145bc0cebff844348d45d1f099",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Ruta-R3-B-74af1c52-feet-brake-turn-main-025x.mp4"
+    },
+    {
+      "id": 989507607,
+      "name": "Ruta-R3-B-74af1c52-feet-brake-turn-right-025x.mp4",
+      "size": 1397252,
+      "digest": "sha256:3a044f72d3324b9552b2965141ff4298b4b4e917399f983c1fc233a6305515e3",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Ruta-R3-B-74af1c52-feet-brake-turn-right-025x.mp4"
+    },
+    {
+      "id": 989507708,
+      "name": "Ruta-R3-B-74af1c52-feet-walk-025x.mp4",
+      "size": 1198890,
+      "digest": "sha256:8ac7d01559ec084fc031064e49687e8a2d202b7ad5f7789aba8ae8013593e5dc",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Ruta-R3-B-74af1c52-feet-walk-025x.mp4"
+    },
+    {
+      "id": 989507906,
+      "name": "Ruta-R3-B-74af1c52-inspect-detail-025x.mp4",
+      "size": 1624270,
+      "digest": "sha256:a57f055b392a419e23a572108791c1ca64e2bbd52ac3550fe5fb90123c9a6183",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Ruta-R3-B-74af1c52-inspect-detail-025x.mp4"
+    },
+    {
+      "id": 989508032,
+      "name": "Ruta-R3-B-74af1c52-inspect-detail-1x.mp4",
+      "size": 576730,
+      "digest": "sha256:ba1685d9a6cc0a4c108e46000a59071713a67d688bb766fd951d0ed3ffc10cff",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Ruta-R3-B-74af1c52-inspect-detail-1x.mp4"
+    },
+    {
+      "id": 989508177,
+      "name": "Ruta-R3-B-74af1c52-path-main-025x.mp4",
+      "size": 1934984,
+      "digest": "sha256:11c5333de9f724b43346ddc716a65fb0c496f1113211f84d608efc9fec95e3ad",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Ruta-R3-B-74af1c52-path-main-025x.mp4"
+    },
+    {
+      "id": 989508276,
+      "name": "Ruta-R3-B-74af1c52-path-main-1x.mp4",
+      "size": 688852,
+      "digest": "sha256:2e4eb9807708fbcbf062899cebebff4c83fd3e28af4dd29eb574afc391497b67",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Ruta-R3-B-74af1c52-path-main-1x.mp4"
+    },
+    {
+      "id": 989508356,
+      "name": "Ruta-R3-B-74af1c52-path-right-025x.mp4",
+      "size": 2038562,
+      "digest": "sha256:25b188c3dfae8a8bd242468aee784b34661ceb5827fa87fe59f033ab83c06238",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Ruta-R3-B-74af1c52-path-right-025x.mp4"
+    },
+    {
+      "id": 989508660,
+      "name": "Ruta-R3-B-74af1c52-path-right-1x.mp4",
+      "size": 703784,
+      "digest": "sha256:f06ca399b26417e86f1a83532b25820300bc69ca774e4161244dbb06eb6d2ff1",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Ruta-R3-B-74af1c52-path-right-1x.mp4"
+    },
+    {
+      "id": 989508790,
+      "name": "NPC-003-Ruta-R3-B-74af1c52-native-evidence.zip",
+      "size": 7561813,
+      "digest": "sha256:b8a0769d4f74838ef1b5eb87ca6fc83f91c24a1288727239bef53c3345edaf97",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/NPC-003-Ruta-R3-B-74af1c52-native-evidence.zip"
+    }
+  ],
+  "verifiedTotalAssets": 25,
+  "preservedMaraAssets": 11,
+  "preservedR2Assets": 18,
+  "ownerApproval": "NOT_GRANTED"
+}
