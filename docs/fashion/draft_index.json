@@ -12209,6 +12209,1126 @@
         "neg_scale": 0,
         "bad_uv": 0
       }
+    },
+    "distressed_dad_cap": {
+      "num": 152,
+      "code": "F11-02",
+      "id": "distressed_dad_cap",
+      "name_ru": "Вытертая кепка с надрезанным козырьком",
+      "category": "headwear",
+      "slot": "head",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 2,
+      "tris": 24,
+      "bbox_min": [
+        -4.55,
+        27.7,
+        -7.9
+      ],
+      "bbox_max": [
+        4.55,
+        32.7,
+        4.8
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          -0.4
+        ],
+        "ranger": [
+          0,
+          0.6,
+          0.0
+        ],
+        "mage": [
+          0,
+          -2.6,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Передний выступ головы/груди Z=-7.9: проверить зазор с капюшоном Следопыта (Z=-6.64) и книгой Жреца.",
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/distressed_dad_cap.bbmodel",
+        "blend": "art/fashion/sources/distressed_dad_cap.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/distressed_dad_cap.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/distressed_dad_cap.png",
+        "render_4view": "docs/handoff/fashion/renders/distressed_dad_cap.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "0d59e8a01f480a503c66fc235fc65f66fc4061ac0c491397fdafbc900f842cda",
+        "figure_json": "8eca9a0cfdaa46631fc7113a14b180a1c921196345a517fcb8781bf520cc0ec2",
+        "texture": "d5cdd384d8aead2121737e8fdf0c98988a4693d49373948ae1d6665b9be2ca43",
+        "blend": "56b3f6389a0bd745ba35d2abfed012a95578ebb9ebdb2a96cd7416ac44afe129",
+        "render_4view": "ad1a7892910196eaeffac8082fb5d40953ba5fd264f6103d09b0b4ced0e3a3de"
+      },
+      "blend_bytes": 104393,
+      "blender_qa": {
+        "tris": 24,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "fur_ushanka_goth": {
+      "num": 153,
+      "code": "F11-03",
+      "id": "fur_ushanka_goth",
+      "name_ru": "Объёмная шапка-ушанка из длинного меха",
+      "category": "headwear",
+      "slot": "head",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -7.2,
+        22.2,
+        -6.1
+      ],
+      "bbox_max": [
+        7.2,
+        33.1,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          -0.4
+        ],
+        "ranger": [
+          0,
+          0.6,
+          0.0
+        ],
+        "mage": [
+          0,
+          -2.6,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/fur_ushanka_goth.bbmodel",
+        "blend": "art/fashion/sources/fur_ushanka_goth.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/fur_ushanka_goth.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/fur_ushanka_goth.png",
+        "render_4view": "docs/handoff/fashion/renders/fur_ushanka_goth.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "57ca5bccdc8194963f515c0df581b544ab61d5ece05579c0e945eb1ae3fb5ab0",
+        "figure_json": "765157cc4cb718a8211ec2822e8717f05d80f2f1929d17ba0a2495f4542ee379",
+        "texture": "09e136c49f30a5f1cfe747fe52fce2e7c96e8f572c941805aeaa7474c512b0c4",
+        "blend": "ad389a8c085931abaa283dd17c588c04ed3e70a564f7586938c731cad0edc53a",
+        "render_4view": "ab5ad1cbb3f4cc6b6021f5b70537402ac13c4731732e2377e983ee70f2144780"
+      },
+      "blend_bytes": 108256,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "bucket_denim_fray": {
+      "num": 154,
+      "code": "F11-04",
+      "id": "bucket_denim_fray",
+      "name_ru": "Широкополая джинсовая панама",
+      "category": "headwear",
+      "slot": "head",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -7.0,
+        27.7,
+        -7.0
+      ],
+      "bbox_max": [
+        7.0,
+        32.7,
+        7.0
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          -0.4
+        ],
+        "ranger": [
+          0,
+          0.6,
+          0.0
+        ],
+        "mage": [
+          0,
+          -2.6,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Спинной выступ Z=7.0: на Воине (меч Z=10.66) и Следопыте (колчан Z=8.72) нужен hide_back_gear.",
+        "Передний выступ головы/груди Z=-7.0: проверить зазор с капюшоном Следопыта (Z=-6.64) и книгой Жреца.",
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/bucket_denim_fray.bbmodel",
+        "blend": "art/fashion/sources/bucket_denim_fray.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/bucket_denim_fray.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/bucket_denim_fray.png",
+        "render_4view": "docs/handoff/fashion/renders/bucket_denim_fray.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "dd316f89b416e121cae24e975cf340629ee32af172515631c43c87adcde8d3ff",
+        "figure_json": "a51ac5d1bf7544fbf4ca625218a66474cfdfd02fb1c9a1dc877f0bc3395775a7",
+        "texture": "5a2c04b2f6bb00132fce77f8535aa5b4d3ab7fea98db998b774ade325c7f3b83",
+        "blend": "222c48f7e0582f6c8f1e2820636d1c291e12b84bd9fd85ef8aa29cd713e8c2ab",
+        "render_4view": "bdb8300f3e14218efa31f3a392cfe27aeef11c609f02aa360d8fba62a1747ef7"
+      },
+      "blend_bytes": 110010,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "cowl_storm_hood": {
+      "num": 155,
+      "code": "F11-05",
+      "id": "cowl_storm_hood",
+      "name_ru": "Отстёгивающийся техвир-капюшон с козырьком",
+      "category": "headwear",
+      "slot": "head",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 5,
+      "tris": 60,
+      "bbox_min": [
+        -5.2,
+        23.1,
+        -6.4
+      ],
+      "bbox_max": [
+        5.2,
+        33.2,
+        6.0
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          -0.4
+        ],
+        "ranger": [
+          0,
+          0.6,
+          0.0
+        ],
+        "mage": [
+          0,
+          -2.6,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Спинной выступ Z=6.0: на Воине (меч Z=10.66) и Следопыте (колчан Z=8.72) нужен hide_back_gear.",
+        "Передний выступ головы/груди Z=-6.4: проверить зазор с капюшоном Следопыта (Z=-6.64) и книгой Жреца.",
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/cowl_storm_hood.bbmodel",
+        "blend": "art/fashion/sources/cowl_storm_hood.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/cowl_storm_hood.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/cowl_storm_hood.png",
+        "render_4view": "docs/handoff/fashion/renders/cowl_storm_hood.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "fe931846007364bf3b8d3b501dcb14c881b6908fecfda2e29cecfeead386a992",
+        "figure_json": "90b51ecf847f8eed18b7b6ef51be04e48f8bb336caac070b2e4b0d81954d4b88",
+        "texture": "b1cc3cad59e12ed8dc5d857d7d87b72bab5f1261eaa602812fd997e0ec75841c",
+        "blend": "959da60ee9d395bded38232aa374efe0b280e0cac5202e98b802e9c5e9ce0d2d",
+        "render_4view": "c5335e3dfd393f14e901a9cd42ffeff907315f903b050185cb7330b311cf22a1"
+      },
+      "blend_bytes": 107348,
+      "blender_qa": {
+        "tris": 60,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "beanie_slouch_patch": {
+      "num": 156,
+      "code": "F11-06",
+      "id": "beanie_slouch_patch",
+      "name_ru": "Объёмная вытянутая бини с отворотом",
+      "category": "headwear",
+      "slot": "head",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -4.85,
+        27.7,
+        -4.85
+      ],
+      "bbox_max": [
+        4.85,
+        33.5,
+        6.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          -0.4
+        ],
+        "ranger": [
+          0,
+          0.6,
+          0.0
+        ],
+        "mage": [
+          0,
+          -2.6,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Спинной выступ Z=6.2: на Воине (меч Z=10.66) и Следопыте (колчан Z=8.72) нужен hide_back_gear.",
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/beanie_slouch_patch.bbmodel",
+        "blend": "art/fashion/sources/beanie_slouch_patch.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/beanie_slouch_patch.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/beanie_slouch_patch.png",
+        "render_4view": "docs/handoff/fashion/renders/beanie_slouch_patch.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "4261962eb6e2b2dfe67b5ecf6fc9ca24c0f5d3b8a1cbdcd149dec88ecb82f54c",
+        "figure_json": "f5df6cee2f29023325ea7e81e7e4058e48cc00323eb91408cb98385bf18ec752",
+        "texture": "7e415b405578ee6ccd9b375bd2eceab0b7bbc90afd41a8151cff0d3338a4b004",
+        "blend": "20c52f0cf4eb923621e3816691838a3de64b90e5607c3b7ce16d4bdd4d27fa8c",
+        "render_4view": "20111ef5479205deb9e6dda6c27079d59e47944be7a028eafca5fcdf4f6cf258"
+      },
+      "blend_bytes": 106912,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "leather_newsboy_cap": {
+      "num": 157,
+      "code": "F11-07",
+      "id": "leather_newsboy_cap",
+      "name_ru": "Кожаная восьмиклинка гранж",
+      "category": "headwear",
+      "slot": "head",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 2,
+      "tris": 24,
+      "bbox_min": [
+        -4.55,
+        27.7,
+        -7.9
+      ],
+      "bbox_max": [
+        4.55,
+        32.7,
+        4.8
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          -0.4
+        ],
+        "ranger": [
+          0,
+          0.6,
+          0.0
+        ],
+        "mage": [
+          0,
+          -2.6,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Передний выступ головы/груди Z=-7.9: проверить зазор с капюшоном Следопыта (Z=-6.64) и книгой Жреца.",
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/leather_newsboy_cap.bbmodel",
+        "blend": "art/fashion/sources/leather_newsboy_cap.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/leather_newsboy_cap.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/leather_newsboy_cap.png",
+        "render_4view": "docs/handoff/fashion/renders/leather_newsboy_cap.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "c973f8924602b117563c0974cbf929a0bd8852b672ab189c585fc37fb1b7376e",
+        "figure_json": "ac4a98b15ecf035d76d606c1031bf2f4d9612b24a9c846e67360205f430c2dca",
+        "texture": "54bf09aafa2898169f410cbed2dd8d1d0e8a00ab1b96babd1e6d77a41a50349f",
+        "blend": "b5c2cb1804f41652fd285362da1f9d7965b2102c8ff1c241e9f0fcfded441341",
+        "render_4view": "d6eb0810fd70f7f66c76d14e3377351aa51b86b9ea1aeef3a3e531b320a7da41"
+      },
+      "blend_bytes": 104032,
+      "blender_qa": {
+        "tris": 24,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "horned_knit_beanie": {
+      "num": 158,
+      "code": "F11-08",
+      "id": "horned_knit_beanie",
+      "name_ru": "Балаклава-бини с тканевыми рожками",
+      "category": "headwear",
+      "slot": "head",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 5,
+      "tris": 60,
+      "bbox_min": [
+        -4.65,
+        27.0,
+        -4.6
+      ],
+      "bbox_max": [
+        4.65,
+        34.9,
+        4.6
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          -0.4
+        ],
+        "ranger": [
+          0,
+          0.6,
+          0.0
+        ],
+        "mage": [
+          0,
+          -2.6,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/horned_knit_beanie.bbmodel",
+        "blend": "art/fashion/sources/horned_knit_beanie.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/horned_knit_beanie.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/horned_knit_beanie.png",
+        "render_4view": "docs/handoff/fashion/renders/horned_knit_beanie.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "596b6090d5d92c27ef839370855b8b69e179d8b50f811fabcf43dc4e6f62f65a",
+        "figure_json": "58706a47128b4caa2644126851296c01405e6a8623c867092377207c12c37011",
+        "texture": "bc31f7c56202dc6e99690b761e12645a7ead92fb708b3aa1b1561c861a857420",
+        "blend": "ef2ab877a78b4e4b6c3de7349f7b2a3a6b3563fc0d9ec59abf6e3926eabbf00f",
+        "render_4view": "ff5693f8aeaabd961daeedef3fa35bcba4c2f1ef67a6242e59b246fb0ff2833b"
+      },
+      "blend_bytes": 105023,
+      "blender_qa": {
+        "tris": 60,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "wide_felt_fedora": {
+      "num": 159,
+      "code": "F11-09",
+      "id": "wide_felt_fedora",
+      "name_ru": "Огромная асимметричная шляпа Yohji",
+      "category": "headwear",
+      "slot": "head",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -9.4,
+        28.27,
+        -9.1
+      ],
+      "bbox_max": [
+        9.4,
+        33.7,
+        9.1
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          -0.4
+        ],
+        "ranger": [
+          0,
+          0.6,
+          0.0
+        ],
+        "mage": [
+          0,
+          -2.6,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Спинной выступ Z=9.1: на Воине (меч Z=10.66) и Следопыте (колчан Z=8.72) нужен hide_back_gear.",
+        "Передний выступ головы/груди Z=-9.1: проверить зазор с капюшоном Следопыта (Z=-6.64) и книгой Жреца.",
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/wide_felt_fedora.bbmodel",
+        "blend": "art/fashion/sources/wide_felt_fedora.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/wide_felt_fedora.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/wide_felt_fedora.png",
+        "render_4view": "docs/handoff/fashion/renders/wide_felt_fedora.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "e4893b7f0bfbdcbb08a8265c4314149ceacf16ea8e1b08d6a217e8588c809c76",
+        "figure_json": "228bf000fa429c47fed69379b74a387e388da6537109b94cdf14571d9183c445",
+        "texture": "88333de86f51f7d555e11fda23a802c533601b3508ce3a745452a5c2d2360e45",
+        "blend": "863c1ed4cabdcfc6f3e9fd5a241c258f389323426d3bd452eddb5affa684e870",
+        "render_4view": "e3b49777ca548aef66964e4c39ed4ce34d16f90cb38cb5ee5213dc8b4141cfde"
+      },
+      "blend_bytes": 108764,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "5panel_sport_cap": {
+      "num": 160,
+      "code": "F11-10",
+      "id": "5panel_sport_cap",
+      "name_ru": "Нейлоновая беговая пятиклинка",
+      "category": "headwear",
+      "slot": "head",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 2,
+      "tris": 24,
+      "bbox_min": [
+        -4.55,
+        27.7,
+        -7.9
+      ],
+      "bbox_max": [
+        4.55,
+        32.7,
+        4.8
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          -0.4
+        ],
+        "ranger": [
+          0,
+          0.6,
+          0.0
+        ],
+        "mage": [
+          0,
+          -2.6,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Передний выступ головы/груди Z=-7.9: проверить зазор с капюшоном Следопыта (Z=-6.64) и книгой Жреца.",
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/5panel_sport_cap.bbmodel",
+        "blend": "art/fashion/sources/5panel_sport_cap.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/5panel_sport_cap.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/5panel_sport_cap.png",
+        "render_4view": "docs/handoff/fashion/renders/5panel_sport_cap.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "cff2ea643196b827d1866428f77e4ea0029caeb7c4f03f160b4948c3d3d7ce63",
+        "figure_json": "924989d8b5d2d545d0df5e7e89cb4e570406bfda6fe11308ba24a0fd58b1e287",
+        "texture": "3d0f600258b2ecaea2f2d21702e2266220b67b7bd7fbcdbc3e35aa7ab8cfeaff",
+        "blend": "0a198e1f57915efdf336c50827c256db8863a8de4dfd495c9aef33b87f3ec98e",
+        "render_4view": "280798e88bc558121f8426680d32a2c0d0941b3f6f23282d2b865824409c7b95"
+      },
+      "blend_bytes": 103738,
+      "blender_qa": {
+        "tris": 24,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "studded_pilot_helmet": {
+      "num": 161,
+      "code": "F11-11",
+      "id": "studded_pilot_helmet",
+      "name_ru": "Шлем-авиатор из кожи и ремней",
+      "category": "headwear",
+      "slot": "head",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -7.2,
+        22.2,
+        -6.1
+      ],
+      "bbox_max": [
+        7.2,
+        33.1,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          -0.4
+        ],
+        "ranger": [
+          0,
+          0.6,
+          0.0
+        ],
+        "mage": [
+          0,
+          -2.6,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/studded_pilot_helmet.bbmodel",
+        "blend": "art/fashion/sources/studded_pilot_helmet.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/studded_pilot_helmet.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/studded_pilot_helmet.png",
+        "render_4view": "docs/handoff/fashion/renders/studded_pilot_helmet.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "60261c2ae6400065ea51e94312e1afd8481ddd2956eb1a2e45e38d5e30efddde",
+        "figure_json": "1f7e36d6be00860a5438345368b5bafb05ee7b2059e5031b9c9d3fed65c71c77",
+        "texture": "a42e92d245392d80482a76693b30f15982a50ef75289faf0ffe3a7a39f0a7715",
+        "blend": "52da7e32bbc03d277d18244396ec618b51657130fe5e44f0ff91c564b415edc6",
+        "render_4view": "3fb452fe58fc07c236d934a7018535c9aa2848a451c29481cba2e60662ccdb7b"
+      },
+      "blend_bytes": 108794,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "veil_mesh_cap": {
+      "num": 162,
+      "code": "F11-12",
+      "id": "veil_mesh_cap",
+      "name_ru": "Кепка с сетчатой вуалью до подбородка",
+      "category": "headwear",
+      "slot": "head",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -4.55,
+        24.3,
+        -7.9
+      ],
+      "bbox_max": [
+        4.55,
+        32.7,
+        4.8
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          -0.4
+        ],
+        "ranger": [
+          0,
+          0.6,
+          0.0
+        ],
+        "mage": [
+          0,
+          -2.6,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Передний выступ головы/груди Z=-7.9: проверить зазор с капюшоном Следопыта (Z=-6.64) и книгой Жреца.",
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/veil_mesh_cap.bbmodel",
+        "blend": "art/fashion/sources/veil_mesh_cap.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/veil_mesh_cap.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/veil_mesh_cap.png",
+        "render_4view": "docs/handoff/fashion/renders/veil_mesh_cap.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "db0cde9cfd1f3733354f098b2cdfe6a0050f76bdbb312869319b6e006fe84744",
+        "figure_json": "1669539b45a6338631796efaefef91624d39cb8e1bfbfacb51059c2f9f50c8b1",
+        "texture": "5279fe014d7165c910c7fbbfc6cbbaffec810f2a720a3081ff407a234996dda4",
+        "blend": "9cc6a6f2f815eb006e45d81a98b2bb8515f42ca12ffd87b1c427a3f0d44e373e",
+        "render_4view": "c5ae5510f8fcbd8c80056c85cace8c7e81d438c48a297ca82f328bd92ce8f4be"
+      },
+      "blend_bytes": 104007,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "bandana_knot_wrap": {
+      "num": 163,
+      "code": "F11-13",
+      "id": "bandana_knot_wrap",
+      "name_ru": "Бандана-повязка Y2K поверх кепи",
+      "category": "headwear",
+      "slot": "head",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -4.85,
+        27.7,
+        -4.85
+      ],
+      "bbox_max": [
+        4.85,
+        33.5,
+        6.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          -0.4
+        ],
+        "ranger": [
+          0,
+          0.6,
+          0.0
+        ],
+        "mage": [
+          0,
+          -2.6,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Спинной выступ Z=6.2: на Воине (меч Z=10.66) и Следопыте (колчан Z=8.72) нужен hide_back_gear.",
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/bandana_knot_wrap.bbmodel",
+        "blend": "art/fashion/sources/bandana_knot_wrap.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/bandana_knot_wrap.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/bandana_knot_wrap.png",
+        "render_4view": "docs/handoff/fashion/renders/bandana_knot_wrap.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "feb9b810c451274b5ac8f20d7cd8270305afea21b76750dbf963669c59866fa3",
+        "figure_json": "fb61aa3748d058f2d1c37d26c735b0d6560e32d62d6878983e1de1ea71318294",
+        "texture": "4d6340fb25e4a2ed876d36469248fbf1dc0aa909145c1db09ad051991b1c0dcd",
+        "blend": "ba2a49b919222152a7337ce9fedb1155cabe1ee9e8d8a90d921ffaae444f00cf",
+        "render_4view": "e4379062af3cbc3d89182062f0b84104782ed5a8e591d323a59e76955ddb718a"
+      },
+      "blend_bytes": 106994,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "zip_skullcap_leather": {
+      "num": 164,
+      "code": "F11-14",
+      "id": "zip_skullcap_leather",
+      "name_ru": "Кожаный чепчик с центральной молнией",
+      "category": "headwear",
+      "slot": "head",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -4.85,
+        27.7,
+        -4.85
+      ],
+      "bbox_max": [
+        4.85,
+        33.5,
+        6.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          -0.4
+        ],
+        "ranger": [
+          0,
+          0.6,
+          0.0
+        ],
+        "mage": [
+          0,
+          -2.6,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Спинной выступ Z=6.2: на Воине (меч Z=10.66) и Следопыте (колчан Z=8.72) нужен hide_back_gear.",
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/zip_skullcap_leather.bbmodel",
+        "blend": "art/fashion/sources/zip_skullcap_leather.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/zip_skullcap_leather.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/zip_skullcap_leather.png",
+        "render_4view": "docs/handoff/fashion/renders/zip_skullcap_leather.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "165d38ea2d3820841f5ac33341cac261cf7df068891676adbf056dbbbe262bef",
+        "figure_json": "226e6cc448700ec4c7260ba13aec3f0ec7dbb50ede3f7603d228003e4963f03e",
+        "texture": "8ddee7b86fab533da4c1dacd09dc1c27f59653a6d40dcddeccda02d20806ffe9",
+        "blend": "c4e0b50aaeedc3e0dbc6b2ddc932be96fd27a7f0f5148d7eb51f60490a364f82",
+        "render_4view": "c92ca80555e52a2dcf7f1c5f32e5a72d8b3b5e6c96a6ae84b533bf56e0db05d5"
+      },
+      "blend_bytes": 106345,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "padded_pillow_bonnet": {
+      "num": 165,
+      "code": "F11-15",
+      "id": "padded_pillow_bonnet",
+      "name_ru": "Объёмный дутый капюшон-пуховик",
+      "category": "headwear",
+      "slot": "head",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -6.1,
+        23.3,
+        -5.75
+      ],
+      "bbox_max": [
+        6.1,
+        33.7,
+        6.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.5,
+          -0.4
+        ],
+        "ranger": [
+          0,
+          0.6,
+          0.0
+        ],
+        "mage": [
+          0,
+          -2.6,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.5,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Спинной выступ Z=6.2: на Воине (меч Z=10.66) и Следопыте (колчан Z=8.72) нужен hide_back_gear.",
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/padded_pillow_bonnet.bbmodel",
+        "blend": "art/fashion/sources/padded_pillow_bonnet.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/padded_pillow_bonnet.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/padded_pillow_bonnet.png",
+        "render_4view": "docs/handoff/fashion/renders/padded_pillow_bonnet.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "4ab5817179cca22d1b7dc7a2b601c6c3c02ea45fbe68a0a1239658e4bd25ad69",
+        "figure_json": "a3ed2bcad956a9d29e6d1ce4da0fe370b4ff25f0cc4debd52e5bdfe9e0c61ad0",
+        "texture": "c9749f896de31dc4ef59fc6b5066a7c13b2e7a564195a0ad31b4556be6729190",
+        "blend": "4fbab28ee147385ba76ae7988c3ae4cd1abf019048dacadeed1688b902997449",
+        "render_4view": "2811d5a00e768a48147eecb18aac4322824b4a52aefaaaf67328b5fbe612f0ef"
+      },
+      "blend_bytes": 106724,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
     }
   }
 }

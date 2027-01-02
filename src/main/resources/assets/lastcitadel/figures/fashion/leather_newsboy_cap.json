@@ -1,0 +1,197 @@
+{
+  "id": "lastcitadel:fashion/leather_newsboy_cap",
+  "code": "F11-07",
+  "name_ru": "Кожаная восьмиклинка гранж",
+  "category": "headwear",
+  "slot": "head",
+  "draft": true,
+  "units": 16,
+  "atlas": [
+    128,
+    128
+  ],
+  "texture": "lastcitadel:textures/entity/fashion/leather_newsboy_cap.png",
+  "class_offsets": {
+    "default": [
+      0,
+      0,
+      0
+    ],
+    "warrior": [
+      0,
+      0.5,
+      -0.4
+    ],
+    "ranger": [
+      0,
+      0.6,
+      0.0
+    ],
+    "mage": [
+      0,
+      -2.6,
+      0.0
+    ],
+    "priest": [
+      0,
+      0.5,
+      0.0
+    ]
+  },
+  "nodes": {
+    "root": {
+      "parent": null,
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boxes": []
+    },
+    "head_shell": {
+      "parent": "root",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boxes": [
+        {
+          "center": [
+            0.0,
+            30.2,
+            0.2
+          ],
+          "size": [
+            9.1,
+            5.0,
+            9.2
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv": {
+            "down": [
+              1,
+              1,
+              19,
+              19
+            ],
+            "up": [
+              20,
+              1,
+              38,
+              19
+            ],
+            "east": [
+              39,
+              1,
+              57,
+              11
+            ],
+            "north": [
+              58,
+              1,
+              76,
+              11
+            ],
+            "south": [
+              77,
+              1,
+              95,
+              11
+            ],
+            "west": [
+              96,
+              1,
+              114,
+              11
+            ]
+          }
+        }
+      ]
+    },
+    "brim_front": {
+      "parent": "root",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boxes": [
+        {
+          "center": [
+            0.0,
+            28.2,
+            -5.6
+          ],
+          "size": [
+            8.6,
+            0.9,
+            4.6
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv": {
+            "down": [
+              1,
+              20,
+              18,
+              29
+            ],
+            "up": [
+              19,
+              20,
+              36,
+              29
+            ],
+            "north": [
+              37,
+              20,
+              54,
+              22
+            ],
+            "south": [
+              55,
+              20,
+              72,
+              22
+            ],
+            "east": [
+              73,
+              20,
+              82,
+              22
+            ],
+            "west": [
+              83,
+              20,
+              92,
+              22
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
