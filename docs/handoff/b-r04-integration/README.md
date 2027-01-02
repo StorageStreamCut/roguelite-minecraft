@@ -1,6 +1,6 @@
 # B-R04 · Тренировочный двор Tidewatch
 
-**WAITING_FOR_APPROVAL** · Интеграция A · [Код fd7bf588](https://github.com/StorageStreamCut/roguelite-minecraft/commit/fd7bf5883e7b660a2c0cabbed8ba09a9304bc16a) · 02.01.2027
+**APPROVED** · Интеграция A · [Код fd7bf588](https://github.com/StorageStreamCut/roguelite-minecraft/commit/fd7bf5883e7b660a2c0cabbed8ba09a9304bc16a) · 02.01.2027
 
 [Два игрока рядом · 7,13 с](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/b-r04-integration-fd7bf588/B-R04-fd7bf588-04-duet.mp4) · [Проход по двору · 21 с](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/b-r04-integration-fd7bf588/B-R04-fd7bf588-01-yard.mp4) · [Протокол](checks.md) · [Все материалы](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/b-r04-integration-fd7bf588)
 
@@ -47,4 +47,4 @@
 
 [39 исходных PNG](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/b-r04-integration-fd7bf588/B-R04-fd7bf588-screens.zip) · [Серверные события и действия клиентов](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/b-r04-integration-fd7bf588/B-R04-fd7bf588-manifest.json) · [SHA-256 файлов релиза](SHA256SUMS) · [SHA-256 кадров Git](frames.sha256)
 
-В [протоколе](checks.md) указаны точные версии, условия проверки, ограничения съёмки и данные для повторной сверки. Решение владельца по интеграции A ожидается.
+В [протоколе](checks.md) указаны точные версии, условия проверки, ограничения съёмки и данные для повторной сверки. Владелец одобрил [показ 1d99b91f](https://github.com/StorageStreamCut/roguelite-minecraft/commit/1d99b91fe4b148a5fe14b93288a7fad42b394438) на коде [fd7bf588](https://github.com/StorageStreamCut/roguelite-minecraft/commit/fd7bf5883e7b660a2c0cabbed8ba09a9304bc16a) 02.01.2027.

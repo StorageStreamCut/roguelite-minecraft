@@ -1,6 +1,6 @@
 # Передача от A
 
-**A · B-R04 · Тренировочный двор · WAITING_FOR_APPROVAL · 02.01.2027**
+**A · B-R04 · Тренировочный двор · APPROVED · 02.01.2027**
 
 [Кадры четырёх классов](b-r04-integration/README.md) · [Сравнение двух клиентов, 7,13 с](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/b-r04-integration-fd7bf588/B-R04-fd7bf588-04-duet.mp4) · [Двор, 21 с](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/b-r04-integration-fd7bf588/B-R04-fd7bf588-01-yard.mp4) · [Протокол](b-r04-integration/checks.md) · [SHA-256](b-r04-integration/SHA256SUMS) · [Release Assets](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/b-r04-integration-fd7bf588)
 
@@ -10,7 +10,7 @@
 
 Локальный каталог — `build/B-R04-integration-fd7bf588/index.html`. В `build/libs` и каталоге ревью лежит проверенный JAR без наблюдателей. Изменения этой передачи ограничены документацией и компактными кадрами. Утверждённые витрина, портал и внешняя карта сохранены. B-R06 и интерфейс Хольта остались у B.
 
-Блокеров проверки нет. Ожидается решение владельца об интеграции A. До решения следующую задачу не начинать.
+02.01.2027 владелец одобрил [показ 1d99b91f](https://github.com/StorageStreamCut/roguelite-minecraft/commit/1d99b91fe4b148a5fe14b93288a7fad42b394438) на коде fd7bf588. Интеграция B-R04 закрыта. Следующая задача не начата.
 
 ---
 

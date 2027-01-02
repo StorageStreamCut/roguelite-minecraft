@@ -1,6 +1,8 @@
 # B-R04 · Проверка интеграции A
 
-**WAITING_FOR_APPROVAL · 02.01.2027** · [Код](https://github.com/StorageStreamCut/roguelite-minecraft/commit/fd7bf5883e7b660a2c0cabbed8ba09a9304bc16a) · [Записи и PNG](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/b-r04-integration-fd7bf588) · [Машиночитаемая опись](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/b-r04-integration-fd7bf588/B-R04-fd7bf588-manifest.json)
+**APPROVED · 02.01.2027** · [Код](https://github.com/StorageStreamCut/roguelite-minecraft/commit/fd7bf5883e7b660a2c0cabbed8ba09a9304bc16a) · [Записи и PNG](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/b-r04-integration-fd7bf588) · [Машиночитаемая опись](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/b-r04-integration-fd7bf588/B-R04-fd7bf588-manifest.json)
+
+Владелец одобрил [показ 1d99b91f](https://github.com/StorageStreamCut/roguelite-minecraft/commit/1d99b91fe4b148a5fe14b93288a7fad42b394438) на коде [fd7bf588](https://github.com/StorageStreamCut/roguelite-minecraft/commit/fd7bf5883e7b660a2c0cabbed8ba09a9304bc16a) 02.01.2027. Восемь файлов выпуска сохранены с исходными контрольными суммами. Статус в приложенных к выпуску протоколе и описи отражает момент передачи на проверку.
 
 ## Что проверено
 
