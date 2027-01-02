@@ -36,7 +36,7 @@ box('upper_r','cordwainers sleeve stitch',(-4.52,18.75,-1.74),(1.4,1.05,.20),'gu
 parts('belt_pocket',[('wax pocket',(-3.05,13.33,-2.10),(1.9,2.1,1.28),'boot'),('pouch flap',(-3.03,13.90,-2.77),(1.93,.77,.30),'boottrim'),('pouch stud',(-3.06,13.84,-2.97),(.32,.33,.16),'brass')])
 parts('awl_sheath',[('awl sheath',(3.71,13.05,1.2),(.85,2.57,1.02),'harness',(0,0,-11)),('pearwood awl handle',(4.01,14.36,1.18),(.66,1.09,.72),'wood',(-5,0,-10)),('ferrule',(3.90,13.96,1.17),(.73,.29,.80),'brass')])
 parts('shoe_last',[('workpiece / welt',(4.43,11.90,-1.16),(2.23,.39,4.12),'welt'),('low heel',(4.43,11.58,.16),(2.13,.46,1.11),'sole'),('workpiece / vamp',(4.43,12.41,-1.34),(2.12,.70,3.65),'oxblood'),('quarters',(4.43,12.97,-.12),(2.12,1.34,1.69),'oxblood'),('visible wooden last',(4.43,13.51,-.39),(1.59,1.0,1.21),'wood'),('stitched forepart',(4.43,12.12,-3.03),(2.05,.22,.23),'flax')]);parts('wax_dauber',[('brush handle',(-4.43,12.90,-.88),(1.19,.74,2.98),'wood',(-8,0,0)),('brush ferrule',(-4.43,12.70,-2.15),(1.65,.74,1.59),'brass'),('bristle block',(-4.43,12.30,-2.18),(1.55,.70,1.50),'hair')])
-P=dict(skin='ae7862',skinlight='c39175',hair='4d342e',silver='9b8b77',scarf='b18b40',scarfband='967336',madder='693c51',wine='513443',linen='baae91',flax='c7ac76',apron='976348',harness='644331',brass='bc9657',smock='41525f',piping='978550',hose='68726d',boot='594033',boottrim='79553e',welt='b18a58',sole='352e2a',oxblood='85483f',wood='ad7c4c',guild='4f7872')
+P=dict(skin='ae7862',skinlight='c39175',hair='4d342e',silver='9b8b77',scarf='b18b40',scarfband='967336',madder='693c51',wine='513443',linen='baae91',flax='c7ac76',apron='674b3a',harness='644331',brass='bc9657',smock='41525f',piping='978550',hose='68726d',boot='594033',boottrim='79553e',welt='bf935d',sole='352e2a',oxblood='6b3735',wood='b98856',guild='4f7872')
 rgb=lambda k:tuple(bytes.fromhex(P[k]));tint=lambda c,x:tuple(min(255,max(0,int(v+x))) for v in c)
 def tile(b,face,w,h):
  c=rgb(b['m']);m=b['m'];rng=random.Random(int.from_bytes(hashlib.sha256((b['n']+face).encode()).digest()[:8],'big'));im=Image.new('RGB',(w,h),c);d=ImageDraw.Draw(im)
@@ -60,6 +60,15 @@ def tile(b,face,w,h):
  if m in ['apron','oxblood','boot'] and face=='north' and w>6:
   for i in range(max(4,w*h//20)):
    x=rng.randrange(1,w-2);y=rng.randrange(1,h-1);d.line((x,y,min(w-2,x+rng.choice([1,1,2])),y),tint(c,rng.choice([-13,-9,10,14])))
+ if m=='apron' and face=='north' and w>6:
+  # Narrow ochre saddle stitch follows the outer edge, not the skin-coloured noise of a highlight.
+  d.line((1,1,1,h-2),tint(c,-16)); d.line((w-2,1,w-2,h-2),tint(c,16))
+  for j in range(2,h-2,3):d.point((1,j),'#b08a59')
+  if h>=9:
+   for j in range(2,h-2,4):d.point((w-2,j),'#ae8250')
+ if m in ('oxblood','boottrim') and face not in ('up','down') and h>3:
+  d.line((0,0,w-1,0),tint(c,26))
+  for j in range(1,w-1,2):d.point((j,h-2),'#a17a53')
  if face=='north' and b['sp']=='face':
   im=Image.new('RGB',(24,24),rgb('skin'));d=ImageDraw.Draw(im)
   for xy,col in [((0,0,23,2),'765141'),((0,3,2,12),'87604e'),((21,3,23,12),'87604e'),((2,18,4,20),'9d6d5e'),((19,17,21,19),'b6816e'),((4,7,9,8),'52392f'),((15,6,20,7),'52392f'),((4,9,9,11),'d3bc9c'),((15,9,20,11),'d3bc9c'),((7,9,8,11),'4c543f'),((16,9,17,11),'4c543f')]:d.rectangle(xy,'#'+col)
@@ -67,8 +76,8 @@ def tile(b,face,w,h):
   for xy,col in [((8,9),'eee1b6'),((17,9),'eee1b6'),((4,15),'83594a'),((6,16),'926452'),((18,15),'935e50')]:d.point(xy,'#'+col)
  if face=='north' and b['sp']=='bib':d.line((1,1,w-2,1),tint(c,28));d.rectangle((w//2,h//2,w-2,3*h//4),tint(c,-15));d.line((w//2,h//2,w-2,h//2),tint(c,28))
  if face=='north' and b['sp']=='patch':
-  x1,y1,x2,y2=w//4,h//3,w-2,h-2;d.rectangle((x1,y1,x2,y2),tint(c,-24))
-  for x in range(x1,x2,2):d.point((x,y1),tint(c,26));d.point((x,y2),tint(c,19))
+  x1,y1,x2,y2=w//4,h//3,w-2,h-2;d.rectangle((x1,y1,x2,y2),tint(c,-18));d.line((x1,y1,x2,y1),'#aa8054')
+  for x in range(x1,x2,2):d.point((x,y1),'#c3a06a');d.point((x,y2),'#b08a5b')
  if b['sp']=='cuff' and face not in ('up','down') and h>3:d.line((0,h-2,w-1,h-2),rgb('piping'))
  return im
 atlas=Image.new('RGB',(512,512),'#362d30');px=py=1;row=0

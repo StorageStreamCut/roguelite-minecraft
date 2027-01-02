@@ -1,0 +1,50 @@
+{
+  "idle": {
+    "n_samples": 155,
+    "stance_samples": 310,
+    "max_stance_drift_blocks": 0.0,
+    "max_stance_plane_error_blocks": 0.0,
+    "min_sole_z_blocks": -0.0,
+    "nonadjacent_contacts": {}
+  },
+  "start_walk": {
+    "n_samples": 126,
+    "stance_samples": 175,
+    "max_stance_drift_blocks": 0.000569,
+    "max_stance_plane_error_blocks": 0.001536,
+    "min_sole_z_blocks": -0.0,
+    "nonadjacent_contacts": {}
+  },
+  "walk": {
+    "n_samples": 63,
+    "stance_samples": 78,
+    "max_stance_drift_blocks": 0.00049,
+    "max_stance_plane_error_blocks": 0.001327,
+    "min_sole_z_blocks": -0.0,
+    "nonadjacent_contacts": {}
+  },
+  "stop_walk": {
+    "n_samples": 126,
+    "stance_samples": 143,
+    "max_stance_drift_blocks": 7.3e-05,
+    "max_stance_plane_error_blocks": 0.0002,
+    "min_sole_z_blocks": -0.0,
+    "nonadjacent_contacts": {}
+  },
+  "inspect_reeds": {
+    "n_samples": 183,
+    "stance_samples": 366,
+    "max_stance_drift_blocks": 0.0,
+    "max_stance_plane_error_blocks": 0.0,
+    "min_sole_z_blocks": -0.0,
+    "nonadjacent_contacts": {}
+  },
+  "silent_salute": {
+    "n_samples": 207,
+    "stance_samples": 414,
+    "max_stance_drift_blocks": 0.0,
+    "max_stance_plane_error_blocks": 0.0,
+    "min_sole_z_blocks": -0.0,
+    "nonadjacent_contacts": {}
+  }
+}

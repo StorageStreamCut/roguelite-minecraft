@@ -22,3 +22,18 @@ Next step: complete the mandatory reference gate, then deliver individual editab
 ## Recovery checkpoint · IN_PROGRESS
 
 The shared cloud executor restarted during early production and its former local volume was unavailable. The 91bcc5b approved pair and pushed assignment registry 83b7b17 were not lost. The same six agents restored their own designs and generated sources from their original working context; no approved NPC was rebuilt or changed. Individual source archives are independently backed up on the owner's project-only staging area before final animation rendering. Committed files at this checkpoint are work in progress, not an accepted art batch. Rendering is staggered, one thread per task. The next coordinator must retain these sources, use later per-NPC checksums when available, and only finish missing video, review, and release links.
+
+## Review checkpoint · IN_PROGRESS
+
+All six distinct editable NPC source sets are now present, and each embedded BB texture is identical to its external PNG. The 32 actual `.bbmodel` clip names are recorded below. All sources were backed up independently; video completion and Release Asset verification remain mandatory before the owner can approve the batch.
+
+| ID | Name | Actual local clip IDs |
+|---|---|---|
+| LAB-003 | Рута | idle, walk, start_to_walk, walk_to_rest, inspect_welt, buff_heel |
+| LAB-004 | Марек | idle, walk, assess_specimen, arrival |
+| LAB-005 | Весна | idle, walk, start, stop, inspect_glass |
+| LAB-006 | Ада | idle, walk, start_walk, stop_walk, inspect_comb, work_bellows |
+| LAB-007 | Мара | idle, walk, start_walk, stop_walk, inspect_reeds, silent_salute |
+| LAB-008 | Иво | idle, walk, sight_flue, test_brush, passage |
+
+[Six-NPC review gallery](batch02-review.webp) is a montage assembled by the 004 agent from actual agent captures, not a game screenshot. Visual cross-check: distinct professions and props; Ada and Ivo have the strongest distant silhouettes. Ruta and Mara are closer to the D family of shapes, and Marek's small bottles may be difficult to read at distance. D has stronger contrast on trim and woven patterns; the new garments use more subdued decoration. Different Blender lighting and pose prohibit definitive in-game size/readability judgments. No duplicates identified within the batch. Final native Minecraft testing has not occurred.

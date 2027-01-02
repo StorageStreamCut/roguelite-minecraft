@@ -1,0 +1,34 @@
+[
+  {
+    "file": "NPC-006-Wax-Stair-1x.mp4",
+    "sha256": "f423d7489477d6cfc545ca852456afeee94d200f48a443ff02f22d681838a586",
+    "bytes": 1341042,
+    "origin": "Blender 4.3.2, not Minecraft",
+    "speed": 1,
+    "stats": {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "19.083333",
+      "nb_frames": "458"
+    }
+  },
+  {
+    "file": "NPC-006-Wax-Stair-025x.mp4",
+    "sha256": "8c1de805bb83b738b449af715d9e4ec7a6dcc4dd069be9564e5e85f3d4d65e9b",
+    "bytes": 3014693,
+    "origin": "Blender 4.3.2, not Minecraft",
+    "speed": 0.25,
+    "stats": {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "76.333333",
+      "nb_frames": "1832"
+    }
+  }
+]

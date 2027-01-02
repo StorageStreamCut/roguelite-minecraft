@@ -1,0 +1,15 @@
+{
+  "sources": {
+    "npc-003-cobbler/turnaround.webp": "aaa2bf9f2f72c25dfdb27e759f35b385a19f89f8e04587ea4f98baffc39eaca5",
+    "npc-004-apothecary/04-аптекарь-три-ракурса.webp": "86a73e056d168feca8c67399630a32bf2f444337cf6796b109458cbcebe90b8e",
+    "npc-005-glassblower/vesna-turnaround.webp": "a7c187e81a770f794e64fc2d787d9b70fdd1611a15532668e73a04a57e3efae9",
+    "npc-006-beekeeper/views.webp": "b32a64971062a3053aa432c940fc7603b7608da5ef87cab5bc1a02bbbae72229",
+    "npc-007-undertaker/front.webp": "dab613eafcc1fb2f1debd0717cf65757049e7e176a43fa3d60afdfd625d273e0",
+    "npc-007-undertaker/side.webp": "2909d51a90c81a0639d23af082caa0931c3ed189d3fe381613a8bb971020bd3a",
+    "npc-007-undertaker/back.webp": "18ab8e8009b78cd009300fafee1881b761c7239fa121d54443d8f84958acc0a4",
+    "npc-008-sweep/front.webp": "d775254d618952fde8c561e08c0a1675630d4190de2da07b47cbe0be18cfca86",
+    "npc-008-sweep/side.webp": "a25eb103b1762bde4ab1eef0e3ca6ac78dcee9d0704b4337defe7c859c00f6d2",
+    "npc-008-sweep/rear.webp": "bd3ca99fa270ad14c2df843c7a3590a53c55faca777b97217a8480d69ccdc214"
+  },
+  "montage": "Existing final WebP crops only; no rerender, color change, or silhouette compositing. Scale adjusted only for layout."
+}

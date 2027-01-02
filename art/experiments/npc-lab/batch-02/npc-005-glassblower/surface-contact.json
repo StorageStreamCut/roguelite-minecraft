@@ -1,0 +1,34 @@
+{
+  "method": "Blender actual BVH surface intersection, each original frame, no broad joint / grip contacts counted",
+  "sample_frames": 258,
+  "pairs": {
+    "head vs back": {
+      "frames": 0,
+      "span": null
+    },
+    "vessel vs head": {
+      "frames": 0,
+      "span": null
+    },
+    "vessel vs torso": {
+      "frames": 0,
+      "span": null
+    },
+    "shoe_l vs shoe_r": {
+      "frames": 0,
+      "span": null
+    },
+    "shin_l vs shin_r": {
+      "frames": 0,
+      "span": null
+    },
+    "vessel vs thigh_l": {
+      "frames": 0,
+      "span": null
+    },
+    "vessel vs back": {
+      "frames": 0,
+      "span": null
+    }
+  }
+}

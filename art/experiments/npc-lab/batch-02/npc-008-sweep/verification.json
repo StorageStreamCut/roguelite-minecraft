@@ -1,0 +1,40 @@
+{
+  "idle": {
+    "min_sole_height_blocks": -4.237983475263718e-08,
+    "max_sole_height_blocks": -4.237983475263718e-08,
+    "frame_count": 73
+  },
+  "walk": {
+    "min_sole_height_blocks": -3.425218153552123e-07,
+    "max_sole_height_blocks": 0.08982955664396286,
+    "frame_count": 27,
+    "contact_max_adjacent_horizontal_drift_blocks": {
+      "r": 0.0004906225662965058,
+      "l": 0.0004906225662965058
+    },
+    "contact_max_absolute_floor_error_blocks": {
+      "r": 0.0012808069586753845,
+      "l": 0.0012808069586753845
+    }
+  },
+  "sight_flue": {
+    "min_sole_height_blocks": -4.237983475263718e-08,
+    "max_sole_height_blocks": -4.237983475263718e-08,
+    "frame_count": 81
+  },
+  "test_brush": {
+    "min_sole_height_blocks": -4.237983475263718e-08,
+    "max_sole_height_blocks": -4.237983475263718e-08,
+    "frame_count": 83
+  },
+  "passage": {
+    "min_sole_height_blocks": -3.5520176311365503e-07,
+    "max_sole_height_blocks": 0.09220314770936966,
+    "frame_count": 121,
+    "near_floor_max_adjacent_horizontal_drift_blocks": {
+      "r": 0.0004897117614746094,
+      "l": 0.0005450248718261719
+    },
+    "travel_blocks": 2.5375
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "lab-005-glassblower",
+  "model_name": "Vesna Emberglass | NPC-LAB-005",
+  "scope": "experimental only",
+  "revision": "stitched-apron",
+  "source": "vesna-emberglass.bbmodel",
+  "rig": "root/pelvis; lastcitadel humanoid v1 extended for experimental walk",
+  "cubes": 93,
+  "clips": [
+    {
+      "id": "lab-005/idle",
+      "action": "idle",
+      "seconds": 2,
+      "loop": "loop",
+      "uuid": "c46880d1-f150-585f-98b4-7eb93920445d"
+    },
+    {
+      "id": "lab-005/walk",
+      "action": "walk",
+      "seconds": 1.25,
+      "loop": "loop",
+      "uuid": "e44836e2-0deb-5177-8ec4-93ea0fe86fac"
+    },
+    {
+      "id": "lab-005/start",
+      "action": "start",
+      "seconds": 1.125,
+      "loop": "once",
+      "uuid": "d2eaf386-e51e-5c46-af4d-321a39367d01"
+    },
+    {
+      "id": "lab-005/stop",
+      "action": "stop",
+      "seconds": 1.125,
+      "loop": "once",
+      "uuid": "be8d1945-d3cb-5373-ab27-74ea291401fa"
+    },
+    {
+      "id": "lab-005/inspect_glass",
+      "action": "inspect_glass",
+      "seconds": 4,
+      "loop": "once",
+      "uuid": "0ebe55d0-00ac-5d36-a64f-8ddbdb7d235d"
+    }
+  ]
+}

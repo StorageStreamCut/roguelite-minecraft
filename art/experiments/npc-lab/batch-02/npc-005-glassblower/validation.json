@@ -1,0 +1,20 @@
+{
+  "scene": "Blender actual reopened 4.3.2, FK 48 samples/s",
+  "samples": 515,
+  "support_foot_samples": 774,
+  "floor_min_blocks": 0.000512,
+  "max_stance_gap_blocks": 0.000821,
+  "max_heel_or_toe_drift_within_continuous_contact_blocks": 0.001617,
+  "swing_clearance_peak_blocks": 0.0995,
+  "bones": 19,
+  "mesh_sections": 16,
+  "actions": [
+    "idle",
+    "inspect_glass",
+    "showcase",
+    "start",
+    "stop",
+    "walk"
+  ],
+  "packed_atlas": true
+}

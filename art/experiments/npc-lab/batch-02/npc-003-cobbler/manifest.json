@@ -1,0 +1,139 @@
+{
+  "id": "NPC-LAB-003",
+  "title": "Рута, сапожница Прилива",
+  "variant": "R2",
+  "status": "WAITING_FOR_APPROVAL",
+  "sourceReference": {
+    "npc-art": "a6ad1a79ca6c6b98931d3d6b762ab0d2af3475b4",
+    "walk-v2": "91bcc5b5068d68dcc6f052f53ed29697dda41a5c"
+  },
+  "clipRegistry": [
+    {
+      "id": "npc-lab-003/idle",
+      "action": "idle",
+      "seconds": 3,
+      "loop": "loop",
+      "status": "WAITING_FOR_APPROVAL"
+    },
+    {
+      "id": "npc-lab-003/walk",
+      "action": "walk",
+      "seconds": 1.125,
+      "loop": "loop",
+      "status": "WAITING_FOR_APPROVAL"
+    },
+    {
+      "id": "npc-lab-003/inspect_welt",
+      "action": "inspect_welt",
+      "seconds": 3.7,
+      "loop": "once",
+      "status": "WAITING_FOR_APPROVAL"
+    },
+    {
+      "id": "npc-lab-003/buff_heel",
+      "action": "buff_heel",
+      "seconds": 3.6,
+      "loop": "once",
+      "status": "WAITING_FOR_APPROVAL"
+    },
+    {
+      "id": "npc-lab-003/start_to_walk",
+      "action": "start_to_walk",
+      "seconds": 0.75,
+      "loop": "once",
+      "status": "WAITING_FOR_APPROVAL"
+    },
+    {
+      "id": "npc-lab-003/walk_to_rest",
+      "action": "walk_to_rest",
+      "seconds": 0.78,
+      "loop": "once",
+      "status": "WAITING_FOR_APPROVAL"
+    }
+  ],
+  "artifacts": {
+    "ruta-cobbler.blend": "4f5ebdc9acc20ccbc20a772bc9ecc38fd348630e35f2a325cc00f2f550b2c7ff",
+    "ruta-cobbler.bbmodel": "65214766b64ac1d6c78acac5a5eafb6935ef67986d4c7c33cb9fe97892ba8295",
+    "cobbler-atlas.png": "075151d80120a1ba369e306c219d4b7f6527b65877bb6503fd21cd006cbeaea0",
+    "rig-and-clips.json.gz": "8f34e5e52e00b552c8c785e25eafa1aa6217f10507934dfcc651771050ebc35a",
+    "turnaround.webp": "aaa2bf9f2f72c25dfdb27e759f35b385a19f89f8e04587ea4f98baffc39eaca5",
+    "work-studies.webp": "c7b5b6cf92624aa7ffb97b0c45e4ebf5f584c1e5c7a91ff79485f8acda2f2944"
+  },
+  "media": [
+    {
+      "name": "NPC-003-Cobbler-025x.mp4",
+      "sha256": "f33d6ca20ddc3d05cf7da68fe413cdd5b386b5d1530c1fbf2d02cf1036020dde",
+      "bytes": 1097558,
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "52.333333",
+      "nb_frames": "1256"
+    },
+    {
+      "name": "NPC-003-Cobbler-1x.mp4",
+      "sha256": "466df0a3869b5c50701cd99b4ad0ed5b5bc7b1cc0bd40186807e62db9dcfac67",
+      "bytes": 639960,
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 720,
+      "avg_frame_rate": "24/1",
+      "duration": "13.083333",
+      "nb_frames": "314"
+    }
+  ],
+  "validation": {
+    "inMinecraft": false,
+    "blockbenchGUI": false,
+    "blender": "4.3.2",
+    "nativeBlenderFrames": 314,
+    "decodedWholeMovies": true,
+    "floorContactSampleHz": 96,
+    "perAction": {
+      "idle": {
+        "r_stance_anchor_max_drift_blocks": 0,
+        "l_stance_anchor_max_drift_blocks": 0,
+        "lowest_sampled_outsole_blocks": 6e-06,
+        "max_shin_shoe_attachment_error_blocks": 0.0,
+        "samples": 289
+      },
+      "walk": {
+        "r_stance_anchor_max_drift_blocks": 0.00294,
+        "l_stance_anchor_max_drift_blocks": 0.00267,
+        "lowest_sampled_outsole_blocks": -0.001896,
+        "max_shin_shoe_attachment_error_blocks": 0.0,
+        "samples": 109
+      },
+      "inspect_welt": {
+        "r_stance_anchor_max_drift_blocks": 0.0,
+        "l_stance_anchor_max_drift_blocks": 0.0,
+        "lowest_sampled_outsole_blocks": -5e-06,
+        "max_shin_shoe_attachment_error_blocks": 0.0,
+        "samples": 357
+      },
+      "buff_heel": {
+        "r_stance_anchor_max_drift_blocks": 0.0,
+        "l_stance_anchor_max_drift_blocks": 0.0,
+        "lowest_sampled_outsole_blocks": -8e-06,
+        "max_shin_shoe_attachment_error_blocks": 0.0,
+        "samples": 347
+      },
+      "start_to_walk": {
+        "r_stance_anchor_max_drift_blocks": 0,
+        "l_stance_anchor_max_drift_blocks": 0.00026,
+        "lowest_sampled_outsole_blocks": -0.000283,
+        "max_shin_shoe_attachment_error_blocks": 0.0,
+        "samples": 73
+      },
+      "walk_to_rest": {
+        "r_stance_anchor_max_drift_blocks": 0.00344,
+        "l_stance_anchor_max_drift_blocks": 0,
+        "lowest_sampled_outsole_blocks": -0.000977,
+        "max_shin_shoe_attachment_error_blocks": 0.0,
+        "samples": 76
+      }
+    }
+  },
+  "next": "Owner review at 1x, inspect welt and heel polish at 0.25x; no runtime integration without approval."
+}

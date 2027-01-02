@@ -50,6 +50,8 @@ for ix,(n,colors) in enumerate(P.items()):
    for i in xs:dr.point((i,yy),fill=c[1])
   dr.line((10,24,15,25,19,25,23,23),fill=(117,66,61));dr.line((13,26,19,26),fill=c[4]);dr.line((14,17,14,20,17,20),fill=c[1]);dr.line((11,3,16,2,22,3),fill=c[3])
  tex.paste(tile,(x,y));uv[n]=[x,y,x+32,y+32]
+# Give short geometry a small piece of the lock tile, not a full head of hair on every cube.
+hx,hy,_,_=uv['hair'];uv['hair_short']=[hx+5,hy+12,hx+13,hy+29]
 tex.save(O/'Mara-atlas.png')
 B={};E=[];geom=[];bones={}
 def bone(k,p,x,y,z):
@@ -67,12 +69,12 @@ for s,g in ((-1,'r'),(1,'l')):
  for k,p,y in [('thigh','pelvis',12.4),('shin','thigh_'+g,6.65),('shoe','shin_'+g,1.2)]:bone(k+'_'+g,p,s*2.00,y,0)
 cube('head','weathered cheeks',(0,25.9,-.05),(6.7,7.3,6.2),'skin',front='face');cube('head','nose bridge',(0,25.32,-3.29),(1.2,1.65,.85),'skin');cube('head','nose tip',(0,24.75,-3.69),(1.45,.65,.82),'skin')
 for s in (-1,1):
- cube('head','ear',(s*3.47,25.5,.1),(.72,2,1.3),'skin');cube('head','silver temple',(s*3.36,27.25,-1.7),(.35,2.3,1.65),'hair')
+ cube('head','ear',(s*3.47,25.5,.1),(.72,2,1.3),'skin');cube('head','silver temple',(s*3.36,27.25,-1.7),(.35,2.3,1.65),'hair_short')
 cube('head','braided nape',(0,25.38,2.73),(6.48,4.36,1.35),'hair')
 for xx,yy,wide in [(-2.01,23.40,1.79),(-.39,23.14,1.61),(2.09,23.37,1.54)]:
- cube('head','turned-under silver lock',(xx,yy,3.04),(wide,1.25,1.03),'hair',(3,0,-6 if xx<0 else 6))
+ cube('head','turned-under silver lock',(xx,yy,3.04),(wide,1.25,1.03),'hair_short',(3,0,-6 if xx<0 else 6))
 
-for i in range(4):cube('head','bound silver braid '+str(i),(1.4+(i%2)*.45,25.2-i*.78,3.55),(1.5-i*.14,1.05,1.28),'hair',(0,0,(-1)**i*12))
+for i in range(4):cube('head','bound silver braid '+str(i),(1.4+(i%2)*.45,25.2-i*.78,3.55),(1.5-i*.14,1.05,1.28),'hair_short',(0,0,(-1)**i*12))
 cube('head','cap lining',(0,28.8,.05),(7.2,1.45,6.55),'plum');cube('head','slouched felt crown',(-.53,29.52,.62),(6.55,1.65,5.88),'cap',(0,0,4));cube('head','cap rear fold',(-1.5,29.23,1.35),(4.5,1.25,4.5),'cap',(5,0,11));cube('head','copper mourning pin',(2.86,28.9,-2.87),(.98,.46,.39),'bronze',(0,0,22))
 cube('torso','long charcoal working coat',(0,17.4,.15),(7.65,8.5,4.95),'coat');cube('torso','wine waistcoat',(0,17.5,-2.37),(3.2,7.2,.37),'plum')
 for s in (-1,1):

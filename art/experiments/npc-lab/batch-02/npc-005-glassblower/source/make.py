@@ -104,6 +104,7 @@ cross_body_lanyard 1 19.82 -2.65 1.05 6.45 .42 strap 0 0 -31
 for i in [-1,1]:box('torso','swept_scarf',(i*1.35,21.9,-1.98),(3.3,1.35,1.5),'red',(0,0,i*17))
 box('torso','standing_linen_collar',(0,22.37,-2.14),(4.18,.57,.53),'linen');box('torso','copper_scarf_pin',(-2.87,21.6,-2.98),(.57,.63,.24),'brass',(0,0,-13))
 for j in range(3):box('torso','heavy_bib_rivet',(-2.8+j*2.15,20.85,-2.78),(.32,.33,.2),'brass')
+box('pelvis','tailored_waist_gusset',(0,12.85,0),(7.7,2.4,4.52),'plum');
 lines('belt',"""
 wide_belt 0 14.4 0 8.58 1.53 5.25 strap
 spare_chalk_pouch -3.39 13.53 .74 2.15 2.65 2.3 hide 0 0 -6
@@ -111,12 +112,12 @@ pouch_flap -3.46 14.68 .74 2.36 .73 2.55 apron 0 0 -6
 """)
 for x in [-.6,.6]:box('belt','square_clasp_side',(x,14.35,-2.78),(.27,1.23,.38),'brass')
 for y in [13.77,14.92]:box('belt','square_clasp_bar',(0,y,-2.78),(1.45,.25,.38),'brass')
-for j,(x,z) in enumerate([(-2.45,2.82),(-1.65,3.18)]):
- box('back','blowpipe' if not j else 'punty_rod',(x,19.9,z),(.46,19-j*3,.46),'iron',(0,0,-8));box('back','mouthpiece',(x+.9,28.75-j*1.5,z),(.62,1.12,.62),'brass',(0,0,-8))
+for j,(x,z) in enumerate([(-4.23,3.92),(-3.52,4.24)]):
+ box('back','blowpipe' if not j else 'punty_rod',(x,19.9,z),(.46,19-j*3,.46),'iron',(0,0,14));box('back','mouthpiece',(x-2.18+.36*j,28.75-j*1.5,z),(.62,1.12,.62),'brass',(0,0,14))
 lines('back',"""
-pipe_quiver -2.53 15.78 3 2.3 8.35 1.73 hide 0 0 -8
-quiver_lip -2.02 19.78 3 2.45 .6 1.85 brass 0 0 -8
-quiver_cap -3.06 11.87 3 2.42 .65 1.85 iron 0 0 -8
+pipe_quiver -2.83 15.78 4.07 2.3 8.35 1.73 hide 0 0 14
+quiver_lip -3.82 19.78 4.07 2.45 .6 1.85 brass 0 0 14
+quiver_cap -1.84 11.87 4.07 2.42 .65 1.85 iron 0 0 14
 crossing_cinch 1.1 18.31 2.51 1.19 8.6 .42 strap 0 0 35
 """)
 for s,j in [(-1,'r'),(1,'l')]:

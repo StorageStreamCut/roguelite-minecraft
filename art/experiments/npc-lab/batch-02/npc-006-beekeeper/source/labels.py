@@ -1,7 +1,7 @@
 from PIL import Image,ImageDraw,ImageFont
 from pathlib import Path
-import math,sys,subprocess
-w=Path(__file__).resolve().parent
+import math,sys,subprocess,os
+w=Path(os.environ["NPC_REVIEW_OUTPUT"]).resolve()
 def font(sz,b=False):
  return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans'+('-Bold' if b else '')+'.ttf',sz)
 ff=[font(16,True),font(39,True),font(21),font(17),font(14),font(26,True)]
