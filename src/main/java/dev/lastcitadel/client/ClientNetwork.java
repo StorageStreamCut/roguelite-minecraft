@@ -32,6 +32,7 @@ public final class ClientNetwork {
     private static boolean themeDown;
     private static String combatHint = "";
     private static int hintTicks;
+    private static int hintColor;
     private static final RewardReceipt REWARDS = new RewardReceipt();
     private ClientNetwork() {}
 
@@ -128,7 +129,7 @@ public final class ClientNetwork {
     public static void rewardNotice(CitadelUi ui) {
         int cx = ui.width / 2, cy = ui.height - 70;
         if (hintTicks > 0) {
-            ui.center(combatHint, cx, cy, 296, UiTheme.DANGER);
+            ui.center(combatHint, cx, cy, 296, hintColor);
         } else if (REWARDS.visible()) {
             var item = REWARDS.granted();
             String text = item != null ? "Получено · " + item.name() : "Время выбора истекло";
@@ -137,11 +138,16 @@ public final class ClientNetwork {
         }
     }
 
+    static void tradeNotice(String text, boolean success) {
+        combatHint = text;
+        hintColor = success ? UiTheme.SUCCESS : UiTheme.DANGER;
+        hintTicks = 55;
+    }
+
     private static void hint(String text) {
         var player = Minecraft.getInstance().player;
         if (ClientBridge.current().filter(v -> !NONE.equals(v.run().runId())).isPresent()) {
-            combatHint = text;
-            hintTicks = 55;
+            tradeNotice(text, false);
         } else if (player != null) {
             player.displayClientMessage(Component.literal(text).withColor(ThemeSettings.current().key & 0xffffff), true);
         }
@@ -160,8 +166,17 @@ public final class ClientNetwork {
             else hint(Words.result(view.result()));
             return;
         }
+        if (current instanceof OutcomeScreen travel && travel.awaitTerrain(view)) return;
+        // The server publishes a personal shelf on approach. Only the reticle can open a card.
+        if (view.panel() == Panel.SHOP) {
+            if (current instanceof MerchantScreen card) card.update(view);
+            else {
+                if (current != null) mc.setScreen(null);
+                if (view.result() != Result.OK) hint(Words.result(view.result()));
+            }
+            return;
+        }
         if (view.panel() == Panel.NONE) {
-            if (current instanceof OutcomeScreen travel && travel.awaitTerrain(view)) return;
             if (current != null && current.panel() == Panel.NONE && view.result() != Result.OK) current.update(view);
             else {
                 if (current != null) mc.setScreen(null);
@@ -187,7 +202,6 @@ public final class ClientNetwork {
             case TAILOR -> new TailorScreen(view);
             case CHALLENGES -> new ChallengeScreen(view);
             case ROUTE -> new RouteScreen(view);
-            case SHOP -> new MerchantScreen(view);
             case REWARD -> new RewardScreen(view, REWARDS);
             case RESULT, TRAVEL -> new OutcomeScreen(view);
             default -> new ChoicesScreen(view);

@@ -21,12 +21,11 @@ public abstract class CitadelScreen extends Screen {
     protected int ticks;
     protected UiViewport area;
     private CitadelUi drawing;
-    private String footer;
-    private int footerColor;
+    private String feedback;
+    private int feedbackColor;
     private UUID waiting = NONE;
     private int sent;
     private int pointerX = -1, pointerY = -1;
-    private static final Object THEME_SWITCH = new Object();
     private static final Object ROTATION = new Object();
     protected float previewAngle;
     private int downKey = -1;
@@ -93,15 +92,10 @@ public abstract class CitadelScreen extends Screen {
                 : UiViewport.panel(width, height, panelWidth(), panelHeight());
         pointed = null;
         build();
-        if (themeControl()) {
-            control(area.width() - (full() ? 142 : 114), full() ? 15 : 4, full() ? 123 : 109, 17, THEME_SWITCH, "Сменить тему", true, "",
-                    ThemeSettings::toggle).plain();
-        }
     }
 
     protected int panelWidth() { return 324; }
     protected int panelHeight() { return 178; }
-    protected boolean themeControl() { return panel() != Panel.TRAVEL; }
     private boolean full() { return panelWidth() == 640; }
     protected MenuSurface.Style surface() {
         return full() ? MenuSurface.Style.HALL : MenuSurface.Style.FLOATING;
@@ -184,25 +178,17 @@ public abstract class CitadelScreen extends Screen {
         refreshControls();
     }
 
-    protected final void footer(String note) {
-        footer = note;
-        footerColor = drawing.theme.label;
-    }
-
     protected final void feedback(String note, int color) {
-        footer = note;
-        footerColor = color;
+        feedback = note;
+        feedbackColor = color;
     }
 
-    private void drawFooter(CitadelUi ui) {
+    private void drawFeedback(CitadelUi ui) {
         String error = notice.visible(ticks);
         if (!error.isBlank()) feedback(error, UiTheme.DANGER);
         else if (pending() && ticks - sent > 6) feedback("Ждём ответ сервера…", ui.theme.key);
-        else if (pointed != null && pointed.key == THEME_SWITCH)
-            footer("Сменить тему на «" + ui.theme.other().title + "»");
-        else if (pointed != null && !pointed.tip.isBlank()) footer(pointed.tip);
-        if (panel() != Panel.TRAVEL)
-            ui.center(footer, ui.width / 2, ui.height - (full() ? 16 : 11), ui.width - 24, footerColor);
+        if (panel() != Panel.TRAVEL && !feedback.isEmpty())
+            ui.center(feedback, ui.width / 2, ui.height - (full() ? 16 : 11), ui.width - 24, feedbackColor);
     }
 
     @Override public void tick() {
@@ -294,9 +280,9 @@ public abstract class CitadelScreen extends Screen {
         try (var ui = new CitadelUi(g, area)) {
             if (turn < 1) g.pose().translate(0, 4 * (1 - turn), 0);
             drawing = ui;
-            footer("Tab  ·  Далее     Esc  ·  Закрыть");
+            feedback = "";
             super.render(g, suppress ? -1 : mx, suppress ? -1 : my, delta);
-            drawFooter(ui);
+            drawFeedback(ui);
         } finally { drawing = null; }
         if (fade < 1) MenuFade.blend(g, fade);
     }
@@ -319,7 +305,7 @@ public abstract class CitadelScreen extends Screen {
         private final Object key;
         private final String tip;
         private final int x, y, w, h;
-        private boolean primary, plain, custom, selectedTab, secondary, circular;
+        private boolean primary, plain, custom, selectedTab, circular;
         private String visibleName;
         private boolean turned;
 
@@ -340,7 +326,6 @@ public abstract class CitadelScreen extends Screen {
         public Action primary(boolean value) { primary = value; return this; }
         public Action plain() { plain = true; return this; }
         public Action custom() { custom = true; return this; }
-        public Action rightClick() { secondary = true; return this; }
         public Action circle() { circular = true; return this; }
 
         private boolean contains(double mx, double my) {
@@ -353,9 +338,6 @@ public abstract class CitadelScreen extends Screen {
         }
         @Override protected boolean clicked(double mx, double my) {
             return isMouseOver(mx, my);
-        }
-        @Override protected boolean isValidClickButton(int button) {
-            return secondary && button == GLFW.GLFW_MOUSE_BUTTON_RIGHT || super.isValidClickButton(button);
         }
         public Action caption(String text) { visibleName = text; return this; }
         public Action tab(boolean selected) { plain = true; selectedTab = selected; return this; }
@@ -392,12 +374,6 @@ public abstract class CitadelScreen extends Screen {
                     MenuSurface.diamond(ui, x + 3, cy, 2, ui.theme.key);
                     MenuSurface.diamond(ui, x + w - 3, cy, 2, ui.theme.key);
                 }
-            } else if (key == THEME_SWITCH) {
-                String shortcut = ClientNetwork.THEME.isUnbound() ? ""
-                        : ClientNetwork.THEME.getTranslatedKeyMessage().getString() + " · ";
-                String label = shortcut + ui.theme.title;
-                ui.right(ui.measure(label) <= w - 6 ? label : ui.theme.title, x + w - 5, cy, w - 6,
-                        hot ? ui.theme.highlight : ui.theme.subtle);
             } else {
                 if (plain) {
                     if (selectedTab || hot) {

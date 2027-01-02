@@ -1,5 +1,6 @@
 package dev.lastcitadel.core.instance;
 
+import dev.lastcitadel.StationFocus;
 import dev.lastcitadel.api.Contract;
 import dev.lastcitadel.api.WorldContentManifest.MarkerType;
 import dev.lastcitadel.core.Rules;
@@ -82,13 +83,40 @@ public final class ArenaObjectGameTests {
                     var box = new AABB(pos(plan.spawn())).inflate(12);
                     objects.open(plan.markers());
                     var merchant = level.getEntitiesOfClass(Interaction.class, box).getFirst();
-                    helper.assertTrue(dev.lastcitadel.StationFocus.MERCHANT.matches(merchant),
+                    helper.assertTrue(StationFocus.MERCHANT.matches(merchant),
                             "Merchant cannot be located without a floating sign");
                     helper.assertTrue(level.getEntitiesOfClass(net.minecraft.world.entity.Display.TextDisplay.class,
                             merchant.getBoundingBox().inflate(.2, 1, .2)).isEmpty(), "Duplicate merchant label");
                     helper.assertTrue(objects.clicked(p, merchant).orElseThrow().type() == MarkerType.MERCHANT,
                             "Incorrect marker or missing physical interaction");
+                    var counter = merchant.blockPosition();
+                    var side = net.minecraft.core.Direction.Plane.HORIZONTAL.stream()
+                            .filter(d -> lease.safe(counter.relative(d)) && lease.safe(counter.relative(d, 2))
+                                    && lease.safe(counter.relative(d, 3))).findFirst().orElseThrow();
+                    var stand = Vec3.atBottomCenterOf(counter.relative(side, 3));
+                    p.teleportTo(stand.x, stand.y, stand.z);
+                    helper.assertTrue(objects.near(p, MarkerType.MERCHANT), "Clear counter hidden");
+                    var screen = counter.relative(side).above();
+                    var air = level.getBlockState(screen);
+                    try {
+                        level.setBlockAndUpdate(screen, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+                        helper.assertFalse(objects.near(p, MarkerType.MERCHANT) || objects.clicked(p, merchant).isPresent(),
+                                "A gap at floor level should not allow a trade through stone");
+                    } finally {
+                        level.setBlockAndUpdate(screen, air);
+                    }
+                    helper.assertTrue(objects.near(p, MarkerType.MERCHANT), "Counter did not reopen");
+                    p.teleportTo(spawn.x, spawn.y, spawn.z);
                     helper.assertFalse(objects.near(p, MarkerType.PORTAL), "Activated template exit before completion");
+                    objects.marketExit(pos(plan.spawn()));
+                    var exit = level.getEntitiesOfClass(Interaction.class, box,
+                            StationFocus.ROUTE::matches).getFirst();
+                    helper.assertTrue(level.getEntitiesOfClass(net.minecraft.world.entity.Display.TextDisplay.class,
+                            box).isEmpty(), "Market or route label obscures a model");
+                    helper.assertTrue(exit.distanceToSqr(merchant) >= 1 && objects.clicked(p, merchant).isPresent()
+                            && objects.clicked(p, exit).orElseThrow().type() == MarkerType.PORTAL,
+                            "Counter and route require independent, reachable targets");
+                    helper.assertTrue(next.clicked(p, exit).isEmpty(), "Other generation accepted the route gate");
                     helper.assertFalse(objects.bind(p), "Player bound as a disposable entity");
                     var pig = EntityType.PIG.create(level);
                     pig.setPos(spawn.add(80, 0, 0));
@@ -100,14 +128,20 @@ public final class ArenaObjectGameTests {
                             .contains("lastcitadel:arena_object"), "Orphan tag not saved");
                     helper.assertFalse(next.bind(pig) || next.owns(pig) || next.clicked(p, merchant).isPresent(),
                             "Object transferred between generations");
+                    objects.beginRouting();
+                    helper.assertTrue(merchant.isRemoved() && !pig.isRemoved() && !exit.isRemoved(),
+                            "Route handover removed the active gate or a gameplay object");
                     objects.clearStations();
-                    helper.assertTrue(merchant.isRemoved() && !pig.isRemoved(), "Station cleanup affected gameplay");
+                    helper.assertTrue(exit.isRemoved(), "Merchant exit survived cleanup");
                     objects.portal(p);
                     objects.portal(p);
                     var gates = level.getEntitiesOfClass(Interaction.class, box);
                     helper.assertTrue(gates.size() == 1 && objects.near(p, MarkerType.PORTAL), "Duplicate/missing portal");
                     var gate = gates.getFirst();
                     helper.assertTrue(objects.clicked(p, gate).orElseThrow().type() == MarkerType.PORTAL, "Portal click");
+                    helper.assertTrue(StationFocus.ROUTE.matches(gate)
+                            && level.getEntitiesOfClass(net.minecraft.world.entity.Display.TextDisplay.class, box).isEmpty(),
+                            "Ordinary route needs a marked target without a sign");
                     // The last enemy can die while knockback still holds the player in the air.
                     objects.clearStations();
                     p.teleportTo(spawn.x, spawn.y + 2.25, spawn.z);

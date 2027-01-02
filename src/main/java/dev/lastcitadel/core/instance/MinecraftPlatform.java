@@ -305,9 +305,11 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
         @Override public boolean present(UUID id) { return objects.present(id); }
         @Override public Set<UUID> mobs() { return objects.mobs(); }
 
+        @Override public void marketExit() { objects.marketExit(pos(area.plan().spawn())); }
+
         @Override public void portals(Set<UUID> members) {
             if (!routing) {
-                objects.clearStations();
+                objects.beginRouting();
                 routing = true;
             }
             for (var member : members) {

@@ -119,9 +119,16 @@ final class NodeCommerce {
     boolean pending(UUID id) { return pending.containsKey(id); }
     void clear() { pending.clear(); }
 
-    List<Option> options(Seat seat) {
+    /** SHOP in a snapshot is a nearby catalog, not a modal state on the seat. */
+    Panel panel(Seat seat) {
+        if (seat.panel != Panel.NONE || !seat.alive() || run.type() != NodeType.MERCHANT
+                || !run.context.active() || !run.arena.near(seat.id, MarkerType.MERCHANT)) return seat.panel;
+        return Panel.SHOP;
+    }
+
+    List<Option> options(Seat seat, Panel panel) {
         var list = new ArrayList<Option>();
-        if (seat.panel == Panel.REWARD && pending.containsKey(seat.id)) {
+        if (panel == Panel.REWARD && pending.containsKey(seat.id)) {
             for (var reward : pending.get(seat.id).getFirst()) {
                 var d = reward.display();
                 // Presentation only. Keep the v1 display field readable on older clients as well.
@@ -137,21 +144,22 @@ final class NodeCommerce {
                         d.icon(), 0, seat.alive(), NONE));
             }
         }
-        if (seat.panel == Panel.SHOP && run.type() == NodeType.MERCHANT) {
+        if (panel == Panel.SHOP) {
             for (OfferDef o : offers.getOrDefault(seat.id, Map.of()).values()) {
                 if (!matches(seat, o.classId()) || run.now - opened >= o.ttlTicks()) continue;
                 var d = o.display();
                 list.add(new Option(d.id(), d.name(), d.description(), d.icon(), o.cost(),
-                        seat.alive() && run.wallet.balance() >= o.cost(), NONE));
+                        run.wallet.balance() >= o.cost(), NONE));
             }
-            for (Seat dead : run.party.seats.values()) if (dead.life == Life.SPECTATING_DEAD && !dead.expired) {
+            for (Seat dead : run.party.seats.values()) {
+                if (!revivable(dead)) continue;
                 int price = run.rules.revivePrice();
                 String effect = "Возврат с " + Math.round(run.rules.reviveFraction() * 100) + "% здоровья";
                 list.add(new Option(id("revive"), "Возродить · " + dead.name, effect, id("textures/gui/revival.png"),
-                        price, seat.alive() && dead.online && run.wallet.balance() >= price, dead.id));
+                        price, run.wallet.balance() >= price, dead.id));
             }
         }
-        if ((seat.panel == Panel.EVENT || seat.panel == Panel.SHOP) && run.handler != null && run.phase == Phase.ACTIVE_NODE) {
+        if (panel == Panel.EVENT && run.handler != null && run.phase == Phase.ACTIVE_NODE) {
             for (Choice c : run.handler.choices(seat.id)) {
                 var d = c.display();
                 if (list.size() >= 64) break;
@@ -179,6 +187,10 @@ final class NodeCommerce {
         }
         return Result.OK;
     }
+    private static boolean revivable(Seat seat) {
+        return seat != null && seat.online && !seat.expired && seat.life == Life.SPECTATING_DEAD && seat.memory != null;
+    }
+
     Result trade(Seat seat, Intent intent) {
         if (run.type() != NodeType.MERCHANT || run.phase != Phase.ACTIVE_NODE || !seat.alive())
             return Result.WRONG_PHASE;
@@ -186,8 +198,7 @@ final class NodeCommerce {
         if (intent.verb() == Verb.REVIVE) {
             if (!intent.key().equals(id("revive"))) return Result.INVALID;
             Seat target = run.party.seats.get(intent.target());
-            if (target == null || !target.online || target.life != Life.SPECTATING_DEAD || target.expired)
-                return Result.UNAVAILABLE;
+            if (!revivable(target)) return Result.UNAVAILABLE;
             if (run.wallet.balance() < run.rules.revivePrice()) return Result.NO_FUNDS;
             return run.wallet.purchase(intent.requestId(), run.rules.revivePrice(),
                     () -> run.souls.restore(target)) ? Result.OK : Result.FAILED;

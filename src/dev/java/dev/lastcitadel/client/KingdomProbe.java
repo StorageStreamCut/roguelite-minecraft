@@ -221,6 +221,10 @@ public final class KingdomProbe {
                 coins = r.wallet();
             }
             case PORTAL, SECOND_PORTAL -> {
+                if (step == Step.SECOND_PORTAL && mc.screen instanceof RouteScreen && v.panel() == Panel.ROUTE) {
+                    go(Step.FINAL, v);
+                    return;
+                }
                 if (r.phase() != Phase.ROUTE_SELECTION || !r.route().isEmpty() || mc.screen != null) return;
                 if (p.isSpectator()) input.menu();
                 else if (!input.interact("Выбор маршрута")) return;
@@ -259,7 +263,7 @@ public final class KingdomProbe {
                 var axe = v.options().stream().filter(o -> o.id().equals(id("battle_axe"))).findFirst().orElse(null);
                 if (axe == null) { finish(false, "missing axe offer", v); return; }
                 price = axe.price();
-                if (price <= 0 || (coop == null || coop.buyer()) && !input.click(axe.name())) return;
+                if (price <= 0 || (coop == null || coop.buyer()) && !input.inspectOffer(v, axe)) return;
                 if (coop == null || coop.buyer()) input.confirmBuy();
             }
             case LEAVE -> {
@@ -267,7 +271,7 @@ public final class KingdomProbe {
                 if (r.wallet() != coins - price || !equipment(v)) return;
                 boolean offered = v.options().stream().anyMatch(o -> o.id().equals(id("battle_axe")));
                 if (offered == (coop == null || coop.buyer())) return;
-                if (coop == null ? !input.click("Завершить покупки") : !coop.closeMarket(v, ticks)) return;
+                if (coop == null ? !input.interact("Выбор маршрута") : !coop.closeMarket(v, ticks)) return;
             }
             case BOSS -> {
                 if (!active(r, 2, "king") || r.wallet() != coins - price) return;

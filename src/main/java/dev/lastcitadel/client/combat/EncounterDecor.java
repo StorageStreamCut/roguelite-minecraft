@@ -1,6 +1,7 @@
 package dev.lastcitadel.client.combat;
 
 import com.mojang.math.Axis;
+import dev.lastcitadel.StationFocus;
 import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.gameplay.Revenant;
 import java.util.HashMap;
@@ -44,7 +45,8 @@ public final class EncounterDecor {
         var name=model(key.getPath());
         if (name==null) return;
         var bounds=mc.player.getBoundingBox().inflate(26);
-        var anchors=mc.level.getEntitiesOfClass(Interaction.class,bounds);
+        var anchors=mc.level.getEntitiesOfClass(Interaction.class,bounds,
+                hit -> !name.equals("merchant") || StationFocus.MERCHANT.matches(hit));
         if (anchors.size()!=1) return;
         var station=anchors.getFirst();
         if (!event.getFrustum().isVisible(station.getBoundingBox().inflate(.6))) return;

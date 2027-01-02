@@ -103,18 +103,21 @@ public class FixtureGameplay implements Gameplay, Gameplay.ClassService, Gamepla
                 else node.fail("fixture credit");
             }
             public ObjectiveSnapshot snapshot() {
-                return new ObjectiveSnapshot(id("fixture"), "Тестовая задача", 0, 1, 0, 0, 0);
+                return new ObjectiveSnapshot(id(node.type() == NodeType.MERCHANT ? "market" : "fixture"),
+                        "Тестовая задача", 0, 1, 0, 0, 0);
             }
             public List<Choice> choices(UUID player) {
                 String action = switch (node.type()) {
-                    case MERCHANT -> "Завершить покупки";
+                    case MERCHANT -> "Портал маршрута";
                     case FINAL_BOSS -> "Засчитать победу";
                     default -> "Завершить тестовую задачу";
                 };
-                return List.of(new Choice(label("test_complete", action), 0, true));
+                return List.of(new Choice(label(node.type() == NodeType.MERCHANT ? "leave_market" : "test_complete", action), 0, true));
             }
             public boolean choose(UUID player, ResourceLocation choice) {
-                if (!choice.equals(id("test_complete")) || !node.leaderId().equals(player)) return false;
+                if (!node.leaderId().equals(player)) return false;
+                if (node.type() == NodeType.MERCHANT) return choice.equals(id("leave_market")) && node.complete();
+                if (!choice.equals(id("test_complete"))) return false;
                 if (node.type() == NodeType.BATTLE) {
                     clear = true;
                     return true;

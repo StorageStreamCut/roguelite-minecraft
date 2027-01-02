@@ -84,11 +84,10 @@ final class CoopProbe {
     }
 
     boolean closeMarket(View view, int tick) {
-        var leave = view.options().stream().filter(o -> o.id().equals(id("leave_market"))).findFirst();
-        if (leave.isEmpty() || leave.get().enabled() != leads(view)) return false;
-        if (!leads(view)) return input.disabled(leave.get().name());
+        if (view.options().stream().anyMatch(o -> o.target().equals(view.run().runId()))) return false;
+        if (!leads(view)) return true;
         if (closeAt == 0) closeAt = tick + 60;
-        return tick >= closeAt && input.click(leave.get().name());
+        return tick >= closeAt && input.interact("Выбор маршрута");
     }
 
     boolean canExit(View view) {

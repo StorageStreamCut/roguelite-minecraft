@@ -31,7 +31,7 @@ public final class PortalGuide {
 
     @SubscribeEvent public static void name(RenderNameTagEvent event) {
         if (event.getEntity() instanceof Interaction hit
-                && StationFocus.MERCHANT.matches(hit))
+                && (StationFocus.MERCHANT.matches(hit) || StationFocus.ROUTE.matches(hit)))
             event.setCanRender(TriState.FALSE);
     }
 
@@ -39,7 +39,9 @@ public final class PortalGuide {
         if (mc.level == null || mc.player == null) return null;
         var player = mc.player;
         return mc.level.getEntitiesOfClass(Interaction.class, player.getBoundingBox().inflate(range),
-                        hit -> target.matches(hit) && player.distanceToSqr(hit) <= range * range && player.hasLineOfSight(hit))
+                        hit -> target.matches(hit) && player.distanceToSqr(hit) <= range * range
+                                && (target == StationFocus.MERCHANT
+                                        ? StationFocus.counterVisible(player, hit) : player.hasLineOfSight(hit)))
                 .stream().min(Comparator.comparingDouble(player::distanceToSqr)).orElse(null);
     }
 

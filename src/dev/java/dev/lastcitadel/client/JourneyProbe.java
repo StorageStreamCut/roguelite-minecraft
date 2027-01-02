@@ -70,8 +70,8 @@ public final class JourneyProbe {
             }
             case 9 -> { if (v.panel() != Panel.EVENT || !click(mc, "Завершить тестовую задачу")) return; }
             case 10, 15 -> {
-                if (v.run().phase() != Phase.ROUTE_SELECTION || !v.run().runId().equals(run)
-                        || !v.run().route().isEmpty() || !interact(mc, false)) return;
+                if (v.run().phase() != Phase.ROUTE_SELECTION || !v.run().runId().equals(run)) return;
+                if (v.panel() != Panel.ROUTE && !interact(mc, false)) return;
             }
             case 11, 16 -> {
                 if (v.panel() != Panel.ROUTE || v.run().route().size() != 3
@@ -84,13 +84,12 @@ public final class JourneyProbe {
                         || !interact(mc, false)) return;
             }
             case 13 -> {
-                if (v.panel() != Panel.SHOP || !click(mc, "Тестовый предмет")) return;
-                if (!click(mc, "Купить"))
-                    throw new IllegalStateException("Missing buyer confirmation");
+                if (v.panel() != Panel.SHOP || v.options().isEmpty()
+                        || !new ProbeControls(mc).inspectOffer(v, v.options().getFirst()) || !click(mc, "Купить")) return;
             }
             case 14 -> {
                 if (v.run().wallet() != 5 || !v.party().players().getFirst().combat().weaponId().equals(id("test_item"))
-                        || !click(mc, "Завершить покупки")) return;
+                        || !new ProbeControls(mc).interact("Выбор маршрута")) return;
             }
             case 18 -> { if (v.panel() != Panel.EVENT || !click(mc, "Засчитать победу")) return; }
             case 19 -> {
@@ -130,6 +129,7 @@ public final class JourneyProbe {
         var p = mc.player;
         var entity = mc.level.getEntitiesOfClass(Interaction.class, p.getBoundingBox().inflate(64)).stream()
                 .filter(hit -> hit.getId() != lastEntity)
+                .filter(hit -> step != 12 || dev.lastcitadel.StationFocus.MERCHANT.matches(hit))
                 .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
         if (entity == null) return false;
         double dx = entity.getX() - p.getX(), dz = entity.getZ() - p.getZ();

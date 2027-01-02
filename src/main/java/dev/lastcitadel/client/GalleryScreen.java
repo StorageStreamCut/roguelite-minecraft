@@ -148,7 +148,5 @@ final class GalleryScreen extends CitadelScreen {
         }
         var lines = ui.wrap(description, 335);
         ui.lines(lines.subList(0, Math.min(4, lines.size())), start, 290, false, ui.theme.label);
-        footer(relic ? "За победы над боссами  ·  Открытия доступны в золотых сундуках"
-                : "↑ ↓  Оружие     Мышь  Повернуть     Esc  Закрыть");
     }
 }

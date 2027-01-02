@@ -205,6 +205,11 @@ final class EngineHarness implements Platform {
         engine.interact(player, NONE, -1, new Marker(MarkerType.PORTAL, new Point(1, 1, 1), "kingdom"));
         return v(player).result();
     }
+    Result routeGate(UUID player) {
+        var ctx = ctx(player);
+        engine.interact(player, ctx.runId(), ctx.nodeId(), new Marker(MarkerType.PORTAL, new Point(1, 1, 1), ""));
+        return v(player).result();
+    }
     void throughGate(UUID player) { assertEquals(Result.OK, portal(player)); }
     void start(int count) {
         group(users.subList(0, count));
@@ -307,6 +312,7 @@ final class EngineHarness implements Platform {
         public Set<UUID> mobs() {
             return entities.stream().filter(this::present).collect(java.util.stream.Collectors.toUnmodifiableSet());
         }
+        public void marketExit() { portals.addAll(occupants); }
         public void portals(Set<UUID> members) { portals.clear(); portals.addAll(members); }
         public void closePortals() { portals.clear(); }
         public void release() {

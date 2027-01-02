@@ -115,6 +115,31 @@ final class ProbeControls {
         return false;
     }
 
+    /** Aim the loopback player, then queue vanilla use on a later frame. No desktop input. */
+    boolean inspectOffer(View view, Option offer) {
+        if (mc.screen instanceof MerchantScreen card) {
+            if (!card.getNarrationMessage().getString().startsWith(offer.name() + "."))
+                throw new IllegalStateException("Reticle opened the wrong item");
+            return true;
+        }
+        var anchor = MerchantShelf.merchant(mc, view);
+        int index = view.options().indexOf(offer);
+        if (mc.screen != null || anchor == null || index < 0) return false;
+        stop();
+        var slots = new ShelfLayout(view.options().size());
+        double offset = (slots.x(index) + ShelfLayout.SLOT / 2.0 - slots.width() / 2.0) * slots.scale();
+        double elevation = ShelfLayout.BOTTOM + (slots.height() - slots.y(index) - ShelfLayout.SLOT / 2.0) * slots.scale();
+        var delta = anchor.position().add(0, elevation, 0).subtract(mc.player.getEyePosition());
+        if (delta.horizontalDistance() <= Math.abs(offset)) return false;
+        float yaw = (float) Math.toDegrees(Math.atan2(-delta.x, delta.z) + Math.asin(offset / delta.horizontalDistance()));
+        float pitch = (float) -Math.toDegrees(Math.atan2(delta.y,
+                Math.sqrt(delta.horizontalDistanceSqr() - offset * offset)));
+        mc.player.setYRot(yaw);
+        mc.player.setXRot(pitch);
+        if (offer.equals(MerchantShelf.focusedOffer())) KeyMapping.click(mc.options.keyUse.getKey());
+        return false;
+    }
+
     void confirmBuy() {
         if (!click("Купить"))
             throw new IllegalStateException("Missing merchant purchase action");
@@ -151,9 +176,10 @@ final class ProbeControls {
     boolean interact(String label) {
         if (mc.screen != null) return false;
         var p = mc.player;
-        if (label.equals("Торговец")) {
+        if (label.equals("Торговец") || label.equals("Выбор маршрута")) {
+            var marker = label.equals("Торговец") ? StationFocus.MERCHANT : StationFocus.ROUTE;
             var target = mc.level.getEntitiesOfClass(Interaction.class, p.getBoundingBox().inflate(48),
-                            StationFocus.MERCHANT::matches).stream()
+                            marker::matches).stream()
                     .min(Comparator.comparingDouble(p::distanceToSqr)).orElse(null);
             return interact(target);
         }

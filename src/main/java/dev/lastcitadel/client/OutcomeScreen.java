@@ -26,7 +26,7 @@ final class OutcomeScreen extends CitadelScreen {
 
     /** A same-dimension move can arrive several frames before the new section is rendered. */
     boolean awaitTerrain(View next) {
-        if (panel() != Panel.TRAVEL || next.panel() != Panel.NONE
+        if (panel() != Panel.TRAVEL || (next.panel() != Panel.NONE && next.panel() != Panel.SHOP)
                 || !terrain.arrive(view.run(), next.run(), Util.getMillis())) return false;
         // A delayed rejection also contains the current node. Keep waiting for its section.
         notice = notice.receive(next.requestId(), next.result(), ticks);
@@ -94,6 +94,5 @@ final class OutcomeScreen extends CitadelScreen {
         MenuSurface.disc(ui, centre(), y, 81, ui.theme.base, color, true);
         ui.art(victory ? CitadelUi.Art.CROWN : CitadelUi.Art.KING, centre(), y, 116);
         MenuSurface.dais(ui, centre(), 270, 103, color);
-        footer("Новый забег начнётся с нуля");
     }
 }

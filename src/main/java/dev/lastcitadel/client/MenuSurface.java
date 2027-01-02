@@ -138,23 +138,6 @@ public final class MenuSurface {
         ui.g.flush();
     }
 
-    /** Local contrast for a merchant offer, kept away from the rest of the world view. */
-    static void veil(CitadelUi ui, int x, int y, int w, int h) {
-        int base = ui.theme == UiTheme.NIGHT ? 0xff081428 : 0xff0a1318;
-        var p = new Paint(ui);
-        int edge = Math.min(20, w / 4);
-        for (int dy = -9; dy < h + 9; dy += 2) {
-            float u = Math.clamp(Math.min(dy + 9f, h + 9f - dy) / 17f, 0f, 1f);
-            int c = alpha(base, (int)(241 * u));
-            float start = x + (1 - u) * 11;
-            float end = x + w - (1 - u) * 11;
-            p.band(start - edge, y + dy, start + edge, y + dy + 2, alpha(base, 0), c);
-            p.band(start + edge, y + dy, end - edge, y + dy + 2, c, c);
-            p.band(end - edge, y + dy, end + edge, y + dy + 2, c, alpha(base, 0));
-        }
-        ui.g.flush();
-    }
-
     static void action(CitadelUi ui, int x, int y, int w, int h, boolean strong, boolean hot) {
         int base = strong ? ui.theme.key : ui.theme.paper;
         int c = alpha(base, strong ? hot ? 246 : 220 : hot ? 42 : 12);

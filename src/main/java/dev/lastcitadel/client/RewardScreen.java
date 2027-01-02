@@ -103,7 +103,6 @@ final class RewardScreen extends CitadelScreen {
         int i = 0;
         for (var item : view.options()) card(ui, item, start() + step() / 2 + i++ * step());
         ui.label("Одна на выбор  ·  " + Words.name(self().classId()), 27, 306, 195, ui.theme.label);
-        footer("← →  Осмотр     Esc  Закрыть     " + ClientNetwork.menuKey() + "  Вернуться к выбору");
     }
 
     private void card(CitadelUi ui, Option item, int cx) {

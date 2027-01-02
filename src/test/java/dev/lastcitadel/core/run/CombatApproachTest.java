@@ -165,7 +165,9 @@ class CombatApproachTest {
         assertEquals(Result.OK, h.act(b, Verb.BUY, NONE, id("test_offer"), 0));
         assertEquals(balance - h.rules.revivePrice() - 5, h.v(a).run().wallet());
         assertEquals(Result.FORBIDDEN, h.act(b, Verb.EVENT, NONE, id("leave_market"), 0));
-        assertEquals(Result.OK, h.act(a, Verb.EVENT, NONE, id("leave_market"), 0));
+        assertEquals(Result.FORBIDDEN, h.act(a, Verb.EVENT, NONE, id("leave_market"), 0));
+        assertEquals(Result.FORBIDDEN, h.routeGate(b));
+        assertEquals(Result.OK, h.routeGate(a));
         assertEquals(Result.WRONG_PHASE, h.act(a, Verb.BUY, NONE, id("test_offer"), 0));
         h.engine.tick();
         assertEquals(Phase.ROUTE_SELECTION, h.v(a).run().phase());

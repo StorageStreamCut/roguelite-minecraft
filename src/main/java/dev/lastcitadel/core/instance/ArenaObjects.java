@@ -14,12 +14,14 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Interaction;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
@@ -31,11 +33,11 @@ import static dev.lastcitadel.core.instance.RoomPlacement.pos;
 /** Transient objects of one generation. Serialized tags identify orphans, never grant ownership. */
 final class ArenaObjects implements AutoCloseable {
     private static final String OWNER = "lastcitadel:arena_object";
-    private static final double REACH_SQR = 4.5 * 4.5;
+    private static final double REACH_SQR = StationFocus.REACH * StationFocus.REACH;
     record Address(UUID runId, int node, Entry entry) {
         Address(UUID runId, int node) { this(runId, node, Entry.NODE); }
     }
-    private record Station(Marker marker, Entity hit, Entity label) {}
+    private record Station(Marker marker, Interaction hit, Entity label) {}
 
     private final ServerLevel level;
     private final RoomLease lease;
@@ -98,7 +100,7 @@ final class ArenaObjects implements AutoCloseable {
                 case TAILOR -> "Портной";
                 case CHALLENGES -> "Доска испытаний";
                 case EXIT -> "Вернуться в мир";
-                case MERCHANT -> ""; // The projected shelf owns the title. Keep only the physical target.
+                case MERCHANT -> ""; // The world shelf is anchored to the unlabelled target.
                 case EVENT -> "Событие";
                 case CHEST -> "Сундук";
                 case REST -> "Отдых";
@@ -122,6 +124,7 @@ final class ArenaObjects implements AutoCloseable {
         hit.load(box);
         hit.setPos(feet);
         if (marker.type() == MarkerType.MERCHANT) StationFocus.MERCHANT.mark(hit);
+        if (marker.type() == MarkerType.PORTAL && !address.runId().equals(NONE)) StationFocus.ROUTE.mark(hit);
         if (label != null) {
             var text = label.saveWithoutId(new CompoundTag());
             text.putString("billboard", "center");
@@ -146,7 +149,8 @@ final class ArenaObjects implements AutoCloseable {
         var hit = station.hit();
         return p.level() == level && p.isAlive() && !p.isSpectator() && present(hit.getUUID())
                 && p.distanceToSqr(hit) <= REACH_SQR
-                && p.hasLineOfSight(hit);
+                && (station.marker().type() == MarkerType.MERCHANT
+                        ? StationFocus.counterVisible(p, hit) : p.hasLineOfSight(hit));
     }
 
     Optional<Marker> clicked(ServerPlayer p, Entity target) {
@@ -192,6 +196,33 @@ final class ArenaObjects implements AutoCloseable {
         return true;
     }
 
+    /** Put the live exit beside the counter, never between the spawn and the merchant. */
+    void marketExit(BlockPos spawn) {
+        var counter = stations.values().stream().filter(s -> s.marker().type() == MarkerType.MERCHANT)
+                .findFirst().orElseThrow().hit().blockPosition();
+        boolean alongX = Math.abs(counter.getX() - spawn.getX()) > Math.abs(counter.getZ() - spawn.getZ());
+        var side = alongX ? Direction.SOUTH : Direction.EAST;
+        for (int step : new int[]{2, -2, 1, -1}) {
+            var spot = counter.relative(side, step);
+            if (lease.safe(spot) && lease.safe(counter.relative(side, Integer.signum(step)))) {
+                route(spot);
+                return;
+            }
+        }
+        // The entry landing is guaranteed by the room plan even in narrow custom stalls.
+        route(spawn);
+    }
+
+    private Station route(BlockPos spot) {
+        var point = new Point(spot.getX(), spot.getY(), spot.getZ());
+        return station(new Marker(MarkerType.PORTAL, point, ""), "");
+    }
+
+    /** Retain the gate just clicked when the shop gives way to the route map. */
+    void beginRouting() {
+        for (var s : List.copyOf(stations.values())) if (s.marker().type() != MarkerType.PORTAL) remove(s);
+    }
+
     private Station placePortal(ServerPlayer player) {
         var here = player.blockPosition();
         var facing = player.getDirection();
@@ -202,8 +233,7 @@ final class ArenaObjects implements AutoCloseable {
         for (int dy : new int[]{0, -1, -2, -3, -4, 1}) for (BlockPos column : candidates) {
             var spot = column.above(dy);
             if (player.distanceToSqr(Vec3.atBottomCenterOf(spot)) > REACH_SQR || !lease.safe(spot)) continue;
-            Point point = new Point(spot.getX(), spot.getY(), spot.getZ());
-            var gate = station(new Marker(MarkerType.PORTAL, point, ""), "Выбор маршрута");
+            var gate = route(spot);
             if (reachable(player, gate)) return gate;
             remove(gate);
         }

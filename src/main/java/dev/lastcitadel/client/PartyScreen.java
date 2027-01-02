@@ -85,6 +85,11 @@ final class PartyScreen extends CitadelScreen {
             button(177, 302, 134, 19, "Выйти из группы", true, false, "", () -> send(Verb.LEAVE)).plain();
     }
 
+    @Override public net.minecraft.network.chat.Component getNarrationMessage() {
+        var title = super.getNarrationMessage();
+        return panel() == Panel.PARTY ? title.copy().append(". " + launchHint()) : title;
+    }
+
     private String launchHint() {
         var me = self();
         if (me.ready() && view.run().phase() != Phase.READY) {
@@ -111,7 +116,6 @@ final class PartyScreen extends CitadelScreen {
             ui.title(title.getString(), 36, 131, 295);
             ui.label("Соберите группу и выберите класс в цитадели.", 37, 166, 285, ui.theme.paper);
             ui.label("Ваши вещи вернутся при выходе.", 37, 182, 285, ui.theme.label);
-            footer("Мышь   Повернуть персонажа       Esc   Остаться в мире");
             return;
         }
         var party = view.party();
@@ -136,8 +140,6 @@ final class PartyScreen extends CitadelScreen {
                 ui.right(c.invitedMe() ? "Принять" : sent ? "Приглашён" : "Пригласить", 301, y, 94,
                         c.invitedMe() ? UiTheme.SUCCESS : sent ? ui.theme.subtle : ui.theme.key);
             }
-            footer(!leader() ? "Приглашать может лидер" : count == 4 ? "Группа в полном составе"
-                    : total == 0 ? "Список обновится автоматически" : "Tab   Выбор     Esc   К группе");
             return;
         }
         ui.title("Отряд", 26, 60, 120);
@@ -166,6 +168,5 @@ final class PartyScreen extends CitadelScreen {
         ui.center(Words.difficulty(party.difficulty()), 244, 239, 80, ui.theme.paper);
         if (!view.message().isBlank()) ui.center(view.message(), centre(), 316, 258, ui.theme.key);
         else if (!leader()) ui.center("Сложность выбирает лидер", centre(), 316, 215, ui.theme.label);
-        footer(launchHint());
     }
 }

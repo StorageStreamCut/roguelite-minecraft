@@ -224,8 +224,6 @@ final class TailorScreen extends CitadelScreen {
             MenuSurface.action(ui, x - 32, 105, 64, 18, true, true);
             ui.center(f.name, x, 114, 60, ui.theme.base);
         }
-        footer(shop ? "Цены и покупки пока недоступны     Мышь   Повернуть персонажа"
-                : "Одновременно можно надеть одно украшение     Мышь   Повернуть персонажа");
     }
 
     private void slots(CitadelUi ui) {

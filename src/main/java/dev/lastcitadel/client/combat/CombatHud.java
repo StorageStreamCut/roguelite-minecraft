@@ -1,5 +1,6 @@
 package dev.lastcitadel.client.combat;
 
+import dev.lastcitadel.StationFocus;
 import dev.lastcitadel.TidewatchLobby;
 import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.gameplay.Hero;
@@ -173,7 +174,7 @@ public final class CombatHud {
             boolean repeated = held[i] && KEYS[i].isDown();
             held[i] = KEYS[i].isDown();
             if (pressed && !repeated && player != null && player.life() == Life.ALIVE
-                    && view.run().phase() == Phase.ACTIVE_NODE && view.panel() == Panel.NONE
+                    && view.run().phase() == Phase.ACTIVE_NODE && (view.panel() == Panel.NONE || view.panel() == Panel.SHOP)
                     && mc.screen == null && !mc.isPaused() && mc.isWindowActive()) {
                 // In a duplicate binding prefer the first command in the controls list.
                 boolean conflict = false;
@@ -219,7 +220,8 @@ public final class CombatHud {
     private static void reticle(CitadelUi ui, Minecraft mc, Member me) {
         int x = ui.width / 2, y = ui.height / 2;
         boolean enemy = mc.crosshairPickEntity instanceof dev.lastcitadel.gameplay.Revenant;
-        boolean station = mc.crosshairPickEntity instanceof net.minecraft.world.entity.Interaction;
+        boolean station = mc.crosshairPickEntity instanceof net.minecraft.world.entity.Interaction hit
+                && !StationFocus.MERCHANT.matches(hit) && !StationFocus.ROUTE.matches(hit);
         int color = enemy ? UiTheme.DANGER : station ? ui.theme.key : ui.theme.paper;
         ui.g.fill(x - 1, y - 1, x + 1, y + 1, color);
         if (station) {

@@ -84,7 +84,7 @@ final class CampaignProbe {
                     cost = axe.get().price();
                     require(cost > 0 && cost <= before, "Bad campaign price");
                 }
-            } else choose(view, option(view, "leave_market"), tick);
+            } else if (input.interact("Выбор маршрута")) pauseUntil = tick + 6;
         } else if (view.panel() == Panel.EVENT) {
             var skip = view.options().stream().filter(o -> o.id().getPath().endsWith("_decline")).findFirst();
             choose(view, skip.orElseThrow(() -> new IllegalStateException("Missing event decline")), tick);
@@ -182,11 +182,6 @@ final class CampaignProbe {
         };
     }
 
-    private static Option option(View view, String name) {
-        return view.options().stream().filter(o -> o.id().equals(id(name))).findFirst()
-                .orElseThrow(() -> new IllegalStateException("Missing option " + name));
-    }
-
     private boolean previewed;
 
     private boolean preview(int tick, java.util.function.Predicate<AbstractButton> matches) {
@@ -205,14 +200,18 @@ final class CampaignProbe {
     }
 
     private boolean choose(View view, Option option, int tick) {
-        if (preview(tick, button -> button.getMessage().getString().equals(option.name()))) return false;
-        if (!input.click(option.name())) {
-            if (input.click(">")) pauseUntil = tick + 4;
-            return false;
+        if (view.panel() == Panel.SHOP) {
+            if (!input.inspectOffer(view, option)) return false;
+            input.confirmBuy();
+        } else {
+            if (preview(tick, button -> button.getMessage().getString().equals(option.name()))) return false;
+            if (!input.click(option.name())) {
+                if (input.click(">")) pauseUntil = tick + 4;
+                return false;
+            }
         }
         if (view.panel() == Panel.REWARD && !input.click("Принять награду"))
             throw new IllegalStateException("Missing reward confirmation");
-        if (view.panel() == Panel.SHOP && option.target().equals(NONE)) input.confirmBuy();
         input.stop();
         shot.accept("stage-" + view.run().stage() + "-" + option.id().getPath());
         LastCitadel.LOG.info("LC_TEST campaign action={} price={} wallet={}", option.id(), option.price(), view.run().wallet());

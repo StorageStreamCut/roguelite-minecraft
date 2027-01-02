@@ -68,22 +68,19 @@ final class RescueProbe {
             var target = options.getLast();
             if (!target.target().equals(recipient.id()) || !options.getFirst().target().equals(roster.get(1).id()))
                 throw new IllegalStateException("Unexpected revive targets");
-            var key = ChoiceKey.of(target);
+            if (!input.inspectOffer(v, target)) return false;
             if (confirmAt == 0) {
-                if (!input.tabAndRefresh(b -> b instanceof CitadelScreen.KeyedControl c && key.equals(c.focusKey())))
-                    throw new IllegalStateException("Missing second revive button");
+                if (!input.tabAndRefresh(b -> b.getMessage().getString().equals("Купить")))
+                    throw new IllegalStateException("Missing revive confirmation");
                 confirmAt = tick + 12;
                 return false;
             }
             if (tick < confirmAt) return false;
-            if (!(mc.screen instanceof MerchantScreen shop)
-                    || !(shop.getFocused() instanceof CitadelScreen.KeyedControl c) || !key.equals(c.focusKey()))
-                throw new IllegalStateException("Changed revive target before Enter");
             input.verifyFocus();
             shot.accept("second-target");
-            boolean review = shop.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
+            var shop = (MerchantScreen) mc.screen;
+            paid = shop.keyPressed(GLFW.GLFW_KEY_ENTER, 0, 0);
             shop.keyReleased(GLFW.GLFW_KEY_ENTER, 0, 0);
-            paid = review && input.click("Купить");
             if (!paid) throw new IllegalStateException("Enter did not activate revive");
             LastCitadel.LOG.info("LC_TEST second revive target={} wallet={} cost={}",
                     recipient.name(), coins, target.price());
@@ -99,11 +96,11 @@ final class RescueProbe {
             return false;
         }
         if (releaseAt == 0) {
-            if (!input.rejected(duplicate, Result.UNAVAILABLE)) return false;
+            if (!v.requestId().equals(duplicate) || v.result() != Result.UNAVAILABLE) return false;
             LastCitadel.LOG.info("LC_TEST revive retry denied result={} wallet={}", Result.UNAVAILABLE, v.run().wallet());
             releaseAt = tick + 80;
         }
-        return tick >= releaseAt && input.click("Завершить покупки");
+        return tick >= releaseAt && input.interact("Выбор маршрута");
     }
 
     boolean carrier(View v, Member me, int tick, int balance) {

@@ -42,6 +42,7 @@ final class Journey {
     long now;
     private long deadline;
     private boolean resolvedSuccess;
+    private UUID marketVisitor = NONE;
     boolean resolving;
     boolean dirty;
     Result result = Result.OK;
@@ -111,6 +112,7 @@ final class Journey {
         handler = game.encounter(context);
         if (handler == null) { end(false, Result.NO_CONTENT); return; }
         handler.init(context);
+        if (context.type() == NodeType.MERCHANT && context.active()) arena.marketExit();
         if (approach != null && context.active() && !approach.arm(arena, handler.snapshot()))
             context.fail("Состав охраны не совпадает с обязательными точками ENEMY и целью зачистки");
         changed();
@@ -200,6 +202,9 @@ final class Journey {
         souls.clear();
         party.show(Panel.NONE);
         arena.portals(party.liveOnline());
+        var visitor = party.seats.get(marketVisitor);
+        marketVisitor = NONE;
+        if (visitor != null && visitor.alive() && visitor.id.equals(party.leader)) open(visitor, Panel.ROUTE);
         changed();
     }
 
@@ -294,12 +299,21 @@ final class Journey {
             if (!arena.near(s.id, actionMarker())) return Result.TOO_FAR;
             if (panel == Panel.EVENT && handler.choices(s.id).isEmpty()) return Result.UNAVAILABLE;
         } else return Result.WRONG_PHASE;
-        s.panel = panel;
+        // The shelf follows proximity. It never locks the player's controls or requires CLOSE.
+        s.panel = panel == Panel.SHOP ? Panel.NONE : panel;
         return Result.OK;
     }
     Result interact(Seat s, Marker marker) {
         if (approach != null) return Result.WRONG_PHASE;
-        if (marker.type() == MarkerType.PORTAL) return open(s, Panel.ROUTE);
+        if (marker.type() == MarkerType.PORTAL) {
+            if (phase != Phase.ACTIVE_NODE || type() != NodeType.MERCHANT) return open(s, Panel.ROUTE);
+            if (resolving) return Result.WRONG_PHASE;
+            if (!s.alive() || !party.leader.equals(s.id)) return Result.FORBIDDEN;
+            if (!arena.near(s.id, MarkerType.PORTAL)) return Result.TOO_FAR;
+            if (!handler.choose(s.id, id("leave_market"))) return Result.UNAVAILABLE;
+            marketVisitor = s.id;
+            return Result.OK;
+        }
         if (!s.alive() || phase != Phase.ACTIVE_NODE || resolving || !arena.near(s.id, marker.type()))
             return Result.FORBIDDEN;
         handler.onInteract(s.id, marker);
@@ -327,7 +341,8 @@ final class Journey {
         if (phase != Phase.ACTIVE_NODE || resolving) return Result.WRONG_PHASE;
         return switch (in.verb()) {
             case REVIVE, BUY -> commerce.trade(s, in);
-            case EVENT -> commerce.choose(s, in);
+            // Only a physical interaction with the live route gate may finish shopping.
+            case EVENT -> type() == NodeType.MERCHANT ? Result.FORBIDDEN : commerce.choose(s, in);
             case ABILITY, WEAPON -> {
                 if (in.value() < 0 || in.value() > 1 || s.panel != Panel.NONE) yield Result.INVALID;
                 boolean accepted = in.verb() == Verb.ABILITY ? game.combat().ability(context, s.id, in.value())

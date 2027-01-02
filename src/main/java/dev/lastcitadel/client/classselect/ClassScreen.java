@@ -140,6 +140,5 @@ public final class ClassScreen extends CitadelScreen {
             ui.right(key, 610, y, 64, ui.theme.key);
             ui.lines(ui.wrap(effect, 156), 453, y + 13, false, ui.theme.label);
         }
-        footer(self().ready() ? "Выбор класса сбросит готовность" : "← →  Класс     Мышь  Повернуть     Enter  Выбрать     Esc  К группе");
     }
 }

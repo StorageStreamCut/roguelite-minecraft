@@ -24,6 +24,96 @@ import static org.junit.jupiter.api.Assertions.*;
 class CommerceTest {
     private final EngineHarness h = new EngineHarness(true);
     private final UUID a = h.a, b = h.b;
+    @Test void shelfFollowsEachLivingViewerWithoutOpeningAMenuOrRevisingTheParty() {
+        h.start(2);
+        h.progress(a);
+        var revision = h.v(a).revision();
+        assertEquals(Panel.SHOP, h.v(a).panel());
+        assertEquals(List.of(id("test_offer")), h.v(a).options().stream().map(Option::id).toList());
+        assertFalse(h.v(a).options().getFirst().enabled());
+        assertEquals(Result.NO_FUNDS, h.act(a, Verb.BUY, NONE, id("test_offer"), 0));
+        h.tooFar.add(a);
+        h.tick(h.rules.broadcastTicks());
+        assertEquals(Panel.NONE, h.v(a).panel());
+        assertTrue(h.v(a).options().isEmpty());
+        assertEquals(Panel.SHOP, h.v(b).panel());
+        assertEquals(Result.TOO_FAR, h.act(a, Verb.OPEN, Panel.SHOP.ordinal()));
+        assertEquals(Result.TOO_FAR, h.act(a, Verb.BUY, NONE, id("test_offer"), 0));
+        h.tooFar.clear();
+        h.tick(h.rules.broadcastTicks());
+        assertEquals(Panel.SHOP, h.v(a).panel());
+        assertEquals(revision, h.v(a).revision());
+        assertEquals(2, h.offerCalls);
+        assertEquals(0, h.grants);
+        h.tick(6000);
+        assertTrue(h.v(a).options().isEmpty());
+        assertEquals(Result.NOT_FOUND, h.act(a, Verb.BUY, NONE, id("test_offer"), 0));
+        assertEquals(Result.OK, h.routeGate(a));
+        h.engine.tick();
+        assertEquals(Phase.ROUTE_SELECTION, h.v(a).run().phase());
+        assertEquals(Panel.ROUTE, h.v(a).panel());
+        assertFalse(h.v(a).run().route().isEmpty());
+    }
+
+    @Test void onlyAPhysicalLeaderGateCompletesTradingAndOpensTheNormalRouteOnce() {
+        h.start(2);
+        h.progress(a);
+        var before = h.v(a);
+        h.ok(a, Verb.CLOSE);
+        assertEquals(Phase.ACTIVE_NODE, h.v(a).run().phase());
+        assertEquals(before.options(), h.v(a).options());
+        assertEquals(Result.WRONG_PHASE, h.act(a, Verb.OPEN, Panel.ROUTE.ordinal()));
+        assertEquals(Result.FORBIDDEN, h.act(a, Verb.EVENT, before.run().runId(), id("leave_market"), 0));
+        assertEquals(Result.FORBIDDEN, h.routeGate(b));
+        h.tooFar.add(a);
+        assertEquals(Result.TOO_FAR, h.routeGate(a));
+        h.tooFar.clear();
+        assertTrue(h.v(a).run().route().isEmpty());
+        assertEquals(Result.OK, h.routeGate(a));
+        assertEquals(Result.WRONG_PHASE, h.routeGate(a));
+        assertEquals(Result.WRONG_PHASE, h.act(b, Verb.BUY, NONE, id("test_offer"), 0));
+        h.engine.tick();
+        assertEquals(Panel.ROUTE, h.v(a).panel());
+        assertEquals(Panel.NONE, h.v(b).panel());
+        assertTrue(h.v(b).run().route().isEmpty());
+        assertEquals(Result.OK, h.routeGate(b));
+        assertEquals(h.v(a).run().route(), h.v(b).run().route());
+        int next = h.v(a).run().route().stream().filter(RouteNode::available).findFirst().orElseThrow().id();
+        assertEquals(Result.FORBIDDEN, h.act(b, Verb.SELECT_NODE, next));
+        h.tooFar.add(a);
+        assertEquals(Result.TOO_FAR, h.act(a, Verb.SELECT_NODE, next));
+        h.tooFar.clear();
+        h.choose(a, next);
+        assertEquals(NodeType.FINAL_BOSS, h.ctx(a).type());
+        assertEquals(0, h.grants);
+    }
+
+    @Test void reviveSlotsFollowConnectionAndIdentityWithoutReissuingStock() {
+        h.start(3);
+        assertTrue(h.ctx(a).wallet().credit(UUID.randomUUID(), 20));
+        h.progress(a);
+        h.engine.lethal(b);
+        h.engine.lethal(h.c);
+        h.engine.tick();
+        assertEquals(Panel.NONE, h.v(b).panel());
+        assertTrue(h.v(h.c).options().isEmpty());
+        assertEquals(List.of(NONE, b, h.c), h.v(a).options().stream().map(Option::target).toList());
+        var old = h.v(a).intent(Verb.REVIVE, h.c, id("revive"), 0);
+        h.engine.disconnect(b);
+        assertEquals(List.of(NONE, h.c), h.v(a).options().stream().map(Option::target).toList());
+        assertEquals(Result.UNAVAILABLE, h.act(a, Verb.REVIVE, b, id("revive"), 0));
+        assertEquals(Result.STALE, h.send(a, old));
+        h.login(b);
+        assertEquals(List.of(NONE, b, h.c), h.v(a).options().stream().map(Option::target).toList());
+        assertEquals(Result.OK, h.act(a, Verb.REVIVE, h.c, id("revive"), 0));
+        assertEquals(Result.NO_FUNDS, h.act(a, Verb.REVIVE, b, id("revive"), 0));
+        assertTrue(h.spectators.contains(b));
+        assertEquals(1, h.restores);
+        assertEquals(3, h.offerCalls);
+        assertEquals(5, h.v(a).run().wallet());
+        assertEquals(5, h.v(h.c).run().wallet());
+    }
+
     @Test void raceAtMerchantAndReconnection() {
         h.start(2);
         assertTrue(h.ctx(a).wallet().credit(UUID.randomUUID(), 5));

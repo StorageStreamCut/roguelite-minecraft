@@ -147,8 +147,6 @@ final class RouteScreen extends CitadelScreen {
             ui.lines(ui.wrap(tip, 398), 28, 317, false, ui.theme.label);
         }
         if (!choose) ui.center("Путь выбирает лидер", 545, 300, 150, ui.theme.key);
-        footer(choose ? "Вы ведёте отряд     ← →  Узел     Enter  Выбрать     Esc  Закрыть"
-                : "← →  Осмотреть пути     Esc  Закрыть");
     }
 
     private void drawStar(CitadelUi ui, Star star) {

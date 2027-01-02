@@ -107,6 +107,5 @@ final class ChallengeScreen extends CitadelScreen {
         ui.title(goal.name(), 251, 222, 360);
         var text = goal.id().equals(EMPTY) ? "Пройдите королевство без дополнительных условий." : goal.description();
         ui.lines(ui.wrap(text, 354), 252, 250, false, ui.theme.label);
-        footer("↑ ↓   Осмотр      Enter   Выбрать      Смена испытания сбросит вашу готовность");
     }
 }

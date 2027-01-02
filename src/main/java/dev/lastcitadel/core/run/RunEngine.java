@@ -484,8 +484,12 @@ public final class RunEngine {
         var run = p.run != null ? p.run.snapshot(seat) : new RunSnapshot(NONE, p.phase(), -1, -1, 0, 0,
                 ObjectiveSnapshot.IDLE, List.of());
         List<Option> options;
-        if (p.run != null) options = p.run.commerce == null ? List.of() : p.run.commerce.options(seat);
-        else if (seat.panel == Panel.CLASS) options = game.classes().catalog().stream()
+        var panel = seat.panel;
+        if (p.run != null) {
+            var commerce = p.run.commerce;
+            if (commerce != null) panel = commerce.panel(seat);
+            options = commerce == null ? List.of() : commerce.options(seat, panel);
+        } else if (seat.panel == Panel.CLASS) options = game.classes().catalog().stream()
                 .map(c -> Profiles.option(c.display(), game.classes().canSelect(actor, c.display().id()))).toList();
         else if (seat.panel == Panel.PARTY || seat.panel == Panel.PORTAL) options = game.content().worlds().keySet()
                 .stream().sorted().map(w -> new Option(w, w.getPath(), "", EMPTY, 0, actor.equals(p.leader), NONE)).toList();
@@ -503,7 +507,7 @@ public final class RunEngine {
             else if (seat.panel == Panel.ROUTE || seat.panel == Panel.TRAVEL)
                 message = profiles.challengeName(seat.challenge) + (seat.challengeFailed ? " · нарушено" : " · в силе");
         }
-        return new View(request, p.revision, party, run, seat.panel,
+        return new View(request, p.revision, party, run, panel,
                 outcome && result == Result.OK ? seat.outcome : result, message, options);
     }
     private void guard(Party party, Runnable action) {

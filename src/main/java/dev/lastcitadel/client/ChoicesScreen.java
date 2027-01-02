@@ -190,7 +190,6 @@ final class ChoicesScreen extends CitadelScreen {
             ui.label("Общий кошелёк", 298, 183, 270, ui.theme.label);
             ui.scaled(quote.wallet() + "  −  " + o.price() + "  =  " + (quote.wallet() - o.price()),
                     297, 210, 264, ui.theme.key, 1.65f);
-            footer("Enter   Подтвердить       Esc   Отмена");
             return;
         }
         var stock = view.options();
@@ -228,8 +227,6 @@ final class ChoicesScreen extends CitadelScreen {
                 ui.center(note, cx, 277, 173, allowed(o) ? ui.theme.key : UiTheme.DANGER);
             }
         }
-        footer(event() ? (leader() ? "Лидер группы" : "Участник группы") + "     ↑ ↓   Выбор     Esc   Закрыть"
-                : "↑ ↓   Осмотр     Tab   Далее     Esc   Закрыть");
         if (ticks < until) feedback(warning, UiTheme.DANGER);
     }
 }

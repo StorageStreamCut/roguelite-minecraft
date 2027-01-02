@@ -1,6 +1,7 @@
 package dev.lastcitadel.client.combat;
 
 import com.mojang.math.Axis;
+import dev.lastcitadel.StationFocus;
 import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.client.CitadelUi;
 import dev.lastcitadel.gameplay.Court;
@@ -106,10 +107,13 @@ public final class CourtRenderer {
         if (mc.level == null || mc.player == null || !id("arena").equals(mc.level.dimension().location())) return;
         var view = ClientBridge.current().orElse(null);
         if (view == null) return;
-        // A removes all old stations before opening route gates. Draw only the local, reachable cluster.
-        if (view.run().phase() == Phase.ROUTE_SELECTION && !NONE.equals(view.run().runId())) {
-            for (var gate : mc.level.getEntitiesOfClass(Interaction.class,mc.player.getBoundingBox().inflate(24)))
-                portal(event,mc,gate.position());
+        // During shopping both the counter and the exit exist. Only the marked gate gets a model.
+        if (!NONE.equals(view.run().runId())) {
+            if (view.run().phase() == Phase.ROUTE_SELECTION
+                    || view.run().phase() == Phase.ACTIVE_NODE && view.run().objective().id().equals(id("market"))) {
+                for (var gate : mc.level.getEntitiesOfClass(Interaction.class, mc.player.getBoundingBox().inflate(24),
+                        StationFocus.ROUTE::matches)) portal(event, mc, gate.position());
+            }
             return;
         }
         if (origin == null || !lobby(mc)) return;

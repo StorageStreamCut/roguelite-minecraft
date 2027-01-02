@@ -25,6 +25,7 @@ public interface Platform {
         boolean present(UUID entityId);
         /** Living mobs bound by this arena's handler at the end of init. */
         Set<UUID> mobs();
+        void marketExit();
         void portals(Set<UUID> members);
         void closePortals();
         void release();

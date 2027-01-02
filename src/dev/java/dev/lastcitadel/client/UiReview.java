@@ -349,7 +349,7 @@ public final class UiReview {
 
     private void merchant(View view) {
         if (bought) {
-            if (input.click("Завершить покупки")) delay(10);
+            if (input.interact("Выбор маршрута")) delay(10);
             return;
         }
         if (shop == 0 || shop == 2) {
@@ -360,7 +360,7 @@ public final class UiReview {
                     .findFirst().orElseThrow();
             before = view.run().wallet();
             cost = item.price();
-            if (!input.click(item.name())) return;
+            if (!input.inspectOffer(view, item)) return;
         } else if (shop == 1) {
             if (!pair("offer")) return;
             key(GLFW.GLFW_KEY_ESCAPE);
