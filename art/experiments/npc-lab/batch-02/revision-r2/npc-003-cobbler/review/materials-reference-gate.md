@@ -1,0 +1,9 @@
+# 003 · surface reference gate
+
+Checked the committed D source at a6ad1a79: opened tidewatch/quay/last-round/harbour .blend, loaded independent BB face UVs and D's 512×512 Tidewatch / 1024×512 Quay atlases; decoded native Harbour and Last Round 1× and 0.25× and compared five time-corresponding samples in each. Explicit examples: the smith's russet apron has a dark border and isolated diagonal wear marks; the innkeeper's pale apron has distinct double green binding; the traveller's cape reads by broad green shapes, and the belt's sparse saddle stitch is lighter than its dark edges. Drained back/side light should not collapse sleeves into apron. D's action uses held props and staggered reactions rather than a static clothing print changing position.
+
+Opened approved walk-v2 Blender source and original BB/PNGs, studied comparison and re-played the approved source at 1× and 0.25× (Blender replay, not game video). The measured stride and lamplighter stride keep the boot's welt visually distinct on transfer. Compared the six rejected 1×/0.25× films at matched time fractions and their front/profile/rear sheet. In Ruta the frontal warm border recurs on nearly every box, while broad flat leather and the back read alike. Her life-like repair uses hands and gaze; a shoe-last must stay readable against her apron.
+
+Direction for this surface pass: separate dense madder twill, worn chestnut hide, chamois/woven underlayers, wax polish on the oxblood workpiece, dark shoe bottoms and the copper-brass hardware. Add banded edges only at actual construction boundaries; direction of wood/strap grain follows the longest local axis. Match new return faces to the piece, no invented clothing relief drawn onto body planes. Preserve authored identity and eye placement.
+
+Context Mode 2.2.26: local isolated stdio returned a 9-chunk index for d-to-b, retrieved the signed D-R04 handoff via ctx_search, and ran ctx_execute. No owner environment settings changed.

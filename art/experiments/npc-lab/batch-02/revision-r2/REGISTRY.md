@@ -7,12 +7,18 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 
 | Existing ID | Name | State | Current next step |
 |---|---|---|---|
-| LAB-003 | Рута | IN_PROGRESS | Real reference gate, design for short sturdy silhouette; geometry/material/rig/motion/QA in sequence |
+| LAB-003 | Рута | IN_PROGRESS | Final C source preserved; five role PASS, independent full-motion reel still in production |
 | LAB-004 | Марек | IN_PROGRESS | Waiting for internal LAB-003 review |
 | LAB-005 | Весна | IN_PROGRESS | Waiting for internal LAB-004 review |
 | LAB-006 | Ада | IN_PROGRESS | Waiting for internal LAB-005 review |
 | LAB-007 | Мара | IN_PROGRESS | Waiting for internal LAB-006 review |
 | LAB-008 | Иво | IN_PROGRESS | Waiting for internal LAB-007 review |
+
+## Checkpoint · LAB-003 C
+
+- Current [C source](npc-003-cobbler/) SHA-256 `.blend`: `f7ca7cce94e1692931b4e38c8c05da434ea8891879a15653b18058a0cbcdd59c`. Shape `596fc4c8`, UV `9f512864`, atlas `04f864e7`, motion `d662c3a8`. Seven revised local clips. Static/motion-pose reviews completed; art direction, geometry, material, rig and animation PASS, final full-speed/quarter-speed media QA remains.
+- [Separate R2 draft release](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/untagged-c73b414110e5e0376ebe) created; no public publication.
+- Source and individual backups verified on PC. Do not start 004 until actual motion review on the final candidate is complete. Remaining: final videos, QA report and role receipt links.
 
 ## Owner's quality gate
 Each role examines actual D-R01–R04 .blend/.bbmodel/atlases, authentic 1×/0.25× D videos, approved walk-v2 actual source and playback, and prior Batch 02 footage before authoring. Differences in height and build must be visibly structural (not uniform scaled torsos); layered geometry and directional texture/materials, individual front/back/profile/three-quarter silhouettes. Every character's idle/start/walk/stop/turn and occupation actions revised with visible weight transfer, head/torso engagement, secured props, heel/toe contact, individual cadence, no masking by camera. Matched before/after, common light and scale, full body and close feet, normal and quarter speed. Clearly label Blender vs native Minecraft. Store source/compact images/hashes and verified release asset references; MP4 never in Git. Each NPC's handoff will record all six sign-offs and exact remaining limitations.
