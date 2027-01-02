@@ -1,8 +1,12 @@
 # M-R01 · Проклятый солдат · альтернатива для ревью
 
-**M-R01 v3 · IN_PROGRESS** · `feature/mob-art` · `D:\LastCitadel-M`
+**M-R01 v3 · WAITING_FOR_APPROVAL · только две пробы** · `feature/mob-art` · `D:\LastCitadel-M`
 
-Владелец отклонил движение v2.1 как деревянное. Вход `796d0271aba9c5d5db419332392e6e80b5741687`, [зафиксированная версия](agent-m/v2/state.json), [состояние v3](agent-m/state.json). Сохранены 82 детали, UV и PNG 512². Исходные позы остаются в `art/m-r01/export/motion/soldier.json`. План: разбор движения и прав → ретаргет и ручная правка → проверка опоры, стыков и клинка → парная съёмка на LC-M и QA-I03. До приёмки без подключения в production.
+[Тяжёлый шаг](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-m-r01-v3-trial/M-R01-v3-trial-heavy-walk.mp4) · [Одноручный удар](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-m-r01-v3-trial/M-R01-v3-trial-one-handed-strike.mp4) · [Таймкоды, ограничения и кадры](agent-m/v3/README.md) · [SHA-256](agent-m/v3/SHA256SUMS) · [Состояние](agent-m/state.json)
+
+Локально: `D:\LastCitadel-M\.m-local\v3-trial\media`. Оценивать движение справа. Повтор 0,25× начинается на 2,40 с и 2,17 с соответственно, несмотря на надпись `1x`. Слева движение v2.1 на модели v1, справа v3 на модели v2.1. У шага есть дрейф стопы, у удара — ранний пик выноса и пересечения плаща. Остальные анимации — только после решения владельца. Подключение в игру отложено.
+
+Вход `685818eb69e46b13a9a635060fbd415d5f9c7ea1` → [исходники и план стенда](../../art/m-r01/v3) `bc5764cef6c8b7002ee966cab67e0a21b4b5b2c0`. `v3/export` пуст: сверка по 548 сохранённым кадрам и `takes.json`, без повторной генерации и съёмки. JAR B: 2 963 записи, ресурсы солдата исходные, стенд не включён. [QA-I03](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/media-m-r01-v3-trial): оба MP4 декодированы полностью, SHA-256 повторных HTTPS-скачиваний совпали. [Вход v2.1](agent-m/v2/state.json) — движение отклонено.
 
 ### Контракт B/A · смерть обычных мобов по решению владельца
 

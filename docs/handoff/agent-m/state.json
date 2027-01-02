@@ -1,13 +1,37 @@
 {
-  "stage": "M-R01/v3-baseline",
-  "status": "IN_PROGRESS",
+  "stage": "M-R01/v3-trial",
+  "status": "WAITING_FOR_APPROVAL",
   "branch": "feature/mob-art",
-  "resumeSha": "796d0271aba9c5d5db419332392e6e80b5741687",
+  "inputSha": "685818eb69e46b13a9a635060fbd415d5f9c7ea1",
+  "resumeSha": "bc5764cef6c8b7002ee966cab67e0a21b4b5b2c0",
+  "contentSha": "bc5764cef6c8b7002ee966cab67e0a21b4b5b2c0",
   "modelSha": "17455552d5b55c0f27e815e000f3955a39c4f501",
   "standSha": "3aec3d23f6c339e1c43f4cd310faa9e56c6330de",
   "baseline": "docs/handoff/agent-m/v2/state.json",
-  "done": ["v2.1 motion rejected; assets, capture scripts and clips retained", "B/A ordinary death contract recorded"],
-  "paths": ["art/m-r01/v3", "docs/handoff/agent-m/v3", ".m-local/v2.1-796d027"],
-  "todo": ["research and retarget", "new articulated rig + clips", "LC-M motion + ash comparison", "QA-I03 and review"],
-  "next": "python -B art/m-r01/v2/inspect_asset.py"
+  "reviewScope": ["heavy-walk", "one-handed-strike"],
+  "localReview": "D:\\LastCitadel-M\\.m-local\\v3-trial\\media",
+  "report": "docs/handoff/agent-m/v3/README.md",
+  "release": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/media-m-r01-v3-trial",
+  "checksums": "docs/handoff/agent-m/v3/SHA256SUMS",
+  "sha256": {
+    "generatorLF": "5792dd9398a4763790b748ccbdc035c33ca8b7966937422c412c9abd0951554f",
+    "gaitLF": "7e57ae87ee38a7332f873e5861da5868a6047cbbb1f85041843f3a4b7ae43682",
+    "takes": "0d8e2a4b438d478ec07573ba8ffb0032d76c8d3b6ae39dbcc691635185c1c719",
+    "raw": "ebcdb12b2b950bb2b89c770f6efd42e55a7fb43c39f8683facb50af89b6756b8",
+    "heavy-walk": "629e461db990de595c0088110938a44958d7306f77e09989c4d2027115d58a4d",
+    "one-handed-strike": "4edcf02c172a6920409c087f104386c900fa4520db4eb8885b54c74fc4b0a953"
+  },
+  "done": [
+    "v2.1 motion rejected; B/A ordinary death contract retained",
+    "LC-M Grey Noon: 548 stored captures, 274 paired shots, 42 constraints checked per right-hand pose; baseline JAR scope verified",
+    "QA-I03: 360 + 325 frames fully decoded and compared to source crops, four WebPs, two Release Assets re-downloaded with identical SHA-256"
+  ],
+  "limitations": [
+    "Empty v3/export: archived the actual takes.json from the in-memory trial. No standalone export or validate.py; no server combat test.",
+    "Left: v2.1 motion on v1 geometry; right: trial motion on v2.1 geometry. Both slow sections retain the 1x overlay.",
+    "Walk: stance drift and right foot seam. Strike: reach peaks at 38 vs cue 39, cloak/leg overlap 36-45 and crest/torso overlap 36-46."
+  ],
+  "paths": ["art/m-r01/v3", "docs/handoff/agent-m/v3", ".m-local/v3-trial", ".m-local/v3-trial/working-sheets", ".m-local/v2.1-796d027"],
+  "todo": ["Await owner's decision on these two clips only. No further animation, other mobs or production hookup before approval."],
+  "next": "Get-FileHash -Algorithm SHA256 .m-local/v3-trial/media/*.mp4"
 }
