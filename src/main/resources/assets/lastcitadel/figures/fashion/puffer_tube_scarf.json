@@ -1,0 +1,127 @@
+{
+  "id": "lastcitadel:fashion/puffer_tube_scarf",
+  "code": "F14-12",
+  "name_ru": "Короткий дутый шарф-подушка",
+  "category": "face_neck",
+  "slot": "face_acc",
+  "draft": true,
+  "units": 16,
+  "atlas": [
+    128,
+    128
+  ],
+  "texture": "lastcitadel:textures/entity/fashion/puffer_tube_scarf.png",
+  "class_offsets": {
+    "default": [
+      0,
+      0,
+      0
+    ],
+    "warrior": [
+      0,
+      0.4,
+      0.0
+    ],
+    "ranger": [
+      0,
+      0.3,
+      0.0
+    ],
+    "mage": [
+      0,
+      0.0,
+      0.0
+    ],
+    "priest": [
+      0,
+      0.3,
+      0.0
+    ]
+  },
+  "nodes": {
+    "root": {
+      "parent": null,
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boxes": []
+    },
+    "neck_scarf": {
+      "parent": "root",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boxes": [
+        {
+          "center": [
+            0.0,
+            23.6,
+            0.0
+          ],
+          "size": [
+            11.4,
+            3.4,
+            7.4
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv": {
+            "down": [
+              1,
+              1,
+              24,
+              16
+            ],
+            "up": [
+              25,
+              1,
+              48,
+              16
+            ],
+            "north": [
+              49,
+              1,
+              72,
+              8
+            ],
+            "south": [
+              73,
+              1,
+              96,
+              8
+            ],
+            "east": [
+              97,
+              1,
+              112,
+              8
+            ],
+            "west": [
+              1,
+              17,
+              16,
+              24
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

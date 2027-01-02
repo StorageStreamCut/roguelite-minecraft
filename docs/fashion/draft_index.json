@@ -15568,6 +15568,1098 @@
         "neg_scale": 0,
         "bad_uv": 0
       }
+    },
+    "mega_puffer_scarf": {
+      "num": 197,
+      "code": "F14-02",
+      "id": "mega_puffer_scarf",
+      "name_ru": "Гигантский объёмный шарф-плед",
+      "category": "face_neck",
+      "slot": "face_acc",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -5.3,
+        9.1,
+        -3.75
+      ],
+      "bbox_max": [
+        5.3,
+        25.3,
+        3.7
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.3,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.3,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/mega_puffer_scarf.bbmodel",
+        "blend": "art/fashion/sources/mega_puffer_scarf.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/mega_puffer_scarf.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/mega_puffer_scarf.png",
+        "render_4view": "docs/handoff/fashion/renders/mega_puffer_scarf.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "7fa14f9951d4b6517d1e4069e79424083af8f995b407098eeda62857aba2b097",
+        "figure_json": "f4fbb0b2fee8e8d00b0baceda8a40826a4f6096676579f62b230501c75aa3cd8",
+        "texture": "16980230473a3cbc745a4909c405b6731fd1eb96630c0f0b7f4e215cc11dec3f",
+        "blend": "1940827f32b0ee5b00f9530215653cf070bea2586dee6cf9b6e3cad4a6d555a2",
+        "render_4view": "72d8ca8604363231ea994828538d9fb57fe3a045448cbc4c3d77bc274c008528"
+      },
+      "blend_bytes": 104540,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "rectangular_y2k_shades": {
+      "num": 198,
+      "code": "F14-03",
+      "id": "rectangular_y2k_shades",
+      "name_ru": "Узкие прямоугольные очки 90-х",
+      "category": "face_neck",
+      "slot": "face_acc",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -4.8,
+        27.7,
+        -5.19
+      ],
+      "bbox_max": [
+        4.8,
+        29.1,
+        3.0
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.2,
+          -1.6
+        ],
+        "ranger": [
+          0,
+          -0.3,
+          -2.2
+        ],
+        "mage": [
+          0,
+          -2.0,
+          -0.2
+        ],
+        "priest": [
+          0,
+          0.3,
+          -1.1
+        ]
+      },
+      "collisions": [
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/rectangular_y2k_shades.bbmodel",
+        "blend": "art/fashion/sources/rectangular_y2k_shades.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/rectangular_y2k_shades.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/rectangular_y2k_shades.png",
+        "render_4view": "docs/handoff/fashion/renders/rectangular_y2k_shades.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "644c32f62522505d1bbff940425114cf017baf4edbede1e7ff09ecd15e293fd0",
+        "figure_json": "b2857c155b147bccc8d4366aa562f76e06a27add4190323e4232d3e651c1721a",
+        "texture": "858506af307f375b6432a9e09f59a2c334766933d61cfbcf3796604b1ec97bb8",
+        "blend": "1792c2c9a253df6d0963a53d40db4aa0e88e50d7685bd9c9d7dcbde00140824b",
+        "render_4view": "8d9492adb6827c1678a599276f1828af94c3ee4e8d63fa3500cae46d8501ece6"
+      },
+      "blend_bytes": 101884,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "zip_mouth_mask": {
+      "num": 199,
+      "code": "F14-04",
+      "id": "zip_mouth_mask",
+      "name_ru": "Тканевая маска на лицо со стальной молнией",
+      "category": "face_neck",
+      "slot": "face_acc",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 2,
+      "tris": 24,
+      "bbox_min": [
+        -4.3,
+        24.2,
+        -5.3
+      ],
+      "bbox_max": [
+        4.3,
+        27.6,
+        -3.85
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.2,
+          -1.6
+        ],
+        "ranger": [
+          0,
+          -0.3,
+          -2.2
+        ],
+        "mage": [
+          0,
+          -2.0,
+          -0.2
+        ],
+        "priest": [
+          0,
+          0.3,
+          -1.1
+        ]
+      },
+      "collisions": [
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/zip_mouth_mask.bbmodel",
+        "blend": "art/fashion/sources/zip_mouth_mask.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/zip_mouth_mask.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/zip_mouth_mask.png",
+        "render_4view": "docs/handoff/fashion/renders/zip_mouth_mask.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "1d44756c72444875baaca01fba485d74cb96b302e4fccfa6d75b909ec2c55acd",
+        "figure_json": "1b9eb3affd0f18c24415b93d655d6bf87f60cff451a65de343cd6791cc4f9bec",
+        "texture": "018dc086e02aa35df6147af631d21ba40d0198ba29bc920a17a295f01f5bdde5",
+        "blend": "1be985d839949819e75180189b2ebd0d5f4cf59a43490786e8bc5a99ed8661d2",
+        "render_4view": "3d5262b1453f9151109c8fce900452ed3a4a8748b88496d24bab2f765ff6a2d5"
+      },
+      "blend_bytes": 101174,
+      "blender_qa": {
+        "tris": 24,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "elbow_leather_gloves": {
+      "num": 200,
+      "code": "F14-05",
+      "id": "elbow_leather_gloves",
+      "name_ru": "Высокие кожаные перчатки до локтя",
+      "category": "face_neck",
+      "slot": "face_acc",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -8.55,
+        12.0,
+        -2.55
+      ],
+      "bbox_max": [
+        8.55,
+        19.1,
+        2.55
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.3,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.3,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/elbow_leather_gloves.bbmodel",
+        "blend": "art/fashion/sources/elbow_leather_gloves.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/elbow_leather_gloves.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/elbow_leather_gloves.png",
+        "render_4view": "docs/handoff/fashion/renders/elbow_leather_gloves.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "11da13acd74ce558f0dfeed463aa5f43b350b81f191d72d2a987ccf00f7512fb",
+        "figure_json": "cd1ad50a52c256b6f0474f5bbd3166284c34863ca95c2132a98864d92a8d57c0",
+        "texture": "5eb96588461700243b6e019db9d1c86b5b70d9ca627ffebc6c41eafa9dd8cf27",
+        "blend": "1e79e15ad3be441fd3fd77d4b82cd9429f50d32440da157db0d341b9ecc81f31",
+        "render_4view": "9b6ff67112a29a3ad6fbf70ba8b5f572248d58068c9f20fe36d9ac62c0c69471"
+      },
+      "blend_bytes": 105331,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "fingerless_knit_warmers": {
+      "num": 201,
+      "code": "F14-06",
+      "id": "fingerless_knit_warmers",
+      "name_ru": "Рваные вязаные митенки-гетры",
+      "category": "face_neck",
+      "slot": "face_acc",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -8.55,
+        12.0,
+        -2.55
+      ],
+      "bbox_max": [
+        8.55,
+        19.1,
+        2.55
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.3,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.3,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/fingerless_knit_warmers.bbmodel",
+        "blend": "art/fashion/sources/fingerless_knit_warmers.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/fingerless_knit_warmers.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/fingerless_knit_warmers.png",
+        "render_4view": "docs/handoff/fashion/renders/fingerless_knit_warmers.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "13f4feb46ba7a4a6ff887a45c8ce4ea8c766a362013c5a2b9b355531525a8416",
+        "figure_json": "41126e570583d8255443712cd59bb2ca4156abf0ef5ecb82aed69f0fc048da3b",
+        "texture": "1efa9c7c957e9a5501f5157b71d311e0139e1691a291a848406af3e2a7e71bda",
+        "blend": "cef580414762917518aa9bfcdc0e8739249ee3fcb4735b7b0434e2b0ddecd565",
+        "render_4view": "f81470d5bf5bca5e820b8b5487ca4b49191bf7a657b2676be9ddfcc6e301c0c1"
+      },
+      "blend_bytes": 105262,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "clear_lab_goggles": {
+      "num": 202,
+      "code": "F14-07",
+      "id": "clear_lab_goggles",
+      "name_ru": "Прозрачные очки-гоглы техвир",
+      "category": "face_neck",
+      "slot": "face_acc",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -5.1,
+        27.1,
+        -5.19
+      ],
+      "bbox_max": [
+        5.1,
+        29.7,
+        3.0
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.2,
+          -1.6
+        ],
+        "ranger": [
+          0,
+          -0.3,
+          -2.2
+        ],
+        "mage": [
+          0,
+          -2.0,
+          -0.2
+        ],
+        "priest": [
+          0,
+          0.3,
+          -1.1
+        ]
+      },
+      "collisions": [
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/clear_lab_goggles.bbmodel",
+        "blend": "art/fashion/sources/clear_lab_goggles.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/clear_lab_goggles.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/clear_lab_goggles.png",
+        "render_4view": "docs/handoff/fashion/renders/clear_lab_goggles.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "6a4eb15355c8cb295660b601ca5b9e6aed70a2b34a73b3485303ff0e6423b9f9",
+        "figure_json": "dd3a347017d231ab3d0aad6379de2b0a9836318f03c8c0f129dc7697631467ec",
+        "texture": "f637deb302e7bbdfbf9869761dc89405a6b7207cf2a9f8bfe52d06a9acfd103a",
+        "blend": "b08d0ea6c7437f1a8a0707da5c4dba5f12ee41a44ebda5c1ca0f088911b4ef13",
+        "render_4view": "d39a31541e6135b49a20bb31408240bc704903d7e4142ecd59a8c07921b78031"
+      },
+      "blend_bytes": 102091,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "soccer_jacquard_scarf": {
+      "num": 203,
+      "code": "F14-08",
+      "id": "soccer_jacquard_scarf",
+      "name_ru": "Длинный фанатский шарф с абстракцией",
+      "category": "face_neck",
+      "slot": "face_acc",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -5.3,
+        9.1,
+        -3.75
+      ],
+      "bbox_max": [
+        5.3,
+        25.3,
+        3.7
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.3,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.3,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/soccer_jacquard_scarf.bbmodel",
+        "blend": "art/fashion/sources/soccer_jacquard_scarf.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/soccer_jacquard_scarf.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/soccer_jacquard_scarf.png",
+        "render_4view": "docs/handoff/fashion/renders/soccer_jacquard_scarf.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "64316c878416ca88facddd9421c6b9ba4a4f1b476c967059d800d5df6b6dad39",
+        "figure_json": "06c690139232b119335c7c09c3844952e1c23c6e6f9ecbe24fa82e3150877905",
+        "texture": "ec89337837da28f415963b250807bee3fe57de943c1f7bcd5bef0aabcc53285d",
+        "blend": "6f04702204bd92943ab87516fbb374287739f8670f16be4517599e97c7be4128",
+        "render_4view": "5f0432c5184964f9f5162ab1ec9d4fc041a9b495eab4c25cad067320d091100e"
+      },
+      "blend_bytes": 103637,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "gaiter_pleated_neck": {
+      "num": 204,
+      "code": "F14-09",
+      "id": "gaiter_pleated_neck",
+      "name_ru": "Многослойный гофрированный снуд",
+      "category": "face_neck",
+      "slot": "face_acc",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 2,
+      "tris": 24,
+      "bbox_min": [
+        -4.3,
+        24.2,
+        -5.3
+      ],
+      "bbox_max": [
+        4.3,
+        27.6,
+        -3.85
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.2,
+          -1.6
+        ],
+        "ranger": [
+          0,
+          -0.3,
+          -2.2
+        ],
+        "mage": [
+          0,
+          -2.0,
+          -0.2
+        ],
+        "priest": [
+          0,
+          0.3,
+          -1.1
+        ]
+      },
+      "collisions": [
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/gaiter_pleated_neck.bbmodel",
+        "blend": "art/fashion/sources/gaiter_pleated_neck.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/gaiter_pleated_neck.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/gaiter_pleated_neck.png",
+        "render_4view": "docs/handoff/fashion/renders/gaiter_pleated_neck.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "3ecbff0b0e1d93bead609cb500819a506c48ef0dea514f7b6384b06de88d0908",
+        "figure_json": "0b5d3301a559d43bfee2ee83458a055c215ada03853286b67e454e5bdf6a3871",
+        "texture": "d0732eb904d8cdccf749d52c4867ce7317fba69aa5df76fa7b4481adfc3a1224",
+        "blend": "ae4fbb33072f1f4b52401fa8a9053d7695519bb81044291a712cf1ee04634b10",
+        "render_4view": "40ff45307823ce518308259518fac5eec781705318f39cfbb664d151f6ce406a"
+      },
+      "blend_bytes": 101261,
+      "blender_qa": {
+        "tris": 24,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "wire_rim_oval_glasses": {
+      "num": 205,
+      "code": "F14-10",
+      "id": "wire_rim_oval_glasses",
+      "name_ru": "Тонкие овальные очки архив 90-х",
+      "category": "face_neck",
+      "slot": "face_acc",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -4.8,
+        27.7,
+        -5.19
+      ],
+      "bbox_max": [
+        4.8,
+        29.1,
+        3.0
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.2,
+          -1.6
+        ],
+        "ranger": [
+          0,
+          -0.3,
+          -2.2
+        ],
+        "mage": [
+          0,
+          -2.0,
+          -0.2
+        ],
+        "priest": [
+          0,
+          0.3,
+          -1.1
+        ]
+      },
+      "collisions": [
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/wire_rim_oval_glasses.bbmodel",
+        "blend": "art/fashion/sources/wire_rim_oval_glasses.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/wire_rim_oval_glasses.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/wire_rim_oval_glasses.png",
+        "render_4view": "docs/handoff/fashion/renders/wire_rim_oval_glasses.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "579a6f56fbe2868eae66e14ac348e1b789b6ad31ca50db33e403819a6144c9c4",
+        "figure_json": "fab6d3d94a7cf1b7f9f08741b0ab622b17a9491609a14ac9f5a56ddbd1d3e55c",
+        "texture": "b87590efa25ac06d17de69b33e31e3214572b342d294a77a22f1ec34bccd6abb",
+        "blend": "d147d87452497175379ea8a111fe99bfd918bd5c2d964d3e43c9dcada1a036a4",
+        "render_4view": "b737f272723bf26470a1e90c1cf109006d1a5475d88224c0ac5c965c75b3510a"
+      },
+      "blend_bytes": 101795,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "tactical_half_respirator": {
+      "num": 206,
+      "code": "F14-11",
+      "id": "tactical_half_respirator",
+      "name_ru": "Матовый полу-респиратор",
+      "category": "face_neck",
+      "slot": "face_acc",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -4.3,
+        24.2,
+        -6.2
+      ],
+      "bbox_max": [
+        4.3,
+        27.6,
+        -3.85
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.2,
+          -1.6
+        ],
+        "ranger": [
+          0,
+          -0.3,
+          -2.2
+        ],
+        "mage": [
+          0,
+          -2.0,
+          -0.2
+        ],
+        "priest": [
+          0,
+          0.3,
+          -1.1
+        ]
+      },
+      "collisions": [
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/tactical_half_respirator.bbmodel",
+        "blend": "art/fashion/sources/tactical_half_respirator.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/tactical_half_respirator.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/tactical_half_respirator.png",
+        "render_4view": "docs/handoff/fashion/renders/tactical_half_respirator.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "ce67953d48c6bcc0632ca03da69f5459d40a4b540a970728b0664d9ad9a780ee",
+        "figure_json": "697acdee21447f3a8c543ce1659a36300f65da72c6206a74d8c3e0ead98770ed",
+        "texture": "43c822bc7b2e27522ddbe1c5c9093fb09f8315896e184845aec88e15f995b985",
+        "blend": "af4cac405c178d93ee3ee836e29c9cb3cc2a3d3114e094dc548a148893f226c8",
+        "render_4view": "068b55b7796ef353688ce0991af23afcbd82f34f68641adebbc9c6b9e0a34956"
+      },
+      "blend_bytes": 101626,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "puffer_tube_scarf": {
+      "num": 207,
+      "code": "F14-12",
+      "id": "puffer_tube_scarf",
+      "name_ru": "Короткий дутый шарф-подушка",
+      "category": "face_neck",
+      "slot": "face_acc",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 1,
+      "tris": 12,
+      "bbox_min": [
+        -5.7,
+        21.9,
+        -3.7
+      ],
+      "bbox_max": [
+        5.7,
+        25.3,
+        3.7
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.3,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.3,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/puffer_tube_scarf.bbmodel",
+        "blend": "art/fashion/sources/puffer_tube_scarf.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/puffer_tube_scarf.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/puffer_tube_scarf.png",
+        "render_4view": "docs/handoff/fashion/renders/puffer_tube_scarf.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "bef33dd41c257d105ca80436e3b00010ce7a3cd9b6f0e7b0e8403f01babdcee6",
+        "figure_json": "bf016637dcdc90f8ecb4440f7f525e2467408a1bcb83c19093086a310a11f1f5",
+        "texture": "71ca04426d4b0747d5e2a2042ba737841018e1d607bfefed3c025090af267b14",
+        "blend": "8ef85dd8b8d4e73b61fac024e1b7db295edf0e3c4cb46d919ce13f755626d3ae",
+        "render_4view": "d38b72fc7b9af96eac79ba3cfce908a8c9e9f2771093b6cca6de3a012e463f3c"
+      },
+      "blend_bytes": 102018,
+      "blender_qa": {
+        "tris": 12,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "mechanic_leather_gloves": {
+      "num": 208,
+      "code": "F14-13",
+      "id": "mechanic_leather_gloves",
+      "name_ru": "Усиленные мото-перчатки с накладками",
+      "category": "face_neck",
+      "slot": "face_acc",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -8.55,
+        12.0,
+        -2.55
+      ],
+      "bbox_max": [
+        8.55,
+        19.1,
+        2.55
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.3,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.3,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/mechanic_leather_gloves.bbmodel",
+        "blend": "art/fashion/sources/mechanic_leather_gloves.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/mechanic_leather_gloves.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/mechanic_leather_gloves.png",
+        "render_4view": "docs/handoff/fashion/renders/mechanic_leather_gloves.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "bf8220ff9a3b6be3dbd45cdbb8f2ed8a0c5883023526328b0d9f790ed3f28753",
+        "figure_json": "e6c6e73bf7f51d58e1692c2bdb4813943276e839c2752e14a4c6ac0f6a38d605",
+        "texture": "7c98da71542ffacd6434020f2096cd080729a3ba6b81411389f5a76f38da7f4d",
+        "blend": "80524438ee28726d133ec3d3e3a3f98e3604d117a21a26a22dd115f342541bc0",
+        "render_4view": "7f7dddc9f698b27a1942fcefa7d0f5e673b632d6e779c5cbafb21edf66589e15"
+      },
+      "blend_bytes": 105459,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "chrome_bar_shades": {
+      "num": 209,
+      "code": "F14-14",
+      "id": "chrome_bar_shades",
+      "name_ru": "Прямая зеркальная моно-бровь",
+      "category": "face_neck",
+      "slot": "face_acc",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -5.1,
+        27.1,
+        -5.19
+      ],
+      "bbox_max": [
+        5.1,
+        29.7,
+        3.0
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.2,
+          -1.6
+        ],
+        "ranger": [
+          0,
+          -0.3,
+          -2.2
+        ],
+        "mage": [
+          0,
+          -2.0,
+          -0.2
+        ],
+        "priest": [
+          0,
+          0.3,
+          -1.1
+        ]
+      },
+      "collisions": [
+        "Требуется режим hide_helmet (Воин/Жрец) или замена шляпы (Маг) при надевании."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/chrome_bar_shades.bbmodel",
+        "blend": "art/fashion/sources/chrome_bar_shades.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/chrome_bar_shades.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/chrome_bar_shades.png",
+        "render_4view": "docs/handoff/fashion/renders/chrome_bar_shades.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "773c062bbcd2f71a6ac33d35d8498f68fbdfb5c6d79b129b9970b254e04d8a3b",
+        "figure_json": "f51c7e488abb1de19f550dc5f45a3f862b6765b164dba6c23da60d7b304574fd",
+        "texture": "b53ed897643743d376c82ccdc4316ca90eba1399b97962f81223f3a152fe8213",
+        "blend": "db3b4cb85cd0b4456fd26ec837d4dd643c504661aad4459e6085a09129300839",
+        "render_4view": "e08fcf07bfc13de598bcb5f371a71c30e813fc35b7a04e5ba4eceb26d1fbfc9e"
+      },
+      "blend_bytes": 102033,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "shredded_lace_scarf": {
+      "num": 210,
+      "code": "F14-15",
+      "id": "shredded_lace_scarf",
+      "name_ru": "Рваный длинный шарф-лента",
+      "category": "face_neck",
+      "slot": "face_acc",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -5.3,
+        9.1,
+        -3.75
+      ],
+      "bbox_max": [
+        5.3,
+        25.3,
+        3.7
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.3,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.3,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/shredded_lace_scarf.bbmodel",
+        "blend": "art/fashion/sources/shredded_lace_scarf.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/shredded_lace_scarf.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/shredded_lace_scarf.png",
+        "render_4view": "docs/handoff/fashion/renders/shredded_lace_scarf.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "627465f7984f202bbe13013ee2cccdf2cc7c45bbaf16d8dd1db69c2c71b49610",
+        "figure_json": "12308075a2e49a8d9d09dc0e6e8e65af71ddde25269f0500cb104615bd25dcdb",
+        "texture": "abc5a2cc65d89f7c48b022e248207c9e7a24881d61849bbd45bc83dc6f7dbf31",
+        "blend": "5de9f213c74d2311f24c3ae4f5d0656c911cd1a17d56c3d50d5cb763f68d580c",
+        "render_4view": "0f8204637bb12c41b77e387075b5f4bdcafb6692429eee960174c5ecd7a8dee9"
+      },
+      "blend_bytes": 104705,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
     }
   }
 }
