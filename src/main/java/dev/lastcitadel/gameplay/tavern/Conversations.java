@@ -14,7 +14,9 @@ import static dev.lastcitadel.gameplay.tavern.Role.*;
 /** One shared floor for speech. Listeners can enter mid-conversation; the server never replays
  * earlier turns for them. Approach records live only while a visitor is in the tavern. */
 final class Conversations {
-    record Visitor(UUID id, Vec3 eye, Predicate<Vec3> visible) {}
+    record Visitor(UUID id, Vec3 eye, Predicate<Vec3> visible, Vec3 look) {
+        Visitor(UUID id, Vec3 eye, Predicate<Vec3> visible) { this(id, eye, visible, Vec3.ZERO); }
+    }
     private static final class Contact {
         final Deque<Long> visits = new ArrayDeque<>();
         boolean inside;
@@ -23,11 +25,15 @@ final class Conversations {
     }
     private static final class Visit {
         final Map<Role, Contact> contacts = new EnumMap<>(Role.class);
-        long quietUntil;
+        final Map<String, Long> ready = new HashMap<>();
+        final Map<Role, String> previous = new EnumMap<>(Role.class);
+        long quietUntil, nextClick, nextReply;
     }
 
     private final EnumMap<Role, Routine> people;
     private final Random random;
+    private final Random personal;
+    private final Map<Role, Long> greeted = new EnumMap<>(Role.class);
     private final Map<UUID, Visit> visitors = new HashMap<>();
     private final Map<String, Integer> variants = new HashMap<>();
     private final Map<String, Long> ready = new HashMap<>();
@@ -43,6 +49,7 @@ final class Conversations {
     Conversations(EnumMap<Role, Routine> people, long seed) {
         this.people = people;
         this.random = new Random(seed);
+        this.personal = new Random(~seed);
     }
 
     void update(long tick, List<Visitor> audience) {
@@ -52,6 +59,50 @@ final class Conversations {
         visitors.keySet().removeIf(id -> audience.stream().noneMatch(v -> v.id().equals(id)));
         for (Visitor visitor : audience) approach(visitor);
         if (exchange == null && now >= nextStory && now >= nextVoice && now % 20 == 0) chooseStory();
+    }
+
+    /** Empty optional = repeated input. An empty line is silence and still permits Holt's menu.
+     * This path never sets a gesture, a seat, inDialogue, a scene deadline or the ambient RNG. */
+    Optional<String> reply(long tick, UUID player, Role role) {
+        var visit = visitors.computeIfAbsent(player, id -> new Visit());
+        if (tick < visit.nextClick) return Optional.empty();
+        visit.nextClick = tick + 12;
+        long quiet = tick + 20L * BOOK.rules.npcGlobalCooldownSec();
+        visit.quietUntil = Math.max(visit.quietUntil, quiet);
+        var actor = people.get(role);
+        if (tick < visit.nextReply || tick < greeted.getOrDefault(role, 0L)
+                || actor.inDialogue || actor.gesture.active(tick) && actor.gesture.speaking())
+            return Optional.of("");
+
+        visit.nextReply = quiet;
+        var warm = warm(role);
+        var neutral = BOOK.entries.get("greet_" + role.tag + "_neutral");
+        boolean friendly = visit.ready.getOrDefault(warm.id(), 0L) <= tick;
+        boolean plain = visit.ready.getOrDefault(neutral.id(), 0L) <= tick;
+        if (!friendly && !plain) return Optional.of("");
+        Entry response = !plain || friendly && actor.free(tick)
+                && personal.nextDouble() * (warm.weight() + neutral.weight()) < warm.weight() ? warm : neutral;
+        if (role != HOLT && personal.nextDouble() < Math.max(BOOK.rules.defaultNoReactionChance(),
+                response.noReactionChance())) {
+            visit.nextReply = tick + 20L * BOOK.entries.get("player_no_reaction").cooldownSec();
+            return Optional.of("");
+        }
+        var variants = response.turns().getFirst().variants();
+        int i = personal.nextInt(variants.size());
+        if (variants.get(i).equals(visit.previous.get(role))) i = (i + 1) % variants.size();
+        String words = variants.get(i);
+        visit.previous.put(role, words);
+        visit.ready.put(response.id(), tick + 20L * response.cooldownSec());
+        return Optional.of(words);
+    }
+
+    private static Entry warm(Role role) {
+        String suffix = switch (role) {
+            case HOLT -> "ok";
+            case DAL -> "wry";
+            default -> "friendly";
+        };
+        return BOOK.entries.get("greet_" + role.tag + "_" + suffix);
     }
 
     private boolean available(Entry entry) {
@@ -209,7 +260,9 @@ final class Conversations {
             if (warn) c.warned = true;
             if ((!entered && !warn) || visit.quietUntil > now || now < nextVoice || now < nextApproach
                     || distance > nearest || !roomFor(role)) continue;
-            if (!actor.free(now)) continue;
+            // Leave a deliberate face-to-face approach for the player's own click.
+            if (!actor.free(now) || !warn && visitor.look().dot(head.subtract(visitor.eye()).normalize()) > .97)
+                continue;
 
             Entry e = response(actor, visitor.eye(), distance, angle, c.visits.size(), warn);
             if (e != null && available(e)) {
@@ -228,6 +281,7 @@ final class Conversations {
             visit.quietUntil = now + 20L * BOOK.entries.get("player_no_reaction").cooldownSec();
             return;
         }
+        greeted.put(best, nextApproach);
         speak(response, 0, visitor.eye());
         visit.quietUntil = now + 20L * BOOK.rules.npcGlobalCooldownSec();
     }
@@ -248,12 +302,7 @@ final class Conversations {
         }
         if (role == DAL && eye.closerThan(new Vec3(-7.5, 88.5, 26.5), 3)) return BOOK.entries.get("dlg_oaths_glance");
         String prefix = "greet_" + role.tag + "_";
-        String suffix = switch (role) {
-            case HOLT -> "ok";
-            case DAL -> "wry";
-            default -> "friendly";
-        };
-        Entry warm = BOOK.entries.get(prefix + suffix);
+        Entry warm = warm(role);
         Entry neutral = BOOK.entries.get(prefix + "neutral");
         if (role == STEFA && distance < 2 || role == YARA && angle > 100) return neutral;
         if (!available(warm)) return neutral;

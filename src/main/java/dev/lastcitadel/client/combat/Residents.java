@@ -2,8 +2,6 @@ package dev.lastcitadel.client.combat;
 
 import dev.lastcitadel.api.WorldContentManifest.Marker;
 import dev.lastcitadel.gameplay.Court;
-import dev.lastcitadel.gameplay.tavern.Patron;
-import dev.lastcitadel.gameplay.tavern.Role;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.KeyMapping;
@@ -60,9 +58,7 @@ final class Residents {
     void tick(Minecraft mc, BlockPos origin) {
         boolean pressed = false;
         while (TALK.consumeClick()) pressed = true;
-        boolean island = mc.level != null && mc.player != null
-                && dev.lastcitadel.api.Contract.id("tidewatch").equals(mc.level.dimension().location());
-        if ((!island && origin == null) || mc.screen != null || mc.options.hideGui || !mc.isWindowActive()) {
+        if (origin == null || mc.screen != null || mc.options.hideGui || !mc.isWindowActive()) {
             focus = null;
             return;
         }
@@ -73,14 +69,8 @@ final class Residents {
         var look = p.getLookAngle();
         Marker best = null;
         double alignment = .94;
-        // In Tidewatch the innkeeper moves with the server. Reuse his J dialogue only,
-        // never the old court's coordinates, figures, smith sparks or station interactions.
-        Patron host = island ? level.getEntitiesOfClass(Patron.class, p.getBoundingBox().inflate(6),
-                guest -> guest.role() == Role.HOLT).stream().findFirst().orElse(null) : null;
         for (var m : Court.PEOPLE) {
-            if (island && (host == null || !m.tag().equals("innkeeper"))) continue;
-            Vec3 feet = island ? host.motion().feet(Role.HOLT, tick)
-                    : Court.feet(m, tick, 0).add(Vec3.atLowerCornerOf(origin));
+            Vec3 feet = Court.feet(m, tick, 0).add(Vec3.atLowerCornerOf(origin));
             if (m.tag().equals("smith") && tick % 48 == 0 && eye.distanceToSqr(feet) < 144) {
                 for (int i = -1; i <= 1; i++)
                     level.addParticle(ParticleTypes.SMALL_FLAME, feet.x+1, feet.y+1.05, feet.z-.28, .02*i, .055, .025);

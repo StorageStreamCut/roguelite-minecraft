@@ -91,7 +91,7 @@ public final class CourtRenderer {
         var mc = Minecraft.getInstance();
         if (mc.screen != null || mc.options.hideGui) return;
         if (mc.level != null && id("tidewatch").equals(mc.level.dimension().location())) {
-            RESIDENTS.dialogue(mc, event.getGuiGraphics(), false);
+            dev.lastcitadel.client.combat.tavern.PatronFocus.draw(mc, event.getGuiGraphics());
             return;
         }
         if (origin == null || !lobby(mc)) return;
