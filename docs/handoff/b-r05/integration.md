@@ -1,10 +1,12 @@
 # Подключение к внешнему Tidewatch-A
 
-**Предложение B для A · R-LOBBY-NIGHT** · [Сравнение кадров](README.md) · [Проверки](checks.md)
+**Передача B для A · R-LOBBY-NIGHT** · [Сравнение кадров](README.md) · [Проверки](checks.md)
 
 ## Точный состав передачи
 
-Статус **WAITING_FOR_APPROVAL**. После решения владельца брать реализацию B из `feature/gameplay-content` на [`ea51607ef2109c0a9516e455dfb487504734400f`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/ea51607ef2109c0a9516e455dfb487504734400f). В **общий JAR** входят только три новых файла из `src/main`.
+**APPROVED · 02.01.2027**. Владелец одобрил палитру B «Серебро» по показу [`adca3a2e052538659cb66a48d2cdd1ab480f0739`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/adca3a2e052538659cb66a48d2cdd1ab480f0739).
+
+Для интеграции взять реализацию B из `feature/gameplay-content` на [`ea51607ef2109c0a9516e455dfb487504734400f`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/ea51607ef2109c0a9516e455dfb487504734400f). В **общий JAR** входят только три новых файла из `src/main`.
 
 | Путь от `src/main/` | Назначение |
 |---|---|
@@ -16,7 +18,7 @@
 
 ## Два поля на стороне A
 
-После одобрения подключить код и ресурс B в общий JAR. В **типе измерения** отдельного лобби `lastcitadel:tidewatch` изменить только два поля. Для проверки использовался `src/main/resources/data/lastcitadel/dimension_type/tidewatch.json` из `f62d3066d036b3899c161942d36c2f1a741d4366`. На проверенном `116ae8c` он побайтно тот же.
+Подключить код и ресурс B в общий JAR. В **типе измерения** отдельного лобби `lastcitadel:tidewatch` изменить только два поля. Для проверки использовался `src/main/resources/data/lastcitadel/dimension_type/tidewatch.json` из `f62d3066d036b3899c161942d36c2f1a741d4366`. На проверенном `116ae8c` он побайтно тот же.
 
 ```diff
 - "fixed_time": 12600,
