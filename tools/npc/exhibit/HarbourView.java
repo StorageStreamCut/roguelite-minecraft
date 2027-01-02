@@ -13,6 +13,10 @@ import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.level.*;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -35,7 +39,17 @@ public final class HarbourView {
     private static HarbourShift shift;
     private static int filmed, drawn = -1;
     private static final boolean EXPANDED = "npc-quay".equals(System.getProperty("lastcitadel.probe"));
-    private static final Shot[] SHOTS = HARBOUR ? HarbourShift.SHOTS : MOTION
+    private static final boolean GARRISON = "npc-garrison".equals(System.getProperty("lastcitadel.probe"));
+    private static final String[] WATCH = {"garrison_captain", "garrison_recruit", "garrison_instructor"};
+    private static final String[] SCALE = {WATCH[0], WATCH[1], WATCH[2], "player"};
+    private static final Shot[] SHOTS = GARRISON ? new Shot[]{
+        new Shot("front", -37.5,83,-26.5,180,7.2f,30,4.82,-1,0),
+        new Shot("rear", -37.5,83,-26.5,180,7.2f,30,4.82,-1,180),
+        new Shot("neutral", -37.5,83,-26.5,180,6.6f,31,5.15,-1,0),
+        new Shot("captain", -40.5,83,-61.32,180,9.4f,39,3.56,0,24),
+        new Shot("recruit", -36.25,83,-31.5,90,10,38,3.62,1,-22),
+        new Shot("instructor", -38.5,83,-26.75,0,9.8f,39,3.61,2,23)
+    } : HARBOUR ? HarbourShift.SHOTS : MOTION
         ? new Shot[]{new Shot("last-round",1.55,81,30,90,8.0f,33,4.75,-1,0)}
         : EXPANDED ? quayShots() : new Shot[] {
         new Shot("front", .5,83,-39.25,180,5.4f,31,5.10,-1,0),
@@ -58,6 +72,7 @@ public final class HarbourView {
     }
 
     private static String[] cast(Shot shot) {
+        if (GARRISON) return shot.name.equals("neutral") ? SCALE : WATCH;
         return EXPANDED ? Quay.GROUPS.get(shot.name.split("-")[0]) : new String[]{"guard","innkeeper","weaver","player"};
     }
 
@@ -69,6 +84,18 @@ public final class HarbourView {
     private static volatile Exception failure;
     private static int ticks,frames,view;
     private static Path root;
+    private static void openGarrison(Minecraft mc) {
+        // Use a new Creative save with the B-R01 regions, without importing another profile's player or registry data.
+        var save = root.resolve("saves").resolve(SAVE);
+        if (Files.exists(save.resolve("level.dat")) || !Files.isRegularFile(save.resolve("region/r.-1.-1.mca"))) {
+            throw new IllegalStateException("Expected a fresh B-R01 region copy");
+        }
+        var settings = new LevelSettings(SAVE, GameType.CREATIVE, false, Difficulty.PEACEFUL,
+                true, new GameRules(), WorldDataConfiguration.DEFAULT);
+        mc.createWorldOpenFlows().createFreshLevel(SAVE, settings, new WorldOptions(20270102L, true, false),
+                WorldPresets::createNormalWorldDimensions, mc.screen);
+    }
+
     private static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath("lastcitadel",path);
     }
@@ -158,11 +185,11 @@ public final class HarbourView {
                 : MOTION ? LastRound.ROLES : cast(shot);
         double[] x={-2.05,-.55,.90,2.25};
         float[] angle={12,6,-9,-18};
-        if (EXPANDED) {
+        if (EXPANDED || GARRISON) {
             x = new double[actors.length];
             angle = new float[actors.length];
             for (int i = 0; i < actors.length; i++) {
-                x[i] = (i - (actors.length - 1) * .5) * (actors == Quay.ALL ? 1.54 : 1.46);
+                x[i] = (i - (actors.length - 1) * .5) * (actors == Quay.ALL ? 1.54 : actors == WATCH ? 1.65 : 1.46);
                 angle[i] = (float) Math.toDegrees(Math.atan2(-x[i], shot.range)) * .72f;
             }
         }
@@ -213,8 +240,11 @@ public final class HarbourView {
                 var type=RenderType.entityCutoutNoCull(ResourceLocation.parse(model.get("texture").getAsString()));
                 float unit = (model.has("scale") ? model.get("scale").getAsFloat() : 1f) / 16;
                 stack.scale(unit, unit, -unit);
+                var pose = HARBOUR ? worker.pose() : MOTION ? actor.pose() : null;
+                // The reference sampler starts in bind pose with all hand props hidden.
+                if (GARRISON && shot.name.equals("neutral")) pose = new Household.Pose(model,12.35f,0,1);
                 part(stack,buffers.getBuffer(type),model,
-                    model.getAsJsonObject("poses").getAsJsonObject("presentation"),HARBOUR ? worker.pose() : MOTION ? actor.pose() : null,light,"root");
+                    model.getAsJsonObject("poses").getAsJsonObject("presentation"),pose,light,"root");
                 buffers.endBatch(type);
                 if (HARBOUR) shift.goods.draw(stack,buffers,worker.pose(),light);
             }
@@ -226,7 +256,7 @@ public final class HarbourView {
 
     @SubscribeEvent
     public static void tick(ClientTickEvent.Post event) {
-        if (finished || (!HARBOUR && !MOTION && !EXPANDED && !"npc-art".equals(System.getProperty("lastcitadel.probe")))) return;
+        if (finished || (!GARRISON && !HARBOUR && !MOTION && !EXPANDED && !"npc-art".equals(System.getProperty("lastcitadel.probe")))) return;
         var mc=Minecraft.getInstance();
         try {
             if (failure!=null) throw failure;
@@ -234,8 +264,8 @@ public final class HarbourView {
             if (!opened) {
                 if (mc.getOverlay()!=null || !(mc.screen instanceof TitleScreen) || !mc.isGameLoadFinished()) return;
                 root=mc.gameDirectory.toPath().toAbsolutePath().normalize();
-                if (!root.getParent().endsWith(HARBOUR ? "d-r04" : MOTION ? "d-r03" : EXPANDED ? "d-r02" : "d-r01")) throw new IllegalStateException("Use private profile");
-                if (HARBOUR || EXPANDED || MOTION) Quay.load(models);
+                if (!root.getParent().endsWith(GARRISON ? "d-r05" : HARBOUR ? "d-r04" : MOTION ? "d-r03" : EXPANDED ? "d-r02" : "d-r01")) throw new IllegalStateException("Use private profile");
+                if (GARRISON || HARBOUR || EXPANDED || MOTION) Quay.load(models);
                 else for (String key: IDS) {
                     try (var in=mc.getResourceManager().openAsReader(id("figures/npc/"+key+".json"))) {
                         models.put(key,JsonParser.parseReader(in).getAsJsonObject());
@@ -251,7 +281,8 @@ public final class HarbourView {
                     Files.createDirectory(root.resolve("frames"));
                 }
                 opened=true;
-                mc.createWorldOpenFlows().openWorld(SAVE,()->failure=new IllegalStateException("Open failed"));
+                if (GARRISON) openGarrison(mc);
+                else mc.createWorldOpenFlows().openWorld(SAVE,()->failure=new IllegalStateException("Open failed"));
                 return;
             }
             var server=mc.getSingleplayerServer();
@@ -281,6 +312,10 @@ public final class HarbourView {
             mc.player.setYHeadRot(shot.yaw);
             mc.player.yBodyRot=shot.yaw;
             int w=shot.group()?3072:1600, h=shot.group()?1344:1440;
+            if (GARRISON) {
+                w = shot.group() ? (cast(shot) == WATCH ? 2048 : 2400) : 1024;
+                h = shot.group() ? 1000 : 1152;
+            }
             if (HARBOUR || MOTION) {
                 w = STEP == 1 ? (HARBOUR ? 1280 : 1440) : 960;
                 h = w*9/16;
@@ -333,7 +368,7 @@ public final class HarbourView {
             try (var image=Screenshot.takeScreenshot(mc.getMainRenderTarget())) {
                 image.writeToFile(root.resolve(shot.name+".png"));
             }
-            System.out.println((EXPANDED ? "D-R02 " : "D-R01 ")+shot.name+" "+mc.player.position());
+            System.out.println((GARRISON ? "D-R05 " : EXPANDED ? "D-R02 " : "D-R01 ")+shot.name+" "+mc.player.position());
             ready=false;
             frames=0;
             if (++view==SHOTS.length) {

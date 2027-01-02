@@ -1575,6 +1575,33 @@
           "suggestedMarkers": []
         }
       ]
+    },
+    {
+      "id": "lastcitadel:npc/garrison_captain",
+      "title": "Командир караула",
+      "geometry": "lastcitadel:figures/npc/garrison_captain.json",
+      "suggestedMarkers": [],
+      "hideInNeutral": [
+        "duty_book"
+      ]
+    },
+    {
+      "id": "lastcitadel:npc/garrison_recruit",
+      "title": "Новобранец",
+      "geometry": "lastcitadel:figures/npc/garrison_recruit.json",
+      "suggestedMarkers": [],
+      "hideInNeutral": [
+        "waster"
+      ]
+    },
+    {
+      "id": "lastcitadel:npc/garrison_instructor",
+      "title": "Инструктор двора",
+      "geometry": "lastcitadel:figures/npc/garrison_instructor.json",
+      "suggestedMarkers": [],
+      "hideInNeutral": [
+        "cane"
+      ]
     }
   ],
   "bindings": [
@@ -1639,6 +1666,21 @@
       "npcId": "lastcitadel:npc/harbour/patrol",
       "markerTag": null,
       "figureId": "lastcitadel:npc/guard"
+    },
+    {
+      "npcId": "lastcitadel:npc/garrison/captain",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/garrison_captain"
+    },
+    {
+      "npcId": "lastcitadel:npc/garrison/recruit",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/garrison_recruit"
+    },
+    {
+      "npcId": "lastcitadel:npc/garrison/instructor",
+      "markerTag": null,
+      "figureId": "lastcitadel:npc/garrison_instructor"
     }
   ]
 }

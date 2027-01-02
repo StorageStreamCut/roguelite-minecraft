@@ -3,9 +3,10 @@ gradle.beforeProject { project ->
     if (project.parent == null) project.afterEvaluate {
         def tools = new File(project.property('npcTools').toString()).canonicalFile
         def dir = project.file(project.property('clientDir')).canonicalFile
-        def session = ['npc-art':'d-r01', 'npc-quay':'d-r02', 'npc-motion':'d-r03', 'npc-harbour':'d-r04'][project.findProperty('probe')]
+        def session = ['npc-art':'d-r01', 'npc-quay':'d-r02', 'npc-motion':'d-r03', 'npc-harbour':'d-r04',
+                       'npc-garrison':'d-r05'][project.findProperty('probe')]
         if (!session || dir.parentFile != project.file(".tools/$session").canonicalFile || dir.exists()) {
-            throw new GradleException('Choose a fresh .tools/d-r0N/<session> matching npc-art, npc-quay, npc-motion or npc-harbour')
+            throw new GradleException('Choose a fresh .tools/d-r0N/<session> matching the NPC probe')
         }
         project.sourceSets.dev.java.srcDir(new File(tools, 'exhibit'))
         project.sourceSets.dev.resources.srcDir(new File(tools, '../../src/main/resources'))
@@ -21,6 +22,8 @@ gradle.beforeProject { project ->
                 }
                 project.copy {
                     from world
+                    // Only the four original terrain regions; let this client create its own level metadata.
+                    if (session == 'd-r05') include 'region/*.mca'
                     into new File(dir, 'saves/LastCitadel-BR01')
                 }
                 new File(dir,'options.txt').text = """version:3955

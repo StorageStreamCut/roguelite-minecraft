@@ -82,20 +82,20 @@ class Figure:
             self.parts[i] = name, label, center, color, motifs, box
         return self
 
-    def export(self, atlas):
+    def export(self, atlas, texture=ATLAS, hidden=("watch_spear", "tankard")):
         write(
             GEO / (self.name + ".json"),
             dict(
                 id="lastcitadel:npc/" + self.name,
                 units=16,
                 atlas=atlas.size,
-                texture="lastcitadel:textures/entity/npc/" + ATLAS,
+                texture="lastcitadel:textures/entity/npc/" + texture,
                 nodes=self.nodes,
                 poses=dict(neutral=dict.fromkeys(self.nodes, ZERO), presentation=self.show),
             ),
         )
 
-        self.blockbench(atlas, ATLAS, ("watch_spear", "tankard"))
+        self.blockbench(atlas, texture, hidden)
 
     def blockbench(self, atlas, texture, hidden):
         def uid(key):

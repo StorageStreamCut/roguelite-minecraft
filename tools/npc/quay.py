@@ -3,6 +3,7 @@
 import json
 from copy import deepcopy
 
+import garrison
 import quay_parts as parts
 from quay_paint import tile
 from workshop import GEO, ZERO, paint, write
@@ -246,6 +247,7 @@ def build():
             modules={k: v.nodes for k, v in modules.items()},
         ),
     )
+    garrison.register(catalog)
     write(GEO / "catalog.json", catalog, pretty=True)
     print(len(modules), "modules,", sum(len(row[2]) for row in LOOKS.values()), "recipes")
 
