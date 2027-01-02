@@ -2,7 +2,7 @@
 
 [Кадры и ролики](README.md) · [Для A](integration.md) · [Код и воспроизведение](../../../art/tide_gate/README.md)
 
-**WAITING_FOR_APPROVAL.** Восстановлены готовые материалы реализации [`4a2966b34054ce3561e6a5e370bdf799a012616c`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/4a2966b34054ce3561e6a5e370bdf799a012616c). Повторной сборки, запуска Minecraft, пересъёмки и перекодирования не было. Локальные журналы ниже указаны относительно `D:\LastCitadel-B\build\QA-B02\`.
+**APPROVED.** Владелец одобрил визуальную часть 02.01.2027 по [показу `59204c2`](https://github.com/StorageStreamCut/roguelite-minecraft/blob/59204c26819eb6e54f30e57b334ad8ef020e7a40/docs/handoff/qa-b02/README.md). Восстановлены готовые материалы реализации [`4a2966b34054ce3561e6a5e370bdf799a012616c`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/4a2966b34054ce3561e6a5e370bdf799a012616c). Повторной сборки, запуска Minecraft, пересъёмки и перекодирования не было. Локальные журналы ниже указаны относительно `D:\LastCitadel-B\build\QA-B02\`.
 
 ## Сохранённые прогоны
 

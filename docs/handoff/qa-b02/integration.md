@@ -2,7 +2,7 @@
 
 [Показ владельцу](README.md) · [Привязка и проверка ПКМ](../../../art/tide_gate/INTEGRATION.md) · [Контракт проекта](../../contracts.md)
 
-**Реализация B** — [`4a2966b34054ce3561e6a5e370bdf799a012616c`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/4a2966b34054ce3561e6a5e370bdf799a012616c) в `feature/gameplay-content`. Тег `qa-b02-tidewatch` указывает на этот коммит. Пакет остаётся на приёмке, статус **WAITING_FOR_APPROVAL**.
+**Реализация B** — [`4a2966b34054ce3561e6a5e370bdf799a012616c`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/4a2966b34054ce3561e6a5e370bdf799a012616c) в `feature/gameplay-content`. Тег `qa-b02-tidewatch` указывает на этот коммит. **APPROVED** · 02.01.2027. Владелец одобрил внешний вид и движение по [показу `59204c2`](https://github.com/StorageStreamCut/roguelite-minecraft/blob/59204c26819eb6e54f30e57b334ad8ef020e7a40/docs/handoff/qa-b02/README.md). Серверная интеграция остаётся за A.
 
 ## Редактируемый Tidewatch-A
 
