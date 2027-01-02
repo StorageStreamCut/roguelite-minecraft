@@ -1,6 +1,6 @@
 # D-M01 · Проверка в Grey Noon
 
-**WAITING_FOR_APPROVAL** · [Модель, атлас, кости и контракт B](../../../art/d-m01/README.md) · [Release Assets](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/media-d-m01)
+**APPROVED** · 02.01.2027 · [Модель, атлас, кости и контракт B](../../../art/d-m01/README.md) · [Release Assets](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/media-d-m01)
 
 ### Нейтраль · рядом реальный локальный игрок
 

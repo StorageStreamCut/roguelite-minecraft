@@ -1,6 +1,6 @@
 # D-M01 · Утопший тюремщик
 
-Один обычный моб Проклятого королевства. **WAITING_FOR_APPROVAL** · [передача D](../../docs/handoff/agent-d.md) · [видео 1×](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-d-m01/D-M01-Grey-Noon-1x.mp4) · [0,25×](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-d-m01/D-M01-Grey-Noon-025x.mp4).
+Один обычный моб Проклятого королевства. **APPROVED** · 02.01.2027 · [передача D](../../docs/handoff/agent-d.md) · [видео 1×](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-d-m01/D-M01-Grey-Noon-1x.mp4) · [0,25×](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-d-m01/D-M01-Grey-Noon-025x.mp4).
 
 | [Фас](../../docs/handoff/d-m01/front.webp) | [Правый профиль](../../docs/handoff/d-m01/right.webp) | [Спина](../../docs/handoff/d-m01/rear.webp) | [Левый профиль](../../docs/handoff/d-m01/left.webp) |
 |---|---|---|---|
