@@ -8,7 +8,7 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 | Existing ID | Name | State | Current next step |
 |---|---|---|---|
 | LAB-003 | Рута | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
-| LAB-004 | Марек | IN_PROGRESS · INTERNAL PASS 6/6 | Motion/art passed; final videos and draft assets pending |
+| LAB-004 | Марек | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-005 | Весна | IN_PROGRESS | All six now revising glassblower distinct form and gestures |
 | LAB-006 | Ада | IN_PROGRESS | Waiting for internal LAB-005 review |
 | LAB-007 | Мара | IN_PROGRESS | Waiting for internal LAB-006 review |
@@ -23,7 +23,7 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 ## Checkpoint · LAB-004 C
 
 - [C source](npc-004-apothecary/), SHA-256 `.blend` `d0e3d0e7f84973eb6b431d7417085bb23ef6a999099fc87414729eb2bf8449d7`, `.bbmodel` `40062a0f657d73faafe7cd887c73a2790698af00b2785cdc2c1f6043bd2ad82a`, shape `f06e460d`, UV `9ff90de1`, atlas `ba069e76`, motion `eca6af48`. [Six-role acceptance](npc-004-apothecary/review/acceptance.json). QA independently decoded 484 continuous body frames at 24 fps and reviewed three consecutive cycles, start/stop/turn, loupe inspection and cork check. All six signed exact source; owner has not approved.
-- Prior defects returned and closed: hair/beard tone, clipping hem, crouch in idle and palms assigned to forearms instead of grip. Final 004 media packaging continues in background; all six advance to 005.
+- Prior defects returned and closed: hair/beard tone, clipping hem, crouch in idle and palms assigned to forearms instead of grip. Final three 004 videos fully decoded and transferred to PC; draft release assets verified. All six advance to 005. [Recording hashes](npc-004-apothecary/review/recordings.json); [003/004 fixed-scale comparison](npc-004-apothecary/review/004-r2-height-comparison.webp).
 
 ## LAB-003 media
 
@@ -32,6 +32,16 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 - [NPC-003-Ruta-R2-Feet-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-003-Ruta-R2-Feet-025x.mp4) — asset `987928713`, 1,279,414 bytes, `sha256:1ba77e4e23666f10aa4dbcebe30bfe24b0fd274c3566d39e275032bb4d93edc5`.
 
 Draft assets; access for the repository owner, not publicly published.
+
+## LAB-004 media
+
+- [NPC-004-Marek-R2-1x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-004-Marek-R2-1x.mp4) — asset `987953748`, 5,312,498 bytes, `sha256:b3000ec863080a5544f9a16b0f8e0f7a4dda4dbd5debed626788732e4f5cf37e`.
+- [NPC-004-Marek-R2-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-004-Marek-R2-025x.mp4) — asset `987954984`, 10,619,864 bytes, `sha256:c3cfa38ebec4efeb272966b471359735c9799e6b15dbd07dd6efedeb6d4afe7b`.
+- [NPC-004-Marek-R2-Feet-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-004-Marek-R2-Feet-025x.mp4) — asset `987955584`, 1,632,537 bytes, `sha256:0f798a322fbe400550480c9eb0d3dce4a3d525ea5068c088a1c8fffb919bd5a1`.
+
+Draft assets; access for the repository owner, not publicly published.
+
+[Per-clip exact source registry](CLIPS.json): duration, canonical per-clip digest and internal review state.
 
 ## Owner's quality gate
 Each role examines actual D-R01–R04 .blend/.bbmodel/atlases, authentic 1×/0.25× D videos, approved walk-v2 actual source and playback, and prior Batch 02 footage before authoring. Differences in height and build must be visibly structural (not uniform scaled torsos); layered geometry and directional texture/materials, individual front/back/profile/three-quarter silhouettes. Every character's idle/start/walk/stop/turn and occupation actions revised with visible weight transfer, head/torso engagement, secured props, heel/toe contact, individual cadence, no masking by camera. Matched before/after, common light and scale, full body and close feet, normal and quarter speed. Clearly label Blender vs native Minecraft. Store source/compact images/hashes and verified release asset references; MP4 never in Git. Each NPC's handoff will record all six sign-offs and exact remaining limitations.

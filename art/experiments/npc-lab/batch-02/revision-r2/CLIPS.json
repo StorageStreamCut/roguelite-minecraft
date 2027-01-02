@@ -1,0 +1,174 @@
+{
+  "revision": "NPC Lab Batch 02 R2",
+  "note": "Exact source file SHA-256; per-clip digest over canonical UTF-8 compact sorted-key JSON. Internal review is not owner approval.",
+  "npcs": {
+    "003": {
+      "folder": "npc-003-cobbler",
+      "source_sha256": "f7ca7cce94e1692931b4e38c8c05da434ea8891879a15653b18058a0cbcdd59c",
+      "motion_sha256": "d662c3a888351f3645f3b83efbe2810d1ce1dc55b2bc5aa30b4665755168374b",
+      "internal_review": "PASS_6_OF_6",
+      "status": "WAITING_FOR_APPROVAL",
+      "owner_approval": "NOT_GRANTED",
+      "clips": {
+        "idle": {
+          "duration_seconds": 3.0,
+          "loop": true,
+          "sha256": "4ba105219c08a33659a1e9d3f739200ca251feab6ccd7299c4930b4b6d43a885"
+        },
+        "start": {
+          "duration_seconds": 1.0,
+          "loop": false,
+          "sha256": "c0f2d92a0110c161b2b1d5af863d357607ecbbd42e92b5b3950cccf49f1504a4"
+        },
+        "walk": {
+          "duration_seconds": 1.25,
+          "loop": true,
+          "sha256": "7803a32cdd6463b451b93fe72e91c0844f23d6f729efe9e40338ad2f20662c14"
+        },
+        "stop": {
+          "duration_seconds": 1.0,
+          "loop": false,
+          "sha256": "fefdec101b5efc17727098622b4a1d8ff412165293048bd42f4491ecd27d9b07"
+        },
+        "turn": {
+          "duration_seconds": 2.25,
+          "loop": false,
+          "sha256": "eeef5c53af0f92d3806b07e656e1e49f635e4b7b7e828ed5fba16839fe1bd852"
+        },
+        "inspect_welt": {
+          "duration_seconds": 4.5,
+          "loop": false,
+          "sha256": "9ca64f2fdc2cc1fdf4fe43b6ce9431f25cbec1e304cc95cee3579785c8f33a5e"
+        },
+        "buff_heel": {
+          "duration_seconds": 4.25,
+          "loop": false,
+          "sha256": "e0fc34cd2ec03b8d808c6f816a17f988fd32cc809ea68d7cb3dfbc0b432d8fa8"
+        }
+      },
+      "recordings": [
+        {
+          "file": "NPC-003-Ruta-R2-1x.mp4",
+          "sha256": "e005fdcb8e7c9c5e0828c326f6410214f29e5c31d4d28a0c465cd51a2a7f850b",
+          "bytes": 2854027,
+          "fully_decoded": true,
+          "expected_seconds": 33.0,
+          "width": 960,
+          "height": 540,
+          "r_frame_rate": "24/1",
+          "duration": "33.000000",
+          "nb_frames": "792"
+        },
+        {
+          "file": "NPC-003-Ruta-R2-025x.mp4",
+          "sha256": "b8a69539de171a9292b0c0d0327c508d9f717efe1c447ce119c3dd809b46322a",
+          "bytes": 5617001,
+          "fully_decoded": true,
+          "expected_seconds": 132.0,
+          "width": 960,
+          "height": 540,
+          "r_frame_rate": "24/1",
+          "duration": "132.000000",
+          "nb_frames": "3168"
+        },
+        {
+          "file": "NPC-003-Ruta-R2-Feet-025x.mp4",
+          "sha256": "1ba77e4e23666f10aa4dbcebe30bfe24b0fd274c3566d39e275032bb4d93edc5",
+          "bytes": 1279414,
+          "fully_decoded": true,
+          "expected_seconds": 18.0,
+          "width": 960,
+          "height": 540,
+          "r_frame_rate": "24/1",
+          "duration": "18.000000",
+          "nb_frames": "432"
+        }
+      ],
+      "next_step": "Owner review after complete batch"
+    },
+    "004": {
+      "folder": "npc-004-apothecary",
+      "source_sha256": "d0e3d0e7f84973eb6b431d7417085bb23ef6a999099fc87414729eb2bf8449d7",
+      "motion_sha256": "eca6af48e9c2544846d7304fa23abfe46821e50818e8a7de31e97b2f671fc18e",
+      "internal_review": "PASS_6_OF_6",
+      "status": "WAITING_FOR_APPROVAL",
+      "owner_approval": "NOT_GRANTED",
+      "clips": {
+        "idle": {
+          "duration_seconds": 3.4,
+          "loop": true,
+          "sha256": "a95d7002bc6509a456c45c02f3f3b847006271b2ef666f184cea6dca16fd40cc"
+        },
+        "start": {
+          "duration_seconds": 1.05,
+          "loop": false,
+          "sha256": "647927cd65a94cce6f0bb1ece06977ac62838fa43177c74533c6c7940aaa3389"
+        },
+        "walk": {
+          "duration_seconds": 1.35,
+          "loop": true,
+          "sha256": "394faa378b426a4c3e1a8ac916bb9572c62eccec806c2b5373ab5415ea692309"
+        },
+        "stop": {
+          "duration_seconds": 1.05,
+          "loop": false,
+          "sha256": "40fd3db52917db0218ed3799db9a91d06a80ce70b99196244dacd68b20239aa7"
+        },
+        "turn": {
+          "duration_seconds": 2.15,
+          "loop": false,
+          "sha256": "2d12dbca37cff994ac0af43b53aa82d48a03b669354a7a11a0f72de960cb3d0f"
+        },
+        "assess_specimen": {
+          "duration_seconds": 4.8,
+          "loop": false,
+          "sha256": "7b4e76c598c3be34612d593caf6fcf4bb1f81e67bbe307fe967bc36224236082"
+        },
+        "check_vial": {
+          "duration_seconds": 3.65,
+          "loop": false,
+          "sha256": "c04ff6ad7a851ad1f901a657ac67a6e3ee735fdec3f99321a38af26084f4711b"
+        }
+      },
+      "recordings": [
+        {
+          "file": "NPC-004-Marek-R2-1x.mp4",
+          "sha256": "b3000ec863080a5544f9a16b0f8e0f7a4dda4dbd5debed626788732e4f5cf37e",
+          "bytes": 5312498,
+          "fully_decoded": true,
+          "expected_seconds": 28.333333333333336,
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1",
+          "duration": "28.333333",
+          "nb_frames": "680"
+        },
+        {
+          "file": "NPC-004-Marek-R2-025x.mp4",
+          "sha256": "c3cfa38ebec4efeb272966b471359735c9799e6b15dbd07dd6efedeb6d4afe7b",
+          "bytes": 10619864,
+          "fully_decoded": true,
+          "expected_seconds": 113.33333333333334,
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1",
+          "duration": "113.333333",
+          "nb_frames": "2720"
+        },
+        {
+          "file": "NPC-004-Marek-R2-Feet-025x.mp4",
+          "sha256": "0f798a322fbe400550480c9eb0d3dce4a3d525ea5068c088a1c8fffb919bd5a1",
+          "bytes": 1632537,
+          "fully_decoded": true,
+          "expected_seconds": 10.666666666666666,
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1",
+          "duration": "10.666667",
+          "nb_frames": "256"
+        }
+      ],
+      "next_step": "Owner review after complete batch"
+    }
+  }
+}

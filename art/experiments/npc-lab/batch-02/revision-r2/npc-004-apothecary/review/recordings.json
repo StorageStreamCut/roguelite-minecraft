@@ -1,0 +1,38 @@
+[
+  {
+    "file": "NPC-004-Marek-R2-1x.mp4",
+    "sha256": "b3000ec863080a5544f9a16b0f8e0f7a4dda4dbd5debed626788732e4f5cf37e",
+    "bytes": 5312498,
+    "fully_decoded": true,
+    "expected_seconds": 28.333333333333336,
+    "width": 768,
+    "height": 432,
+    "r_frame_rate": "24/1",
+    "duration": "28.333333",
+    "nb_frames": "680"
+  },
+  {
+    "file": "NPC-004-Marek-R2-025x.mp4",
+    "sha256": "c3cfa38ebec4efeb272966b471359735c9799e6b15dbd07dd6efedeb6d4afe7b",
+    "bytes": 10619864,
+    "fully_decoded": true,
+    "expected_seconds": 113.33333333333334,
+    "width": 768,
+    "height": 432,
+    "r_frame_rate": "24/1",
+    "duration": "113.333333",
+    "nb_frames": "2720"
+  },
+  {
+    "file": "NPC-004-Marek-R2-Feet-025x.mp4",
+    "sha256": "0f798a322fbe400550480c9eb0d3dce4a3d525ea5068c088a1c8fffb919bd5a1",
+    "bytes": 1632537,
+    "fully_decoded": true,
+    "expected_seconds": 10.666666666666666,
+    "width": 768,
+    "height": 432,
+    "r_frame_rate": "24/1",
+    "duration": "10.666667",
+    "nb_frames": "256"
+  }
+]
