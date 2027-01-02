@@ -10,7 +10,7 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 | LAB-003 | Рута | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-004 | Марек | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-005 | Весна | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
-| LAB-006 | Ада | IN_PROGRESS · INTERNAL PASS 6/6 | Motion/art passed; final videos and draft assets pending |
+| LAB-006 | Ада | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-007 | Мара | IN_PROGRESS | All six now revising cape, tool, distinct stance and sweeping |
 | LAB-008 | Иво | IN_PROGRESS | Waiting for internal LAB-007 review |
 
@@ -33,7 +33,7 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 ## Checkpoint · LAB-006 V6
 
 - [Final V6 source](npc-006-beekeeper/), `.blend` `d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82`, `.bbmodel` `7166f0a2c260173d6ef298526149d992e42bd7ee7ea7b5d2845995c5e5764a63`, shape `ca749c20`, atlas `a6598122`, motion `0d0bc130`. [Six-role acceptance](npc-006-beekeeper/review/acceptance.json). QA independently decoded all 539 continuous frames at 24 fps and reviewed 22 motion phases plus 28 close angles.
-- Returned real wrist/lever collisions, hard mesh appearance and spout direction. Corrected true thumb-actuated hinge, two different compressions, nozzle toward the comb. Corrected older R1 timeline camera markers in disposable QA copy and close-camera occlusion; original R1 untouched. [Real bellows motion proof](npc-006-beekeeper/review/real-bellows.webp). Full source internal PASS; videos still being packaged, all six now on 007.
+- Returned real wrist/lever collisions, hard mesh appearance and spout direction. Corrected true thumb-actuated hinge, two different compressions, nozzle toward the comb. Corrected older R1 timeline camera markers in disposable QA copy and close-camera occlusion; original R1 untouched. [Real bellows motion proof](npc-006-beekeeper/review/real-bellows.webp). Full source internal PASS; all three videos fully decoded and PC/draft assets verified. [Recording hashes](npc-006-beekeeper/review/recordings.json). All six now on 007.
 
 ## LAB-003 media
 
@@ -58,6 +58,14 @@ Draft assets; access for the repository owner, not publicly published.
 - [NPC-005-Vesna-R2-1x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-005-Vesna-R2-1x.mp4) — asset `987978636`, 1,529,041 bytes, `sha256:0ef1d9ef679c3fe3d705569ccee2b039ba93ce3c0e5bc4952b6cced048e467a3`.
 - [NPC-005-Vesna-R2-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-005-Vesna-R2-025x.mp4) — asset `987979225`, 3,028,921 bytes, `sha256:5fee7f5a408f8fbe95d1baf418cc49927e010428e1659bc9eef8c027a55b3b79`.
 - [NPC-005-Vesna-R2-Feet-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-005-Vesna-R2-Feet-025x.mp4) — asset `987979835`, 476,175 bytes, `sha256:b2e9ab65b225e95b6c276044aa852c51e336e0765e63085ded524cbe538317fd`.
+
+Draft assets; access for the repository owner, not publicly published.
+
+## LAB-006 media
+
+- [NPC-006-Ada-R2-1x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-006-Ada-R2-1x.mp4) — asset `988033103`, 2,234,647 bytes, `sha256:0b64459361f3bbbc841a9704ba52ce42bc76cce09734e2551f772c9c34c834d1`.
+- [NPC-006-Ada-R2-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-006-Ada-R2-025x.mp4) — asset `988033585`, 4,204,214 bytes, `sha256:627e93298844b4d9279bb28e930d665983b3cd1b57a169ba713398060c3827eb`.
+- [NPC-006-Ada-R2-Feet-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-006-Ada-R2-Feet-025x.mp4) — asset `988033959`, 562,232 bytes, `sha256:3ca4e75fb6bffd72e35555894c7b98a75912d23db985b23e1bd5922973dc104e`.
 
 Draft assets; access for the repository owner, not publicly published.
 

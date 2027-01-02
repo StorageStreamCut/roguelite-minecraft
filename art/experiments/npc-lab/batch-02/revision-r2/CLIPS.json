@@ -259,7 +259,7 @@
       "source_sha256": "d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82",
       "motion_sha256": "0d0bc130d1524b783c19782f286a802323c88f3ab29d11d2abfff96eb8ef569d",
       "internal_review": "PASS_6_OF_6",
-      "status": "IN_PROGRESS",
+      "status": "WAITING_FOR_APPROVAL",
       "owner_approval": "NOT_GRANTED",
       "clips": {
         "idle": {
@@ -298,8 +298,45 @@
           "sha256": "b2b6ed7cdf2c79ce02054c21815fd1de2b9440facd6f77cba9c3807700ea434f"
         }
       },
-      "recordings": [],
-      "next_step": "Complete video packaging and draft release assets"
+      "recordings": [
+        {
+          "file": "NPC-006-Ada-R2-1x.mp4",
+          "sha256": "0b64459361f3bbbc841a9704ba52ce42bc76cce09734e2551f772c9c34c834d1",
+          "bytes": 2234647,
+          "fully_decoded": true,
+          "expected_seconds": 34.75,
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1",
+          "duration": "34.750000",
+          "nb_frames": "834"
+        },
+        {
+          "file": "NPC-006-Ada-R2-025x.mp4",
+          "sha256": "627e93298844b4d9279bb28e930d665983b3cd1b57a169ba713398060c3827eb",
+          "bytes": 4204214,
+          "fully_decoded": true,
+          "expected_seconds": 139.0,
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1",
+          "duration": "139.000000",
+          "nb_frames": "3336"
+        },
+        {
+          "file": "NPC-006-Ada-R2-Feet-025x.mp4",
+          "sha256": "3ca4e75fb6bffd72e35555894c7b98a75912d23db985b23e1bd5922973dc104e",
+          "bytes": 562232,
+          "fully_decoded": true,
+          "expected_seconds": 10.833333333333334,
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1",
+          "duration": "10.833333",
+          "nb_frames": "260"
+        }
+      ],
+      "next_step": "Owner review after complete batch"
     }
   }
 }
