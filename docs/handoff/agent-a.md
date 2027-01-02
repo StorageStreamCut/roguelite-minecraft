@@ -1,5 +1,11 @@
 # Передача от A
 
+**A · Подключение B-R04 · 02.01.2027 · Перенос кода B**
+
+После [одобрения витрины c5179036](https://github.com/StorageStreamCut/roguelite-minecraft/commit/c5179036d33dc7561bfd6d43cc1924765ccdc5f1) проверены [показ и контракт B](https://github.com/StorageStreamCut/roguelite-minecraft/tree/205473d13144f0f0ec2835ae7056ddfae28bfd9c/docs/handoff/b-r04) на коде 193ab07fe1655a7a31b88fbe8cdee22fd3822ff0. Контрольная сумма патча совпала. Проверка применения обнаружила конфликт в GameplayBootstrap. Регистрация мишени добавлена вручную перед TideGate. Сверены десять файлов с описью B и четыре вставки в двух точках подключения A. Внешняя Tidewatch и портал сохранены. На промежуточной сборке base1 прошли 64 из 64 адресных JUnit, проверены 338 классов JAR. Дальше предстоят выдача и отзыв снаряжения, защита, команды и парная проверка в настоящем лобби.
+
+---
+
 **QA-A01.2 · Витрина над торговцем · APPROVED · 02.01.2027**
 
 [Кадры и таймкоды](qa-a012-shop/README.md) · [Протокол и версии](qa-a012-shop/checks.md) · [Три видео и 50 PNG](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/qa-a01-2-shop-a2a22881) · [SHA256SUMS](qa-a012-shop/SHA256SUMS) · [План проверки](../test-plan.md#qa-a012-shop)

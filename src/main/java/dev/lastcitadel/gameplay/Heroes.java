@@ -8,8 +8,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Mob;
@@ -241,7 +239,7 @@ public final class Heroes implements ClassService, CombatService {
             var ram = arena.rams.get(id);
             if (ram == null || p == null || ready(node, p) == null
                     || !ram.advance(p.position(), p.level().getGameTime())) arena.rams.remove(id);
-            else ramContact(node, p, ram);
+            else ClassMoves.ramContact(new EncounterMoves(node, p), p, ram);
         }
         if (node.active()) arena.fields.tick(node, this);
     }
@@ -372,97 +370,40 @@ public final class Heroes implements ClassService, CombatService {
     public boolean ability(RunContext node, UUID player, int slot) {
         var p = node.player(player).orElse(null);
         var f = p == null ? null : ready(node, p);
-        if (f == null) return false;
-        long tick = p.level().getGameTime();
-        Skills next = f.skills.cast(slot, tick, f.build.cooldown(slot));
-        if (next == f.skills) return false;
-        Vec3 forward = p.getLookAngle().multiply(1, 0, 1).normalize();
-        if ((f.hero == WARRIOR && slot == 0 || f.hero == RANGER && slot == 1
-                || f.hero == PRIEST && slot == 0) && forward.lengthSqr() < .9) return false;
-        f.skills = next;
-        var level = node.level().orElseThrow();
-        var fields = combat(node).fields;
-        switch (f.hero) {
-            case WARRIOR -> {
-                if (slot == 0) {
-                    dash(p, forward, WARRIOR);
-                    var ram = new Ram(p.position(), forward, tick);
-                    combat(node).rams.put(player, ram);
-                    ramContact(node, p, ram);
-                    float wave = f.build.amount(Talent.WAVE);
-                    if (wave > 0) {
-                        circle(level,p.position(),5,ParticleTypes.SWEEP_ATTACK);
-                        for (var target : around(node, p.position(),5))
-                            if (p.hasLineOfSight(target)) strike(node,p,target,wave,false);
-                    }
-                } else {
-                    for (Mob mob : around(node, p.position(), WARRIOR.value("radius"))) {
-                        if (!p.hasLineOfSight(mob)) continue;
-                        taunts.put(mob, new Taunt(p, tick + WARRIOR.ticks("duration")));
-                        mob.setTarget(p);
-                    }
-                    circle(level, p.position(), WARRIOR.value("radius"), ParticleTypes.WAX_ON);
-                }
-            }
-            case RANGER -> {
-                if (slot == 1) {
-                    dash(p, forward, RANGER);
-                    circle(level, p.position(), 1, ParticleTypes.CLOUD);
-                } else {
-                    Set<UUID> pierced = new HashSet<>();
-                    for (int i = -2; i <= 2; i++) {
-                        var end = end(p, p.getLookAngle().yRot(i * .15f), 22);
-                        trail(level, p.getEyePosition(), end, ParticleTypes.CRIT);
-                        for (var hit : line(node, p, end)) if (pierced.add(hit.mob().getUUID()))
-                            strike(node, p, hit.mob(), RANGER.value("power"), true);
-                    }
-                }
-            }
-            case MAGE -> {
-                if (slot == 0) {
-                    var aim = end(p, p.getLookAngle(), 20);
-                    var hits = line(node, p, aim);
-                    var point = hits.isEmpty() ? aim : hits.getFirst().mob().position();
-                    fields.add(node, p, SpellMark.Kind.METEOR, point);
-                } else {
-                    circle(level, p.position(), MAGE.value("radius"), ParticleTypes.SNOWFLAKE);
-                    for (Mob mob : around(node, p.position(), MAGE.value("radius")))
-                        if (p.hasLineOfSight(mob)) freeze(mob, MAGE);
-                }
-            }
-            case PRIEST -> {
-                if (slot == 1) {
-                    fields.add(node, p, SpellMark.Kind.SANCTUARY, p.position());
-                } else {
-                    for (int i = -3; i <= 3; i++)
-                        trail(level, p.getEyePosition(), end(p, forward.yRot(.2f * i), 8), ParticleTypes.END_ROD);
-                    for (Mob mob : around(node, p.position(), 8)) {
-                        if (p.hasLineOfSight(mob) && mob.position().subtract(p.position()).normalize().dot(forward) > .7)
-                            strike(node, p, mob, PRIEST.value("power"), true);
-                    }
-                }
-            }
-        }
-        CombatCues.cast(p, f.hero, slot);
-        return true;
+        return f != null && ClassMoves.cast(new EncounterMoves(node, p), p, f, slot);
     }
 
-    private void ramContact(RunContext node, ServerPlayer p, Ram ram) {
-        var dir = ram.direction();
-        var side = new Vec3(dir.z, 0, -dir.x).scale(WARRIOR.value("width"));
-        var front = p.position().add(0, .7, 0).add(dir.scale(.55));
-        trail(p.serverLevel(), front.subtract(side), front.add(side), ParticleTypes.CRIT);
-        for (var mob : around(node, p.position(), WARRIOR.value("travel") + WARRIOR.value("reach"))) {
-            if (!p.hasLineOfSight(mob) || !ram.contact(mob.getUUID(), mob.position())) continue;
-            mob.knockback(1, -dir.x, -dir.z);
-            freeze(mob, WARRIOR);
-            CombatCues.impact(p, mob, WARRIOR, true);
-        }
-    }
+    /** Short-lived adapter. No RunContext is captured by a timer or stored across transitions. */
+    private final class EncounterMoves implements ClassMoves.Scene {
+        private final RunContext node;
+        private final ServerPlayer p;
 
-    private void dash(ServerPlayer p, Vec3 direction, Hero hero) {
-        p.setDeltaMovement(direction.scale(hero.value("impulse")));
-        p.hurtMarked = true;
+        EncounterMoves(RunContext node, ServerPlayer p) {
+            this.node = node;
+            this.p = p;
+        }
+
+        public List<Mob> around(Vec3 at, double radius) { return Targeting.around(node, at, radius); }
+        public List<Hit> line(Vec3 end) { return Targeting.line(node, p, end); }
+        public boolean visible(Mob target) { return p.hasLineOfSight(target); }
+        public void ram(Ram charge) { combat(node).rams.put(p.getUUID(), charge); }
+        public void taunt(Mob target, long until) {
+            taunts.put(target, new Taunt(p, until));
+            target.setTarget(p);
+        }
+        public void freeze(Mob target, Hero source) { Heroes.this.freeze(target, source); }
+        public void strike(Mob target, float damage, boolean primary) {
+            Heroes.this.strike(node, p, target, damage, primary);
+        }
+        public void zone(SpellMark.Kind kind, Vec3 point) { combat(node).fields.add(node, p, kind, point); }
+        public void shot(Mob target, float damage) {
+            var f = ready(node, p);
+            if (f != null && Heroes.this.strike(node, p, target, damage, true) && node.active()) {
+                WeaponEffects.ranged(Heroes.this, node, p, f, target, combat(node).fields);
+                float bounce = f.build.amount(Talent.RICOCHET);
+                if (bounce > 0) WeaponEffects.chain(Heroes.this, node, p, target, 2, bounce);
+            }
+        }
     }
 
     private void freeze(Mob mob, Hero source) {
@@ -494,30 +435,7 @@ public final class Heroes implements ClassService, CombatService {
     }
 
     private boolean shoot(RunContext node, ServerPlayer p, VolleyItem weapon) {
-        Fighter f = ready(node, p);
-        if (f == null || weapon != f.kit.weapon()) return false;
-        long tick = p.level().getGameTime();
-        if (tick < f.nextShot) return true;
-        var spec = Balance.SHOTS.get(weapon.key);
-        f.nextShot = tick + spec.interval();
-        var eye = p.getEyePosition();
-        var point = end(p, p.getLookAngle(), spec.range());
-        var hits = line(node, p, point);
-        if (!hits.isEmpty()) {
-            var hit = hits.getFirst();
-            point = hit.point();
-            if (strike(node, p, hit.mob(), f.build.weapon(Gear.of(weapon),spec.damage()), true) && node.active()) {
-                WeaponEffects.ranged(this, node, p, f, hit.mob(), combat(node).fields);
-                float bounce = f.build.amount(Talent.RICOCHET);
-                if (bounce > 0) WeaponEffects.chain(this, node, p, hit.mob(), 2, bounce);
-            }
-        }
-        var level = p.serverLevel();
-        trail(level, eye, point, f.hero == RANGER ? ParticleTypes.CRIT :
-                f.hero == MAGE ? ParticleTypes.WITCH : ParticleTypes.END_ROD);
-        level.playSound(null, p.blockPosition(), f.hero == RANGER ? SoundEvents.ARROW_SHOOT : SoundEvents.AMETHYST_BLOCK_HIT,
-                SoundSource.PLAYERS, .65f, 1.25f);
-        return true;
+        return ClassMoves.shoot(new EncounterMoves(node, p), p, ready(node, p), weapon);
     }
 
     // Only the primary hit can advance a combo. Secondary explosions cannot trigger themselves.

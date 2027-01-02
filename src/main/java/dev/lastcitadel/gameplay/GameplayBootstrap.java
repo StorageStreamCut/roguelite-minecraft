@@ -15,6 +15,7 @@ public final class GameplayBootstrap {
         CitadelArchitecture.register(modBus);
         InnMaterials.register(modBus);
         Tidewatch.register(modBus);
+        PracticeTarget.register(modBus);
         TideGate.register(modBus);
         Revenant.register(modBus);
         Landmark.TYPES.register(modBus);
