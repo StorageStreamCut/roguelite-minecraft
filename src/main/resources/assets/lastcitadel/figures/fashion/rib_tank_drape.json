@@ -1,0 +1,127 @@
+{
+  "id": "lastcitadel:fashion/rib_tank_drape",
+  "code": "F07-09",
+  "name_ru": "Вытянутая майка в рубчик",
+  "category": "tees_knits",
+  "slot": "torso_inner",
+  "draft": true,
+  "units": 16,
+  "atlas": [
+    128,
+    128
+  ],
+  "texture": "lastcitadel:textures/entity/fashion/rib_tank_drape.png",
+  "class_offsets": {
+    "default": [
+      0,
+      0,
+      0
+    ],
+    "warrior": [
+      0,
+      0.0,
+      0.0
+    ],
+    "ranger": [
+      0,
+      0.0,
+      0.0
+    ],
+    "mage": [
+      0,
+      0.0,
+      0.0
+    ],
+    "priest": [
+      0,
+      0.0,
+      0.0
+    ]
+  },
+  "nodes": {
+    "root": {
+      "parent": null,
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boxes": []
+    },
+    "torso_body": {
+      "parent": "root",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boxes": [
+        {
+          "center": [
+            0.0,
+            15.7,
+            0.0
+          ],
+          "size": [
+            10.0,
+            17.4,
+            5.2
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv": {
+            "north": [
+              1,
+              1,
+              21,
+              31
+            ],
+            "south": [
+              22,
+              1,
+              42,
+              31
+            ],
+            "east": [
+              43,
+              1,
+              53,
+              31
+            ],
+            "west": [
+              54,
+              1,
+              64,
+              31
+            ],
+            "down": [
+              65,
+              1,
+              85,
+              11
+            ],
+            "up": [
+              86,
+              1,
+              106,
+              11
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
