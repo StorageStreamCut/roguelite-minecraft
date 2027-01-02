@@ -343,7 +343,7 @@
       "source_sha256": "fcf78c3f09e3ba8686f3c788daaceb0e6cf5403801d3c5cd3a5f01fccd53ff3d",
       "motion_sha256": "cc6402ff1ff4d8155f70f23cdbc04424b85eed2ab9b1912626c902b7d6cab73e",
       "internal_review": "PASS_6_OF_6",
-      "status": "IN_PROGRESS",
+      "status": "WAITING_FOR_APPROVAL",
       "owner_approval": "NOT_GRANTED",
       "clips": {
         "idle": {
@@ -382,8 +382,45 @@
           "sha256": "807f60269393c4242e16295823dacf000c95cd6e1d57fe99b4da8a2c81aa4ded"
         }
       },
-      "recordings": [],
-      "next_step": "Complete video packaging and draft release assets"
+      "recordings": [
+        {
+          "file": "NPC-007-Mara-R2-1x.mp4",
+          "sha256": "52384ba089fd4e3abe4f0df6c993b9979969cadd61358437f847ff0ed8aef814",
+          "bytes": 1820993,
+          "fully_decoded": true,
+          "expected_seconds": 36.75,
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1",
+          "duration": "36.750000",
+          "nb_frames": "882"
+        },
+        {
+          "file": "NPC-007-Mara-R2-025x.mp4",
+          "sha256": "3a6efb6ee2965c8a7538512e118401eea9f5f0033c71b09bb6c1dd780c153b03",
+          "bytes": 3532501,
+          "fully_decoded": true,
+          "expected_seconds": 147.0,
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1",
+          "duration": "147.000000",
+          "nb_frames": "3528"
+        },
+        {
+          "file": "NPC-007-Mara-R2-Feet-025x.mp4",
+          "sha256": "e70a0c0edd9251cbef7e353db322149bf60d84aabacef53d1244154a450fb0af",
+          "bytes": 478864,
+          "fully_decoded": true,
+          "expected_seconds": 10.833333333333334,
+          "width": 768,
+          "height": 432,
+          "r_frame_rate": "24/1",
+          "duration": "10.833333",
+          "nb_frames": "260"
+        }
+      ],
+      "next_step": "Owner review after complete batch"
     }
   }
 }

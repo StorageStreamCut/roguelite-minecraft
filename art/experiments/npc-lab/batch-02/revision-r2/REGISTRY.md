@@ -11,7 +11,7 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 | LAB-004 | Марек | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-005 | Весна | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-006 | Ада | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
-| LAB-007 | Мара | IN_PROGRESS · INTERNAL PASS 6/6 | Motion/art passed; final videos and draft assets pending |
+| LAB-007 | Мара | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-008 | Иво | IN_PROGRESS | All six now revising burden gait, jacket, pole and brush actions |
 
 ## Checkpoint · LAB-003 C
@@ -38,7 +38,7 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 ## Checkpoint · LAB-007 V6
 
 - Candidate `.blend` `fcf78c3f09e3ba8686f3c788daaceb0e6cf5403801d3c5cd3a5f01fccd53ff3d`, `.bbmodel` `e6871c913ff4847bb8e34ea6af0cbcbe2f9952da0dd4f71ada81f9bbca32b6b3`, shape `3c4e2e7f`, atlas `fedc0653`, motion `cc6402ff`; all six role signoffs, [independent acceptance](npc-007-caretaker/review/acceptance.json). QA decoded all 531 continuous frames at 24 fps and reviewed 33 phases, four sides and 12 contact close views. [Source](npc-007-caretaker/). Actual source checkpoint archived on owner PC `NPC-LAB-02-R2-007-rig-1798871197097271000-52b04022d23a.zip`, SHA-256 `52b04022d23a0187d050fdce91bb9ce9e7375b38668e1c23034e011125efd955`.
-- Three actual floor-clearing strokes with two true hand grips, body weight transfer, separate salute. Detail camera widened. [Actual floor contact](npc-007-caretaker/review/real-floor-contact.webp). Minor soft rag-only grazing by glove in three samples (~0.009 block) accepted by Art Director and documented. Final media packaging remains; all six now on last 008.
+- Three actual floor-clearing strokes with two true hand grips, body weight transfer, separate salute. Detail camera widened. [Actual floor contact](npc-007-caretaker/review/real-floor-contact.webp). Minor soft rag-only grazing by glove in three samples (~0.009 block) accepted by Art Director and documented. All three final videos decoded and PC/draft assets verified. [Recording hashes](npc-007-caretaker/review/recordings.json). All six now on last 008.
 
 ## LAB-003 media
 
@@ -71,6 +71,14 @@ Draft assets; access for the repository owner, not publicly published.
 - [NPC-006-Ada-R2-1x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-006-Ada-R2-1x.mp4) — asset `988033103`, 2,234,647 bytes, `sha256:0b64459361f3bbbc841a9704ba52ce42bc76cce09734e2551f772c9c34c834d1`.
 - [NPC-006-Ada-R2-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-006-Ada-R2-025x.mp4) — asset `988033585`, 4,204,214 bytes, `sha256:627e93298844b4d9279bb28e930d665983b3cd1b57a169ba713398060c3827eb`.
 - [NPC-006-Ada-R2-Feet-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-006-Ada-R2-Feet-025x.mp4) — asset `988033959`, 562,232 bytes, `sha256:3ca4e75fb6bffd72e35555894c7b98a75912d23db985b23e1bd5922973dc104e`.
+
+Draft assets; access for the repository owner, not publicly published.
+
+## LAB-007 media
+
+- [NPC-007-Mara-R2-1x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-007-Mara-R2-1x.mp4) — asset `988086495`, 1,820,993 bytes, `sha256:52384ba089fd4e3abe4f0df6c993b9979969cadd61358437f847ff0ed8aef814`.
+- [NPC-007-Mara-R2-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-007-Mara-R2-025x.mp4) — asset `988086923`, 3,532,501 bytes, `sha256:3a6efb6ee2965c8a7538512e118401eea9f5f0033c71b09bb6c1dd780c153b03`.
+- [NPC-007-Mara-R2-Feet-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-007-Mara-R2-Feet-025x.mp4) — asset `988087255`, 478,864 bytes, `sha256:e70a0c0edd9251cbef7e353db322149bf60d84aabacef53d1244154a450fb0af`.
 
 Draft assets; access for the repository owner, not publicly published.
 
