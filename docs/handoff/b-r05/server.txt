@@ -1,0 +1,98 @@
+B-R05 | builds and server checks | 2027-01-02
+B base 205473d13144f0f0ec2835ae7056ddfae28bfd9c
+B code ea51607ef2109c0a9516e455dfb487504734400f
+A compile 116ae8c04a0ffb67c36ebedcb870a945583ca209
+A fixtures f62d3066d036b3899c161942d36c2f1a741d4366
+yard06 JAR bbf56cc06eb7f22a11976c75d18a1b35809a49229ca85a0ed5a0fe7a89791bba entries=2632 files=2571 classes=259
+b00 JAR 43bfa79d1a734f9df111d9a735894e8fa5e60d0ea3ab4a98903ac6daf0e16450 entries=2632 files=2571 classes=259
+b01 JAR 7aee43aef3d4540280a983efa859d1becd014300da056c43368f732cb536f144 entries=2639 files=2576 classes=263
+b02 JAR f36d23be38920ef96a51f635c4b3e47a7f0cb28948c5718dabbdb54cfd3dabf4 entries=2639 files=2576 classes=263
+a01 JAR 1cd582cd59162acfac52475c1eb6a2e7f1dbc099e509a68c9df93f5451e4b051 entries=2114 files=2026 classes=321
+yard06 -> b01: 2571 identical files, +5, removed=0 changed=0
+b00 -> b02: 2571 identical files, +5, removed=0 changed=0
+b01 -> b02: 525 files with LF/CRLF differences only
+
+SHA256 of new entries shared by capture output, b01, b02 and a01
+ea9b2996d37bd98a430175db4ffcf115905db8ffe1511f2248e4353c0576d820  assets/lastcitadel/textures/environment/tide_night.png
+eed7e25d4415bb9de13c8114975234e9f09b96e6369144eb021a2fa39185bc43  dev/lastcitadel/client/combat/night/NightSky$Point.class
+6ca2df33422f90dc369cff3dd2439781ffdb27caaec4617ebc88b3d48a5f8d8a  dev/lastcitadel/client/combat/night/NightSky.class
+531685f665df17c7535c398538fc52761253c6059c791cfeaaf2c5e4f4cedd8f  dev/lastcitadel/client/combat/night/TideNight$Palette.class
+cd3d448d4bbbca9f8ba00a71f665234f9a6cbe386c95289fcecc22e077e2dbf8  dev/lastcitadel/client/combat/night/TideNight.class
+
+SHA256 of immutable A blobs (both revisions and a01 JAR)
+e6acc580e9b931aed789669ad2a86d43621b83623aee68af24010f242013dc39  data/lastcitadel/dimension_type/tidewatch.json
+0a9f471362cbd6077759c4099455bbc18f838270fcaf275c668f0020a460a51a  data/lastcitadel/dimension_type/twilight.json
+567d84978ca4e7f56ac56f797a2b9ade1e6290961b2cf00348f8a3cd880bfdd5  data/lastcitadel/dimension/arena.json
+7ef74fe8a45ea473a2b75cd4f4419a30e00b8f7dac59609b1b2c76a15b401817  data/lastcitadel/dimension/tidewatch.json
+22c1b4c9ee73595360485cb160dc3873ace8d2ad5aec101567e2762f4aa4221a  data/lastcitadel/worldgen/biome/tidewatch.json
+
+[b00] exit=0 | SHA256 log 167a6942a0fcb6314713c67137102989c9caf5038a6ba0f1c82bacf5f0b42cd9
+BUILD SUCCESSFUL in 51s
+
+[a01] exit=0 | SHA256 log 17de0f9cde590e73aaaa81e017660832202c460adefdefb5f0b1f7c1a23f2d3e
+BUILD SUCCESSFUL in 34s
+
+[b01] exit=0 | SHA256 log 0a140db57ce51cf6c7a090dc6c5fc243930750f8357579a0a2f834da04bf0f57
+JUnit suites=18 tests=53 failures=0 errors=0 skipped=0
+  dev.lastcitadel.client.combat.night.TideNightTest 3
+  dev.lastcitadel.gameplay.PracticeBoardTest 3
+  dev.lastcitadel.gameplay.PracticeMeterTest 4
+  dev.lastcitadel.gameplay.TideGateTest 3
+build/libs/lastcitadel-0.1.0.jar passed. 263 classes, dev resources excluded.
+========= 52 GAME TESTS COMPLETE IN 9.887 s ======================
+All 52 required tests passed :)
+BUILD SUCCESSFUL in 1m 58s
+
+[b02] exit=0 | SHA256 log 64c6e86d20f87f58248443cbb7f109c039b71022ba825dc66d5a2c56f56cc677
+JUnit suites=18 tests=53 failures=0 errors=0 skipped=0
+  dev.lastcitadel.client.combat.night.TideNightTest 3
+  dev.lastcitadel.gameplay.PracticeBoardTest 3
+  dev.lastcitadel.gameplay.PracticeMeterTest 4
+  dev.lastcitadel.gameplay.TideGateTest 3
+build/libs/lastcitadel-0.1.0.jar passed. 263 classes, dev resources excluded.
+========= 52 GAME TESTS COMPLETE IN 5.523 s ======================
+All 52 required tests passed :)
+BUILD SUCCESSFUL in 1m 4s
+
+[n03] exit=0 | SHA256 log 12870f8e2f1d59be2cde27e40b34029f6c959181c6a060d1d6eec3a2f2d211c4
+NightServer.java 4a7aa4e402748a55e07ba9ca78241a43466732ccb3e482c1de67c12285835d08
+BR05 SERVER lastcitadel:tidewatch 12600 minecraft:overworld | lastcitadel:arena 13000 minecraft:overworld | minecraft:overworld unfixed
+BR05 SERVER gate=Heart ray=true stands=3 privateTargets=3
+BR05 SERVER dt=0 tick=739 day=739 angle=0.24175866 total=7.0 dps=1.4
+BR05 SERVER dt=99 tick=838 day=838 angle=0.24175866 total=7.0 dps=1.4
+BR05 SERVER dt=100 tick=839 day=839 angle=0.24175866 total=7.0 dps=0.0
+BR05 SERVER dt=104 tick=843 day=843 angle=0.24175866 total=7.0 dps=0.0
+BR05 SERVER board99=1.4 board104=0 lines=2 visible=1
+BR05 SERVER PASS reset=true removed=3 saved=0 gate=Heart
+========= 53 GAME TESTS COMPLETE IN 10.49 s ======================
+All 53 required tests passed :)
+BUILD SUCCESSFUL in 1m 18s
+
+[n02] exit=0 | SHA256 log e407a5ef66e4147bb578b3f6d9a184f5cf3b1d439d3bbb508c31cdd1cf461944
+NightServer.java 4a7aa4e402748a55e07ba9ca78241a43466732ccb3e482c1de67c12285835d08
+BR05 SERVER lastcitadel:tidewatch 18000 lastcitadel:tide_night | lastcitadel:arena 13000 minecraft:overworld | minecraft:overworld unfixed
+BR05 SERVER gate=Heart ray=true stands=3 privateTargets=3
+BR05 SERVER dt=0 tick=724 day=724 angle=0.5 total=7.0 dps=1.4
+BR05 SERVER dt=99 tick=823 day=823 angle=0.5 total=7.0 dps=1.4
+BR05 SERVER dt=100 tick=824 day=824 angle=0.5 total=7.0 dps=0.0
+BR05 SERVER dt=104 tick=828 day=828 angle=0.5 total=7.0 dps=0.0
+BR05 SERVER board99=1.4 board104=0 lines=2 visible=1
+BR05 SERVER PASS reset=true removed=3 saved=0 gate=Heart
+========= 53 GAME TESTS COMPLETE IN 6.531 s ======================
+All 53 required tests passed :)
+BUILD SUCCESSFUL in 1m 14s
+
+[B-R04] independent recheck of approved client captures
+glyph04 PASS: 3 stands, 16 impacts, 31 samples, 15 frames, 100-tick expirations at [73058, 73087, 73112]
+noon02 PASS: 3 stands, 16 impacts, 31 samples, 15 frames, 100-tick expirations at [73073, 73106, 73131]
+sources.sha256 verified=20
+tidewatch-a.sha256 verified=7
+profile.sha256 verified=30
+
+[Iris 1.8.12] ShaderPack.parseDimensionMap
+Grey Noon {minecraft:overworld=world0, minecraft:the_end=world1, minecraft:the_nether=world-1}
+TideNight {lastcitadel:tidewatch=tidewatch, minecraft:overworld=world0, minecraft:the_end=world1, minecraft:the_nether=world-1}
+PASS Iris dimension map, only lastcitadel:tidewatch added. Arena uses base.
+shader  b87ff5bee47cb493ff41fe399306ad6cb83e705fc367090ac868a5921ce11ac6
+view-night-iris/shaderpacks  b87ff5bee47cb493ff41fe399306ad6cb83e705fc367090ac868a5921ce11ac6
+verify-resume/rebuild  b87ff5bee47cb493ff41fe399306ad6cb83e705fc367090ac868a5921ce11ac6

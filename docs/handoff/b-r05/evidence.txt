@@ -1,0 +1,256 @@
+square.png · RGB median (8 bit) · upper left inclusive, lower right exclusive
+session	sky[1045,8,1115,53]	paving[490,705,710,815]
+e-dusk01	107/116/136	98/91/104
+e-dim01	12/13/20	89/80/88
+night-off	7/8/9	73/69/73
+e-cloud01	139/174/211	118/105/134
+e-noon01	17/17/22	175/154/157
+night-iris	6/7/7	86/82/86
+
+gate.png vs gate-later.png · any channel changes by >20/255
+session	gate[565,231,1035,663]	wall[20,120,164,580]
+night-off	32.44%	0.00%
+night-iris	45.54%	0.02%
+
+outside.png vs night-iris · any channel changes by >20/255
+session	whole image	paving[150,600,1450,900]
+night-stock	0.138%	0.004%
+night-off	91.218%	94.423%
+
+[control-bare] 0 mods + B, shaders off
+BR05 READY ticking=130
+BR05 GATE wall=49 heart=1 clear=3x2 yes=108 no=74 reverse=false
+BR05 PROFILE {study=false, paths=false, night=false, profile=bare, fixed=18000} effects=net.minecraft.client.renderer.DimensionSpecialEffects$OverworldEffects iris=false shader=false gamma=0.5 day=12600 angle=0.5 packs=[]
+BR05 SHOT square (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=73104 sections=199 frames=150 people=6 sky=15 block=8
+BR05 RELEASE 130
+BR05 PASS frames=3
+
+[control-grey] 2 mods + B, LastCitadel-GreyNoon-0.2.zip
+BR05 READY ticking=130
+BR05 GATE wall=49 heart=1 clear=3x2 yes=108 no=74 reverse=false
+BR05 PROFILE {study=false, paths=false, night=false, profile=grey, fixed=18000} effects=net.minecraft.client.renderer.DimensionSpecialEffects$OverworldEffects iris=true shader=true gamma=0.5 day=12600 angle=0.5 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 SHOT square (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=73086 sections=166 frames=150 people=6 sky=15 block=8
+BR05 RELEASE 130
+BR05 PASS frames=3
+
+[control-iris] 2 mods + B, shaders off
+BR05 READY ticking=130
+BR05 GATE wall=49 heart=1 clear=3x2 yes=108 no=74 reverse=false
+BR05 PROFILE {study=false, paths=false, night=false, profile=off, fixed=18000} effects=net.minecraft.client.renderer.DimensionSpecialEffects$OverworldEffects iris=true shader=false gamma=0.5 day=12600 angle=0.5 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 SHOT square (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=73020 sections=166 frames=150 people=6 sky=15 block=8
+BR05 RELEASE 130
+BR05 PASS frames=3
+
+[control-packs] 0 mods + B, shaders off
+BR05 READY ticking=130
+BR05 GATE wall=49 heart=1 clear=3x2 yes=108 no=74 reverse=false
+BR05 PROFILE {study=false, paths=false, night=false, profile=plain, fixed=18000} effects=net.minecraft.client.renderer.DimensionSpecialEffects$OverworldEffects iris=false shader=false gamma=0.5 day=12600 angle=0.5 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 SHOT square (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=73125 sections=199 frames=181 people=6 sky=15 block=8
+BR05 RELEASE 130
+BR05 PASS frames=3
+
+[e-cloud01] 13 mods + B, LastCitadel-GreyNoon-0.2.zip
+BR05 READY ticking=130
+BR05 GATE wall=49 heart=1 clear=3x2 yes=108 no=74 reverse=false
+BR05 PROFILE {study=false, paths=false, night=false, profile=e-grey, fixed=12600} effects=net.minecraft.client.renderer.DimensionSpecialEffects$OverworldEffects iris=true shader=true gamma=0.5 day=12600 angle=0.24175866 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 SHOT square (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=73062 sections=166 frames=150 people=6 sky=15 block=8
+BR05 SHOT street (17.0, 83.0, -45.0) yaw=-88.0 pitch=-16.0 fov=74 tick=73142 sections=122 frames=70 people=5 sky=15 block=6
+BR05 SHOT harbour (35.6, 80.0, -8.0) yaw=-69.0 pitch=-6.0 fov=76 tick=73194 sections=98 frames=50 people=6 sky=15 block=11
+BR05 SHOT hearth (0.5, 81.0, 23.2) yaw=0.0 pitch=-10.0 fov=78 tick=73304 sections=96 frames=50 people=6 sky=3 block=8
+BR05 SHOT patrons (-0.45, 81.0, 30.75) yaw=119.0 pitch=1.0 fov=69 tick=73355 sections=118 frames=50 people=6 sky=0 block=7
+BR05 SHOT yard (-36.1, 83.0, -29.5) yaw=92.0 pitch=3.0 fov=68 tick=73406 sections=96 frames=50 people=6 sky=15 block=8
+BR05 SHOT hall (0.5, 88.0, -86.5) yaw=180.0 pitch=-12.0 fov=64 tick=73489 sections=105 frames=81 people=0 sky=1 block=10
+BR05 SHOT gate (0.5, 90.0, -99.12) yaw=180.0 pitch=-10.0 fov=64 tick=73543 sections=100 frames=50 people=0 sky=0 block=7
+BR05 SHOT moon (0.5, 83.0, -23.5) yaw=151.0 pitch=-31.0 fov=60 tick=73601 sections=96 frames=50 people=6 sky=15 block=8
+BR05 SHOT tavern (0.5, 84.0, -12.5) yaw=0.0 pitch=-9.0 fov=63 tick=73708 sections=105 frames=50 people=6 sky=15 block=8
+BR05 SHOT alley (-26.0, 83.0, -44.5) yaw=94.0 pitch=-6.0 fov=67 tick=73759 sections=103 frames=50 people=5 sky=15 block=7
+BR05 SHOT lights (0.5, 83.0, -38.0) yaw=180.0 pitch=-7.0 fov=76 tick=73864 sections=165 frames=53 people=6 sky=15 block=11
+BR05 RELEASE 130
+BR05 PASS frames=15
+
+[e-dim01] 13 mods + B, shaders off
+BR05 READY ticking=130
+BR05 GATE wall=49 heart=1 clear=3x2 yes=108 no=74 reverse=false
+BR05 PROFILE {study=false, paths=false, night=false, profile=e-off, fixed=18000} effects=net.minecraft.client.renderer.DimensionSpecialEffects$OverworldEffects iris=true shader=false gamma=0.5 day=12600 angle=0.5 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 SHOT square (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=73016 sections=166 frames=150 people=6 sky=15 block=8
+BR05 RELEASE 130
+BR05 PASS frames=6
+
+[e-dusk01] 13 mods + B, shaders off
+BR05 READY ticking=130
+BR05 GATE wall=49 heart=1 clear=3x2 yes=108 no=74 reverse=false
+BR05 PATH street length=38.0 rise=0.5 drop=1.0 block=5/9/12 sky=11/15 to=BlockPos{x=17, y=83, z=-45}
+BR05 PATH harbour length=53.0 rise=0.5625 drop=1.0 block=8/11/15 sky=12/15 to=BlockPos{x=35, y=80, z=-8}
+BR05 PATH inn length=27.0 rise=0.0 drop=0.5 block=5/7/10 sky=15/15 to=BlockPos{x=0, y=79, z=3}
+BR05 PATH hearth length=47.0 rise=0.5 drop=0.5 block=5/8/10 sky=3/15 to=BlockPos{x=0, y=81, z=23}
+BR05 PATH tavern length=57.0 rise=0.5 drop=0.5 block=6/9/12 sky=0/15 to=BlockPos{x=-3, y=81, z=30}
+BR05 PATH training length=43.0 rise=0.5 drop=0.5 block=7/9/12 sky=15/15 to=BlockPos{x=-37, y=83, z=-30}
+BR05 PATH hall length=63.0 rise=0.5 drop=0.0 block=6/8/12 sky=1/15 to=BlockPos{x=0, y=88, z=-87}
+BR05 PATH gate length=80.0 rise=0.5 drop=0.0 block=5/8/12 sky=0/15 to=BlockPos{x=0, y=90, z=-104}
+BR05 PROFILE {study=false, paths=true, night=false, profile=e-off, fixed=12600} effects=net.minecraft.client.renderer.DimensionSpecialEffects$OverworldEffects iris=true shader=false gamma=0.5 day=12600 angle=0.24175866 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 SHOT square (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=73000 sections=166 frames=150 people=6 sky=15 block=8
+BR05 SHOT street (17.0, 83.0, -45.0) yaw=-88.0 pitch=-16.0 fov=74 tick=73050 sections=122 frames=51 people=5 sky=15 block=6
+BR05 SHOT harbour (35.6, 80.0, -8.0) yaw=-69.0 pitch=-6.0 fov=76 tick=73101 sections=98 frames=50 people=6 sky=15 block=11
+BR05 SHOT hearth (0.5, 81.0, 23.2) yaw=0.0 pitch=-10.0 fov=78 tick=73207 sections=96 frames=50 people=6 sky=3 block=8
+BR05 SHOT patrons (-0.45, 81.0, 30.75) yaw=119.0 pitch=1.0 fov=69 tick=73257 sections=118 frames=50 people=6 sky=0 block=7
+BR05 SHOT yard (-36.1, 83.0, -29.5) yaw=92.0 pitch=3.0 fov=68 tick=73308 sections=96 frames=50 people=6 sky=15 block=8
+BR05 SHOT hall (0.5, 88.0, -86.5) yaw=180.0 pitch=-12.0 fov=64 tick=73359 sections=105 frames=50 people=0 sky=1 block=10
+BR05 SHOT gate (0.5, 90.0, -99.12) yaw=180.0 pitch=-10.0 fov=64 tick=73410 sections=100 frames=50 people=0 sky=0 block=7
+BR05 SHOT moon (0.5, 83.0, -23.5) yaw=151.0 pitch=-31.0 fov=60 tick=73465 sections=96 frames=50 people=6 sky=15 block=8
+BR05 SHOT tavern (0.5, 84.0, -12.5) yaw=0.0 pitch=-9.0 fov=63 tick=73568 sections=105 frames=50 people=6 sky=15 block=8
+BR05 SHOT alley (-26.0, 83.0, -44.5) yaw=94.0 pitch=-6.0 fov=67 tick=73618 sections=103 frames=50 people=5 sky=15 block=7
+BR05 SHOT lights (0.5, 83.0, -38.0) yaw=180.0 pitch=-7.0 fov=76 tick=73720 sections=165 frames=50 people=6 sky=15 block=11
+BR05 RELEASE 130
+BR05 PASS frames=15
+
+[e-noon01] 13 mods + B, LastCitadel-GreyNoon-0.2.zip
+BR05 READY ticking=130
+BR05 GATE wall=49 heart=1 clear=3x2 yes=108 no=74 reverse=false
+BR05 PROFILE {study=false, paths=false, night=false, profile=e-grey, fixed=18000} effects=net.minecraft.client.renderer.DimensionSpecialEffects$OverworldEffects iris=true shader=true gamma=0.5 day=12600 angle=0.5 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 SHOT square (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=73338 sections=166 frames=150 people=6 sky=15 block=8
+BR05 PASS frames=6
+BR05 RELEASE 130
+
+[night-iris] 13 mods + B, LastCitadel-GreyNoon-0.2-TideNight-1.0.zip
+SHA256 log b58c7d8a358ee1f070172d9adfe79b410c9e6d3aece8018304e296fefb309cb2
+Using shaderpack: LastCitadel-GreyNoon-0.2-TideNight-1.0.zip
+Creating pipeline for dimension minecraft:overworld
+Creating pipeline for dimension minecraft:overworld
+Creating pipeline for dimension lastcitadel:tidewatch
+Creating pipeline for dimension minecraft:overworld
+Creating pipeline for dimension lastcitadel:tidewatch
+BR05 READY ticking=130
+BR05 GATE wall=49 heart=1 clear=3x2 yes=108 no=74 reverse=false
+BR05 PATH street length=38.0 rise=0.5 drop=1.0 block=5/9/12 sky=11/15 to=BlockPos{x=17, y=83, z=-45}
+BR05 PATH harbour length=53.0 rise=0.5625 drop=1.0 block=8/11/15 sky=12/15 to=BlockPos{x=35, y=80, z=-8}
+BR05 PATH inn length=27.0 rise=0.0 drop=0.5 block=5/7/10 sky=15/15 to=BlockPos{x=0, y=79, z=3}
+BR05 PATH hearth length=47.0 rise=0.5 drop=0.5 block=5/8/10 sky=3/15 to=BlockPos{x=0, y=81, z=23}
+BR05 PATH tavern length=57.0 rise=0.5 drop=0.5 block=6/9/12 sky=0/15 to=BlockPos{x=-3, y=81, z=30}
+BR05 PATH training length=43.0 rise=0.5 drop=0.5 block=7/9/12 sky=15/15 to=BlockPos{x=-37, y=83, z=-30}
+BR05 PATH hall length=63.0 rise=0.5 drop=0.0 block=6/8/12 sky=1/15 to=BlockPos{x=0, y=88, z=-87}
+BR05 PATH gate length=80.0 rise=0.5 drop=0.0 block=5/8/12 sky=0/15 to=BlockPos{x=0, y=90, z=-104}
+BR05 PROFILE {study=false, paths=true, night=true, profile=e-grey, fixed=18000} effects=dev.lastcitadel.client.combat.night.TideNight iris=true shader=true gamma=0.5 day=12600 angle=0.5 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 SHOT square (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=73227 sections=166 frames=150 people=6 sky=15 block=8
+BR05 SHOT street (17.0, 83.0, -45.0) yaw=-88.0 pitch=-16.0 fov=74 tick=73306 sections=122 frames=72 people=5 sky=15 block=6
+BR05 SHOT harbour (35.6, 80.0, -8.0) yaw=-69.0 pitch=-6.0 fov=76 tick=73358 sections=98 frames=50 people=6 sky=15 block=11
+BR05 SHOT inn (0.5, 79.0, 3.5) yaw=0.0 pitch=-13.0 fov=70 tick=73411 sections=102 frames=52 people=6 sky=15 block=8
+BR05 SHOT hearth (0.5, 81.0, 23.2) yaw=0.0 pitch=-10.0 fov=78 tick=73473 sections=96 frames=50 people=6 sky=3 block=8
+BR05 SHOT patrons (-0.45, 81.0, 30.75) yaw=119.0 pitch=1.0 fov=69 tick=73535 sections=118 frames=50 people=6 sky=0 block=7
+BR05 SHOT yard (-36.1, 83.0, -29.5) yaw=92.0 pitch=3.0 fov=68 tick=73586 sections=96 frames=50 people=6 sky=15 block=8
+BR05 SHOT hall (0.5, 88.0, -86.5) yaw=180.0 pitch=-12.0 fov=64 tick=73637 sections=105 frames=50 people=0 sky=1 block=10
+BR05 SHOT gate (0.5, 90.0, -99.12) yaw=180.0 pitch=-10.0 fov=64 tick=73684 sections=100 frames=50 people=0 sky=0 block=7
+BR05 SHOT gate-later (0.5, 90.0, -99.12) yaw=180.0 pitch=-10.0 fov=64 tick=73752 sections=100 frames=50 people=0 sky=0 block=7
+BR05 SHOT roofs (67.0, 95.0, 35.0) yaw=140.0 pitch=7.0 fov=59 tick=73809 sections=131 frames=50 people=6 sky=15 block=0
+BR05 SHOT stairs (5.2, 83.0, -55.0) yaw=165.0 pitch=-13.0 fov=67 tick=73899 sections=139 frames=84 people=2 sky=15 block=10
+BR05 SHOT moon (0.5, 83.0, -23.5) yaw=151.0 pitch=-31.0 fov=60 tick=73950 sections=96 frames=50 people=6 sky=15 block=8
+BR05 SHOT wharf (37.6, 83.0, -20.0) yaw=-21.0 pitch=-7.0 fov=71 tick=74005 sections=106 frames=50 people=6 sky=14 block=12
+BR05 SHOT tavern (0.5, 84.0, -12.5) yaw=0.0 pitch=-9.0 fov=63 tick=74056 sections=105 frames=50 people=6 sky=15 block=8
+BR05 SHOT alley (-26.0, 83.0, -44.5) yaw=94.0 pitch=-6.0 fov=67 tick=74159 sections=103 frames=78 people=5 sky=15 block=7
+BR05 SHOT taproom (1.5, 81.0, 25.5) yaw=64.0 pitch=1.0 fov=74 tick=74213 sections=92 frames=50 people=6 sky=2 block=8
+BR05 SHOT lights (0.5, 83.0, -38.0) yaw=180.0 pitch=-7.0 fov=76 tick=74270 sections=165 frames=53 people=6 sky=15 block=11
+BR05 OUTSIDE minecraft:overworld effects=minecraft:overworld shader=true day=12600 angle=0.24175866
+BR05 SHOT outside (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=74440 sections=161 frames=153 people=0 sky=15 block=8
+BR05 GATE wall=49 heart=1 clear=3x2 yes=108 no=74 reverse=false
+BR05 PROFILE {study=false, paths=true, night=true, profile=e-grey, fixed=18000} effects=dev.lastcitadel.client.combat.night.TideNight iris=true shader=true gamma=0.5 day=12600 angle=0.5 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 SHOT back (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=74634 sections=166 frames=150 people=6 sky=15 block=8
+BR05 PASS frames=20
+BR05 RELEASE 130
+
+[night-off] 13 mods + B, shaders off
+SHA256 log 79a216a5514273d9c39336bfb85b5e0b8301299b9b9534fcbd6dcc0241a2b634
+Shaders are disabled because enableShaders is set to false in iris.properties
+Creating pipeline for dimension minecraft:overworld
+Creating pipeline for dimension minecraft:overworld
+Creating pipeline for dimension lastcitadel:tidewatch
+Creating pipeline for dimension minecraft:overworld
+Creating pipeline for dimension lastcitadel:tidewatch
+BR05 READY ticking=130
+BR05 GATE wall=49 heart=1 clear=3x2 yes=108 no=74 reverse=false
+BR05 PATH street length=38.0 rise=0.5 drop=1.0 block=5/9/12 sky=11/15 to=BlockPos{x=17, y=83, z=-45}
+BR05 PATH harbour length=53.0 rise=0.5625 drop=1.0 block=8/11/15 sky=12/15 to=BlockPos{x=35, y=80, z=-8}
+BR05 PATH inn length=27.0 rise=0.0 drop=0.5 block=5/7/10 sky=15/15 to=BlockPos{x=0, y=79, z=3}
+BR05 PATH hearth length=47.0 rise=0.5 drop=0.5 block=5/8/10 sky=3/15 to=BlockPos{x=0, y=81, z=23}
+BR05 PATH tavern length=57.0 rise=0.5 drop=0.5 block=6/9/12 sky=0/15 to=BlockPos{x=-3, y=81, z=30}
+BR05 PATH training length=43.0 rise=0.5 drop=0.5 block=7/9/12 sky=15/15 to=BlockPos{x=-37, y=83, z=-30}
+BR05 PATH hall length=63.0 rise=0.5 drop=0.0 block=6/8/12 sky=1/15 to=BlockPos{x=0, y=88, z=-87}
+BR05 PATH gate length=80.0 rise=0.5 drop=0.0 block=5/8/12 sky=0/15 to=BlockPos{x=0, y=90, z=-104}
+BR05 PROFILE {study=false, paths=true, night=true, profile=e-off, fixed=18000} effects=dev.lastcitadel.client.combat.night.TideNight iris=true shader=false gamma=0.5 day=12600 angle=0.5 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 SHOT square (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=73085 sections=166 frames=150 people=6 sky=15 block=8
+BR05 SHOT street (17.0, 83.0, -45.0) yaw=-88.0 pitch=-16.0 fov=74 tick=73137 sections=122 frames=50 people=5 sky=15 block=6
+BR05 SHOT harbour (35.6, 80.0, -8.0) yaw=-69.0 pitch=-6.0 fov=76 tick=73187 sections=98 frames=50 people=6 sky=15 block=11
+BR05 SHOT inn (0.5, 79.0, 3.5) yaw=0.0 pitch=-13.0 fov=70 tick=73238 sections=102 frames=50 people=6 sky=15 block=8
+BR05 SHOT hearth (0.5, 81.0, 23.2) yaw=0.0 pitch=-10.0 fov=78 tick=73289 sections=96 frames=50 people=6 sky=3 block=8
+BR05 SHOT patrons (-0.45, 81.0, 30.75) yaw=119.0 pitch=1.0 fov=69 tick=73341 sections=118 frames=50 people=6 sky=0 block=7
+BR05 SHOT yard (-36.1, 83.0, -29.5) yaw=92.0 pitch=3.0 fov=68 tick=73392 sections=96 frames=50 people=6 sky=15 block=8
+BR05 SHOT hall (0.5, 88.0, -86.5) yaw=180.0 pitch=-12.0 fov=64 tick=73442 sections=105 frames=50 people=0 sky=1 block=10
+BR05 SHOT gate (0.5, 90.0, -99.12) yaw=180.0 pitch=-10.0 fov=64 tick=73494 sections=100 frames=50 people=0 sky=0 block=7
+BR05 SHOT gate-later (0.5, 90.0, -99.12) yaw=180.0 pitch=-10.0 fov=64 tick=73544 sections=100 frames=50 people=0 sky=0 block=7
+BR05 SHOT roofs (67.0, 95.0, 35.0) yaw=140.0 pitch=7.0 fov=59 tick=73596 sections=131 frames=50 people=6 sky=15 block=0
+BR05 SHOT stairs (5.2, 83.0, -55.0) yaw=165.0 pitch=-13.0 fov=67 tick=73662 sections=139 frames=65 people=2 sky=15 block=10
+BR05 SHOT moon (0.5, 83.0, -23.5) yaw=151.0 pitch=-31.0 fov=60 tick=73713 sections=96 frames=50 people=6 sky=15 block=8
+BR05 SHOT wharf (37.6, 83.0, -20.0) yaw=-21.0 pitch=-7.0 fov=71 tick=73763 sections=106 frames=50 people=6 sky=14 block=12
+BR05 SHOT tavern (0.5, 84.0, -12.5) yaw=0.0 pitch=-9.0 fov=63 tick=73814 sections=105 frames=50 people=6 sky=15 block=8
+BR05 SHOT alley (-26.0, 83.0, -44.5) yaw=94.0 pitch=-6.0 fov=67 tick=73866 sections=103 frames=50 people=4 sky=15 block=7
+BR05 SHOT taproom (1.5, 81.0, 25.5) yaw=64.0 pitch=1.0 fov=74 tick=73917 sections=92 frames=50 people=6 sky=2 block=8
+BR05 SHOT lights (0.5, 83.0, -38.0) yaw=180.0 pitch=-7.0 fov=76 tick=73968 sections=165 frames=50 people=6 sky=15 block=11
+BR05 OUTSIDE minecraft:overworld effects=minecraft:overworld shader=false day=12600 angle=0.24175866
+BR05 SHOT outside (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=74123 sections=166 frames=150 people=0 sky=15 block=8
+BR05 GATE wall=49 heart=1 clear=3x2 yes=108 no=74 reverse=false
+BR05 PROFILE {study=false, paths=true, night=true, profile=e-off, fixed=18000} effects=dev.lastcitadel.client.combat.night.TideNight iris=true shader=false gamma=0.5 day=12600 angle=0.5 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 SHOT back (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=74282 sections=166 frames=150 people=6 sky=15 block=8
+BR05 RELEASE 130
+BR05 PASS frames=20
+
+[night-stock] 13 mods + B, LastCitadel-GreyNoon-0.2.zip
+SHA256 log 500b371b15a8ae8a41d27b0fc6ee9966f0fa6210c6bcbf5484db2dd81b84ee96
+Using shaderpack: LastCitadel-GreyNoon-0.2.zip
+Creating pipeline for dimension minecraft:overworld
+Creating pipeline for dimension minecraft:overworld
+Creating pipeline for dimension lastcitadel:tidewatch
+Creating pipeline for dimension minecraft:overworld
+Creating pipeline for dimension lastcitadel:tidewatch
+BR05 READY ticking=130
+BR05 GATE wall=49 heart=1 clear=3x2 yes=108 no=74 reverse=false
+BR05 PROFILE {study=false, paths=false, night=true, profile=e-grey, fixed=18000} effects=dev.lastcitadel.client.combat.night.TideNight iris=true shader=true gamma=0.5 day=12600 angle=0.5 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 SHOT square (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=73245 sections=166 frames=150 people=6 sky=15 block=8
+BR05 SHOT harbour (35.6, 80.0, -8.0) yaw=-69.0 pitch=-6.0 fov=76 tick=73304 sections=98 frames=58 people=6 sky=15 block=11
+BR05 SHOT gate (0.5, 90.0, -99.12) yaw=180.0 pitch=-10.0 fov=64 tick=73378 sections=100 frames=67 people=0 sky=0 block=7
+BR05 OUTSIDE minecraft:overworld effects=minecraft:overworld shader=true day=12600 angle=0.24175866
+BR05 SHOT outside (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=73541 sections=166 frames=150 people=0 sky=15 block=8
+BR05 GATE wall=49 heart=1 clear=3x2 yes=108 no=74 reverse=false
+BR05 PROFILE {study=false, paths=false, night=true, profile=e-grey, fixed=18000} effects=dev.lastcitadel.client.combat.night.TideNight iris=true shader=true gamma=0.5 day=12600 angle=0.5 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 RELEASE 130
+BR05 PASS frames=5
+
+[palettes] 0 mods + B, shaders off
+BR05 READY ticking=130
+BR05 GATE wall=49 heart=1 clear=3x2 yes=108 no=74 reverse=false
+BR05 PROFILE {study=true, paths=false, night=true, profile=plain, fixed=18000} effects=dev.lastcitadel.client.combat.night.Study iris=false shader=false gamma=0.5 day=12600 angle=0.5 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 SHOT a-square (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=73281 sections=199 frames=245 people=6 sky=15 block=8
+BR05 SHOT a-street (17.0, 83.0, -45.0) yaw=-88.0 pitch=-16.0 fov=74 tick=73372 sections=146 frames=78 people=5 sky=15 block=6
+BR05 SHOT a-harbour (35.6, 80.0, -8.0) yaw=-69.0 pitch=-6.0 fov=76 tick=73423 sections=126 frames=50 people=6 sky=15 block=11
+BR05 SHOT a-hearth (0.5, 81.0, 23.2) yaw=0.0 pitch=-10.0 fov=78 tick=73474 sections=126 frames=50 people=6 sky=3 block=8
+BR05 SHOT a-yard (-36.1, 83.0, -29.5) yaw=92.0 pitch=3.0 fov=68 tick=73525 sections=123 frames=50 people=6 sky=15 block=8
+BR05 SHOT a-hall (0.5, 88.0, -86.5) yaw=180.0 pitch=-12.0 fov=64 tick=73590 sections=155 frames=65 people=0 sky=1 block=10
+BR05 SHOT a-tavern (0.5, 84.0, -12.5) yaw=0.0 pitch=-9.0 fov=63 tick=73657 sections=132 frames=54 people=6 sky=15 block=8
+BR05 SHOT a-alley (-26.0, 83.0, -44.5) yaw=94.0 pitch=-6.0 fov=67 tick=73726 sections=123 frames=50 people=5 sky=15 block=7
+BR05 PROFILE {study=true, paths=false, night=true, profile=plain, fixed=18000} effects=dev.lastcitadel.client.combat.night.Study iris=false shader=false gamma=0.5 day=12600 angle=0.5 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 SHOT b-square (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=73880 sections=199 frames=150 people=6 sky=15 block=8
+BR05 SHOT b-street (17.0, 83.0, -45.0) yaw=-88.0 pitch=-16.0 fov=74 tick=73931 sections=146 frames=50 people=4 sky=15 block=6
+BR05 SHOT b-harbour (35.6, 80.0, -8.0) yaw=-69.0 pitch=-6.0 fov=76 tick=73996 sections=126 frames=50 people=6 sky=15 block=11
+BR05 SHOT b-hearth (0.5, 81.0, 23.2) yaw=0.0 pitch=-10.0 fov=78 tick=74048 sections=126 frames=50 people=6 sky=3 block=8
+BR05 SHOT b-yard (-36.1, 83.0, -29.5) yaw=92.0 pitch=3.0 fov=68 tick=74099 sections=123 frames=50 people=6 sky=15 block=8
+BR05 SHOT b-hall (0.5, 88.0, -86.5) yaw=180.0 pitch=-12.0 fov=64 tick=74150 sections=155 frames=50 people=0 sky=1 block=10
+BR05 SHOT b-tavern (0.5, 84.0, -12.5) yaw=0.0 pitch=-9.0 fov=63 tick=74201 sections=132 frames=50 people=6 sky=15 block=8
+BR05 SHOT b-alley (-26.0, 83.0, -44.5) yaw=94.0 pitch=-6.0 fov=67 tick=74252 sections=123 frames=50 people=5 sky=15 block=7
+BR05 PROFILE {study=true, paths=false, night=true, profile=plain, fixed=18000} effects=dev.lastcitadel.client.combat.night.Study iris=false shader=false gamma=0.5 day=12600 angle=0.5 packs=[file/LastCitadel-BR01-1.0.zip, file/LastCitadel-BR02-Streets-1.1.zip]
+BR05 SHOT c-square (0.5, 83.0, -23.5) yaw=180.0 pitch=-9.0 fov=70 tick=74403 sections=199 frames=150 people=6 sky=15 block=8
+BR05 SHOT c-street (17.0, 83.0, -45.0) yaw=-88.0 pitch=-16.0 fov=74 tick=74454 sections=146 frames=50 people=5 sky=15 block=6
+BR05 SHOT c-harbour (35.6, 80.0, -8.0) yaw=-69.0 pitch=-6.0 fov=76 tick=74505 sections=126 frames=50 people=6 sky=15 block=11
+BR05 SHOT c-hearth (0.5, 81.0, 23.2) yaw=0.0 pitch=-10.0 fov=78 tick=74556 sections=126 frames=50 people=6 sky=3 block=8
+BR05 SHOT c-yard (-36.1, 83.0, -29.5) yaw=92.0 pitch=3.0 fov=68 tick=74609 sections=123 frames=50 people=6 sky=15 block=8
+BR05 SHOT c-hall (0.5, 88.0, -86.5) yaw=180.0 pitch=-12.0 fov=64 tick=74660 sections=155 frames=50 people=0 sky=1 block=10
+BR05 SHOT c-tavern (0.5, 84.0, -12.5) yaw=0.0 pitch=-9.0 fov=63 tick=74711 sections=132 frames=50 people=6 sky=15 block=8
+BR05 SHOT c-alley (-26.0, 83.0, -44.5) yaw=94.0 pitch=-6.0 fov=67 tick=74762 sections=123 frames=50 people=5 sky=15 block=7
+BR05 PASS frames=24
+BR05 RELEASE 130

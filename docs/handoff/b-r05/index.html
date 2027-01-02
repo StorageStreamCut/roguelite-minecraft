@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B · Серебро — Тёмная ночь Прилива · Last Citadel / B-R05</title>
+<style>
+:root{color-scheme:dark;--bg:#0e1113;--line:#34393a;--fg:#efece4;--dim:#b3b8b8;--gold:#edc684;--teal:#a9d8d1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,"Segoe UI",sans-serif}
+button,select,a{font:inherit;color:inherit;cursor:pointer}
+button,select{background:transparent;border:0;padding:0}
+button:hover,a:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+svg{display:block;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+main{width:min(1360px,96%,max(820px,calc((100svh - 295px) * 1.7778)));margin:auto;padding:21px 0 25px}
+header,.brand,nav,.top,.sub,.meter,.move,.half,.compare,.controls{display:flex;align-items:center}
+header,.top,.sub,.meter{justify-content:space-between}
+header{padding-bottom:15px;border-bottom:1px solid var(--line);gap:10px}
+.brand{gap:12px}
+.brand>svg{color:var(--gold);width:38px;height:48px}
+.kicker{font-size:10px;letter-spacing:2.5px;font-weight:650;color:var(--gold)}
+h1{font:normal clamp(23px,2.1vw,30px)/1.22 Georgia,serif;letter-spacing:-.3px;margin:2px 0 0}
+nav{gap:23px}
+nav button{padding:9px 0;color:var(--dim);font-size:14px;border-bottom:2px solid transparent}
+nav [aria-pressed=true]{color:var(--gold);border-color:currentColor}
+.top{min-height:60px;gap:12px}
+.move,.controls{gap:9px;min-width:0}
+.move button,.icon{width:32px;height:32px;border:1px solid var(--line);display:grid;place-items:center;border-radius:4px;flex-shrink:0}
+.move button:hover,.icon:hover{border-color:var(--gold)}
+#counter{font:12px ui-monospace,Consolas,monospace;color:var(--teal);margin:0 3px;white-space:nowrap}
+h2{font-size:17px;font-weight:550;line-height:1.2;margin:0}
+select{max-width:100%;min-width:0;border:1px solid var(--line);border-radius:4px;color:#e3e3df;background:#191d20;font-size:13px;padding:6px 9px;min-height:32px}
+#stage{aspect-ratio:16/9;position:relative;background:#050707;overflow:hidden;isolation:isolate;outline:1px solid #ffffff20;--cut:0%}
+#stage img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#rule{position:absolute;top:0;bottom:0;left:var(--cut);width:1px;background:#ffeaca;box-shadow:0 0 5px #000b;pointer-events:none}
+#rule svg{position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#111719d9;color:#fff4da;border:1px solid var(--gold);width:36px;height:36px;padding:6px}
+#cut{position:absolute;display:block;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+#stage:has(:focus-visible){outline:2px solid var(--teal)}
+#warning{position:absolute;left:0;right:0;text-align:center;bottom:1rem;background:#3c1716;color:#ffddbb;padding:10px}
+.meter{gap:12px;min-height:52px;font-size:14px}
+.compare{flex:1;gap:10px;color:var(--dim);min-height:36px}
+.compare:last-child{justify-content:flex-end;text-align:right}
+.compare:first-child{text-align:left}
+.compare:before{content:"";width:8px;height:8px;flex:none;border:1px solid currentColor;transform:rotate(45deg);display:block}
+.compare:last-child:before{order:1}
+.compare[aria-pressed=true],.half[aria-pressed=true]{color:var(--gold)}
+.compare[aria-pressed=true]:before{background:currentColor}
+.half{border:1px solid var(--line);border-radius:4px;font-size:13px;padding:5px 13px;gap:8px}
+#rail{display:flex;gap:9px;overflow-x:auto;scrollbar-color:#555d5b transparent;scrollbar-width:thin;padding:3px;margin:-3px}
+#rail button{flex:1 0 72px;padding:0;text-align:left;color:var(--dim);font-size:12px;white-space:nowrap}
+#rail img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;margin:0 0 4px;outline:1px solid #ffffff24;outline-offset:-1px}
+#rail button[aria-current=true],#rail button:hover{color:var(--gold)}
+#rail button[aria-current=true] img{outline:2px solid var(--gold);outline-offset:-2px}
+#rail button:focus-visible{outline-offset:0}
+#rail button[aria-current=true]{font-weight:550}
+#note{margin:15px 0 5px;color:#e0e0d9;font-size:14px}
+.sub{gap:12px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+#meta{font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-underline-offset:3px}
+footer{padding-top:12px;border-top:1px solid var(--line);margin-top:14px;display:flex;gap:6px 18px;flex-wrap:wrap;font-size:12px;color:#9da4a5}
+[hidden]{display:none!important}
+main:fullscreen{overflow:auto;background:var(--bg);max-width:100%;width:100%;padding:8px max(8px,calc((100vw - (100svh - 110px) * 1.7778) / 2))}
+main:fullscreen :is(header,#rail,#note,.sub,footer){display:none}
+main:fullscreen .top{min-height:48px}
+main:fullscreen .meter{min-height:42px}
+@media (max-width:800px){
+ main{width:95%;padding-top:12px}
+ .kicker{letter-spacing:1.25px}
+ .brand>svg{width:28px;height:38px}
+ nav{gap:14px}
+ .top{min-height:52px}
+ h2{font-size:15px}
+ #rail button{flex-basis:88px}
+ #counter{display:none}
+}
+@media (max-width:660px){
+ header{display:block;padding-bottom:0}
+ nav{margin-top:9px;gap:22px}
+ .top{flex-wrap:wrap;padding:9px 0;gap:8px}
+ .move{width:100%}
+ .move h2{order:-1;flex:1}
+ .controls{width:100%;justify-content:space-between}
+ select{flex:1;font-size:14px}
+ #counter{display:inline}
+ .meter{font-size:12px;gap:6px;min-height:62px}
+ .compare{gap:6px;line-height:1.3}
+ .half{padding:7px}.half span{display:none}
+ .sub{gap:7px}.brand{gap:9px}
+ #note{font-size:13px}
+ main:fullscreen{padding:5px}
+}
+</style>
+</head>
+<body>
+<main id="viewer">
+<header>
+ <div class="brand">
+  <svg aria-hidden="true" viewBox="0 0 44 54">
+   <path d="M22 1 4 14v23l18 15 18-15V14zM4 35l18 9 18-9M10 28v-8l5-3v11m14 0V17l5 3v8M17 29v-8l5-6 5 6v8M10 33q6-5 12 0t12 0M22 6v5m-2-2h4"/>
+  </svg>
+  <div><div class="kicker">LAST CITADEL &nbsp; / &nbsp; B-R05 &nbsp; / &nbsp; B · СЕРЕБРО</div><h1>Тёмная ночь Прилива</h1></div>
+ </div>
+ <nav aria-label="Разделы"><button>Локации</button><button>Палитра</button><button>Проверки</button></nav>
+</header>
+<div class="top">
+ <div class="move">
+  <button id="prev" aria-label="Предыдущий кадр" title="Назад (←)"><svg width="18" height="18" viewBox="0 0 20 20"><path d="m12 4-6 6 6 6"/></svg></button>
+  <button id="next" aria-label="Следующий кадр" title="Далее (→)"><svg width="18" height="18" viewBox="0 0 20 20"><path d="m8 4 6 6-6 6"/></svg></button>
+  <span id="counter"></span><h2 id="title" aria-live="polite"></h2>
+ </div>
+ <div class="controls">
+  <select id="mode" aria-label="Что сравнить"></select>
+  <button class="icon" id="expand" aria-label="На весь экран" title="На весь экран (F)"><svg width="19" height="19" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+ </div>
+</div>
+<div id="stage">
+ <img id="right" alt=""><img id="left" alt="">
+ <div id="rule" hidden><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></svg></div>
+ <input id="cut" type="range" min="0" max="100" step="1" value="0" aria-label="Доля левого кадра в процентах">
+ <div id="warning" role="alert" hidden>Не удалось открыть кадр. Распакуйте альбом вместе с папкой frames.</div>
+</div>
+<div class="meter">
+ <button class="compare" id="first"></button>
+ <button class="half" id="half" aria-label="Разделить пополам" title="Разделить пополам"><svg width="17" height="17" viewBox="0 0 20 20"><path d="M2 4h16v12H2zM10 1v18"/></svg><span>Пополам</span></button>
+ <button class="compare" id="second"></button>
+</div>
+<div id="rail" role="group" aria-label="Выбор ракурса"></div>
+<p id="note"></p>
+<div class="sub"><span id="meta"></span><span>Скачать WebP &nbsp;<a id="saveA">слева</a> &nbsp;·&nbsp; <a id="saveB">справа</a></span></div>
+<footer><span>Потяните границу на кадре</span><span>← → &nbsp; Листать</span><span>Пробел &nbsp; Сменить кадр в паре</span><span>Minecraft 1.21.1 &nbsp;·&nbsp; NeoForge 21.1.269</span></footer>
+<noscript>Для сравнения нужен JavaScript. Кадры также доступны в папке frames.</noscript>
+</main>
+<script src="frames.js"></script>
+<script>
+'use strict';
+const embedded = {};
+const $ = id => document.getElementById(id);
+const tabs = Array.from(document.querySelectorAll('nav button'));
+const url = id => embedded[id] || 'frames/' + id + '.webp';
+const pad = n => String(n).padStart(2, '0');
+let group = 0, pair = 0, current = 0;
+const catalogue = () => album[group];
+const items = () => catalogue().items;
+function split(x) {
+  const part = Math.max(0, Math.min(100, Math.round(x)));
+  $('cut').value = part;
+  $('stage').style.setProperty('--cut', part + '%');
+  $('rule').hidden = !part || part === 100;
+  $('cut').setAttribute('aria-valuetext', 'Слева ' + part + ' %, справа ' + (100 - part) + ' %');
+  $('first').setAttribute('aria-pressed', part === 100);
+  $('half').setAttribute('aria-pressed', part > 0 && part < 100);
+  $('second').setAttribute('aria-pressed', part === 0);
+}
+function display(index) {
+  const rows = items();
+  current = (index + rows.length) % rows.length;
+  const [name, short, meta, note, pairs] = rows[current];
+  const [a, b, labelA, labelB] = pairs[pair];
+  $('title').textContent = name;
+  $('counter').textContent = pad(current + 1) + ' / ' + pad(rows.length);
+  $('note').textContent = note;
+  $('meta').textContent = meta;
+  $('warning').hidden = true;
+  function show(id, label, side, caption, link) {
+    $(side).alt = name + ' · ' + label;
+    $(side).src = url(id);
+    $(caption).textContent = label;
+    $(link).href = url(id);
+    $(link).download = 'B-R05-' + id + '.webp';
+    $(link).setAttribute('aria-label', 'Скачать ' + label);
+  }
+  show(a, labelA, 'left', 'first', 'saveA');
+  show(b, labelB, 'right', 'second', 'saveB');
+  $('cut').setAttribute('aria-label', 'Доля левого кадра «' + labelA + '», %');
+  Array.from($('rail').children).forEach((elm, n) => {
+    elm.setAttribute('aria-current', current === n);
+    if (elm.dataset.thumb !== rows[n][4][pair][1]) {
+      elm.dataset.thumb = rows[n][4][pair][1];
+      elm.firstChild.src = url(elm.dataset.thumb);
+    }
+    if (current === n) {
+      const rail = $('rail'), left = elm.getBoundingClientRect().left - rail.getBoundingClientRect().left;
+      if (left < 0) rail.scrollLeft += left - 3;
+      if (left + elm.offsetWidth > rail.clientWidth) rail.scrollLeft += left + elm.offsetWidth - rail.clientWidth + 3;
+    }
+  });
+  if (group === 2) $('mode').selectedIndex = current;
+}
+function section(n) {
+  group = n;
+  pair = 0;
+  tabs.forEach((tab, k) => tab.setAttribute('aria-pressed', k === n));
+  $('mode').replaceChildren(...(group === 2 ? items().map(row => row[0]) : catalogue().modes)
+    .map((text, i) => new Option(text, i)));
+  $('rail').scrollLeft = 0;
+  $('rail').replaceChildren(...items().map(([name, short], index) => {
+    const button = document.createElement('button');
+    button.title = name;
+    button.setAttribute('aria-label', name);
+    button.onclick = () => display(index);
+    const img = new Image();
+    img.alt = '';
+    button.append(img, short);
+    return button;
+  }));
+  display(0);
+  split(group === 2 ? 50 : 0);
+}
+$('left').onerror = $('right').onerror = () => $('warning').hidden = false;
+$('mode').onchange = e => {
+  if (group === 2) return display(e.target.selectedIndex);
+  pair = e.target.selectedIndex;
+  display(current);
+};
+tabs.forEach((button, i) => button.onclick = () => section(i));
+$('prev').onclick = () => display(current - 1);
+$('next').onclick = () => display(current + 1);
+$('first').onclick = () => split(100);
+$('second').onclick = () => split(0);
+$('half').onclick = () => split(50);
+$('cut').oninput = e => split(e.target.valueAsNumber);
+$('expand').hidden = !document.fullscreenEnabled;
+$('expand').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('viewer').requestFullscreen();
+document.onfullscreenchange = () => {
+  $('expand').setAttribute('aria-label', document.fullscreenElement ? 'Свернуть' : 'На весь экран');
+  $('expand').title = $('expand').getAttribute('aria-label') + ' (F)';
+};
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || e.target.tagName === 'SELECT') return;
+  if (e.code === 'Space' && e.target.tagName !== 'BUTTON') {
+    e.preventDefault();
+    if (!e.repeat) split($('cut').valueAsNumber < 50 ? 100 : 0);
+  }
+  if (e.code === 'KeyF' && document.fullscreenEnabled) $('expand').click();
+  if (e.target === $('cut')) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    display(current + (e.key === 'ArrowRight' ? 1 : -1));
+  }
+});
+section(0);
+</script>
+</body>
+</html>

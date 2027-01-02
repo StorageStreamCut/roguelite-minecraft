@@ -1,0 +1,9 @@
+.gitattributes text eol=lf
+*.webp binary
+*.txt text eol=lf
+*.tsv text eol=lf
+*.html text eol=lf
+*.js text eol=lf
+*.md text eol=lf
+*.sha256 text eol=lf
+SHA256SUMS text eol=lf
