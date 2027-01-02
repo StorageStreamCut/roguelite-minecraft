@@ -26,6 +26,7 @@ final class PracticeLoans implements RunEngine.Practice {
     private final Function<ServerPlayer, Marker> placed;
     private final PracticeRange range;
     private final Map<UUID, Loan> issued = new HashMap<>();
+    private final Map<UUID, Long> retryAfter = new HashMap<>();
 
     PracticeLoans(MinecraftServer server, Function<ServerPlayer, Marker> placed, PracticeRange range) {
         this.server = server;
@@ -78,7 +79,14 @@ final class PracticeLoans implements RunEngine.Practice {
         var player = server.getPlayerList().getPlayer(id);
         if (player == null) return;
         var marker = placed.apply(player);
-        if (!available(player, marker) || !eligible.getAsBoolean()) return;
+        if (!available(player, marker) || !eligible.getAsBoolean()) {
+            retryAfter.remove(id);
+            return;
+        }
+        // A missing stand must not swap and sync the player's entire inventory on every tick.
+        long now = player.level().getGameTime();
+        if (now < retryAfter.getOrDefault(id, 0L)) return;
+        retryAfter.remove(id);
         var kit = PracticeRange.kit(role).orElse(null);
         if (kit == null) return;
         var loan = new Loan(player, marker, eligible, kit);
@@ -90,11 +98,15 @@ final class PracticeLoans implements RunEngine.Practice {
         } catch (RuntimeException error) {
             LogUtils.getLogger().error("Cannot open Last Citadel practice for {}", id, error);
         } finally {
-            if (!opened && issued.get(id) == loan) close(id);
+            if (!opened && issued.get(id) == loan) {
+                close(id);
+                retryAfter.put(id, now + 20);
+            }
         }
     }
 
     @Override public void close(UUID id) {
+        retryAfter.remove(id);
         // Remove first. Nested events, old callbacks and a second close cannot replay the snapshot.
         var loan = issued.remove(id);
         if (loan == null) return;

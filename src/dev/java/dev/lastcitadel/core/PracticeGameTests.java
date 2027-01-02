@@ -161,10 +161,28 @@ public final class PracticeGameTests {
             visit.run();
             h.assertTrue(expected.equals(p.getInventory().save(new ListTag())), "Lost lease did not restore");
             eligible[0] = true;
-            h.getLevel().setBlock(at.west(7).above(), Blocks.AIR.defaultBlockState(), 2);
+            var upper = at.west(7).above();
+            var lower = h.getLevel().getBlockState(upper.below());
+            var original = h.getLevel().getBlockState(upper);
+            h.getLevel().setBlock(upper, Blocks.AIR.defaultBlockState(), 2);
             visit.run();
             h.assertTrue(fixture.range.report(p).isEmpty() && expected.equals(p.getInventory().save(new ListTag()))
                     && p.getInventory().selected == 5, "Failed range.open did not roll back");
+            var restored = p.getMainHandItem();
+            // Removing one half of a Tidewatch prop removes its partner, too.
+            h.getLevel().setBlock(upper.below(), lower, 2);
+            h.getLevel().setBlock(upper, original, 2);
+            visit.run();
+            h.assertTrue(p.getMainHandItem() == restored && fixture.range.report(p).isEmpty(),
+                    "Repeated a failed inventory swap immediately");
+            var inside = p.position();
+            p.setPos(at.getX() + 4, at.getY(), at.getZ());
+            visit.run();
+            p.setPos(inside);
+            visit.run();
+            h.assertTrue(fixture.range.report(p).isPresent(), "Retry delay leaked into a new visit");
+            loans.close(p);
+            h.assertTrue(expected.equals(p.getInventory().save(new ListTag())), "Second visit lost inventory");
         } finally { p.server.getPlayerList().remove(p); }
         h.succeed();
     }
