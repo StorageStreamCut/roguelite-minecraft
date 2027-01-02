@@ -1,0 +1,11 @@
+--- a/src/main/java/dev/lastcitadel/core/instance/ArenaObjects.java
++++ b/src/main/java/dev/lastcitadel/core/instance/ArenaObjects.java
+@@ -90,4 +90,8 @@
+                 continue;
+             }
++            if (m.type() == MarkerType.TAVERN && address.runId().equals(NONE) && address.node() == -1
++                    && lease.permanent() && "tavern".equals(m.tag())
++                    && pos(m.at()).equals(new BlockPos(-3, 81, 30))
++                    && level.dimension().location().equals(TidewatchLobby.DIMENSION)) continue;
+             String title = switch (m.type()) {
+                 case PORTAL -> address.runId().equals(NONE) ? "Портал" : null;
