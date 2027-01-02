@@ -1,0 +1,64 @@
+{
+  "status": "TARGET_COMPLETED_WAITING_VISUAL_ROLE_GO_NOT_GAME_PASS",
+  "identity": {
+    "scope": "isolated Ada exact R3-A target-only native install; old files backed up; no client or server started",
+    "asset": "Ada-R3-A-c2ed94b4",
+    "takeKeyPrefix": "Ada-R3-A-c2ed94b4-",
+    "sourceBlendSHA256": "c2ed94b4183a11ad79448b71a523e50b594b819984aca56c0094be26348306d6",
+    "motionSHA256": "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+    "poseSHA256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+    "atlasSHA256": "a6598122c6feb9043e3331cb12ef3d779d3f7e6f7050038c0e7efad3b70e7eae",
+    "jarSHA256": "13eaea6083df51f86df60a52b7ed5961b0a0487c4f430aca9033b5f950681375",
+    "previousFiles": {
+      "active.txt": "d72ef0278f69d0932a65f28032b0e2c618d20a2e532a7d9cafe8227e4072c9f6",
+      "take.json": "66058aa9f1d84aba978b50d144a73a05f3ef27bbf646d3298031e84968f67091",
+      "client/mods/lastcitadel-0.1.0.jar": "13eaea6083df51f86df60a52b7ed5961b0a0487c4f430aca9033b5f950681375",
+      "server/mods/lastcitadel-0.1.0.jar": "13eaea6083df51f86df60a52b7ed5961b0a0487c4f430aca9033b5f950681375",
+      "client/config/iris.properties": "7eba710aebb379ac0685a0a4a44702a8d882466932c7649e861710591e7289d0",
+      "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+      "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+      "logs/client.console.log": "e0ff7b4d20b9b7c70fae54cc46587aa1b1b63ec7d81d5d80dc77d3012f67b69d",
+      "logs/server.console.log": "305d947f6451c47dc7febf376919a2e7acf9d190cbb5549e2c652a0d2c75d312",
+      "evidence/client-process.json": "b372e40233ad2d7af14b3963fe5aa1fb89d351ff6218e77cc5411536c4b091b5",
+      "evidence/server-process.json": "453865ba2d194276af433fcbc5edd44f7bd399ca1c10604c0a2c23efe6e164cc"
+    },
+    "plainShaderProfile": true
+  },
+  "targetPlanSHA256": "2f8845e421aa52022af481d68becc0e7adb9e277d8c16adb2e51ce72992d8ed7",
+  "targetScriptSHA256": "5025919e8569dd3b31ae05155cdf909b77d70aecd98d4672b6899be24412e36f",
+  "targetIndexSHA256": "07a373a241a376c7779fc31d375e359efb86fb086a8472a67bfe746a2d3b33d5",
+  "nativeTargetAuditSHA256": "0c5911d2c01ff8946de9cbffebf8d39af582c7dc86c0ec84b8dc6f6cbc2911ef",
+  "targetStillCount": 105,
+  "totalTakes": 106,
+  "totalPngFrames": 151,
+  "actualNativeWarmupPNG": "a24245766f330d6d6b7e0c50776beb9c394b18c5ba6b2449252b9ea632ea7592",
+  "runtimeProcessReceipts": {
+    "client": {
+      "pid": 25696,
+      "controller_pid": 14868,
+      "desktop": "LastCitadel_NPC_Lab_14868",
+      "cwd": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\client",
+      "connected_to": "127.0.0.1:25684",
+      "started_at": "2027-01-02T20:17:38.941390"
+    },
+    "server": {
+      "pid": 20340,
+      "controller_pid": 16532,
+      "started_at": "2027-01-02T20:17:03.080684",
+      "cwd": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\server",
+      "port": 25684,
+      "address": "127.0.0.1"
+    }
+  },
+  "logs": {
+    "logs/client.console.log": "d94812e9a9ccc3c1bcdd0495ad01741c13da564d02c7d8bc42e0d27ce46aa790",
+    "logs/server.console.log": "f9b85f6cc93370115d3c43f0ddc74f6a0df09c07841b2bc4ee346994c81a2b5b",
+    "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+    "evidence/client-process.json": "df5626d5058e234bfe62c182f9e82d82de4ed532ffb1be304b7150e15ec7ab03",
+    "evidence/server-process.json": "23f95186006a8c113e1df889d5a964a3d95b74f533ebb2a049b0fc4d8f4fe6af"
+  },
+  "allNativeFirstRawRGBAEqualsDecodedPNG": true,
+  "zeroWriterErrors": true,
+  "serverAndClientLoadedExactHashes": true,
+  "next": "Keep same private R3 session for agreed full 1x/.25x only after independent art/geometry/materials+QA and root GO, otherwise stop only R3. No owner approval."
+}

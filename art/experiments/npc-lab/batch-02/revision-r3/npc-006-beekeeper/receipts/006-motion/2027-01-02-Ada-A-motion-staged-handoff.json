@@ -1,0 +1,42 @@
+{
+  "scope": "LAB-006 only, R2 immutable, owner NOT_GRANTED. Model not confirmed by interface.",
+  "state": "MOTION_A_FROZEN_WAITING_EXACT_RIG_EXPORT_AND_QA_TARGET_FREEZE",
+  "files": {
+    "checkpoints/006-motion/2027-01-02-Ada-R2-native-baseline-motion.json": "5f9a185b27ac79c4c8f08a7703a2d0a5b3cc040b9be3c1407a413f4bfecb796f",
+    "scratch/ada-R3-recovery-20270102/motion/capture-baseline/target-index.json": "3fc3f54e84fca5aeb227d0227e2c07ff12993ad4e98794f7342459519e0e7db5",
+    "scratch/ada-R3-recovery-20270102/motion/support-work-audit-R2-true-edge.json": "c3687d96ab4eae5e72ccfde136c4fdee97a3c4c9c45d368ba2b526ecb7dfc8d6",
+    "scratch/ada-R3-recovery-20270102/motion/support-predeclared.json": "c8c3feb44638f64d2aa55522a1ac2e09c681c31d9d519b4748b5666aa675e24b",
+    "scratch/ada-R3-recovery-20270102/motion/turn-clearance-pure-eval.json": "ba04fa33894671fb5b399ff65618577c2e2297f4bd36c8bbf1c54a3b5dff9bd1",
+    "scratch/ada-R3-recovery-20270102/motion/turn-clearance-A-receipt.json": "455d0852755f7c563d4dad894b4dcdc951ce60df1fcd0a72f27cc61ee19a5d4e",
+    "scratch/ada-R3-recovery-20270102/motion/motion-r3-A-turn-clearance.json": "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+    "scratch/ada-R3-recovery-20270102/motion/capture-stage-ada-camera/capture-build-receipt.json": "0d47a5c854f67f9debf998d3936d77ab7e7b9c2fe9db15447fcf273d65011e6e",
+    "scratch/ada-R3-recovery-20270102/motion/capture-candidate-A/full_capture.py": "e16f06ab244d76e7661b2d4ad669d686b58e307bff8e2ae7eaeb27115ca5c87f",
+    "scratch/ada-R3-recovery-20270102/motion/capture-candidate-A/audit_native_motion.py": "0493a8a5f0eb83613c6b5e421d18c85c04d0df93b2a6b578ad7c1c485450b997",
+    "scratch/ada-R3-recovery-20270102/motion/reference-review/reference-samples.json": "17835726d4ba666da9e5f265f732db74db8c97994a6590ca0ba2898e63fe9863"
+  },
+  "nativeBaseline": {
+    "takes": 91,
+    "numberedPNG": 113,
+    "serverPID20124Stopped": true,
+    "clientPID26588Stopped": true,
+    "port25684NoListener": true,
+    "production1976Preserved": true,
+    "actualNativeTurnReturn": {
+      "sourceSec": 9.3875,
+      "exportSATBlocks": -0.008323891312241094,
+      "frame": "evidence/Ada-R2-d26ff060-turn-sole-worst-ada-feet-detail/00002.png"
+    }
+  },
+  "A_source": {
+    "leftIntermediateRadialD": 0.25,
+    "mainTrajectoryExact": true,
+    "sixOtherClipsExact": true,
+    "bothEndpointsExact": true,
+    "mainTurnYaw": 54,
+    "oppositeDiagnosticYaw": -54,
+    "duration": 2.5,
+    "noExtraLift": true,
+    "pureSourceMinimumSATBlocks": 0.007308791577403884
+  },
+  "next": "Await geometry/materials+rig frozen A export; run all144 footwear SAT240+authored, actual649 source support/work. Confirm source checks and targeted plan including old/new exact times, await independent QA+root GO before any install/launch. No other NPC."
+}

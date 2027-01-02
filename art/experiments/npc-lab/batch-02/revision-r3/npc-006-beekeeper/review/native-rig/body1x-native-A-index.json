@@ -1,0 +1,86 @@
+[
+  {
+    "label": "start",
+    "take": "Ada-R3-A-c2ed94b4-body-main-1x",
+    "frame": 92,
+    "actualSource": 2.396875,
+    "sha256": "0eaa6f603ecabf7db99415d04ec2efae9c838f760b5e1181b930db8514bdd0c2"
+  },
+  {
+    "label": "walk",
+    "take": "Ada-R3-A-c2ed94b4-body-main-1x",
+    "frame": 155,
+    "actualSource": 4.171875,
+    "sha256": "a229d4323ccccf069fc405d16738ef814e0392bce1d2ccc48bd0ab12f2bcf143"
+  },
+  {
+    "label": "brake",
+    "take": "Ada-R3-A-c2ed94b4-body-main-1x",
+    "frame": 291,
+    "actualSource": 7.896875,
+    "sha256": "c1d5e12c93cce702256382f9eb89889daca85a3f1e18e048f07ecc681553ab4b"
+  },
+  {
+    "label": "turn",
+    "take": "Ada-R3-A-c2ed94b4-body-main-1x",
+    "frame": 349,
+    "actualSource": 9.37109375,
+    "sha256": "3fc085d7b3aaa59a5228bc596a59a77a48ade066fcd84b4964c6207501be3067"
+  },
+  {
+    "label": "end turn",
+    "take": "Ada-R3-A-c2ed94b4-body-main-1x",
+    "frame": 403,
+    "actualSource": 10.696875,
+    "sha256": "e4e8ee0e8050402a8b961bddb53afb026fef7f6ab1b10d7e6e1c3904656b5fc0"
+  },
+  {
+    "label": "inspect",
+    "take": "Ada-R3-A-c2ed94b4-body-main-1x",
+    "frame": 475,
+    "actualSource": 12.51328125,
+    "sha256": "4a99ea02ef4896b5591cc54c8a8a6e54021e32b72c95aae0c761e22a06cbe0f9"
+  },
+  {
+    "label": "edge on",
+    "take": "Ada-R3-A-c2ed94b4-body-main-1x",
+    "frame": 543,
+    "actualSource": 14.1953125,
+    "sha256": "a64331cd1b7f254c9f9f549384af19601fae812727e02ab4034b8bd23ca8349b"
+  },
+  {
+    "label": "open before",
+    "take": "Ada-R3-A-c2ed94b4-body-main-1x",
+    "frame": 653,
+    "actualSource": 16.9953125,
+    "sha256": "0fe5589514c42b2ff006a505fdd87fc3eeab382cefd6c32637dcac6365376476"
+  },
+  {
+    "label": "first peak",
+    "take": "Ada-R3-A-c2ed94b4-body-main-1x",
+    "frame": 684,
+    "actualSource": 17.76484375,
+    "sha256": "ca30222b9891a646e4305546453f7f2d4e0d72d0d75beef33f146c68d8c15260"
+  },
+  {
+    "label": "between",
+    "take": "Ada-R3-A-c2ed94b4-body-main-1x",
+    "frame": 709,
+    "actualSource": 18.3546875,
+    "sha256": "ec9880d1f4dc583cb1f2233104aceebc948290c05ae7de76d11cf1d85adf5b1e"
+  },
+  {
+    "label": "second peak",
+    "take": "Ada-R3-A-c2ed94b4-body-main-1x",
+    "frame": 730,
+    "actualSource": 18.859375,
+    "sha256": "1131260dde5fe0ab65a91e82d60b99c75b3c0fb2f2c94efd6fedffe9bd68459b"
+  },
+  {
+    "label": "open after",
+    "take": "Ada-R3-A-c2ed94b4-body-main-1x",
+    "frame": 757,
+    "actualSource": 19.5453125,
+    "sha256": "ae3f6cb1da6ce9d195abb3a39a443a20cc156b0e0a20fb685f2fa029411de78d"
+  }
+]

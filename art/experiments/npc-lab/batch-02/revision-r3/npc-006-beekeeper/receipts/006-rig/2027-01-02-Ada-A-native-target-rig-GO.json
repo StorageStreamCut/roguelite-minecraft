@@ -1,0 +1,56 @@
+{
+  "npc": "LAB-006 Ada beekeeper",
+  "revision": "R3",
+  "candidate": "A",
+  "role": "rig",
+  "model": "not confirmed",
+  "verdict": "NATIVE_TARGET_GO_ONLY",
+  "ownerApproval": "NOT_GRANTED",
+  "poseSHA256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+  "sourceBlendSHA256": "c2ed94b4183a11ad79448b71a523e50b594b819984aca56c0094be26348306d6",
+  "technicalReceiptSHA256": "36bc3170f4c0b4d7127700f452961fef3dc0cdc1c36090b962892110f9a708d4",
+  "audit": {
+    "path": "scratch/ada-R3-recovery-20270102/rig-native-review-A/native-A-target-rig.json",
+    "sha256": "af3f4dfdf9b178545773e7f9614a4394f608684b7916cce5f7e0288aea89fffa",
+    "scriptSHA256": "125dedd5f73cee04180a053b457fff9af0fcc4be074035a066d4335d803415bf",
+    "exit": 0,
+    "takes": 106,
+    "frames": 151,
+    "actualNativeMarks": 649,
+    "actualWorldComparisons": 97999,
+    "uniqueNativeClocks": 78,
+    "worldParityMaxB": 4.396826266597709e-7,
+    "pairedPivotMaxB": 3.6286698765689496e-7,
+    "exportedRigidPivotMaxB": 2.808487017216609e-7,
+    "bootPairsPerClock": 144,
+    "bootIntersectingRows": 0,
+    "formerExactTurnCollisionNativeSATB": [
+      0.007300624897787711,
+      0.007300629002343351
+    ],
+    "actualGripsAndPadRows": 151,
+    "thumbPadSATRangeB": [
+      -0.0007873434155049423,
+      -0.0007070016741531071
+    ],
+    "combHeadMinB": 0.15937480602385123,
+    "smokerHeadMinB": 0.29057801603993877,
+    "toolSeparationMinB": 0.5767359666363143,
+    "toolFloorMinB": 0.4733166992664337,
+    "firstHoldRows": 8,
+    "firstPeakDeg": 7.999975358690646,
+    "secondHoldRows": 6,
+    "secondPeakDeg": 5.840026603530226,
+    "activeAimRows": 23,
+    "activeAimAllPassed": true,
+    "maxHingeDriftB": 1.7881393433153656e-7
+  },
+  "visual": {
+    "targetElbowTurnSheetSHA256": "cd78495f83186c7192f4cd86829fd54f45942be13937dbb84b4b890cdfb0891f",
+    "targetElbowTurnIndexSHA256": "fc94475db23120afa39c5c30409e64f48f62efd023d42ac732f46a75cadf3b69",
+    "targetPumpSheetSHA256": "b48d24701fdc30d7f8f4f88324474a9c06a2047d98c9bfab7b5e6f1a8dc2737b",
+    "targetPumpIndexSHA256": "3103ddb8ac7f4467862c430e6d6bc27131877f5fc4295901e77d8c307bc0cc1f",
+    "findings": "Exact native old/new elbow target close two views plus front/back and work macro show connected sleeve/gauntlet; former sole collision both directions resolved via exact SAT and distinct native views; both hands hold distinct props and articulated board/padded thumb shown at open, first and second peak and release-between. No native full-motion PASS from stills."
+  },
+  "limitations": "Target-only; full direct 1x/.25x path, 3 gait cycles, support, opposite turn, inspection sequence and timed two bellows strokes require actual game captures. No activation by rig role."
+}

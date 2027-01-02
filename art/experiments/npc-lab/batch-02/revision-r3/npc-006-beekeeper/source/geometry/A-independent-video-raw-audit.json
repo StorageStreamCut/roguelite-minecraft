@@ -1,0 +1,127 @@
+{
+  "manifestSHA": "ccf418436ac073717f3f3ec80bfba21e5e43a9508ee189f9e0cda65ec1d2ef3b",
+  "takes": 15,
+  "totalFrames": 12746,
+  "results": [
+    {
+      "take": "Ada-R3-A-c2ed94b4-body-main-025x",
+      "rawFrames": 3544,
+      "decodedFrames": 3544,
+      "videoSHA": "082ed221c2ddc59b0b8baab297eb276d88e04728965e314b2007508723c985ef",
+      "orderedRawSHA": "575b143586dc3619aff1c922b2b58e60100b16485a8e556d2ec9b93ac3e599d3",
+      "maxPTSerrorMs": 1.9374999999968168
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-body-main-1x",
+      "rawFrames": 855,
+      "decodedFrames": 855,
+      "videoSHA": "b39c363e79bd983d10d5ced5dfddd7dfb9a2149e9b54e9600e9d39467d8fef29",
+      "orderedRawSHA": "abfb2c752b775adeeb4207f6c9d61c1093d194b833f5860808913c2a611bb9ba",
+      "maxPTSerrorMs": 0.8125000000021032
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-detail-025x",
+      "rawFrames": 688,
+      "decodedFrames": 688,
+      "videoSHA": "abf98445d791dcac0084dedb05d260595a82ae323b7496bd4050a6007dd4bbda",
+      "orderedRawSHA": "4e90164f1e731bec343a0a82170af0105c3950dbfa003638154fc7b8e93e69bb",
+      "maxPTSerrorMs": 0.7500000000000284
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-detail-1x",
+      "rawFrames": 199,
+      "decodedFrames": 199,
+      "videoSHA": "f5247f3e68d95c195b9b1d832c2405015f8a1b5b1ea62259e36c2fd02b755b03",
+      "orderedRawSHA": "46e614b017897cbd63ff891e63303bf4ec1bec473aa1bb4a4d2e2f8c145760fc",
+      "maxPTSerrorMs": 0.5625000000009095
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-feet-brake-turn-main-025x",
+      "rawFrames": 595,
+      "decodedFrames": 595,
+      "videoSHA": "c24cc6079c7279af134182c3f995a5c80cc7189ebecfd2811871eb4e3bf496eb",
+      "orderedRawSHA": "1075b282b8768a195b089e56ad75c9477da67654fd989f7113db4d0943063f1f",
+      "maxPTSerrorMs": 0.7187500000007674
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-feet-brake-turn-opposite-025x",
+      "rawFrames": 609,
+      "decodedFrames": 609,
+      "videoSHA": "2579cb735e70aedc1cb7eb7c83cf44f2d9d5fbf6bd51acb9647fd37e40545a8a",
+      "orderedRawSHA": "b8778e86edadd9317840e575b3a0755cd4528c83074a362429c3aec0c0c897f8",
+      "maxPTSerrorMs": 0.7187500000043201
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-feet-walk-025x",
+      "rawFrames": 654,
+      "decodedFrames": 654,
+      "videoSHA": "1b1e5c18e4c4c8f12ae17b8f8b456bd0e340e0dd04b9b9a84306b8ae1d7421e0",
+      "orderedRawSHA": "9fe91ebcb858c18596e0a06d2a4cc81024f75bab2b1573d53b3d0884fb5c5651",
+      "maxPTSerrorMs": 0.7500000000000284
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-path-main-025x",
+      "rawFrames": 1717,
+      "decodedFrames": 1717,
+      "videoSHA": "e8c1a414a2310985241157c8d0a1ffde22fccc009dddd3ace1584a681ed47cf2",
+      "orderedRawSHA": "b22c6b28a6d3d0b83692cc1b5ab4bcb5254a2fc0178c1665ce72e40d63bff346",
+      "maxPTSerrorMs": 1.187500000000341
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-path-main-1x",
+      "rawFrames": 433,
+      "decodedFrames": 433,
+      "videoSHA": "9484846a7edf70cb73edb3452cc58fc210820d11a0bcec120e05da7958e8d367",
+      "orderedRawSHA": "c0b2d81d52a183cb1b7c286b88a5e256a2b8e5c8a06f78a069fda736a3e8b750",
+      "maxPTSerrorMs": 0.656250000000469
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-path-opposite-025x",
+      "rawFrames": 1531,
+      "decodedFrames": 1531,
+      "videoSHA": "1857847d20703f6571b092fc2152b465a7949e72e3d9c1e301419f4145a76f99",
+      "orderedRawSHA": "3416ec642c1ab7f2309e54dad78fb035f3f88280afa7075c6494fd4c7e108250",
+      "maxPTSerrorMs": 1.0937499999954525
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-path-opposite-1x",
+      "rawFrames": 441,
+      "decodedFrames": 441,
+      "videoSHA": "b66bdf9eab9fb454a1ec095aeba0274e44ee8515eca51f265a18c548a8d8c787",
+      "orderedRawSHA": "5970bc5a0b809ece12d3efb233b82b05c7886af50163a864750466b160393ea3",
+      "maxPTSerrorMs": 0.656250000000469
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-detail-025x",
+      "rawFrames": 439,
+      "decodedFrames": 439,
+      "videoSHA": "92500a1c92b0f3bafae6471824f31f12b014c71b33b9d3cdffc7b12bf3d5abf5",
+      "orderedRawSHA": "94fae4764633b17a3611644d2951a443a1b9af6b2fbaea55b668e6bb1bf5cfd4",
+      "maxPTSerrorMs": 0.6562500000022453
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-detail-1x",
+      "rawFrames": 131,
+      "decodedFrames": 131,
+      "videoSHA": "39475c55fc71639f2edcd5ea5107960934d2b9ec9da25b6735989ca8152b3ce3",
+      "orderedRawSHA": "aa72ee374dda5168301ce1db66eda7228922e2098ccc6053fc7c31e59d71fd62",
+      "maxPTSerrorMs": 0.5000000000021654
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-smoker-wide-025x",
+      "rawFrames": 720,
+      "decodedFrames": 720,
+      "videoSHA": "197e4e675aa428f2fefac1363f7c0ee036488c08598cae558f71d3a4225d1ee4",
+      "orderedRawSHA": "95ddb0942ae4d92b6b7d2b2bdaa4b2743d21f4467819a86c8c58fc5e0668315e",
+      "maxPTSerrorMs": 0.7812499999992895
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-smoker-wide-1x",
+      "rawFrames": 190,
+      "decodedFrames": 190,
+      "videoSHA": "79583d5ee093a737b29f25814f981004c8f240c7e52f7ea214eb0be028fca3a6",
+      "orderedRawSHA": "f90df2abefa16134d228c3b174ef98a7e0d5a097dce50e7fc8592773287df5b1",
+      "maxPTSerrorMs": 0.5625000000017977
+    }
+  ]
+}

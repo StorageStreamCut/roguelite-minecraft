@@ -1,0 +1,80 @@
+{
+  "scope": "Direct actual native 649 marker world rim/axis geometry all 15 timed captures",
+  "takes": {
+    "Ada-R3-A-c2ed94b4-body-main-025x": {
+      "samples": 3544,
+      "actualRimHoleErrorMaxB": 1.3218548411900752e-07,
+      "actualHollowAxisDotMin": 0.9999999999648699
+    },
+    "Ada-R3-A-c2ed94b4-body-main-1x": {
+      "samples": 855,
+      "actualRimHoleErrorMaxB": 1.2435510615409103e-07,
+      "actualHollowAxisDotMin": 0.9999999999778484
+    },
+    "Ada-R3-A-c2ed94b4-comb-detail-025x": {
+      "samples": 688,
+      "actualRimHoleErrorMaxB": 1.1762718411738532e-07,
+      "actualHollowAxisDotMin": 0.9999999999817952
+    },
+    "Ada-R3-A-c2ed94b4-comb-detail-1x": {
+      "samples": 199,
+      "actualRimHoleErrorMaxB": 9.058279100611037e-08,
+      "actualHollowAxisDotMin": 0.9999999999872132
+    },
+    "Ada-R3-A-c2ed94b4-feet-brake-turn-main-025x": {
+      "samples": 595,
+      "actualRimHoleErrorMaxB": 1.212187081098547e-07,
+      "actualHollowAxisDotMin": 0.9999999999760764
+    },
+    "Ada-R3-A-c2ed94b4-feet-brake-turn-opposite-025x": {
+      "samples": 609,
+      "actualRimHoleErrorMaxB": 1.1410887089937847e-07,
+      "actualHollowAxisDotMin": 0.9999999999814588
+    },
+    "Ada-R3-A-c2ed94b4-feet-walk-025x": {
+      "samples": 654,
+      "actualRimHoleErrorMaxB": 1.34977528894429e-07,
+      "actualHollowAxisDotMin": 0.9999999999786939
+    },
+    "Ada-R3-A-c2ed94b4-path-main-025x": {
+      "samples": 1717,
+      "actualRimHoleErrorMaxB": 1.3188001201904506e-07,
+      "actualHollowAxisDotMin": 0.9999999999791794
+    },
+    "Ada-R3-A-c2ed94b4-path-main-1x": {
+      "samples": 433,
+      "actualRimHoleErrorMaxB": 1.190673238442036e-07,
+      "actualHollowAxisDotMin": 0.9999999999771666
+    },
+    "Ada-R3-A-c2ed94b4-path-opposite-025x": {
+      "samples": 1531,
+      "actualRimHoleErrorMaxB": 1.3119423130855213e-07,
+      "actualHollowAxisDotMin": 0.9999999999784934
+    },
+    "Ada-R3-A-c2ed94b4-path-opposite-1x": {
+      "samples": 441,
+      "actualRimHoleErrorMaxB": 1.221134022108001e-07,
+      "actualHollowAxisDotMin": 0.9999999999882259
+    },
+    "Ada-R3-A-c2ed94b4-pump-detail-025x": {
+      "samples": 439,
+      "actualRimHoleErrorMaxB": 1.1423042520058467e-07,
+      "actualHollowAxisDotMin": 0.9999999999775838
+    },
+    "Ada-R3-A-c2ed94b4-pump-detail-1x": {
+      "samples": 131,
+      "actualRimHoleErrorMaxB": 9.514088000028661e-08,
+      "actualHollowAxisDotMin": 0.999999999987313
+    },
+    "Ada-R3-A-c2ed94b4-smoker-wide-025x": {
+      "samples": 720,
+      "actualRimHoleErrorMaxB": 1.4874361586330522e-07,
+      "actualHollowAxisDotMin": 0.9999999999603184
+    },
+    "Ada-R3-A-c2ed94b4-smoker-wide-1x": {
+      "samples": 190,
+      "actualRimHoleErrorMaxB": 9.496293996036228e-08,
+      "actualHollowAxisDotMin": 0.9999999999838284
+    }
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "identity": {
+    "asset": "Ada-R3-A-c2ed94b4",
+    "sourceBlendSHA256": "c2ed94b4183a11ad79448b71a523e50b594b819984aca56c0094be26348306d6",
+    "variant": "main",
+    "poseSHA256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+    "atlasSHA256": "a6598122c6feb9043e3331cb12ef3d779d3f7e6f7050038c0e7efad3b70e7eae",
+    "duration": 22.450000524520874,
+    "motionSHA256": "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+    "take": "Ada-R3-A-c2ed94b4-pump-detail-1x",
+    "view": "ada-pump",
+    "speed": 1.0,
+    "from": 16.65,
+    "until": 20.0,
+    "maxCaptureHz": 60,
+    "losslessPngCompressionLevel": 1,
+    "losslessPngFilter": 0,
+    "pngWriterThreads": 2
+  },
+  "frames": 131,
+  "fields": 1973,
+  "markMaxWorldAxisError": 3.3516974440317426e-07,
+  "rootMaxAxisErrorBlocks": 4.6849251145175685e-08,
+  "rootYawErrorDegrees": 0.0,
+  "serverRootMaxAxisErrorBlocks": 4.6849251145175685e-08,
+  "serverYawErrorDegrees": 0.0,
+  "pairedPivotMax": 2.8624195921472435e-07,
+  "nativeSourceStart": 16.650781249999998,
+  "nativeSourceEnd": 20.0,
+  "maxSourceGap": 0.07343750000000071,
+  "nativeWallSpan": 3.366711101,
+  "speed": 1.0,
+  "cameraMaxDisplacement": 1.7147311322004481,
+  "rootDelta": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "serverRootDelta": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "supportWindows": [
+    {
+      "foot": "r",
+      "kind": "flat",
+      "normalized": [
+        0,
+        1
+      ],
+      "clip": "work_bellows",
+      "section": 15.95,
+      "frames": 131,
+      "maxFloor": 5.82335133003653e-07,
+      "maxDrift": 5.475348376160502e-07
+    },
+    {
+      "foot": "l",
+      "kind": "flat",
+      "normalized": [
+        0,
+        1
+      ],
+      "clip": "work_bellows",
+      "section": 15.95,
+      "frames": 131,
+      "maxFloor": 1.4538106825057184e-06,
+      "maxDrift": 1.3872540950962082e-06
+    }
+  ],
+  "soleMinFloor": -1.4538106825057184e-06,
+  "maxLowestSupport": 1.6186015727726044e-07,
+  "leftGripSAT": {
+    "min": -0.06218762458988827,
+    "max": -0.062179616186185824
+  },
+  "rightGripSAT": {
+    "min": -0.05625010774440365,
+    "max": -0.05618400401664494
+  },
+  "combHeadSAT": {
+    "min": 0.29292898524414723,
+    "max": 0.4668718793792294
+  },
+  "smokerHeadSAT": {
+    "min": 0.27995025477808155,
+    "max": 0.4299361689928005
+  },
+  "smokerCombSAT": {
+    "min": 0.5767358729203346,
+    "max": 0.7530644854161092
+  },
+  "combFloorMin": 0.5067023038864136,
+  "smokerFloorMin": 0.5705251693725586,
+  "mechanism": {
+    "closure": {
+      "min": -4.334959328922139e-05,
+      "max": 7.999993258938147
+    },
+    "boardGap": {
+      "min": 0.03064951568485699,
+      "max": 0.04293216860405676
+    },
+    "thumbSAT": {
+      "min": -0.0007734924548148583,
+      "max": -0.00032206579087756294
+    },
+    "hinge": {
+      "min": 0.0,
+      "max": 1.8848643641722294e-07
+    },
+    "dotComb": {
+      "min": -0.2698982848107964,
+      "max": 0.9632887819912985
+    },
+    "dotFace": {
+      "min": 0.5531114846147593,
+      "max": 0.9121779652120992
+    }
+  },
+  "activePumpRows": 58,
+  "activePump": {
+    "closure": {
+      "min": 1.3637021565466263,
+      "max": 7.999993258938147
+    },
+    "boardGap": {
+      "min": 0.03064951568485699,
+      "max": 0.04032113974628451
+    },
+    "thumbSAT": {
+      "min": -0.0007734924548148583,
+      "max": -0.00032206579087756294
+    },
+    "hinge": {
+      "min": 2.9802322260475715e-08,
+      "max": 1.8128044964684254e-07
+    },
+    "dotComb": {
+      "min": 0.9608895826149328,
+      "max": 0.9632887819912985
+    },
+    "dotFace": {
+      "min": 0.5641718444893045,
+      "max": 0.6175320038864605
+    }
+  },
+  "pumpIntervals": {
+    "firstHold": {
+      "samples": 9,
+      "measurements": {
+        "closure": {
+          "min": 7.998935947840965,
+          "max": 7.999993258938147
+        },
+        "boardGap": {
+          "min": 0.03064951568485699,
+          "max": 0.0306504872436816
+        },
+        "thumbSAT": {
+          "min": -0.000707308851014745,
+          "max": -0.0007069350899679208
+        },
+        "hinge": {
+          "min": 2.9802322260475715e-08,
+          "max": 8.940696765836778e-08
+        },
+        "dotComb": {
+          "min": 0.9608895826149328,
+          "max": 0.9608904969137936
+        },
+        "dotFace": {
+          "min": 0.6175238026714529,
+          "max": 0.6175320038864605
+        }
+      }
+    },
+    "secondHold": {
+      "samples": 9,
+      "measurements": {
+        "closure": {
+          "min": 5.839146071822746,
+          "max": 5.840038258059534
+        },
+        "boardGap": {
+          "min": 0.03308880464842551,
+          "max": 0.033089990132018174
+        },
+        "thumbSAT": {
+          "min": -0.0007337051100778404,
+          "max": -0.0007335830722126971
+        },
+        "hinge": {
+          "min": 2.9802322260475715e-08,
+          "max": 1.3328003762102522e-07
+        },
+        "dotComb": {
+          "min": 0.9621768712028356,
+          "max": 0.9621773253882173
+        },
+        "dotFace": {
+          "min": 0.6002588519462906,
+          "max": 0.6002651135381141
+        }
+      }
+    },
+    "firstStroke": {
+      "samples": 40,
+      "measurements": {
+        "closure": {
+          "min": 0.04223235632391287,
+          "max": 7.999993258938147
+        },
+        "boardGap": {
+          "min": 0.03064951568485699,
+          "max": 0.04284898525584481
+        },
+        "thumbSAT": {
+          "min": -0.0007734924548148583,
+          "max": -0.00032206579087756294
+        },
+        "hinge": {
+          "min": 2.9802322260475715e-08,
+          "max": 1.8128044964684254e-07
+        },
+        "dotComb": {
+          "min": 0.9608895826149328,
+          "max": 0.9632887819912985
+        },
+        "dotFace": {
+          "min": 0.5534549600676086,
+          "max": 0.6175320038864605
+        }
+      }
+    },
+    "secondStroke": {
+      "samples": 32,
+      "measurements": {
+        "closure": {
+          "min": 0.02183464840482152,
+          "max": 5.840038258059534
+        },
+        "boardGap": {
+          "min": 0.03308880464842551,
+          "max": 0.04288905583386068
+        },
+        "thumbSAT": {
+          "min": -0.0007624667602250217,
+          "max": -0.0005079095438228192
+        },
+        "hinge": {
+          "min": 2.9802322260475715e-08,
+          "max": 1.8848643641722294e-07
+        },
+        "dotComb": {
+          "min": 0.9621768712028356,
+          "max": 0.9632879733398603
+        },
+        "dotFace": {
+          "min": 0.5532904674467489,
+          "max": 0.6002651135381141
+        }
+      }
+    }
+  },
+  "framesCSVSHA256": "783b674c44e0c089ec0eb12dfd3ddfbc91fb2a36a684f8072f4f98f593e9374d",
+  "serverCSVSHA256": "f6c7064f120a9912929da92566e31d08f93a8b95cda2f1ed0b3748244082f883"
+}

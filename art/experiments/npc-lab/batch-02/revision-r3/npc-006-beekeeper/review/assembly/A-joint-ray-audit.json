@@ -1,0 +1,1434 @@
+﻿{
+  "scope": "frozen Ada geometry and authored pose; ray gaps are quantitative diagnostics, not rendered visibility. Pelvis local translation deliberate; other joint pivots coincide.",
+  "poseSHA256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+  "shapeSHA256": "a6ae54ee86e01dca44e7092f7ade6494f6be920640cfe0bfee15751bf858f134",
+  "motionSHA256": "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+  "samples": 1069,
+  "maxRigidJointMismatchB": 3.140893614096461e-07,
+  "maxAuthoredPelvisOffsetB": 0.06306984080791449,
+  "regions": {
+    "knee": [
+      [
+        "thigh",
+        "shin"
+      ],
+      1.65,
+      1.55,
+      0.065
+    ],
+    "ankle": [
+      [
+        "shin",
+        "shoe"
+      ],
+      1.53,
+      1.55,
+      0.065
+    ],
+    "elbow": [
+      [
+        "upper",
+        "lower"
+      ],
+      1.31,
+      1.36,
+      0.065
+    ]
+  },
+  "clips": {
+    "idle": {
+      "knee": {
+        "r": {
+          "samples": 165,
+          "maxBoundedGapB": 0.05826058760087007,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 3.14583333,
+          "worstOffsetD": [
+            1.65,
+            1.1624999999999999
+          ],
+          "boxNames": [
+            "breeches_r",
+            "coat_skirt_r",
+            "side_gore_r",
+            "front_skirt_panel_r",
+            "skirt_binding_r",
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "rear turned skirt r",
+            "rear hem binding r",
+            "gaiter tied top r"
+          ]
+        },
+        "l": {
+          "samples": 165,
+          "maxBoundedGapB": 0.058260578459934334,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.64583333,
+          "worstOffsetD": [
+            -1.65,
+            1.1624999999999999
+          ],
+          "boxNames": [
+            "breeches_l",
+            "coat_skirt_l",
+            "side_gore_l",
+            "front_skirt_panel_l",
+            "skirt_binding_l",
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "combers_apron",
+            "apron_wax_pocket",
+            "apron_pocket_lip",
+            "rear turned skirt l",
+            "rear hem binding l",
+            "gaiter tied top l",
+            "comb apron folded edge",
+            "apron pocket real gusset",
+            "scraped wax tucked in pocket"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 165,
+          "maxBoundedGapB": 0.08878254073880773,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.20833333,
+          "worstOffsetD": [
+            -1.53,
+            -1.1625
+          ],
+          "boxNames": [
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "weathered_boot_r",
+            "broad_toecap_r",
+            "welt_r",
+            "sole_r",
+            "ankle_pull_r",
+            "gaiter tied top r",
+            "boot toe repair r",
+            "boot tongue r"
+          ]
+        },
+        "l": {
+          "samples": 165,
+          "maxBoundedGapB": 0.08878254073880773,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.20833333,
+          "worstOffsetD": [
+            1.53,
+            -1.1625
+          ],
+          "boxNames": [
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "weathered_boot_l",
+            "broad_toecap_l",
+            "welt_l",
+            "sole_l",
+            "ankle_pull_l",
+            "gaiter tied top l",
+            "boot toe repair l",
+            "boot tongue l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 165,
+          "maxBoundedGapB": 0.07352669967539682,
+          "inner49MaxBoundedGapB": 0.05686742365851757,
+          "worstAtSec": 0.85416667,
+          "worstOffsetD": [
+            0.9824999999999999,
+            -1.36
+          ],
+          "boxNames": [
+            "sleeve_r",
+            "wax_shoulder_cap_r",
+            "shoulder_cap_binding_r",
+            "waxed_sleeve_r",
+            "sleeve_binding_r",
+            "buff_gauntlet_r",
+            "gauntlet cuff roll r",
+            "gauntlet cuff seam r"
+          ]
+        },
+        "l": {
+          "samples": 165,
+          "maxBoundedGapB": 0.05763266774404536,
+          "inner49MaxBoundedGapB": 0.044044344822047055,
+          "worstAtSec": 0.85416667,
+          "worstOffsetD": [
+            -0.9825,
+            -1.36
+          ],
+          "boxNames": [
+            "sleeve_l",
+            "wax_shoulder_cap_l",
+            "shoulder_cap_binding_l",
+            "waxed_sleeve_l",
+            "sleeve_binding_l",
+            "buff_gauntlet_l",
+            "gauntlet cuff roll l",
+            "gauntlet cuff seam l"
+          ]
+        }
+      }
+    },
+    "start": {
+      "knee": {
+        "r": {
+          "samples": 59,
+          "maxBoundedGapB": 0.11919039202856374,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.66666667,
+          "worstOffsetD": [
+            1.65,
+            0.7750000000000001
+          ],
+          "boxNames": [
+            "breeches_r",
+            "coat_skirt_r",
+            "side_gore_r",
+            "front_skirt_panel_r",
+            "skirt_binding_r",
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "rear turned skirt r",
+            "rear hem binding r",
+            "gaiter tied top r"
+          ]
+        },
+        "l": {
+          "samples": 59,
+          "maxBoundedGapB": 0.07599117045581105,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.08333333,
+          "worstOffsetD": [
+            -1.65,
+            0.7750000000000001
+          ],
+          "boxNames": [
+            "breeches_l",
+            "coat_skirt_l",
+            "side_gore_l",
+            "front_skirt_panel_l",
+            "skirt_binding_l",
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "combers_apron",
+            "apron_wax_pocket",
+            "apron_pocket_lip",
+            "rear turned skirt l",
+            "rear hem binding l",
+            "gaiter tied top l",
+            "comb apron folded edge",
+            "apron pocket real gusset",
+            "scraped wax tucked in pocket"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 59,
+          "maxBoundedGapB": 0.12320118942224025,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.75,
+          "worstOffsetD": [
+            1.53,
+            -1.55
+          ],
+          "boxNames": [
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "weathered_boot_r",
+            "broad_toecap_r",
+            "welt_r",
+            "sole_r",
+            "ankle_pull_r",
+            "gaiter tied top r",
+            "boot toe repair r",
+            "boot tongue r"
+          ]
+        },
+        "l": {
+          "samples": 59,
+          "maxBoundedGapB": 0.10451084182384987,
+          "inner49MaxBoundedGapB": 0.009908899717104333,
+          "worstAtSec": 0.5,
+          "worstOffsetD": [
+            1.53,
+            -1.55
+          ],
+          "boxNames": [
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "weathered_boot_l",
+            "broad_toecap_l",
+            "welt_l",
+            "sole_l",
+            "ankle_pull_l",
+            "gaiter tied top l",
+            "boot toe repair l",
+            "boot tongue l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 59,
+          "maxBoundedGapB": 0.08666559957514083,
+          "inner49MaxBoundedGapB": 0.06837406508061575,
+          "worstAtSec": 1.2,
+          "worstOffsetD": [
+            0.9824999999999999,
+            -1.36
+          ],
+          "boxNames": [
+            "sleeve_r",
+            "wax_shoulder_cap_r",
+            "shoulder_cap_binding_r",
+            "waxed_sleeve_r",
+            "sleeve_binding_r",
+            "buff_gauntlet_r",
+            "gauntlet cuff roll r",
+            "gauntlet cuff seam r"
+          ]
+        },
+        "l": {
+          "samples": 59,
+          "maxBoundedGapB": 0.056001373953591435,
+          "inner49MaxBoundedGapB": 0.042970266602627524,
+          "worstAtSec": 0.52083333,
+          "worstOffsetD": [
+            -0.9825,
+            -1.36
+          ],
+          "boxNames": [
+            "sleeve_l",
+            "wax_shoulder_cap_l",
+            "shoulder_cap_binding_l",
+            "waxed_sleeve_l",
+            "sleeve_binding_l",
+            "buff_gauntlet_l",
+            "gauntlet cuff roll l",
+            "gauntlet cuff seam l"
+          ]
+        }
+      }
+    },
+    "walk": {
+      "knee": {
+        "r": {
+          "samples": 71,
+          "maxBoundedGapB": 0.15589173724291305,
+          "inner49MaxBoundedGapB": 0.015326898489192163,
+          "worstAtSec": 1.14583333,
+          "worstOffsetD": [
+            1.65,
+            0.38749999999999996
+          ],
+          "boxNames": [
+            "breeches_r",
+            "coat_skirt_r",
+            "side_gore_r",
+            "front_skirt_panel_r",
+            "skirt_binding_r",
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "rear turned skirt r",
+            "rear hem binding r",
+            "gaiter tied top r"
+          ]
+        },
+        "l": {
+          "samples": 71,
+          "maxBoundedGapB": 0.15569025306452228,
+          "inner49MaxBoundedGapB": 0.015216707765216098,
+          "worstAtSec": 0.4375,
+          "worstOffsetD": [
+            -1.65,
+            0.38749999999999996
+          ],
+          "boxNames": [
+            "breeches_l",
+            "coat_skirt_l",
+            "side_gore_l",
+            "front_skirt_panel_l",
+            "skirt_binding_l",
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "combers_apron",
+            "apron_wax_pocket",
+            "apron_pocket_lip",
+            "rear turned skirt l",
+            "rear hem binding l",
+            "gaiter tied top l",
+            "comb apron folded edge",
+            "apron pocket real gusset",
+            "scraped wax tucked in pocket"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 71,
+          "maxBoundedGapB": 0.12280140204930018,
+          "inner49MaxBoundedGapB": 0.01332447438529255,
+          "worstAtSec": 1.35416667,
+          "worstOffsetD": [
+            1.53,
+            -1.55
+          ],
+          "boxNames": [
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "weathered_boot_r",
+            "broad_toecap_r",
+            "welt_r",
+            "sole_r",
+            "ankle_pull_r",
+            "gaiter tied top r",
+            "boot toe repair r",
+            "boot tongue r"
+          ]
+        },
+        "l": {
+          "samples": 71,
+          "maxBoundedGapB": 0.12370440999356143,
+          "inner49MaxBoundedGapB": 0.013482602058053482,
+          "worstAtSec": 0.625,
+          "worstOffsetD": [
+            -1.53,
+            -1.55
+          ],
+          "boxNames": [
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "weathered_boot_l",
+            "broad_toecap_l",
+            "welt_l",
+            "sole_l",
+            "ankle_pull_l",
+            "gaiter tied top l",
+            "boot toe repair l",
+            "boot tongue l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 71,
+          "maxBoundedGapB": 0.08707676675948978,
+          "inner49MaxBoundedGapB": 0.06882427014895866,
+          "worstAtSec": 0.04166667,
+          "worstOffsetD": [
+            0.9824999999999999,
+            -1.36
+          ],
+          "boxNames": [
+            "sleeve_r",
+            "wax_shoulder_cap_r",
+            "shoulder_cap_binding_r",
+            "waxed_sleeve_r",
+            "sleeve_binding_r",
+            "buff_gauntlet_r",
+            "gauntlet cuff roll r",
+            "gauntlet cuff seam r"
+          ]
+        },
+        "l": {
+          "samples": 71,
+          "maxBoundedGapB": 0.06124307351890762,
+          "inner49MaxBoundedGapB": 0.04792179755063686,
+          "worstAtSec": 0.75,
+          "worstOffsetD": [
+            -0.9825,
+            -1.36
+          ],
+          "boxNames": [
+            "sleeve_l",
+            "wax_shoulder_cap_l",
+            "shoulder_cap_binding_l",
+            "waxed_sleeve_l",
+            "sleeve_binding_l",
+            "buff_gauntlet_l",
+            "gauntlet cuff roll l",
+            "gauntlet cuff seam l"
+          ]
+        }
+      }
+    },
+    "stop": {
+      "knee": {
+        "r": {
+          "samples": 59,
+          "maxBoundedGapB": 0.08169065523030435,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.125,
+          "worstOffsetD": [
+            1.65,
+            1.1624999999999999
+          ],
+          "boxNames": [
+            "breeches_r",
+            "coat_skirt_r",
+            "side_gore_r",
+            "front_skirt_panel_r",
+            "skirt_binding_r",
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "rear turned skirt r",
+            "rear hem binding r",
+            "gaiter tied top r"
+          ]
+        },
+        "l": {
+          "samples": 59,
+          "maxBoundedGapB": 0.1385904991056499,
+          "inner49MaxBoundedGapB": 0.006674506909358523,
+          "worstAtSec": 0.4375,
+          "worstOffsetD": [
+            -1.65,
+            0.7750000000000001
+          ],
+          "boxNames": [
+            "breeches_l",
+            "coat_skirt_l",
+            "side_gore_l",
+            "front_skirt_panel_l",
+            "skirt_binding_l",
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "combers_apron",
+            "apron_wax_pocket",
+            "apron_pocket_lip",
+            "rear turned skirt l",
+            "rear hem binding l",
+            "gaiter tied top l",
+            "comb apron folded edge",
+            "apron pocket real gusset",
+            "scraped wax tucked in pocket"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 59,
+          "maxBoundedGapB": 0.12331868287589884,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.10416667,
+          "worstOffsetD": [
+            1.53,
+            -1.55
+          ],
+          "boxNames": [
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "weathered_boot_r",
+            "broad_toecap_r",
+            "welt_r",
+            "sole_r",
+            "ankle_pull_r",
+            "gaiter tied top r",
+            "boot toe repair r",
+            "boot tongue r"
+          ]
+        },
+        "l": {
+          "samples": 59,
+          "maxBoundedGapB": 0.13334176659128194,
+          "inner49MaxBoundedGapB": 0.021442236057479115,
+          "worstAtSec": 0.5,
+          "worstOffsetD": [
+            -1.53,
+            -1.1625
+          ],
+          "boxNames": [
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "weathered_boot_l",
+            "broad_toecap_l",
+            "welt_l",
+            "sole_l",
+            "ankle_pull_l",
+            "gaiter tied top l",
+            "boot toe repair l",
+            "boot tongue l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 59,
+          "maxBoundedGapB": 0.08666556701500014,
+          "inner49MaxBoundedGapB": 0.06837403489316532,
+          "worstAtSec": 0.0,
+          "worstOffsetD": [
+            0.9824999999999999,
+            -1.36
+          ],
+          "boxNames": [
+            "sleeve_r",
+            "wax_shoulder_cap_r",
+            "shoulder_cap_binding_r",
+            "waxed_sleeve_r",
+            "sleeve_binding_r",
+            "buff_gauntlet_r",
+            "gauntlet cuff roll r",
+            "gauntlet cuff seam r"
+          ]
+        },
+        "l": {
+          "samples": 59,
+          "maxBoundedGapB": 0.0559653179150274,
+          "inner49MaxBoundedGapB": 0.04278668638269041,
+          "worstAtSec": 0.77083333,
+          "worstOffsetD": [
+            -0.9825,
+            -1.36
+          ],
+          "boxNames": [
+            "sleeve_l",
+            "wax_shoulder_cap_l",
+            "shoulder_cap_binding_l",
+            "waxed_sleeve_l",
+            "sleeve_binding_l",
+            "buff_gauntlet_l",
+            "gauntlet cuff roll l",
+            "gauntlet cuff seam l"
+          ]
+        }
+      }
+    },
+    "turn": {
+      "knee": {
+        "r": {
+          "samples": 121,
+          "maxBoundedGapB": 0.14873980311831966,
+          "inner49MaxBoundedGapB": 0.009372139309529287,
+          "worstAtSec": 1.45833333,
+          "worstOffsetD": [
+            1.65,
+            0.7750000000000001
+          ],
+          "boxNames": [
+            "breeches_r",
+            "coat_skirt_r",
+            "side_gore_r",
+            "front_skirt_panel_r",
+            "skirt_binding_r",
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "rear turned skirt r",
+            "rear hem binding r",
+            "gaiter tied top r"
+          ]
+        },
+        "l": {
+          "samples": 121,
+          "maxBoundedGapB": 0.15113180678309715,
+          "inner49MaxBoundedGapB": 0.009769445791000713,
+          "worstAtSec": 0.41666667,
+          "worstOffsetD": [
+            -1.65,
+            0.7750000000000001
+          ],
+          "boxNames": [
+            "breeches_l",
+            "coat_skirt_l",
+            "side_gore_l",
+            "front_skirt_panel_l",
+            "skirt_binding_l",
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "combers_apron",
+            "apron_wax_pocket",
+            "apron_pocket_lip",
+            "rear turned skirt l",
+            "rear hem binding l",
+            "gaiter tied top l",
+            "comb apron folded edge",
+            "apron pocket real gusset",
+            "scraped wax tucked in pocket"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 121,
+          "maxBoundedGapB": 0.128184805636387,
+          "inner49MaxBoundedGapB": 0.01715510482652661,
+          "worstAtSec": 1.41666667,
+          "worstOffsetD": [
+            1.53,
+            -1.1625
+          ],
+          "boxNames": [
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "weathered_boot_r",
+            "broad_toecap_r",
+            "welt_r",
+            "sole_r",
+            "ankle_pull_r",
+            "gaiter tied top r",
+            "boot toe repair r",
+            "boot tongue r"
+          ]
+        },
+        "l": {
+          "samples": 121,
+          "maxBoundedGapB": 0.12364174880153722,
+          "inner49MaxBoundedGapB": 0.013414537915802258,
+          "worstAtSec": 2.10416667,
+          "worstOffsetD": [
+            -1.53,
+            -1.1625
+          ],
+          "boxNames": [
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "weathered_boot_l",
+            "broad_toecap_l",
+            "welt_l",
+            "sole_l",
+            "ankle_pull_l",
+            "gaiter tied top l",
+            "boot toe repair l",
+            "boot tongue l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 121,
+          "maxBoundedGapB": 0.06981062108037274,
+          "inner49MaxBoundedGapB": 0.053918677424997535,
+          "worstAtSec": 2.47916667,
+          "worstOffsetD": [
+            0.9824999999999999,
+            -1.36
+          ],
+          "boxNames": [
+            "sleeve_r",
+            "wax_shoulder_cap_r",
+            "shoulder_cap_binding_r",
+            "waxed_sleeve_r",
+            "sleeve_binding_r",
+            "buff_gauntlet_r",
+            "gauntlet cuff roll r",
+            "gauntlet cuff seam r"
+          ]
+        },
+        "l": {
+          "samples": 121,
+          "maxBoundedGapB": 0.05504090458776036,
+          "inner49MaxBoundedGapB": 0.043024595788848714,
+          "worstAtSec": 2.125,
+          "worstOffsetD": [
+            -0.9825,
+            -1.36
+          ],
+          "boxNames": [
+            "sleeve_l",
+            "wax_shoulder_cap_l",
+            "shoulder_cap_binding_l",
+            "waxed_sleeve_l",
+            "sleeve_binding_l",
+            "buff_gauntlet_l",
+            "gauntlet cuff roll l",
+            "gauntlet cuff seam l"
+          ]
+        }
+      }
+    },
+    "inspect_comb": {
+      "knee": {
+        "r": {
+          "samples": 241,
+          "maxBoundedGapB": 0.10978250152330649,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.375,
+          "worstOffsetD": [
+            1.65,
+            1.1624999999999999
+          ],
+          "boxNames": [
+            "breeches_r",
+            "coat_skirt_r",
+            "side_gore_r",
+            "front_skirt_panel_r",
+            "skirt_binding_r",
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "rear turned skirt r",
+            "rear hem binding r",
+            "gaiter tied top r"
+          ]
+        },
+        "l": {
+          "samples": 241,
+          "maxBoundedGapB": 0.06110906708398305,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.72916667,
+          "worstOffsetD": [
+            -1.65,
+            -0.38749999999999996
+          ],
+          "boxNames": [
+            "breeches_l",
+            "coat_skirt_l",
+            "side_gore_l",
+            "front_skirt_panel_l",
+            "skirt_binding_l",
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "combers_apron",
+            "apron_wax_pocket",
+            "apron_pocket_lip",
+            "rear turned skirt l",
+            "rear hem binding l",
+            "gaiter tied top l",
+            "comb apron folded edge",
+            "apron pocket real gusset",
+            "scraped wax tucked in pocket"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 241,
+          "maxBoundedGapB": 0.10511794489790989,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 4.125,
+          "worstOffsetD": [
+            1.53,
+            -1.55
+          ],
+          "boxNames": [
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "weathered_boot_r",
+            "broad_toecap_r",
+            "welt_r",
+            "sole_r",
+            "ankle_pull_r",
+            "gaiter tied top r",
+            "boot toe repair r",
+            "boot tongue r"
+          ]
+        },
+        "l": {
+          "samples": 241,
+          "maxBoundedGapB": 0.10376592072516183,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 4.5625,
+          "worstOffsetD": [
+            1.53,
+            -1.55
+          ],
+          "boxNames": [
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "weathered_boot_l",
+            "broad_toecap_l",
+            "welt_l",
+            "sole_l",
+            "ankle_pull_l",
+            "gaiter tied top l",
+            "boot toe repair l",
+            "boot tongue l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 241,
+          "maxBoundedGapB": 0.06986341055953485,
+          "inner49MaxBoundedGapB": 0.05512680670793472,
+          "worstAtSec": 4.625,
+          "worstOffsetD": [
+            0.9824999999999999,
+            -1.36
+          ],
+          "boxNames": [
+            "sleeve_r",
+            "wax_shoulder_cap_r",
+            "shoulder_cap_binding_r",
+            "waxed_sleeve_r",
+            "sleeve_binding_r",
+            "buff_gauntlet_r",
+            "gauntlet cuff roll r",
+            "gauntlet cuff seam r"
+          ]
+        },
+        "l": {
+          "samples": 241,
+          "maxBoundedGapB": 0.1448698155928388,
+          "inner49MaxBoundedGapB": 0.1448698155928388,
+          "worstAtSec": 1.5,
+          "worstOffsetD": [
+            -0.9825,
+            -0.68
+          ],
+          "boxNames": [
+            "sleeve_l",
+            "wax_shoulder_cap_l",
+            "shoulder_cap_binding_l",
+            "waxed_sleeve_l",
+            "sleeve_binding_l",
+            "buff_gauntlet_l",
+            "gauntlet cuff roll l",
+            "gauntlet cuff seam l"
+          ]
+        }
+      }
+    },
+    "work_bellows": {
+      "knee": {
+        "r": {
+          "samples": 232,
+          "maxBoundedGapB": 0.05826048927034208,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 4.8,
+          "worstOffsetD": [
+            1.65,
+            1.1624999999999999
+          ],
+          "boxNames": [
+            "breeches_r",
+            "coat_skirt_r",
+            "side_gore_r",
+            "front_skirt_panel_r",
+            "skirt_binding_r",
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "rear turned skirt r",
+            "rear hem binding r",
+            "gaiter tied top r"
+          ]
+        },
+        "l": {
+          "samples": 232,
+          "maxBoundedGapB": 0.11157843308091807,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.70833333,
+          "worstOffsetD": [
+            -1.65,
+            0.7750000000000001
+          ],
+          "boxNames": [
+            "breeches_l",
+            "coat_skirt_l",
+            "side_gore_l",
+            "front_skirt_panel_l",
+            "skirt_binding_l",
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "combers_apron",
+            "apron_wax_pocket",
+            "apron_pocket_lip",
+            "rear turned skirt l",
+            "rear hem binding l",
+            "gaiter tied top l",
+            "comb apron folded edge",
+            "apron pocket real gusset",
+            "scraped wax tucked in pocket"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 232,
+          "maxBoundedGapB": 0.1046039794239471,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.25,
+          "worstOffsetD": [
+            -1.53,
+            -1.55
+          ],
+          "boxNames": [
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "weathered_boot_r",
+            "broad_toecap_r",
+            "welt_r",
+            "sole_r",
+            "ankle_pull_r",
+            "gaiter tied top r",
+            "boot toe repair r",
+            "boot tongue r"
+          ]
+        },
+        "l": {
+          "samples": 232,
+          "maxBoundedGapB": 0.10446916213587035,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 3.95833333,
+          "worstOffsetD": [
+            -1.53,
+            -1.55
+          ],
+          "boxNames": [
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "weathered_boot_l",
+            "broad_toecap_l",
+            "welt_l",
+            "sole_l",
+            "ankle_pull_l",
+            "gaiter tied top l",
+            "boot toe repair l",
+            "boot tongue l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 232,
+          "maxBoundedGapB": 0.1843313529248704,
+          "inner49MaxBoundedGapB": 0.12366363645301258,
+          "worstAtSec": 0.83333333,
+          "worstOffsetD": [
+            1.31,
+            1.36
+          ],
+          "boxNames": [
+            "sleeve_r",
+            "wax_shoulder_cap_r",
+            "shoulder_cap_binding_r",
+            "waxed_sleeve_r",
+            "sleeve_binding_r",
+            "buff_gauntlet_r",
+            "gauntlet cuff roll r",
+            "gauntlet cuff seam r"
+          ]
+        },
+        "l": {
+          "samples": 232,
+          "maxBoundedGapB": 0.13372053923095806,
+          "inner49MaxBoundedGapB": 0.13372053923095806,
+          "worstAtSec": 1.4375,
+          "worstOffsetD": [
+            -0.9825,
+            -1.02
+          ],
+          "boxNames": [
+            "sleeve_l",
+            "wax_shoulder_cap_l",
+            "shoulder_cap_binding_l",
+            "waxed_sleeve_l",
+            "sleeve_binding_l",
+            "buff_gauntlet_l",
+            "gauntlet cuff roll l",
+            "gauntlet cuff seam l"
+          ]
+        }
+      }
+    },
+    "turn_right": {
+      "knee": {
+        "r": {
+          "samples": 121,
+          "maxBoundedGapB": 0.15113181049712548,
+          "inner49MaxBoundedGapB": 0.009769443671839368,
+          "worstAtSec": 0.41666667,
+          "worstOffsetD": [
+            1.65,
+            0.7750000000000001
+          ],
+          "boxNames": [
+            "breeches_r",
+            "coat_skirt_r",
+            "side_gore_r",
+            "front_skirt_panel_r",
+            "skirt_binding_r",
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "rear turned skirt r",
+            "rear hem binding r",
+            "gaiter tied top r"
+          ]
+        },
+        "l": {
+          "samples": 121,
+          "maxBoundedGapB": 0.1487398198003588,
+          "inner49MaxBoundedGapB": 0.009372170530328957,
+          "worstAtSec": 1.45833333,
+          "worstOffsetD": [
+            -1.65,
+            0.7750000000000001
+          ],
+          "boxNames": [
+            "breeches_l",
+            "coat_skirt_l",
+            "side_gore_l",
+            "front_skirt_panel_l",
+            "skirt_binding_l",
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "combers_apron",
+            "apron_wax_pocket",
+            "apron_pocket_lip",
+            "rear turned skirt l",
+            "rear hem binding l",
+            "gaiter tied top l",
+            "comb apron folded edge",
+            "apron pocket real gusset",
+            "scraped wax tucked in pocket"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 121,
+          "maxBoundedGapB": 0.12364173331806176,
+          "inner49MaxBoundedGapB": 0.01341453946430194,
+          "worstAtSec": 2.10416667,
+          "worstOffsetD": [
+            1.53,
+            -1.1625
+          ],
+          "boxNames": [
+            "legging_r",
+            "wrapped_gaiter_0_r",
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_r",
+            "weathered_boot_r",
+            "broad_toecap_r",
+            "welt_r",
+            "sole_r",
+            "ankle_pull_r",
+            "gaiter tied top r",
+            "boot toe repair r",
+            "boot tongue r"
+          ]
+        },
+        "l": {
+          "samples": 121,
+          "maxBoundedGapB": 0.12818479383818313,
+          "inner49MaxBoundedGapB": 0.0171550938053628,
+          "worstAtSec": 1.41666667,
+          "worstOffsetD": [
+            -1.53,
+            -1.1625
+          ],
+          "boxNames": [
+            "legging_l",
+            "wrapped_gaiter_0_l",
+            "wrapped_gaiter_1_l",
+            "wrapped_gaiter_2_l",
+            "weathered_boot_l",
+            "broad_toecap_l",
+            "welt_l",
+            "sole_l",
+            "ankle_pull_l",
+            "gaiter tied top l",
+            "boot toe repair l",
+            "boot tongue l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 121,
+          "maxBoundedGapB": 0.07005445848769624,
+          "inner49MaxBoundedGapB": 0.05547946255911417,
+          "worstAtSec": 2.04166667,
+          "worstOffsetD": [
+            0.9824999999999999,
+            -1.36
+          ],
+          "boxNames": [
+            "sleeve_r",
+            "wax_shoulder_cap_r",
+            "shoulder_cap_binding_r",
+            "waxed_sleeve_r",
+            "sleeve_binding_r",
+            "buff_gauntlet_r",
+            "gauntlet cuff roll r",
+            "gauntlet cuff seam r"
+          ]
+        },
+        "l": {
+          "samples": 121,
+          "maxBoundedGapB": 0.0549302354764289,
+          "inner49MaxBoundedGapB": 0.04187383051830795,
+          "worstAtSec": 2.47916667,
+          "worstOffsetD": [
+            -0.9825,
+            -1.36
+          ],
+          "boxNames": [
+            "sleeve_l",
+            "wax_shoulder_cap_l",
+            "shoulder_cap_binding_l",
+            "waxed_sleeve_l",
+            "sleeve_binding_l",
+            "buff_gauntlet_l",
+            "gauntlet cuff roll l",
+            "gauntlet cuff seam l"
+          ]
+        }
+      }
+    }
+  },
+  "jointOffsetsB": {
+    "idle": {
+      "pelvis": 0.01749998503125028,
+      "torso": 8.150865267455912e-08,
+      "head": 1.683325681807598e-07,
+      "headwear": 2.399999998736746e-07,
+      "belt": 6.08276253813325e-08,
+      "back": 1.5066519170950162e-07,
+      "upper_r": 1.663626495438481e-07,
+      "lower_r": 2.882441269617644e-07,
+      "grip_r": 2.351553336240526e-07,
+      "smoker": 1.0723807693242865e-07,
+      "bellows": 1.200000000478596e-07,
+      "pump_thumb": 1.6378945720879574e-07,
+      "upper_l": 1.7797905191858146e-07,
+      "lower_l": 3.140893614096461e-07,
+      "grip_l": 2.2075537378449115e-07,
+      "comb_frame": 1.1090064246756209e-07,
+      "thigh_r": 4.6761614900477624e-08,
+      "shin_r": 5.154825714758649e-08,
+      "shoe_r": 3.4816876403755195e-08,
+      "thigh_l": 4.6761614900477624e-08,
+      "shin_l": 5.154825714758649e-08,
+      "shoe_l": 3.4816876403755195e-08
+    },
+    "start": {
+      "pelvis": 0.06306984080791449,
+      "torso": 7.110408422343036e-08,
+      "head": 1.3705867395039142e-07,
+      "headwear": 2.402082430849922e-07,
+      "belt": 6.082762527210597e-08,
+      "back": 1.4000000003733248e-07,
+      "upper_r": 1.5290970825441152e-07,
+      "lower_r": 2.8037813666566666e-07,
+      "grip_r": 2.436479896264502e-07,
+      "smoker": 1.4030752165102965e-07,
+      "bellows": 1.1045361016901789e-07,
+      "pump_thumb": 1.730134060814676e-07,
+      "upper_l": 1.4171385408146535e-07,
+      "lower_l": 2.4563483182606603e-07,
+      "grip_l": 2.17911153351e-07,
+      "comb_frame": 1.089804804953997e-07,
+      "thigh_r": 6.448115466232572e-08,
+      "shin_r": 7.021910018110755e-08,
+      "shoe_r": 4.827922773259069e-08,
+      "thigh_l": 7.315722611399253e-08,
+      "shin_l": 6.514620696454729e-08,
+      "shoe_l": 5.029281913390704e-08
+    },
+    "walk": {
+      "pelvis": 0.052204967812811344,
+      "torso": 8.733495327677417e-08,
+      "head": 1.4809280056071174e-07,
+      "headwear": 2.302172885990107e-07,
+      "belt": 6.082762538275844e-08,
+      "back": 1.5000000019860238e-07,
+      "upper_r": 1.6636452822575623e-07,
+      "lower_r": 2.427032351599652e-07,
+      "grip_r": 2.2813176055610307e-07,
+      "smoker": 1.0905024144338031e-07,
+      "bellows": 1.0862780487015592e-07,
+      "pump_thumb": 1.5363357200600575e-07,
+      "upper_l": 1.694447735409063e-07,
+      "lower_l": 2.840182978987231e-07,
+      "grip_l": 2.053232245977467e-07,
+      "comb_frame": 1.295912659726767e-07,
+      "thigh_r": 8.138238878904197e-08,
+      "shin_r": 7.928419314726464e-08,
+      "shoe_r": 5.48733545513584e-08,
+      "thigh_l": 7.18014946004289e-08,
+      "shin_l": 8.67124927640903e-08,
+      "shoe_l": 5.381073928173401e-08
+    },
+    "stop": {
+      "pelvis": 0.050638337320632575,
+      "torso": 7.600800132011169e-08,
+      "head": 1.500777991151052e-07,
+      "headwear": 1.208304598937258e-07,
+      "belt": 6.08276253816177e-08,
+      "back": 1.5033296376183493e-07,
+      "upper_r": 1.6484240799675066e-07,
+      "lower_r": 2.6374311687301905e-07,
+      "grip_r": 2.2747289017196184e-07,
+      "smoker": 1.0533431595963978e-07,
+      "bellows": 1.1704699919735228e-07,
+      "pump_thumb": 1.651237788149622e-07,
+      "upper_l": 1.6950453984134396e-07,
+      "lower_l": 2.808489326939662e-07,
+      "grip_l": 2.2167320264108252e-07,
+      "comb_frame": 1.0431653748312118e-07,
+      "thigh_r": 7.01205418821419e-08,
+      "shin_r": 6.343256633331061e-08,
+      "shoe_r": 4.635203653120553e-08,
+      "thigh_l": 7.992689585132113e-08,
+      "shin_l": 9.41762468533571e-08,
+      "shoe_l": 6.271993147845307e-08
+    },
+    "turn": {
+      "pelvis": 0.03473110319611625,
+      "torso": 6.757472134459843e-08,
+      "head": 1.3697232911822742e-07,
+      "headwear": 1.2041594594639515e-07,
+      "belt": 6.082762527210597e-08,
+      "back": 1.4999999997655777e-07,
+      "upper_r": 1.6912666282234513e-07,
+      "lower_r": 2.945559191908823e-07,
+      "grip_r": 2.3573699266020888e-07,
+      "smoker": 1.0570034372051228e-07,
+      "bellows": 1.2041594583979007e-07,
+      "pump_thumb": 1.8566698554768472e-07,
+      "upper_l": 1.8172056370639164e-07,
+      "lower_l": 2.7056374890811133e-07,
+      "grip_l": 2.769487939451504e-07,
+      "comb_frame": 1.3176814990322355e-07,
+      "thigh_r": 8.882530973279782e-08,
+      "shin_r": 8.746223918698219e-08,
+      "shoe_r": 4.345328852492727e-08,
+      "thigh_l": 7.406040305015407e-08,
+      "shin_l": 1.0216936075956785e-07,
+      "shoe_l": 5.0856970068247715e-08
+    },
+    "inspect_comb": {
+      "pelvis": 0.0396271662745798,
+      "torso": 7.128356320105511e-08,
+      "head": 1.577484088027421e-07,
+      "headwear": 1.723368794697056e-07,
+      "belt": 6.3245553178855e-08,
+      "back": 1.7029386351584334e-07,
+      "upper_r": 1.675009680253356e-07,
+      "lower_r": 3.0892945371334476e-07,
+      "grip_r": 2.2924980537655506e-07,
+      "smoker": 9.993776581793269e-08,
+      "bellows": 1.2569805088659821e-07,
+      "pump_thumb": 1.7858653469419592e-07,
+      "upper_l": 2.157521814816596e-07,
+      "lower_l": 2.7423456508608e-07,
+      "grip_l": 2.5780358828618664e-07,
+      "comb_frame": 1.5923067885306668e-07,
+      "thigh_r": 6.661404054476825e-08,
+      "shin_r": 6.283779338165064e-08,
+      "shoe_r": 5.300156025023533e-08,
+      "thigh_l": 7.604499445937612e-08,
+      "shin_l": 6.794175353217588e-08,
+      "shoe_l": 5.157056603315169e-08
+    },
+    "work_bellows": {
+      "pelvis": 0.04180025377936708,
+      "torso": 8.245946350553945e-08,
+      "head": 1.5846823549400874e-07,
+      "headwear": 1.5033296391599877e-07,
+      "belt": 6.164414000061993e-08,
+      "back": 1.4035668851353897e-07,
+      "upper_r": 1.9515427573416135e-07,
+      "lower_r": 2.533229107144617e-07,
+      "grip_r": 2.7740449101221106e-07,
+      "smoker": 1.6627630270206115e-07,
+      "bellows": 1.7642002423997793e-07,
+      "pump_thumb": 2.4708017770166035e-07,
+      "upper_l": 1.8090472497850177e-07,
+      "lower_l": 2.795258765794655e-07,
+      "grip_l": 2.6631089201426077e-07,
+      "comb_frame": 1.4643826869522802e-07,
+      "thigh_r": 7.558175660617694e-08,
+      "shin_r": 7.081658855431781e-08,
+      "shoe_r": 4.9510403722004575e-08,
+      "thigh_l": 7.280261448272947e-08,
+      "shin_l": 6.768014153892378e-08,
+      "shoe_l": 4.663726967217005e-08
+    },
+    "turn_right": {
+      "pelvis": 0.03473110319611625,
+      "torso": 8.298527170075076e-08,
+      "head": 1.4705460450778856e-07,
+      "headwear": 1.208304596732073e-07,
+      "belt": 6.08276253816177e-08,
+      "back": 1.4000000003733248e-07,
+      "upper_r": 1.5663382862000147e-07,
+      "lower_r": 2.5747283884405744e-07,
+      "grip_r": 2.4057277320819534e-07,
+      "smoker": 1.1228406770655618e-07,
+      "bellows": 1.0862780490081723e-07,
+      "pump_thumb": 1.7793121041655966e-07,
+      "upper_l": 1.6313857689142612e-07,
+      "lower_l": 2.784561548337481e-07,
+      "grip_l": 2.173312369613298e-07,
+      "comb_frame": 1.0783876635995242e-07,
+      "thigh_r": 7.220152475140338e-08,
+      "shin_r": 8.384974185610622e-08,
+      "shoe_r": 5.041246977367507e-08,
+      "thigh_l": 8.524572308654434e-08,
+      "shin_l": 8.978418391138092e-08,
+      "shoe_l": 4.324284668848871e-08
+    }
+  }
+}

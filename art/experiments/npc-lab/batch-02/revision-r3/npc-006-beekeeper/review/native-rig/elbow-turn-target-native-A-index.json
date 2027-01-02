@@ -1,0 +1,62 @@
+[
+  {
+    "label": "elbow-inspect-l-original-ada-comb-alt",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-original-ada-comb-alt\\00001.png",
+    "sha256": "9c747466f4813a889a18aafc98b375be70aea1d4cc77ed78807fe0246161defa"
+  },
+  {
+    "label": "elbow-inspect-l-new-ada-comb-alt",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-new-ada-comb-alt\\00001.png",
+    "sha256": "76f9671a0d25b2c9d024b4be9e5ffb8c60579ac66a32c52c171d48c51c204eba"
+  },
+  {
+    "label": "elbow-inspect-l-original-ada-comb",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-original-ada-comb\\00001.png",
+    "sha256": "47aa0e2f8b935fc6635fa34adc5af2338f419e81313b252cfb223140307b6930"
+  },
+  {
+    "label": "elbow-inspect-l-new-ada-comb",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-new-ada-comb\\00001.png",
+    "sha256": "897dfc95a20c5811867d646bc33a591a8e32856144cb3479a41bf444b9be5039"
+  },
+  {
+    "label": "elbow-inspect-l-original-front",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-original-front\\00001.png",
+    "sha256": "7a85a46edd26bf755aa2d7a70559859f037cc32b784e0aa0f3c35ccde9a83975"
+  },
+  {
+    "label": "elbow-inspect-l-new-front",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-new-front\\00001.png",
+    "sha256": "d14a8251ad49f2861e90167fb0c27f1fb5d81a2912a3b5d8740eb893e8ee286e"
+  },
+  {
+    "label": "elbow-inspect-l-original-back",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-original-back\\00001.png",
+    "sha256": "5789e5f58e56dcc578910aef6d3b99538a2c37acc8060b359fce947c9b581562"
+  },
+  {
+    "label": "elbow-inspect-l-new-back",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-new-back\\00001.png",
+    "sha256": "7300fea01399819e725b537f7923d213f52056896b83941de2dc705c405e5c8e"
+  },
+  {
+    "label": "elbow-work-l-ada-smoker-alt",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-elbow-work-l-ada-smoker-alt\\00001.png",
+    "sha256": "af028f32ac0e94c29b4c4e456e862e390fe0c2ae6b88c9354396e672bb741889"
+  },
+  {
+    "label": "elbow-work-r-ada-smoker-alt",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-elbow-work-r-ada-smoker-alt\\00001.png",
+    "sha256": "544a18432adca73a56f040b23659dfafaa33b575c9ec206ce2c5515e72a9c463"
+  },
+  {
+    "label": "turn-sole-worst-original-ada-feet-detail",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-turn-sole-worst-original-ada-feet-detail\\00001.png",
+    "sha256": "6c2c2f629a010be17a387d8a964b2647b21f92f62104bb4dc643feaf708bf4c5"
+  },
+  {
+    "label": "opposite-turn-sole-worst-original-ada-feet-detail",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-opposite-turn-sole-worst-original-ada-feet-detail\\00001.png",
+    "sha256": "5921bd3691c4435bd2baa7b665bafff9ec1c2dfe002fa8f141bd9552132b2f5e"
+  }
+]

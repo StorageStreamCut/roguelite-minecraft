@@ -1,0 +1,124 @@
+{
+  "npc": "LAB-006 Ada beekeeper",
+  "revision": "R3",
+  "candidate": "A",
+  "role": "rig",
+  "model": "not confirmed",
+  "verdict": "TECHNICAL_SOURCE_EXPORT_PASS_NATIVE_PENDING",
+  "ownerApproval": "NOT_GRANTED",
+  "baseReceiptSHA256": "c3839f7432417e9fb619dc806c5632374d53a1f8d11df0cc01e5e6807afaeed0",
+  "baseNativeReturnReceiptSHA256": "1d22ea81fc721208febbb465fc7cfb1e6bd0a639a43e284bdad091621ac99207",
+  "stage": "scratch/ada-R3-recovery-20270102/stage-ada-r3-A-b52",
+  "sourceBlendSHA256": "c2ed94b4183a11ad79448b71a523e50b594b819984aca56c0094be26348306d6",
+  "poseSHA256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+  "sourceShapeSHA256": "9a03b8674d03c909d82f7edf3a9801c67a9799121f1ef27c7101008cfc9095da",
+  "geometryDeltaSHA256": "56340441466adcc93ca0a026ba055b86907c660c8639d239a3e2bb9b53a1a62c",
+  "shapeUVSHA256": "a6ae54ee86e01dca44e7092f7ade6494f6be920640cfe0bfee15751bf858f134",
+  "atlasSHA256": "a6598122c6feb9043e3331cb12ef3d779d3f7e6f7050038c0e7efad3b70e7eae",
+  "motionSHA256": "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+  "contractSHA256": "92858e8310fa0f751beaf6e8b299c73f96208083e5cb1695deabc41dcbf8ac7b",
+  "converterCompatibility": "Blender5.2.2 staged exact R2 converters; assigned action slot channelbags and staged output R3 names only; same validated exporter; existing source not edited",
+  "compare": {
+    "path": "compare-r2-A.json",
+    "sha256": "d70f4e487d6c334594c497b0bda2597a485c6a95b327c25347ff5f74638f515b",
+    "originalBoxes": 192,
+    "unchangedOriginalBoxes": 190,
+    "newBoxes": 0,
+    "changes": [
+      "waxed_sleeve_r",
+      "waxed_sleeve_l"
+    ],
+    "allOriginal1152UVFacesExact": true,
+    "atlasExactR2": true,
+    "bonesUnchanged": 23,
+    "actualMarksUnchanged": 649,
+    "sixNonTurnClipsExactSourceAndRuntime": true,
+    "originalPlaylistAndMainRootTrajectoryExact": true,
+    "mainOnlyRuntimeSkinChanges": [
+      "thigh_l",
+      "shin_l",
+      "shoe_l"
+    ],
+    "bothTurnsOppositeYawDegrees": [
+      54,
+      -54
+    ],
+    "bothTurnDurationSec": 2.5,
+    "turnRuntimeFrames": 121
+  },
+  "reopen": {
+    "sha256": "b2ccffa97bb8c5dd5b1383ac62a77dd456bc136f8f6bae062b33c4a2c6b12b8c",
+    "models": 192,
+    "bones": 23,
+    "normalsUVFaces": 1152,
+    "maxFKD": 0.000009305638158996016,
+    "maxBasisError": 6.684259677980364e-7
+  },
+  "export": {
+    "sha256": "208ba60d7d5e7602ed83a7511f3c794cd50f0f9e0ebbd944f3b3c7d7caf93545",
+    "eightClips": 8,
+    "samples": 1069,
+    "comparedVertices": 61440,
+    "maxErrorBlocks": 2.4755668231600746e-7
+  },
+  "jointAudit": {
+    "sha256": "dd0ca0fc3e2cb37a9e3b86bdc3f7e4ef0acbec9a9d2fb18169b30fa5053e5414",
+    "maxRigidPivotBlocks": 3.140893614096461e-7,
+    "maxAuthoredPelvisOffsetB": 0.06306984080791449,
+    "broadBoundedRayMaxima": [
+      [
+        "knee",
+        0.15589173724291305,
+        "walk",
+        "r",
+        1.14583333
+      ],
+      [
+        "ankle",
+        0.13334176659128194,
+        "stop",
+        "l",
+        0.5
+      ],
+      [
+        "elbow",
+        0.1843313529248704,
+        "work_bellows",
+        "r",
+        0.83333333
+      ]
+    ],
+    "limitation": "Broad union ray includes separate decorative folds and same-bone intervals. Independent geometry core and native target review required."
+  },
+  "props": {
+    "sha256": "b5dccd81e7274841b25bca6478a8a939b0fbb3d562373cbd933c30a52ea668e8",
+    "samples": 1069,
+    "bothGripAllOverlap": true,
+    "thumbPadSATRangeB": [
+      -0.0007873124794902583,
+      -0.0005667491514031349
+    ],
+    "combHeadMinB": 0.1593747711996335,
+    "smokerHeadMinB": 0.28562092495659147,
+    "toolSeparationMinB": 0.5767359081082253,
+    "toolFloorMinB": 0.44595951693749997,
+    "firstStrokeClosingDeg": 7.99999969100168,
+    "secondStrokeClosingDeg": 5.839997244207659,
+    "boardGapRangeB": [
+      0.030649486684126207,
+      0.04293205628603089
+    ],
+    "hingeDriftB": 1.7642002423997793e-7,
+    "activeNozzleAimToCombDot": [
+      0.9608896416935356,
+      0.9632898828413663
+    ],
+    "activeNozzleAimToFaceDot": [
+      0.5612254723841966,
+      0.6175316397592683
+    ],
+    "sourceOnly": true
+  },
+  "gameRendered": false,
+  "notes": "Original 649 actual/derived landmark definitions exact, actual thumb-pad contact, stable smoker, hinged board and two unequal strokes retained. Source-only technical PASS is not game or owner approval. No activation/launch; R2 immutable."
+}

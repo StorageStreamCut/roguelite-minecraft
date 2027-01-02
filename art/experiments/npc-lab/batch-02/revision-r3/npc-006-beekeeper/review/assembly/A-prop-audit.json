@@ -1,0 +1,459 @@
+{
+  "scope": "exact R3-A augmented runtime 48Hz source articulated mechanism actual geometry only",
+  "poseSHA256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+  "clips": {
+    "idle": {
+      "leftGrip": {
+        "minimumB": -0.06218753714486962,
+        "minAtSec": 1.27083333,
+        "maxB": -0.062187402249827446,
+        "negativeCount": 165,
+        "samples": 165
+      },
+      "rightGrip": {
+        "minimumB": -0.05625008742473312,
+        "minAtSec": 3.125,
+        "maxB": -0.05624991752473558,
+        "negativeCount": 165,
+        "samples": 165
+      },
+      "thumbPad": {
+        "minimumB": -0.0007352300426398221,
+        "minAtSec": 0.89583333,
+        "maxB": -0.0007350247835318027,
+        "negativeCount": 165,
+        "samples": 165
+      },
+      "combHead": {
+        "minimumB": 0.5484388285723606,
+        "minAtSec": 0.85416667,
+        "maxB": 0.5552647023620414,
+        "negativeCount": 0,
+        "samples": 165
+      },
+      "smokerHead": {
+        "minimumB": 0.4850710295551252,
+        "minAtSec": 1.22916667,
+        "maxB": 0.5215017949867813,
+        "negativeCount": 0,
+        "samples": 165
+      },
+      "toolSeparation": {
+        "minimumB": 0.7365525251291649,
+        "minAtSec": 2.54166667,
+        "maxB": 0.7478578096852019,
+        "negativeCount": 0,
+        "samples": 165
+      },
+      "toolFloor": {
+        "minimumB": 0.495096809028125,
+        "minAtSec": 2.54166667,
+        "maxB": 0.52569010729375,
+        "negativeCount": 0,
+        "samples": 165
+      }
+    },
+    "start": {
+      "leftGrip": {
+        "minimumB": -0.06218752071938043,
+        "minAtSec": 1.02083333,
+        "maxB": -0.06218742039906124,
+        "negativeCount": 59,
+        "samples": 59
+      },
+      "rightGrip": {
+        "minimumB": -0.056250059733727015,
+        "minAtSec": 0.25,
+        "maxB": -0.0562498854802747,
+        "negativeCount": 59,
+        "samples": 59
+      },
+      "thumbPad": {
+        "minimumB": -0.0007352308436201285,
+        "minAtSec": 1.16666667,
+        "maxB": -0.0007350485769004426,
+        "negativeCount": 59,
+        "samples": 59
+      },
+      "combHead": {
+        "minimumB": 0.5491006849147175,
+        "minAtSec": 0.79166667,
+        "maxB": 0.5585568087679353,
+        "negativeCount": 0,
+        "samples": 59
+      },
+      "smokerHead": {
+        "minimumB": 0.5009352463997496,
+        "minAtSec": 0.77083333,
+        "maxB": 0.5240713392063641,
+        "negativeCount": 0,
+        "samples": 59
+      },
+      "toolSeparation": {
+        "minimumB": 0.7261229745492188,
+        "minAtSec": 0.875,
+        "maxB": 0.7420900356512775,
+        "negativeCount": 0,
+        "samples": 59
+      },
+      "toolFloor": {
+        "minimumB": 0.460462683790625,
+        "minAtSec": 1.04166667,
+        "maxB": 0.51017054009375,
+        "negativeCount": 0,
+        "samples": 59
+      }
+    },
+    "walk": {
+      "leftGrip": {
+        "minimumB": -0.06218753109785195,
+        "minAtSec": 0.77083333,
+        "maxB": -0.06218737640106235,
+        "negativeCount": 71,
+        "samples": 71
+      },
+      "rightGrip": {
+        "minimumB": -0.05625009131427382,
+        "minAtSec": 0.0625,
+        "maxB": -0.05624990293080198,
+        "negativeCount": 71,
+        "samples": 71
+      },
+      "thumbPad": {
+        "minimumB": -0.0007352208357399963,
+        "minAtSec": 0.29166667,
+        "maxB": -0.0007350229138028859,
+        "negativeCount": 71,
+        "samples": 71
+      },
+      "combHead": {
+        "minimumB": 0.5446939438256798,
+        "minAtSec": 0.625,
+        "maxB": 0.5674907525918222,
+        "negativeCount": 0,
+        "samples": 71
+      },
+      "smokerHead": {
+        "minimumB": 0.4877123294335185,
+        "minAtSec": 1.22916667,
+        "maxB": 0.5431790999836894,
+        "negativeCount": 0,
+        "samples": 71
+      },
+      "toolSeparation": {
+        "minimumB": 0.717257446572954,
+        "minAtSec": 1.22916667,
+        "maxB": 0.7654483312366149,
+        "negativeCount": 0,
+        "samples": 71
+      },
+      "toolFloor": {
+        "minimumB": 0.44595951693749997,
+        "minAtSec": 0.72916667,
+        "maxB": 0.49103503511875,
+        "negativeCount": 0,
+        "samples": 71
+      }
+    },
+    "stop": {
+      "leftGrip": {
+        "minimumB": -0.062187510194158704,
+        "minAtSec": 0.10416667,
+        "maxB": -0.06218740969196111,
+        "negativeCount": 59,
+        "samples": 59
+      },
+      "rightGrip": {
+        "minimumB": -0.05625006412454001,
+        "minAtSec": 0.64583333,
+        "maxB": -0.05624991016168751,
+        "negativeCount": 59,
+        "samples": 59
+      },
+      "thumbPad": {
+        "minimumB": -0.0007351974102605269,
+        "minAtSec": 0.89583333,
+        "maxB": -0.0007350645525469116,
+        "negativeCount": 59,
+        "samples": 59
+      },
+      "combHead": {
+        "minimumB": 0.5486820879232513,
+        "minAtSec": 0.77083333,
+        "maxB": 0.5645990466759362,
+        "negativeCount": 0,
+        "samples": 59
+      },
+      "smokerHead": {
+        "minimumB": 0.5014237641338002,
+        "minAtSec": 0.0,
+        "maxB": 0.5194474538485547,
+        "negativeCount": 0,
+        "samples": 59
+      },
+      "toolSeparation": {
+        "minimumB": 0.7339105118134646,
+        "minAtSec": 0.0,
+        "maxB": 0.7552790623948646,
+        "negativeCount": 0,
+        "samples": 59
+      },
+      "toolFloor": {
+        "minimumB": 0.473024127384375,
+        "minAtSec": 0.0,
+        "maxB": 0.510170542884375,
+        "negativeCount": 0,
+        "samples": 59
+      }
+    },
+    "turn": {
+      "leftGrip": {
+        "minimumB": -0.06218753737970392,
+        "minAtSec": 2.20833333,
+        "maxB": -0.0621873840986036,
+        "negativeCount": 121,
+        "samples": 121
+      },
+      "rightGrip": {
+        "minimumB": -0.05625007808266189,
+        "minAtSec": 2.35416667,
+        "maxB": -0.05624991339485876,
+        "negativeCount": 121,
+        "samples": 121
+      },
+      "thumbPad": {
+        "minimumB": -0.0007351968715816198,
+        "minAtSec": 1.60416667,
+        "maxB": -0.0007350475603950836,
+        "negativeCount": 121,
+        "samples": 121
+      },
+      "combHead": {
+        "minimumB": 0.5474030970973713,
+        "minAtSec": 0.60416667,
+        "maxB": 0.5520569996204253,
+        "negativeCount": 0,
+        "samples": 121
+      },
+      "smokerHead": {
+        "minimumB": 0.4872087849623896,
+        "minAtSec": 2.27083333,
+        "maxB": 0.5184022114833464,
+        "negativeCount": 0,
+        "samples": 121
+      },
+      "toolSeparation": {
+        "minimumB": 0.7420883571433206,
+        "minAtSec": 0.02083333,
+        "maxB": 0.7464276008660519,
+        "negativeCount": 0,
+        "samples": 121
+      },
+      "toolFloor": {
+        "minimumB": 0.50610486545,
+        "minAtSec": 1.10416667,
+        "maxB": 0.5172262675343751,
+        "negativeCount": 0,
+        "samples": 121
+      }
+    },
+    "inspect_comb": {
+      "leftGrip": {
+        "minimumB": -0.06218756284417119,
+        "minAtSec": 1.25,
+        "maxB": -0.062187380769313426,
+        "negativeCount": 241,
+        "samples": 241
+      },
+      "rightGrip": {
+        "minimumB": -0.05625006838166346,
+        "minAtSec": 2.04166667,
+        "maxB": -0.056249926773132806,
+        "negativeCount": 241,
+        "samples": 241
+      },
+      "thumbPad": {
+        "minimumB": -0.0007352055615898467,
+        "minAtSec": 4.625,
+        "maxB": -0.0007350759096885033,
+        "negativeCount": 241,
+        "samples": 241
+      },
+      "combHead": {
+        "minimumB": 0.1593747711996335,
+        "minAtSec": 3.79166667,
+        "maxB": 0.5520569984304975,
+        "negativeCount": 0,
+        "samples": 241
+      },
+      "smokerHead": {
+        "minimumB": 0.4547738572897646,
+        "minAtSec": 0.39583333,
+        "maxB": 0.5432289244748478,
+        "negativeCount": 0,
+        "samples": 241
+      },
+      "toolSeparation": {
+        "minimumB": 0.6481489622363564,
+        "minAtSec": 3.39583333,
+        "maxB": 0.7685897924819047,
+        "negativeCount": 0,
+        "samples": 241
+      },
+      "toolFloor": {
+        "minimumB": 0.466646424503125,
+        "minAtSec": 0.64583333,
+        "maxB": 0.5698785610375,
+        "negativeCount": 0,
+        "samples": 241
+      }
+    },
+    "work_bellows": {
+      "leftGrip": {
+        "minimumB": -0.062187569148248745,
+        "minAtSec": 2.85416667,
+        "maxB": -0.062187368028136236,
+        "negativeCount": 232,
+        "samples": 232
+      },
+      "rightGrip": {
+        "minimumB": -0.05625013500932257,
+        "minAtSec": 2.16666667,
+        "maxB": -0.05624985635801249,
+        "negativeCount": 232,
+        "samples": 232
+      },
+      "thumbPad": {
+        "minimumB": -0.0007873124794902583,
+        "minAtSec": 2.125,
+        "maxB": -0.0005667491514031349,
+        "negativeCount": 232,
+        "samples": 232
+      },
+      "combHead": {
+        "minimumB": 0.2929289580878967,
+        "minAtSec": 1.85416667,
+        "maxB": 0.5520570097856308,
+        "negativeCount": 0,
+        "samples": 232
+      },
+      "smokerHead": {
+        "minimumB": 0.28562092495659147,
+        "minAtSec": 3.77083333,
+        "maxB": 0.5183436479620772,
+        "negativeCount": 0,
+        "samples": 232
+      },
+      "toolSeparation": {
+        "minimumB": 0.5767359081082253,
+        "minAtSec": 1.85416667,
+        "maxB": 0.7635852775881891,
+        "negativeCount": 0,
+        "samples": 232
+      },
+      "toolFloor": {
+        "minimumB": 0.47135500965625005,
+        "minAtSec": 0.58333333,
+        "maxB": 0.7303204215625001,
+        "negativeCount": 0,
+        "samples": 232
+      },
+      "mechanism": {
+        "minClosingDeg": -2.1630630566704667e-06,
+        "maxClosingDeg": 7.99999969100168,
+        "minBoardGapB": 0.030649486684126207,
+        "maxBoardGapB": 0.04293205628603089,
+        "maxHingeDriftB": 1.7642002423997793e-07,
+        "minThumbContactGapB": 0.0027345482497437173,
+        "activeSamples": 75,
+        "minCombAim": 0.9608896416935356,
+        "maxCombAim": 0.9632898828413663,
+        "minFaceAim": 0.5612254723841966,
+        "maxFaceAim": 0.6175316397592683,
+        "witnesses": [
+          {
+            "t": 1.04166667,
+            "closingDeg": 9.255617978709552e-07,
+            "boardGapB": 0.04293195931810358,
+            "thumbPadSATB": -0.0007351061862485436
+          },
+          {
+            "t": 1.8125,
+            "closingDeg": 7.999998536201789,
+            "boardGapB": 0.030649563293495944,
+            "thumbPadSATB": -0.0007069765984632527
+          },
+          {
+            "t": 2.41666667,
+            "closingDeg": -1.1353987616757877e-07,
+            "boardGapB": 0.04293187517367743,
+            "thumbPadSATB": -0.0007349082236551945
+          },
+          {
+            "t": 2.91666667,
+            "closingDeg": 5.839997244207659,
+            "boardGapB": 0.0330888502566219,
+            "thumbPadSATB": -0.0007336759041761329
+          },
+          {
+            "t": 3.60416667,
+            "closingDeg": 8.662096746547832e-07,
+            "boardGapB": 0.04293190293604062,
+            "thumbPadSATB": -0.0007351013981257148
+          }
+        ]
+      }
+    },
+    "turn_right": {
+      "leftGrip": {
+        "minimumB": -0.06218753867619325,
+        "minAtSec": 0.77083333,
+        "maxB": -0.062187406108348206,
+        "negativeCount": 121,
+        "samples": 121
+      },
+      "rightGrip": {
+        "minimumB": -0.05625005868838837,
+        "minAtSec": 0.60416667,
+        "maxB": -0.056249918613456545,
+        "negativeCount": 121,
+        "samples": 121
+      },
+      "thumbPad": {
+        "minimumB": -0.0007352201142030862,
+        "minAtSec": 0.77083333,
+        "maxB": -0.0007350563292824117,
+        "negativeCount": 121,
+        "samples": 121
+      },
+      "combHead": {
+        "minimumB": 0.5520569843569445,
+        "minAtSec": 0.02083333,
+        "maxB": 0.564594338355668,
+        "negativeCount": 0,
+        "samples": 121
+      },
+      "smokerHead": {
+        "minimumB": 0.517018736814745,
+        "minAtSec": 1.9375,
+        "maxB": 0.5395307113965466,
+        "negativeCount": 0,
+        "samples": 121
+      },
+      "toolSeparation": {
+        "minimumB": 0.724725377354664,
+        "minAtSec": 0.625,
+        "maxB": 0.74208842613144,
+        "negativeCount": 0,
+        "samples": 121
+      },
+      "toolFloor": {
+        "minimumB": 0.501209073196875,
+        "minAtSec": 0.64583333,
+        "maxB": 0.51017054009375,
+        "negativeCount": 0,
+        "samples": 121
+      }
+    }
+  }
+}

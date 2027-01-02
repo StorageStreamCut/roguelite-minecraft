@@ -1,0 +1,259 @@
+{
+  "identity": {
+    "asset": "Ada-R3-A-c2ed94b4",
+    "sourceBlendSHA256": "c2ed94b4183a11ad79448b71a523e50b594b819984aca56c0094be26348306d6",
+    "variant": "main",
+    "poseSHA256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+    "atlasSHA256": "a6598122c6feb9043e3331cb12ef3d779d3f7e6f7050038c0e7efad3b70e7eae",
+    "duration": 22.450000524520874,
+    "motionSHA256": "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+    "take": "Ada-R3-A-c2ed94b4-feet-brake-turn-main-025x",
+    "view": "feet",
+    "speed": 0.25,
+    "from": 7.15,
+    "until": 10.95,
+    "maxCaptureHz": 60,
+    "losslessPngCompressionLevel": 1,
+    "losslessPngFilter": 0,
+    "pngWriterThreads": 2
+  },
+  "frames": 595,
+  "fields": 1973,
+  "markMaxWorldAxisError": 5.273237775327289e-07,
+  "rootMaxAxisErrorBlocks": 1.852111819466984e-07,
+  "rootYawErrorDegrees": 1.4591399548180561e-05,
+  "serverRootMaxAxisErrorBlocks": 1.8083053632267365e-07,
+  "serverYawErrorDegrees": 1.4266839279741816e-05,
+  "pairedPivotMax": 3.6530645708583423e-07,
+  "nativeSourceStart": 7.150585937500001,
+  "nativeSourceEnd": 10.95,
+  "maxSourceGap": 0.02226562499999929,
+  "nativeWallSpan": 15.212214,
+  "speed": 0.25,
+  "cameraMaxDisplacement": 0.2892165035009384,
+  "rootDelta": [
+    0.0,
+    0.0,
+    0.2892165035009384,
+    54.0
+  ],
+  "serverRootDelta": [
+    0.0,
+    0.0,
+    0.2895219773054123,
+    -54.0
+  ],
+  "supportWindows": [
+    {
+      "foot": "l",
+      "kind": "flat",
+      "normalized": [
+        0.65,
+        0.98
+      ],
+      "clip": "walk",
+      "section": 5.8,
+      "frames": 11,
+      "maxFloor": 0.0002596009289845824,
+      "maxDrift": 0.000281934467133047
+    },
+    {
+      "foot": "l",
+      "kind": "toe",
+      "normalized": [
+        0.98,
+        1
+      ],
+      "clip": "walk",
+      "section": 5.8,
+      "frames": 4,
+      "maxFloor": 3.179381019435823e-05,
+      "maxDrift": 2.449351165721455e-05
+    },
+    {
+      "foot": "r",
+      "kind": "heel",
+      "normalized": [
+        0,
+        0.27
+      ],
+      "clip": "stop",
+      "section": 7.25,
+      "frames": 51,
+      "maxFloor": 5.204921399126761e-05,
+      "maxDrift": 5.0414631611003464e-05
+    },
+    {
+      "foot": "r",
+      "kind": "flat",
+      "normalized": [
+        0.27,
+        1
+      ],
+      "clip": "stop",
+      "section": 7.25,
+      "frames": 136,
+      "maxFloor": 8.072177297435701e-05,
+      "maxDrift": 9.056746896975167e-05
+    },
+    {
+      "foot": "l",
+      "kind": "toe",
+      "normalized": [
+        0,
+        0.1
+      ],
+      "clip": "stop",
+      "section": 7.25,
+      "frames": 18,
+      "maxFloor": 5.327003600541502e-05,
+      "maxDrift": 5.24691072268582e-05
+    },
+    {
+      "foot": "l",
+      "kind": "heel",
+      "normalized": [
+        0.8,
+        0.97
+      ],
+      "clip": "stop",
+      "section": 7.25,
+      "frames": 31,
+      "maxFloor": 3.0356968636624515e-05,
+      "maxDrift": 8.554226387346936e-05
+    },
+    {
+      "foot": "l",
+      "kind": "flat",
+      "normalized": [
+        0.97,
+        1
+      ],
+      "clip": "stop",
+      "section": 7.25,
+      "frames": 5,
+      "maxFloor": 0.0002377875498495996,
+      "maxDrift": 0.0002378137537767227
+    },
+    {
+      "foot": "l",
+      "kind": "flat",
+      "normalized": [
+        0,
+        0.09
+      ],
+      "clip": "turn",
+      "section": 8.45,
+      "frames": 36,
+      "maxFloor": 8.318787877215073e-05,
+      "maxDrift": 0.00010470953085893544
+    },
+    {
+      "foot": "l",
+      "kind": "flat",
+      "normalized": [
+        0.36,
+        0.7
+      ],
+      "clip": "turn",
+      "section": 8.45,
+      "frames": 138,
+      "maxFloor": 9.718435467220843e-05,
+      "maxDrift": 0.00013306964709393148
+    },
+    {
+      "foot": "l",
+      "kind": "flat",
+      "normalized": [
+        0.94,
+        1
+      ],
+      "clip": "turn",
+      "section": 8.45,
+      "frames": 25,
+      "maxFloor": 4.1540886741131544e-05,
+      "maxDrift": 5.710998171848778e-05
+    },
+    {
+      "foot": "r",
+      "kind": "flat",
+      "normalized": [
+        0,
+        0.39
+      ],
+      "clip": "turn",
+      "section": 8.45,
+      "frames": 149,
+      "maxFloor": 0.00010462945647304878,
+      "maxDrift": 0.00014665014001543337
+    },
+    {
+      "foot": "r",
+      "kind": "flat",
+      "normalized": [
+        0.66,
+        1
+      ],
+      "clip": "turn",
+      "section": 8.45,
+      "frames": 136,
+      "maxFloor": 7.611666660523042e-05,
+      "maxDrift": 0.0001251727857174171
+    }
+  ],
+  "soleMinFloor": -5.327003600541502e-05,
+  "maxLowestSupport": 6.106483851908706e-08,
+  "leftGripSAT": {
+    "min": -0.062187606778471724,
+    "max": -0.062187150730702065
+  },
+  "rightGripSAT": {
+    "min": -0.0562500989679754,
+    "max": -0.05624971124269115
+  },
+  "combHeadSAT": {
+    "min": 0.5474030926535629,
+    "max": 0.5645975391975744
+  },
+  "smokerHeadSAT": {
+    "min": 0.4871884889728409,
+    "max": 0.5194464929218313
+  },
+  "smokerCombSAT": {
+    "min": 0.7226732469865368,
+    "max": 0.7552789084628615
+  },
+  "combFloorMin": 0.4713117480278015,
+  "smokerFloorMin": 0.5525444149971008,
+  "mechanism": {
+    "closure": {
+      "min": -3.816865368655442e-05,
+      "max": 4.099380959665666e-05
+    },
+    "boardGap": {
+      "min": 0.04293184067976882,
+      "max": 0.04293202785478234
+    },
+    "thumbSAT": {
+      "min": -0.0007352536103251844,
+      "max": -0.0007350002903837582
+    },
+    "hinge": {
+      "min": 0.0,
+      "max": 1.3657139832684733e-07
+    },
+    "dotComb": {
+      "min": -0.41433261094180995,
+      "max": -0.2858886625893564
+    },
+    "dotFace": {
+      "min": 0.6660239359693382,
+      "max": 0.8013393856523909
+    }
+  },
+  "activePumpRows": 0,
+  "activePump": {},
+  "pumpIntervals": {},
+  "framesCSVSHA256": "59373ebf2e1bb588a2843cbbf8efa9dd949001e099a6afe0a1e53633a8599d16",
+  "serverCSVSHA256": "09ee2f52552e161a675569f07e5926a385a18e0b0a544e3f08c06cd4c5ad81cf"
+}

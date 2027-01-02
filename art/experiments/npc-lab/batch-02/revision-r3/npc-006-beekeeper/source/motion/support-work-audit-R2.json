@@ -1,0 +1,1578 @@
+{
+  "scope": "actual exported Ada 649 marks source math240Hz plus authored bake times, NOT game claim",
+  "poseSHA256": "9648b4b28708d0173266585b14d08420159145c1e6d393dab56b064cb127aabf",
+  "motionSHA256": "0d0bc130d1524b783c19782f286a802323c88f3ab29d11d2abfff96eb8ef569d",
+  "predeclaredSHA256": "7802a83aba1bb486fdb749f1227b4ef80254138fe5e0c807759a3d4962f8e41a",
+  "landmarkCount": 649,
+  "clips": {
+    "idle": {
+      "samples": 926,
+      "allMarksFinite": true,
+      "maxPairedJointPivotMismatch": 3.140893614096461e-07,
+      "minSoleY": -9.603749999999999e-08,
+      "maxLowestSupportY": 2.2056250000000003e-08,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 926,
+          "maxAnchorDrift": 2.1523311420863776e-07,
+          "maxFloorAbs": 9.81e-08,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 926,
+          "maxAnchorDrift": 2.1523311420863776e-07,
+          "maxFloorAbs": 9.603749999999999e-08,
+          "passes": true
+        }
+      ],
+      "actualHeldCombGripSAT": {
+        "sampleCount": 926,
+        "minSignedSeparation": -0.06218753714486962,
+        "maxSignedSeparation": -0.06218740224982744,
+        "minimumTime": 1.27083333,
+        "intersectingSamples": 926
+      },
+      "actualRightGloveSmokerHandleSAT": {
+        "sampleCount": 926,
+        "minSignedSeparation": -0.05625008742473312,
+        "maxSignedSeparation": -0.05624991752473558,
+        "minimumTime": 3.125,
+        "intersectingSamples": 926
+      },
+      "actualCombHeadClearance": {
+        "sampleCount": 926,
+        "minSignedSeparation": 0.5484388285723607,
+        "maxSignedSeparation": 0.5552647023620414,
+        "minimumTime": 0.85416667,
+        "intersectingSamples": 0
+      },
+      "actualSmokerHeadClearance": {
+        "sampleCount": 926,
+        "minSignedSeparation": 0.48507102955025005,
+        "maxSignedSeparation": 0.5215017949867812,
+        "minimumTime": 1.2291666666666667,
+        "intersectingSamples": 0
+      },
+      "actualSmokerCombClearance": {
+        "sampleCount": 926,
+        "minSignedSeparation": 0.7365525251291649,
+        "maxSignedSeparation": 0.7478578096852019,
+        "minimumTime": 2.54166667,
+        "intersectingSamples": 0
+      },
+      "actualCombMinimumVertexYBlocks": 0.495096809028125,
+      "actualCombMinimumTime": 2.54166667,
+      "actualSmokerMinimumVertexYBlocks": 0.557345076459375,
+      "actualSmokerMinimumTime": 2.54166667,
+      "actualMechanism": {
+        "closure": {
+          "min": -1.6246372940287301e-06,
+          "max": 3.322066001842927e-06,
+          "minTime": 1.08333333,
+          "maxTime": 3.35416667
+        },
+        "boardGap": {
+          "min": 0.04293190264902763,
+          "max": 0.04293198103498766,
+          "minTime": 2.45833333,
+          "maxTime": 1.4375
+        },
+        "thumbPaddleSAT": {
+          "min": -0.0007352300426398239,
+          "max": -0.0007350247835318027,
+          "minTime": 0.89583333,
+          "maxTime": 1.58333333
+        },
+        "proximalPaddleSAT": {
+          "min": 9.11708161555197e-05,
+          "max": 9.130667672434603e-05,
+          "minTime": 3.14583333,
+          "maxTime": 1.0625
+        },
+        "hingeDrift": {
+          "min": 0.0,
+          "max": 1.200000000478596e-07,
+          "minTime": 1.08333333,
+          "maxTime": 0.72916667
+        },
+        "hollowAxisDot": {
+          "min": 0.9999999999998975,
+          "max": 0.9999999999998982,
+          "minTime": 3.15,
+          "maxTime": 0.04583333333333333
+        },
+        "actualRimHoleError": {
+          "min": 2.499999369926635e-09,
+          "max": 2.500000567457206e-09,
+          "minTime": 1.8375,
+          "maxTime": 3.0
+        },
+        "nozzleDotComb": {
+          "min": -0.32937980292224395,
+          "max": -0.3288922213201842,
+          "minTime": 1.89583333,
+          "maxTime": 0.85416667
+        },
+        "nozzleDotFace": {
+          "min": 0.7323279071010242,
+          "max": 0.7434408677885466,
+          "minTime": 2.54166667,
+          "maxTime": 0.85416667
+        }
+      }
+    },
+    "start": {
+      "samples": 327,
+      "allMarksFinite": true,
+      "maxPairedJointPivotMismatch": 2.8037813666566666e-07,
+      "minSoleY": -0.00015951236875000156,
+      "maxLowestSupportY": 2.0180624999994318e-07,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.140616,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            0.12
+          ],
+          "samples": 39,
+          "maxAnchorDrift": 0.00012673469412021309,
+          "maxFloorAbs": 0.00012673717902815754,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "toe",
+          "normalized": [
+            0.12,
+            0.22
+          ],
+          "samples": 33,
+          "maxAnchorDrift": 0.008317089765149369,
+          "maxFloorAbs": 0.00832668015743791,
+          "passes": false
+        },
+        {
+          "foot": "r",
+          "kind": "heel",
+          "normalized": [
+            0.93,
+            1
+          ],
+          "samples": 23,
+          "maxAnchorDrift": 0.0002455076859839462,
+          "maxFloorAbs": 0.006597406658163956,
+          "passes": false
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            0.55
+          ],
+          "samples": 180,
+          "maxAnchorDrift": 3.797380255509613e-06,
+          "maxFloorAbs": 3.7356374246250236e-06,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "toe",
+          "normalized": [
+            0.55,
+            1
+          ],
+          "samples": 147,
+          "maxAnchorDrift": 0.0006613299182338265,
+          "maxFloorAbs": 0.0006578920100000002,
+          "passes": true
+        }
+      ],
+      "actualHeldCombGripSAT": {
+        "sampleCount": 327,
+        "minSignedSeparation": -0.06218752071938044,
+        "maxSignedSeparation": -0.06218729954601164,
+        "minimumTime": 1.02083333,
+        "intersectingSamples": 327
+      },
+      "actualRightGloveSmokerHandleSAT": {
+        "sampleCount": 327,
+        "minSignedSeparation": -0.056250059733727015,
+        "maxSignedSeparation": -0.05624971201568839,
+        "minimumTime": 0.25,
+        "intersectingSamples": 327
+      },
+      "actualCombHeadClearance": {
+        "sampleCount": 327,
+        "minSignedSeparation": 0.5491006849147175,
+        "maxSignedSeparation": 0.5585568087679355,
+        "minimumTime": 0.79166667,
+        "intersectingSamples": 0
+      },
+      "actualSmokerHeadClearance": {
+        "sampleCount": 327,
+        "minSignedSeparation": 0.5009352463997496,
+        "maxSignedSeparation": 0.524110513609134,
+        "minimumTime": 0.77083333,
+        "intersectingSamples": 0
+      },
+      "actualSmokerCombClearance": {
+        "sampleCount": 327,
+        "minSignedSeparation": 0.7261229745492187,
+        "maxSignedSeparation": 0.7420900356512775,
+        "minimumTime": 0.875,
+        "intersectingSamples": 0
+      },
+      "actualCombMinimumVertexYBlocks": 0.460462683790625,
+      "actualCombMinimumTime": 1.04166667,
+      "actualSmokerMinimumVertexYBlocks": 0.54200425553125,
+      "actualSmokerMinimumTime": 1.02083333,
+      "actualMechanism": {
+        "closure": {
+          "min": -1.6142367726956763e-06,
+          "max": 7.071992868645793e-06,
+          "minTime": 0.79166667,
+          "maxTime": 0.8666666666666667
+        },
+        "boardGap": {
+          "min": 0.04293182397521033,
+          "max": 0.042931981267277784,
+          "minTime": 0.7166666666666667,
+          "maxTime": 0.75
+        },
+        "thumbPaddleSAT": {
+          "min": -0.0007352308436201528,
+          "max": -0.0007350485769004374,
+          "minTime": 1.16666667,
+          "maxTime": 0.9375
+        },
+        "proximalPaddleSAT": {
+          "min": 9.115924190885791e-05,
+          "max": 9.129022879343987e-05,
+          "minTime": 1.16666667,
+          "maxTime": 0.72916667
+        },
+        "hingeDrift": {
+          "min": 0.0,
+          "max": 1.1045361016901789e-07,
+          "minTime": 0.875,
+          "maxTime": 0.22916667
+        },
+        "hollowAxisDot": {
+          "min": 0.9999999999998976,
+          "max": 0.9999999999998982,
+          "minTime": 0.0,
+          "maxTime": 0.0875
+        },
+        "actualRimHoleError": {
+          "min": 2.4999896925471586e-09,
+          "max": 2.500000607594308e-09,
+          "minTime": 0.7625,
+          "maxTime": 0.3333333333333333
+        },
+        "nozzleDotComb": {
+          "min": -0.41355937786642466,
+          "max": -0.3180536987888391,
+          "minTime": 1.2,
+          "maxTime": 0.5
+        },
+        "nozzleDotFace": {
+          "min": 0.6660207030548717,
+          "max": 0.7495378547270397,
+          "minTime": 1.2,
+          "maxTime": 0.52083333
+        }
+      }
+    },
+    "walk": {
+      "samples": 395,
+      "allMarksFinite": true,
+      "maxPairedJointPivotMismatch": 2.840182978987231e-07,
+      "minSoleY": -5.499463125e-05,
+      "maxLowestSupportY": 2.0348750000287463e-07,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.756,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "heel",
+          "normalized": [
+            0,
+            0.15
+          ],
+          "samples": 60,
+          "maxAnchorDrift": 0.006581956724583826,
+          "maxFloorAbs": 0.0065854022625,
+          "passes": false
+        },
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0.15,
+            0.48
+          ],
+          "samples": 130,
+          "maxAnchorDrift": 0.00042378401403015396,
+          "maxFloorAbs": 0.0003896202789287816,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "toe",
+          "normalized": [
+            0.48,
+            0.628
+          ],
+          "samples": 58,
+          "maxAnchorDrift": 0.013659986859747007,
+          "maxFloorAbs": 0.013623644269485136,
+          "passes": false
+        },
+        {
+          "foot": "l",
+          "kind": "toe",
+          "normalized": [
+            0,
+            0.128
+          ],
+          "samples": 51,
+          "maxAnchorDrift": 0.01310503879753649,
+          "maxFloorAbs": 0.013612362533332336,
+          "passes": false
+        },
+        {
+          "foot": "l",
+          "kind": "heel",
+          "normalized": [
+            0.5,
+            0.65
+          ],
+          "samples": 60,
+          "maxAnchorDrift": 0.007070709369953262,
+          "maxFloorAbs": 0.007006046618244807,
+          "passes": false
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0.65,
+            0.98
+          ],
+          "samples": 131,
+          "maxAnchorDrift": 0.0003443767641037787,
+          "maxFloorAbs": 0.0002960762683019364,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "toe",
+          "normalized": [
+            0.98,
+            1
+          ],
+          "samples": 7,
+          "maxAnchorDrift": 0.0005512946522842471,
+          "maxFloorAbs": 0.0006578939687500002,
+          "passes": true
+        }
+      ],
+      "actualHeldCombGripSAT": {
+        "sampleCount": 395,
+        "minSignedSeparation": -0.06218753109785191,
+        "maxSignedSeparation": -0.062186922414897525,
+        "minimumTime": 0.77083333,
+        "intersectingSamples": 395
+      },
+      "actualRightGloveSmokerHandleSAT": {
+        "sampleCount": 395,
+        "minSignedSeparation": -0.056250091314273803,
+        "maxSignedSeparation": -0.056248981379226744,
+        "minimumTime": 0.0625,
+        "intersectingSamples": 395
+      },
+      "actualCombHeadClearance": {
+        "sampleCount": 395,
+        "minSignedSeparation": 0.5446939438256798,
+        "maxSignedSeparation": 0.5674907525918222,
+        "minimumTime": 0.625,
+        "intersectingSamples": 0
+      },
+      "actualSmokerHeadClearance": {
+        "sampleCount": 395,
+        "minSignedSeparation": 0.4872301819417866,
+        "maxSignedSeparation": 0.5431810583839309,
+        "minimumTime": 1.225,
+        "intersectingSamples": 0
+      },
+      "actualSmokerCombClearance": {
+        "sampleCount": 395,
+        "minSignedSeparation": 0.7172574465729539,
+        "maxSignedSeparation": 0.7654483312366149,
+        "minimumTime": 1.22916667,
+        "intersectingSamples": 0
+      },
+      "actualCombMinimumVertexYBlocks": 0.44595951693749997,
+      "actualCombMinimumTime": 0.72916667,
+      "actualSmokerMinimumVertexYBlocks": 0.504540525321875,
+      "actualSmokerMinimumTime": 0.79166667,
+      "actualMechanism": {
+        "closure": {
+          "min": -8.389834594169088e-06,
+          "max": 2.6030693998535526e-05,
+          "minTime": 1.1375,
+          "maxTime": 0.3208333333333333
+        },
+        "boardGap": {
+          "min": 0.042931467532805405,
+          "max": 0.042931981655374964,
+          "minTime": 1.0333333333333332,
+          "maxTime": 0.64583333
+        },
+        "thumbPaddleSAT": {
+          "min": -0.0007352208357399893,
+          "max": -0.000735022913802879,
+          "minTime": 0.29166667,
+          "maxTime": 0.08333333
+        },
+        "proximalPaddleSAT": {
+          "min": 9.117098664419149e-05,
+          "max": 9.130305400436439e-05,
+          "minTime": 1.3125,
+          "maxTime": 0.08333333
+        },
+        "hingeDrift": {
+          "min": 0.0,
+          "max": 1.0862780487015592e-07,
+          "minTime": 0.20833333,
+          "maxTime": 1.14583333
+        },
+        "hollowAxisDot": {
+          "min": 0.9999999999998976,
+          "max": 0.9999999999998982,
+          "minTime": 0.09166666666666666,
+          "maxTime": 0.08333333333333333
+        },
+        "actualRimHoleError": {
+          "min": 2.4999623384708754e-09,
+          "max": 2.500000565175038e-09,
+          "minTime": 1.05,
+          "maxTime": 1.1666666666666667
+        },
+        "nozzleDotComb": {
+          "min": -0.41434594261931346,
+          "max": -0.23348758573070413,
+          "minTime": 1.41666667,
+          "maxTime": 0.75
+        },
+        "nozzleDotFace": {
+          "min": 0.6660206040699053,
+          "max": 0.8084326232319362,
+          "minTime": 1.45,
+          "maxTime": 0.79166667
+        }
+      }
+    },
+    "stop": {
+      "samples": 327,
+      "allMarksFinite": true,
+      "maxPairedJointPivotMismatch": 2.808489326939662e-07,
+      "minSoleY": -5.3366981250000094e-05,
+      "maxLowestSupportY": 2.0702500000000002e-07,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.237384,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "heel",
+          "normalized": [
+            0,
+            0.27
+          ],
+          "samples": 88,
+          "maxAnchorDrift": 0.006576232657988283,
+          "maxFloorAbs": 0.0065854022625,
+          "passes": false
+        },
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0.27,
+            1
+          ],
+          "samples": 239,
+          "maxAnchorDrift": 9.118394076249816e-05,
+          "maxFloorAbs": 8.071907561589087e-05,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "toe",
+          "normalized": [
+            0,
+            0.1
+          ],
+          "samples": 33,
+          "maxAnchorDrift": 8.129687816268445e-05,
+          "maxFloorAbs": 0.00065788606125,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "heel",
+          "normalized": [
+            0.8,
+            0.97
+          ],
+          "samples": 55,
+          "maxAnchorDrift": 0.008697318261207362,
+          "maxFloorAbs": 0.0087576667041084,
+          "passes": false
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0.97,
+            1
+          ],
+          "samples": 10,
+          "maxAnchorDrift": 0.00019761681393051182,
+          "maxFloorAbs": 0.00019758410205253138,
+          "passes": true
+        }
+      ],
+      "actualHeldCombGripSAT": {
+        "sampleCount": 327,
+        "minSignedSeparation": -0.0621875101941587,
+        "maxSignedSeparation": -0.06218731831645874,
+        "minimumTime": 0.10416667,
+        "intersectingSamples": 327
+      },
+      "actualRightGloveSmokerHandleSAT": {
+        "sampleCount": 327,
+        "minSignedSeparation": -0.05625006412453999,
+        "maxSignedSeparation": -0.05624974995905789,
+        "minimumTime": 0.64583333,
+        "intersectingSamples": 327
+      },
+      "actualCombHeadClearance": {
+        "sampleCount": 327,
+        "minSignedSeparation": 0.5486820879232513,
+        "maxSignedSeparation": 0.5645990466759362,
+        "minimumTime": 0.77083333,
+        "intersectingSamples": 0
+      },
+      "actualSmokerHeadClearance": {
+        "sampleCount": 327,
+        "minSignedSeparation": 0.5014237641338001,
+        "maxSignedSeparation": 0.5194474538485547,
+        "minimumTime": 0.0,
+        "intersectingSamples": 0
+      },
+      "actualSmokerCombClearance": {
+        "sampleCount": 327,
+        "minSignedSeparation": 0.7339105118134646,
+        "maxSignedSeparation": 0.7552790623948644,
+        "minimumTime": 0.0,
+        "intersectingSamples": 0
+      },
+      "actualCombMinimumVertexYBlocks": 0.473024127384375,
+      "actualCombMinimumTime": 0.0,
+      "actualSmokerMinimumVertexYBlocks": 0.555922817703125,
+      "actualSmokerMinimumTime": 0.72916667,
+      "actualMechanism": {
+        "closure": {
+          "min": -1.6915932050665106e-06,
+          "max": 1.2796525545866189e-05,
+          "minTime": 1.02083333,
+          "maxTime": 0.45
+        },
+        "boardGap": {
+          "min": 0.04293181964537347,
+          "max": 0.04293197844079443,
+          "minTime": 0.3833333333333333,
+          "maxTime": 0.22916667
+        },
+        "thumbPaddleSAT": {
+          "min": -0.0007351974102605199,
+          "max": -0.0007350645525469168,
+          "minTime": 0.89583333,
+          "maxTime": 0.125
+        },
+        "proximalPaddleSAT": {
+          "min": 9.119118958550443e-05,
+          "max": 9.130545250936317e-05,
+          "minTime": 1.02083333,
+          "maxTime": 0.10416667
+        },
+        "hingeDrift": {
+          "min": 0.0,
+          "max": 1.1704699919735228e-07,
+          "minTime": 0.0625,
+          "maxTime": 0.85416667
+        },
+        "hollowAxisDot": {
+          "min": 0.9999999999998976,
+          "max": 0.9999999999998982,
+          "minTime": 0.05416666666666667,
+          "maxTime": 1.1708333333333334
+        },
+        "actualRimHoleError": {
+          "min": 2.499989379728618e-09,
+          "max": 2.50000045127815e-09,
+          "minTime": 0.3875,
+          "maxTime": 0.54166667
+        },
+        "nozzleDotComb": {
+          "min": -0.4135592448177242,
+          "max": -0.31050545604796287,
+          "minTime": 0.0,
+          "maxTime": 0.72916667
+        },
+        "nozzleDotFace": {
+          "min": 0.666020747710186,
+          "max": 0.7486159634924712,
+          "minTime": 0.0,
+          "maxTime": 0.77083333
+        }
+      }
+    },
+    "turn": {
+      "samples": 681,
+      "allMarksFinite": true,
+      "maxPairedJointPivotMismatch": 2.9455591919067445e-07,
+      "minSoleY": -1.261439375e-05,
+      "maxLowestSupportY": 6.114375e-08,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.0,
+        54.0
+      ],
+      "windows": [
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            0.09
+          ],
+          "samples": 62,
+          "maxAnchorDrift": 0.00012329698244134893,
+          "maxFloorAbs": 9.985949653225018e-05,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0.36,
+            0.7
+          ],
+          "samples": 232,
+          "maxAnchorDrift": 0.00013540604416744636,
+          "maxFloorAbs": 9.786219536292529e-05,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0.94,
+            1
+          ],
+          "samples": 42,
+          "maxAnchorDrift": 0.00014216145634854275,
+          "maxFloorAbs": 0.00010693191776267602,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            0.39
+          ],
+          "samples": 266,
+          "maxAnchorDrift": 0.00019800305289875437,
+          "maxFloorAbs": 0.00014183459518386126,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0.66,
+            1
+          ],
+          "samples": 232,
+          "maxAnchorDrift": 0.00021189375583590366,
+          "maxFloorAbs": 0.00013577894629380246,
+          "passes": true
+        }
+      ],
+      "actualHeldCombGripSAT": {
+        "sampleCount": 681,
+        "minSignedSeparation": -0.062187537379703936,
+        "maxSignedSeparation": -0.062187355684038464,
+        "minimumTime": 2.20833333,
+        "intersectingSamples": 681
+      },
+      "actualRightGloveSmokerHandleSAT": {
+        "sampleCount": 681,
+        "minSignedSeparation": -0.05625007808266192,
+        "maxSignedSeparation": -0.05624986890089753,
+        "minimumTime": 2.35416667,
+        "intersectingSamples": 681
+      },
+      "actualCombHeadClearance": {
+        "sampleCount": 681,
+        "minSignedSeparation": 0.5474030970973713,
+        "maxSignedSeparation": 0.5520569996204252,
+        "minimumTime": 0.60416667,
+        "intersectingSamples": 0
+      },
+      "actualSmokerHeadClearance": {
+        "sampleCount": 681,
+        "minSignedSeparation": 0.4871858014135385,
+        "maxSignedSeparation": 0.518412345195122,
+        "minimumTime": 2.2875,
+        "intersectingSamples": 0
+      },
+      "actualSmokerCombClearance": {
+        "sampleCount": 681,
+        "minSignedSeparation": 0.7420883571433206,
+        "maxSignedSeparation": 0.7464276008660518,
+        "minimumTime": 0.02083333,
+        "intersectingSamples": 0
+      },
+      "actualCombMinimumVertexYBlocks": 0.50610486545,
+      "actualCombMinimumTime": 1.10416667,
+      "actualSmokerMinimumVertexYBlocks": 0.567146618890625,
+      "actualSmokerMinimumTime": 2.16666667,
+      "actualMechanism": {
+        "closure": {
+          "min": -1.1356584714405926e-05,
+          "max": 2.8156626186159883e-06,
+          "minTime": 0.3625,
+          "maxTime": 0.45833333
+        },
+        "boardGap": {
+          "min": 0.04293189682233738,
+          "max": 0.04293197805297295,
+          "minTime": 1.08333333,
+          "maxTime": 0.04166667
+        },
+        "thumbPaddleSAT": {
+          "min": -0.0007351968715816268,
+          "max": -0.0007350475603950697,
+          "minTime": 1.60416667,
+          "maxTime": 0.1875
+        },
+        "proximalPaddleSAT": {
+          "min": 9.118876325173858e-05,
+          "max": 9.130619665317918e-05,
+          "minTime": 0.9375,
+          "maxTime": 2.1875
+        },
+        "hingeDrift": {
+          "min": 0.0,
+          "max": 1.2041594583939435e-07,
+          "minTime": 0.77083333,
+          "maxTime": 2.08333333
+        },
+        "hollowAxisDot": {
+          "min": 0.9999999999998976,
+          "max": 0.9999999999998982,
+          "minTime": 0.0,
+          "maxTime": 0.22083333333333333
+        },
+        "actualRimHoleError": {
+          "min": 2.4999993909580584e-09,
+          "max": 2.5000004863031098e-09,
+          "minTime": 1.3291666666666666,
+          "maxTime": 2.27083333
+        },
+        "nozzleDotComb": {
+          "min": -0.329345669851807,
+          "max": -0.2858889510231631,
+          "minTime": 2.5,
+          "maxTime": 0.64583333
+        },
+        "nozzleDotFace": {
+          "min": 0.7375778543195872,
+          "max": 0.8013391863641903,
+          "minTime": 2.5,
+          "maxTime": 0.64583333
+        }
+      }
+    },
+    "inspect_comb": {
+      "samples": 1361,
+      "allMarksFinite": true,
+      "maxPairedJointPivotMismatch": 3.0892945371334476e-07,
+      "minSoleY": -1.5706687500000002e-06,
+      "maxLowestSupportY": 1.957875e-07,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 1361,
+          "maxAnchorDrift": 8.3629998587318e-07,
+          "maxFloorAbs": 8.1978125e-07,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 1361,
+          "maxAnchorDrift": 1.6239645420929589e-06,
+          "maxFloorAbs": 1.5706687500000002e-06,
+          "passes": true
+        }
+      ],
+      "actualHeldCombGripSAT": {
+        "sampleCount": 1361,
+        "minSignedSeparation": -0.0621875628441712,
+        "maxSignedSeparation": -0.06217695446418389,
+        "minimumTime": 1.25,
+        "intersectingSamples": 1361
+      },
+      "actualRightGloveSmokerHandleSAT": {
+        "sampleCount": 1361,
+        "minSignedSeparation": -0.05625006838166346,
+        "maxSignedSeparation": -0.056249754652639074,
+        "minimumTime": 2.04166667,
+        "intersectingSamples": 1361
+      },
+      "actualCombHeadClearance": {
+        "sampleCount": 1361,
+        "minSignedSeparation": 0.15937477119963356,
+        "maxSignedSeparation": 0.5520569984304975,
+        "minimumTime": 3.79166667,
+        "intersectingSamples": 0
+      },
+      "actualSmokerHeadClearance": {
+        "sampleCount": 1361,
+        "minSignedSeparation": 0.4531714475522861,
+        "maxSignedSeparation": 0.5432289244748478,
+        "minimumTime": 0.3833333333333333,
+        "intersectingSamples": 0
+      },
+      "actualSmokerCombClearance": {
+        "sampleCount": 1361,
+        "minSignedSeparation": 0.6481489622363564,
+        "maxSignedSeparation": 0.7685897924819047,
+        "minimumTime": 3.39583333,
+        "intersectingSamples": 0
+      },
+      "actualCombMinimumVertexYBlocks": 0.466646424503125,
+      "actualCombMinimumTime": 0.64583333,
+      "actualSmokerMinimumVertexYBlocks": 0.547701926315625,
+      "actualSmokerMinimumTime": 0.66666667,
+      "actualMechanism": {
+        "closure": {
+          "min": -6.7989242857890986e-06,
+          "max": 2.846257485700221e-06,
+          "minTime": 0.3833333333333333,
+          "maxTime": 4.54166667
+        },
+        "boardGap": {
+          "min": 0.04293179335020326,
+          "max": 0.042931980924218724,
+          "minTime": 0.4708333333333333,
+          "maxTime": 1.125
+        },
+        "thumbPaddleSAT": {
+          "min": -0.0007352055615898467,
+          "max": -0.0007350759096885033,
+          "minTime": 4.625,
+          "maxTime": 2.0625
+        },
+        "proximalPaddleSAT": {
+          "min": 9.11771540593534e-05,
+          "max": 9.129378427560897e-05,
+          "minTime": 4.85416667,
+          "maxTime": 4.97916667
+        },
+        "hingeDrift": {
+          "min": 0.0,
+          "max": 1.2569805088659821e-07,
+          "minTime": 4.45833333,
+          "maxTime": 4.14583333
+        },
+        "hollowAxisDot": {
+          "min": 0.9999999999998975,
+          "max": 0.9999999999998982,
+          "minTime": 1.1041666666666667,
+          "maxTime": 2.1291666666666664
+        },
+        "actualRimHoleError": {
+          "min": 2.4999922948785887e-09,
+          "max": 2.500000501745187e-09,
+          "minTime": 0.3875,
+          "maxTime": 4.729166666666667
+        },
+        "nozzleDotComb": {
+          "min": -0.32934566099593765,
+          "max": 0.10868966411872487,
+          "minTime": 0.02083333,
+          "maxTime": 3.75
+        },
+        "nozzleDotFace": {
+          "min": 0.5386913293142019,
+          "max": 0.7375779373360529,
+          "minTime": 2.8125,
+          "maxTime": 5.0
+        }
+      }
+    },
+    "work_bellows": {
+      "samples": 1307,
+      "allMarksFinite": true,
+      "maxPairedJointPivotMismatch": 2.795258765794655e-07,
+      "minSoleY": -1.9080250000000003e-06,
+      "maxLowestSupportY": 2.2687499999999997e-07,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 1307,
+          "maxAnchorDrift": 2.0236670433160125e-06,
+          "maxFloorAbs": 1.9053499999999999e-06,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 1307,
+          "maxAnchorDrift": 1.9894205416761244e-06,
+          "maxFloorAbs": 1.9080250000000003e-06,
+          "passes": true
+        }
+      ],
+      "actualHeldCombGripSAT": {
+        "sampleCount": 1307,
+        "minSignedSeparation": -0.062187569148248745,
+        "maxSignedSeparation": -0.062179862505172934,
+        "minimumTime": 2.85416667,
+        "intersectingSamples": 1307
+      },
+      "actualRightGloveSmokerHandleSAT": {
+        "sampleCount": 1307,
+        "minSignedSeparation": -0.05625013500932257,
+        "maxSignedSeparation": -0.05618622238617342,
+        "minimumTime": 2.16666667,
+        "intersectingSamples": 1307
+      },
+      "actualCombHeadClearance": {
+        "sampleCount": 1307,
+        "minSignedSeparation": 0.29292895808789665,
+        "maxSignedSeparation": 0.5520570097856308,
+        "minimumTime": 1.85416667,
+        "intersectingSamples": 0
+      },
+      "actualSmokerHeadClearance": {
+        "sampleCount": 1307,
+        "minSignedSeparation": 0.272985760274278,
+        "maxSignedSeparation": 0.5183436479620772,
+        "minimumTime": 3.7624999999999997,
+        "intersectingSamples": 0
+      },
+      "actualSmokerCombClearance": {
+        "sampleCount": 1307,
+        "minSignedSeparation": 0.5767359081082253,
+        "maxSignedSeparation": 0.7635852775881891,
+        "minimumTime": 1.85416667,
+        "intersectingSamples": 0
+      },
+      "actualCombMinimumVertexYBlocks": 0.47135500965625005,
+      "actualCombMinimumTime": 0.58333333,
+      "actualSmokerMinimumVertexYBlocks": 0.533241296796875,
+      "actualSmokerMinimumTime": 0.58333333,
+      "actualMechanism": {
+        "closure": {
+          "min": -2.1630630566704667e-06,
+          "max": 7.99999969100168,
+          "minTime": 1.22916667,
+          "maxTime": 1.89583333
+        },
+        "boardGap": {
+          "min": 0.030649486684126207,
+          "max": 0.04293205628603089,
+          "minTime": 1.75,
+          "maxTime": 3.58333333
+        },
+        "thumbPaddleSAT": {
+          "min": -0.0007873124794902601,
+          "max": -0.00015109707892722174,
+          "minTime": 2.125,
+          "maxTime": 1.4708333333333332
+        },
+        "proximalPaddleSAT": {
+          "min": -0.00010649030013860916,
+          "max": 0.012801731993960218,
+          "minTime": 2.2541666666666664,
+          "maxTime": 1.85416667
+        },
+        "hingeDrift": {
+          "min": 0.0,
+          "max": 1.7642002423997793e-07,
+          "minTime": 0.5,
+          "maxTime": 1.4375
+        },
+        "hollowAxisDot": {
+          "min": 0.9999999999998974,
+          "max": 0.9999999999998982,
+          "minTime": 0.8624999999999999,
+          "maxTime": 1.1166666666666667
+        },
+        "actualRimHoleError": {
+          "min": 2.4943339209993435e-09,
+          "max": 2.5000009414414955e-09,
+          "minTime": 0.95,
+          "maxTime": 2.60416667
+        },
+        "nozzleDotComb": {
+          "min": -0.32934566099593765,
+          "max": 0.9632898828413663,
+          "minTime": 0.02083333,
+          "maxTime": 1.39583333
+        },
+        "nozzleDotFace": {
+          "min": 0.5531123405058572,
+          "max": 0.9126493743003231,
+          "minTime": 2.375,
+          "maxTime": 0.9333333333333333
+        }
+      },
+      "bellowsIntervals": {
+        "firstHold": {
+          "samples": 62,
+          "measurements": {
+            "closure": {
+              "min": 7.9874613471830145,
+              "max": 7.99999969100168,
+              "minTime": 1.9083333333333332,
+              "maxTime": 1.89583333
+            },
+            "boardGap": {
+              "min": 0.030649486684126207,
+              "max": 0.030661131229438022,
+              "minTime": 1.75,
+              "maxTime": 1.9083333333333332
+            },
+            "thumbPaddleSAT": {
+              "min": -0.0007109649184668596,
+              "max": -0.0007069502125976058,
+              "minTime": 1.9083333333333332,
+              "maxTime": 1.85416667
+            },
+            "proximalPaddleSAT": {
+              "min": 0.012772598026563994,
+              "max": 0.012801731993960218,
+              "minTime": 1.9083333333333332,
+              "maxTime": 1.85416667
+            },
+            "hingeDrift": {
+              "min": 2.0866767869177002e-08,
+              "max": 1.0292969692786384e-07,
+              "minTime": 1.9041666666666666,
+              "maxTime": 1.85416667
+            },
+            "hollowAxisDot": {
+              "min": 0.9999999999998976,
+              "max": 0.9999999999998981,
+              "minTime": 1.7375,
+              "maxTime": 1.7125
+            },
+            "actualRimHoleError": {
+              "min": 2.499999586457459e-09,
+              "max": 2.500000220197923e-09,
+              "minTime": 1.89583333,
+              "maxTime": 1.8458333333333332
+            },
+            "nozzleDotComb": {
+              "min": 0.9608896416935356,
+              "max": 0.9608986179332629,
+              "minTime": 1.875,
+              "maxTime": 1.9083333333333332
+            },
+            "nozzleDotFace": {
+              "min": 0.6174316978756798,
+              "max": 0.6175316397592683,
+              "minTime": 1.9083333333333332,
+              "maxTime": 1.89583333
+            }
+          }
+        },
+        "secondHold": {
+          "samples": 68,
+          "measurements": {
+            "closure": {
+              "min": 5.823606412072906,
+              "max": 5.839999978606648,
+              "minTime": 2.77083333,
+              "maxTime": 2.8125
+            },
+            "boardGap": {
+              "min": 0.033088798371685844,
+              "max": 0.03311053977430776,
+              "minTime": 2.97916667,
+              "maxTime": 2.77083333
+            },
+            "thumbPaddleSAT": {
+              "min": -0.0007337845652263444,
+              "max": -0.0007335782985680699,
+              "minTime": 2.77083333,
+              "maxTime": 2.79166667
+            },
+            "proximalPaddleSAT": {
+              "min": 0.008034093767857454,
+              "max": 0.008070267664590248,
+              "minTime": 2.77083333,
+              "maxTime": 2.79166667
+            },
+            "hingeDrift": {
+              "min": 2.8565692645720907e-08,
+              "max": 1.3738480633721247e-07,
+              "minTime": 2.8041666666666667,
+              "maxTime": 2.97916667
+            },
+            "hollowAxisDot": {
+              "min": 0.9999999999998976,
+              "max": 0.9999999999998981,
+              "minTime": 2.8041666666666667,
+              "maxTime": 2.8875
+            },
+            "actualRimHoleError": {
+              "min": 2.499999643202263e-09,
+              "max": 2.5000003329820346e-09,
+              "minTime": 2.8791666666666664,
+              "maxTime": 2.85
+            },
+            "nozzleDotComb": {
+              "min": 0.9621769953261882,
+              "max": 0.962184924518525,
+              "minTime": 2.875,
+              "maxTime": 2.77083333
+            },
+            "nozzleDotFace": {
+              "min": 0.6001329223369378,
+              "max": 0.6002645134907457,
+              "minTime": 2.77083333,
+              "maxTime": 2.95833333
+            }
+          }
+        },
+        "firstStroke": {
+          "samples": 277,
+          "measurements": {
+            "closure": {
+              "min": 0.019865228145093283,
+              "max": 7.99999969100168,
+              "minTime": 1.3,
+              "maxTime": 1.89583333
+            },
+            "boardGap": {
+              "min": 0.030649486684126207,
+              "max": 0.042892843570564304,
+              "minTime": 1.75,
+              "maxTime": 1.3
+            },
+            "thumbPaddleSAT": {
+              "min": -0.0007873124794902601,
+              "max": -0.00015109707892722174,
+              "minTime": 2.125,
+              "maxTime": 1.4708333333333332
+            },
+            "proximalPaddleSAT": {
+              "min": -0.00010649030013860916,
+              "max": 0.012801731993960218,
+              "minTime": 2.2541666666666664,
+              "maxTime": 1.85416667
+            },
+            "hingeDrift": {
+              "min": 2.8952771719241275e-09,
+              "max": 1.7642002423997793e-07,
+              "minTime": 2.0875,
+              "maxTime": 1.4375
+            },
+            "hollowAxisDot": {
+              "min": 0.9999999999998975,
+              "max": 0.9999999999998982,
+              "minTime": 2.1666666666666665,
+              "maxTime": 1.9291666666666667
+            },
+            "actualRimHoleError": {
+              "min": 2.499986937346678e-09,
+              "max": 2.5000007721943815e-09,
+              "minTime": 1.4875,
+              "maxTime": 1.5416666666666667
+            },
+            "nozzleDotComb": {
+              "min": 0.9608896416935356,
+              "max": 0.9632898828413663,
+              "minTime": 1.875,
+              "maxTime": 1.39583333
+            },
+            "nozzleDotFace": {
+              "min": 0.5532736131857836,
+              "max": 0.6175316397592683,
+              "minTime": 1.3,
+              "maxTime": 1.89583333
+            }
+          }
+        },
+        "secondStroke": {
+          "samples": 232,
+          "measurements": {
+            "closure": {
+              "min": 0.00990716894403576,
+              "max": 5.839999978606648,
+              "minTime": 3.3583333333333334,
+              "maxTime": 2.8125
+            },
+            "boardGap": {
+              "min": 0.033088798371685844,
+              "max": 0.04291245014019662,
+              "minTime": 2.97916667,
+              "maxTime": 3.3583333333333334
+            },
+            "thumbPaddleSAT": {
+              "min": -0.0007757079715512722,
+              "max": -0.0002467704815810913,
+              "minTime": 3.125,
+              "maxTime": 2.654166666666667
+            },
+            "proximalPaddleSAT": {
+              "min": -0.00010287769338260949,
+              "max": 0.008070267664590248,
+              "minTime": 3.2958333333333334,
+              "maxTime": 2.79166667
+            },
+            "hingeDrift": {
+              "min": 1.1252756998710394e-08,
+              "max": 1.6447048357446094e-07,
+              "minTime": 2.7625,
+              "maxTime": 2.5625
+            },
+            "hollowAxisDot": {
+              "min": 0.9999999999998976,
+              "max": 0.9999999999998981,
+              "minTime": 2.558333333333333,
+              "maxTime": 2.5416666666666665
+            },
+            "actualRimHoleError": {
+              "min": 2.4999849894052302e-09,
+              "max": 2.5000009414414955e-09,
+              "minTime": 2.6333333333333333,
+              "maxTime": 2.60416667
+            },
+            "nozzleDotComb": {
+              "min": 0.9621769953261882,
+              "max": 0.9632898341225978,
+              "minTime": 2.875,
+              "maxTime": 2.5833333333333335
+            },
+            "nozzleDotFace": {
+              "min": 0.5531930390990529,
+              "max": 0.6002645134907457,
+              "minTime": 3.3583333333333334,
+              "maxTime": 2.95833333
+            }
+          }
+        },
+        "actualClosingOver1Deg": {
+          "samples": 421,
+          "measurements": {
+            "closure": {
+              "min": 1.0001328949096777,
+              "max": 7.99999969100168,
+              "minTime": 3.2708333333333335,
+              "maxTime": 1.89583333
+            },
+            "boardGap": {
+              "min": 0.030649486684126207,
+              "max": 0.04100287636912224,
+              "minTime": 1.75,
+              "maxTime": 3.2708333333333335
+            },
+            "thumbPaddleSAT": {
+              "min": -0.0007873124794902601,
+              "max": -0.00015109707892722174,
+              "minTime": 2.125,
+              "maxTime": 1.4708333333333332
+            },
+            "proximalPaddleSAT": {
+              "min": 2.0235829172512293e-05,
+              "max": 0.012801731993960218,
+              "minTime": 3.2708333333333335,
+              "maxTime": 1.85416667
+            },
+            "hingeDrift": {
+              "min": 2.8952771719241275e-09,
+              "max": 1.7642002423997793e-07,
+              "minTime": 2.0875,
+              "maxTime": 1.4375
+            },
+            "hollowAxisDot": {
+              "min": 0.9999999999998975,
+              "max": 0.9999999999998982,
+              "minTime": 2.1666666666666665,
+              "maxTime": 1.9291666666666667
+            },
+            "actualRimHoleError": {
+              "min": 2.4999849894052302e-09,
+              "max": 2.5000009414414955e-09,
+              "minTime": 2.6333333333333333,
+              "maxTime": 2.60416667
+            },
+            "nozzleDotComb": {
+              "min": 0.9608896416935356,
+              "max": 0.9632898828413663,
+              "minTime": 1.875,
+              "maxTime": 1.39583333
+            },
+            "nozzleDotFace": {
+              "min": 0.5612254718982947,
+              "max": 0.6175316397592683,
+              "minTime": 3.2708333333333335,
+              "maxTime": 1.89583333
+            }
+          }
+        }
+      }
+    }
+  },
+  "maxDeclaredWindowFloorError": 0.013623644269485136,
+  "maxDeclaredWindowDrift": 0.013659986859747007,
+  "failedDeclaredWindows": [
+    [
+      "start",
+      {
+        "foot": "r",
+        "kind": "toe",
+        "normalized": [
+          0.12,
+          0.22
+        ],
+        "samples": 33,
+        "maxAnchorDrift": 0.008317089765149369,
+        "maxFloorAbs": 0.00832668015743791,
+        "passes": false
+      }
+    ],
+    [
+      "start",
+      {
+        "foot": "r",
+        "kind": "heel",
+        "normalized": [
+          0.93,
+          1
+        ],
+        "samples": 23,
+        "maxAnchorDrift": 0.0002455076859839462,
+        "maxFloorAbs": 0.006597406658163956,
+        "passes": false
+      }
+    ],
+    [
+      "walk",
+      {
+        "foot": "r",
+        "kind": "heel",
+        "normalized": [
+          0,
+          0.15
+        ],
+        "samples": 60,
+        "maxAnchorDrift": 0.006581956724583826,
+        "maxFloorAbs": 0.0065854022625,
+        "passes": false
+      }
+    ],
+    [
+      "walk",
+      {
+        "foot": "r",
+        "kind": "toe",
+        "normalized": [
+          0.48,
+          0.628
+        ],
+        "samples": 58,
+        "maxAnchorDrift": 0.013659986859747007,
+        "maxFloorAbs": 0.013623644269485136,
+        "passes": false
+      }
+    ],
+    [
+      "walk",
+      {
+        "foot": "l",
+        "kind": "toe",
+        "normalized": [
+          0,
+          0.128
+        ],
+        "samples": 51,
+        "maxAnchorDrift": 0.01310503879753649,
+        "maxFloorAbs": 0.013612362533332336,
+        "passes": false
+      }
+    ],
+    [
+      "walk",
+      {
+        "foot": "l",
+        "kind": "heel",
+        "normalized": [
+          0.5,
+          0.65
+        ],
+        "samples": 60,
+        "maxAnchorDrift": 0.007070709369953262,
+        "maxFloorAbs": 0.007006046618244807,
+        "passes": false
+      }
+    ],
+    [
+      "stop",
+      {
+        "foot": "r",
+        "kind": "heel",
+        "normalized": [
+          0,
+          0.27
+        ],
+        "samples": 88,
+        "maxAnchorDrift": 0.006576232657988283,
+        "maxFloorAbs": 0.0065854022625,
+        "passes": false
+      }
+    ],
+    [
+      "stop",
+      {
+        "foot": "l",
+        "kind": "heel",
+        "normalized": [
+          0.8,
+          0.97
+        ],
+        "samples": 55,
+        "maxAnchorDrift": 0.008697318261207362,
+        "maxFloorAbs": 0.0087576667041084,
+        "passes": false
+      }
+    ]
+  ]
+}

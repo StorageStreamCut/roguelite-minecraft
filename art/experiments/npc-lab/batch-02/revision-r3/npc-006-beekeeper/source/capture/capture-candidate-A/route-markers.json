@@ -1,0 +1,24 @@
+{
+  "scope": "exact existing isolated R3 fixture only, restore old route colors, no floor under actor or source changes",
+  "asset": "Ada-R3-A-c2ed94b4",
+  "anchor": [
+    0.5,
+    91,
+    0.5
+  ],
+  "startMarker": "yellow terracotta edge, z=0",
+  "endpointMarker": "blue terracotta edge, z=3 (actual endpoint within z3 block)",
+  "measuredAuthoredTravelBlocks": 2.646,
+  "nominalMarkerDistanceBlocks": 3,
+  "travelBeyondMarkerCenterBlocks": -0.354,
+  "originalFixtureControlSha256": "dd97a4db15894d9342e88b80451f9b4109cece637dcc3241da48670f1b8cf3df",
+  "commands": [
+    "setblock -2 90 2 minecraft:white_terracotta",
+    "setblock 2 90 2 minecraft:white_terracotta",
+    "setblock -2 90 4 minecraft:yellow_terracotta",
+    "setblock 2 90 4 minecraft:yellow_terracotta",
+    "setblock -2 90 3 minecraft:blue_terracotta",
+    "setblock 2 90 3 minecraft:blue_terracotta"
+  ],
+  "serverActionFilename": "1798903785016680800-ada-marked-route.txt"
+}

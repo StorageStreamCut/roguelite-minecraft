@@ -1,0 +1,732 @@
+{
+  "scope": "Direct actual native marker reconstructed sole OBB SAT (not full shoe; geometry separately all footwear)",
+  "poseSHA256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+  "takes": {
+    "Ada-R3-A-c2ed94b4-ankle-brake-l-ada-feet-detail": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07625480344100655,
+      "sourceTime": 7.75,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-ankle-brake-l-feet": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07625480344100655,
+      "sourceTime": 7.75,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-ankle-turn-l-ada-feet-detail": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.06355662137356738,
+      "sourceTime": 10.554166667,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-ankle-turn-l-feet": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.06346509255316898,
+      "sourceTime": 10.553166667000001,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-ankle-turn-r-ada-feet-detail": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07064369527192602,
+      "sourceTime": 9.866666667,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-ankle-turn-r-feet": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07064369527192602,
+      "sourceTime": 9.866666667,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-ankle-walk-l-ada-feet-detail": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.08122893572699309,
+      "sourceTime": 3.2749765625,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-ankle-walk-l-feet": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.08122972483325679,
+      "sourceTime": 3.275,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-ankle-walk-r-ada-feet-detail": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.08061475137761671,
+      "sourceTime": 3.9825286455,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-ankle-walk-r-feet": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.08064243584448831,
+      "sourceTime": 3.983333333,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-body-main-025x": {
+      "samples": 3544,
+      "minimumSignedSeparationBlocks": 0.0073006286400176396,
+      "sourceTime": 9.3876953125,
+      "nativeFrame": 1460
+    },
+    "Ada-R3-A-c2ed94b4-body-main-1x": {
+      "samples": 855,
+      "minimumSignedSeparationBlocks": 0.00730113414064254,
+      "sourceTime": 9.40390625,
+      "nativeFrame": 350
+    },
+    "Ada-R3-A-c2ed94b4-comb-body-min-ada-comb": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.0762500934517213,
+      "sourceTime": 12.745833333,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-comb-body-min-ada-comb-alt": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.0762500934517213,
+      "sourceTime": 12.745833333,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-comb-body-min-back": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.0762500934517213,
+      "sourceTime": 12.745833333,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-comb-detail-025x": {
+      "samples": 688,
+      "minimumSignedSeparationBlocks": 0.07624981552383964,
+      "sourceTime": 12.0091796875,
+      "nativeFrame": 140
+    },
+    "Ada-R3-A-c2ed94b4-comb-detail-1x": {
+      "samples": 199,
+      "minimumSignedSeparationBlocks": 0.07624981459248058,
+      "sourceTime": 11.89921875,
+      "nativeFrame": 41
+    },
+    "Ada-R3-A-c2ed94b4-comb-edge-on-ada-comb": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625009345172185,
+      "sourceTime": 13.329195312500001,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-comb-edge-on-ada-comb-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625009345172185,
+      "sourceTime": 13.32978125,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-comb-head-min-ada-comb": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07625009345172185,
+      "sourceTime": 14.7,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-comb-head-min-ada-comb-alt": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07625009345172185,
+      "sourceTime": 14.7,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-comb-own-arm-ada-comb": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07624996918581559,
+      "sourceTime": 11.0329192705,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-comb-own-arm-ada-comb-alt": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07624996918581559,
+      "sourceTime": 11.033333333,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-comb-primary-ada-comb": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07625009345172154,
+      "sourceTime": 12.75,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-comb-primary-ada-comb-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625009345172148,
+      "sourceTime": 12.749195312500001,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-comb-return-ada-comb": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625009345172182,
+      "sourceTime": 14.71978125,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-comb-return-ada-comb-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625009345172304,
+      "sourceTime": 14.719585937500002,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-elbow-gait-r-back": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.09436976606877401,
+      "sourceTime": 2.9625,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-elbow-gait-r-front": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.09436976606877401,
+      "sourceTime": 2.9625,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-elbow-gait-r-three": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.09436976606877401,
+      "sourceTime": 2.9625,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-elbow-inspect-l-new-ada-comb": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07624999806286013,
+      "sourceTime": 12.516666667,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-elbow-inspect-l-new-ada-comb-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07624999806286013,
+      "sourceTime": 12.516666667,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-elbow-inspect-l-new-back": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07624999526889274,
+      "sourceTime": 12.516447917,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-elbow-inspect-l-new-front": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07624999806286013,
+      "sourceTime": 12.516666667,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-elbow-inspect-l-original-ada-comb": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.0762499244885012,
+      "sourceTime": 12.254166667,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-elbow-inspect-l-original-ada-comb-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.0762499244885012,
+      "sourceTime": 12.254166667,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-elbow-inspect-l-original-back": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.0762499244885012,
+      "sourceTime": 12.254166667,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-elbow-inspect-l-original-front": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.0762499244885012,
+      "sourceTime": 12.254166667,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-elbow-work-l-ada-smoker": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07624999533152667,
+      "sourceTime": 19.45,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-elbow-work-l-ada-smoker-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07624999533152667,
+      "sourceTime": 19.45,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-elbow-work-l-back": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07624999533152667,
+      "sourceTime": 19.45,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-elbow-work-l-front": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07624999533152667,
+      "sourceTime": 19.45,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-elbow-work-r-ada-smoker": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.0762499925375581,
+      "sourceTime": 17.240666667,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-elbow-work-r-ada-smoker-alt": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.0762499925375608,
+      "sourceTime": 17.241666667,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-elbow-work-r-back": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.0762499925375608,
+      "sourceTime": 17.241666667,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-elbow-work-r-front": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07624999253755949,
+      "sourceTime": 17.2416432295,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-feet-brake-turn-main-025x": {
+      "samples": 595,
+      "minimumSignedSeparationBlocks": 0.0073006531985717465,
+      "sourceTime": 9.389453125,
+      "nativeFrame": 345
+    },
+    "Ada-R3-A-c2ed94b4-feet-brake-turn-opposite-025x": {
+      "samples": 609,
+      "minimumSignedSeparationBlocks": 0.007300690625225453,
+      "sourceTime": 9.38671875,
+      "nativeFrame": 354
+    },
+    "Ada-R3-A-c2ed94b4-feet-walk-025x": {
+      "samples": 654,
+      "minimumSignedSeparationBlocks": 0.07624506873409602,
+      "sourceTime": 2.3724609374999996,
+      "nativeFrame": 114
+    },
+    "Ada-R3-A-c2ed94b4-neutral-back": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07625000523871979,
+      "sourceTime": 0.7,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-neutral-front": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625000160942907,
+      "sourceTime": 0.699,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-neutral-side": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07625000523871979,
+      "sourceTime": 0.7,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-neutral-three": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625000523871979,
+      "sourceTime": 0.7,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-opposite-ankle-turn-l-ada-feet-detail": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.06355664130991037,
+      "sourceTime": 10.554166667,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-opposite-ankle-turn-l-feet": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.06355664130991037,
+      "sourceTime": 10.554166667,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-opposite-ankle-turn-r-ada-feet-detail": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.0706436947042359,
+      "sourceTime": 9.866666667,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-opposite-ankle-turn-r-feet": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.0706436947042359,
+      "sourceTime": 9.866666667,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-opposite-turn-approach-ada-feet-detail": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.011359586476593575,
+      "sourceTime": 9.25,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-opposite-turn-approach-feet": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.011359586476593575,
+      "sourceTime": 9.25,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-opposite-turn-separation-ada-feet-detail": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.06696980752966747,
+      "sourceTime": 9.7,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-opposite-turn-separation-feet": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.06696980752966747,
+      "sourceTime": 9.7,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-opposite-turn-sole-worst-original-ada-feet-detail": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.007300675056892525,
+      "sourceTime": 9.3875,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-opposite-turn-sole-worst-original-ada-path": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.007300675056892525,
+      "sourceTime": 9.3875,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-opposite-turn-sole-worst-original-feet": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.007300675056892525,
+      "sourceTime": 9.3875,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-path-main-025x": {
+      "samples": 1717,
+      "minimumSignedSeparationBlocks": 0.0073006437168025295,
+      "sourceTime": 9.3869140625,
+      "nativeFrame": 1471
+    },
+    "Ada-R3-A-c2ed94b4-path-main-1x": {
+      "samples": 433,
+      "minimumSignedSeparationBlocks": 0.007300657071964492,
+      "sourceTime": 9.38671875,
+      "nativeFrame": 372
+    },
+    "Ada-R3-A-c2ed94b4-path-opposite-025x": {
+      "samples": 1531,
+      "minimumSignedSeparationBlocks": 0.007300681967801065,
+      "sourceTime": 9.3890625,
+      "nativeFrame": 1287
+    },
+    "Ada-R3-A-c2ed94b4-path-opposite-1x": {
+      "samples": 441,
+      "minimumSignedSeparationBlocks": 0.007300742282098566,
+      "sourceTime": 9.38515625,
+      "nativeFrame": 379
+    },
+    "Ada-R3-A-c2ed94b4-pump-between-ada-pump": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07624999526752452,
+      "sourceTime": 18.36,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-between-ada-pump-alt": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07624999526752452,
+      "sourceTime": 18.36,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-between-ada-smoker": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07624999526752452,
+      "sourceTime": 18.36,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-between-ada-smoker-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07624999526729848,
+      "sourceTime": 18.359976562499998,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-cuff-contact-ada-pump": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07624999252795576,
+      "sourceTime": 19.428166667,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-cuff-contact-ada-pump-alt": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07624999253755582,
+      "sourceTime": 19.429166667,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-cuff-contact-ada-smoker": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07624999253358171,
+      "sourceTime": 19.428752604499998,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-detail-025x": {
+      "samples": 439,
+      "minimumSignedSeparationBlocks": 0.07624984905124184,
+      "sourceTime": 18.701562499999998,
+      "nativeFrame": 289
+    },
+    "Ada-R3-A-c2ed94b4-pump-detail-1x": {
+      "samples": 131,
+      "minimumSignedSeparationBlocks": 0.07624994590878473,
+      "sourceTime": 18.2078125,
+      "nativeFrame": 62
+    },
+    "Ada-R3-A-c2ed94b4-pump-final-open-ada-pump": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625001575794937,
+      "sourceTime": 19.55,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-pump-final-open-ada-pump-alt": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07625001575794937,
+      "sourceTime": 19.55,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-final-open-ada-smoker": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07625001575794937,
+      "sourceTime": 19.55,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-final-open-ada-smoker-alt": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07625001575794937,
+      "sourceTime": 19.55,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-first-maximum-ada-pump": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.0762500785505633,
+      "sourceTime": 17.7691953125,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-first-maximum-ada-pump-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.0762500785505633,
+      "sourceTime": 17.7691953125,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-first-maximum-ada-smoker": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.0762500785505633,
+      "sourceTime": 17.7691953125,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-first-maximum-ada-smoker-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625007855056447,
+      "sourceTime": 17.77,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-pump-open-before-ada-pump": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625000737607714,
+      "sourceTime": 17.0,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-pump-open-before-ada-pump-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625000737607714,
+      "sourceTime": 17.0,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-pump-open-before-ada-smoker": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625000737607714,
+      "sourceTime": 17.0,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-pump-open-before-ada-smoker-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625000737607714,
+      "sourceTime": 17.0,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-pump-second-maximum-ada-pump": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07624998781830346,
+      "sourceTime": 18.86,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-second-maximum-ada-pump-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07624998781830346,
+      "sourceTime": 18.86,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-pump-second-maximum-ada-smoker": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07624998781830346,
+      "sourceTime": 18.86,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-second-maximum-ada-smoker-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07624998781830346,
+      "sourceTime": 18.86,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-pump-thumb-strongest-ada-pump": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07624995149672271,
+      "sourceTime": 18.075,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-pump-thumb-strongest-ada-pump-alt": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07624995149672271,
+      "sourceTime": 18.075,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-smoker-own-arm-ada-pump": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07625006604939771,
+      "sourceTime": 17.0625,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-smoker-own-arm-ada-smoker": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07625006604939771,
+      "sourceTime": 17.0625,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-smoker-own-arm-ada-smoker-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625006511807429,
+      "sourceTime": 17.0616953125,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-smoker-wide-025x": {
+      "samples": 720,
+      "minimumSignedSeparationBlocks": 0.07624984532595255,
+      "sourceTime": 18.7009765625,
+      "nativeFrame": 423
+    },
+    "Ada-R3-A-c2ed94b4-smoker-wide-1x": {
+      "samples": 190,
+      "minimumSignedSeparationBlocks": 0.07624988909811216,
+      "sourceTime": 18.6921875,
+      "nativeFrame": 111
+    },
+    "Ada-R3-A-c2ed94b4-turn-approach-ada-feet-detail": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.011359596021288457,
+      "sourceTime": 9.25,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-turn-approach-feet": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.011359596021288457,
+      "sourceTime": 9.25,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-turn-separation-ada-feet-detail": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.06696982748038426,
+      "sourceTime": 9.7,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-turn-separation-feet": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.06696982748038426,
+      "sourceTime": 9.7,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-turn-sole-worst-original-ada-feet-detail": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.0073006235586519225,
+      "sourceTime": 9.3875,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-turn-sole-worst-original-ada-path": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.0073006235586519225,
+      "sourceTime": 9.3875,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-turn-sole-worst-original-feet": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.0073006235586519225,
+      "sourceTime": 9.3875,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-walk-knee-l-feet": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.08238087206463957,
+      "sourceTime": 3.345833333,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-walk-knee-l-front": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.08238087206463957,
+      "sourceTime": 3.345833333,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-walk-knee-l-three": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.08238077811611175,
+      "sourceTime": 3.3458098955,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-walk-knee-r-feet": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.0823863850957781,
+      "sourceTime": 4.0666432294999995,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-walk-knee-r-front": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.08237951523605831,
+      "sourceTime": 4.065861979499999,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-walk-knee-r-three": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.0823863850957781,
+      "sourceTime": 4.0666432294999995,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-warmup": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07624998673226904,
+      "sourceTime": 0.00703125,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-wrist-inspect-l-ada-comb": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.0762500934517215,
+      "sourceTime": 13.595833333,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-wrist-inspect-l-ada-comb-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.0762500934517215,
+      "sourceTime": 13.595833333,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-wrist-inspect-l-back": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.0762500934517215,
+      "sourceTime": 13.595833333,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-wrist-work-r-ada-pump": {
+      "samples": 1,
+      "minimumSignedSeparationBlocks": 0.07625008560716032,
+      "sourceTime": 17.458333333,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-wrist-work-r-ada-pump-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625008560716032,
+      "sourceTime": 17.458333333,
+      "nativeFrame": 2
+    },
+    "Ada-R3-A-c2ed94b4-wrist-work-r-ada-smoker": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625007722525584,
+      "sourceTime": 17.457333332999998,
+      "nativeFrame": 1
+    },
+    "Ada-R3-A-c2ed94b4-wrist-work-r-ada-smoker-alt": {
+      "samples": 2,
+      "minimumSignedSeparationBlocks": 0.07625008560716032,
+      "sourceTime": 17.458333333,
+      "nativeFrame": 2
+    }
+  }
+}

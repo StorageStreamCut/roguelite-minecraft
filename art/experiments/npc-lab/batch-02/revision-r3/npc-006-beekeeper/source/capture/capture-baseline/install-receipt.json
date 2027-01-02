@@ -1,0 +1,24 @@
+{
+  "scope": "isolated Ada exact R2 source native baseline only (R2 repository immutable); old files backed up; no client or server started",
+  "asset": "Ada-R2-native-baseline-d26ff060",
+  "takeKeyPrefix": "Ada-R2-d26ff060-",
+  "sourceBlendSHA256": "d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82",
+  "motionSHA256": "0d0bc130d1524b783c19782f286a802323c88f3ab29d11d2abfff96eb8ef569d",
+  "poseSHA256": "3d66bb25f471ca7d5c28ab4277dfcb65be5952d9536cd8fb9a8210e2c68f1425",
+  "atlasSHA256": "a6598122c6feb9043e3331cb12ef3d779d3f7e6f7050038c0e7efad3b70e7eae",
+  "jarSHA256": "13eaea6083df51f86df60a52b7ed5961b0a0487c4f430aca9033b5f950681375",
+  "previousFiles": {
+    "active.txt": "26f53f57cfd2c5abe31bc82d2f0161fee96de11978baba689ebf8a1bb2d4f38b",
+    "take.json": "1c4b7671e6df36cee00540deee49b949850cff3242bd0027f5d0fa7ba299dbec",
+    "client/mods/lastcitadel-0.1.0.jar": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88",
+    "server/mods/lastcitadel-0.1.0.jar": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88",
+    "client/config/iris.properties": "d2e727119d41aba3e6924de94687311afd891fa4ec27f5b6c078bca0295bcd1f",
+    "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+    "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+    "logs/client.console.log": "2c8707cac43c648362438c65c78400487feeb079f0b3606dca1c517d32a195c1",
+    "logs/server.console.log": "95a9eaa2d0a749094c00be8a2ef059203be086c3bfbdf766a614f221927f65a7",
+    "evidence/client-process.json": "0f7ed46fbc990987dd0815e8885d6a5df75e6c5ac33e2e31e7e5050555935225",
+    "evidence/server-process.json": "c29c4c48b4fd9aa251e0aeb55e4693a33f06d59c7a8d66bf237bf4101899256d"
+  },
+  "plainShaderProfile": true
+}

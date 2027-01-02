@@ -1,0 +1,242 @@
+{
+  "scope": "exact runtime exported all actual shin+shoe footwear cuboids per side, 240Hz plus actual baked and original 40Hz authored timestamps, source math only; SAT positive separation lower bound",
+  "poseSHA256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+  "motionSHA256": "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+  "results": {
+    "idle": {
+      "samples": 997,
+      "testedPairsPerSample": 144,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.37499999999999994,
+        "gap": 0.07042869713122674,
+        "parts": [
+          "wrapped_gaiter_0_r",
+          "wrapped_gaiter_1_l"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "start": {
+      "samples": 354,
+      "testedPairsPerSample": 144,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.16666667,
+        "gap": 0.07035342000706896,
+        "parts": [
+          "wrapped_gaiter_1_r",
+          "wrapped_gaiter_0_l"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "walk": {
+      "samples": 427,
+      "testedPairsPerSample": 144,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.9375,
+        "gap": 0.07371938136438694,
+        "parts": [
+          "wrapped_gaiter_2_r",
+          "wrapped_gaiter_1_l"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "stop": {
+      "samples": 354,
+      "testedPairsPerSample": 144,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 1.2,
+        "gap": 0.07042871360811506,
+        "parts": [
+          "wrapped_gaiter_1_r",
+          "wrapped_gaiter_0_l"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {
+        "0.4166666666666667": {
+          "gap": 0.07564068270025748,
+          "parts": [
+            "wrapped_gaiter_1_r",
+            "wrapped_gaiter_2_l"
+          ],
+          "intersectionPairs": 0
+        }
+      }
+    },
+    "turn": {
+      "samples": 720,
+      "testedPairsPerSample": 144,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.9375,
+        "gap": 0.007300624889497009,
+        "parts": [
+          "sole_r",
+          "sole_l"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {
+        "0.8": {
+          "gap": 0.011359551649160693,
+          "parts": [
+            "sole_r",
+            "sole_l"
+          ],
+          "intersectionPairs": 0
+        },
+        "0.9375": {
+          "gap": 0.007300624889497009,
+          "parts": [
+            "sole_r",
+            "sole_l"
+          ],
+          "intersectionPairs": 0
+        },
+        "0.9416666666666667": {
+          "gap": 0.0073006906450824305,
+          "parts": [
+            "sole_r",
+            "sole_l"
+          ],
+          "intersectionPairs": 0
+        },
+        "0.9541666666666667": {
+          "gap": 0.007301130194602157,
+          "parts": [
+            "sole_r",
+            "sole_l"
+          ],
+          "intersectionPairs": 0
+        },
+        "1.416666666666667": {
+          "gap": 0.07064359365063042,
+          "parts": [
+            "sole_r",
+            "sole_l"
+          ],
+          "intersectionPairs": 0
+        },
+        "2.104166666666667": {
+          "gap": 0.06355662928889727,
+          "parts": [
+            "sole_r",
+            "sole_l"
+          ],
+          "intersectionPairs": 0
+        }
+      }
+    },
+    "inspect_comb": {
+      "samples": 1440,
+      "testedPairsPerSample": 144,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.27083333,
+        "gap": 0.07042871251648003,
+        "parts": [
+          "wrapped_gaiter_0_r",
+          "wrapped_gaiter_1_l"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "work_bellows": {
+      "samples": 1403,
+      "testedPairsPerSample": 144,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.7666666666666666,
+        "gap": 0.06993622874749006,
+        "parts": [
+          "wrapped_gaiter_1_r",
+          "wrapped_gaiter_0_l"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "turn_right": {
+      "samples": 720,
+      "testedPairsPerSample": 144,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.9375,
+        "gap": 0.00730062899424172,
+        "parts": [
+          "sole_r",
+          "sole_l"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {
+        "0.8": {
+          "gap": 0.01135954269713535,
+          "parts": [
+            "sole_r",
+            "sole_l"
+          ],
+          "intersectionPairs": 0
+        },
+        "0.9375": {
+          "gap": 0.00730062899424172,
+          "parts": [
+            "sole_r",
+            "sole_l"
+          ],
+          "intersectionPairs": 0
+        },
+        "0.9416666666666667": {
+          "gap": 0.007300695101617016,
+          "parts": [
+            "sole_r",
+            "sole_l"
+          ],
+          "intersectionPairs": 0
+        },
+        "0.9541666666666667": {
+          "gap": 0.007301135989844387,
+          "parts": [
+            "sole_r",
+            "sole_l"
+          ],
+          "intersectionPairs": 0
+        },
+        "1.416666666666667": {
+          "gap": 0.07064359343469223,
+          "parts": [
+            "sole_r",
+            "sole_l"
+          ],
+          "intersectionPairs": 0
+        },
+        "2.104166666666667": {
+          "gap": 0.06355666630661766,
+          "parts": [
+            "sole_r",
+            "sole_l"
+          ],
+          "intersectionPairs": 0
+        }
+      }
+    }
+  }
+}

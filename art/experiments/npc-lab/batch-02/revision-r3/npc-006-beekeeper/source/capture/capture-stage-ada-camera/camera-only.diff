@@ -1,0 +1,34 @@
+--- fast/GalleryCapture.java
++++ ada/GalleryCapture.java
+@@ -47,6 +47,31 @@
+   ang=heading+(v.equals("vesna-glass")?-40:v.equals("vesna-glass-alt")?32:v.equals("vesna-pipe-alt")?-36:42);
+   r=glass?1.75:wide?2.45:1.87;lift=glass?.10:wide?.04:.15;
+  }
++ // LAB-006 capture cameras only, no pose or timing edits.
++ if(v.equals("ada-path")){target=a.anchor().add(0,.99,1.323);ang=90;r=4.8;lift=.22;}
++ else if(v.equals("ada-feet-path")){target=a.anchor().add(0,.38,1.323);ang=90;r=3.45;lift=.18;}
++ else if(v.equals("ada-feet-detail")){target=root.add(0,.38,0);ang=-a.facing(t)+38;r=1.60;lift=.35;}
++ else if(v.equals("ada-comb")||v.equals("ada-comb-alt")||v.equals("ada-smoker")||v.equals("ada-smoker-alt")||v.equals("ada-pump")||v.equals("ada-pump-alt")){
++  var bank=R3Bank.get();var pp=bank.at(a.seconds(t));
++  var mm=bank.raw.landmarks();var cw=R3Bank.mark(pp,mm.get("comb_work_face"));
++  var fw=R3Bank.mark(pp,mm.get("face_witness"));var cg=R3Bank.mark(pp,mm.get("comb_grip"));
++  var sh=R3Bank.mark(pp,mm.get("smoker_grip"));var pd=R3Bank.mark(pp,mm.get("lever_pad"));
++  var ob=R3Bank.mark(pp,mm.get("outer_board"));var ib=R3Bank.mark(pp,mm.get("inner_board"));
++  var th=R3Bank.mark(pp,mm.get("thumb_contact"));
++  double heading=-a.facing(t);
++  if(v.startsWith("ada-comb")){
++   target=fw.scale(.34).add(cw.scale(.46)).add(cg.scale(.20)).add(a.anchor());
++   ang=heading+(v.endsWith("-alt")?-38:23);r=1.75;lift=.13;
++  }else if(v.startsWith("ada-smoker")){
++   target=fw.scale(.14).add(cw.scale(.16)).add(sh.scale(.30)).add(ob.scale(.4)).add(a.anchor());
++   ang=heading+(v.endsWith("-alt")?-35:27);r=2.35;lift=.13;
++  }else{
++   target=pd.scale(.38).add(ob.scale(.33)).add(ib.scale(.17)).add(th.scale(.12)).add(a.anchor());
++   var sp=mm.get("smoker_grip");float[] p0=sp.point();boolean alt=v.endsWith("-alt");
++   var off=new R3Bank.Mark(sp.bone(),new float[]{p0[0]+(alt?.55f:.75f),p0[1]-.16f,p0[2]-(alt?.76f:.50f)});
++   var dir=R3Bank.mark(pp,off).subtract(sh).normalize();ang=Math.toDegrees(Math.atan2(dir.x,dir.z));r=.77;lift=dir.y*r;
++  }
++ }
+  double rad=Math.toRadians(ang);var eye=target.add(Math.sin(rad)*r,lift,Math.cos(rad)*r);var d=target.subtract(eye);float y=(float)Math.toDegrees(Math.atan2(-d.x,d.z));float p=(float)-Math.toDegrees(Math.atan2(d.y,Math.sqrt(d.x*d.x+d.z*d.z)));
+  var cam=m.player;cam.setPos(eye.x,eye.y-cam.getEyeHeight(),eye.z);cam.xo=cam.xOld=cam.getX();cam.yo=cam.yOld=cam.getY();cam.zo=cam.zOld=cam.getZ();cam.setYRot(y);cam.setXRot(p);cam.yRotO=y;cam.xRotO=p;
+  }catch(Throwable e){write(R3Bank.BASE.resolve("evidence/client-error.txt"),"pre "+e);}}

@@ -1,0 +1,105 @@
+{
+  "scope": "separate Ada R3 geometry candidate A, source only / native retake required",
+  "originalRawSHA256": "957eda282c5b71ed8fbb8ef080b7086d3f2bbb9cd3ba25fd90c61e610f7350ab",
+  "originalNormalizedSHA256": "ca749c20e31b0f9cbe5789cbedf5fa6e329d52fa6efd527d0b49e1db7e1d8189",
+  "candidateSHA256": "9a03b8674d03c909d82f7edf3a9801c67a9799121f1ef27c7101008cfc9095da",
+  "unchangedParts": 190,
+  "unchangedJoints": 23,
+  "counts": {
+    "B": 192,
+    "N": 23
+  },
+  "changes": [
+    {
+      "name": "waxed_sleeve_r",
+      "before": {
+        "n": "waxed_sleeve_r",
+        "b": "lower_r",
+        "c": [
+          -5.1,
+          15.45,
+          0.02
+        ],
+        "s": [
+          2.62,
+          3.68,
+          2.73
+        ],
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "m": "wax",
+        "sp": "wax_sleeve"
+      },
+      "after": {
+        "n": "waxed_sleeve_r",
+        "b": "lower_r",
+        "c": [
+          -5.1,
+          15.375,
+          0.11
+        ],
+        "s": [
+          2.62,
+          3.53,
+          2.55
+        ],
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "m": "wax",
+        "sp": "wax_sleeve"
+      }
+    },
+    {
+      "name": "waxed_sleeve_l",
+      "before": {
+        "n": "waxed_sleeve_l",
+        "b": "lower_l",
+        "c": [
+          5.1,
+          15.45,
+          0.02
+        ],
+        "s": [
+          2.62,
+          3.68,
+          2.73
+        ],
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "m": "wax",
+        "sp": "wax_sleeve"
+      },
+      "after": {
+        "n": "waxed_sleeve_l",
+        "b": "lower_l",
+        "c": [
+          5.1,
+          15.375,
+          0.11
+        ],
+        "s": [
+          2.62,
+          3.53,
+          2.55
+        ],
+        "r": [
+          0,
+          0,
+          0
+        ],
+        "m": "wax",
+        "sp": "wax_sleeve"
+      }
+    }
+  ],
+  "reason": "Native olive protruding wedge at right pump t17.458333 and left inspect/work. Exact pixel rays waxed_sleeve NORTH. Scope proximal -.15u and north face inset .18u, distalY/backZ/allX locked, no added volume; no material/rig/prop edit. All 7 source axis gaps zero; outer ray residual remains, native retake required."
+}

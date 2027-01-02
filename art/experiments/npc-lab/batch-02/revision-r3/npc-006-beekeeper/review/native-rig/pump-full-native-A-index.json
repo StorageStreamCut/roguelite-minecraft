@@ -1,0 +1,72 @@
+[
+  {
+    "label": "open",
+    "take": "Ada-R3-A-c2ed94b4-pump-detail-1x",
+    "frame": 15,
+    "actualSource": 17.01171875,
+    "sha256": "8572d48ce9c7cda99144f403e7f4027fe3909d0634f16f9d62fb182164cf24e2"
+  },
+  {
+    "label": "first",
+    "take": "Ada-R3-A-c2ed94b4-pump-detail-1x",
+    "frame": 45,
+    "actualSource": 17.756249999999998,
+    "sha256": "be89a997db3572019577a1d6944fe56782b67e7f806b9cfbe914b638a0ea42d4"
+  },
+  {
+    "label": "between",
+    "take": "Ada-R3-A-c2ed94b4-pump-detail-1x",
+    "frame": 68,
+    "actualSource": 18.35703125,
+    "sha256": "a374e0e647c01db325940e960af2fcff22b41ab09cb3462049c4d90268692d2b"
+  },
+  {
+    "label": "second",
+    "take": "Ada-R3-A-c2ed94b4-pump-detail-1x",
+    "frame": 87,
+    "actualSource": 18.86015625,
+    "sha256": "98ffebd6bd9478a03e6fbd5067e5477f1bfc0b97d7ddbab85a8a12d81b2c8b00"
+  },
+  {
+    "label": "released",
+    "take": "Ada-R3-A-c2ed94b4-pump-detail-1x",
+    "frame": 113,
+    "actualSource": 19.549999999999997,
+    "sha256": "a266d29e90f64e7d64a10b8576aec304e8795e9f543f62f2777bc322b52ae48f"
+  },
+  {
+    "label": "open",
+    "take": "Ada-R3-A-c2ed94b4-pump-detail-025x",
+    "frame": 54,
+    "actualSource": 17.0005859375,
+    "sha256": "c81d1ef9d9236e2ebc91f9e306412682ccd97d657440959de7cedc5f1429dcba"
+  },
+  {
+    "label": "first",
+    "take": "Ada-R3-A-c2ed94b4-pump-detail-025x",
+    "frame": 168,
+    "actualSource": 17.77109375,
+    "sha256": "331385495911a20190bae42744b28a1675fc644072e0dedbd881cb536e9ca64c"
+  },
+  {
+    "label": "between",
+    "take": "Ada-R3-A-c2ed94b4-pump-detail-025x",
+    "frame": 258,
+    "actualSource": 18.360546874999997,
+    "sha256": "37763409fa5bf45d20b3be55ad658375029272d6fea7ff1719558fe6680e0b16"
+  },
+  {
+    "label": "second",
+    "take": "Ada-R3-A-c2ed94b4-pump-detail-025x",
+    "frame": 305,
+    "actualSource": 18.874218749999997,
+    "sha256": "b8a521dc64b6da0c52c28dfb5e83caa73d62286e06fe1d0e0ddf62b7f6185221"
+  },
+  {
+    "label": "released",
+    "take": "Ada-R3-A-c2ed94b4-pump-detail-025x",
+    "frame": 368,
+    "actualSource": 19.5498046875,
+    "sha256": "62fc748e777bda3b3b2f128e168f21456dd1079249248550908808a1214888a9"
+  }
+]

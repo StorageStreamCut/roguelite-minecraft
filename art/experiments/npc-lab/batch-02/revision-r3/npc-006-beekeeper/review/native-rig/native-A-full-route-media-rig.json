@@ -1,0 +1,942 @@
+{
+  "scope": "Independent exact native fixed path, actual world mechanism support and direct raw/MP4 hash correspondence; decode-count/timing from actual encoder receipt, not synthesized.",
+  "identity": {
+    "source_blend_sha256": "c2ed94b4183a11ad79448b71a523e50b594b819984aca56c0094be26348306d6",
+    "motion_sha256": "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+    "atlas_sha256": "a6598122c6feb9043e3331cb12ef3d779d3f7e6f7050038c0e7efad3b70e7eae",
+    "pose_sha256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419"
+  },
+  "rigAuditSHA256": "91082feca82443e93192dcbc80379a46014198e04e988cbc264d5dc13d9cebac",
+  "takes": [
+    {
+      "take": "Ada-R3-A-c2ed94b4-path-main-1x",
+      "count": 433,
+      "nativeSpeed": 1.0,
+      "sourceRange": [
+        0.00703125,
+        10.95
+      ],
+      "wallDurationSec": 10.9484917,
+      "expectedPlaybackSec": 10.942968749999999,
+      "nativeMedianGap": 0.01835937500000062,
+      "nativeMaxGap": 0.1328125,
+      "framesCSVSHA256": "ac7c857ac6076f05bfb0d39fe070301c829e2c30736dd12df235e1767a172c9c",
+      "serverCSVSHA256": "655f89e6a227157ca045216d54eb634000b8e90f6e94f04cb73e813ed96c126f",
+      "media": {
+        "videoSHA256": "9484846a7edf70cb73edb3452cc58fc210820d11a0bcec120e05da7958e8d367",
+        "encodeReceiptSHA256": "a4be6b61fc5b9353cfd723a24f93776efd5d5e881e84a68aa8ae16af4171e481",
+        "orderedRawPngHashesSHA256": "c0b2d81d52a183cb1b7c286b88a5e256a2b8e5c8a06f78a069fda736a3e8b750",
+        "decodedFrames": 433,
+        "PTSMaxDeviationMs": 0.656250000000469,
+        "verifiedExactOrderedRawAndVideo": true
+      }
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-path-opposite-1x",
+      "count": 441,
+      "nativeSpeed": 1.0,
+      "sourceRange": [
+        0.0046875,
+        10.95
+      ],
+      "wallDurationSec": 10.962884999,
+      "expectedPlaybackSec": 10.9453125,
+      "nativeMedianGap": 0.01796875000000009,
+      "nativeMaxGap": 0.07734375000000071,
+      "framesCSVSHA256": "864b8ad7b40abf6a18345b60295fe13f4f9ccd043df5d3c9cd9cc13bee305f03",
+      "serverCSVSHA256": "a8d67bf34dad73805ac436340b22a6a45600f4a1a38fd6ccaf4e1ee237cc7d14",
+      "media": {
+        "videoSHA256": "b66bdf9eab9fb454a1ec095aeba0274e44ee8515eca51f265a18c548a8d8c787",
+        "encodeReceiptSHA256": "fbc367203ef0d0993fba6a451d068d4efbdde5761bce0b366f4650534c567a74",
+        "orderedRawPngHashesSHA256": "5970bc5a0b809ece12d3efb233b82b05c7886af50163a864750466b160393ea3",
+        "decodedFrames": 441,
+        "PTSMaxDeviationMs": 0.656250000000469,
+        "verifiedExactOrderedRawAndVideo": true
+      }
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-body-main-1x",
+      "count": 855,
+      "nativeSpeed": 1.0,
+      "sourceRange": [
+        0.00703125,
+        22.45
+      ],
+      "wallDurationSec": 22.447757301000003,
+      "expectedPlaybackSec": 22.44296875,
+      "nativeMedianGap": 0.02226562500000062,
+      "nativeMaxGap": 0.2507812499999993,
+      "framesCSVSHA256": "02a83208b97ed407d086a318b24a6b9e9171f7b61a49e01f4d33f58eab2aba19",
+      "serverCSVSHA256": "b74f513b5c05270642c6f7c359d6fe4797f2df06141ced05528d15f76281da47",
+      "pumpActual": {
+        "samples": 183,
+        "activeRows": 63,
+        "activeAimPassRows": 63,
+        "minThumbSAT": -0.0007715475424498255,
+        "maxThumbSAT": -0.00019831303409510032,
+        "maxHingeB": 2.1696418208505628e-07,
+        "actualBoardOpenAndClosedGapRangeB": [
+          0.03064951568485699,
+          0.04293211833985734
+        ],
+        "firstHold": {
+          "samples": 9,
+          "maxAngle": 7.999993258938147,
+          "minAngle": 7.995810797790881,
+          "minBoardB": 0.03064951568485699,
+          "maxBoardB": 0.030653451097469475
+        },
+        "secondHold": {
+          "samples": 11,
+          "maxAngle": 5.840038258059534,
+          "minAngle": 5.838515072628447,
+          "minBoardB": 0.03308880464842551,
+          "maxBoardB": 0.03309095520114706
+        },
+        "firstOpen": {
+          "samples": 9,
+          "maxAngle": 0.005246827849873625,
+          "minAngle": 8.819729833575707e-06,
+          "minBoardB": 0.042912355100623904,
+          "maxBoardB": 0.042931906424575374
+        },
+        "between": {
+          "samples": 8,
+          "maxAngle": 0.014004952008880522,
+          "minAngle": -2.7763673440261982e-05,
+          "minBoardB": 0.042904318384929335,
+          "maxBoardB": 0.04293199792609781
+        },
+        "lastOpen": {
+          "samples": 10,
+          "maxAngle": 0.008356788095113643,
+          "minAngle": -2.9294075714503265e-05,
+          "minBoardB": 0.04291551137423292,
+          "maxBoardB": 0.04293211833985734
+        }
+      },
+      "media": {
+        "videoSHA256": "b39c363e79bd983d10d5ced5dfddd7dfb9a2149e9b54e9600e9d39467d8fef29",
+        "encodeReceiptSHA256": "2c92297e7ea4d6d74c6d771abcf9901f86c799f6d089e29389689fc804909dea",
+        "orderedRawPngHashesSHA256": "abfb2c752b775adeeb4207f6c9d61c1093d194b833f5860808913c2a611bb9ba",
+        "decodedFrames": 855,
+        "PTSMaxDeviationMs": 0.8125000000021032,
+        "verifiedExactOrderedRawAndVideo": true
+      }
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-path-main-025x",
+      "count": 1717,
+      "nativeSpeed": 0.25,
+      "sourceRange": [
+        0.003515625,
+        10.95
+      ],
+      "wallDurationSec": 43.799912099000004,
+      "expectedPlaybackSec": 43.785937499999996,
+      "nativeMedianGap": 0.005664062500000067,
+      "nativeMaxGap": 0.025585937499999822,
+      "framesCSVSHA256": "edf9938751da1c30f4d0394d40523796e8140c0b8314e57fd1e0dfb5063d5159",
+      "serverCSVSHA256": "a177e42ce3b7d4d193a6eb00b987b3236838d6cdd3e5cc8515824114467ff6d7",
+      "media": {
+        "videoSHA256": "e8c1a414a2310985241157c8d0a1ffde22fccc009dddd3ace1584a681ed47cf2",
+        "encodeReceiptSHA256": "956dc1a52f438349fe64d88b31171aaba65a9e7df10b456ae5c6e7cca7fb1555",
+        "orderedRawPngHashesSHA256": "b22c6b28a6d3d0b83692cc1b5ab4bcb5254a2fc0178c1665ce72e40d63bff346",
+        "decodedFrames": 1717,
+        "PTSMaxDeviationMs": 1.187500000000341,
+        "verifiedExactOrderedRawAndVideo": true
+      }
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-path-opposite-025x",
+      "count": 1531,
+      "nativeSpeed": 0.25,
+      "sourceRange": [
+        0.0025390625,
+        10.95
+      ],
+      "wallDurationSec": 43.681721701,
+      "expectedPlaybackSec": 43.789843749999996,
+      "nativeMedianGap": 0.006640625000000178,
+      "nativeMaxGap": 0.12734374999999987,
+      "framesCSVSHA256": "5b7d82afd1d414b68701aecbd053d20b7fa2750e85902b70e8ce348e646e09d2",
+      "serverCSVSHA256": "cd18749b3a267c51b375c63788c837917f056c7dc5327e3eafdcda8359a462b0",
+      "media": {
+        "videoSHA256": "1857847d20703f6571b092fc2152b465a7949e72e3d9c1e301419f4145a76f99",
+        "encodeReceiptSHA256": "dac8677ac400e391b7f80711e0097bea59b816548671c9e31d924deddfa8e780",
+        "orderedRawPngHashesSHA256": "3416ec642c1ab7f2309e54dad78fb035f3f88280afa7075c6494fd4c7e108250",
+        "decodedFrames": 1531,
+        "PTSMaxDeviationMs": 1.0937499999954525,
+        "verifiedExactOrderedRawAndVideo": true
+      }
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-body-main-025x",
+      "count": 3544,
+      "nativeSpeed": 0.25,
+      "sourceRange": [
+        0.00625,
+        22.45
+      ],
+      "wallDurationSec": 89.774547499,
+      "expectedPlaybackSec": 89.77499999999999,
+      "nativeMedianGap": 0.0048828125,
+      "nativeMaxGap": 0.03183593749999858,
+      "framesCSVSHA256": "495711357e9831c019eb02045dd68a4977a6b018c24ed86b4d158c7c81bd4cf1",
+      "serverCSVSHA256": "f3f335f89b703a625bbc90d0f4a1e339c50b6b2bb10ee5c4fed503860cf51033",
+      "pumpActual": {
+        "samples": 779,
+        "activeRows": 249,
+        "activeAimPassRows": 249,
+        "minThumbSAT": -0.0007849931846151022,
+        "maxThumbSAT": -0.00015044857636055745,
+        "maxHingeB": 2.1696418208505628e-07,
+        "actualBoardOpenAndClosedGapRangeB": [
+          0.03064951568485699,
+          0.04293216860405676
+        ],
+        "firstHold": {
+          "samples": 36,
+          "maxAngle": 8.00000583343876,
+          "minAngle": 7.991615724587132,
+          "minBoardB": 0.03064951568485699,
+          "maxBoardB": 0.03065722539045961
+        },
+        "secondHold": {
+          "samples": 39,
+          "maxAngle": 5.840038258059534,
+          "minAngle": 5.825398870723355,
+          "minBoardB": 0.03308880464842551,
+          "maxBoardB": 0.03310821581270122
+        },
+        "firstOpen": {
+          "samples": 39,
+          "maxAngle": 0.007561179217059788,
+          "minAngle": -1.819090451959937e-05,
+          "minBoardB": 0.04290312623529704,
+          "maxBoardB": 0.04293201289657363
+        },
+        "between": {
+          "samples": 31,
+          "maxAngle": 0.02055548543351371,
+          "minAngle": -2.7763673541514322e-05,
+          "minBoardB": 0.042891447740412134,
+          "maxBoardB": 0.042932006903170505
+        },
+        "lastOpen": {
+          "samples": 40,
+          "maxAngle": 0.007776895945053042,
+          "minAngle": -4.334959328922139e-05,
+          "minBoardB": 0.042916687426733824,
+          "maxBoardB": 0.04293216860405676
+        }
+      },
+      "media": {
+        "videoSHA256": "082ed221c2ddc59b0b8baab297eb276d88e04728965e314b2007508723c985ef",
+        "encodeReceiptSHA256": "21cef03563708941c8511efbf7fe985e17c1334c20d3cbfcceee6b57806a4eeb",
+        "orderedRawPngHashesSHA256": "575b143586dc3619aff1c922b2b58e60100b16485a8e556d2ec9b93ac3e599d3",
+        "decodedFrames": 3544,
+        "PTSMaxDeviationMs": 1.9374999999968168,
+        "verifiedExactOrderedRawAndVideo": true
+      }
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-feet-walk-025x",
+      "count": 654,
+      "nativeSpeed": 0.25,
+      "sourceRange": [
+        1.6517578124999999,
+        5.8
+      ],
+      "wallDurationSec": 16.5941278,
+      "expectedPlaybackSec": 16.59296875,
+      "nativeMedianGap": 0.006249999999999645,
+      "nativeMaxGap": 0.012500000000000178,
+      "framesCSVSHA256": "fdc69793a90a5d6fc9c596e12be1080f4df97c58cfdc799c6e0a7bee1dd26978",
+      "serverCSVSHA256": "b516624da6e8bfb7983f9fd2dc0544e5715b80348635eff7e060b74498ccf1ad",
+      "media": {
+        "videoSHA256": "1b1e5c18e4c4c8f12ae17b8f8b456bd0e340e0dd04b9b9a84306b8ae1d7421e0",
+        "encodeReceiptSHA256": "86ec07a8f096d748a754e880a1a05c31e6a338a13619d7512aad95bf9815306c",
+        "orderedRawPngHashesSHA256": "9fe91ebcb858c18596e0a06d2a4cc81024f75bab2b1573d53b3d0884fb5c5651",
+        "decodedFrames": 654,
+        "PTSMaxDeviationMs": 0.7500000000000284,
+        "verifiedExactOrderedRawAndVideo": true
+      }
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-feet-brake-turn-main-025x",
+      "count": 595,
+      "nativeSpeed": 0.25,
+      "sourceRange": [
+        7.150585937500001,
+        10.95
+      ],
+      "wallDurationSec": 15.212214,
+      "expectedPlaybackSec": 15.197656249999994,
+      "nativeMedianGap": 0.005468750000000355,
+      "nativeMaxGap": 0.02226562499999929,
+      "framesCSVSHA256": "59373ebf2e1bb588a2843cbbf8efa9dd949001e099a6afe0a1e53633a8599d16",
+      "serverCSVSHA256": "09ee2f52552e161a675569f07e5926a385a18e0b0a544e3f08c06cd4c5ad81cf",
+      "media": {
+        "videoSHA256": "c24cc6079c7279af134182c3f995a5c80cc7189ebecfd2811871eb4e3bf496eb",
+        "encodeReceiptSHA256": "06838223690f3b122b36cda3fe71aa6f14978fa72df8ff63264185cf6fcf15fe",
+        "orderedRawPngHashesSHA256": "1075b282b8768a195b089e56ad75c9477da67654fd989f7113db4d0943063f1f",
+        "decodedFrames": 595,
+        "PTSMaxDeviationMs": 0.7187500000007674,
+        "verifiedExactOrderedRawAndVideo": true
+      }
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-feet-brake-turn-opposite-025x",
+      "count": 609,
+      "nativeSpeed": 0.25,
+      "sourceRange": [
+        7.1509765625,
+        10.95
+      ],
+      "wallDurationSec": 15.209074601000001,
+      "expectedPlaybackSec": 15.196093749999996,
+      "nativeMedianGap": 0.0044921875000012434,
+      "nativeMaxGap": 0.0126953125,
+      "framesCSVSHA256": "256159a3a0333165b3cad1ae7bd23241ce4581e5614e51222278bc1ad320375b",
+      "serverCSVSHA256": "f695f513c76835e6f72d6e5647c46cc37fe3074e8c16421fb4ae4b53f95f42bf",
+      "media": {
+        "videoSHA256": "2579cb735e70aedc1cb7eb7c83cf44f2d9d5fbf6bd51acb9647fd37e40545a8a",
+        "encodeReceiptSHA256": "c330a39984592cec1a077532d2e05c90f6ffff777302d8935a65970001a74379",
+        "orderedRawPngHashesSHA256": "b8778e86edadd9317840e575b3a0755cd4528c83074a362429c3aec0c0c897f8",
+        "decodedFrames": 609,
+        "PTSMaxDeviationMs": 0.7187500000043201,
+        "verifiedExactOrderedRawAndVideo": true
+      }
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-detail-1x",
+      "count": 199,
+      "nativeSpeed": 1.0,
+      "sourceRange": [
+        10.954687499999999,
+        15.95
+      ],
+      "wallDurationSec": 5.0077783,
+      "expectedPlaybackSec": 4.995312500000001,
+      "nativeMedianGap": 0.01875000000000071,
+      "nativeMaxGap": 0.0859375,
+      "framesCSVSHA256": "4124583c92b6f280a0e733dd969800fab24a0b71dea433da2db38c360e493022",
+      "serverCSVSHA256": "a0b0878d99ff4cd3695e5ebbf69bebf666303af25616f2f0445513e082201d5a",
+      "media": {
+        "videoSHA256": "f5247f3e68d95c195b9b1d832c2405015f8a1b5b1ea62259e36c2fd02b755b03",
+        "encodeReceiptSHA256": "7344f77c15ab6615840d7c7f5f38e6a6f370fee010524501e06c2f541465aec6",
+        "orderedRawPngHashesSHA256": "46e614b017897cbd63ff891e63303bf4ec1bec473aa1bb4a4d2e2f8c145760fc",
+        "decodedFrames": 199,
+        "PTSMaxDeviationMs": 0.5625000000009095,
+        "verifiedExactOrderedRawAndVideo": true
+      }
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-detail-025x",
+      "count": 688,
+      "nativeSpeed": 0.25,
+      "sourceRange": [
+        10.9515625,
+        15.95
+      ],
+      "wallDurationSec": 20.007515598999998,
+      "expectedPlaybackSec": 19.99375,
+      "nativeMedianGap": 0.006445312500000355,
+      "nativeMaxGap": 0.13906249999999964,
+      "framesCSVSHA256": "6daf81426e67f83508e72bfc6e23b604adee603dd7eafcbc34d687ea51fd3ca5",
+      "serverCSVSHA256": "349430f572a2d825d837d424a40ac71c66e89e085c03203c855e553e1aa51d51",
+      "media": {
+        "videoSHA256": "abf98445d791dcac0084dedb05d260595a82ae323b7496bd4050a6007dd4bbda",
+        "encodeReceiptSHA256": "ab4d5a583a0d5b9b0c7247f3151d7645d74b7fde114729f839572bbebbbd9686",
+        "orderedRawPngHashesSHA256": "4e90164f1e731bec343a0a82170af0105c3950dbfa003638154fc7b8e93e69bb",
+        "decodedFrames": 688,
+        "PTSMaxDeviationMs": 0.7500000000000284,
+        "verifiedExactOrderedRawAndVideo": true
+      }
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-smoker-wide-1x",
+      "count": 190,
+      "nativeSpeed": 1.0,
+      "sourceRange": [
+        15.954687499999999,
+        20.75
+      ],
+      "wallDurationSec": 4.8027593,
+      "expectedPlaybackSec": 4.795312500000001,
+      "nativeMedianGap": 0.01796875000000142,
+      "nativeMaxGap": 0.15781249999999858,
+      "framesCSVSHA256": "aa109cc6c2d76d4de6638bd27e90b36bb077823da06234c8e64bd85950b7ed21",
+      "serverCSVSHA256": "1e8f6af163d783778daeb88da1e36b4c37cdac6c7f5f7e90f2f45f5c6a45c71a",
+      "pumpActual": {
+        "samples": 190,
+        "activeRows": 60,
+        "activeAimPassRows": 60,
+        "minThumbSAT": -0.0007715475424498255,
+        "maxThumbSAT": -0.00022923526828141222,
+        "maxHingeB": 2.1696418208505628e-07,
+        "actualBoardOpenAndClosedGapRangeB": [
+          0.030649541864253123,
+          0.04293203171682059
+        ],
+        "firstHold": {
+          "samples": 9,
+          "maxAngle": 8.00000583343876,
+          "minAngle": 7.9887669713619305,
+          "minBoardB": 0.030649541864253123,
+          "maxBoardB": 0.030659957487050464
+        },
+        "secondHold": {
+          "samples": 11,
+          "maxAngle": 5.840038258059534,
+          "minAngle": 5.82692827830872,
+          "minBoardB": 0.03308880464842551,
+          "maxBoardB": 0.03310621895337569
+        },
+        "firstOpen": {
+          "samples": 10,
+          "maxAngle": 0.005110236727018602,
+          "minAngle": 3.716802961406529e-06,
+          "minBoardB": 0.04291291027687891,
+          "maxBoardB": 0.04293191379809363
+        },
+        "between": {
+          "samples": 8,
+          "maxAngle": 0.017538158773350077,
+          "minAngle": -2.7763673440261982e-05,
+          "minBoardB": 0.04289746871430526,
+          "maxBoardB": 0.04293199792609781
+        },
+        "lastOpen": {
+          "samples": 11,
+          "maxAngle": 0.0065351881931920985,
+          "minAngle": -2.9294075714503265e-05,
+          "minBoardB": 0.04291924445358176,
+          "maxBoardB": 0.042931997926098114
+        }
+      },
+      "media": {
+        "videoSHA256": "79583d5ee093a737b29f25814f981004c8f240c7e52f7ea214eb0be028fca3a6",
+        "encodeReceiptSHA256": "ea6d6f31c495645b7b280f8a1d48e151a0fcb2bea4b28ceedfb97707f40e3f2e",
+        "orderedRawPngHashesSHA256": "f90df2abefa16134d228c3b174ef98a7e0d5a097dce50e7fc8592773287df5b1",
+        "decodedFrames": 190,
+        "PTSMaxDeviationMs": 0.5625000000017977,
+        "verifiedExactOrderedRawAndVideo": true
+      }
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-smoker-wide-025x",
+      "count": 720,
+      "nativeSpeed": 0.25,
+      "sourceRange": [
+        15.952343749999999,
+        20.75
+      ],
+      "wallDurationSec": 19.1027885,
+      "expectedPlaybackSec": 19.190625000000004,
+      "nativeMedianGap": 0.006250000000001421,
+      "nativeMaxGap": 0.05820312500000213,
+      "framesCSVSHA256": "fdce2613fe14ea634e117506ddabfa3ca820162b904b48fa12823c0df255ebef",
+      "serverCSVSHA256": "2132e842333ab2b1321c77c1de3bc942044a26f5634a7fe255ed9d4871da3fe0",
+      "pumpActual": {
+        "samples": 720,
+        "activeRows": 239,
+        "activeAimPassRows": 239,
+        "minThumbSAT": -0.0007866501915495538,
+        "maxThumbSAT": -0.00022923526828141222,
+        "maxHingeB": 2.1696418208505628e-07,
+        "actualBoardOpenAndClosedGapRangeB": [
+          0.030649515188179106,
+          0.042932126311914565
+        ],
+        "firstHold": {
+          "samples": 35,
+          "maxAngle": 8.00000583343876,
+          "minAngle": 7.990288481863089,
+          "minBoardB": 0.030649515188179106,
+          "maxBoardB": 0.03065851198989791
+        },
+        "secondHold": {
+          "samples": 44,
+          "maxAngle": 5.840038258059534,
+          "minAngle": 5.824944198598036,
+          "minBoardB": 0.03308880464842551,
+          "maxBoardB": 0.033108872589458826
+        },
+        "firstOpen": {
+          "samples": 34,
+          "maxAngle": 0.007802614034558175,
+          "minAngle": -2.4421606656943595e-05,
+          "minBoardB": 0.04290228761308034,
+          "maxBoardB": 0.042931957461452556
+        },
+        "between": {
+          "samples": 30,
+          "maxAngle": 0.012617073949952484,
+          "minAngle": -2.7763673541514322e-05,
+          "minBoardB": 0.04290717041763714,
+          "maxBoardB": 0.042932006903170505
+        },
+        "lastOpen": {
+          "samples": 36,
+          "maxAngle": 0.008838378899849175,
+          "minAngle": -2.9294075714503265e-05,
+          "minBoardB": 0.042914594633673746,
+          "maxBoardB": 0.042932126311914565
+        }
+      },
+      "media": {
+        "videoSHA256": "197e4e675aa428f2fefac1363f7c0ee036488c08598cae558f71d3a4225d1ee4",
+        "encodeReceiptSHA256": "ebe0b70ca4233c6167eccbe32c19c3e342639425b9eab9d7c6be1d045a692d08",
+        "orderedRawPngHashesSHA256": "95ddb0942ae4d92b6b7d2b2bdaa4b2743d21f4467819a86c8c58fc5e0668315e",
+        "decodedFrames": 720,
+        "PTSMaxDeviationMs": 0.7812499999992895,
+        "verifiedExactOrderedRawAndVideo": true
+      }
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-detail-1x",
+      "count": 131,
+      "nativeSpeed": 1.0,
+      "sourceRange": [
+        16.650781249999998,
+        20.0
+      ],
+      "wallDurationSec": 3.366711101,
+      "expectedPlaybackSec": 3.349218750000002,
+      "nativeMedianGap": 0.022656249999997158,
+      "nativeMaxGap": 0.07343750000000071,
+      "framesCSVSHA256": "783b674c44e0c089ec0eb12dfd3ddfbc91fb2a36a684f8072f4f98f593e9374d",
+      "serverCSVSHA256": "f6c7064f120a9912929da92566e31d08f93a8b95cda2f1ed0b3748244082f883",
+      "pumpActual": {
+        "samples": 131,
+        "activeRows": 58,
+        "activeAimPassRows": 58,
+        "minThumbSAT": -0.00077349245481486,
+        "maxThumbSAT": -0.0003220657908775647,
+        "maxHingeB": 1.8848643641722294e-07,
+        "actualBoardOpenAndClosedGapRangeB": [
+          0.03064951568485699,
+          0.04293216860405676
+        ],
+        "firstHold": {
+          "samples": 9,
+          "maxAngle": 7.999993258938147,
+          "minAngle": 7.998935947840965,
+          "minBoardB": 0.03064951568485699,
+          "maxBoardB": 0.0306504872436816
+        },
+        "secondHold": {
+          "samples": 9,
+          "maxAngle": 5.840038258059534,
+          "minAngle": 5.839146071822746,
+          "minBoardB": 0.03308880464842551,
+          "maxBoardB": 0.033089990132018174
+        },
+        "firstOpen": {
+          "samples": 9,
+          "maxAngle": 0.005246827849873625,
+          "minAngle": -4.3212845159956714e-06,
+          "minBoardB": 0.042912355100623904,
+          "maxBoardB": 0.042931967328191885
+        },
+        "between": {
+          "samples": 7,
+          "maxAngle": 2.097714118320937e-05,
+          "minAngle": -2.7763673440261982e-05,
+          "minBoardB": 0.04293189127477957,
+          "maxBoardB": 0.04293199792609781
+        },
+        "lastOpen": {
+          "samples": 10,
+          "maxAngle": 0.001832569583610777,
+          "minAngle": -4.334959328922139e-05,
+          "minBoardB": 0.04292832972871364,
+          "maxBoardB": 0.04293216860405676
+        }
+      },
+      "media": {
+        "videoSHA256": "39475c55fc71639f2edcd5ea5107960934d2b9ec9da25b6735989ca8152b3ce3",
+        "encodeReceiptSHA256": "b09209b7727616f3b08f86b8c800a81cb395446e3a35861bdbcfffab722fc123",
+        "orderedRawPngHashesSHA256": "aa72ee374dda5168301ce1db66eda7228922e2098ccc6053fc7c31e59d71fd62",
+        "decodedFrames": 131,
+        "PTSMaxDeviationMs": 0.5000000000021654,
+        "verifiedExactOrderedRawAndVideo": true
+      }
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-detail-025x",
+      "count": 439,
+      "nativeSpeed": 0.25,
+      "sourceRange": [
+        16.651757812499998,
+        20.0
+      ],
+      "wallDurationSec": 13.401194901,
+      "expectedPlaybackSec": 13.392968750000009,
+      "nativeMedianGap": 0.006445312500002132,
+      "nativeMaxGap": 0.080078125,
+      "framesCSVSHA256": "8371ed5e28413d8ae664c772f82b1b74bc3c2d861d6a09561ecc2cddef9e7f57",
+      "serverCSVSHA256": "8e0280cef355fdb046a138735816201aeea30f39cd5e11ce90977e364e892b53",
+      "pumpActual": {
+        "samples": 439,
+        "activeRows": 162,
+        "activeAimPassRows": 162,
+        "minThumbSAT": -0.0007870180227605855,
+        "maxThumbSAT": -0.00027897172306369164,
+        "maxHingeB": 2.1696418195704993e-07,
+        "actualBoardOpenAndClosedGapRangeB": [
+          0.030649515188179106,
+          0.04293216860405676
+        ],
+        "firstHold": {
+          "samples": 38,
+          "maxAngle": 8.00000583343876,
+          "minAngle": 7.988045151390331,
+          "minBoardB": 0.030649515188179106,
+          "maxBoardB": 0.030660599091800977
+        },
+        "secondHold": {
+          "samples": 16,
+          "maxAngle": 5.840038258059534,
+          "minAngle": 5.82431885979112,
+          "minBoardB": 0.033088826069927385,
+          "maxBoardB": 0.03310967952570017
+        },
+        "firstOpen": {
+          "samples": 39,
+          "maxAngle": 0.007653504122943744,
+          "minAngle": -9.314752363209777e-06,
+          "minBoardB": 0.042902847342664065,
+          "maxBoardB": 0.04293198370078961
+        },
+        "between": {
+          "samples": 30,
+          "maxAngle": 0.011296799188723838,
+          "minAngle": -2.7763673541514322e-05,
+          "minBoardB": 0.04290970647102154,
+          "maxBoardB": 0.042932006903170505
+        },
+        "lastOpen": {
+          "samples": 36,
+          "maxAngle": 0.007290424969886189,
+          "minAngle": -4.586229689529375e-05,
+          "minBoardB": 0.04291757247362973,
+          "maxBoardB": 0.04293216860405676
+        }
+      },
+      "media": {
+        "videoSHA256": "92500a1c92b0f3bafae6471824f31f12b014c71b33b9d3cdffc7b12bf3d5abf5",
+        "encodeReceiptSHA256": "8e0e9530a519890330bcb2d9f99891fa4836ec4e37b3c54763796bf472dc5014",
+        "orderedRawPngHashesSHA256": "94fae4764633b17a3611644d2951a443a1b9af6b2fbaea55b668e6bb1bf5cfd4",
+        "decodedFrames": 439,
+        "PTSMaxDeviationMs": 0.6562500000022453,
+        "verifiedExactOrderedRawAndVideo": true
+      }
+    }
+  ],
+  "verifiedMedia": 15,
+  "routes": [
+    {
+      "take": "Ada-R3-A-c2ed94b4-path-main-1x",
+      "serverDelta": [
+        0.0,
+        0.0,
+        2.645999953150749
+      ],
+      "yawDeltaServerEntityConvention": -54.0,
+      "yawDeltaClientRoot": 54.0,
+      "fixedCameraPositions": 1,
+      "serverSamples": 220,
+      "nativeClientDelta": [
+        0.0,
+        0.0,
+        2.645999953150749
+      ],
+      "phases": [
+        {
+          "phase": "start",
+          "n": 25,
+          "sourceRange": [
+            1.7,
+            2.9
+          ],
+          "distanceZ": 0.14061595499515533,
+          "firstVelocity": 3.999984983238388e-06,
+          "lastVelocity": 0.48291638493538075,
+          "minimumVelocity": 3.999984983238388e-06,
+          "maximumVelocity": 0.48291638493538075,
+          "yawDelta": 0.0
+        },
+        {
+          "phase": "gait",
+          "n": 88,
+          "sourceRange": [
+            2.9,
+            7.25
+          ],
+          "distanceZ": 2.2679998725652695,
+          "firstVelocity": 0.5213788151741,
+          "lastVelocity": 0.5213785171508808,
+          "minimumVelocity": 0.5213773250579853,
+          "maximumVelocity": 0.5213809013366718,
+          "yawDelta": 0.0
+        },
+        {
+          "phase": "brake",
+          "n": 25,
+          "sourceRange": [
+            7.25,
+            8.45
+          ],
+          "distanceZ": 0.2373841255903244,
+          "firstVelocity": 0.5020410567522067,
+          "lastVelocity": 0.001250207424163845,
+          "minimumVelocity": 0.001250207424163845,
+          "maximumVelocity": 0.5020410567522067,
+          "yawDelta": 0.0
+        },
+        {
+          "phase": "turn",
+          "n": 51,
+          "sourceRange": [
+            8.45,
+            10.95
+          ],
+          "distanceZ": 0.0,
+          "firstVelocity": 0.0,
+          "lastVelocity": 0.0,
+          "minimumVelocity": 0.0,
+          "maximumVelocity": 0.0,
+          "yawDelta": -54.0
+        }
+      ]
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-path-opposite-1x",
+      "serverDelta": [
+        0.0,
+        0.0,
+        2.645999953150749
+      ],
+      "yawDeltaServerEntityConvention": 54.0,
+      "yawDeltaClientRoot": -54.0,
+      "fixedCameraPositions": 1,
+      "serverSamples": 220,
+      "nativeClientDelta": [
+        0.0,
+        0.0,
+        2.645999953150749
+      ],
+      "phases": [
+        {
+          "phase": "start",
+          "n": 25,
+          "sourceRange": [
+            1.7,
+            2.9
+          ],
+          "distanceZ": 0.14061595499515533,
+          "firstVelocity": 3.999984983238388e-06,
+          "lastVelocity": 0.48291638493538075,
+          "minimumVelocity": 3.999984983238388e-06,
+          "maximumVelocity": 0.48291638493538075,
+          "yawDelta": 0.0
+        },
+        {
+          "phase": "gait",
+          "n": 88,
+          "sourceRange": [
+            2.9,
+            7.25
+          ],
+          "distanceZ": 2.2679998725652695,
+          "firstVelocity": 0.5213788151741,
+          "lastVelocity": 0.5213785171508808,
+          "minimumVelocity": 0.5213773250579853,
+          "maximumVelocity": 0.5213809013366718,
+          "yawDelta": 0.0
+        },
+        {
+          "phase": "brake",
+          "n": 25,
+          "sourceRange": [
+            7.25,
+            8.45
+          ],
+          "distanceZ": 0.2373841255903244,
+          "firstVelocity": 0.5020410567522067,
+          "lastVelocity": 0.001250207424163845,
+          "minimumVelocity": 0.001250207424163845,
+          "maximumVelocity": 0.5020410567522067,
+          "yawDelta": 0.0
+        },
+        {
+          "phase": "turn",
+          "n": 51,
+          "sourceRange": [
+            8.45,
+            10.95
+          ],
+          "distanceZ": 0.0,
+          "firstVelocity": 0.0,
+          "lastVelocity": 0.0,
+          "minimumVelocity": 0.0,
+          "maximumVelocity": 0.0,
+          "yawDelta": 54.0
+        }
+      ]
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-path-main-025x",
+      "serverDelta": [
+        0.0,
+        0.0,
+        2.645999953150749
+      ],
+      "yawDeltaServerEntityConvention": -54.0,
+      "yawDeltaClientRoot": 54.0,
+      "fixedCameraPositions": 1,
+      "serverSamples": 877,
+      "nativeClientDelta": [
+        0.0,
+        0.0,
+        2.645999953150749
+      ],
+      "phases": [
+        {
+          "phase": "start",
+          "n": 97,
+          "sourceRange": [
+            1.7,
+            2.9
+          ],
+          "distanceZ": 0.14061595499515533,
+          "firstVelocity": 0.0,
+          "lastVelocity": 0.502960681915294,
+          "minimumVelocity": 0.0,
+          "maximumVelocity": 0.502960681915294,
+          "yawDelta": 0.0
+        },
+        {
+          "phase": "gait",
+          "n": 349,
+          "sourceRange": [
+            2.9,
+            7.25
+          ],
+          "distanceZ": 2.2679998725652695,
+          "firstVelocity": 0.521379522979252,
+          "lastVelocity": 0.5213785171508715,
+          "minimumVelocity": 0.5213737487792894,
+          "maximumVelocity": 0.5213832855224906,
+          "yawDelta": 0.0
+        },
+        {
+          "phase": "brake",
+          "n": 97,
+          "sourceRange": [
+            7.25,
+            8.45
+          ],
+          "distanceZ": 0.2373841255903244,
+          "firstVelocity": 0.512534715235226,
+          "lastVelocity": 0.00035285949707033256,
+          "minimumVelocity": 0.00035285949707033256,
+          "maximumVelocity": 0.512534715235226,
+          "yawDelta": 0.0
+        },
+        {
+          "phase": "turn",
+          "n": 201,
+          "sourceRange": [
+            8.45,
+            10.95
+          ],
+          "distanceZ": 0.0,
+          "firstVelocity": 0.0,
+          "lastVelocity": 0.0,
+          "minimumVelocity": 0.0,
+          "maximumVelocity": 0.0,
+          "yawDelta": -54.0
+        }
+      ]
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-path-opposite-025x",
+      "serverDelta": [
+        0.0,
+        0.0,
+        2.645999953150749
+      ],
+      "yawDeltaServerEntityConvention": 54.0,
+      "yawDeltaClientRoot": -54.0,
+      "fixedCameraPositions": 1,
+      "serverSamples": 877,
+      "nativeClientDelta": [
+        0.0,
+        0.0,
+        2.645999953150749
+      ],
+      "phases": [
+        {
+          "phase": "start",
+          "n": 97,
+          "sourceRange": [
+            1.7,
+            2.9
+          ],
+          "distanceZ": 0.14061595499515533,
+          "firstVelocity": 0.0,
+          "lastVelocity": 0.502960681915294,
+          "minimumVelocity": 0.0,
+          "maximumVelocity": 0.502960681915294,
+          "yawDelta": 0.0
+        },
+        {
+          "phase": "gait",
+          "n": 349,
+          "sourceRange": [
+            2.9,
+            7.25
+          ],
+          "distanceZ": 2.2679998725652695,
+          "firstVelocity": 0.521379522979252,
+          "lastVelocity": 0.5213785171508715,
+          "minimumVelocity": 0.5213737487792894,
+          "maximumVelocity": 0.5213832855224906,
+          "yawDelta": 0.0
+        },
+        {
+          "phase": "brake",
+          "n": 97,
+          "sourceRange": [
+            7.25,
+            8.45
+          ],
+          "distanceZ": 0.2373841255903244,
+          "firstVelocity": 0.512534715235226,
+          "lastVelocity": 0.00035285949707033256,
+          "minimumVelocity": 0.00035285949707033256,
+          "maximumVelocity": 0.512534715235226,
+          "yawDelta": 0.0
+        },
+        {
+          "phase": "turn",
+          "n": 201,
+          "sourceRange": [
+            8.45,
+            10.95
+          ],
+          "distanceZ": 0.0,
+          "firstVelocity": 0.0,
+          "lastVelocity": 0.0,
+          "minimumVelocity": 0.0,
+          "maximumVelocity": 0.0,
+          "yawDelta": 54.0
+        }
+      ]
+    }
+  ]
+}

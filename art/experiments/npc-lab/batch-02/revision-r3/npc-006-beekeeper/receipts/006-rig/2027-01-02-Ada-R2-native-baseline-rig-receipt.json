@@ -1,0 +1,111 @@
+{
+  "npc": "LAB-006 Ada beekeeper",
+  "revision": "R3",
+  "candidate": "R2 immutable V6 reference; fresh native-export baseline",
+  "role": "rig",
+  "model": "not confirmed",
+  "verdict": "TECHNICAL_RUNTIME_EXPORT_BASELINE_READY_NOT_NATIVE_PASS",
+  "ownerApproval": "NOT_GRANTED",
+  "r2Commit": "3f6e48d31a78221a6c4a96b60d4c76775ac5e0aa",
+  "source": "scratch/ada-R2-native-baseline-20270102/git-exact/art/experiments/npc-lab/batch-02/revision-r2/npc-006-beekeeper",
+  "blendSHA256": "d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82",
+  "shapeUVSHA256": "a81fdb71053b196756a2f461ecc5d827617a566ba9c900a2144e5f8630f9ef82",
+  "atlasSHA256": "a6598122c6feb9043e3331cb12ef3d779d3f7e6f7050038c0e7efad3b70e7eae",
+  "motionSHA256": "0d0bc130d1524b783c19782f286a802323c88f3ab29d11d2abfff96eb8ef569d",
+  "originalExport": {
+    "path": "scratch/ada-R2-native-baseline-20270102/runtime",
+    "poseSHA256": "3d66bb25f471ca7d5c28ab4277dfcb65be5952d9536cd8fb9a8210e2c68f1425",
+    "originalContractSHA256": "119be26f476f083c99c0909c2db51f16fd50fe019dd91c081631edd62939c0ab",
+    "auditSHA256": "fd28e46dda0cd44e340bd3b5b27c83f60a8d7742172cb2f2cc0a5f7efa86a8c6",
+    "blender": "5.2.2 LTS (original source reopened read-only, no resave)",
+    "rigidCuboids": 192,
+    "bones": 23,
+    "faceUVs": 1152,
+    "landmarks": 18,
+    "clips": 7,
+    "bakedFrames": 948,
+    "comparedVertices": 53760,
+    "maxEvaluatedVertexErrorBlocks": 2.4755668231600746e-7
+  },
+  "augmentedSeparate": {
+    "path": "scratch/ada-R2-native-baseline-20270102/runtime-augmented",
+    "poseSHA256": "9648b4b28708d0173266585b14d08420159145c1e6d393dab56b064cb127aabf",
+    "contractSHA256": "532c542004e76dce469bf9821bc22bf452f398347ab38d125be6a2db7b0526cc",
+    "auditSHA256": "b733dcb404cb35167ddbd65191360204b92fe26c5a20577656a3a66f2a9b3c58",
+    "actualLandmarks": 649,
+    "originalMarksPreserved": 18,
+    "strictAllOtherPoseKeysIdentical": true
+  },
+  "jointAudit": {
+    "path": "scratch/ada-R2-native-baseline-20270102/baseline-joint-ray-audit.json",
+    "sha256": "f5de142c9ed1db96e0c35b902ea6dda383205c456f9e172e925676ea51b26c8d",
+    "maxRigidPivotB": 3.140893614096461e-7,
+    "authoredPelvisOffsetB": 0.06306984080791449,
+    "broadRayWarning": [
+      [
+        "knee",
+        0.15589173724291305,
+        "walk",
+        "r",
+        1.14583333
+      ],
+      [
+        "ankle",
+        0.1388375657269823,
+        "turn",
+        "l",
+        0.6875
+      ],
+      [
+        "elbow",
+        0.1843313529248704,
+        "work_bellows",
+        "r",
+        0.83333333
+      ]
+    ],
+    "limit": "Broad rays include peripheral and same-bone decorative intervals; independent geometry core crossbone and target review needed."
+  },
+  "propAudit": {
+    "path": "scratch/ada-R2-native-baseline-20270102/baseline-prop-audit.json",
+    "sha256": "fb89e6cf3e4d506a6c065bfa2b33d3243726a67c5ea6ba6d6016b14453f1cb0a",
+    "samples": 948,
+    "bothGripAllOverlap": true,
+    "thumbPadSATRangeB": [
+      -0.0007873124794902583,
+      -0.0005667491514031349
+    ],
+    "combHeadMinB": 0.1593747711996335,
+    "smokerHeadMinB": 0.28562092495659147,
+    "toolSeparationMinB": 0.5767359081082253,
+    "toolFloorMinB": 0.44595951693749997,
+    "firstStrokeClosingDeg": 7.99999969100168,
+    "secondStrokeClosingDeg": 5.839997244207659,
+    "boardGapRangeB": [
+      0.030649486684126207,
+      0.04293205628603089
+    ],
+    "hingeDriftB": 1.7642002423997793e-7,
+    "activeNozzleAimToCombDot": [
+      0.9608896416935356,
+      0.9632898828413663
+    ],
+    "activeNozzleAimToFaceDot": [
+      0.5612254723841966,
+      0.6175316397592683
+    ],
+    "sourceOnly": true
+  },
+  "referenceReview": {
+    "approvedDContactSheetSHA256": "1ca692f87dbd6a96e0c60f37b2b8dbd7e69d227c3e37542d996e2d3b905a458e",
+    "originalR2SheetSHA256": "01483d3f323bbaf41ee3392284ffcdf15a9e5df46044e4d41cc939aa572aad12",
+    "originalR2VideosSHA256": [
+      "0b64459361f3bbbc841a9704ba52ce42bc76cce09734e2551f772c9c34c834d1",
+      "627e93298844b4d9279bb28e930d665983b3cd1b57a169ba713398060c3827eb",
+      "3ca4e75fb6bffd72e35555894c7b98a75912d23db985b23e1bd5922973dc104e"
+    ],
+    "observed": "Approved D references actual weighted handling and deliberate grip transitions. Original Workbench 1×/.25× source sample calm, bent older field worker stance, straw brim/veil and separate wax comb and smoker, comb inspection and two unequal bellows strokes. Preserve independent smoker/bellows/anatomical pump thumb; no smoke/bee claim."
+  },
+  "gameRendered": false,
+  "notes": "Original baseline and distinct augmented export only. R2 unchanged; no game launch/activation; no owner approval. Need actual MC target and QA."
+}

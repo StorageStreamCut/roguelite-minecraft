@@ -1,0 +1,63 @@
+{
+  "scope": "Ada A turn-only source, no game/owner approval",
+  "originalMotionSHA256": "0d0bc130d1524b783c19782f286a802323c88f3ab29d11d2abfff96eb8ef569d",
+  "motionSHA256": "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+  "sourceShapeUVSHA256": "a81fdb71053b196756a2f461ecc5d827617a566ba9c900a2144e5f8630f9ef82",
+  "originalChoreographSHA256": "e97858d1840de25dcf7a02600da56d42cbd43e05c1f3e5b1d9085351ddb9e0db",
+  "adapterSHA256": "b84e1f6119e5a8c73c6e5d7b4171481ea3974326fe074caa33693f8dcc54bf7b",
+  "pureRadiusCheckSHA256": "ba04fa33894671fb5b399ff65618577c2e2297f4bd36c8bbf1c54a3b5dff9bd1",
+  "originalSixOtherClipsExact": true,
+  "playlistExactlyRetained": true,
+  "originalRegenerationExactlyRetained": {
+    "idle": true,
+    "start": true,
+    "walk": true,
+    "stop": true,
+    "turn": true,
+    "inspect_comb": true,
+    "work_bellows": true
+  },
+  "intermediatePlantedRadialOffsetD": 0.25,
+  "intermediatePlantedRadialOffsetBlocks": 0.015625,
+  "method": "Original left-first three calm steps, +54 degrees unchanged trajectory, left radial outward offset eases first swing .09-.36, fixed planted .36-.70, retracts with last swing .70-.94; no extra lift. Opposite mirrors two IK chains and turn lead/sway only; left comb and right smoker remain assigned. Exact endpoints.",
+  "turns": {
+    "turn": {
+      "frames": 101,
+      "duration": 2.5,
+      "yawEnd": 54.0,
+      "rootTrajectoryRetainedOrMirroredExactly": true,
+      "exactInitialAndFinalPose": true,
+      "IKReachErrors": [],
+      "changedJointMaxEulerDifferenceVsOriginalDegrees": {
+        "thigh_l": 1.4177587002025411,
+        "shin_l": 0.6645522983934354,
+        "shoe_l": 1.4082018819402287
+      },
+      "maxPelvisAdjustmentD": 0.0
+    },
+    "turn_right": {
+      "frames": 101,
+      "duration": 2.5,
+      "yawEnd": -54.0,
+      "rootTrajectoryRetainedOrMirroredExactly": true,
+      "exactInitialAndFinalPose": true,
+      "IKReachErrors": [],
+      "changedJointMaxEulerDifferenceVsOriginalDegrees": {
+        "thigh_l": 21.352105104117957,
+        "lower_r": 13.176982489071618,
+        "torso": 11.701938471894305,
+        "shoe_r": 24.7720083800991,
+        "lower_l": 11.148829830852206,
+        "shin_l": 36.137884733532765,
+        "shoe_l": 25.34470104556966,
+        "upper_l": 15.29971917905358,
+        "shin_r": 36.04444056128768,
+        "thigh_r": 20.768580190571527,
+        "upper_r": 15.234291893507883,
+        "head": 20.33,
+        "pelvis": 4.488465216530033
+      },
+      "maxPelvisAdjustmentD": 0.96
+    }
+  }
+}

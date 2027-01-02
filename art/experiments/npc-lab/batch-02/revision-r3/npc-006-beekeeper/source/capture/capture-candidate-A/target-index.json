@@ -1,0 +1,1079 @@
+{
+  "scope": "exact Ada R3 A native target only; no owner approval",
+  "identity": {
+    "scope": "isolated Ada exact R3-A target-only native install; old files backed up; no client or server started",
+    "asset": "Ada-R3-A-c2ed94b4",
+    "takeKeyPrefix": "Ada-R3-A-c2ed94b4-",
+    "sourceBlendSHA256": "c2ed94b4183a11ad79448b71a523e50b594b819984aca56c0094be26348306d6",
+    "motionSHA256": "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+    "poseSHA256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+    "atlasSHA256": "a6598122c6feb9043e3331cb12ef3d779d3f7e6f7050038c0e7efad3b70e7eae",
+    "jarSHA256": "13eaea6083df51f86df60a52b7ed5961b0a0487c4f430aca9033b5f950681375",
+    "previousFiles": {
+      "active.txt": "d72ef0278f69d0932a65f28032b0e2c618d20a2e532a7d9cafe8227e4072c9f6",
+      "take.json": "66058aa9f1d84aba978b50d144a73a05f3ef27bbf646d3298031e84968f67091",
+      "client/mods/lastcitadel-0.1.0.jar": "13eaea6083df51f86df60a52b7ed5961b0a0487c4f430aca9033b5f950681375",
+      "server/mods/lastcitadel-0.1.0.jar": "13eaea6083df51f86df60a52b7ed5961b0a0487c4f430aca9033b5f950681375",
+      "client/config/iris.properties": "7eba710aebb379ac0685a0a4a44702a8d882466932c7649e861710591e7289d0",
+      "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+      "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+      "logs/client.console.log": "e0ff7b4d20b9b7c70fae54cc46587aa1b1b63ec7d81d5d80dc77d3012f67b69d",
+      "logs/server.console.log": "305d947f6451c47dc7febf376919a2e7acf9d190cbb5549e2c652a0d2c75d312",
+      "evidence/client-process.json": "b372e40233ad2d7af14b3963fe5aa1fb89d351ff6218e77cc5411536c4b091b5",
+      "evidence/server-process.json": "453865ba2d194276af433fcbc5edd44f7bd399ca1c10604c0a2c23efe6e164cc"
+    },
+    "plainShaderProfile": true
+  },
+  "targets": [
+    {
+      "take": "Ada-R3-A-c2ed94b4-turn-sole-worst-original-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 9.3875,
+      "actual": 9.3875,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-turn-sole-worst-original-feet\\00001.png",
+      "sha256": "5b10d825132ea1942650f67509f1a5ee4a9554268eb33d0865998b4154f0ff66",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-turn-sole-worst-original-ada-feet-detail",
+      "variant": "main",
+      "view": "ada-feet-detail",
+      "target": 9.3875,
+      "actual": 9.3875,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-turn-sole-worst-original-ada-feet-detail\\00001.png",
+      "sha256": "6c2c2f629a010be17a387d8a964b2647b21f92f62104bb4dc643feaf708bf4c5",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-turn-sole-worst-original-ada-path",
+      "variant": "main",
+      "view": "ada-path",
+      "target": 9.3875,
+      "actual": 9.3875,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-turn-sole-worst-original-ada-path\\00001.png",
+      "sha256": "c5c4659351b25b7b0d5bff9bf8edd096d341f4995e3337912bdb04d7241eb612",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-turn-approach-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 9.25,
+      "actual": 9.25,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-turn-approach-feet\\00002.png",
+      "sha256": "ab09986bf0a92803409a8975e2d45b0e39c1d1ceb5ab426456a5b8591070fd64",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-turn-approach-ada-feet-detail",
+      "variant": "main",
+      "view": "ada-feet-detail",
+      "target": 9.25,
+      "actual": 9.25,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-turn-approach-ada-feet-detail\\00001.png",
+      "sha256": "ec852af2c1533102dff52b25780637ea7b7f4017e8b025bac2e825548266f19d",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-turn-separation-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 9.7,
+      "actual": 9.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-turn-separation-feet\\00001.png",
+      "sha256": "e03b0432f3896964ff79f7be5adaad6177e5a8964478b9aa021910432170998c",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-turn-separation-ada-feet-detail",
+      "variant": "main",
+      "view": "ada-feet-detail",
+      "target": 9.7,
+      "actual": 9.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-turn-separation-ada-feet-detail\\00001.png",
+      "sha256": "0b46b132cbe7179d90f7711053f9760e170ab84e54501f6722f56ed219eaf772",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-ankle-turn-r-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 9.866666667,
+      "actual": 9.866666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-ankle-turn-r-feet\\00002.png",
+      "sha256": "27db27e2ad0c79849973279873d67713b5d47a5d89ff4e574a80158b9ac0f822",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-ankle-turn-r-ada-feet-detail",
+      "variant": "main",
+      "view": "ada-feet-detail",
+      "target": 9.866666667,
+      "actual": 9.866666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-ankle-turn-r-ada-feet-detail\\00002.png",
+      "sha256": "72908a9b4aea98a188c67800fba11ab1a26b038e919c434a6d1cd5f4b315d97a",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-ankle-turn-l-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 10.554166667,
+      "actual": 10.554166667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-ankle-turn-l-feet\\00002.png",
+      "sha256": "61a9f525965c5229530a8fdd0dddc1c1d2ffe60fb8c51af25435b94de1def525",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-ankle-turn-l-ada-feet-detail",
+      "variant": "main",
+      "view": "ada-feet-detail",
+      "target": 10.554166667,
+      "actual": 10.554166667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-ankle-turn-l-ada-feet-detail\\00001.png",
+      "sha256": "f6055f681784ac12433c122f657dd5a65a41872199e2b5a53db388b64f2e2045",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-opposite-turn-sole-worst-original-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 9.3875,
+      "actual": 9.3875,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-opposite-turn-sole-worst-original-feet\\00001.png",
+      "sha256": "3ff04d4668ec307894f65f50988da06f5494d54d15f049e1f4704d3261ec0dae",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-opposite-turn-sole-worst-original-ada-feet-detail",
+      "variant": "turn_right",
+      "view": "ada-feet-detail",
+      "target": 9.3875,
+      "actual": 9.3875,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-opposite-turn-sole-worst-original-ada-feet-detail\\00001.png",
+      "sha256": "5921bd3691c4435bd2baa7b665bafff9ec1c2dfe002fa8f141bd9552132b2f5e",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-opposite-turn-sole-worst-original-ada-path",
+      "variant": "turn_right",
+      "view": "ada-path",
+      "target": 9.3875,
+      "actual": 9.3875,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-opposite-turn-sole-worst-original-ada-path\\00001.png",
+      "sha256": "02df8c6be4279a284b2ebcb4b2dfa283e7120593c06ffe4a6a3239c43553f739",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-opposite-turn-approach-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 9.25,
+      "actual": 9.25,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-opposite-turn-approach-feet\\00001.png",
+      "sha256": "2454254f7b201d34224d8f6e24251f8d82d6abc9330a1bc56c6295efa0a072d1",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-opposite-turn-approach-ada-feet-detail",
+      "variant": "turn_right",
+      "view": "ada-feet-detail",
+      "target": 9.25,
+      "actual": 9.25,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-opposite-turn-approach-ada-feet-detail\\00001.png",
+      "sha256": "154bd9bcdf971701e76c7e8b01491dab567cc960b2c6f32f104d4ed4bd78989c",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-opposite-turn-separation-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 9.7,
+      "actual": 9.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-opposite-turn-separation-feet\\00001.png",
+      "sha256": "e4472b1fe9ce2236d76b892b30def52ab487191d5d97704621686be04458a619",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-opposite-turn-separation-ada-feet-detail",
+      "variant": "turn_right",
+      "view": "ada-feet-detail",
+      "target": 9.7,
+      "actual": 9.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-opposite-turn-separation-ada-feet-detail\\00001.png",
+      "sha256": "0a7556a960353c8bf1c290fac6ccdc9816612964fa42c42101cbfdd8f0757a06",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-opposite-ankle-turn-r-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 9.866666667,
+      "actual": 9.866666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-opposite-ankle-turn-r-feet\\00001.png",
+      "sha256": "365388ff4924586169b0b2841bba58920473c1d2f711a866f4a7bafd794ea157",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-opposite-ankle-turn-r-ada-feet-detail",
+      "variant": "turn_right",
+      "view": "ada-feet-detail",
+      "target": 9.866666667,
+      "actual": 9.866666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-opposite-ankle-turn-r-ada-feet-detail\\00001.png",
+      "sha256": "db126626a37574511c4e6f156a3b27ee165e177f2097571ec2b2361d7b48df3a",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-opposite-ankle-turn-l-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 10.554166667,
+      "actual": 10.554166667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-opposite-ankle-turn-l-feet\\00001.png",
+      "sha256": "3ff902a7e566775ec311316706244d1abe660d6623058e221e756fa63c4577d9",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-opposite-ankle-turn-l-ada-feet-detail",
+      "variant": "turn_right",
+      "view": "ada-feet-detail",
+      "target": 10.554166667,
+      "actual": 10.554166667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-opposite-ankle-turn-l-ada-feet-detail\\00001.png",
+      "sha256": "49d4e73a7ba065cc0da1477aa84fab47f80479dea3230fe577a8b5c40db21afe",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-walk-knee-r-front",
+      "variant": "main",
+      "view": "front",
+      "target": 4.066666667,
+      "actual": 4.066666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-walk-knee-r-front\\00002.png",
+      "sha256": "3b5f010f669c06281c5b09a63e59cbc64856dabedc31bfc70b422bde7d18ab89",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-walk-knee-r-three",
+      "variant": "main",
+      "view": "three",
+      "target": 4.066666667,
+      "actual": 4.066666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-walk-knee-r-three\\00002.png",
+      "sha256": "03b7883c13570ff7c094741842c8250d7099f3c2393ec40f5496ade5169c71c8",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-walk-knee-r-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 4.066666667,
+      "actual": 4.066666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-walk-knee-r-feet\\00002.png",
+      "sha256": "bec833e34aa604f733f609b5a919875b3389d888df618cc474e9ff27f9b531c9",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-walk-knee-l-front",
+      "variant": "main",
+      "view": "front",
+      "target": 3.345833333,
+      "actual": 3.345833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-walk-knee-l-front\\00001.png",
+      "sha256": "b30732acb773190939c4eeee14486504461f9fc3ec987d9971b2c8feb3c4edd6",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-walk-knee-l-three",
+      "variant": "main",
+      "view": "three",
+      "target": 3.345833333,
+      "actual": 3.345833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-walk-knee-l-three\\00002.png",
+      "sha256": "ded069e78cd3a6c8d2f609488c39e89cef91181ab9615e21126dd19d86a08da4",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-walk-knee-l-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 3.345833333,
+      "actual": 3.345833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-walk-knee-l-feet\\00001.png",
+      "sha256": "a472a1f6a4e3ec9d5a8b470c3c11a9ceaa176692f4f0fc01373d7badbd31f929",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-ankle-walk-r-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 3.983333333,
+      "actual": 3.983333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-ankle-walk-r-feet\\00001.png",
+      "sha256": "67b6f717e5ff924d9177fe68e4e788495dd7094ac34d2fa4efc1493addb1c822",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-ankle-walk-r-ada-feet-detail",
+      "variant": "main",
+      "view": "ada-feet-detail",
+      "target": 3.983333333,
+      "actual": 3.983333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-ankle-walk-r-ada-feet-detail\\00002.png",
+      "sha256": "46c255940a568c8e385f3814a0edc01df03e4e2fdd57eba7618f78d2ed9a2289",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-ankle-walk-l-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 3.275,
+      "actual": 3.275,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-ankle-walk-l-feet\\00001.png",
+      "sha256": "bf238e2b548630c50793a030d1b05af43d7924bde2ffe3aac33b79cecd277f5a",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-ankle-walk-l-ada-feet-detail",
+      "variant": "main",
+      "view": "ada-feet-detail",
+      "target": 3.275,
+      "actual": 3.275,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-ankle-walk-l-ada-feet-detail\\00002.png",
+      "sha256": "11b5455ee56e23bfeb21013639e787331d47bd265cb2b27d01f32b0881337252",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-ankle-brake-l-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 7.75,
+      "actual": 7.75,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-ankle-brake-l-feet\\00001.png",
+      "sha256": "29e69ac65fe5e71a196716e157848d31c992735a8570ff529829023661596092",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-ankle-brake-l-ada-feet-detail",
+      "variant": "main",
+      "view": "ada-feet-detail",
+      "target": 7.75,
+      "actual": 7.75,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-ankle-brake-l-ada-feet-detail\\00001.png",
+      "sha256": "35157043560f892ef03b149c4db5c92720e768281871ac5a26ea96ad344bf501",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-inspect-l-original-front",
+      "variant": "main",
+      "view": "front",
+      "target": 12.254166667,
+      "actual": 12.254166667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-original-front\\00001.png",
+      "sha256": "7a85a46edd26bf755aa2d7a70559859f037cc32b784e0aa0f3c35ccde9a83975",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-inspect-l-original-back",
+      "variant": "main",
+      "view": "back",
+      "target": 12.254166667,
+      "actual": 12.254166667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-original-back\\00001.png",
+      "sha256": "5789e5f58e56dcc578910aef6d3b99538a2c37acc8060b359fce947c9b581562",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-inspect-l-original-ada-comb",
+      "variant": "main",
+      "view": "ada-comb",
+      "target": 12.254166667,
+      "actual": 12.254166667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-original-ada-comb\\00001.png",
+      "sha256": "47aa0e2f8b935fc6635fa34adc5af2338f419e81313b252cfb223140307b6930",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-inspect-l-original-ada-comb-alt",
+      "variant": "main",
+      "view": "ada-comb-alt",
+      "target": 12.254166667,
+      "actual": 12.254166667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-original-ada-comb-alt\\00002.png",
+      "sha256": "425218a566125e2d05ae17b8963f094c40a846156efe9b8bb1cd989fc1b44754",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-inspect-l-new-front",
+      "variant": "main",
+      "view": "front",
+      "target": 12.516666667,
+      "actual": 12.516666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-new-front\\00001.png",
+      "sha256": "d14a8251ad49f2861e90167fb0c27f1fb5d81a2912a3b5d8740eb893e8ee286e",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-inspect-l-new-back",
+      "variant": "main",
+      "view": "back",
+      "target": 12.516666667,
+      "actual": 12.516666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-new-back\\00002.png",
+      "sha256": "ba9c9834cc835ece1f10c21609dbcd2b40112728acd943fa2954ff579ce35902",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-inspect-l-new-ada-comb",
+      "variant": "main",
+      "view": "ada-comb",
+      "target": 12.516666667,
+      "actual": 12.516666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-new-ada-comb\\00001.png",
+      "sha256": "897dfc95a20c5811867d646bc33a591a8e32856144cb3479a41bf444b9be5039",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-inspect-l-new-ada-comb-alt",
+      "variant": "main",
+      "view": "ada-comb-alt",
+      "target": 12.516666667,
+      "actual": 12.516666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-inspect-l-new-ada-comb-alt\\00002.png",
+      "sha256": "4296afeaa7455104b2e1c1e9265ced13bf86f46962ce2fc58d0b2d9930f525f7",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-work-l-front",
+      "variant": "main",
+      "view": "front",
+      "target": 19.45,
+      "actual": 19.45,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-work-l-front\\00001.png",
+      "sha256": "9463f3cd749a39846209352bc674cbabff0e1b11a157b90a6a3386339a80091c",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-work-l-back",
+      "variant": "main",
+      "view": "back",
+      "target": 19.45,
+      "actual": 19.45,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-work-l-back\\00001.png",
+      "sha256": "4cab34b94a2d5577956a72ad3b4181cada16722a62849719dae78731aeba6883",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-work-l-ada-smoker",
+      "variant": "main",
+      "view": "ada-smoker",
+      "target": 19.45,
+      "actual": 19.45,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-work-l-ada-smoker\\00002.png",
+      "sha256": "f3cf675ea3f2c8efa638876f766b968de057b43aa26397b78d4be92163c8c626",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-work-l-ada-smoker-alt",
+      "variant": "main",
+      "view": "ada-smoker-alt",
+      "target": 19.45,
+      "actual": 19.45,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-work-l-ada-smoker-alt\\00002.png",
+      "sha256": "af028f32ac0e94c29b4c4e456e862e390fe0c2ae6b88c9354396e672bb741889",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-work-r-front",
+      "variant": "main",
+      "view": "front",
+      "target": 17.241666667,
+      "actual": 17.241666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-work-r-front\\00002.png",
+      "sha256": "1de502c2283f19f63d16b853819de753958c045cb258247b8c1d54a54df194b8",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-work-r-back",
+      "variant": "main",
+      "view": "back",
+      "target": 17.241666667,
+      "actual": 17.241666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-work-r-back\\00001.png",
+      "sha256": "3c2b61f7f7fc061946aa9d6188b05678c9dad6e3a2ea363546b435c4d27f7097",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-work-r-ada-smoker",
+      "variant": "main",
+      "view": "ada-smoker",
+      "target": 17.241666667,
+      "actual": 17.241666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-work-r-ada-smoker\\00002.png",
+      "sha256": "9886894287d9d918b5c2c9392b53d1464248078463d3ce55b543b14ec08248ad",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-work-r-ada-smoker-alt",
+      "variant": "main",
+      "view": "ada-smoker-alt",
+      "target": 17.241666667,
+      "actual": 17.241666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-work-r-ada-smoker-alt\\00001.png",
+      "sha256": "544a18432adca73a56f040b23659dfafaa33b575c9ec206ce2c5515e72a9c463",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-gait-r-front",
+      "variant": "main",
+      "view": "front",
+      "target": 2.9625,
+      "actual": 2.9625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-gait-r-front\\00001.png",
+      "sha256": "f2b54f7b12c62fcb47571bcdb76c9451ecfdd1cccd9a522efd80e710f1fc6076",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-gait-r-back",
+      "variant": "main",
+      "view": "back",
+      "target": 2.9625,
+      "actual": 2.9625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-gait-r-back\\00001.png",
+      "sha256": "a9beca3204e0368660b622e1a2ab85ebd8c0f6cd17e98f3ca7a73d7e014499b0",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-elbow-gait-r-three",
+      "variant": "main",
+      "view": "three",
+      "target": 2.9625,
+      "actual": 2.9625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-elbow-gait-r-three\\00002.png",
+      "sha256": "cf9af187daab60c709517e9450eb9be3fd9b9401c1a09d859ef3cdf8a52d92a5",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-wrist-work-r-ada-smoker",
+      "variant": "main",
+      "view": "ada-smoker",
+      "target": 17.458333333,
+      "actual": 17.458333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-wrist-work-r-ada-smoker\\00002.png",
+      "sha256": "d3de949351b904a7b2b5d8fb2da9bb4c2d277978432f372ee012fee49aadd2d4",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-wrist-work-r-ada-smoker-alt",
+      "variant": "main",
+      "view": "ada-smoker-alt",
+      "target": 17.458333333,
+      "actual": 17.458333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-wrist-work-r-ada-smoker-alt\\00002.png",
+      "sha256": "30ca7ba99ad2cf813f033f433d33dd4e96da8c5fc691407eb718d00298117276",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-wrist-work-r-ada-pump",
+      "variant": "main",
+      "view": "ada-pump",
+      "target": 17.458333333,
+      "actual": 17.458333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-wrist-work-r-ada-pump\\00001.png",
+      "sha256": "f9ebde5230dca179e034ea1c2d2d615089df972eb971e5bf4e250506a3f6124d",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-wrist-work-r-ada-pump-alt",
+      "variant": "main",
+      "view": "ada-pump-alt",
+      "target": 17.458333333,
+      "actual": 17.458333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-wrist-work-r-ada-pump-alt\\00002.png",
+      "sha256": "5822457deebbd81f587e3fa7127fc5d08e5e955f3e1de33859ff9c52a47bdd77",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-wrist-inspect-l-ada-comb",
+      "variant": "main",
+      "view": "ada-comb",
+      "target": 13.595833333,
+      "actual": 13.595833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-wrist-inspect-l-ada-comb\\00001.png",
+      "sha256": "758ef2dd47feca4cd531a4c4cefc0d1911fb3e903d4925621977ab8d32f7ab25",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-wrist-inspect-l-ada-comb-alt",
+      "variant": "main",
+      "view": "ada-comb-alt",
+      "target": 13.595833333,
+      "actual": 13.595833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-wrist-inspect-l-ada-comb-alt\\00002.png",
+      "sha256": "038c3564cfe8ae25fb60569ea304abd585fc4cd8977470968bf011b9a7a220f2",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-wrist-inspect-l-back",
+      "variant": "main",
+      "view": "back",
+      "target": 13.595833333,
+      "actual": 13.595833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-wrist-inspect-l-back\\00001.png",
+      "sha256": "60643b63f9d94fa410c78c948d978d97320818af79154393f3aa39bd8671afdd",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-own-arm-ada-comb",
+      "variant": "main",
+      "view": "ada-comb",
+      "target": 11.033333333,
+      "actual": 11.033333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-own-arm-ada-comb\\00002.png",
+      "sha256": "d6a8df89cdcbfe15d48ca3c590e80d1b80b0c84e3a8be5eed21b70a3b4f1c56e",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-own-arm-ada-comb-alt",
+      "variant": "main",
+      "view": "ada-comb-alt",
+      "target": 11.033333333,
+      "actual": 11.033333333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-own-arm-ada-comb-alt\\00001.png",
+      "sha256": "1f3cb35a441cf11de5fb088362ee9efcdefde5c25117f20d45389365ba027d58",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-body-min-ada-comb",
+      "variant": "main",
+      "view": "ada-comb",
+      "target": 12.745833333,
+      "actual": 12.745833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-body-min-ada-comb\\00001.png",
+      "sha256": "cfcd92fdc2168300eb321d6c92dbabffc68ed3652117f6e0c1ffdb5432af522b",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-body-min-ada-comb-alt",
+      "variant": "main",
+      "view": "ada-comb-alt",
+      "target": 12.745833333,
+      "actual": 12.745833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-body-min-ada-comb-alt\\00001.png",
+      "sha256": "7a6aa5c4e7507dc211db894e866b1941560c391caeecb0650871767cfba5cce5",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-body-min-back",
+      "variant": "main",
+      "view": "back",
+      "target": 12.745833333,
+      "actual": 12.745833333,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-body-min-back\\00001.png",
+      "sha256": "a78ad765db797bdf8d8ebbd1c8a44ae9d797e136da8310b32f28b7b51ec3e6d4",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-head-min-ada-comb",
+      "variant": "main",
+      "view": "ada-comb",
+      "target": 14.7,
+      "actual": 14.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-head-min-ada-comb\\00001.png",
+      "sha256": "18c616d8b31e33c08847e49ebe5a5152f13be5ca481e21536e0ec7f50ce9b96b",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-head-min-ada-comb-alt",
+      "variant": "main",
+      "view": "ada-comb-alt",
+      "target": 14.7,
+      "actual": 14.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-head-min-ada-comb-alt\\00001.png",
+      "sha256": "1e37d02eac877406d738cac47a00a16a77a8de3e2244e8ce2a6c02158843e03c",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-primary-ada-comb",
+      "variant": "main",
+      "view": "ada-comb",
+      "target": 12.75,
+      "actual": 12.75,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-primary-ada-comb\\00001.png",
+      "sha256": "1692acf7bbf342118b1eee6a245d7fdea7c246d1d0b7fe6a88f668e59d989e90",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-primary-ada-comb-alt",
+      "variant": "main",
+      "view": "ada-comb-alt",
+      "target": 12.75,
+      "actual": 12.75,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-primary-ada-comb-alt\\00002.png",
+      "sha256": "955cd34cf6908bd50aeb433c74a032a35e06bfca3a8134fdeaedb5e520b89c76",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-edge-on-ada-comb",
+      "variant": "main",
+      "view": "ada-comb",
+      "target": 13.33,
+      "actual": 13.33,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-edge-on-ada-comb\\00002.png",
+      "sha256": "d5118d68cf8e2c5bf4ff2d7764cfc6c02c16cd5daa3e0c39134427c6cbf11fb7",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-edge-on-ada-comb-alt",
+      "variant": "main",
+      "view": "ada-comb-alt",
+      "target": 13.33,
+      "actual": 13.33,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-edge-on-ada-comb-alt\\00002.png",
+      "sha256": "e63107c417c8bf5854e5ab910aaa5bc2b3a87e06831c21c1446e74eb034c012c",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-return-ada-comb",
+      "variant": "main",
+      "view": "ada-comb",
+      "target": 14.72,
+      "actual": 14.72,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-return-ada-comb\\00002.png",
+      "sha256": "6e00047ea00151a4a912afef321ba1f4462ceeb904253219d86eb011d790307e",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-return-ada-comb-alt",
+      "variant": "main",
+      "view": "ada-comb-alt",
+      "target": 14.72,
+      "actual": 14.72,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-return-ada-comb-alt\\00002.png",
+      "sha256": "a004dac0602e782fac7d57c570488411efc9279ddbbd497dcb667a2afe3655ec",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-smoker-own-arm-ada-smoker",
+      "variant": "main",
+      "view": "ada-smoker",
+      "target": 17.0625,
+      "actual": 17.0625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-own-arm-ada-smoker\\00001.png",
+      "sha256": "ba64f6b3dfa3cc76403f3ce0fb2dbfc23a8e10017d35703b74d3f6dcd4ed9625",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-smoker-own-arm-ada-smoker-alt",
+      "variant": "main",
+      "view": "ada-smoker-alt",
+      "target": 17.0625,
+      "actual": 17.0625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-own-arm-ada-smoker-alt\\00002.png",
+      "sha256": "fb6a9c85d13bb9b7f0a6b3f2ee031595e139388f416ebc1c33531d95889935dd",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-smoker-own-arm-ada-pump",
+      "variant": "main",
+      "view": "ada-pump",
+      "target": 17.0625,
+      "actual": 17.0625,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-own-arm-ada-pump\\00001.png",
+      "sha256": "2193eb4113bf31481c185e39d10f543dc8fb390b832fb03eeaeaed325c6b853a",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-open-before-ada-smoker",
+      "variant": "main",
+      "view": "ada-smoker",
+      "target": 17.0,
+      "actual": 17.0,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-open-before-ada-smoker\\00002.png",
+      "sha256": "44de30f43800a590860611b25f4f08ced6a19f589d4bdac3fcfdcc2b6f8f0dfc",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-open-before-ada-smoker-alt",
+      "variant": "main",
+      "view": "ada-smoker-alt",
+      "target": 17.0,
+      "actual": 17.0,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-open-before-ada-smoker-alt\\00002.png",
+      "sha256": "a60e45db6739f024c074d7875969aec6eb1b1099f0d560fb1f64f27a67db4888",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-open-before-ada-pump",
+      "variant": "main",
+      "view": "ada-pump",
+      "target": 17.0,
+      "actual": 17.0,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-open-before-ada-pump\\00002.png",
+      "sha256": "991a68ee06ced19a40fd4674e5dc8642fcdc8426e4f4b074a5093b34e1bbdde3",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-open-before-ada-pump-alt",
+      "variant": "main",
+      "view": "ada-pump-alt",
+      "target": 17.0,
+      "actual": 17.0,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-open-before-ada-pump-alt\\00002.png",
+      "sha256": "33407c29ca66f9176b572533a4ea3a6cffde7b4521998d85e2f128098c12bc09",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-first-maximum-ada-smoker",
+      "variant": "main",
+      "view": "ada-smoker",
+      "target": 17.77,
+      "actual": 17.77,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-first-maximum-ada-smoker\\00002.png",
+      "sha256": "49c509a30c756f68644a00317ed30bdb17f0205b48fdb6d3f285933145ba88ee",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-first-maximum-ada-smoker-alt",
+      "variant": "main",
+      "view": "ada-smoker-alt",
+      "target": 17.77,
+      "actual": 17.77,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-first-maximum-ada-smoker-alt\\00002.png",
+      "sha256": "191a969b4c06318506abaf85f39e0a78e61bb44aa22a9f3b68ab53f222be7167",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-first-maximum-ada-pump",
+      "variant": "main",
+      "view": "ada-pump",
+      "target": 17.77,
+      "actual": 17.77,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-first-maximum-ada-pump\\00002.png",
+      "sha256": "9906b7faf4e496792a27c3943bfb10541cee6df0022cca53e436c754687e82e2",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-first-maximum-ada-pump-alt",
+      "variant": "main",
+      "view": "ada-pump-alt",
+      "target": 17.77,
+      "actual": 17.77,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-first-maximum-ada-pump-alt\\00002.png",
+      "sha256": "1b2d829523103ebcf8190bd843b41d64e5e661bef9dc24700a55ab0759991330",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-thumb-strongest-ada-pump",
+      "variant": "main",
+      "view": "ada-pump",
+      "target": 18.075,
+      "actual": 18.075,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-thumb-strongest-ada-pump\\00001.png",
+      "sha256": "6c36c894c4a8b22b491a73770fd4e3ed0b2016d6ae2dff7d32a3ea89d0f27c38",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-thumb-strongest-ada-pump-alt",
+      "variant": "main",
+      "view": "ada-pump-alt",
+      "target": 18.075,
+      "actual": 18.075,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-thumb-strongest-ada-pump-alt\\00001.png",
+      "sha256": "4095af79dbefc03228febcc52cea14e63b2bc2bdb5ddbe2a98b6739344d5fd2a",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-between-ada-smoker",
+      "variant": "main",
+      "view": "ada-smoker",
+      "target": 18.36,
+      "actual": 18.36,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-between-ada-smoker\\00001.png",
+      "sha256": "83b6bf523f81e960726c1cc8cca043da6e72c306fc0f5e99da8bd26fee9740bf",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-between-ada-smoker-alt",
+      "variant": "main",
+      "view": "ada-smoker-alt",
+      "target": 18.36,
+      "actual": 18.36,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-between-ada-smoker-alt\\00002.png",
+      "sha256": "b032f03e99f9ea15cbc06a2c955487d4c3d042f68f280170ecfe0ea253183781",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-between-ada-pump",
+      "variant": "main",
+      "view": "ada-pump",
+      "target": 18.36,
+      "actual": 18.36,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-between-ada-pump\\00001.png",
+      "sha256": "a66d4f8135e894520d4d884c32b36ff172740d77a70791717b1641e19e4dc056",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-between-ada-pump-alt",
+      "variant": "main",
+      "view": "ada-pump-alt",
+      "target": 18.36,
+      "actual": 18.36,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-between-ada-pump-alt\\00001.png",
+      "sha256": "1033ea8806193cd74c3ddecf7abb961c30d2b1c84cee7954cd9339978019bc6c",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-second-maximum-ada-smoker",
+      "variant": "main",
+      "view": "ada-smoker",
+      "target": 18.86,
+      "actual": 18.86,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-second-maximum-ada-smoker\\00001.png",
+      "sha256": "6198a581d6c222c1ca0c6118568e6bf89b0d143d9bc21fb96ab644d1642040f3",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-second-maximum-ada-smoker-alt",
+      "variant": "main",
+      "view": "ada-smoker-alt",
+      "target": 18.86,
+      "actual": 18.86,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-second-maximum-ada-smoker-alt\\00002.png",
+      "sha256": "a32e1de4abfa4b30608a5f53de6b524cf6d940d6cee19ff6ad442fa641a8ba71",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-second-maximum-ada-pump",
+      "variant": "main",
+      "view": "ada-pump",
+      "target": 18.86,
+      "actual": 18.86,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-second-maximum-ada-pump\\00001.png",
+      "sha256": "2d23e04372c8243448710a6f0d902a49c0f034d0b6d2c912e08f41a963255b37",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-second-maximum-ada-pump-alt",
+      "variant": "main",
+      "view": "ada-pump-alt",
+      "target": 18.86,
+      "actual": 18.86,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-second-maximum-ada-pump-alt\\00002.png",
+      "sha256": "56bc5a2ebcfe25eda8a6dc6e7d691cb1a4ff0452c489014ab79e7c071199f490",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-cuff-contact-ada-smoker",
+      "variant": "main",
+      "view": "ada-smoker",
+      "target": 19.429166667,
+      "actual": 19.429166667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-cuff-contact-ada-smoker\\00002.png",
+      "sha256": "62bbcd4b7fd87a91b2a2509869cefecaae3d443f06a9941514b1bc7511c761f1",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-cuff-contact-ada-pump",
+      "variant": "main",
+      "view": "ada-pump",
+      "target": 19.429166667,
+      "actual": 19.429166667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-cuff-contact-ada-pump\\00002.png",
+      "sha256": "a289474345ea2a6041cd609bd66be0b404f0902c4376577e6aa1e18a35986dbe",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-cuff-contact-ada-pump-alt",
+      "variant": "main",
+      "view": "ada-pump-alt",
+      "target": 19.429166667,
+      "actual": 19.429166667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-cuff-contact-ada-pump-alt\\00001.png",
+      "sha256": "964a2092ef8ce7c9d62cc169c33e00a0cd095bcf78132070e284a02e7596de5e",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-final-open-ada-smoker",
+      "variant": "main",
+      "view": "ada-smoker",
+      "target": 19.55,
+      "actual": 19.55,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-final-open-ada-smoker\\00001.png",
+      "sha256": "652d71222c03492581b879d0121bee762a2c91f8beb1e820f3c70c27b1a95c3b",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-final-open-ada-smoker-alt",
+      "variant": "main",
+      "view": "ada-smoker-alt",
+      "target": 19.55,
+      "actual": 19.55,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-final-open-ada-smoker-alt\\00001.png",
+      "sha256": "58d679f7dfb2388287e5dff0f9c1382ec1143746d538782e83a35d373801f1ab",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-final-open-ada-pump",
+      "variant": "main",
+      "view": "ada-pump",
+      "target": 19.55,
+      "actual": 19.55,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-final-open-ada-pump\\00002.png",
+      "sha256": "53e93a0d2f44599c1e6dffa185df7e0ac03f1a28a875f859af562ac762ff4176",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-final-open-ada-pump-alt",
+      "variant": "main",
+      "view": "ada-pump-alt",
+      "target": 19.55,
+      "actual": 19.55,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-final-open-ada-pump-alt\\00001.png",
+      "sha256": "6820629da13f435a7299acdf70819a0ab7cee9314671e77d8ad877fb3f65574d",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-neutral-front",
+      "variant": "main",
+      "view": "front",
+      "target": 0.7,
+      "actual": 0.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-neutral-front\\00002.png",
+      "sha256": "e46d491d367ce4b9a8937ea4dd9854586664c94c8f8eb5897c4c092018f8c241",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-neutral-side",
+      "variant": "main",
+      "view": "side",
+      "target": 0.7,
+      "actual": 0.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-neutral-side\\00001.png",
+      "sha256": "547b8e611ffb3332c27a958ef11273eef622858739577275682f5527c321ac15",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-neutral-back",
+      "variant": "main",
+      "view": "back",
+      "target": 0.7,
+      "actual": 0.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-neutral-back\\00001.png",
+      "sha256": "75faed32b6b49a3e19400b93de25bf781e52c70e22df90dab8ad83de378603ae",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-neutral-three",
+      "variant": "main",
+      "view": "three",
+      "target": 0.7,
+      "actual": 0.7,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-neutral-three\\00002.png",
+      "sha256": "fdc7063122b66dcde45a5364c881a5a1b1d30119f0257e3425a74f4917dbc255",
+      "asset": "Ada-R3-A-c2ed94b4"
+    }
+  ]
+}

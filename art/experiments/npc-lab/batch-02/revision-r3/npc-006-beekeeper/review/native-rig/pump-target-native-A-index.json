@@ -1,0 +1,62 @@
+[
+  {
+    "label": "pump-open-before-ada-pump",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-pump-open-before-ada-pump\\00001.png",
+    "sha256": "fa9b5662512e86b15b42eeb0ddbbb95750d8489097594f097a94e032303a464f"
+  },
+  {
+    "label": "pump-open-before-ada-pump-alt",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-pump-open-before-ada-pump-alt\\00001.png",
+    "sha256": "bdf9e111e65c45597e00aa9bcdd1baaa84e51fec4b882d58c01989585c312178"
+  },
+  {
+    "label": "pump-open-before-ada-smoker-alt",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-pump-open-before-ada-smoker-alt\\00001.png",
+    "sha256": "8a1852fb38709f9a5d8668c0019173510c78c58a114283608c47ae8682595260"
+  },
+  {
+    "label": "pump-first-maximum-ada-pump",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-pump-first-maximum-ada-pump\\00001.png",
+    "sha256": "9906b7faf4e496792a27c3943bfb10541cee6df0022cca53e436c754687e82e2"
+  },
+  {
+    "label": "pump-first-maximum-ada-pump-alt",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-pump-first-maximum-ada-pump-alt\\00001.png",
+    "sha256": "1b2d829523103ebcf8190bd843b41d64e5e661bef9dc24700a55ab0759991330"
+  },
+  {
+    "label": "pump-first-maximum-ada-smoker-alt",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-pump-first-maximum-ada-smoker-alt\\00001.png",
+    "sha256": "191a969b4c06318506abaf85f39e0a78e61bb44aa22a9f3b68ab53f222be7167"
+  },
+  {
+    "label": "pump-between-ada-pump",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-pump-between-ada-pump\\00001.png",
+    "sha256": "a66d4f8135e894520d4d884c32b36ff172740d77a70791717b1641e19e4dc056"
+  },
+  {
+    "label": "pump-between-ada-pump-alt",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-pump-between-ada-pump-alt\\00001.png",
+    "sha256": "1033ea8806193cd74c3ddecf7abb961c30d2b1c84cee7954cd9339978019bc6c"
+  },
+  {
+    "label": "pump-between-ada-smoker-alt",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-pump-between-ada-smoker-alt\\00001.png",
+    "sha256": "b032f03e99f9ea15cbc06a2c955487d4c3d042f68f280170ecfe0ea253183781"
+  },
+  {
+    "label": "pump-second-maximum-ada-pump",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-pump-second-maximum-ada-pump\\00001.png",
+    "sha256": "2d23e04372c8243448710a6f0d902a49c0f034d0b6d2c912e08f41a963255b37"
+  },
+  {
+    "label": "pump-second-maximum-ada-pump-alt",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-pump-second-maximum-ada-pump-alt\\00001.png",
+    "sha256": "56bc5a2ebcfe25eda8a6dc6e7d691cb1a4ff0452c489014ab79e7c071199f490"
+  },
+  {
+    "label": "pump-second-maximum-ada-smoker-alt",
+    "path": "evidence\\Ada-R3-A-c2ed94b4-pump-second-maximum-ada-smoker-alt\\00001.png",
+    "sha256": "a32e1de4abfa4b30608a5f53de6b524cf6d940d6cee19ff6ad442fa641a8ba71"
+  }
+]

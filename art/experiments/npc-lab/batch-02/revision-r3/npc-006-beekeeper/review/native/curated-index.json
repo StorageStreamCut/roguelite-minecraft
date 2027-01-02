@@ -1,0 +1,586 @@
+{
+  "scope": "Curated unchanged original screenshots from exact returned R2 and final A native gameplay; raw manifest covers all 12897 A numbered PNG, not all images in this ZIP. No generated frames.",
+  "identity": {
+    "sourceBlendSHA256": "c2ed94b4183a11ad79448b71a523e50b594b819984aca56c0094be26348306d6",
+    "poseSHA256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+    "atlasSHA256": "a6598122c6feb9043e3331cb12ef3d779d3f7e6f7050038c0e7efad3b70e7eae",
+    "motionSHA256": "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+    "jarSHA256": "13eaea6083df51f86df60a52b7ed5961b0a0487c4f430aca9033b5f950681375"
+  },
+  "screenshots": [
+    {
+      "file": "evidence/Ada-R2-d26ff060-turn-sole-worst-ada-feet-detail/00001.png",
+      "sha256": "acaed429b0e1d16076c711c7b3decd4d58dcb23861bb9396f14cdc67a4f96be1",
+      "bytes": 214881,
+      "sourceTime": 9.3875,
+      "variant": "main",
+      "asset": "Ada-R2-native-baseline-d26ff060"
+    },
+    {
+      "file": "evidence/Ada-R2-d26ff060-turn-approach-ada-feet-detail/00001.png",
+      "sha256": "46b6a70c935f8023ba5c4370189a1de93f16ab587d099bdca1c9ecf9420f5fe0",
+      "bytes": 212310,
+      "sourceTime": 9.25,
+      "variant": "main",
+      "asset": "Ada-R2-native-baseline-d26ff060"
+    },
+    {
+      "file": "evidence/Ada-R2-d26ff060-elbow-inspect-l-ada-comb-alt/00001.png",
+      "sha256": "01371de74bc74c3f36292062a0bfce5022bc0d8359697e7c56595e5a967b4eaa",
+      "bytes": 296285,
+      "sourceTime": 12.254166667,
+      "variant": "main",
+      "asset": "Ada-R2-native-baseline-d26ff060"
+    },
+    {
+      "file": "evidence/Ada-R2-d26ff060-elbow-work-l-ada-smoker-alt/00001.png",
+      "sha256": "365bcf1a5b208bd2a7139ff274bcfe9772ef0a6553e6e99065a4d3cecafe7344",
+      "bytes": 288490,
+      "sourceTime": 19.45,
+      "variant": "main",
+      "asset": "Ada-R2-native-baseline-d26ff060"
+    },
+    {
+      "file": "evidence/Ada-R2-d26ff060-wrist-work-r-ada-pump/00001.png",
+      "sha256": "4b6cdada050c3a5b93959c41bf0380e7164c83cb4dc9757c199b636f069a48fa",
+      "bytes": 182309,
+      "sourceTime": 17.458333333,
+      "variant": "main",
+      "asset": "Ada-R2-native-baseline-d26ff060"
+    },
+    {
+      "file": "evidence/Ada-R2-d26ff060-ankle-walk-r-ada-feet-detail/00001.png",
+      "sha256": "4b19cc175957e3a794bdd96861152695152a5a30ae5c9139591769d8a986c43b",
+      "bytes": 209208,
+      "sourceTime": 3.983333333,
+      "variant": "main",
+      "asset": "Ada-R2-native-baseline-d26ff060"
+    },
+    {
+      "file": "evidence/Ada-R2-d26ff060-walk-knee-r-front/00001.png",
+      "sha256": "e8c19d626f89741e58a77e0b2165feea1a0401ac7ecf35f170e4396ee845b2d9",
+      "bytes": 174838,
+      "sourceTime": 4.066666667,
+      "variant": "main",
+      "asset": "Ada-R2-native-baseline-d26ff060"
+    },
+    {
+      "file": "evidence/Ada-R2-d26ff060-pump-first-maximum-ada-pump/00001.png",
+      "sha256": "86d144c5a897cf3914d92921a3798261095c5e8a51fe799e6a5649d5f55531b3",
+      "bytes": 182511,
+      "sourceTime": 17.77,
+      "variant": "main",
+      "asset": "Ada-R2-native-baseline-d26ff060"
+    },
+    {
+      "file": "evidence/Ada-R2-d26ff060-pump-second-maximum-ada-pump/00001.png",
+      "sha256": "04732618fdcc9679a1cffe9d9da84a9333429af776e5b9d59846b808f94e800a",
+      "bytes": 182478,
+      "sourceTime": 18.86,
+      "variant": "main",
+      "asset": "Ada-R2-native-baseline-d26ff060"
+    },
+    {
+      "file": "evidence/Ada-R2-d26ff060-neutral-back/00001.png",
+      "sha256": "68872e9a9fcbb0b9f4996e44b05dc483bee1e43cd97ed62020b72db445434bbd",
+      "bytes": 150624,
+      "sourceTime": 0.7,
+      "variant": "main",
+      "asset": "Ada-R2-native-baseline-d26ff060"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-turn-sole-worst-original-ada-feet-detail/00001.png",
+      "sha256": "6c2c2f629a010be17a387d8a964b2647b21f92f62104bb4dc643feaf708bf4c5",
+      "bytes": 215752,
+      "sourceTime": 9.3875,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-opposite-turn-sole-worst-original-ada-feet-detail/00001.png",
+      "sha256": "5921bd3691c4435bd2baa7b665bafff9ec1c2dfe002fa8f141bd9552132b2f5e",
+      "bytes": 217553,
+      "sourceTime": 9.3875,
+      "variant": "turn_right",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-turn-approach-ada-feet-detail/00001.png",
+      "sha256": "ec852af2c1533102dff52b25780637ea7b7f4017e8b025bac2e825548266f19d",
+      "bytes": 213263,
+      "sourceTime": 9.25,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-turn-separation-ada-feet-detail/00001.png",
+      "sha256": "0b46b132cbe7179d90f7711053f9760e170ab84e54501f6722f56ed219eaf772",
+      "bytes": 233110,
+      "sourceTime": 9.7,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-opposite-turn-separation-ada-feet-detail/00001.png",
+      "sha256": "0a7556a960353c8bf1c290fac6ccdc9816612964fa42c42101cbfdd8f0757a06",
+      "bytes": 228160,
+      "sourceTime": 9.7,
+      "variant": "turn_right",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-elbow-inspect-l-original-ada-comb-alt/00002.png",
+      "sha256": "425218a566125e2d05ae17b8963f094c40a846156efe9b8bb1cd989fc1b44754",
+      "bytes": 296790,
+      "sourceTime": 12.254166667,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-elbow-inspect-l-new-ada-comb-alt/00002.png",
+      "sha256": "4296afeaa7455104b2e1c1e9265ced13bf86f46962ce2fc58d0b2d9930f525f7",
+      "bytes": 294583,
+      "sourceTime": 12.516666667,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-elbow-inspect-l-new-ada-comb/00001.png",
+      "sha256": "897dfc95a20c5811867d646bc33a591a8e32856144cb3479a41bf444b9be5039",
+      "bytes": 242343,
+      "sourceTime": 12.516666667,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-elbow-inspect-l-new-back/00002.png",
+      "sha256": "ba9c9834cc835ece1f10c21609dbcd2b40112728acd943fa2954ff579ce35902",
+      "bytes": 150622,
+      "sourceTime": 12.516666667,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-elbow-work-l-ada-smoker-alt/00002.png",
+      "sha256": "af028f32ac0e94c29b4c4e456e862e390fe0c2ae6b88c9354396e672bb741889",
+      "bytes": 288745,
+      "sourceTime": 19.45,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-wrist-work-r-ada-pump/00001.png",
+      "sha256": "f9ebde5230dca179e034ea1c2d2d615089df972eb971e5bf4e250506a3f6124d",
+      "bytes": 181965,
+      "sourceTime": 17.458333333,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-wrist-work-r-ada-pump-alt/00002.png",
+      "sha256": "5822457deebbd81f587e3fa7127fc5d08e5e955f3e1de33859ff9c52a47bdd77",
+      "bytes": 169390,
+      "sourceTime": 17.458333333,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-ankle-walk-r-ada-feet-detail/00002.png",
+      "sha256": "46c255940a568c8e385f3814a0edc01df03e4e2fdd57eba7618f78d2ed9a2289",
+      "bytes": 209659,
+      "sourceTime": 3.983333333,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-ankle-brake-l-ada-feet-detail/00001.png",
+      "sha256": "35157043560f892ef03b149c4db5c92720e768281871ac5a26ea96ad344bf501",
+      "bytes": 212855,
+      "sourceTime": 7.75,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-walk-knee-r-front/00002.png",
+      "sha256": "3b5f010f669c06281c5b09a63e59cbc64856dabedc31bfc70b422bde7d18ab89",
+      "bytes": 175004,
+      "sourceTime": 4.066666667,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-comb-primary-ada-comb-alt/00002.png",
+      "sha256": "955cd34cf6908bd50aeb433c74a032a35e06bfca3a8134fdeaedb5e520b89c76",
+      "bytes": 293911,
+      "sourceTime": 12.75,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-comb-edge-on-ada-comb/00002.png",
+      "sha256": "d5118d68cf8e2c5bf4ff2d7764cfc6c02c16cd5daa3e0c39134427c6cbf11fb7",
+      "bytes": 238221,
+      "sourceTime": 13.33,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-comb-return-ada-comb-alt/00002.png",
+      "sha256": "a004dac0602e782fac7d57c570488411efc9279ddbbd497dcb667a2afe3655ec",
+      "bytes": 294388,
+      "sourceTime": 14.72,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-neutral-front/00002.png",
+      "sha256": "e46d491d367ce4b9a8937ea4dd9854586664c94c8f8eb5897c4c092018f8c241",
+      "bytes": 159244,
+      "sourceTime": 0.7,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-neutral-back/00001.png",
+      "sha256": "75faed32b6b49a3e19400b93de25bf781e52c70e22df90dab8ad83de378603ae",
+      "bytes": 150796,
+      "sourceTime": 0.7,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-open-before-ada-pump/00002.png",
+      "sha256": "991a68ee06ced19a40fd4674e5dc8642fcdc8426e4f4b074a5093b34e1bbdde3",
+      "bytes": 171640,
+      "sourceTime": 17.0,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-open-before-ada-pump-alt/00002.png",
+      "sha256": "33407c29ca66f9176b572533a4ea3a6cffde7b4521998d85e2f128098c12bc09",
+      "bytes": 162097,
+      "sourceTime": 17.0,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-first-maximum-ada-pump/00002.png",
+      "sha256": "9906b7faf4e496792a27c3943bfb10541cee6df0022cca53e436c754687e82e2",
+      "bytes": 182296,
+      "sourceTime": 17.77,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-first-maximum-ada-pump-alt/00002.png",
+      "sha256": "1b2d829523103ebcf8190bd843b41d64e5e661bef9dc24700a55ab0759991330",
+      "bytes": 167375,
+      "sourceTime": 17.77,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-between-ada-pump/00001.png",
+      "sha256": "a66d4f8135e894520d4d884c32b36ff172740d77a70791717b1641e19e4dc056",
+      "bytes": 181013,
+      "sourceTime": 18.36,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-between-ada-pump-alt/00001.png",
+      "sha256": "1033ea8806193cd74c3ddecf7abb961c30d2b1c84cee7954cd9339978019bc6c",
+      "bytes": 171795,
+      "sourceTime": 18.36,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-second-maximum-ada-pump/00001.png",
+      "sha256": "2d23e04372c8243448710a6f0d902a49c0f034d0b6d2c912e08f41a963255b37",
+      "bytes": 182041,
+      "sourceTime": 18.86,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-second-maximum-ada-pump-alt/00002.png",
+      "sha256": "56bc5a2ebcfe25eda8a6dc6e7d691cb1a4ff0452c489014ab79e7c071199f490",
+      "bytes": 168735,
+      "sourceTime": 18.86,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-final-open-ada-pump/00002.png",
+      "sha256": "53e93a0d2f44599c1e6dffa185df7e0ac03f1a28a875f859af562ac762ff4176",
+      "bytes": 182390,
+      "sourceTime": 19.55,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-final-open-ada-pump-alt/00001.png",
+      "sha256": "6820629da13f435a7299acdf70819a0ab7cee9314671e77d8ad877fb3f65574d",
+      "bytes": 169249,
+      "sourceTime": 19.55,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-path-main-1x/00001.png",
+      "sha256": "cd26c2a8586ed56ceb8d09f190a9fdc2f3a40a70714d7401745fea9d98b9c85b",
+      "bytes": 233346,
+      "sourceTime": 0.00703125,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-path-main-1x/00289.png",
+      "sha256": "1a81a9347269710526beecc628a0756a3edcdabd2f7484a92914b35a057d4389",
+      "bytes": 235742,
+      "sourceTime": 7.246875,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-path-main-1x/00433.png",
+      "sha256": "68101141a5f5f67523460ae7363f32bc89301a86af7af8a3c1c7aef41ba7b4bb",
+      "bytes": 241652,
+      "sourceTime": 10.95,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-path-opposite-1x/00441.png",
+      "sha256": "d6f3103e9ee1b3546409c0ea1c02db6e889512608424a133608f6eb3324a4fc1",
+      "bytes": 237611,
+      "sourceTime": 10.95,
+      "variant": "turn_right",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-path-main-025x/00680.png",
+      "sha256": "a0c0e50fe71d434ccb88e4591b3bacf9bb35165a71537c096809541221cf35fc",
+      "bytes": 228217,
+      "sourceTime": 4.398046875,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-path-opposite-025x/01287.png",
+      "sha256": "47e0afe6965d83fe06f8a7724ab254c2145dd9c827a2519a85beb39ea2660125",
+      "bytes": 239844,
+      "sourceTime": 9.3890625,
+      "variant": "turn_right",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-feet-walk-025x/00373.png",
+      "sha256": "5bf0781e69b5a4184ad91ad0e6403da3e9a4cadf4fa221ef01edd76f4a5aa57f",
+      "bytes": 196906,
+      "sourceTime": 3.9787109375,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-feet-brake-turn-main-025x/00345.png",
+      "sha256": "b126fb35cb87ed1371249711ca93d9255d2f28f622a3ff28c01f435c3942c9a7",
+      "bytes": 134934,
+      "sourceTime": 9.389453125,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-feet-brake-turn-opposite-025x/00354.png",
+      "sha256": "be6e44e8b4327e9194c461f03348147c00a5c20b1b5fba2da3247328afefd815",
+      "bytes": 138334,
+      "sourceTime": 9.38671875,
+      "variant": "turn_right",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-comb-detail-1x/00074.png",
+      "sha256": "91c40e776d4c59f5bf09e06b1f04c06949d2a879c0b5a226393c930ffdeab486",
+      "bytes": 242453,
+      "sourceTime": 12.7421875,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-comb-detail-025x/00336.png",
+      "sha256": "53deed74b2d4496e0f2e2a035fb55b89da66c7ef96e6d9dbc97fa716c0af63e9",
+      "bytes": 294037,
+      "sourceTime": 13.3337890625,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-smoker-wide-1x/00076.png",
+      "sha256": "ce4082aefda899a41dad4ee977fc8fc0b0ca7c0a916031a04df7fc87b7b41c2e",
+      "bytes": 252709,
+      "sourceTime": 17.75703125,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-smoker-wide-025x/00450.png",
+      "sha256": "2b0db859cde5602442ecba286b54150d151362c547205404d3c428d9d540b31f",
+      "bytes": 253100,
+      "sourceTime": 18.8564453125,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-detail-1x/00045.png",
+      "sha256": "be89a997db3572019577a1d6944fe56782b67e7f806b9cfbe914b638a0ea42d4",
+      "bytes": 182376,
+      "sourceTime": 17.756249999999998,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-detail-1x/00087.png",
+      "sha256": "98ffebd6bd9478a03e6fbd5067e5477f1bfc0b97d7ddbab85a8a12d81b2c8b00",
+      "bytes": 182327,
+      "sourceTime": 18.86015625,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-detail-025x/00086.png",
+      "sha256": "e8cfad3af8db413ab831376837c313118d64e3cdb547059609822a9ef6f5a24b",
+      "bytes": 181948,
+      "sourceTime": 17.199414062499997,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-detail-025x/00168.png",
+      "sha256": "331385495911a20190bae42744b28a1675fc644072e0dedbd881cb536e9ca64c",
+      "bytes": 182655,
+      "sourceTime": 17.77109375,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-detail-025x/00258.png",
+      "sha256": "37763409fa5bf45d20b3be55ad658375029272d6fea7ff1719558fe6680e0b16",
+      "bytes": 181432,
+      "sourceTime": 18.360546874999997,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-detail-025x/00305.png",
+      "sha256": "b8a521dc64b6da0c52c28dfb5e83caa73d62286e06fe1d0e0ddf62b7f6185221",
+      "bytes": 182652,
+      "sourceTime": 18.874218749999997,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    },
+    {
+      "file": "evidence/Ada-R3-A-c2ed94b4-pump-detail-025x/00368.png",
+      "sha256": "62fc748e777bda3b3b2f128e168f21456dd1079249248550908808a1214888a9",
+      "bytes": 182990,
+      "sourceTime": 19.5498046875,
+      "variant": "main",
+      "asset": "Ada-R3-A-c2ed94b4"
+    }
+  ],
+  "nativeTakes": 121,
+  "numberedAFrames": 12897,
+  "videos": [
+    {
+      "name": "Ada-R3-A-c2ed94b4-body-main-025x.mp4",
+      "size": 13753099,
+      "sha256": "082ed221c2ddc59b0b8baab297eb276d88e04728965e314b2007508723c985ef",
+      "frames": 3544
+    },
+    {
+      "name": "Ada-R3-A-c2ed94b4-body-main-1x.mp4",
+      "size": 4714750,
+      "sha256": "b39c363e79bd983d10d5ced5dfddd7dfb9a2149e9b54e9600e9d39467d8fef29",
+      "frames": 855
+    },
+    {
+      "name": "Ada-R3-A-c2ed94b4-comb-detail-025x.mp4",
+      "size": 6831211,
+      "sha256": "abf98445d791dcac0084dedb05d260595a82ae323b7496bd4050a6007dd4bbda",
+      "frames": 688
+    },
+    {
+      "name": "Ada-R3-A-c2ed94b4-comb-detail-1x.mp4",
+      "size": 1952167,
+      "sha256": "f5247f3e68d95c195b9b1d832c2405015f8a1b5b1ea62259e36c2fd02b755b03",
+      "frames": 199
+    },
+    {
+      "name": "Ada-R3-A-c2ed94b4-feet-brake-turn-main-025x.mp4",
+      "size": 1461792,
+      "sha256": "c24cc6079c7279af134182c3f995a5c80cc7189ebecfd2811871eb4e3bf496eb",
+      "frames": 595
+    },
+    {
+      "name": "Ada-R3-A-c2ed94b4-feet-brake-turn-opposite-025x.mp4",
+      "size": 1417679,
+      "sha256": "2579cb735e70aedc1cb7eb7c83cf44f2d9d5fbf6bd51acb9647fd37e40545a8a",
+      "frames": 609
+    },
+    {
+      "name": "Ada-R3-A-c2ed94b4-feet-walk-025x.mp4",
+      "size": 1273696,
+      "sha256": "1b1e5c18e4c4c8f12ae17b8f8b456bd0e340e0dd04b9b9a84306b8ae1d7421e0",
+      "frames": 654
+    },
+    {
+      "name": "Ada-R3-A-c2ed94b4-path-main-025x.mp4",
+      "size": 2469359,
+      "sha256": "e8c1a414a2310985241157c8d0a1ffde22fccc009dddd3ace1584a681ed47cf2",
+      "frames": 1717
+    },
+    {
+      "name": "Ada-R3-A-c2ed94b4-path-main-1x.mp4",
+      "size": 825427,
+      "sha256": "9484846a7edf70cb73edb3452cc58fc210820d11a0bcec120e05da7958e8d367",
+      "frames": 433
+    },
+    {
+      "name": "Ada-R3-A-c2ed94b4-path-opposite-025x.mp4",
+      "size": 2456864,
+      "sha256": "1857847d20703f6571b092fc2152b465a7949e72e3d9c1e301419f4145a76f99",
+      "frames": 1531
+    },
+    {
+      "name": "Ada-R3-A-c2ed94b4-path-opposite-1x.mp4",
+      "size": 846985,
+      "sha256": "b66bdf9eab9fb454a1ec095aeba0274e44ee8515eca51f265a18c548a8d8c787",
+      "frames": 441
+    },
+    {
+      "name": "Ada-R3-A-c2ed94b4-pump-detail-025x.mp4",
+      "size": 3946044,
+      "sha256": "92500a1c92b0f3bafae6471824f31f12b014c71b33b9d3cdffc7b12bf3d5abf5",
+      "frames": 439
+    },
+    {
+      "name": "Ada-R3-A-c2ed94b4-pump-detail-1x.mp4",
+      "size": 1633597,
+      "sha256": "39475c55fc71639f2edcd5ea5107960934d2b9ec9da25b6735989ca8152b3ce3",
+      "frames": 131
+    },
+    {
+      "name": "Ada-R3-A-c2ed94b4-smoker-wide-025x.mp4",
+      "size": 5554292,
+      "sha256": "197e4e675aa428f2fefac1363f7c0ee036488c08598cae558f71d3a4225d1ee4",
+      "frames": 720
+    },
+    {
+      "name": "Ada-R3-A-c2ed94b4-smoker-wide-1x.mp4",
+      "size": 1745647,
+      "sha256": "79583d5ee093a737b29f25814f981004c8f240c7e52f7ea214eb0be028fca3a6",
+      "frames": 190
+    }
+  ]
+}

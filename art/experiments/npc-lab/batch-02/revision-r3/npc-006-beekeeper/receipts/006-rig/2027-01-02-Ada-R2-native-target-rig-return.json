@@ -1,0 +1,46 @@
+{
+  "npc": "LAB-006 Ada beekeeper",
+  "revision": "R3",
+  "candidate": "R2 immutable V6 target diagnosis",
+  "role": "rig",
+  "model": "not confirmed",
+  "verdict": "RETURN_BASELINE_NATIVE_TURN_INTERSECTION",
+  "ownerApproval": "NOT_GRANTED",
+  "poseSHA256": "3d66bb25f471ca7d5c28ab4277dfcb65be5952d9536cd8fb9a8210e2c68f1425",
+  "sourceBlendSHA256": "d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82",
+  "baselineTechnicalReceiptSHA256": "c3839f7432417e9fb619dc806c5632374d53a1f8d11df0cc01e5e6807afaeed0",
+  "sourceCorrespondenceAudit": {
+    "path": "scratch/ada-R2-native-baseline-20270102/rig-native-review/native-r2-rig-targets.json",
+    "sha256": "9f94a47382b8386a1817245938a0541c96ac81fedafc94fc636f078c5fb5f1ae",
+    "scriptSHA256": "e648f8eb834ef8db2e4e03b9aa737fd1ef957bc6f9e255e30ab56485aefd400e",
+    "takes": 91,
+    "actualRows": 113,
+    "actualNativeOriginalMarks": 18,
+    "actualComparisons": 2034,
+    "maxWorldParityB": 1.5853106044553214e-7,
+    "bootSATPairsPerNativeTime": 144,
+    "intersectingRows": 6,
+    "worstSolePairGapB": -0.008323891290869245,
+    "worstFrame": "evidence/Ada-R2-d26ff060-turn-sole-worst-ada-feet-detail/00001.png",
+    "worstFrameSHA256": "acaed429b0e1d16076c711c7b3decd4d58dcb23861bb9396f14cdc67a4f96be1",
+    "worstAtSourceSec": 9.3875,
+    "worstAtClipSec": 0.9374997138977044,
+    "maxSourceReconstructedRigidPivotB": 2.808486991961413e-7,
+    "maxActualHingeGapB": 1.7881393448404402e-7,
+    "padSATRangeB": [
+      -0.0007873123024431938,
+      -0.0007069679490023587
+    ],
+    "maxSourceReconstructedGripSATB": [
+      -0.06218294202027144,
+      -0.056237463143787234
+    ]
+  },
+  "visual": {
+    "targetSheetSHA256": "20770f80318cbe91226321a033611902e6b85e640a538a7e9318148debf55d99",
+    "targetIndexSHA256": "d606fcb678b99d6d299fe0a105f3cd810fee68334eacd06d40e48cb6e67d3900",
+    "elbowTargetCropSHA256": "49ed09fe2d0e4a26044d1e61bba3250584431c049f3a8497e04149a5a68dce6f",
+    "findings": "Clearly fused/crossing sole silhouette exact turn target at 9.3875. Other reviewed ankle/knee and elbow image views no background-visible hole observed; dark elbow transition needs geometry role's native diagnosis and approved small proximal trim. Both objects firmly held and distinct."
+  },
+  "limitations": "Original actual 18 native marks; other 649 augmented corners and pivots reconstructed only at observed clip clocks, not directly logged in original baseline. Source SAT not game collision physics. Preserve original immutable V6 and all exact six non-turn clips, actual thumb-pad/hinge and distinct two strokes. Coordinator approved separated turn-only motion and local proximal wax sleeve trim geometry, await frozen candidate inputs."
+}

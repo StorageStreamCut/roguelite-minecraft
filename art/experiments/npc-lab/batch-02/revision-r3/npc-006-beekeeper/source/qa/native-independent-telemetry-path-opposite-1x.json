@@ -1,0 +1,597 @@
+{
+  "identity": {
+    "asset": "Ada-R3-A-c2ed94b4",
+    "sourceBlendSHA256": "c2ed94b4183a11ad79448b71a523e50b594b819984aca56c0094be26348306d6",
+    "variant": "turn_right",
+    "poseSHA256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+    "atlasSHA256": "a6598122c6feb9043e3331cb12ef3d779d3f7e6f7050038c0e7efad3b70e7eae",
+    "duration": 22.450000524520874,
+    "motionSHA256": "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+    "take": "Ada-R3-A-c2ed94b4-path-opposite-1x",
+    "view": "ada-path",
+    "speed": 1.0,
+    "from": 0.0,
+    "until": 10.95,
+    "maxCaptureHz": 60,
+    "losslessPngCompressionLevel": 1,
+    "losslessPngFilter": 0,
+    "pngWriterThreads": 2
+  },
+  "frames": 441,
+  "fields": 1973,
+  "markMaxWorldAxisError": 4.953730012857704e-07,
+  "rootMaxAxisErrorBlocks": 1.7558982978727045e-07,
+  "rootYawErrorDegrees": 1.3331544806760576e-05,
+  "serverRootMaxAxisErrorBlocks": 1.7468368529449663e-07,
+  "serverYawErrorDegrees": 1.4266839279741816e-05,
+  "pairedPivotMax": 3.7230544535888614e-07,
+  "nativeSourceStart": 0.0046875,
+  "nativeSourceEnd": 10.95,
+  "maxSourceGap": 0.07734375000000071,
+  "nativeWallSpan": 10.962884999,
+  "speed": 1.0,
+  "cameraMaxDisplacement": 0.0,
+  "rootDelta": [
+    0.0,
+    0.0,
+    2.645999953150749,
+    -54.0
+  ],
+  "serverRootDelta": [
+    0.0,
+    0.0,
+    2.645999953150749,
+    54.0
+  ],
+  "supportWindows": [
+    {
+      "foot": "r",
+      "kind": "flat",
+      "normalized": [
+        0,
+        1
+      ],
+      "clip": "idle",
+      "section": 0.0,
+      "frames": 71,
+      "maxFloor": 7.628707976436999e-08,
+      "maxDrift": 1.5359088365965135e-07
+    },
+    {
+      "foot": "l",
+      "kind": "flat",
+      "normalized": [
+        0,
+        1
+      ],
+      "clip": "idle",
+      "section": 0.0,
+      "frames": 71,
+      "maxFloor": 7.628707976436999e-08,
+      "maxDrift": 1.5359088365965135e-07
+    },
+    {
+      "foot": "r",
+      "kind": "heel",
+      "normalized": [
+        0,
+        0.15
+      ],
+      "clip": "walk",
+      "section": 5.8,
+      "frames": 8,
+      "maxFloor": 4.1634266381151974e-05,
+      "maxDrift": 2.3336253262504e-05
+    },
+    {
+      "foot": "r",
+      "kind": "flat",
+      "normalized": [
+        0.15,
+        0.48
+      ],
+      "clip": "walk",
+      "section": 5.8,
+      "frames": 19,
+      "maxFloor": 4.9321413825964555e-05,
+      "maxDrift": 2.851769131283501e-05
+    },
+    {
+      "foot": "r",
+      "kind": "toe",
+      "normalized": [
+        0.48,
+        0.628
+      ],
+      "clip": "walk",
+      "section": 5.8,
+      "frames": 9,
+      "maxFloor": 0.0004666201421059668,
+      "maxDrift": 0.0006696926111268477
+    },
+    {
+      "foot": "l",
+      "kind": "toe",
+      "normalized": [
+        0,
+        0.128
+      ],
+      "clip": "walk",
+      "section": 5.8,
+      "frames": 7,
+      "maxFloor": 3.906279744114727e-05,
+      "maxDrift": 3.3056554419421414e-05
+    },
+    {
+      "foot": "l",
+      "kind": "heel",
+      "normalized": [
+        0.5,
+        0.65
+      ],
+      "clip": "walk",
+      "section": 5.8,
+      "frames": 9,
+      "maxFloor": 4.9100879550678656e-05,
+      "maxDrift": 2.6659281740965386e-05
+    },
+    {
+      "foot": "l",
+      "kind": "flat",
+      "normalized": [
+        0.65,
+        0.98
+      ],
+      "clip": "walk",
+      "section": 5.8,
+      "frames": 19,
+      "maxFloor": 5.308776962920092e-05,
+      "maxDrift": 5.361772605148073e-05
+    },
+    {
+      "foot": "l",
+      "kind": "toe",
+      "normalized": [
+        0.98,
+        1
+      ],
+      "clip": "walk",
+      "section": 5.8,
+      "frames": 1,
+      "maxFloor": 2.1545933122979477e-05,
+      "maxDrift": 0.0
+    },
+    {
+      "foot": "r",
+      "kind": "heel",
+      "normalized": [
+        0,
+        0.15
+      ],
+      "clip": "walk",
+      "section": 2.9,
+      "frames": 9,
+      "maxFloor": 4.1518618672853336e-05,
+      "maxDrift": 2.0534390760356937e-05
+    },
+    {
+      "foot": "r",
+      "kind": "flat",
+      "normalized": [
+        0.15,
+        0.48
+      ],
+      "clip": "walk",
+      "section": 2.9,
+      "frames": 19,
+      "maxFloor": 4.932144292979501e-05,
+      "maxDrift": 5.006283987083849e-05
+    },
+    {
+      "foot": "r",
+      "kind": "toe",
+      "normalized": [
+        0.48,
+        0.628
+      ],
+      "clip": "walk",
+      "section": 2.9,
+      "frames": 9,
+      "maxFloor": 0.00046662543900310993,
+      "maxDrift": 0.000670104581510046
+    },
+    {
+      "foot": "l",
+      "kind": "toe",
+      "normalized": [
+        0,
+        0.128
+      ],
+      "clip": "walk",
+      "section": 2.9,
+      "frames": 7,
+      "maxFloor": 3.8157384551595896e-05,
+      "maxDrift": 3.255917720782465e-05
+    },
+    {
+      "foot": "l",
+      "kind": "heel",
+      "normalized": [
+        0.5,
+        0.65
+      ],
+      "clip": "walk",
+      "section": 2.9,
+      "frames": 9,
+      "maxFloor": 4.9100868636742234e-05,
+      "maxDrift": 2.4385478649714686e-05
+    },
+    {
+      "foot": "l",
+      "kind": "flat",
+      "normalized": [
+        0.65,
+        0.98
+      ],
+      "clip": "walk",
+      "section": 2.9,
+      "frames": 21,
+      "maxFloor": 5.308779873303138e-05,
+      "maxDrift": 4.5161469248355976e-05
+    },
+    {
+      "foot": "l",
+      "kind": "toe",
+      "normalized": [
+        0.98,
+        1
+      ],
+      "clip": "walk",
+      "section": 2.9,
+      "frames": 1,
+      "maxFloor": 1.4308039681054652e-05,
+      "maxDrift": 0.0
+    },
+    {
+      "foot": "r",
+      "kind": "heel",
+      "normalized": [
+        0,
+        0.15
+      ],
+      "clip": "walk",
+      "section": 4.35,
+      "frames": 10,
+      "maxFloor": 4.117162825423293e-05,
+      "maxDrift": 2.015247993490997e-05
+    },
+    {
+      "foot": "r",
+      "kind": "flat",
+      "normalized": [
+        0.15,
+        0.48
+      ],
+      "clip": "walk",
+      "section": 4.35,
+      "frames": 20,
+      "maxFloor": 5.214061457081698e-05,
+      "maxDrift": 5.079139319493034e-05
+    },
+    {
+      "foot": "r",
+      "kind": "toe",
+      "normalized": [
+        0.48,
+        0.628
+      ],
+      "clip": "walk",
+      "section": 4.35,
+      "frames": 9,
+      "maxFloor": 0.0005960185662843287,
+      "maxDrift": 0.0008449540311218014
+    },
+    {
+      "foot": "l",
+      "kind": "toe",
+      "normalized": [
+        0,
+        0.128
+      ],
+      "clip": "walk",
+      "section": 4.35,
+      "frames": 8,
+      "maxFloor": 3.634627864812501e-05,
+      "maxDrift": 3.252773302346585e-05
+    },
+    {
+      "foot": "l",
+      "kind": "heel",
+      "normalized": [
+        0.5,
+        0.65
+      ],
+      "clip": "walk",
+      "section": 4.35,
+      "frames": 9,
+      "maxFloor": 4.900763451587409e-05,
+      "maxDrift": 2.8089074665862328e-05
+    },
+    {
+      "foot": "l",
+      "kind": "flat",
+      "normalized": [
+        0.65,
+        0.98
+      ],
+      "clip": "walk",
+      "section": 4.35,
+      "frames": 20,
+      "maxFloor": 5.0284859753446653e-05,
+      "maxDrift": 4.9755886593188e-05
+    },
+    {
+      "foot": "l",
+      "kind": "toe",
+      "normalized": [
+        0.98,
+        1
+      ],
+      "clip": "walk",
+      "section": 4.35,
+      "frames": 1,
+      "maxFloor": 5.26105759490747e-06,
+      "maxDrift": 0.0
+    },
+    {
+      "foot": "r",
+      "kind": "flat",
+      "normalized": [
+        0,
+        0.09
+      ],
+      "clip": "turn_right",
+      "section": 8.45,
+      "frames": 9,
+      "maxFloor": 2.5503554752503987e-06,
+      "maxDrift": 2.5754294700880308e-06
+    },
+    {
+      "foot": "r",
+      "kind": "flat",
+      "normalized": [
+        0.36,
+        0.7
+      ],
+      "clip": "turn_right",
+      "section": 8.45,
+      "frames": 32,
+      "maxFloor": 1.097688073059544e-05,
+      "maxDrift": 9.017034694928596e-06
+    },
+    {
+      "foot": "r",
+      "kind": "flat",
+      "normalized": [
+        0.94,
+        1
+      ],
+      "clip": "turn_right",
+      "section": 8.45,
+      "frames": 7,
+      "maxFloor": 2.487547874352458e-07,
+      "maxDrift": 2.8800886891761114e-07
+    },
+    {
+      "foot": "l",
+      "kind": "flat",
+      "normalized": [
+        0,
+        0.39
+      ],
+      "clip": "turn_right",
+      "section": 8.45,
+      "frames": 37,
+      "maxFloor": 7.418774475809187e-05,
+      "maxDrift": 0.00010463397919283783
+    },
+    {
+      "foot": "l",
+      "kind": "flat",
+      "normalized": [
+        0.66,
+        1
+      ],
+      "clip": "turn_right",
+      "section": 8.45,
+      "frames": 35,
+      "maxFloor": 6.759310053894296e-05,
+      "maxDrift": 0.0001126993514829401
+    },
+    {
+      "foot": "r",
+      "kind": "flat",
+      "normalized": [
+        0,
+        0.12
+      ],
+      "clip": "start",
+      "section": 1.7,
+      "frames": 6,
+      "maxFloor": 6.066380819902406e-08,
+      "maxDrift": 1.201329461371637e-07
+    },
+    {
+      "foot": "r",
+      "kind": "toe",
+      "normalized": [
+        0.12,
+        0.22
+      ],
+      "clip": "start",
+      "section": 1.7,
+      "frames": 6,
+      "maxFloor": 8.62790402607061e-05,
+      "maxDrift": 8.851508120106862e-05
+    },
+    {
+      "foot": "r",
+      "kind": "heel",
+      "normalized": [
+        0.93,
+        1
+      ],
+      "clip": "start",
+      "section": 1.7,
+      "frames": 3,
+      "maxFloor": 0.00014143739826977253,
+      "maxDrift": 0.00012386004959082501
+    },
+    {
+      "foot": "l",
+      "kind": "flat",
+      "normalized": [
+        0,
+        0.55
+      ],
+      "clip": "start",
+      "section": 1.7,
+      "frames": 27,
+      "maxFloor": 2.1888613446208183e-06,
+      "maxDrift": 2.196502696391919e-06
+    },
+    {
+      "foot": "l",
+      "kind": "toe",
+      "normalized": [
+        0.55,
+        1
+      ],
+      "clip": "start",
+      "section": 1.7,
+      "frames": 23,
+      "maxFloor": 4.052065924042836e-05,
+      "maxDrift": 4.119509618663978e-05
+    },
+    {
+      "foot": "r",
+      "kind": "heel",
+      "normalized": [
+        0,
+        0.27
+      ],
+      "clip": "stop",
+      "section": 7.25,
+      "frames": 14,
+      "maxFloor": 5.1933820941485465e-05,
+      "maxDrift": 3.301461266978275e-05
+    },
+    {
+      "foot": "r",
+      "kind": "flat",
+      "normalized": [
+        0.27,
+        1
+      ],
+      "clip": "stop",
+      "section": 7.25,
+      "frames": 30,
+      "maxFloor": 1.1973384062002879e-05,
+      "maxDrift": 1.3317136197377576e-05
+    },
+    {
+      "foot": "l",
+      "kind": "toe",
+      "normalized": [
+        0,
+        0.1
+      ],
+      "clip": "stop",
+      "section": 7.25,
+      "frames": 6,
+      "maxFloor": 5.137655898579396e-05,
+      "maxDrift": 4.145970526797789e-05
+    },
+    {
+      "foot": "l",
+      "kind": "heel",
+      "normalized": [
+        0.8,
+        0.97
+      ],
+      "clip": "stop",
+      "section": 7.25,
+      "frames": 9,
+      "maxFloor": 3.037765054614283e-05,
+      "maxDrift": 9.302759448921467e-05
+    },
+    {
+      "foot": "l",
+      "kind": "flat",
+      "normalized": [
+        0.97,
+        1
+      ],
+      "clip": "stop",
+      "section": 7.25,
+      "frames": 1,
+      "maxFloor": 2.531393761273648e-08,
+      "maxDrift": 0.0
+    }
+  ],
+  "soleMinFloor": -0.00014143739826977253,
+  "maxLowestSupport": 1.200442056870088e-07,
+  "leftGripSAT": {
+    "min": -0.06218761428365303,
+    "max": -0.06218687476126564
+  },
+  "rightGripSAT": {
+    "min": -0.05625012127617325,
+    "max": -0.05624896771887692
+  },
+  "combHeadSAT": {
+    "min": 0.5447244068948303,
+    "max": 0.5674754815120402
+  },
+  "smokerHeadSAT": {
+    "min": 0.4850807325597508,
+    "max": 0.5432786307784747
+  },
+  "smokerCombSAT": {
+    "min": 0.7172820036553633,
+    "max": 0.7654263399698769
+  },
+  "combFloorMin": 0.4460563361644745,
+  "smokerFloorMin": 0.5045541524887085,
+  "mechanism": {
+    "closure": {
+      "min": -4.0356204298319653e-05,
+      "max": 4.5862079280922785e-05
+    },
+    "boardGap": {
+      "min": 0.04293148949826536,
+      "max": 0.042932017708525144
+    },
+    "thumbSAT": {
+      "min": -0.0007352643955989939,
+      "max": -0.0007350043298571529
+    },
+    "hinge": {
+      "min": 0.0,
+      "max": 1.3657139822709083e-07
+    },
+    "dotComb": {
+      "min": -0.4143086840029933,
+      "max": -0.23351349519158757
+    },
+    "dotFace": {
+      "min": 0.6660321677000282,
+      "max": 0.8083960493503283
+    }
+  },
+  "activePumpRows": 0,
+  "activePump": {},
+  "pumpIntervals": {},
+  "framesCSVSHA256": "864b8ad7b40abf6a18345b60295fe13f4f9ccd043df5d3c9cd9cc13bee305f03",
+  "serverCSVSHA256": "a8d67bf34dad73805ac436340b22a6a45600f4a1a38fd6ccaf4e1ee237cc7d14"
+}

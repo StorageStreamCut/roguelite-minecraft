@@ -1,0 +1,89 @@
+{
+  "scope": "Ada A exact source geometry/motion/export comparison; native evidence separate",
+  "sourceBlendSHA256": "c2ed94b4183a11ad79448b71a523e50b594b819984aca56c0094be26348306d6",
+  "poseSHA256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+  "atlasSHA256": "a6598122c6feb9043e3331cb12ef3d779d3f7e6f7050038c0e7efad3b70e7eae",
+  "shapeUVSHA256": "a6ae54ee86e01dca44e7092f7ade6494f6be920640cfe0bfee15751bf858f134",
+  "motionSHA256": "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+  "originalCuboids": 192,
+  "unchangedOriginalCuboids": 190,
+  "changes": {
+    "waxed_sleeve_r": [
+      "c",
+      "s"
+    ],
+    "waxed_sleeve_l": [
+      "c",
+      "s"
+    ]
+  },
+  "added": [],
+  "removed": [],
+  "originalUVFaces": 1152,
+  "changedExistingUVFaces": 0,
+  "bones": 23,
+  "identicalActualLandmarks": 649,
+  "originalPlaylistExact": true,
+  "clips": {
+    "idle": {
+      "sourceExact": true,
+      "runtimeExact": true,
+      "frameCount": 165,
+      "maxElementError": 0.0,
+      "changedBoneMaxElement": {}
+    },
+    "start": {
+      "sourceExact": true,
+      "runtimeExact": true,
+      "frameCount": 59,
+      "maxElementError": 0.0,
+      "changedBoneMaxElement": {}
+    },
+    "walk": {
+      "sourceExact": true,
+      "runtimeExact": true,
+      "frameCount": 71,
+      "maxElementError": 0.0,
+      "changedBoneMaxElement": {}
+    },
+    "stop": {
+      "sourceExact": true,
+      "runtimeExact": true,
+      "frameCount": 59,
+      "maxElementError": 0.0,
+      "changedBoneMaxElement": {}
+    },
+    "turn": {
+      "sourceExact": false,
+      "runtimeExact": false,
+      "frameCount": 121,
+      "maxElementError": 0.02255663,
+      "changedBoneMaxElement": {
+        "thigh_l": 0.02255663,
+        "shin_l": 0.022094980000000004,
+        "shoe_l": 0.015624289999999999
+      }
+    },
+    "inspect_comb": {
+      "sourceExact": true,
+      "runtimeExact": true,
+      "frameCount": 241,
+      "maxElementError": 0.0,
+      "changedBoneMaxElement": {}
+    },
+    "work_bellows": {
+      "sourceExact": true,
+      "runtimeExact": true,
+      "frameCount": 232,
+      "maxElementError": 0.0,
+      "changedBoneMaxElement": {}
+    }
+  },
+  "oppositeTurn": {
+    "duration": 2.5,
+    "frames": 121,
+    "mainYaw": 54.0,
+    "rightYaw": -54.0,
+    "sameTrajectoryOppositeYaw": true
+  }
+}

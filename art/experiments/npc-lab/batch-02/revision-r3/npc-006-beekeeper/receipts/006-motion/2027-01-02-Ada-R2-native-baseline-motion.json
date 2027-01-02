@@ -1,0 +1,2618 @@
+{
+  "npc": "LAB-006",
+  "status": "R2_EXACT_NATIVE_DIAGNOSTIC_NOT_R3_PASS",
+  "ownerApproval": "NOT_GRANTED",
+  "identity": {
+    "scope": "isolated Ada exact R2 source native baseline only (R2 repository immutable); old files backed up; no client or server started",
+    "asset": "Ada-R2-native-baseline-d26ff060",
+    "takeKeyPrefix": "Ada-R2-d26ff060-",
+    "sourceBlendSHA256": "d26ff0607170a1337db5e76bff4ed1efb6fbcf39a3544e7a1b26f18686a9fe82",
+    "motionSHA256": "0d0bc130d1524b783c19782f286a802323c88f3ab29d11d2abfff96eb8ef569d",
+    "poseSHA256": "3d66bb25f471ca7d5c28ab4277dfcb65be5952d9536cd8fb9a8210e2c68f1425",
+    "atlasSHA256": "a6598122c6feb9043e3331cb12ef3d779d3f7e6f7050038c0e7efad3b70e7eae",
+    "jarSHA256": "13eaea6083df51f86df60a52b7ed5961b0a0487c4f430aca9033b5f950681375",
+    "previousFiles": {
+      "active.txt": "26f53f57cfd2c5abe31bc82d2f0161fee96de11978baba689ebf8a1bb2d4f38b",
+      "take.json": "1c4b7671e6df36cee00540deee49b949850cff3242bd0027f5d0fa7ba299dbec",
+      "client/mods/lastcitadel-0.1.0.jar": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88",
+      "server/mods/lastcitadel-0.1.0.jar": "d47e0ebd50210b1800d9d1fb497b3e2baa5a1f3dc64b6afbb05c038dbe51ce88",
+      "client/config/iris.properties": "d2e727119d41aba3e6924de94687311afd891fa4ec27f5b6c078bca0295bcd1f",
+      "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+      "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+      "logs/client.console.log": "2c8707cac43c648362438c65c78400487feeb079f0b3606dca1c517d32a195c1",
+      "logs/server.console.log": "95a9eaa2d0a749094c00be8a2ef059203be086c3bfbdf766a614f221927f65a7",
+      "evidence/client-process.json": "0f7ed46fbc990987dd0815e8885d6a5df75e6c5ac33e2e31e7e5050555935225",
+      "evidence/server-process.json": "c29c4c48b4fd9aa251e0aeb55e4693a33f06d59c7a8d66bf237bf4101899256d"
+    },
+    "plainShaderProfile": true
+  },
+  "targetIndexSHA256": "3fc3f54e84fca5aeb227d0227e2c07ff12993ad4e98794f7342459519e0e7db5",
+  "nativeTakeCount": 91,
+  "nativePngCount": 113,
+  "nativeTakes": [
+    {
+      "take": "Ada-R2-d26ff060-warmup",
+      "identityHash": "4f365bd5e1aeddbbd43eb50d30f80cf56b1f47c7d5ff48678d41ac6089e91e2d",
+      "framesCsvSha256": "636cb5323f61a20470781bcb8d20df55b5f24294b55bed922759725be976aa94",
+      "serverCsvSha256": "dc63b95e3b018c80a95e640a69a326fe6a9bfa9480da1a86c53683cb1cb3360b",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a1b7b5ff89ea01c0ed137946711b3f9a54a34db577eacbb4c1073f57d0584e24",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f99a85e8bdfdc3d239acfdd3ac3dec50a1131fa4f5c40d057f16e4d00ce6c6da",
+          "sourceSec": 0.06484375
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 17.633599,
+        "avgPngWriteMs": 73.7564,
+        "maxPngWriteMs": 73.7564,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-turn-sole-worst-feet",
+      "identityHash": "3d2e1f6edd80871b5e73502f531b3a87fbff5f43e3fc2ed617c9752d3ace0207",
+      "framesCsvSha256": "63723e302f0b1dffa8e11636703849ab408708ed0e53d05db8b2b253f2e33b2b",
+      "serverCsvSha256": "eb187ea70c936a1ffc9136659bff666b2c2f3a8c35dca47fe0d79a30d763afb6",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "5a082058915a1045f69cf87b9012ac616e8f807c31083ea7462751d3b7c5f9bc",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "bad2bdf4cedf425c9e9d0bbc29eb9715aec59db8413a02a569676e09347b3539",
+          "sourceSec": 9.3875
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 9.3751,
+        "avgPngWriteMs": 63.4379,
+        "maxPngWriteMs": 63.4379,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-turn-sole-worst-ada-feet-detail",
+      "identityHash": "346a15441134371b8cbca7ae611979e8fce21f418d925250db66843442e17d20",
+      "framesCsvSha256": "0b4d1bf5c2af125eee718955d142d6de451cd0dbfeabd4147f7fc01962702b51",
+      "serverCsvSha256": "43843631d92f3a81ec573be73b92af953b3d27c8e3459516e072b304c05fc775",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "dff7baba872ca75f6c2e7f8540b92c0cc67b8fdf0f062a226b68070343ed24fd",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "acaed429b0e1d16076c711c7b3decd4d58dcb23861bb9396f14cdc67a4f96be1",
+          "sourceSec": 9.3875
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.025499,
+        "avgPngWriteMs": 41.6184,
+        "maxPngWriteMs": 41.6184,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-turn-sole-worst-ada-path",
+      "identityHash": "2fb1fa5afb7eb0b6d1a27e15cc3c3e97c1367087e8a613f1e34cdaa74411d0ee",
+      "framesCsvSha256": "43b03785c717f66159de7e339d9135242effa1c7c34f700d93751fb4acda72a0",
+      "serverCsvSha256": "44f896a9e9e36d76bb1513529efb8ee8e6b8d4387e09ef6dd8b4fcad9b69a11a",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "5c6f3c9039b0c9213cb49049a3fc27580598e4a6f96c361331c926ed8c902de5",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "5d871c7c49bd7567c0e0bb3781ae646add9471e3af385f5a1964a156334b7c47",
+          "sourceSec": 9.3875
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.5001,
+        "avgPngWriteMs": 56.0021,
+        "maxPngWriteMs": 56.0021,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-turn-approach-feet",
+      "identityHash": "f2f3c2c2436491fa8644c5adb52ec2d40eb9267a7c619eedc3254c9a60e99c69",
+      "framesCsvSha256": "2d3c89afc887a18a1e1c651e3f48052e69250f1b76bf54966065f8c9c53e344c",
+      "serverCsvSha256": "7a053385fdd011963b1266ac2ade92d34f523113f3f9f8cf3e890e992e135f8d",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "8004b08c0cb6e0ae0b9f6b1260f92b561c7f81dbb5b9a028e5923cc823c25ea3",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "20b7e7defdc8e4ac57cfe867ee1c7c4ff4e6749645af57d92086b218691f1450",
+          "sourceSec": 9.249195312500001
+        },
+        {
+          "name": "00002.png",
+          "sha256": "cbccd1ac1e014f7957f2e0ebd14f08026e6cf19a59ade672572391fd9b08e304",
+          "sourceSec": 9.25
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 4.3565,
+        "avgPngWriteMs": 32.8549995,
+        "maxPngWriteMs": 38.748199,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-turn-approach-ada-feet-detail",
+      "identityHash": "4a8ec797e9650079b37b9a1d575f5d9c57dc40835eeaa0caa30e3032d881a249",
+      "framesCsvSha256": "99388a9640219a667b013ac13fc7dcca0f221d4cd34616b19f46233f1d0248aa",
+      "serverCsvSha256": "955fa429cc6d79c2e037c60d992c3780bb865cc566473095ac3ec77f06dace16",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "cd8c3ce17eeec032c1f01068823492635ece8ad8d2b2f7865691a63208ca272d",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "46b6a70c935f8023ba5c4370189a1de93f16ab587d099bdca1c9ecf9420f5fe0",
+          "sourceSec": 9.25
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.461899,
+        "avgPngWriteMs": 39.582899,
+        "maxPngWriteMs": 39.582899,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-turn-separation-feet",
+      "identityHash": "689c2845bbb307626e459e4636c8426e7cd9fe129e5473b0c5ca2a0591bc3e9a",
+      "framesCsvSha256": "6ca7553fd48eb8289cf4c3a55cc6823378c94382dab9b776b7d3ab2414b4ba53",
+      "serverCsvSha256": "bd970b4bf148b69deaa5744aa4dbafbbb93a27ee47086b34ea00ee822619c814",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "57eb44a2c4f6836600d120a3c315cfa76e683897932e61c67e50b55a27b9c8e6",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "2609315a313268d3a28dc6c88cc9c91af417682cd6bbbbf487fe64023b2d5ca7",
+          "sourceSec": 9.7
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.7062,
+        "avgPngWriteMs": 34.8195,
+        "maxPngWriteMs": 34.8195,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-turn-separation-ada-feet-detail",
+      "identityHash": "3dc8235f0e824cdf01ff11fbe577e746cfe6bc1d3aebd343b537711e43e0eda5",
+      "framesCsvSha256": "1558f1f615e0b9082e32ceffcade5baa0274c22d1e006bdd8b6e270acbfccfc8",
+      "serverCsvSha256": "633f3e06a705686ae333e2674866ed6ed2ea75b38af3bd5b4ce1687fb8b5bce0",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "3af32fdce42090abe210f232096d02b873f91fe4a11ebeddcc50e7334521b4ea",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "8f5cb8ad0455a40446183bb03857513e03b8b342b6a2893741a2161417b64d31",
+          "sourceSec": 9.7
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.580301,
+        "avgPngWriteMs": 39.6149,
+        "maxPngWriteMs": 39.6149,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-walk-knee-r-front",
+      "identityHash": "d8d86dc02dfe24fc585d51beb9b981aec733910d0eef822afd36a6600e099250",
+      "framesCsvSha256": "6e863d236b811f64da62bb89324d21791a49b8aa5f33c2721b8ef87ab6a9f79a",
+      "serverCsvSha256": "aa4bcc0a9b29dd7a4c16b4879ab4e3a4ced19d4bfab0fecf3be58286a899eeab",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "7c1330b3a4e88416937ea590a3f7f69e5098960decef4803f1a887a5505ab328",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "e8c19d626f89741e58a77e0b2165feea1a0401ac7ecf35f170e4396ee845b2d9",
+          "sourceSec": 4.066666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 11.8549,
+        "avgPngWriteMs": 37.5928,
+        "maxPngWriteMs": 37.5928,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-walk-knee-r-three",
+      "identityHash": "4c3192db1aa3902f85a1074dff7aaf07d6ce2bf77199efed13cf8d3be383a3c9",
+      "framesCsvSha256": "d3ceabc5dc911e431fff95ee960d0d09e7b6048d44498255b7374e2208b1cc48",
+      "serverCsvSha256": "3d6d48a0a089227833a7e8d2e53c2e2cd3308eecaac012aaef9fb785c9e637e7",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "3d83ea8ffa56b96913d55ab40505acdc5f9c2a5dfcc8d28ecabf187aa3278c79",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "42b3dd277cd49d145dbbd09b227d63d24b87d827e33fbcbdf0c75abf89e5ab27",
+          "sourceSec": 4.0666432294999995
+        },
+        {
+          "name": "00002.png",
+          "sha256": "6de1bddf3e2900bbd6b542734629d66eb290ec1c561c03e6455766cdb20c31ac",
+          "sourceSec": 4.066666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 8.255001,
+        "avgPngWriteMs": 70.60805,
+        "maxPngWriteMs": 83.159099,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-walk-knee-r-feet",
+      "identityHash": "fd3e57afdbe088f5fd620c3bdd5bf8dd8db2867b84860c1d5a9902de18fd4773",
+      "framesCsvSha256": "31fd947942b371e1b706747d7d939db984886b8e411ac8fc249059c1a7607aca",
+      "serverCsvSha256": "040f8f1eaca5ac8670986e88d7f6e0493a0fc8ca250f23f42bd369200bd666e8",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "c073e253d368dfbc366d84ba478cf488ef38a1476860735243b224424bf29bb3",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "e1b993d39d66aadeb87004101954ff63b585ea4e32cfa564257a571f8cc6aabb",
+          "sourceSec": 4.066666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.950001,
+        "avgPngWriteMs": 41.0604,
+        "maxPngWriteMs": 41.0604,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-walk-knee-l-front",
+      "identityHash": "c6d930d1a6329dd423d26fb20552f56c9db426393a500b17049920879a74252b",
+      "framesCsvSha256": "6d195613a73046435bb5b7418b008fb1ea86f650d032503f2e1d6471bde6a545",
+      "serverCsvSha256": "66c5555eee2f9429287bcfdb38fe256bd42f23c221d02e663cfbe6494fb32e1a",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "94230660aafbdf0d7421d2e58dc55f38760d0322ee1ed633d72ef2e08b218730",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "e85189a55785dc21c299b292e42faf1f1b790706c6ceb6fe242e8025ff56939b",
+          "sourceSec": 3.345833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.0823,
+        "avgPngWriteMs": 41.4784,
+        "maxPngWriteMs": 41.4784,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-walk-knee-l-three",
+      "identityHash": "2b263ba8f672b901f3a24ec395f9c5eb00f3c5b1547a271a7710afc3901866d5",
+      "framesCsvSha256": "15f1c2a0d70c16b0d513808484d91e5854562fb00c8ab9d2554af289b790d8ec",
+      "serverCsvSha256": "db598b4af265ba40beb805088783f214f0789c7f5f0f235db35fce5c25493243",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "20d09c9c5755efed90f8d77600e349963c93bd42a16ffc1087b2e9e218343d74",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "68a39ca319143cc3a48476f868f043b2425fc75969de6a04c07932647974bd1a",
+          "sourceSec": 3.3458098955
+        },
+        {
+          "name": "00002.png",
+          "sha256": "7984446d7420b01db8487de91ac83e7e280672fa34892268569728593cf092ba",
+          "sourceSec": 3.345833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 8.321099,
+        "avgPngWriteMs": 65.8566,
+        "maxPngWriteMs": 73.7904,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-walk-knee-l-feet",
+      "identityHash": "b89fb908caff7629bf05aed6703a59c376994630012e037dcffecdf3916232dd",
+      "framesCsvSha256": "b35aea13604fbf9511393b5d90fe541b85de92c2ac3eb9e43528ac13a3711ac7",
+      "serverCsvSha256": "11ec00d7ba4e106ecc3eed1354a8916ba888f8fbb2563c2a2a56f019e3fee1b3",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "b3abffb04f5786dde1445d8e0d5f85b5edffc091f5ef19eeca62ba10ae20e4de",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "88769581b92213dc01ada5bbc3d50c4436bf5720ce1248237e41d887bd38753e",
+          "sourceSec": 3.345833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.072901,
+        "avgPngWriteMs": 41.2031,
+        "maxPngWriteMs": 41.2031,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-ankle-walk-r-feet",
+      "identityHash": "3735118b11700c4626d61755aa103ecb4a8e222fd6319fceb6638c05bf208475",
+      "framesCsvSha256": "e0b124f9dd35dd29e036b5b3c354ddfe824c075105b1e9a5e52134fbdb24992e",
+      "serverCsvSha256": "c1dfd65e80789306a3e991b06fb8c44a87ccd3023cd411d71a328f43cb4ad087",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "57457152f458709bd671b3dc23114d9a7d94f6237008c36023f084ef5724ec7e",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "3657a5235723cc2d29cb5e3d4ce3b0709a4fc54b9661783b2676ac072dda5b41",
+          "sourceSec": 3.983333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.5518,
+        "avgPngWriteMs": 41.702101,
+        "maxPngWriteMs": 41.702101,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-ankle-walk-r-ada-feet-detail",
+      "identityHash": "a90ec7367067829ff746b01e609e59a12dc20f43255c48972ef2e8e7c5ba453f",
+      "framesCsvSha256": "29d2b54ae293e44f46c7e6d3bd823ac2c24c62f48c6ca0e12254de0307164254",
+      "serverCsvSha256": "cfda13079095ec68862198b6fc661c6708089691c52770e45a12c7688988cccd",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "d002e735554e6d4886e574e8c5403f36d2a6cd27a757858fa7eac42b326d2129",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "4b19cc175957e3a794bdd96861152695152a5a30ae5c9139591769d8a986c43b",
+          "sourceSec": 3.983333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 135.7778,
+        "avgPngWriteMs": 57.3652,
+        "maxPngWriteMs": 57.3652,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-ankle-walk-l-feet",
+      "identityHash": "f7a86c4450a9165c59db8cfba04dc969a35e46cde5ac2b2532ac0a0c79a53105",
+      "framesCsvSha256": "3686eb14dbafba455f36a81cd92849e9991487b3518d3766e88a224b9524c367",
+      "serverCsvSha256": "d1ccba64c42bc539baa228637aa57d8ea60c2ca3b11eb825c78afa0f98cbd7b4",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "602d02a49d8505bf78251a6bca98e56e71ef489a518d58b3ca1ab2b920604e87",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "74ce89f3e9cad99a3ca6d095214457cbc478a610d0779e07dac541515be26876",
+          "sourceSec": 3.275
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.1077,
+        "avgPngWriteMs": 40.6422,
+        "maxPngWriteMs": 40.6422,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-ankle-walk-l-ada-feet-detail",
+      "identityHash": "f6446ea7611cc5b1faa0318d7ba18498448618bf5188dadfd1df4e84cab99155",
+      "framesCsvSha256": "4057cf2007fa4c380c3091df0e1de691870e9093a69e7d5eb01333f264e154f4",
+      "serverCsvSha256": "b42a75702f150366a8d7eae196bcbe3c6264c73c239b4a5d23ffe00f64f8c37f",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a230a0abeb225701f160b2132975427bd4018c7712cc8270ce998924d4b0cfc2",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b53cf09abb4c96f6f837f76c1dc5fbbf6796adb07260afbfbeb7644331695b9e",
+          "sourceSec": 3.275
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 7.863701,
+        "avgPngWriteMs": 44.1465,
+        "maxPngWriteMs": 44.1465,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-ankle-brake-l-feet",
+      "identityHash": "0b51de8eec6598be36a29c4744fe7598a1e01399dc0c535648fd34fe4e8fd217",
+      "framesCsvSha256": "6abb0bcb62fc1385f4ccfef19f074e6380b13c0ac1780e391c275be7ea75c4de",
+      "serverCsvSha256": "6a3aad4a857650b5fb7706ac687ce3a86ef5b6de28af12ea0583e17f7d1aaf25",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "1669a033c9d12c0f23bd220296a9efb6f3fd547e36ffb00ec7aea7f112209bc6",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "694670140e75129016d2c2512366dbeb461a8df4d8c17d0b0de9f8550ff62969",
+          "sourceSec": 7.75
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.861,
+        "avgPngWriteMs": 40.625701,
+        "maxPngWriteMs": 40.625701,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-ankle-brake-l-ada-feet-detail",
+      "identityHash": "fb1a4773ed0e1a107b193fbfcd30855fe9d3b819835638c15d43cd37ce6fa7a8",
+      "framesCsvSha256": "4b1087daf330b3d6a88ee95fb5716b324be8bd41a345c4d70d2125e0aae51e0b",
+      "serverCsvSha256": "b4dccd088e9084e756f451d18e3918493914292abd211a155765144f8b1c073c",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "3d5e5c2ff844ad437f808d5f8c62ce0c77d0315f08e08d4d8f72dbaeda459c09",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "c14011274734361a8c9a56885a2f70679e1788b4acd7f8a06f27c222bdc2cd62",
+          "sourceSec": 7.75
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.311,
+        "avgPngWriteMs": 39.098899,
+        "maxPngWriteMs": 39.098899,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-ankle-turn-r-feet",
+      "identityHash": "8d3d261bed98f7964f4ebb48463afb148ac24146e0ffa6cb1246932e5da97780",
+      "framesCsvSha256": "e52f7c96936488eb26e67fea240fdc9db519f31cb70d656c8e9728d9958d10ee",
+      "serverCsvSha256": "6817d0afd27fcbc82c38e0ecd3aa063f3cd4afb18df274af19148d830389e3b3",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a61b2a08e50472892c8b9b4fdcfd36723a2e461cff5c2b88907c819b6858e2d9",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "6e2315189cdf210c53a5c12329ca4603a91ef49d43a6b89dc6832ffdb5ac1341",
+          "sourceSec": 9.866666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.7973,
+        "avgPngWriteMs": 40.1111,
+        "maxPngWriteMs": 40.1111,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-ankle-turn-r-ada-feet-detail",
+      "identityHash": "1af329c3d1f34d7f17ab29c09531defbbb0d3fc850d827c6d549e84ea778d05a",
+      "framesCsvSha256": "f0520ca8acbe105fed27d6e3c0823f870a3dc2ecb769bf09d648dc19c8649f7d",
+      "serverCsvSha256": "afb1e734dadbf8f4f0d0fbd06f6f1fdd48e0162204795aac8de9fd1bdceb09d2",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "0368eba61417b7098d49c7392c807e0f7f409f2b5efb727a1dfe434cf73a4d18",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "d1afdc364fe45515868aeae8af03132157b60c537bc9b35f06b22c59617a6431",
+          "sourceSec": 9.866666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.582401,
+        "avgPngWriteMs": 41.578401,
+        "maxPngWriteMs": 41.578401,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-ankle-turn-l-feet",
+      "identityHash": "cd9c8ec5d33c9cf5eeabbf34a666e1390b4830933f1ee49927b2e58f92245d3c",
+      "framesCsvSha256": "7c80e0359f3f8549a76e9872ac5ddef963a9db0a62b42591be40a47394a3837e",
+      "serverCsvSha256": "1e23ef904541322ff5ceb93deeda02448ed24e3d4d3b11849cb4409294cbfbbb",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "c216d5cae64b4cca87a8e6668720cbcff9c6f63daa1a60e5334f1317bbc01a06",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "296a3c96392bad12c153bbd355d7417e7aee1403f097913150ebe6df9852362d",
+          "sourceSec": 10.553947917
+        },
+        {
+          "name": "00002.png",
+          "sha256": "d5a3d313ef0460fd70f991c41a2df10c0d9dba1ebbe94c2d510d31effc50fd24",
+          "sourceSec": 10.554166667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 7.2693,
+        "avgPngWriteMs": 45.3552505,
+        "maxPngWriteMs": 61.0908,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-ankle-turn-l-ada-feet-detail",
+      "identityHash": "5b8bcf08749a177e029d376f8635a5637f8da0c9b804d1616c5fe5b900d2eb81",
+      "framesCsvSha256": "372fce52c7d509479b73b71b739a9dc8a8c5a87c5e44c92e12640f3fc6b2197c",
+      "serverCsvSha256": "eebee878a280254dab063de5235896af3f5ed43742f5cbe42955a68a41b1e3ea",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a3fb4b0d5a3a476350488643f07b10d9626dfc5faa765501dd1ae5fa732862c5",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "6ca3a1abb0c6251a3f908b18cac22b13cfeaad203e981f6066b4d89207d90d8c",
+          "sourceSec": 10.554166667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.8644,
+        "avgPngWriteMs": 38.8521,
+        "maxPngWriteMs": 38.8521,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-elbow-inspect-l-front",
+      "identityHash": "c84c511b546cda263845fe253f66bd4204fcbd2385ba204b2286048b0b5ec9c9",
+      "framesCsvSha256": "d1a864c8412a3c14672a6af3e0cd8c22dadd1c3ca6fbb426dbdb9bc4245f85cc",
+      "serverCsvSha256": "7f5d08f718d7aba46610565c6644b804ff96b373af824aaf330862d9cc28f2b1",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "97ecc0685055d9ba2e3afb8e115c64bbdbeea2da2ca18a287f68a76329ebc896",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "0953c09832645f18e56ce7588042b103b6af007f231b7b29e881f02c9a47939e",
+          "sourceSec": 12.253947917
+        },
+        {
+          "name": "00002.png",
+          "sha256": "33269ddfb077d25e90ec040ea38460f7a3c44b1d587618bfb6b684aee7800a18",
+          "sourceSec": 12.254166667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 4.6212,
+        "avgPngWriteMs": 70.8734995,
+        "maxPngWriteMs": 103.5987,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-elbow-inspect-l-back",
+      "identityHash": "6de3337014d5331bd6160e478aab3e5c3d2f5ad06694ebbd8ee01bdf2cce5a15",
+      "framesCsvSha256": "67d798861fb0112705cf10e313d78776192cf94fee71497ca63ccb686191b6ff",
+      "serverCsvSha256": "8f9db74557520f839d40d055df0a6062414b91f2eac33e21fc29b34ea2211d0e",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "4cfa53cb4c55dd4e19007282dbab604d17060ab41b3baf8f216f5b5a9fef511b",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "5de4351cf242c324fbf7e3d120e298ec6e6f4d818cc6a574c918c1ba0e77146f",
+          "sourceSec": 12.254166667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.619599,
+        "avgPngWriteMs": 45.642101,
+        "maxPngWriteMs": 45.642101,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-elbow-inspect-l-ada-comb",
+      "identityHash": "2a10354cd5d1baf7baf210726bd0a62b938e2d6c1a1ece14578ef3de970e7d74",
+      "framesCsvSha256": "1d57c8e805f8dfeb6904e961193a482e16ba9e6dc1028d3954135861a3fc48c9",
+      "serverCsvSha256": "b704704d280330a2bde790ebf95f14d01ebd7483ec8284d3f86dced88e1ab3b3",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a5e1819a15ea2c13a4cb0423f91149648b9a0caccf573447899bdbe297b66746",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "431a22de11c36a7da21dc553270afd667974c68de9e836b279b451e6589929d0",
+          "sourceSec": 12.254166667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 9.1595,
+        "avgPngWriteMs": 59.2985,
+        "maxPngWriteMs": 59.2985,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-elbow-inspect-l-ada-comb-alt",
+      "identityHash": "4b2730148e54bbad7f4469ccaf985860205f75ce19dcfed5047beaad943d2cbb",
+      "framesCsvSha256": "050ecd14ac6dccee9e0f557c6ab35a4f90f16985a382defaa9860b90ee74b991",
+      "serverCsvSha256": "934d0773614c8c7ecd4e35dc19a09a33dd5faf0d4298d9f65dc5d567f86e4d2c",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "b64f70e735be92b991a8e5e1cce50b8d46ae899a0d0619978380a73d15ef2dde",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "01371de74bc74c3f36292062a0bfce5022bc0d8359697e7c56595e5a967b4eaa",
+          "sourceSec": 12.254166667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.360399,
+        "avgPngWriteMs": 47.4342,
+        "maxPngWriteMs": 47.4342,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-elbow-work-l-front",
+      "identityHash": "91bcd010360ca4f1f8df3298324a5689a1e0ef93dcfeea3b0b7b8ae7b74c7a37",
+      "framesCsvSha256": "7fca59e8888164cbd0befeeb906c992a5a890d5ba0c5512d3aec37cf1f725e18",
+      "serverCsvSha256": "709147cced208f8f43c93c145d674d90ac1e917bbea67b5e8c702e5cc6399a3f",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "884994df266dfaa6418ef6d2b4e300987555f118fff973f9025d0262d9098ca4",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "de879be2ae3e84bd3e48a344acefa9a10f1fd023c83fadcce43dc64fb5acf021",
+          "sourceSec": 19.45
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.7986,
+        "avgPngWriteMs": 42.246399,
+        "maxPngWriteMs": 42.246399,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-elbow-work-l-back",
+      "identityHash": "bcb6c882ecef95ebe5ee10197b12743565c37b2451966d6b9fb257eff5a2a0ed",
+      "framesCsvSha256": "4ca7bd484242a14fc583863630ce978f512aebc2a5152feb48a9db1838f1c59d",
+      "serverCsvSha256": "45f0bceec275954e1bc36d3ea9c01268cd61ff081ac3c77e9b7019dd22958b7e",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "25efdd8ae9e9c5fc1595f3c09d477eba7b60b8a27a62adf1811674518843ce4c",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "1e5719c0334ae14873a5d39cfd8f1981df51c98bf2b07bc08907d8f5d06de703",
+          "sourceSec": 19.45
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.8577,
+        "avgPngWriteMs": 47.273999,
+        "maxPngWriteMs": 47.273999,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-elbow-work-l-ada-smoker",
+      "identityHash": "2c5505fd673c9439ee378d80df7186c1d3002eb4f60a2710a3c35e3dd5c05873",
+      "framesCsvSha256": "dd14fc5a0a27db94d4827d9a46bdbcc821e121aa7946608d87a68a736eccb021",
+      "serverCsvSha256": "3b8b6869e53870905f0351b7eb8b2c8d51b76e161ed8c9ed471a4db172afd534",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "f3a3fb9e203b1da32ecf795d1491f95ae98901dd1f74e00e11e3a54f86843d2f",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "6033298b2c9d91bbb89857b56541d3bc8f729a550628dc07aa12159389b3c063",
+          "sourceSec": 19.45
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.7626,
+        "avgPngWriteMs": 44.6267,
+        "maxPngWriteMs": 44.6267,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-elbow-work-l-ada-smoker-alt",
+      "identityHash": "e35d7e8d2036d896ad64c3d7704ef5762d8eda3e4d3c973c7e71508e1b282fa3",
+      "framesCsvSha256": "37943996757ef4b0a3be09a545bdc21e2a0461eea62cf708299ab281bd73b65a",
+      "serverCsvSha256": "18b73f796ebf56639461618bf288bc195ce01ffb2571b15b413e561bc0292fea",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "b0ec620281d442f45a02a9f526a81892bc724ef45f5284937af0de85a2f60add",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "365bcf1a5b208bd2a7139ff274bcfe9772ef0a6553e6e99065a4d3cecafe7344",
+          "sourceSec": 19.45
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 7.6848,
+        "avgPngWriteMs": 200.8472,
+        "maxPngWriteMs": 200.8472,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-elbow-work-r-front",
+      "identityHash": "8e94a4ac9c5896280dc7ef354a6019863481638d6b60def6269831c41307ca8c",
+      "framesCsvSha256": "88b8070dfbd60ffc35e8d00dcc9c5aaf915f977056e94c33f373ad67ae5e9add",
+      "serverCsvSha256": "fe0ddd1c8ec846c74d11d86b7a31e532130c7d0aa7b35853e11f143d760bc047",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "315ccc30e2ab23ac352e0dfc38fc2426f6011e72ca22702a16f3f9e4ae3b389b",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "1a26949c80ddcb692de34d1347b5ba0002f85461dfa609aeadd778216d61baed",
+          "sourceSec": 17.241252604499998
+        },
+        {
+          "name": "00002.png",
+          "sha256": "32f0f5ccb836758d46047a8928765d33e864ea5aa806d5c2f8d4a92b51292366",
+          "sourceSec": 17.241666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 5.2134,
+        "avgPngWriteMs": 860.13325,
+        "maxPngWriteMs": 882.4861,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-elbow-work-r-back",
+      "identityHash": "516418732ba0a6b0c77e2a93e877f71c0196b603a1db3ebe750a310cf0b41821",
+      "framesCsvSha256": "108197d30826afd720a01d2e1d0c9bc156a69414b3db107a2eba6660a54faf3d",
+      "serverCsvSha256": "d5476b34c6d3df141e04710459e3eb23875e6a158ad69f8050b3e4ecb48541ce",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "8d692b1c7658f2290f8f7178eecea6b9879704cbfcb08dd9747fbbf9f2675aa8",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "5b07711eeac1f1690d8b5eb4784b0f3f38032f80c47401f05c015b93e660eef9",
+          "sourceSec": 17.241666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.4695,
+        "avgPngWriteMs": 433.5068,
+        "maxPngWriteMs": 433.5068,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-elbow-work-r-ada-smoker",
+      "identityHash": "6d986d8c86e645d8f4a6749b54a56117d21195fcb8c95adf5b484023423eb491",
+      "framesCsvSha256": "380cbcc7798ad91f3d9dcbe9aba0c633fca95e7f12110b57ee080f77a08add58",
+      "serverCsvSha256": "15226507d804a7fdc30824852590cd808dee8223e69589725a98f726cd536976",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "7dd5d3c14b104df6d87193b44232e86221d0315b82327ada0885890568bfe74b",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "848d7b4d55df9cad8381c624852692655f84ca871cc8138a1f3d6f775b60d005",
+          "sourceSec": 17.241666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.5916,
+        "avgPngWriteMs": 42.340299,
+        "maxPngWriteMs": 42.340299,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-elbow-work-r-ada-smoker-alt",
+      "identityHash": "af18fda37f0cba5851413ec08647534e543de6bcdc9f42c70a9ccbca23ed744a",
+      "framesCsvSha256": "424736a6205a81f8413fbb1d1a755609b0bdc6c1eb70f04676f7478461e1f4be",
+      "serverCsvSha256": "ddde339b5eec1dd01c874d42f8a90992aa002cc406bb95c590eb7b14590d6816",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "0c4e5ec8d9fbda3ee4898c7d2d43d504adcbda433591fa993597f06b4645d3a9",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "2102f69f696efd88593d44e324d775fd9a4c7e977d0b2e10fc6a94d65df45c95",
+          "sourceSec": 17.241666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.0433,
+        "avgPngWriteMs": 268.5536,
+        "maxPngWriteMs": 268.5536,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-elbow-gait-r-front",
+      "identityHash": "422b1e5ab4e24370ae5fb438296ea390ae74c0f783ec43b45e7c92854857a76a",
+      "framesCsvSha256": "8cbae268a876dc55d02844a136218df7c439ffb3aac7aa4a4238e20e794bcec0",
+      "serverCsvSha256": "220da4bbba724cffadadd65d1edf073d5fc21dfabeb269fee3f2cd1aa28aa4c3",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a1dbbf38a13aa75d805f39399fb98572a2f406d0162d4aadee0ea0cebc23e682",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "733bc27432762144d8ce84438cede21b2c5a0117e6edd0bd2aeaea666c11fcf1",
+          "sourceSec": 2.9625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.2588,
+        "avgPngWriteMs": 31.072399,
+        "maxPngWriteMs": 31.072399,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-elbow-gait-r-back",
+      "identityHash": "767f4fc8c5d1982cb4613489051d066468c23da944b2d2140cab5ce22222df11",
+      "framesCsvSha256": "e5ec7c9cc0c2f908e327489fec8091dfb90689990d1ba495e228522852c31be3",
+      "serverCsvSha256": "fff98ba7b56bea947b9038775dc4151e8c3bdf56cbe0e57e7f4b2ddd1a90b682",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "309dcdd37bef13bb13112971f4857c20822e0f10d78b35beae81bce257cbe980",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b63d94c4cbb5976a39250da6ab60c3a5d417ae3bbbb549d0420a9ee3b84c9932",
+          "sourceSec": 2.9625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.553,
+        "avgPngWriteMs": 338.454801,
+        "maxPngWriteMs": 338.454801,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-elbow-gait-r-three",
+      "identityHash": "be4f216d139529f7f84f78ffa3094eb6df470acf2a3716775c1be409e4fc155a",
+      "framesCsvSha256": "c4bc8f4b6a132a1e808bf351f8f985730dad682c893230f018c22769cdf60d0a",
+      "serverCsvSha256": "63b3ff1ea25f46a522b81647c7e5f1f97b0e101ec5da6131a1797fbd6d75d33a",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "be5a08db7486f383437cff4f9905b511c940c1f334167c7f3b7c3e3e43d52d42",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "5ed637bf16cee7caa3737bd8d701d38804374e6c8d4668dc8994ae96ae586a17",
+          "sourceSec": 2.9625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.366801,
+        "avgPngWriteMs": 42.9454,
+        "maxPngWriteMs": 42.9454,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-wrist-work-r-ada-smoker",
+      "identityHash": "4a2783680ca45cf07b2ae940317661b8bef96af70cfec353e9e7dfbdf7f99ce5",
+      "framesCsvSha256": "e944acdbd2bc1306b0dae05537468ad881fc110f8f33cb3e9b315d34ff132a83",
+      "serverCsvSha256": "e10a901ced38b515e970347461e19eeb93dbf56e4c433bd031bf611cec2c1ce1",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "143d5ea91b63e775faefe10a34daef7fa09549dfe8ea6486ad95eab255fd7229",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "e315600d00481720ed855a06fd12720c54eff5615a7ce6006c121eacf3f79443",
+          "sourceSec": 17.458333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.9717,
+        "avgPngWriteMs": 132.439399,
+        "maxPngWriteMs": 132.439399,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-wrist-work-r-ada-smoker-alt",
+      "identityHash": "244d6e722f482eaa982f9d6101bfcf8be12a8925ad42bc0e081b1be4bbc7cfd7",
+      "framesCsvSha256": "295c66a82ec92a9827c4e5c019daac1c4d551fff462a1fb4741b31340ccb55df",
+      "serverCsvSha256": "26c55d4620eafe3c1c6cff9bc5eabfe9aa999804dfcc4d462bf77052392a85f4",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "d40843b053c774b9411037c0a16750887fdea5ef4843652455a8f53abbeb8ca3",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b555e2f482ba795b393d244e8bb8e6a4a9058f858e0647268e396e155cf4f83b",
+          "sourceSec": 17.4575286455
+        },
+        {
+          "name": "00002.png",
+          "sha256": "7786cdadfc1368ee66fa66390f6d6cfa1c9396780dc18935817a9e1ba8eef92a",
+          "sourceSec": 17.458333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 4.8188,
+        "avgPngWriteMs": 41.0715,
+        "maxPngWriteMs": 51.6957,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-wrist-work-r-ada-pump",
+      "identityHash": "34ec477bea7e54c83b72f1b4fc423a424768ecc1e1779359af4a2c56dd742c65",
+      "framesCsvSha256": "2203d0e45e2c96241195bf5f7b13862cd748050f14abdf4beea834dadd08ed09",
+      "serverCsvSha256": "b596b1d9fc78a70b4de6811dae4c0864cabfa365030fa38e7b124ca53615343b",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "4fc35d6ac7897ded4cb7959f9d7f1779f8aaa032a54d1e03e24ac488406832ba",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "4b6cdada050c3a5b93959c41bf0380e7164c83cb4dc9757c199b636f069a48fa",
+          "sourceSec": 17.458333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.6001,
+        "avgPngWriteMs": 31.8835,
+        "maxPngWriteMs": 31.8835,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-wrist-work-r-ada-pump-alt",
+      "identityHash": "4dfa74ddc7d6b2d553f27cc78ca3db7dc179a66ddcdbad891a5b96b3382d86c5",
+      "framesCsvSha256": "2735d5526ff0666dc9f90ffa44d0477a63737c9069c043591e7df5d60a6d8ae9",
+      "serverCsvSha256": "998efbb73841154cf7ba6c95280d99478d57dd2f661ccfc936ee9ff6ab9bdde5",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "33525d494343cd3c3e8579fcb3fba4b00142e5f0b72ec43d2baf4edab1e49a58",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "d670354a74fdeb099d82a36fe313b1efc024c1eed90ab9187ac90b57b47a42eb",
+          "sourceSec": 17.458333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.224301,
+        "avgPngWriteMs": 236.3288,
+        "maxPngWriteMs": 236.3288,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-wrist-inspect-l-ada-comb",
+      "identityHash": "f0b28cbb5fdcb93e36624b081be74aef00391589f526be2e362aa1e91a107557",
+      "framesCsvSha256": "d64642ccd6d87ea090e86335a8dc12a04bdbc61e97280bc514d9fb4139dff9e7",
+      "serverCsvSha256": "ae81d662361b67bfeadc633f051dfeefbade6614af61243e20c5cd3ea5139f2e",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "59b40bc3d6c915706dbd87f90448d8ca38b84b951c6a4ce1060d1ee2160c7e1c",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b1ba80bc2c27ba610c94910cad79b073d5858f404ea59bcaa9d757a3ae9ec5cf",
+          "sourceSec": 13.595833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.863901,
+        "avgPngWriteMs": 37.7819,
+        "maxPngWriteMs": 37.7819,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-wrist-inspect-l-ada-comb-alt",
+      "identityHash": "49bae4b7cb2bba3e4c9330de7f339f47bb5a7ba4654ce475d546621e29378b40",
+      "framesCsvSha256": "aaaedb4067d9131803987a99138fb1d6c6d3a89131008ce4f553e0d9dfa5237c",
+      "serverCsvSha256": "8b19d1eb8a4de94daf3c4dffb92e8dccf280899e25b662e3b926bcc537a52167",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "d32d252333d2463f5c73ab50bd9db395847b81d852129b11bc99471294b4f03c",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "a65f326c2ec180e056099c8db9a21be595594d055a9b59b7ffb1778d8ab6a182",
+          "sourceSec": 13.595833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.6872,
+        "avgPngWriteMs": 47.176201,
+        "maxPngWriteMs": 47.176201,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-wrist-inspect-l-back",
+      "identityHash": "9e238efa5af0c5f8b5ad8be6b59729aca46bbfd647d2bd906f36ac2ee8c7230a",
+      "framesCsvSha256": "df0cb4247794f71f582d8f2264873f026ba2712417cefac64a369df134487bee",
+      "serverCsvSha256": "24a5930b8406e49e334d0d28b86d2b8004d7633e4a8d00f93d0822664a60621c",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "694490b7969cd14d5426d191e44fbdfef9bcb5748a1df182bfbb900ed7d91db7",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "8976f2afc16f134545691504bb2af289a880de8dcdd5e3017f77189e84b29bd2",
+          "sourceSec": 13.595614583
+        },
+        {
+          "name": "00002.png",
+          "sha256": "8976f2afc16f134545691504bb2af289a880de8dcdd5e3017f77189e84b29bd2",
+          "sourceSec": 13.595833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 7.0318,
+        "avgPngWriteMs": 32.20185,
+        "maxPngWriteMs": 37.537,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-comb-own-arm-ada-comb",
+      "identityHash": "0dba1814cc0586c82bced3d454316bb07be60a47282b79610e7b99e17c0224d6",
+      "framesCsvSha256": "9301abfc54c279a3823b24539bbd9249b40d7da6b5a9f728c5d0c02d122b0c99",
+      "serverCsvSha256": "0d92a28b9a796615bc3077a9ea3aed7ef7a9bfb46e38071a3812c71c8e9dc198",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "07072001e39f36d0bd0ab5f8a1155ccab72361a7a7115229e956913e5f5087c5",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "d206593cf698e14215233ff27123bab0a6953e6e6bdcf7d360e1440c84af9cc7",
+          "sourceSec": 11.033333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.964399,
+        "avgPngWriteMs": 84.6207,
+        "maxPngWriteMs": 84.6207,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-comb-own-arm-ada-comb-alt",
+      "identityHash": "155350e38137e6d3e05cfbc7674b5334446665c2e90fbb5afa8316b9e00cba3c",
+      "framesCsvSha256": "f900aa58d5fb4dc69c35b3810071d0d9ef3a67fd8ef89c2909adcdb8939304e6",
+      "serverCsvSha256": "02a00007bb006c2023abb521b75d3bab6fcd3d42dc9d3437198124dd653d6614",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "1fa292b2313316ebd71defa80c65bfaa349eba94399d34159f8e6148c5230121",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "084c1b635fb455f52e4db1f57e65bd1cbf0bd0a02b6bef9a6f16e281112aee74",
+          "sourceSec": 11.033333333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.5744,
+        "avgPngWriteMs": 40.796499,
+        "maxPngWriteMs": 40.796499,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-comb-body-min-ada-comb",
+      "identityHash": "bc82246e4563091a3860700806b2c83f63ab0c80c2c4270ff99e3313c6825948",
+      "framesCsvSha256": "0340e99bc614997f19bc100c590e06ba333da88caae0eea4461091f804fdd6e2",
+      "serverCsvSha256": "6c36345e5d871fa768fde50f2a2a16c04595ed9dbcaac1f6cec0cc097555c9ec",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "18ab2a79b88c6c59fbfedf7c1255d53f675e90848238724c7ea909881fc670f8",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "8aa266e702debbc75102b565008c3d8d8aba098082449d982a8c5c9bf2261eb4",
+          "sourceSec": 12.745833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.0677,
+        "avgPngWriteMs": 762.718601,
+        "maxPngWriteMs": 762.718601,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-comb-body-min-ada-comb-alt",
+      "identityHash": "22282aaec209cdf6a51159a52e2783f95fb83b3c4538860765be0ab7cb83a717",
+      "framesCsvSha256": "3996349c00d5a2969bbc719567d1200b188fe16ae76f96f8d23b6f127a7ae1f3",
+      "serverCsvSha256": "31bb07927b4742c03cc37a1234d6b56c23a184f897bcdb616c3d18b26707dbd3",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "6a433df1acf9afb41d4301992ac3a469f37aa4a77552a92a7f23fc77b26ebfc3",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b276eea8a40f71b75aaae41df3029d62fde4ac16192fa3e692e6335d5e714f14",
+          "sourceSec": 12.745833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.642099,
+        "avgPngWriteMs": 216.553799,
+        "maxPngWriteMs": 216.553799,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-comb-body-min-back",
+      "identityHash": "4b9bb716757b1c343b863457a8b3063d7f4142da56ba1c7abb8d48857ecc6e24",
+      "framesCsvSha256": "95566cff54f81fc8af0cb8ad577ef2c0b31692c4b4041bc947c0b547e07160ee",
+      "serverCsvSha256": "74e7fe29c2087e4b314748aa268fc127efb3cd3de9814ea8cb1977f2defc9859",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "656e5ce9932acc2eb5d0e32e753181780b58a85af084c83b9bbad526a1c317f1",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "63344c0e0563a78c12c1b3b6ced3ae23f2a115c995fc15aea893468169979560",
+          "sourceSec": 12.745833333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.7256,
+        "avgPngWriteMs": 35.2873,
+        "maxPngWriteMs": 35.2873,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-comb-head-min-ada-comb",
+      "identityHash": "c7c44672094683a0513f5cd7afc212218d779fa7c8f1573a3c2f7f2e7bb2b9b8",
+      "framesCsvSha256": "9d7c6fd428e77adfdbb6f24a3c1f34b4d42ee93b2ffcd9b0fe5ee4ecf32e513d",
+      "serverCsvSha256": "53e2444cad21ac0ecef9deb275f99a4d7ed48b5d3748a5a36c60af659627c7e1",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "7b3a5dc40d8573ad501e3156c520d4b58c20cb0264283b888092fb4e05f51d94",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b895cb5d1d8c1d8360077b8c90b2898b5827449bed2e771955aee766c84a1bfb",
+          "sourceSec": 14.699
+        },
+        {
+          "name": "00002.png",
+          "sha256": "90d1718497ee04b681d9e32438bff54fd19b5e23733b076376cb4f98a5c81588",
+          "sourceSec": 14.7
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 6.245,
+        "avgPngWriteMs": 35.5080495,
+        "maxPngWriteMs": 40.6015,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-comb-head-min-ada-comb-alt",
+      "identityHash": "b413a470ebd0a17f6eb259009f94a61c2a8b9cdf74623d56363d245a6aec398b",
+      "framesCsvSha256": "57c6982a4a92930bb8c268a461948fd2c5cdcd123c4dd6c76eb8f8aab26d0264",
+      "serverCsvSha256": "7e8ff9a45c44ee6d3c86822c7c47a9855b0375289aa162be730b12dc1ebe24ef",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "98765ff81a595a77dbbd717cb9ac33afdb21edf5b88bfc51d6ad19a7ac9bc2c2",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "62dded61b46c5831f41616c19211b5ed4c135668ff9abf5cac682fc55b724040",
+          "sourceSec": 14.6991953125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "9b3c447b61cc80f9dad4b3cc793e2bb2cc003e1c9d2feb35c58440354c2019b9",
+          "sourceSec": 14.7
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 6.3211,
+        "avgPngWriteMs": 36.2543,
+        "maxPngWriteMs": 42.5302,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-comb-primary-ada-comb",
+      "identityHash": "89208c850baea7c11b03932fd4c80e52b87cbb2f54bf5308f7ddaf264ec2abc6",
+      "framesCsvSha256": "ca098f3a6652eac5c84a8cf200597a49642b3d39efd9e8cf5ca4b6509a3c54e5",
+      "serverCsvSha256": "f86f980473ae47bceef4cbc9f7f38066a6e7cabe250d8cf5d20f0267dc36c4cc",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "b69f5dc87ce9921d4b88c51cf6d461bf555a14d6c3369eabde90e233a1cb4e4e",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b86a48b3105d0702a9630cc7c154753d35303029d444b0072d19a1ac05140e07",
+          "sourceSec": 12.75
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.888301,
+        "avgPngWriteMs": 86.111099,
+        "maxPngWriteMs": 86.111099,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-comb-primary-ada-comb-alt",
+      "identityHash": "d99cac4142483e2c70c58da98d032eee95ee83b5410777fb8b147a15384e8c8c",
+      "framesCsvSha256": "87299e43ec74aa7c1124b8bcbb615bdf3f5e4c9b7f31336155d4e41ab9d8817f",
+      "serverCsvSha256": "9652431ed91435a9facd293a5fd16d7f5c1c0cc463d145372e4e2b2752f13afa",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "c534408e59a7b6ae89da3a05d0db42190ed375c3b69123dec2ff9caf3fb9ab3e",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "0fc5ec594135f6ce5087b161ab2af7efb27acebefd03310fde00ad3d5b0ccd7d",
+          "sourceSec": 12.75
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.481001,
+        "avgPngWriteMs": 42.2163,
+        "maxPngWriteMs": 42.2163,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-comb-edge-on-ada-comb",
+      "identityHash": "e826cb617c3b45b2b29c8594468ac9a35fa1390fb66879d085cc68448938af07",
+      "framesCsvSha256": "94d2f0e3a15aadec9e08925543a5d690dd2f2a4a014c0f375ff2b01fe56fe12d",
+      "serverCsvSha256": "ef56a7275a707e336431d8eae31abc9fbfe4d5b3e4ac6862e1e54c376f9615de",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "945e5c6508700d5414591f9a9bf8fff2e752e7606a053837d7351dd096958252",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "0e4ad46494184b80decae53d12ac664c092004881832d730d2b2721614c40d34",
+          "sourceSec": 13.329585937500001
+        },
+        {
+          "name": "00002.png",
+          "sha256": "0e4ad46494184b80decae53d12ac664c092004881832d730d2b2721614c40d34",
+          "sourceSec": 13.33
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 5.417299,
+        "avgPngWriteMs": 38.10455,
+        "maxPngWriteMs": 46.1219,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-comb-edge-on-ada-comb-alt",
+      "identityHash": "f91f5dc9e4aecbf51de4fb3c765163c85533d000846733cf8742af50255deb16",
+      "framesCsvSha256": "07f502522b9873fc037818fb41c630ee73cf4bd278335f0f735e8e9ef9bdba9f",
+      "serverCsvSha256": "6342c4740a7ec8a9f7196476a2aec2b2fa7b2bbd0a2353cb808c5b6ab29f5d58",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "8b1766820db46b24e7271a923c8001c25e3a8d15ce04422f367b8b17763a9eae",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "3df4cf0a8b10eed1b4512f037ce7120dc0955dadf62e348529fde9b98fc206e0",
+          "sourceSec": 13.33
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 36.8226,
+        "avgPngWriteMs": 51.488801,
+        "maxPngWriteMs": 51.488801,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-comb-return-ada-comb",
+      "identityHash": "3ecc343a40e76570cb53238d3c2e8d7d5d2e6c05f92cad140d40d961cb8cd029",
+      "framesCsvSha256": "0a7061a1733b5273008d3a17decede24760bc51e6461112a4a7d3207ddec85c6",
+      "serverCsvSha256": "fdbed4dd3552caf17f2a32a13846b470126521247ecd48ae4ffb72e87df53232",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "914dc4a12100a265fb470581890b51b9bee450e0aeb1a764aceb3f4d93e7e5ee",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b22ddbd6d9d454e89c5e11a9093dfb9381b1c92c2f9842e6d023f44da49bb7d0",
+          "sourceSec": 14.72
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.5859,
+        "avgPngWriteMs": 40.072399,
+        "maxPngWriteMs": 40.072399,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-comb-return-ada-comb-alt",
+      "identityHash": "19dd8a63227e74ec588e5216f2a5505b1ce00fd44c696b1c0c9093d1cfdc9f62",
+      "framesCsvSha256": "7240ac28ea37b7e584b76dc5ca2ff2e7473aa5e983f346c4bdcab2ec91f86c03",
+      "serverCsvSha256": "0cf62bfd3068c408d26cc332a3fb12a2f767ddf9c8c01de8eaa188d2bda63f42",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "42d156905dbb8770e228ab9314d5eeba989092323cab92662e30c7e507119947",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "5cbc0b426a02fd8bf992d9549496c00bce5fc1e9c7bebe11fdf68efd4ebd887d",
+          "sourceSec": 14.72
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.1471,
+        "avgPngWriteMs": 40.258399,
+        "maxPngWriteMs": 40.258399,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-smoker-own-arm-ada-smoker",
+      "identityHash": "3ed9d5886720f8f001f1198fec735321e8845e147df331e6d725f02f3db1e97d",
+      "framesCsvSha256": "b5f5d3bccadf024f48e9d597e3977db11562d2f3e06941207dd7a4f5d9e7ceea",
+      "serverCsvSha256": "1e8658d4eeb24bb08c5e866784eb0487ce349f0f014557a00e099becae26b017",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a0b6f5a82f0a25f46672e1a4c1c14e23558b470085dbd1e82b768edd63b96db4",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "a5d051d2a02fb054ee35b632efa74b38fade532c8b3ab5ed1eab38a67fe2d4ed",
+          "sourceSec": 17.0616953125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "b18058d0c8ec23a62d9bdb241e16e6f250e8a106cda87a1494de188ab71afb0f",
+          "sourceSec": 17.0625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 5.747199,
+        "avgPngWriteMs": 35.412,
+        "maxPngWriteMs": 40.955,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-smoker-own-arm-ada-smoker-alt",
+      "identityHash": "508f207ce1da4ac4ea8c81d61c203656c8d3f3dd06a3bc804bb9e5552b825252",
+      "framesCsvSha256": "3049732e16680bd22f38c62d8cfbc10b6c80221d266053eb58e0057d6e0139df",
+      "serverCsvSha256": "64cdca56e147316c63df824cb17aa80ebbe8b3e091d902a568b35f2bbce2d768",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "5899d88d9d91757b48b7301311833f71e396b6e324c88a24eef4a369b890a876",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b2c1ec1ed1f87ac9409fbf6b3b19280149b0332b0390463d3fa359887daa1dd7",
+          "sourceSec": 17.0625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.8429,
+        "avgPngWriteMs": 39.8787,
+        "maxPngWriteMs": 39.8787,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-smoker-own-arm-ada-pump",
+      "identityHash": "9b8b6118953531edbaff9344608cd14b2f9f9e815d257ddb61e213c6d8ca0114",
+      "framesCsvSha256": "28d322df85f0519e7b6cc325715f38413d992aa559ed69c0a650f64c2c715ffb",
+      "serverCsvSha256": "f90662adaf0f44be96d2301ed67fb49c18a830a48f5fd9e8d6ce33cdda805274",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "c974df47fe92b360686861516155f849f222a43b9dfb459ea3d25b327339af5f",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "3a8b2f22d36e5f021506b34577d4e4d7031451376138aaf32666443dec94d82f",
+          "sourceSec": 17.0625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.7665,
+        "avgPngWriteMs": 33.028399,
+        "maxPngWriteMs": 33.028399,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-open-before-ada-smoker",
+      "identityHash": "5cda2d3e6605e033691e0f3523fd70f79b943160fd343fb4842576d747b6ef8a",
+      "framesCsvSha256": "fde4c1fd024fc7ee2bcb96feec4dc5c71a16c8d72aa2cd68e210f9dc2a8d3444",
+      "serverCsvSha256": "c2ca7dd0216411d15ea487deb87a173f40ba8fb619bd26603fa71b8a0e555294",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "dc6509375eecd0e84be6c1977e92829334b892b9d537439ad3739f6a63338239",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "e51e279c84997c5c6d3ca1171594109687c41b93f47f14f19900d94251c30766",
+          "sourceSec": 17.0
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.925101,
+        "avgPngWriteMs": 42.1793,
+        "maxPngWriteMs": 42.1793,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-open-before-ada-smoker-alt",
+      "identityHash": "508d66daed2dea15e64972cffd1576ad1fc7d351bc0484156826a85f2b6a0d8c",
+      "framesCsvSha256": "aeaa5ed844591f3d6acafa15c613b8e31643540dbdd1d884d39014a762804374",
+      "serverCsvSha256": "56493d01a4873efbde5c6de2a347ec673e23b76d20c2d0afc5e78b56b17c81b1",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "2d6cd647dfb69e39472db488c5e9cd9c62fbe285c802f7aa05b64da2681c5d49",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "ec48c3c7e4750334f1437fcd63ccef336e111f6832c98d6812c21fe59e2f2e5b",
+          "sourceSec": 17.0
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.125601,
+        "avgPngWriteMs": 40.8378,
+        "maxPngWriteMs": 40.8378,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-open-before-ada-pump",
+      "identityHash": "70bd36aca9c1ebde17cb75b0e674d7219b0607fb7eeadecf9caabca515d8ccb2",
+      "framesCsvSha256": "dcad6c54238b1515d96ec63f37848045f88fe62e6a55d8530c2ca6d06d090561",
+      "serverCsvSha256": "f1b7ddc2e143e7b8a8a7dcfe819a4484d8e7ef7ce310fd2836b1e114d1f2ff01",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "01018acd0558e5ffd166eb255ab40172d7444b213d4da54334ef68b095751013",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "787335aa2f33fe0cb268a53b0a25dff5a276c17ffeafde5f1baff6bfd91263fb",
+          "sourceSec": 17.0
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.0767,
+        "avgPngWriteMs": 30.5613,
+        "maxPngWriteMs": 30.5613,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-open-before-ada-pump-alt",
+      "identityHash": "a85211ee2992b2fc4c395197ddd8213da3b6b241826e1689b8e54c3b9b9491bc",
+      "framesCsvSha256": "23a27614274428ec71893cfff931f0f98d430afebacd439fcecf47325875a523",
+      "serverCsvSha256": "7618872c101069a52aee04824973c3692ef6f9f0c0185fe57c8921b3dfc1cc9f",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "5096840e68fcef4e740a3a227f33b12070ccb5d87df1e68cad06faef050cc63d",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "4f381cabfc6b6bfd754465722a1e8e96a5c25ebb33c58e7ae3d57d66e0c6805e",
+          "sourceSec": 17.0
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.5183,
+        "avgPngWriteMs": 31.344601,
+        "maxPngWriteMs": 31.344601,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-first-maximum-ada-smoker",
+      "identityHash": "b6cd56fa0efaebe4fdb44b5d0943bf362aff7787b33e840b76cf971850365f83",
+      "framesCsvSha256": "26c8cdf830b1a6a8f013ba91d89f9ce5766bdfd58597b9e972a9f2f2cc56b5c0",
+      "serverCsvSha256": "9f58cb230df722ee91ce213462634be7afcb80cab5da407a0b131b74a59de50b",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "14f190a4df226efb47cd9136b880021937b20b5356593b11acd775d53c73a3e4",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "80e3553dc5b1f75e339c911b92acf4e63d3cc68d0367175d6cb3090ae8b18e4d",
+          "sourceSec": 17.7699765625
+        },
+        {
+          "name": "00002.png",
+          "sha256": "80e3553dc5b1f75e339c911b92acf4e63d3cc68d0367175d6cb3090ae8b18e4d",
+          "sourceSec": 17.77
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 3.8587,
+        "avgPngWriteMs": 35.4359495,
+        "maxPngWriteMs": 40.134699,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-first-maximum-ada-smoker-alt",
+      "identityHash": "94293e1d93996d52680ec2e6db4cbf0d3b5cbdaac55fafafde2e7e67305dff79",
+      "framesCsvSha256": "72c0cecfd1b7da5f19d9eadceac81d565e05abc6006f768a5ee66a65ff4a9b0c",
+      "serverCsvSha256": "41cc0329599e38790c976c3ccc64b07157cbe1a2459b0be060b8027917d64cab",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "d044c187f92e6f548a293d99bded3f37b70f9f22374a3fbbe117beb87b6579ee",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "ae19796c0a4413b211cc37dff2555c6d95370493dee2d867f113e0e16fed70d2",
+          "sourceSec": 17.769585937499997
+        },
+        {
+          "name": "00002.png",
+          "sha256": "ae19796c0a4413b211cc37dff2555c6d95370493dee2d867f113e0e16fed70d2",
+          "sourceSec": 17.77
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 3.5001,
+        "avgPngWriteMs": 38.56665,
+        "maxPngWriteMs": 44.1643,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-first-maximum-ada-pump",
+      "identityHash": "dba09fe2056d56b52999e57e1c598dd892ff5ffea17dc287af6cbbcd93f26ac5",
+      "framesCsvSha256": "68a50bad902eb63f4bad910447035578776ec5ac7166e2138ce26eb2120d052b",
+      "serverCsvSha256": "a8e27c1ed55c40c68aa00843cec4980d0789c527bf574a1aa94551e8f1c23b33",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "e1c4ac7c1932406a62ee3475a3cbcba79290add43d78ea86b17722f4e6eb0324",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "86d144c5a897cf3914d92921a3798261095c5e8a51fe799e6a5649d5f55531b3",
+          "sourceSec": 17.77
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 1.968199,
+        "avgPngWriteMs": 31.064201,
+        "maxPngWriteMs": 31.064201,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-first-maximum-ada-pump-alt",
+      "identityHash": "70f9712006f48f7b72fb7d7a6e29d8f8efc06946c1d99a35960534ef8f47ce46",
+      "framesCsvSha256": "cf9ccc64963492c52354f281bb662f1c500d33a38b2e5a5618851af7e8510327",
+      "serverCsvSha256": "01950d7a36af80edda59931ab9e894f0c2cacbdd08a2e4d9c7a1cff77f2a8f8d",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "b5e1e7bcf4328adcb2a1aa607d0a63f05cda43c10b25d7fba3bfedc6675747ef",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "c552f36904a2c14f32934d8ec269816de92f916dce538186a8a44e7e21d5e82a",
+          "sourceSec": 17.769781249999998
+        },
+        {
+          "name": "00002.png",
+          "sha256": "c552f36904a2c14f32934d8ec269816de92f916dce538186a8a44e7e21d5e82a",
+          "sourceSec": 17.77
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 3.5737,
+        "avgPngWriteMs": 25.645499,
+        "maxPngWriteMs": 29.933899,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-thumb-strongest-ada-pump",
+      "identityHash": "bf817f4c357f47a86e70ff2cae82da0898338b5c9f379068c308687c0c75fed4",
+      "framesCsvSha256": "17c4376eb4c98b6428006b68c87691e7814ce11bba2955896f35f604a7b650a3",
+      "serverCsvSha256": "81508b17289ba12b4087ffdd7ebb2e0470f0cb4720dc36cbb6ba95eeabac5ba3",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "5a0943e686ad9248c4a8d1e5dcd35ddff6e92ba34dc318e0c0f4e1f57ec6db7a",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f31ae7fe2569acd80591ae381e57e3b911cbe3193cf8563edde1a7af4e375a12",
+          "sourceSec": 18.075
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.552099,
+        "avgPngWriteMs": 32.4641,
+        "maxPngWriteMs": 32.4641,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-thumb-strongest-ada-pump-alt",
+      "identityHash": "c4a440c115d4e51eef7b2b6e010a44c61ff9cda67fc99f6f8191793d8603d034",
+      "framesCsvSha256": "fddf17a28b11da55de6f2f25fb945351eb2e249a855497882ef86b83ef08b802",
+      "serverCsvSha256": "d3292b3e87362bb3626c0a7a08c3316bdcb2e2e13231db52d3cf123c1bbcbe89",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "ca2c7859b00114f99034b3d9558148e3e8daeda9c35c7adebad2e441a8391e46",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "346e2ae74ad365e705794bf5b273a17ac7d424ce423d02b0de0e193c73ba151e",
+          "sourceSec": 18.075
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.4324,
+        "avgPngWriteMs": 35.6129,
+        "maxPngWriteMs": 35.6129,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-between-ada-smoker",
+      "identityHash": "a7b5ed20fc3c3afa471872d9c5b329450d5c09fc66c8a9195c9ddd61aeff081c",
+      "framesCsvSha256": "221b0a7b57e7b56c7f77c2da2d87d89ff13d3bbe45b94ccd07e6622317ab7c02",
+      "serverCsvSha256": "24505a6c9ccfc3f9a9fc0b9887e037f242403d3e1fa49af861c21a44152eee34",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "66e8f11158d1321200f1e27ce8b3a6f51913a831a9e5ff86a0b1f281ba79b261",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f10ceeb0d70f2d808f49c225047a97df998ea5605c9466279c73dfad32b09c21",
+          "sourceSec": 18.36
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 10.8197,
+        "avgPngWriteMs": 44.8039,
+        "maxPngWriteMs": 44.8039,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-between-ada-smoker-alt",
+      "identityHash": "e968ed03fdc180d826e6e108fab84883cc4e643effc6a500f781ed9a242a9cfb",
+      "framesCsvSha256": "08eb8889476e9235249b1b038d2b054f6d7f3186b93a7836ce6b00fa0052ec79",
+      "serverCsvSha256": "d34524017c8c19c87299756c22d45365645c6b4ea6027ce67b6804abd71ca934",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "e90dd80f2dad4a38273a8a51c9eea45ef38ff31578b801b7e4e3d4853a886081",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "9a58a479cb784e0b742fa21586f4f7761363c907375fd1538a4cd5a9a15d4e14",
+          "sourceSec": 18.36
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.7349,
+        "avgPngWriteMs": 41.5306,
+        "maxPngWriteMs": 41.5306,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-between-ada-pump",
+      "identityHash": "7ac26b153a1255d75c2476c63d14e8ff2b96f5d8edc646271bcae6840e6b7f09",
+      "framesCsvSha256": "ae7f8e03e296fa3b93c1a0d3ffe447f8b54ced4c3ecc8ce8f8025feb33411e26",
+      "serverCsvSha256": "06386b81c6baecb2afdcb1f2b0f8f9a21020f0c9972a54382e28c4f022aea7eb",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "76dd5412820bc9837bd0844c518c064ea7e51b1979508abe3e2fbb94de201f16",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "4c8071320c9ec4ce14739aac05b7209a62402933e07649e2d48910243c270f6a",
+          "sourceSec": 18.3591953125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "4c8071320c9ec4ce14739aac05b7209a62402933e07649e2d48910243c270f6a",
+          "sourceSec": 18.36
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 2.984,
+        "avgPngWriteMs": 26.81825,
+        "maxPngWriteMs": 31.6727,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-between-ada-pump-alt",
+      "identityHash": "10ea35b33ec402ca672ffbd832133850ff4f9554506fd21c964edd93f49f46a8",
+      "framesCsvSha256": "02c8e8f89c7d075f6e3a2fc57f03254fc8dc2f20551c562119335e44d71372c6",
+      "serverCsvSha256": "9029e78be925e66ac4b72171327ac8f1740299fc90c460e16da618576b58393e",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "022e91638b2aa9808302d66f386b680bb2192deea18336df20b2853c89c68aa2",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "8d4ed674a260298abe93a725b79853a8b0ddb2464f23c7db453ad0fc18bf5b33",
+          "sourceSec": 18.3591953125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "8d4ed674a260298abe93a725b79853a8b0ddb2464f23c7db453ad0fc18bf5b33",
+          "sourceSec": 18.36
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 3.7632,
+        "avgPngWriteMs": 25.356799,
+        "maxPngWriteMs": 29.833699,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-second-maximum-ada-smoker",
+      "identityHash": "32b8c8f97e694824dc46d52b131b00cf3c87ed03858903c5f7169839f7abe781",
+      "framesCsvSha256": "0b15fd8709e7c18ce1ae75bcd1f18619c88d9ae24f6410e380bf4a0a2dad188a",
+      "serverCsvSha256": "c91edaa64361da2933c9a5e54eb60a3e88fb007c20314738c0ac11d90a728d4c",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "f5a15093b4691fcdc2538b0b11cce6fba06a9e49ca2f8e281ecbdc2559446c34",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "ba540aec25ddaff0988e4a81cb70ebdd2ad8794d69486621de8bcc092f7281cb",
+          "sourceSec": 18.858999999999998
+        },
+        {
+          "name": "00002.png",
+          "sha256": "ba540aec25ddaff0988e4a81cb70ebdd2ad8794d69486621de8bcc092f7281cb",
+          "sourceSec": 18.86
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 3.5511,
+        "avgPngWriteMs": 42.1620495,
+        "maxPngWriteMs": 47.155599,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-second-maximum-ada-smoker-alt",
+      "identityHash": "36c502adf8ec8bb3478740a3d0eee67d99590a361916dbeef437b842f14ef0fd",
+      "framesCsvSha256": "ad74f4284306a115ce28691e3d275f1007f68adadd5b881d6a7cb003751c1da5",
+      "serverCsvSha256": "7589fdf034c3506182069164e5be25c1686169e64f83c495f42808392b7e5868",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "1a9ccb0317f83876cdf029d85ba69d9f445fc285d534d460331d17b985851638",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "12479efb4dfca5730d89855ff9e739875852b095d92639979c5a9b6cf66fc54a",
+          "sourceSec": 18.86
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.0225,
+        "avgPngWriteMs": 56.8786,
+        "maxPngWriteMs": 56.8786,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-second-maximum-ada-pump",
+      "identityHash": "f8e7aa19c4cff086329e675e6fa8d716f06c14836c468ad761d362f2173f53d7",
+      "framesCsvSha256": "9575cc4d6698650fc9b890ce0cb3efcf808285087fc907ac4f2af62b642c8eae",
+      "serverCsvSha256": "2bfb306fe1fe9085a05a087ed096ff7731d557be3767eea45b810c35094adfdb",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "01ef43ff26da5591deceb084893c28a6d5b58946912229b6e5bf1b6700c78829",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "04732618fdcc9679a1cffe9d9da84a9333429af776e5b9d59846b808f94e800a",
+          "sourceSec": 18.86
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.707999,
+        "avgPngWriteMs": 30.0607,
+        "maxPngWriteMs": 30.0607,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-second-maximum-ada-pump-alt",
+      "identityHash": "640d2322068e5c45cd5cdd371ac47c664ee702f5bd479e8a033ba2426cc3e036",
+      "framesCsvSha256": "5e624e9ec1968280a9da3baddad39b236f6e079333e14e274aa15b2ac6032d9e",
+      "serverCsvSha256": "28912ef706768722de5a6d7b436e2eaafbd9a44bfd08354b34527d65b00db2d9",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a6427cfb723ba4b38ee883b3eb881e5e18401ab521a53f01db45708a0e0d317d",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "27ffe01dddc2f580c8be4f02309e078e885ac0f8b99f600c6f049d897da3f760",
+          "sourceSec": 18.86
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.897601,
+        "avgPngWriteMs": 29.4985,
+        "maxPngWriteMs": 29.4985,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-cuff-contact-ada-smoker",
+      "identityHash": "9e95a847b22dff4d6a44b413e067502a0d9887e7110ba5b6908e745d224fbb17",
+      "framesCsvSha256": "e291b76a77e382f073a73228e149fb01548d7f13f7bcdf625333e5b3a7ba1256",
+      "serverCsvSha256": "078bcc2d366797dd217edf892d6c98bcd6d923146f0a73144b096d4050233ae7",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "895d0a690b1cb96745965b3ab20174f4a84488c2139b24607bef6fad9ba83cd9",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b8690f63c5930201c788c3b14ddf7428c847d4e072c77adb1016e4d3a62e5bdf",
+          "sourceSec": 19.429166667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.9588,
+        "avgPngWriteMs": 40.688099,
+        "maxPngWriteMs": 40.688099,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-cuff-contact-ada-pump",
+      "identityHash": "4b06853e0062a736edbe0566825469835cbdba868e832019eb813f64c2561be1",
+      "framesCsvSha256": "c729bb5f621da7ce4cb39e3ffa32f87471f75dfba82effc6f175e46440078f14",
+      "serverCsvSha256": "a8569a8ea0027d2f6ff000dda6d69c51e55cf2dc8a7b5fbf4613ac53e9806491",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "e2218f751a31c08a4074e9eed5d0aa956cd7570b87b5bfd4110c9cbcee05be5c",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "da26512ca557aaaaf68620a1edba285bb555f794e730e5002c9710ad3267d8c8",
+          "sourceSec": 19.429166667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.854001,
+        "avgPngWriteMs": 31.1056,
+        "maxPngWriteMs": 31.1056,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-cuff-contact-ada-pump-alt",
+      "identityHash": "0d3f0768e9369f01b48087c770fae26e0e401a4f825805768d03824f54e0c300",
+      "framesCsvSha256": "27cee26e0573160495f4c63c17c4853b4a271222cb5c0aa11c7b83dd7049285b",
+      "serverCsvSha256": "13b984746f0f936bdc6bafaf13c079dc06cfd5ac6fa58e57db1437cc81cb573f",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "526c01e8770199c0cc9281b5c99bf0737673ccf7f807f6870bac675ed37e09d6",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "64d93857d25f3f046e83391b1e6d938cced29a419e11cdb2981af2b2f64dd671",
+          "sourceSec": 19.429166667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.1532,
+        "avgPngWriteMs": 34.5065,
+        "maxPngWriteMs": 34.5065,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-final-open-ada-smoker",
+      "identityHash": "ad09e701f3ed93f5ffd5e6c5e3dcf3398d18660fa377005a138e8aacd06eb24a",
+      "framesCsvSha256": "1048687399fba80b7b66edbe0a9b691a8850159e847b1d5103c024e20093f38b",
+      "serverCsvSha256": "345f7fa8afe9fb93ab27285114b36d7aefbca8b013fedb490be2581d5e7b7148",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "acef530e0487d0448211399868b13d66e7aef2d3491f4f6ab53131d26f60b1b6",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "aa0726be239f3a6f3c36167383b1f36c3f1d4b0b242fec1b6bd195df49951d4c",
+          "sourceSec": 19.55
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.3503,
+        "avgPngWriteMs": 60.407801,
+        "maxPngWriteMs": 60.407801,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-final-open-ada-smoker-alt",
+      "identityHash": "b915de3cac47744cdbc92c66c567a01da5fb860b314fe1a0efe24b9f4ef6a583",
+      "framesCsvSha256": "50bb4a97695e588d002f4aab24d5d76a0ad3457e7d6d68608f97652f93a765b5",
+      "serverCsvSha256": "f79f9a597342866a340ec859916baa05fdb804b7d9d3d25845d24e02aa4390be",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "b3435555c42ba3711e613f22db5b06434257170c58f25c937c0531439b0eb75b",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "834a394c790e518f0ed8a5864aa68f31fb0a2c3c7f3e5b2f1cd8f5f5b3a8f9e8",
+          "sourceSec": 19.549
+        },
+        {
+          "name": "00002.png",
+          "sha256": "2b6d7cf8c278700190c099db0f96dafd54982825b9257d644608621823ade52d",
+          "sourceSec": 19.55
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 6.8335,
+        "avgPngWriteMs": 35.2882,
+        "maxPngWriteMs": 39.3976,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-final-open-ada-pump",
+      "identityHash": "02bf79f9d1ce879d43c3cc40b1716fbffb28f781e350c1b062a2f2050409f782",
+      "framesCsvSha256": "d36c45e4c65beecf68b0100d597de3b91273bb6734ed8c7c164a93bd17f78851",
+      "serverCsvSha256": "95a048ced5db2ae53635394c7f22f871e83366052718c74d323bb7f75d1d8121",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "039bdea1d93b795f36239c36463ea19ebba6510d19fd71f86423c74f3a0a5556",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "498d6a207412b568431be8240d24f777b8e53fe01ab37abf217d4c2cfb799893",
+          "sourceSec": 19.5491953125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "47fb754b39d3a29bb8239b81fe88898ae50afc0e6889aae0be81d56591526375",
+          "sourceSec": 19.55
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 4.1798,
+        "avgPngWriteMs": 26.7388505,
+        "maxPngWriteMs": 31.918601,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-pump-final-open-ada-pump-alt",
+      "identityHash": "51148dff929a2db11d4769cc18be5b05587346ae82532ea0c2fd940ce57804c2",
+      "framesCsvSha256": "95e6816d3127755c1226453658bcb861b4fb9badbf4b6a09edba14191aef74bb",
+      "serverCsvSha256": "e1063ad443f9789100c2b9a27d62758e9fa8b29beb3203ed5c4f8ad08aa3c62a",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "9c08562ea806010521d7541f1e0751cb189ef126c3ee71272a648f96e1cdf4d0",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "9fc88980519fccab8d69178ca2ed50ad8e30f38a8dbf86342d02fd73dd174e5f",
+          "sourceSec": 19.55
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.9451,
+        "avgPngWriteMs": 29.4701,
+        "maxPngWriteMs": 29.4701,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-neutral-front",
+      "identityHash": "9ccb75b6ab653c6811d4953ba582432bf9642296980be1be41055604a2864034",
+      "framesCsvSha256": "dbb84ca5f6a2d76d0b6fbf976a95ce3521bf49744077aaf7b393830a7519d952",
+      "serverCsvSha256": "0dd778ec7b112d16dfcc01ae005007f1d3f8fd1e3f2940ab2ae608b83388be5f",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "d425c29298381e07e97aa8c276372bdeb79b9d646c34de37b588a13895c4e89c",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "672428a55aa39e5cb500cd8da28fe4786de5fb7b51f034e8309f050f9c9a1905",
+          "sourceSec": 0.699
+        },
+        {
+          "name": "00002.png",
+          "sha256": "c25089e816e0e1c7e54df39dec6b787e310502d2b2afef499fb3fdda917f19fb",
+          "sourceSec": 0.7
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 4.6466,
+        "avgPngWriteMs": 25.0997495,
+        "maxPngWriteMs": 29.846299,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-neutral-side",
+      "identityHash": "8dbb41f3dd80c8de9bebb00bddf183dffbcad7709f00f81498213cb3a0ea35cd",
+      "framesCsvSha256": "a400d33590ba2072e194fe583a473a808f1a3ad0fa1459313243536def60e2da",
+      "serverCsvSha256": "2c04394907a30ed5646db5603967c4b14459a3ac04dec7ac9b389bdf1b6f4310",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "243d4d617378c4c6cda46b525ed2955844fd59c7831b1631e680cc70746eff4e",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "634d9e58a76c60a3db66b4cf2a8c90eaf33fbcc6b97080ca8f689bc2d0a507e5",
+          "sourceSec": 0.7
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.855099,
+        "avgPngWriteMs": 38.7367,
+        "maxPngWriteMs": 38.7367,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-neutral-back",
+      "identityHash": "a3b0ebba661097ae109b4e44e2999c44fb680079e6606b76afe75d6156970999",
+      "framesCsvSha256": "0a9430d7ef6b3434f3e51b47389da53c4e32d47e99578a8ce7c74848408b5595",
+      "serverCsvSha256": "b25dcb254695792689e04a2575566d92de9c07a4f64ccda9ff62fef334486c9b",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "376b4fdc52080f19fa2583c35e6e12caa49c27fc386e3e5178c78eceac5380e1",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "68872e9a9fcbb0b9f4996e44b05dc483bee1e43cd97ed62020b72db445434bbd",
+          "sourceSec": 0.7
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.325,
+        "avgPngWriteMs": 38.8089,
+        "maxPngWriteMs": 38.8089,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ada-R2-d26ff060-neutral-three",
+      "identityHash": "73ad3b86e0963ac7ad37c3216d0e8c95398162ac2226a0db9f15a12887404e5f",
+      "framesCsvSha256": "0a5e4ac602381934ce68e10a97de51ac9906ab1c95ab780da6967ae1818a2ffa",
+      "serverCsvSha256": "27cb00f7517d2ff29a97c27feb4fb5b40e18b0dfc416d78d48f2b18347687f3f",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "8a43e7a1afe909c1fc2fd16190346bc09a3998d2f6032feffb64b36539491f3e",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "3bf2637653e0469969b1d5033e327cc9392b07147621005f985de84c3acf5afb",
+          "sourceSec": 0.6999765625
+        },
+        {
+          "name": "00002.png",
+          "sha256": "9ac67928097b1484108e4a56273e52452a179a618b7d7a8d927ed3247dd285a2",
+          "sourceSec": 0.7
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 3.8972,
+        "avgPngWriteMs": 42.9382495,
+        "maxPngWriteMs": 53.3357,
+        "writerErrors": 0
+      }
+    }
+  ],
+  "logs": {
+    "baseline-runtime-records/evidence/client-process.json": "b372e40233ad2d7af14b3963fe5aa1fb89d351ff6218e77cc5411536c4b091b5",
+    "baseline-runtime-records/evidence/server-process.json": "453865ba2d194276af433fcbc5edd44f7bd399ca1c10604c0a2c23efe6e164cc",
+    "baseline-runtime-records/logs/client.console.log": "e0ff7b4d20b9b7c70fae54cc46587aa1b1b63ec7d81d5d80dc77d3012f67b69d",
+    "baseline-runtime-records/logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+    "baseline-runtime-records/logs/server.console.log": "305d947f6451c47dc7febf376919a2e7acf9d190cbb5549e2c652a0d2c75d312",
+    "baseline-runtime-records/logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d"
+  },
+  "stop": {
+    "serverPID": 20124,
+    "clientPID": 26588,
+    "verifiedStopped": true,
+    "productionPID1976StillPresent": true,
+    "port25684NoListener": true
+  },
+  "originalRouteBlocks": 2.646,
+  "scope": "Target-only stills, native baseline only, visual-return decision separate; no full native proof/owner approval. R2/Mara/Ruta/Marek/Vesna immutable."
+}

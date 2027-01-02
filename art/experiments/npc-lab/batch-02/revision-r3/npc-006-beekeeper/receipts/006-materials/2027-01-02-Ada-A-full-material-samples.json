@@ -1,0 +1,1017 @@
+{
+  "scope": "actual visual samples; not every frame individually",
+  "identity": [
+    "Ada-R3-A-c2ed94b4",
+    "c2ed94b4183a11ad79448b71a523e50b594b819984aca56c0094be26348306d6",
+    "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+    "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+    "a6598122c6feb9043e3331cb12ef3d779d3f7e6f7050038c0e7efad3b70e7eae"
+  ],
+  "takes": [
+    {
+      "take": "path-main-1x",
+      "variant": "main",
+      "csv_sha256": "ac7c857ac6076f05bfb0d39fe070301c829e2c30736dd12df235e1767a172c9c",
+      "rows": 433,
+      "first_source_sec": "0.00703125",
+      "last_source_sec": "10.95",
+      "wall_ms": "10948.4917",
+      "samples": [
+        {
+          "frame": 86,
+          "source_sec": "2.109375",
+          "clip": "start",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-main-1x\\00086.png",
+          "sha256": "02fabebc27d8d9058e5371ca823900366dac14bcff3191459b5f8e5d00034a79"
+        },
+        {
+          "frame": 223,
+          "source_sec": "5.5046875",
+          "clip": "walk",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-main-1x\\00223.png",
+          "sha256": "d174b2905b11b0286e97a0b18a24c7ad7618d074643946a2fb61216376e20b1f"
+        },
+        {
+          "frame": 308,
+          "source_sec": "7.74609375",
+          "clip": "stop",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-main-1x\\00308.png",
+          "sha256": "e8155264ff5512e46a21094617d903dc366b1b6d387c5f8a9bc4ccaf802d56b4"
+        },
+        {
+          "frame": 372,
+          "source_sec": "9.38671875",
+          "clip": "turn",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-main-1x\\00372.png",
+          "sha256": "a4dd4fd67076e171e94c65f4f545ffd663f3bd96607a4761a3fc5eef00a8b025"
+        },
+        {
+          "frame": 385,
+          "source_sec": "9.70625",
+          "clip": "turn",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-main-1x\\00385.png",
+          "sha256": "65bd992deb7c58742ef06803f754f65eb266e68971c5cb0cbb16d55a8ba06783"
+        },
+        {
+          "frame": 417,
+          "source_sec": "10.55234375",
+          "clip": "turn",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-main-1x\\00417.png",
+          "sha256": "416afab479b99acda9947a9e93be251cba26b35ca0a9d8e3ff6590e4c50452f8"
+        }
+      ]
+    },
+    {
+      "take": "path-opposite-1x",
+      "variant": "turn_right",
+      "csv_sha256": "864b8ad7b40abf6a18345b60295fe13f4f9ccd043df5d3c9cd9cc13bee305f03",
+      "rows": 441,
+      "first_source_sec": "0.0046875",
+      "last_source_sec": "10.95",
+      "wall_ms": "10962.884999",
+      "samples": [
+        {
+          "frame": 89,
+          "source_sec": "2.10703125",
+          "clip": "start",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-opposite-1x\\00089.png",
+          "sha256": "bf95295c8febf720943cb00f8bec24a53661c33f7a3aaabac88f7e1dd617d557"
+        },
+        {
+          "frame": 230,
+          "source_sec": "5.49609375",
+          "clip": "walk",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-opposite-1x\\00230.png",
+          "sha256": "3f2175d055c3100e999b90a4730e43ee969720119d891b181ca1c6cc47ddb20d"
+        },
+        {
+          "frame": 317,
+          "source_sec": "7.746875",
+          "clip": "stop",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-opposite-1x\\00317.png",
+          "sha256": "0af3bc2bcaa5ced39380baa19ae6a4ddc4711547f84501086b2dc6c607727ad5"
+        },
+        {
+          "frame": 379,
+          "source_sec": "9.38515625",
+          "clip": "turn_right",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-opposite-1x\\00379.png",
+          "sha256": "e81f754ca808b50993181215d8688da4231d62b23d0d31b5d6354c6955b0a772"
+        },
+        {
+          "frame": 391,
+          "source_sec": "9.703125",
+          "clip": "turn_right",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-opposite-1x\\00391.png",
+          "sha256": "2a54ff507e2b174497e97b7698cb76bf76502904e9464b842fc3782653e16fb6"
+        },
+        {
+          "frame": 424,
+          "source_sec": "10.5453125",
+          "clip": "turn_right",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-opposite-1x\\00424.png",
+          "sha256": "f483e71fc24e089cf4ef5d95d4b6936d01f6ef6d279060c93b73f1196fc49741"
+        }
+      ]
+    },
+    {
+      "take": "body-main-1x",
+      "variant": "main",
+      "csv_sha256": "02a83208b97ed407d086a318b24a6b9e9171f7b61a49e01f4d33f58eab2aba19",
+      "rows": 855,
+      "first_source_sec": "0.00703125",
+      "last_source_sec": "22.45",
+      "wall_ms": "22447.757301",
+      "samples": [
+        {
+          "frame": 24,
+          "source_sec": "0.6921875",
+          "clip": "idle",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00024.png",
+          "sha256": "0adb56d063dd30343efcbd551b07ceb194466ff6a56ca8e7c6215be1fb0e04e6"
+        },
+        {
+          "frame": 81,
+          "source_sec": "2.10625",
+          "clip": "start",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00081.png",
+          "sha256": "e66b5555e0d31ef73c681d0d21edce7eb59ef71ab1f88cde282d1dd0e69226ec"
+        },
+        {
+          "frame": 125,
+          "source_sec": "3.340625",
+          "clip": "walk",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00125.png",
+          "sha256": "feb8cce248c286915199ecab6f37d7bac9005d5396217f7ce081ce6a9cfd2b82"
+        },
+        {
+          "frame": 285,
+          "source_sec": "7.746875",
+          "clip": "stop",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00285.png",
+          "sha256": "db3e0947795488a78a9e7eee6310e1e942930deff55d12cf25aa198f2e6f19ef"
+        },
+        {
+          "frame": 349,
+          "source_sec": "9.37109375",
+          "clip": "turn",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00349.png",
+          "sha256": "3fc085d7b3aaa59a5228bc596a59a77a48ade066fcd84b4964c6207501be3067"
+        },
+        {
+          "frame": 397,
+          "source_sec": "10.546875",
+          "clip": "turn",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00397.png",
+          "sha256": "9a8a06279dc067e14b4a924d40248f3ff7867e168319ccc9f0c1f8efe22ac85c"
+        },
+        {
+          "frame": 465,
+          "source_sec": "12.2609375",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00465.png",
+          "sha256": "87b75b9e7d9614a09ceb60595bfc853fdee328443eca46e057a98837e34ff609"
+        },
+        {
+          "frame": 475,
+          "source_sec": "12.51328125",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00475.png",
+          "sha256": "4a99ea02ef4896b5591cc54c8a8a6e54021e32b72c95aae0c761e22a06cbe0f9"
+        },
+        {
+          "frame": 508,
+          "source_sec": "13.3359375",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00508.png",
+          "sha256": "3a97c3a56de2695a67792cace369269857538975c1a9600a0dcae9dcc96d0878"
+        },
+        {
+          "frame": 563,
+          "source_sec": "14.715625",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00563.png",
+          "sha256": "e4c2e92f79fa4733ec4b233a2df10d4e773b31434f2825b3a5458a6a4cbc4de9"
+        },
+        {
+          "frame": 653,
+          "source_sec": "16.9953125",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00653.png",
+          "sha256": "0fe5589514c42b2ff006a505fdd87fc3eeab382cefd6c32637dcac6365376476"
+        },
+        {
+          "frame": 684,
+          "source_sec": "17.76484375",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00684.png",
+          "sha256": "ca30222b9891a646e4305546453f7f2d4e0d72d0d75beef33f146c68d8c15260"
+        },
+        {
+          "frame": 709,
+          "source_sec": "18.3546875",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00709.png",
+          "sha256": "ec9880d1f4dc583cb1f2233104aceebc948290c05ae7de76d11cf1d85adf5b1e"
+        },
+        {
+          "frame": 730,
+          "source_sec": "18.859375",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00730.png",
+          "sha256": "1131260dde5fe0ab65a91e82d60b99c75b3c0fb2f2c94efd6fedffe9bd68459b"
+        },
+        {
+          "frame": 757,
+          "source_sec": "19.5453125",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00757.png",
+          "sha256": "ae3f6cb1da6ce9d195abb3a39a443a20cc156b0e0a20fb685f2fa029411de78d"
+        },
+        {
+          "frame": 832,
+          "source_sec": "21.79609375",
+          "clip": "idle",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-1x\\00832.png",
+          "sha256": "a7097146fa5d34633e662c4103eb9ce1a25bce695a3f0eea66e4002637ed01f5"
+        }
+      ]
+    },
+    {
+      "take": "path-main-025x",
+      "variant": "main",
+      "csv_sha256": "edf9938751da1c30f4d0394d40523796e8140c0b8314e57fd1e0dfb5063d5159",
+      "rows": 1717,
+      "first_source_sec": "0.003515625",
+      "last_source_sec": "10.95",
+      "wall_ms": "43799.912099",
+      "samples": [
+        {
+          "frame": 107,
+          "source_sec": "0.698046875",
+          "clip": "idle",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-main-025x\\00107.png",
+          "sha256": "75b0e33d3b58fcf3dac10abe4919ad6ea704fe1013d0355ea285593a42d9e499"
+        },
+        {
+          "frame": 323,
+          "source_sec": "2.0994140625",
+          "clip": "start",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-main-025x\\00323.png",
+          "sha256": "011c764c73c15b17a8388c342e46e54740db4ad087f105afd1076103f2839f38"
+        },
+        {
+          "frame": 518,
+          "source_sec": "3.3466796875",
+          "clip": "walk",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-main-025x\\00518.png",
+          "sha256": "5d943b38ba6693e795cb58e94069c8512ba7b5cf956230de4ac666e4425ecbfe"
+        },
+        {
+          "frame": 856,
+          "source_sec": "5.4998046875",
+          "clip": "walk",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-main-025x\\00856.png",
+          "sha256": "2e95fb2a1e4671746f6b324df7f1ec261957accb4dc7e4cc877def129c3f0797"
+        },
+        {
+          "frame": 1213,
+          "source_sec": "7.7505859375",
+          "clip": "stop",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-main-025x\\01213.png",
+          "sha256": "f1f13469c6e723d585e312cb6776c426bbfb0bb942bc7e7db0c27252cd4b0311"
+        },
+        {
+          "frame": 1471,
+          "source_sec": "9.3869140625",
+          "clip": "turn",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-main-025x\\01471.png",
+          "sha256": "5c8519ce5a86e4ed0f725764ec813c6219e83141410c0029c91c19aa2573d881"
+        },
+        {
+          "frame": 1525,
+          "source_sec": "9.7001953125",
+          "clip": "turn",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-main-025x\\01525.png",
+          "sha256": "2d25d73f6b1d8bd0f3b2689c0bf854c27715152bfd8c145218d241cb61fbb63a"
+        },
+        {
+          "frame": 1650,
+          "source_sec": "10.5484375",
+          "clip": "turn",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-main-025x\\01650.png",
+          "sha256": "abe0ab535285ba45e45a658238c09aa9540088f37bb09f12bfd156e82b4a4270"
+        }
+      ]
+    },
+    {
+      "take": "path-opposite-025x",
+      "variant": "turn_right",
+      "csv_sha256": "5b7d82afd1d414b68701aecbd053d20b7fa2750e85902b70e8ce348e646e09d2",
+      "rows": 1531,
+      "first_source_sec": "0.0025390625",
+      "last_source_sec": "10.95",
+      "wall_ms": "43681.721701",
+      "samples": [
+        {
+          "frame": 54,
+          "source_sec": "0.7005859375",
+          "clip": "idle",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-opposite-025x\\00054.png",
+          "sha256": "f06860c9614effb2364579dbe485922bf5a390804e467da793b7afbae221f8e8"
+        },
+        {
+          "frame": 169,
+          "source_sec": "2.104296875",
+          "clip": "start",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-opposite-025x\\00169.png",
+          "sha256": "da89ebd87d0cbc987509e02aa17f9d47a600926653b1b7533b7f36aa0847ea6f"
+        },
+        {
+          "frame": 334,
+          "source_sec": "3.348828125",
+          "clip": "walk",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-opposite-025x\\00334.png",
+          "sha256": "e1c89e46cfb2dd87e64444eb505e205f581264592ddb2e8a80dcd67f0ff3e60f"
+        },
+        {
+          "frame": 662,
+          "source_sec": "5.5009765625",
+          "clip": "walk",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-opposite-025x\\00662.png",
+          "sha256": "ce4f82978f01410e109e3a0c69c3dd5b78578ca851a2b12fff5cd1fb3cb0ac07"
+        },
+        {
+          "frame": 1020,
+          "source_sec": "7.7505859375",
+          "clip": "stop",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-opposite-025x\\01020.png",
+          "sha256": "a1c367224dc8f731deb79a16ffc05760c5c778ff396ddbd74124720df619a80c"
+        },
+        {
+          "frame": 1287,
+          "source_sec": "9.3890625",
+          "clip": "turn_right",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-opposite-025x\\01287.png",
+          "sha256": "47e0afe6965d83fe06f8a7724ab254c2145dd9c827a2519a85beb39ea2660125"
+        },
+        {
+          "frame": 1336,
+          "source_sec": "9.7001953125",
+          "clip": "turn_right",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-opposite-025x\\01336.png",
+          "sha256": "5596d3805f73c69d4365633db6c76ca0134b043ce4d9549b6165f46513faff87"
+        },
+        {
+          "frame": 1467,
+          "source_sec": "10.5490234375",
+          "clip": "turn_right",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-path-opposite-025x\\01467.png",
+          "sha256": "784dbda419b36cbdd51209712941a392c4d50d5f42c7337f1bf48dfefd58d6ef"
+        }
+      ]
+    },
+    {
+      "take": "body-main-025x",
+      "variant": "main",
+      "csv_sha256": "495711357e9831c019eb02045dd68a4977a6b018c24ed86b4d158c7c81bd4cf1",
+      "rows": 3544,
+      "first_source_sec": "0.00625",
+      "last_source_sec": "22.45",
+      "wall_ms": "89774.547499",
+      "samples": [
+        {
+          "frame": 101,
+          "source_sec": "0.701171875",
+          "clip": "idle",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\00101.png",
+          "sha256": "72d9b5501551cafb69df3804badba4c267e3cf01e56814e94f9a61f13c08d255"
+        },
+        {
+          "frame": 323,
+          "source_sec": "2.0998046875",
+          "clip": "start",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\00323.png",
+          "sha256": "c3310ac0e1bd73fb1ad2eb1fb225eef3aa158ce144c3b9d1bd521f1cc1bbf3b4"
+        },
+        {
+          "frame": 517,
+          "source_sec": "3.3470703125",
+          "clip": "walk",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\00517.png",
+          "sha256": "3cb7b537ec0510e524e88ad4846fa970713f2a9c258583763df59e07bb11add1"
+        },
+        {
+          "frame": 1226,
+          "source_sec": "7.75078125",
+          "clip": "stop",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\01226.png",
+          "sha256": "f40893e356b48b6e755285df76e7d5727f2744c6559610c575d6d370bcd24380"
+        },
+        {
+          "frame": 1460,
+          "source_sec": "9.3876953125",
+          "clip": "turn",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\01460.png",
+          "sha256": "68190982d552958b833f6074d01bdbe300e67f2fa3202bf9c1f3b1d56d2dd592"
+        },
+        {
+          "frame": 1638,
+          "source_sec": "10.5501953125",
+          "clip": "turn",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\01638.png",
+          "sha256": "1d7aca763d1edd7e29dfcacb14902b91d6e1aee723a26de61e9ec741da430a7e"
+        },
+        {
+          "frame": 1902,
+          "source_sec": "12.2525390625",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\01902.png",
+          "sha256": "1aecc26f6d5db66828cbd9897ce5cca09236e779905581da716d95e896996cef"
+        },
+        {
+          "frame": 1943,
+          "source_sec": "12.5142578125",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\01943.png",
+          "sha256": "142060d56ce3102248f0c262d539bcda8dc2ac3fc874fca1d1a1e611be08bcd1"
+        },
+        {
+          "frame": 2068,
+          "source_sec": "13.33359375",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\02068.png",
+          "sha256": "cadabc6c294b8f66c78fb1ca4c1e1f273f5ee729266af7e227b16ddb60197868"
+        },
+        {
+          "frame": 2291,
+          "source_sec": "14.7216796875",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\02291.png",
+          "sha256": "a70029503d57982009a752ef0688c89545ccc26de14adbf52e401adb3e63c4e7"
+        },
+        {
+          "frame": 2662,
+          "source_sec": "16.9994140625",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\02662.png",
+          "sha256": "e0e45e26d91644e9417944ebea8c748bb12bf62d08c9be324e4da039a23bba14"
+        },
+        {
+          "frame": 2785,
+          "source_sec": "17.7734375",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\02785.png",
+          "sha256": "22c11eaa6c8829b7d678e443dffcc171d0067d1877aef4fea2a2580ed77bdfbd"
+        },
+        {
+          "frame": 2880,
+          "source_sec": "18.36015625",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\02880.png",
+          "sha256": "54503ea66048461f080d2a3c141f77fff82763a3a3111debaa52e5c921ec3520"
+        },
+        {
+          "frame": 2960,
+          "source_sec": "18.8619140625",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\02960.png",
+          "sha256": "e6e61f082200325ef6b5d89b9380790373791f755e9ac7950a220b148ef02fd5"
+        },
+        {
+          "frame": 3074,
+          "source_sec": "19.5515625",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\03074.png",
+          "sha256": "0e7eb2d44c053b11318aedc7343e751c15f5d5f8e3f050f59548f25e457a59e8"
+        },
+        {
+          "frame": 3439,
+          "source_sec": "21.79921875",
+          "clip": "idle",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-body-main-025x\\03439.png",
+          "sha256": "a3f211c2780abe870e07442aafaefd8840238ddfe1c362abd4c60680d27ce19f"
+        }
+      ]
+    },
+    {
+      "take": "feet-walk-025x",
+      "variant": "main",
+      "csv_sha256": "fdc69793a90a5d6fc9c596e12be1080f4df97c58cfdc799c6e0a7bee1dd26978",
+      "rows": 654,
+      "first_source_sec": "1.6517578124999999",
+      "last_source_sec": "5.8",
+      "wall_ms": "16594.1278",
+      "samples": [
+        {
+          "frame": 72,
+          "source_sec": "2.1005859375",
+          "clip": "start",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-feet-walk-025x\\00072.png",
+          "sha256": "e7665ef917d88bb707a84787cb2848194561e943069c2264c6062b1333882043"
+        },
+        {
+          "frame": 259,
+          "source_sec": "3.273046875",
+          "clip": "walk",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-feet-walk-025x\\00259.png",
+          "sha256": "9f6c3de7cdd61cb6af183f98d6f264c5d1ce29e8cc784124c0b63350f557c92e"
+        },
+        {
+          "frame": 374,
+          "source_sec": "3.9873046875",
+          "clip": "walk",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-feet-walk-025x\\00374.png",
+          "sha256": "bc5f348adb7f74846a07ccacf6315c31c86c4f08909002bf88214272d5a2c696"
+        },
+        {
+          "frame": 607,
+          "source_sec": "5.49765625",
+          "clip": "walk",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-feet-walk-025x\\00607.png",
+          "sha256": "de5590703408462bf35744770c4b50b6c959d42266b9a0c2a0a26c490670c311"
+        }
+      ]
+    },
+    {
+      "take": "feet-brake-turn-main-025x",
+      "variant": "main",
+      "csv_sha256": "59373ebf2e1bb588a2843cbbf8efa9dd949001e099a6afe0a1e53633a8599d16",
+      "rows": 595,
+      "first_source_sec": "7.150585937500001",
+      "last_source_sec": "10.95",
+      "wall_ms": "15212.214",
+      "samples": [
+        {
+          "frame": 95,
+          "source_sec": "7.75078125",
+          "clip": "stop",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-feet-brake-turn-main-025x\\00095.png",
+          "sha256": "cb79882f377e071bda2e0ea605561e1ae0bba5abbe1a19c60cda2886da003d68"
+        },
+        {
+          "frame": 324,
+          "source_sec": "9.252343750000001",
+          "clip": "turn",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-feet-brake-turn-main-025x\\00324.png",
+          "sha256": "5898631cf494bf68a4cf2a16bc27a848139f9b50a337bd59c808a4a02aa8e9b8"
+        },
+        {
+          "frame": 345,
+          "source_sec": "9.389453125",
+          "clip": "turn",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-feet-brake-turn-main-025x\\00345.png",
+          "sha256": "b126fb35cb87ed1371249711ca93d9255d2f28f622a3ff28c01f435c3942c9a7"
+        },
+        {
+          "frame": 531,
+          "source_sec": "10.55078125",
+          "clip": "turn",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-feet-brake-turn-main-025x\\00531.png",
+          "sha256": "79b9fe4ec25cc5d746d167393f3d30b2f59cb0ca8cdc822a64a56c8cd9056393"
+        }
+      ]
+    },
+    {
+      "take": "feet-brake-turn-opposite-025x",
+      "variant": "turn_right",
+      "csv_sha256": "256159a3a0333165b3cad1ae7bd23241ce4581e5614e51222278bc1ad320375b",
+      "rows": 609,
+      "first_source_sec": "7.1509765625",
+      "last_source_sec": "10.95",
+      "wall_ms": "15209.074601",
+      "samples": [
+        {
+          "frame": 96,
+          "source_sec": "7.75",
+          "clip": "stop",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-feet-brake-turn-opposite-025x\\00096.png",
+          "sha256": "eb2d8ce3f3eeedf628e30efdc5d9b5c8950b497d51a855b9ba87dc2fd9f1f5c0"
+        },
+        {
+          "frame": 332,
+          "source_sec": "9.2482421875",
+          "clip": "turn_right",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-feet-brake-turn-opposite-025x\\00332.png",
+          "sha256": "85457ecb669dca06bd1f358f66e9f31a08cc6a2db984d23a41bd33ea2c7ad667"
+        },
+        {
+          "frame": 354,
+          "source_sec": "9.38671875",
+          "clip": "turn_right",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-feet-brake-turn-opposite-025x\\00354.png",
+          "sha256": "be6e44e8b4327e9194c461f03348147c00a5c20b1b5fba2da3247328afefd815"
+        },
+        {
+          "frame": 542,
+          "source_sec": "10.55",
+          "clip": "turn_right",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-feet-brake-turn-opposite-025x\\00542.png",
+          "sha256": "361b16d5a04d11f82a9dbd5acd03a9b777a44ba6c48ad0807408c4a4d4117c82"
+        }
+      ]
+    },
+    {
+      "take": "comb-detail-1x",
+      "variant": "main",
+      "csv_sha256": "4124583c92b6f280a0e733dd969800fab24a0b71dea433da2db38c360e493022",
+      "rows": 199,
+      "first_source_sec": "10.954687499999999",
+      "last_source_sec": "15.95",
+      "wall_ms": "5007.7783",
+      "samples": [
+        {
+          "frame": 8,
+          "source_sec": "11.10625",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-1x\\00008.png",
+          "sha256": "145e2508109296a1fdace1a376ae84c9e1b2b87eae21daf0e8266799af223f07"
+        },
+        {
+          "frame": 55,
+          "source_sec": "12.253124999999999",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-1x\\00055.png",
+          "sha256": "87c9e03b2c62fecd7beb6fd23b28f408b62b9c6ad5fc541d62959e02fcb2c3ff"
+        },
+        {
+          "frame": 66,
+          "source_sec": "12.521875",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-1x\\00066.png",
+          "sha256": "50d8fde32ec95c2005704567f27ba8717a13df2f516a0adde5e6aaa1b4b5662c"
+        },
+        {
+          "frame": 74,
+          "source_sec": "12.7421875",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-1x\\00074.png",
+          "sha256": "91c40e776d4c59f5bf09e06b1f04c06949d2a879c0b5a226393c930ffdeab486"
+        },
+        {
+          "frame": 95,
+          "source_sec": "13.33671875",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-1x\\00095.png",
+          "sha256": "9059d609ff0963f8fd19fc0e6b37ffe6f2d8187e13810d2836b8d928e809fef3"
+        },
+        {
+          "frame": 104,
+          "source_sec": "13.58828125",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-1x\\00104.png",
+          "sha256": "bdf1b770d08845cd57adf3e5bffa5f247570f6004824c98212faf653c268efcd"
+        },
+        {
+          "frame": 149,
+          "source_sec": "14.715625",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-1x\\00149.png",
+          "sha256": "b0d4bca34aa337c1cf3166f5fa2b4ba518f6da5fe351a25589d7adecc9c72790"
+        },
+        {
+          "frame": 188,
+          "source_sec": "15.692968749999999",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-1x\\00188.png",
+          "sha256": "aa58008a14b3d0f704d3ea1f3954e967b2a9738181af05e191d07866562a6561"
+        }
+      ]
+    },
+    {
+      "take": "comb-detail-025x",
+      "variant": "main",
+      "csv_sha256": "6daf81426e67f83508e72bfc6e23b604adee603dd7eafcbc34d687ea51fd3ca5",
+      "rows": 688,
+      "first_source_sec": "10.9515625",
+      "last_source_sec": "15.95",
+      "wall_ms": "20007.515599",
+      "samples": [
+        {
+          "frame": 24,
+          "source_sec": "11.0990234375",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-025x\\00024.png",
+          "sha256": "9b56abd7f60ff18d86647d69f7427b912ccf5a9b433444bd5f39e2f40669b0a0"
+        },
+        {
+          "frame": 180,
+          "source_sec": "12.2537109375",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-025x\\00180.png",
+          "sha256": "b96948089a89677f6af4f906e9eeb25296e48217e3d689edb1c5b41c7bf228ba"
+        },
+        {
+          "frame": 223,
+          "source_sec": "12.514257812499999",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-025x\\00223.png",
+          "sha256": "a2e9ae4432258b4302b06d3f7e4d66a499361964f2cb50bfa72d6b026711dfcb"
+        },
+        {
+          "frame": 258,
+          "source_sec": "12.7484375",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-025x\\00258.png",
+          "sha256": "45486895f4ba7006e0adc467980b1c6f1a0fa0abb1b089ad382d203e48db453a"
+        },
+        {
+          "frame": 336,
+          "source_sec": "13.3337890625",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-025x\\00336.png",
+          "sha256": "53deed74b2d4496e0f2e2a035fb55b89da66c7ef96e6d9dbc97fa716c0af63e9"
+        },
+        {
+          "frame": 358,
+          "source_sec": "13.609765625",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-025x\\00358.png",
+          "sha256": "bc094de7902aaf9abc7819f0a0e81275f69d28373cf4121657caf9985c4f0b69"
+        },
+        {
+          "frame": 513,
+          "source_sec": "14.7177734375",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-025x\\00513.png",
+          "sha256": "e2f4e15b45244309de9c6e53935b6e5adbc8f651ec8dea34b5cfbb1b226eb58c"
+        },
+        {
+          "frame": 646,
+          "source_sec": "15.700781249999999",
+          "clip": "inspect_comb",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-comb-detail-025x\\00646.png",
+          "sha256": "6526690d88b9e1e0b6df480129eb0c0500c2d887bb7425031585695736237467"
+        }
+      ]
+    },
+    {
+      "take": "smoker-wide-1x",
+      "variant": "main",
+      "csv_sha256": "aa109cc6c2d76d4de6638bd27e90b36bb077823da06234c8e64bd85950b7ed21",
+      "rows": 190,
+      "first_source_sec": "15.954687499999999",
+      "last_source_sec": "20.75",
+      "wall_ms": "4802.7593",
+      "samples": [
+        {
+          "frame": 16,
+          "source_sec": "16.307031249999998",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-1x\\00016.png",
+          "sha256": "8c1c41b88dde20769fac97db1cda099a385a69edab57cc718ebf49299628f6c3"
+        },
+        {
+          "frame": 44,
+          "source_sec": "16.99609375",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-1x\\00044.png",
+          "sha256": "71e03d0a9c3fde979431f4f09b2995d8df595a608cd8e19b53f43aa3e17f1028"
+        },
+        {
+          "frame": 76,
+          "source_sec": "17.75703125",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-1x\\00076.png",
+          "sha256": "ce4082aefda899a41dad4ee977fc8fc0b0ca7c0a916031a04df7fc87b7b41c2e"
+        },
+        {
+          "frame": 98,
+          "source_sec": "18.35703125",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-1x\\00098.png",
+          "sha256": "017d87f0992d530815b6a65f4c8484a048e6e2b1447746c9998098f81a4ee506"
+        },
+        {
+          "frame": 118,
+          "source_sec": "18.859375",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-1x\\00118.png",
+          "sha256": "51340152887882ab04db01c614ad4b5a035f64f8cc2416dbeefaf1e57cd4a787"
+        },
+        {
+          "frame": 141,
+          "source_sec": "19.432031249999998",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-1x\\00141.png",
+          "sha256": "43d6c54b0745e5b66e82212fca7be8c05a4c91b8f1c1646f8577a53bff84e61a"
+        },
+        {
+          "frame": 146,
+          "source_sec": "19.55",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-1x\\00146.png",
+          "sha256": "fa7f0235466da15aeb2abc857159091d5628e4b3facdec22ae01dac025d81194"
+        },
+        {
+          "frame": 186,
+          "source_sec": "20.521875",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-1x\\00186.png",
+          "sha256": "1e3609e86066a05664418307e310d03326a2e6f4166399716f82287ced02d640"
+        }
+      ]
+    },
+    {
+      "take": "smoker-wide-025x",
+      "variant": "main",
+      "csv_sha256": "fdce2613fe14ea634e117506ddabfa3ca820162b904b48fa12823c0df255ebef",
+      "rows": 720,
+      "first_source_sec": "15.952343749999999",
+      "last_source_sec": "20.75",
+      "wall_ms": "19102.7885",
+      "samples": [
+        {
+          "frame": 56,
+          "source_sec": "16.300195312499998",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-025x\\00056.png",
+          "sha256": "e75557e457b7434451cdce884878064aec788457822cf26e76867b8eda41f49c"
+        },
+        {
+          "frame": 166,
+          "source_sec": "16.998046875",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-025x\\00166.png",
+          "sha256": "f73ec92384ac73bcba7b4c14159061e3463d11e12b37554ead39baa87c1df840"
+        },
+        {
+          "frame": 277,
+          "source_sec": "17.770703125",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-025x\\00277.png",
+          "sha256": "c0d13c62f571d7e479f28a677a9cd29358197c5dea3cfada8c461f32993dcf54"
+        },
+        {
+          "frame": 375,
+          "source_sec": "18.3625",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-025x\\00375.png",
+          "sha256": "d80ed99554fc9cc8cb8eccd665d98496e5c3e833175fbe3e00d032ed79d35cbf"
+        },
+        {
+          "frame": 450,
+          "source_sec": "18.8564453125",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-025x\\00450.png",
+          "sha256": "2b0db859cde5602442ecba286b54150d151362c547205404d3c428d9d540b31f"
+        },
+        {
+          "frame": 542,
+          "source_sec": "19.4267578125",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-025x\\00542.png",
+          "sha256": "764f7d2807480733f255eaca054765e26a05e124efcf953fb0aeb2806091cb95"
+        },
+        {
+          "frame": 559,
+          "source_sec": "19.55234375",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-025x\\00559.png",
+          "sha256": "79489752a7ce5058f1649bbc128bc581196ac235f9c0ba3ad06526ae01a5fea2"
+        },
+        {
+          "frame": 701,
+          "source_sec": "20.5517578125",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-smoker-wide-025x\\00701.png",
+          "sha256": "2d1ea0a19969e8cd189dba25f272b3eb225ebf2e90822d2f1733c119d1f4c988"
+        }
+      ]
+    },
+    {
+      "take": "pump-detail-1x",
+      "variant": "main",
+      "csv_sha256": "783b674c44e0c089ec0eb12dfd3ddfbc91fb2a36a684f8072f4f98f593e9374d",
+      "rows": 131,
+      "first_source_sec": "16.650781249999998",
+      "last_source_sec": "20.0",
+      "wall_ms": "3366.711101",
+      "samples": [
+        {
+          "frame": 3,
+          "source_sec": "16.6890625",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-1x\\00003.png",
+          "sha256": "fce9c33c56ad8926a26a38fc5680a6b95fe99ea11df833a6e5e25f41abaf4c89"
+        },
+        {
+          "frame": 15,
+          "source_sec": "17.01171875",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-1x\\00015.png",
+          "sha256": "8572d48ce9c7cda99144f403e7f4027fe3909d0634f16f9d62fb182164cf24e2"
+        },
+        {
+          "frame": 45,
+          "source_sec": "17.756249999999998",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-1x\\00045.png",
+          "sha256": "be89a997db3572019577a1d6944fe56782b67e7f806b9cfbe914b638a0ea42d4"
+        },
+        {
+          "frame": 57,
+          "source_sec": "18.089062499999997",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-1x\\00057.png",
+          "sha256": "ca845587eb51df0258dd5c54ee59b100d754ce80175881b198e9707beac030ae"
+        },
+        {
+          "frame": 68,
+          "source_sec": "18.35703125",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-1x\\00068.png",
+          "sha256": "a374e0e647c01db325940e960af2fcff22b41ab09cb3462049c4d90268692d2b"
+        },
+        {
+          "frame": 87,
+          "source_sec": "18.86015625",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-1x\\00087.png",
+          "sha256": "98ffebd6bd9478a03e6fbd5067e5477f1bfc0b97d7ddbab85a8a12d81b2c8b00"
+        },
+        {
+          "frame": 108,
+          "source_sec": "19.432812499999997",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-1x\\00108.png",
+          "sha256": "a15adf729de8b83f1cac69d0e3a9cc4bbe58c883dac357c49954879029c1964a"
+        },
+        {
+          "frame": 113,
+          "source_sec": "19.549999999999997",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-1x\\00113.png",
+          "sha256": "a266d29e90f64e7d64a10b8576aec304e8795e9f543f62f2777bc322b52ae48f"
+        }
+      ]
+    },
+    {
+      "take": "pump-detail-025x",
+      "variant": "main",
+      "csv_sha256": "8371ed5e28413d8ae664c772f82b1b74bc3c2d861d6a09561ecc2cddef9e7f57",
+      "rows": 439,
+      "first_source_sec": "16.651757812499998",
+      "last_source_sec": "20.0",
+      "wall_ms": "13401.194901",
+      "samples": [
+        {
+          "frame": 8,
+          "source_sec": "16.7",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-025x\\00008.png",
+          "sha256": "87abe17e64c185cf470c705ef2f281b1817edfe19c765bc2dac2dc84d6857f2f"
+        },
+        {
+          "frame": 54,
+          "source_sec": "17.0005859375",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-025x\\00054.png",
+          "sha256": "c81d1ef9d9236e2ebc91f9e306412682ccd97d657440959de7cedc5f1429dcba"
+        },
+        {
+          "frame": 168,
+          "source_sec": "17.77109375",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-025x\\00168.png",
+          "sha256": "331385495911a20190bae42744b28a1675fc644072e0dedbd881cb536e9ca64c"
+        },
+        {
+          "frame": 215,
+          "source_sec": "18.074414062499997",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-025x\\00215.png",
+          "sha256": "e4e810fe9b2d56d65fb01bb5915b71c8eb02eb17da64c4555b8c4014cc82abd7"
+        },
+        {
+          "frame": 258,
+          "source_sec": "18.360546874999997",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-025x\\00258.png",
+          "sha256": "37763409fa5bf45d20b3be55ad658375029272d6fea7ff1719558fe6680e0b16"
+        },
+        {
+          "frame": 305,
+          "source_sec": "18.874218749999997",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-025x\\00305.png",
+          "sha256": "b8a521dc64b6da0c52c28dfb5e83caa73d62286e06fe1d0e0ddf62b7f6185221"
+        },
+        {
+          "frame": 351,
+          "source_sec": "19.4306640625",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-025x\\00351.png",
+          "sha256": "94fc65d1ac04f17385b3251feea2c71d6fd65ef7e57c53b984c5fc6308635e2e"
+        },
+        {
+          "frame": 368,
+          "source_sec": "19.5498046875",
+          "clip": "work_bellows",
+          "path": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ada-R3-A-c2ed94b4-pump-detail-025x\\00368.png",
+          "sha256": "62fc748e777bda3b3b2f128e168f21456dd1079249248550908808a1214888a9"
+        }
+      ]
+    }
+  ]
+}

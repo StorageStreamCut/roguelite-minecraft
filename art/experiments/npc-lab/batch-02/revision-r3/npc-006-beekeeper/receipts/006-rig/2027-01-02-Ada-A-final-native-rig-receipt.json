@@ -1,0 +1,123 @@
+{
+  "npc": "LAB-006 Ada beekeeper",
+  "revision": "R3",
+  "candidate": "A",
+  "role": "rig",
+  "model": "not confirmed by interface",
+  "verdict": "PASS_INTERNAL_RIG_ONLY",
+  "ownerApproval": "NOT_GRANTED",
+  "sourceBlendSHA256": "c2ed94b4183a11ad79448b71a523e50b594b819984aca56c0094be26348306d6",
+  "poseSHA256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+  "atlasSHA256": "a6598122c6feb9043e3331cb12ef3d779d3f7e6f7050038c0e7efad3b70e7eae",
+  "motionSHA256": "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+  "technicalReceiptSHA256": "36bc3170f4c0b4d7127700f452961fef3dc0cdc1c36090b962892110f9a708d4",
+  "targetReceiptSHA256": "c8ef1e4448e2f63a59c2c4ab64659a2176813e1ae885a5e71268c876c6e8b7d2",
+  "nativeAudit": {
+    "path": "scratch/ada-R3-recovery-20270102/rig-native-review-A/native-A-full-rig.json",
+    "sha256": "91082feca82443e93192dcbc80379a46014198e04e988cbc264d5dc13d9cebac",
+    "scriptSHA256": "125dedd5f73cee04180a053b457fff9af0fcc4be074035a066d4335d803415bf",
+    "exitCode": 0,
+    "takes": 121,
+    "timedTakes": 15,
+    "targetTakes": 106,
+    "pending": 0,
+    "actualNativeFrameCount": 12897,
+    "worldLandmarksPerFrame": 649,
+    "worldLandmarkComparisons": 8370153,
+    "uniqueNativeClipTimestamps": 12174,
+    "maxWorldParityBlocks": 5.917914884232543e-7,
+    "maxActualPairedPivotGapBlocks": 3.732745062177647e-7,
+    "maxNonPelvisFrozenPivotGapBlocks": 2.9143010808677903e-7,
+    "bootPairSATCountPerActualTimestamp": 144,
+    "bootIntersectingRows": 0,
+    "minBootSeparationBlocks": {
+      "main": 0.007300624897787711,
+      "opposite": 0.007300629002343351
+    },
+    "actualGripSAT": {
+      "samples": 12897,
+      "leftAnySeparated": 0,
+      "rightAnySeparated": 0,
+      "leftWorstB": -0.062176713636775696,
+      "rightWorstB": -0.05618400401664494
+    },
+    "actualThumbPaddleSAT": {
+      "samples": 12897,
+      "negativeOverlapRows": 12897,
+      "minSignedGapB": -0.0007873434155049423,
+      "maxSignedGapB": -0.00015044857636055745
+    },
+    "minimumActualClearanceBlocks": {
+      "combHead": 0.15937480602385123,
+      "smokerHead": 0.2703046024688861,
+      "toolSeparation": 0.576735862963923
+    },
+    "clearanceIntersectingRows": 0,
+    "minimumToolVertexFloorB": 0.4459625482559204,
+    "maxNativeSolePenetrationBlocks": 0.00015770473692100495,
+    "maxSupportFloorAbsBlocks": 0.0007901123026385903,
+    "maxSupportDriftBlocks": 0.001111136307323414,
+    "coveredWindows": 289,
+    "failedSupportedWindows": 0,
+    "undersampledWindows": 10,
+    "undersamplingExplanation": "Ten 1x sparse instances across four declared 29–36ms windows: walk l toe [4.321,4.35], [5.771,5.8], [7.221,7.25], stop l flat [8.414,8.45]. Alternative native .25x body/feet/path main/opposite each 4–7 actual rows; max floor/drift .0002842b, all threshold pass. One 1x window zero frames, nine one frame; no synthesis.",
+    "actualMechanism": {
+      "firstHoldSamples": 144,
+      "firstHoldContactRows": 144,
+      "firstPeakDeg": 8.00000583343876,
+      "secondHoldSamples": 136,
+      "secondHoldContactRows": 136,
+      "secondPeakDeg": 5.840038258059534,
+      "firstStrokeSamples": 608,
+      "firstStrokeContactRows": 608,
+      "secondStrokeSamples": 434,
+      "secondStrokeContactRows": 434,
+      "boardWitnessGapRangeB": [
+        0.030649515188179106,
+        0.04293216860405676
+      ],
+      "actualHingeMaxB": 2.1696418208505628e-7,
+      "activeNozzleAimSamples": 854,
+      "activeNozzleAimPassRows": 854,
+      "minCombAimDot": 0.9608895758934366,
+      "maxFaceAimDot": 0.6175320653072977,
+      "fullBodyAndCloseBothSpeeds": "First and second holds, between and final release measured in each 1x and .25x body/smoker-wide/pump-detail. Peak ~8°,5.84°, both releases ~0°. No smoke/bee simulation claimed."
+    }
+  },
+  "routeMedia": {
+    "path": "scratch/ada-R3-recovery-20270102/rig-native-review-A/native-A-full-route-media-rig.json",
+    "sha256": "5ef34820fc17c7c8bff89ed11feab3b8fa6d7348e666fc52a84d982997fdcbd7",
+    "scriptSHA256": "7a553b170d9906aa3eb232fea1c542bba27e06a5ce628efda87382f56cdf2474",
+    "verifiedMedia": 15,
+    "nativeOrderedRawPNGs": 12746,
+    "decodedFrames": 12746,
+    "maxPTSDeviationMs": 1.9374999999968168,
+    "sourceMotionManifestSHA256": "ccf418436ac073717f3f3ec80bfba21e5e43a9508ee189f9e0cda65ec1d2ef3b",
+    "actualFixedRouteDeltaB": 2.645999953150749,
+    "allFourFixedPathCameraPositions": 1,
+    "serverEntityYawMainOpposite": [
+      -54,
+      54
+    ],
+    "clientRenderedRootYawMainOpposite": [
+      54,
+      -54
+    ],
+    "startDistanceB": 0.14061595499515533,
+    "walkThreeGaitCyclesDistanceB": 2.2679998725652695,
+    "brakeDistanceB": 0.2373841255903244,
+    "gaitSteadyVelocityBPerSourceSec": 0.52138,
+    "rootMotionInTurnB": 0
+  },
+  "visualReview": {
+    "targetSheetsReferencedByTargetReceipt": true,
+    "fullBody1xNative12FramesSHA256": "b6eb696f0edb1c48c370467a9133aeb6751ea024fef0c08e5f62bd2d58eeb63e",
+    "fullBody1xIndexSHA256": "eb3200c3de94f2ddbb03e3cc6a677780529a2e0ce62f5b3cc9656d6c2357a022",
+    "actualPumpBothSpeed10FramesSHA256": "6d8e37e9158b54d9e0cf1787b040853e36409e314a8cf49a07cc7950abf9297f",
+    "actualPumpIndexSHA256": "fcc3f39ddbec856aa65953e13f00817678094b1d9af9bdf0e9075abce46efbf4",
+    "actualFullJointExtremeAndPump12FramesSHA256": "7cf75f4679db49b163fe8ad86e40579180b278aff2a9284a11f00a94851d173e",
+    "actualFullExtremeIndexSHA256": "e5ab59fb73b98f04c464bcea9407f7533e078c9ebbba6753f50a79614e8e05b6",
+    "findings": "Native exact full body, former collision targets, new/old elbow close views and actual joint maxima, both speed pump open/first/between/second/release show connected cuffs/boots without fan/false separation and stable smoker/thumb/comb. Both unequal mechanical strokes verified via actual corners and frame timestamps. Distinct older field worker gait and tool handling preserved."
+  },
+  "limitations": "Footwear SAT reconstructed from actual frozen runtime cuboids at observed native clocks after verifying actual world marks, not Minecraft collision physics. Direct native actual 8-corner grips/pad/board/head/veil/tool checks; actual native board angle, hinge, bore normal aim. Media ordered PNG SHA and MP4 file SHA independently rechecked; encoder receipt records actual full decode and VFR PTS, QA independently verifies decode. R2/prior NPC immutable; no launch/activation by rig."
+}

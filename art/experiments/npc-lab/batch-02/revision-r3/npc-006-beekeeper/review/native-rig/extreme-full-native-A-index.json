@@ -1,0 +1,134 @@
+[
+  [
+    "knee_r",
+    {
+      "take": "Ada-R3-A-c2ed94b4-walk-knee-r-feet",
+      "frame": 2,
+      "source": 4.066666667,
+      "local": 1.1666665716325682,
+      "angle": 62.96658342160003,
+      "pngSHA256": "bec833e34aa604f733f609b5a919875b3389d888df618cc474e9ff27f9b531c9",
+      "pngSha256": "bec833e34aa604f733f609b5a919875b3389d888df618cc474e9ff27f9b531c9"
+    }
+  ],
+  [
+    "knee_l",
+    {
+      "take": "Ada-R3-A-c2ed94b4-body-main-1x",
+      "frame": 174,
+      "source": 4.80703125,
+      "local": 0.4570311069488522,
+      "angle": 62.93310862199721,
+      "pngSHA256": "dd9d483128f0e0f862e5fc1e6446f23dded3c904ddb1141cdc7dec96454c3333",
+      "pngSha256": "dd9d483128f0e0f862e5fc1e6446f23dded3c904ddb1141cdc7dec96454c3333"
+    }
+  ],
+  [
+    "ankle_r",
+    {
+      "take": "Ada-R3-A-c2ed94b4-path-main-025x",
+      "frame": 1546,
+      "source": 9.847265625,
+      "local": 1.3972653388977054,
+      "angle": 37.232060262245824,
+      "pngSHA256": "c8f549a216ce810c3bf2084b4edb44f1f3306a63ba85fd21e543ae6e39299480",
+      "pngSha256": "c8f549a216ce810c3bf2084b4edb44f1f3306a63ba85fd21e543ae6e39299480"
+    }
+  ],
+  [
+    "ankle_l",
+    {
+      "take": "Ada-R3-A-c2ed94b4-ankle-brake-l-ada-feet-detail",
+      "frame": 1,
+      "source": 7.75,
+      "local": 0.4999997615814209,
+      "angle": 42.88021478242976,
+      "pngSHA256": "35157043560f892ef03b149c4db5c92720e768281871ac5a26ea96ad344bf501",
+      "pngSha256": "35157043560f892ef03b149c4db5c92720e768281871ac5a26ea96ad344bf501"
+    }
+  ],
+  [
+    "elbow_r",
+    {
+      "take": "Ada-R3-A-c2ed94b4-body-main-025x",
+      "frame": 3044,
+      "source": 19.366796875,
+      "local": 3.4167965888977037,
+      "angle": 84.48166411778688,
+      "pngSHA256": "9813b4e09f5fc4a08f3f82ec861595e1219c9c8fec377638d0fd221ba5fdce9c",
+      "pngSha256": "9813b4e09f5fc4a08f3f82ec861595e1219c9c8fec377638d0fd221ba5fdce9c"
+    }
+  ],
+  [
+    "elbow_l",
+    {
+      "take": "Ada-R3-A-c2ed94b4-comb-head-min-ada-comb",
+      "frame": 1,
+      "source": 14.7,
+      "local": 3.7499997138977044,
+      "angle": 124.04252007525646,
+      "pngSHA256": "18c616d8b31e33c08847e49ebe5a5152f13be5ca481e21536e0ec7f50ce9b96b",
+      "pngSha256": "18c616d8b31e33c08847e49ebe5a5152f13be5ca481e21536e0ec7f50ce9b96b"
+    }
+  ],
+  [
+    "wrist_r",
+    {
+      "take": "Ada-R3-A-c2ed94b4-path-opposite-1x",
+      "frame": 135,
+      "source": 3.2328125,
+      "local": 0.33281240463256845,
+      "angle": 9.317001537350928,
+      "pngSHA256": "687e471eb4db98cdcb636d5c83c182617f393ac9f175b7ea573e41614952c53a",
+      "pngSha256": "687e471eb4db98cdcb636d5c83c182617f393ac9f175b7ea573e41614952c53a"
+    }
+  ],
+  [
+    "wrist_l",
+    {
+      "take": "Ada-R3-A-c2ed94b4-body-main-025x",
+      "frame": 2108,
+      "source": 13.57578125,
+      "local": 2.6257809638977054,
+      "angle": 9.654360425370061,
+      "pngSHA256": "92564d039132e5492f6fc8a1af49bfeea44d306187c6662e7a46c244d96d4688",
+      "pngSha256": "92564d039132e5492f6fc8a1af49bfeea44d306187c6662e7a46c244d96d4688"
+    }
+  ],
+  [
+    "first 1x",
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-detail-1x",
+      "frame": 42,
+      "source": 17.697656249999998,
+      "pngSha256": "635bf930b5a6fb76e45d755f047e9e567f74dfb8dcdbd92842dbff8b91db10ba"
+    }
+  ],
+  [
+    "second 1x",
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-detail-1x",
+      "frame": 85,
+      "source": 18.807812499999997,
+      "pngSha256": "133d4bd25a0a026405da64c40e5b8dfb8fb8c6969f4e643e119baffef8b82101"
+    }
+  ],
+  [
+    "first 025x",
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-detail-025x",
+      "frame": 178,
+      "source": 17.8365234375,
+      "pngSha256": "4a2d73df6922fd5cb06c611dbcc121c04ed57a433759513e04524f3a359fe764"
+    }
+  ],
+  [
+    "second 025x",
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-detail-025x",
+      "frame": 301,
+      "source": 18.803515625,
+      "pngSha256": "36e285f6e2247cab4d699b4c1d31da0ab268624f0fd50013caf8bcf23ff6e509"
+    }
+  ]
+]

@@ -1,0 +1,31 @@
+{
+  "scoped_to": "npc-006-r2.blend",
+  "actual_poses": [
+    {
+      "local_s": 1.05,
+      "angle_deg": 0.0,
+      "center_gap_blocks": 0.04055475620642596
+    },
+    {
+      "local_s": 1.82,
+      "angle_deg": 7.999857357830142,
+      "center_gap_blocks": 0.031861089875081634
+    },
+    {
+      "local_s": 2.41,
+      "angle_deg": 0.0,
+      "center_gap_blocks": 0.040555188225115106
+    },
+    {
+      "local_s": 2.91,
+      "angle_deg": 5.8400089620731865,
+      "center_gap_blocks": 0.03414442508382279
+    },
+    {
+      "local_s": 3.6,
+      "angle_deg": 0.0,
+      "center_gap_blocks": 0.04055507340332117
+    }
+  ],
+  "diagnostic": "Camera follows original reservoir, no joints frozen or hidden; compare with real broad/full-body for hand placement."
+}

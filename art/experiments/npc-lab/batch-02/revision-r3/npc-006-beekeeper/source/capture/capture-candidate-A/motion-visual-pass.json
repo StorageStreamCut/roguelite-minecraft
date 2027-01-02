@@ -1,0 +1,68 @@
+{
+  "scope": "Animation role reviewed all 36 selected actual native witness PNGs in contact sheets, plus 2 full-resolution raw macro frames. Timed capture source/gap/contact quantitative audit and independent visual roles remain separate. No claim every frame personally inspected.",
+  "asset": "Ada-R3-A-c2ed94b4",
+  "identity": {
+    "scope": "isolated Ada exact R3-A target-only native install; old files backed up; no client or server started",
+    "asset": "Ada-R3-A-c2ed94b4",
+    "takeKeyPrefix": "Ada-R3-A-c2ed94b4-",
+    "sourceBlendSHA256": "c2ed94b4183a11ad79448b71a523e50b594b819984aca56c0094be26348306d6",
+    "motionSHA256": "675aba1bdd640c2e6525e2c31ff6e3f8b05d3915ec808e96d7f83ed28e34d35b",
+    "poseSHA256": "78ab8bed4b304ab843643965d31fedc5dae64c265d1790aa4c9d99bd2ddeb419",
+    "atlasSHA256": "a6598122c6feb9043e3331cb12ef3d779d3f7e6f7050038c0e7efad3b70e7eae",
+    "jarSHA256": "13eaea6083df51f86df60a52b7ed5961b0a0487c4f430aca9033b5f950681375",
+    "previousFiles": {
+      "active.txt": "d72ef0278f69d0932a65f28032b0e2c618d20a2e532a7d9cafe8227e4072c9f6",
+      "take.json": "66058aa9f1d84aba978b50d144a73a05f3ef27bbf646d3298031e84968f67091",
+      "client/mods/lastcitadel-0.1.0.jar": "13eaea6083df51f86df60a52b7ed5961b0a0487c4f430aca9033b5f950681375",
+      "server/mods/lastcitadel-0.1.0.jar": "13eaea6083df51f86df60a52b7ed5961b0a0487c4f430aca9033b5f950681375",
+      "client/config/iris.properties": "7eba710aebb379ac0685a0a4a44702a8d882466932c7649e861710591e7289d0",
+      "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+      "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+      "logs/client.console.log": "e0ff7b4d20b9b7c70fae54cc46587aa1b1b63ec7d81d5d80dc77d3012f67b69d",
+      "logs/server.console.log": "305d947f6451c47dc7febf376919a2e7acf9d190cbb5549e2c652a0d2c75d312",
+      "evidence/client-process.json": "b372e40233ad2d7af14b3963fe5aa1fb89d351ff6218e77cc5411536c4b091b5",
+      "evidence/server-process.json": "453865ba2d194276af433fcbc5edd44f7bd399ca1c10604c0a2c23efe6e164cc"
+    },
+    "plainShaderProfile": true
+  },
+  "motionVisualPass": true,
+  "witnessIndexSHA256": "044309428c7d7f6d60391fac1c38a22f9e0a78057bfdd55513a0d1b69d2ffc49",
+  "previewSHA256": {
+    "locomotion-preview.jpg": "81c2a4880ae828b19daf255a7004913baef1157e0e961662cd96db4161e75e3a",
+    "work-actual-025x-preview.jpg": "48617e408a1d4a35f2d95fc2986bd5cb2412652b97d26af280f70c548bc1f354",
+    "work-actual-1x-preview.jpg": "7577eef841253186923ad77e2b44747180a5ba027ae28646ce5d5b6d76e252ca"
+  },
+  "reviewedFrames": 36,
+  "rawMacroExtra": [
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-detail-1x",
+      "frame": "00045.png",
+      "sourceSec": 17.756249999999998,
+      "sha256": "be89a997db3572019577a1d6944fe56782b67e7f806b9cfbe914b638a0ea42d4"
+    },
+    {
+      "take": "Ada-R3-A-c2ed94b4-pump-detail-025x",
+      "frame": "00305.png",
+      "sourceSec": 18.874218749999997,
+      "sha256": "b8a521dc64b6da0c52c28dfb5e83caa73d62286e06fe1d0e0ddf62b7f6185221"
+    }
+  ],
+  "observations": [
+    "Both fixed native paths show grounded start, gait, deceleration and deliberate turns, actual marks z3 and independent opposite variant. Detailed feet support/turn witnesses show distinct boot soles (no original joined silhouette).",
+    "Held comb never leaves left hand; both actual views show wax face/edge-on tilt, face clearance and quiet head reading. Right smoker remains held and broad aim toward comb.",
+    "Direct 1x and separate 0.25x macro witnesses show open, first close, release between, smaller second closure, reopen. Actual pad/wood board and cylinder visible. Brown binder on right cuff remains a narrow connected trim throughout selected phases, not an independent fan. Actual board movement supported by true corner and hinge math.",
+    "No synthetic slowdown or invented images. Native raw/capture gap evidence remains exact."
+  ],
+  "stopVerification": {
+    "serverPID": 20340,
+    "clientPID": 25696,
+    "serverStopped": true,
+    "clientStopped": true,
+    "port25684NoListener": true,
+    "allDimensionsSaved": true,
+    "productionPID1976StillPresent": true,
+    "serverConsoleSHA256": "81557cd1e79e65a049a2783b768f7485251a978b9f0c9cf84d55054a55ad333e",
+    "clientConsoleSHA256": "39292a498cf3bd1d472d7beeaca65d45dd72eb72fd932d2b0eb874c7d4482a1c"
+  },
+  "ownerApproval": "NOT_GRANTED"
+}
