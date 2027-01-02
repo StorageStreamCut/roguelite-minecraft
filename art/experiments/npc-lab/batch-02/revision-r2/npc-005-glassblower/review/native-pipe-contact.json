@@ -1,0 +1,16 @@
+{
+  "basis": "real reopened native Blender action, 48Hz, no artificial scene relocation",
+  "source_sha256": "5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033",
+  "clip": "blow_test",
+  "point_to_point_min_blocks": 0.0034373855908856393,
+  "min_time": 1.7916666666666667,
+  "nearest_axis_dot_to_outward_lip": -0.9828239381313324,
+  "samples_under_half_model_unit": 80,
+  "closest_outer_rim_to_face_plane_blocks": -0.0022486746311187744,
+  "rim_plane_gap_range_in_contact_window_blocks": [
+    -0.0022486746311187744,
+    0.008876800537109375
+  ],
+  "samples": 195,
+  "note": "Hole center to painted mouth marker; counts and orientation do not replace actual visual contact or collision checks."
+}

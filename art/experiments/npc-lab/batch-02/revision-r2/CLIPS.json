@@ -169,6 +169,53 @@
         }
       ],
       "next_step": "Owner review after complete batch"
+    },
+    "005": {
+      "folder": "npc-005-glassblower",
+      "source_sha256": "5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033",
+      "motion_sha256": "8e8e9eb6eb3cd87ef3f7cf78c7e132232e48b002975a793955a1663fee975974",
+      "internal_review": "PASS_6_OF_6",
+      "status": "IN_PROGRESS",
+      "owner_approval": "NOT_GRANTED",
+      "clips": {
+        "idle": {
+          "duration_seconds": 2.9,
+          "loop": true,
+          "sha256": "476f02375335579781913fb7a4396ffe350f8c3199ef0be0bac55eb6ac399f87"
+        },
+        "start": {
+          "duration_seconds": 0.95,
+          "loop": false,
+          "sha256": "3982f3168fa68339308fbf3102c7961d83d677ef989b96ebfa170355eb9b82f9"
+        },
+        "walk": {
+          "duration_seconds": 1.2,
+          "loop": true,
+          "sha256": "f5f46ecac20c005c0aa414165a04545265eb1da745fba0af64ce87110c6d4259"
+        },
+        "stop": {
+          "duration_seconds": 1.05,
+          "loop": false,
+          "sha256": "3248174addd3164c40f3dcd02fed09cb1ace26a7ea4741cc7bb434462e7e0e09"
+        },
+        "turn": {
+          "duration_seconds": 2.2,
+          "loop": false,
+          "sha256": "db6260d74bd5331bff379b60624ef7ee5788538fc95019b494194e3f8032c134"
+        },
+        "inspect_glass": {
+          "duration_seconds": 4.75,
+          "loop": false,
+          "sha256": "ac707a158b27b13642b5e8e6a02ee6f0a30625235cfadd3cf51f20006dba3794"
+        },
+        "blow_test": {
+          "duration_seconds": 4.05,
+          "loop": false,
+          "sha256": "da96764080f2bc047bdef741c9ad8a5d516dbcfe08c60a313093b7072a99a787"
+        }
+      },
+      "recordings": [],
+      "next_step": "Complete video packaging and draft release assets"
     }
   }
 }

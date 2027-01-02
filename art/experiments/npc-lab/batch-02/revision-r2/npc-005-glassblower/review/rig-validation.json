@@ -1,0 +1,59 @@
+{
+  "source_sha256": "5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033",
+  "models": 155,
+  "bones": 20,
+  "complete_rigid_weights": true,
+  "packed_atlas_byte_identical": true,
+  "native_per_face_vertex_normal_uv_checks": 930,
+  "Blockbench_v4_10_channels_decode": true,
+  "clips_and_composite_FK": {
+    "idle": {
+      "samples": 12,
+      "max_joint_error_model_units": 4.912530810453017e-06,
+      "max_basis_element_error": 3.766198626298234e-07
+    },
+    "start": {
+      "samples": 12,
+      "max_joint_error_model_units": 3.797435639065326e-06,
+      "max_basis_element_error": 3.835563489040794e-07
+    },
+    "walk": {
+      "samples": 12,
+      "max_joint_error_model_units": 3.412707290490881e-06,
+      "max_basis_element_error": 3.5971179107585627e-07
+    },
+    "stop": {
+      "samples": 12,
+      "max_joint_error_model_units": 3.6266597025538076e-06,
+      "max_basis_element_error": 3.952650138305813e-07
+    },
+    "turn": {
+      "samples": 12,
+      "max_joint_error_model_units": 4.318590494773128e-06,
+      "max_basis_element_error": 5.293791280891469e-07
+    },
+    "inspect_glass": {
+      "samples": 12,
+      "max_joint_error_model_units": 3.6777114505055823e-06,
+      "max_basis_element_error": 4.5368517453958646e-07
+    },
+    "blow_test": {
+      "samples": 12,
+      "max_joint_error_model_units": 3.6777114505055823e-06,
+      "max_basis_element_error": 6.929646243492016e-07
+    },
+    "composite": {
+      "samples": 70,
+      "max_joint_error_model_units": 8.342028709005134e-06,
+      "max_basis_element_error": 6.030774163390262e-07
+    }
+  },
+  "global_max_joint_error": 8.342028709005134e-06,
+  "global_max_basis_error": 6.929646243492016e-07,
+  "authoring_inputs_sha256": {
+    "shape-uv.json": "be323107087b9d172680a98046603990f441d0830163702ee8fb16f11bfcb5ff",
+    "motion.json": "8e8e9eb6eb3cd87ef3f7cf78c7e132232e48b002975a793955a1663fee975974",
+    "vesna-r2-atlas.png": "06d46f404a66f84a57bdbe9e617b95a5a9537e65b6dd6aca29d3d51d3d7841bd",
+    "shape.json": "7b421a178ebb8475a8cefa15255be69c79e980cd258efb0047534a22681a70f6"
+  }
+}

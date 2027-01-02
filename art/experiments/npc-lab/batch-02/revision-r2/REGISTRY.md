@@ -9,8 +9,8 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 |---|---|---|---|
 | LAB-003 | Рута | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-004 | Марек | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
-| LAB-005 | Весна | IN_PROGRESS | All six now revising glassblower distinct form and gestures |
-| LAB-006 | Ада | IN_PROGRESS | Waiting for internal LAB-005 review |
+| LAB-005 | Весна | IN_PROGRESS · INTERNAL PASS 6/6 | Motion/art passed; final videos and draft assets pending |
+| LAB-006 | Ада | IN_PROGRESS | All six now revising beekeeper protective gear, weight and craft gestures |
 | LAB-007 | Мара | IN_PROGRESS | Waiting for internal LAB-006 review |
 | LAB-008 | Иво | IN_PROGRESS | Waiting for internal LAB-007 review |
 
@@ -24,6 +24,11 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 
 - [C source](npc-004-apothecary/), SHA-256 `.blend` `d0e3d0e7f84973eb6b431d7417085bb23ef6a999099fc87414729eb2bf8449d7`, `.bbmodel` `40062a0f657d73faafe7cd887c73a2790698af00b2785cdc2c1f6043bd2ad82a`, shape `f06e460d`, UV `9ff90de1`, atlas `ba069e76`, motion `eca6af48`. [Six-role acceptance](npc-004-apothecary/review/acceptance.json). QA independently decoded 484 continuous body frames at 24 fps and reviewed three consecutive cycles, start/stop/turn, loupe inspection and cork check. All six signed exact source; owner has not approved.
 - Prior defects returned and closed: hair/beard tone, clipping hem, crouch in idle and palms assigned to forearms instead of grip. Final three 004 videos fully decoded and transferred to PC; draft release assets verified. All six advance to 005. [Recording hashes](npc-004-apothecary/review/recordings.json); [003/004 fixed-scale comparison](npc-004-apothecary/review/004-r2-height-comparison.webp).
+
+## Checkpoint · LAB-005 C / V4
+
+- [C source](npc-005-glassblower/), exact `.blend` `5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033`, `.bbmodel` `260e79f246bc934ce07293a648708d625d93a5783a1c865fafcb9e2af26ed879`, shape `7b421a17`, UV `be323107`, atlas `06d46f40`, motion `8e8e9eb6`. [Six-role acceptance](npc-005-glassblower/review/acceptance.json). QA independently decoded all 468 continuous frames at 24 fps and reviewed 20 phases.
+- Returned and corrected hand/forearm binding, glass bottle covering face, pole collisions and blowpipe visibility. Clear distinctive full-body and optical gestures in actual Blender; [fixed-scale 003–005 lineup](npc-005-glassblower/review/005-r2-lineup-003-005.webp). Source gate passed; 005 final MP4 encoding and transfer still pending. All six now advance to 006.
 
 ## LAB-003 media
 

@@ -1,0 +1,161 @@
+{
+  "source_sha256": "5d0da9ded1acba0762ebf4c1d3e996f89a710745e7893cced3c3d20af20f4033",
+  "sample_hz": 36,
+  "per_phase": {
+    "idle": {
+      "samples": 106,
+      "floor_min_blocks": -8.111295812796016e-08,
+      "support_point_drift_max_blocks": 4.995779578161303e-07,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        8.64475424577904e-08,
+        8.64475424577904e-08
+      ]
+    },
+    "start": {
+      "samples": 34,
+      "floor_min_blocks": -0.00020468514412641525,
+      "support_point_drift_max_blocks": 0.0003958879536886956,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.08433859050273895,
+        1.6205012798309326e-07
+      ]
+    },
+    "walk": {
+      "samples": 129,
+      "floor_min_blocks": -8.982978761196136e-05,
+      "support_point_drift_max_blocks": 0.0005150070624425465,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.087129145860672,
+        0.08712910115718842
+      ]
+    },
+    "stop": {
+      "samples": 38,
+      "floor_min_blocks": -5.6196004152297974e-05,
+      "support_point_drift_max_blocks": 0.0023386607162994297,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        2.0743405571010953e-07,
+        0.07361417263746262
+      ]
+    },
+    "turn": {
+      "samples": 79,
+      "floor_min_blocks": -1.3805258276988752e-05,
+      "support_point_drift_max_blocks": 0.002905345835580065,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.06796717643737793,
+        0.0835547223687172
+      ]
+    },
+    "inspect_glass": {
+      "samples": 171,
+      "floor_min_blocks": -4.794774781657907e-07,
+      "support_point_drift_max_blocks": 9.991559156322605e-07,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        2.2641280850166368e-07,
+        2.5282278670601954e-07
+      ]
+    },
+    "blow_test": {
+      "samples": 146,
+      "floor_min_blocks": -2.1059356640762417e-06,
+      "support_point_drift_max_blocks": 1.2839233415447482e-06,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        2.6361405502939306e-07,
+        3.665873293812183e-07
+      ]
+    }
+  },
+  "scope": "Blender evaluated visual mesh, not physics simulation or native Minecraft.",
+  "contact_summary": {
+    "back_tubes_v_hair": {
+      "blow_test": {
+        "min_gap": 0.068881,
+        "max_gap": 0.109015
+      },
+      "idle": {
+        "min_gap": 0.067739,
+        "max_gap": 0.073132
+      },
+      "inspect_glass": {
+        "min_gap": 0.031787,
+        "max_gap": 0.085973
+      },
+      "start": {
+        "min_gap": 0.068875,
+        "max_gap": 0.074138
+      },
+      "stop": {
+        "min_gap": 0.065942,
+        "max_gap": 0.073309
+      },
+      "turn": {
+        "min_gap": 0.068881,
+        "max_gap": 0.103139
+      },
+      "walk": {
+        "min_gap": 0.064645,
+        "max_gap": 0.076205
+      }
+    },
+    "left_grip_v_glass": {
+      "blow_test": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "idle": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "inspect_glass": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "start": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "stop": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "turn": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      },
+      "walk": {
+        "min_gap": 0.0,
+        "max_gap": 0.0
+      }
+    },
+    "glass_clear_of_face": {
+      "blow_test": {
+        "min_gap": 0.524106,
+        "max_gap": 0.539857
+      },
+      "inspect_glass": {
+        "min_gap": 0.203067,
+        "max_gap": 0.557643
+      }
+    },
+    "blowpipe_rim_to_lip": {
+      "blow_test": {
+        "min_gap": 0.0,
+        "max_gap": 0.472029
+      }
+    },
+    "lip_point_to_actual_opening": {
+      "blow_test": {
+        "min_gap": 0.003437,
+        "max_gap": 0.733073
+      }
+    }
+  }
+}
