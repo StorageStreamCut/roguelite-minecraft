@@ -1,0 +1,38 @@
+[
+  {
+    "file": "NPC-003-Ruta-R2-1x.mp4",
+    "sha256": "e005fdcb8e7c9c5e0828c326f6410214f29e5c31d4d28a0c465cd51a2a7f850b",
+    "bytes": 2854027,
+    "fully_decoded": true,
+    "expected_seconds": 33.0,
+    "width": 960,
+    "height": 540,
+    "r_frame_rate": "24/1",
+    "duration": "33.000000",
+    "nb_frames": "792"
+  },
+  {
+    "file": "NPC-003-Ruta-R2-025x.mp4",
+    "sha256": "b8a69539de171a9292b0c0d0327c508d9f717efe1c447ce119c3dd809b46322a",
+    "bytes": 5617001,
+    "fully_decoded": true,
+    "expected_seconds": 132.0,
+    "width": 960,
+    "height": 540,
+    "r_frame_rate": "24/1",
+    "duration": "132.000000",
+    "nb_frames": "3168"
+  },
+  {
+    "file": "NPC-003-Ruta-R2-Feet-025x.mp4",
+    "sha256": "1ba77e4e23666f10aa4dbcebe30bfe24b0fd274c3566d39e275032bb4d93edc5",
+    "bytes": 1279414,
+    "fully_decoded": true,
+    "expected_seconds": 18.0,
+    "width": 960,
+    "height": 540,
+    "r_frame_rate": "24/1",
+    "duration": "18.000000",
+    "nb_frames": "432"
+  }
+]
