@@ -11196,6 +11196,1019 @@
         "neg_scale": 0,
         "bad_uv": 0
       }
+    },
+    "triple_stack_runner": {
+      "num": 138,
+      "code": "F10-03",
+      "id": "triple_stack_runner",
+      "name_ru": "Массивные многослойные кроссовки",
+      "category": "footwear",
+      "slot": "feet",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 10,
+      "tris": 120,
+      "bbox_min": [
+        -5.33,
+        0.0,
+        -4.98
+      ],
+      "bbox_max": [
+        5.33,
+        5.15,
+        3.08
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/triple_stack_runner.bbmodel",
+        "blend": "art/fashion/sources/triple_stack_runner.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/triple_stack_runner.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/triple_stack_runner.png",
+        "render_4view": "docs/handoff/fashion/renders/triple_stack_runner.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "09b80e559367da20035dcdfbc5e497b7e48ea22754499c807031bf2f07dfa261",
+        "figure_json": "7fba42a4627a1a15c10e51396b2f7c431c8a08886e40f8146664ef0c33810cc6",
+        "texture": "c7bfb213091f3b61a75906de58ce4a35056601f42b3d879be8b926331403c1a9",
+        "blend": "e74f2ac259aba6f9045aebfd76c786138f6af4b5e0ddfcb12b965ca88e8382a7",
+        "render_4view": "0d5fa908bd5ee5803ff5bf49e64ce3617e3284975a0370961142da1041a8a515"
+      },
+      "blend_bytes": 110597,
+      "blender_qa": {
+        "tris": 120,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "steroid_foam_boot": {
+      "num": 139,
+      "code": "F10-04",
+      "id": "steroid_foam_boot",
+      "name_ru": "Раздутые монолитные ботинки-баллоны",
+      "category": "footwear",
+      "slot": "feet",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 6,
+      "tris": 72,
+      "bbox_min": [
+        -5.33,
+        0.0,
+        -4.98
+      ],
+      "bbox_max": [
+        5.33,
+        8.15,
+        3.08
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Высокое голенище (>Y=6.5): скрывать внутреннюю часть голени (skin cull) и стыковать с puddle-штанами."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/steroid_foam_boot.bbmodel",
+        "blend": "art/fashion/sources/steroid_foam_boot.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/steroid_foam_boot.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/steroid_foam_boot.png",
+        "render_4view": "docs/handoff/fashion/renders/steroid_foam_boot.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "604a652fe78a83027242c55f8f35540f1cfdcb372b0138e13908b35f667e3ee7",
+        "figure_json": "939d2f20274accc3ae3cbb036b0562751661e4b38e602119e0ef9015be7fe74f",
+        "texture": "4a951681908c3e2fc979739ebf6cf3f683ed24377a844ccc03725f12a14845b0",
+        "blend": "c2ad8c0977b0bf4a8f8c8a863e68ea20d6b66a3a9d7c7495a64ab3adea1e7d47",
+        "render_4view": "3ef207dca7ae149aa9a4fd529ab502fc28e1928d228c6c02e3576639cda25840"
+      },
+      "blend_bytes": 107009,
+      "blender_qa": {
+        "tris": 72,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "kiss_heel_platform": {
+      "num": 140,
+      "code": "F10-05",
+      "id": "kiss_heel_platform",
+      "name_ru": "Экстремальные ботинки с прозрачной платформой",
+      "category": "footwear",
+      "slot": "feet",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 6,
+      "tris": 72,
+      "bbox_min": [
+        -5.08,
+        0.0,
+        -4.58
+      ],
+      "bbox_max": [
+        5.08,
+        8.9,
+        2.67
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Высокое голенище (>Y=6.5): скрывать внутреннюю часть голени (skin cull) и стыковать с puddle-штанами."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/kiss_heel_platform.bbmodel",
+        "blend": "art/fashion/sources/kiss_heel_platform.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/kiss_heel_platform.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/kiss_heel_platform.png",
+        "render_4view": "docs/handoff/fashion/renders/kiss_heel_platform.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "b0443f4bbdae4206fb5bc0442ac764b2706cd2b3640e7c8be741f5219f51bc53",
+        "figure_json": "c3dc6856d97ff4fb88ad25af5bf173d371f65fb2f2bdb8cc0927bb6e69abbe32",
+        "texture": "bcba8efa0c07265e7497827b9ecb274b15db8d87eddcca65dad7747a53448415",
+        "blend": "ed14e07fac12b11efc54037c9d52708c7538b9de23af7398c815ab7984e90fa2",
+        "render_4view": "96fe79b647df9d20ea5c67fe3f5a2e278c02c9b002e8cc01217430f209287744"
+      },
+      "blend_bytes": 108829,
+      "blender_qa": {
+        "tris": 72,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "replica_splatter_gat": {
+      "num": 141,
+      "code": "F10-06",
+      "id": "replica_splatter_gat",
+      "name_ru": "Тренировочные кеды в брызгах краски",
+      "category": "footwear",
+      "slot": "feet",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 10,
+      "tris": 120,
+      "bbox_min": [
+        -5.08,
+        0.0,
+        -4.58
+      ],
+      "bbox_max": [
+        5.08,
+        4.75,
+        2.67
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/replica_splatter_gat.bbmodel",
+        "blend": "art/fashion/sources/replica_splatter_gat.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/replica_splatter_gat.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/replica_splatter_gat.png",
+        "render_4view": "docs/handoff/fashion/renders/replica_splatter_gat.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "c8cbe94e3e864399aab36330e8ac2b132f6b296082b1786173da309859bda1cb",
+        "figure_json": "dfb22ba41d3e4d4a8fda2f4e289395b53b2391b6241939df203ee3098161e040",
+        "texture": "5eec14401cd713617499a021a30b49146d4048933135ed04b37f5b6e383c45b0",
+        "blend": "8c023549d3abc9c311c4445b06e4be4f0a9c01681a354fcf5f98aa02a989180b",
+        "render_4view": "b749004e3ee03b2bcb76213efcdd85383a67c286ba72fc8a78fd28505011e4d3"
+      },
+      "blend_bytes": 108673,
+      "blender_qa": {
+        "tris": 120,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "samba_shelltoe_ret": {
+      "num": 142,
+      "code": "F10-07",
+      "id": "samba_shelltoe_ret",
+      "name_ru": "Винтажные футбольные кеды с полосами",
+      "category": "footwear",
+      "slot": "feet",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 12,
+      "tris": 144,
+      "bbox_min": [
+        -5.08,
+        0.0,
+        -4.58
+      ],
+      "bbox_max": [
+        5.08,
+        4.75,
+        2.67
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/samba_shelltoe_ret.bbmodel",
+        "blend": "art/fashion/sources/samba_shelltoe_ret.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/samba_shelltoe_ret.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/samba_shelltoe_ret.png",
+        "render_4view": "docs/handoff/fashion/renders/samba_shelltoe_ret.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "1d886e7b951f23223cde3c6d5ccb21c4b6b0a211a72589fae5a3c7e941ad4ec0",
+        "figure_json": "e6ab8e556a7b52a37a1918d16c23875a2ada4adcfdb099eaaea01d250613b3e1",
+        "texture": "b27ad103d6cb358232d9274e1b588c742efe0c152817adf6e23419dfe64ceeb6",
+        "blend": "e55dd8fba4af1cd94c359f0b99a9a6e76b7625625f3f25f6fb6ecb1741de603a",
+        "render_4view": "4c6788529b4f3ac38caff6fe52741132fa22e259122706967bf7638b893905c5"
+      },
+      "blend_bytes": 109662,
+      "blender_qa": {
+        "tris": 144,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "combat_20eye_steel": {
+      "num": 143,
+      "code": "F10-08",
+      "id": "combat_20eye_steel",
+      "name_ru": "Тяжёлые берцы на 20 люверсов",
+      "category": "footwear",
+      "slot": "feet",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 14,
+      "tris": 168,
+      "bbox_min": [
+        -5.08,
+        0.0,
+        -4.58
+      ],
+      "bbox_max": [
+        5.08,
+        8.15,
+        2.67
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Высокое голенище (>Y=6.5): скрывать внутреннюю часть голени (skin cull) и стыковать с puddle-штанами."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/combat_20eye_steel.bbmodel",
+        "blend": "art/fashion/sources/combat_20eye_steel.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/combat_20eye_steel.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/combat_20eye_steel.png",
+        "render_4view": "docs/handoff/fashion/renders/combat_20eye_steel.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "eb1a6b62e1149a65ac95332d0f68a7b00a98447e018f93f7463e446397e919bd",
+        "figure_json": "aec9f00bf1a9e14c0ea4a591a9f28d05c88a67423cd406c9fa7c7b3b30879404",
+        "texture": "55a74db87f88295729fcf86df8c7c7533f0f3cb6c054603778a3ea1564a3e0a9",
+        "blend": "d709fa38e0c50450d660b487b7799700860b887b7f4b2f636b68be53025bc925",
+        "render_4view": "95062470225ffb6f6bd4ac512969b76923ba8ae9ed9442ed686a45dc212e9397"
+      },
+      "blend_bytes": 110853,
+      "blender_qa": {
+        "tris": 168,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "glued_diy_runner": {
+      "num": 144,
+      "code": "F10-09",
+      "id": "glued_diy_runner",
+      "name_ru": "Рваные кроссовки со следами клея",
+      "category": "footwear",
+      "slot": "feet",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 10,
+      "tris": 120,
+      "bbox_min": [
+        -5.33,
+        0.0,
+        -4.98
+      ],
+      "bbox_max": [
+        5.33,
+        5.15,
+        3.08
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/glued_diy_runner.bbmodel",
+        "blend": "art/fashion/sources/glued_diy_runner.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/glued_diy_runner.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/glued_diy_runner.png",
+        "render_4view": "docs/handoff/fashion/renders/glued_diy_runner.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "ab2ff607acfda6d2d91f827a852b2079f12c67c065c7ace3bf8450f1c5751744",
+        "figure_json": "b542b6510af5ca0615096c8ceac17f490625a58a80a0856695b3c0b5915ce6e9",
+        "texture": "8932c59e6b470dfa9d58bb43f483bdba7f5e91cb72a299b0ba5df0455cc352fd",
+        "blend": "1bbeb7a86150f8df7d00e8904134a6e4be8b51170eed03c41e6b4aa24d5d276c",
+        "render_4view": "7b510d7771939f6c5ea915c0db279f88be7c7122d43421149614e18b0af0bf08"
+      },
+      "blend_bytes": 110476,
+      "blender_qa": {
+        "tris": 120,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "wader_knee_rubber": {
+      "num": 145,
+      "code": "F10-10",
+      "id": "wader_knee_rubber",
+      "name_ru": "Высокие резиновые ботфорты-сапоги",
+      "category": "footwear",
+      "slot": "feet",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 6,
+      "tris": 72,
+      "bbox_min": [
+        -5.08,
+        0.0,
+        -4.58
+      ],
+      "bbox_max": [
+        5.08,
+        10.35,
+        2.67
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Высокое голенище (>Y=6.5): скрывать внутреннюю часть голени (skin cull) и стыковать с puddle-штанами."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/wader_knee_rubber.bbmodel",
+        "blend": "art/fashion/sources/wader_knee_rubber.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/wader_knee_rubber.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/wader_knee_rubber.png",
+        "render_4view": "docs/handoff/fashion/renders/wader_knee_rubber.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "cfbd9f8a8aeb261e157ba556ae3d66609d441995e77bb924376cd47d480b3985",
+        "figure_json": "2f7d9044a1bce5fd7cde1599142696fbef88959cac55230f54688355f97507d0",
+        "texture": "d1b4d97f16f5e2fdd4dcd61d39864f01ebab3cb24e328bd4572ee1821945e7b1",
+        "blend": "eaa1ff9c1f891e2526b91ea15833a2c6aefd6c0a63bff89efc6c786ab6893164",
+        "render_4view": "5bb50d9b01001bb0935c3374c1d5b2fbda2b85e0fe0ad2924ce4290610e32d3d"
+      },
+      "blend_bytes": 107542,
+      "blender_qa": {
+        "tris": 72,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "buckle_engineer_boot": {
+      "num": 146,
+      "code": "F10-11",
+      "id": "buckle_engineer_boot",
+      "name_ru": "Инженерные сапоги с 3 пряжками",
+      "category": "footwear",
+      "slot": "feet",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 12,
+      "tris": 144,
+      "bbox_min": [
+        -5.08,
+        0.0,
+        -4.58
+      ],
+      "bbox_max": [
+        5.08,
+        8.15,
+        2.7
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Высокое голенище (>Y=6.5): скрывать внутреннюю часть голени (skin cull) и стыковать с puddle-штанами."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/buckle_engineer_boot.bbmodel",
+        "blend": "art/fashion/sources/buckle_engineer_boot.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/buckle_engineer_boot.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/buckle_engineer_boot.png",
+        "render_4view": "docs/handoff/fashion/renders/buckle_engineer_boot.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "804ddd82279fa72dee304a57f53a20aa0bb081ef75bf1a57f1233ab11955ec9c",
+        "figure_json": "f0ebb14553d62bc88a53b0975b013ba7e4001e91e142579cb0112c58e4910de7",
+        "texture": "1b7f1710d3c31fffda695d4da15001a0f194b492593437e81b9b56d6deb2ec31",
+        "blend": "00dd2a8a7328c104564c4102977e51e5a492aef30d532720f456216e5619097b",
+        "render_4view": "dc176a7421de12123a91912cdcd766e5cfde358e1cd47626ac1fd66e6f3c4b51"
+      },
+      "blend_bytes": 112875,
+      "blender_qa": {
+        "tris": 144,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "chunky_penny_loafer": {
+      "num": 147,
+      "code": "F10-12",
+      "id": "chunky_penny_loafer",
+      "name_ru": "Тракторные лоферы из лаковой кожи",
+      "category": "footwear",
+      "slot": "feet",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 6,
+      "tris": 72,
+      "bbox_min": [
+        -5.08,
+        0.0,
+        -4.58
+      ],
+      "bbox_max": [
+        5.08,
+        5.5,
+        2.67
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/chunky_penny_loafer.bbmodel",
+        "blend": "art/fashion/sources/chunky_penny_loafer.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/chunky_penny_loafer.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/chunky_penny_loafer.png",
+        "render_4view": "docs/handoff/fashion/renders/chunky_penny_loafer.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "2f7dff80406b1484309cdba36c1b8b01f4a718cba420fb9f01a369573385d437",
+        "figure_json": "c81321638ed8bd81fa54a404b1f2e486401abda95f4c92addc03ff4c9c61987c",
+        "texture": "c62beabc87b5a727764fa6e7b4b745407c737fc9144f0b167e48b19cfc4f20ec",
+        "blend": "19f85029b67f8ad459e8a7e4da51fd0b261d0e32df53ef62d69bb78e9e958b7a",
+        "render_4view": "157c9e0dcfd9b0d597a771e9526f18ba1f06e0b1612bd076a572f84fb8d89406"
+      },
+      "blend_bytes": 107688,
+      "blender_qa": {
+        "tris": 72,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "trail_cord_sneaker": {
+      "num": 148,
+      "code": "F10-13",
+      "id": "trail_cord_sneaker",
+      "name_ru": "Техвир-кроссовки на системе быстрой шнуровки",
+      "category": "footwear",
+      "slot": "feet",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 20,
+      "tris": 240,
+      "bbox_min": [
+        -5.1,
+        0.0,
+        -4.58
+      ],
+      "bbox_max": [
+        5.1,
+        6.91,
+        2.67
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Высокое голенище (>Y=6.5): скрывать внутреннюю часть голени (skin cull) и стыковать с puddle-штанами."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/trail_cord_sneaker.bbmodel",
+        "blend": "art/fashion/sources/trail_cord_sneaker.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/trail_cord_sneaker.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/trail_cord_sneaker.png",
+        "render_4view": "docs/handoff/fashion/renders/trail_cord_sneaker.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "1bfe370ed30d9832bf4c05f37ab3b54e79c5156b9d1abbf41bb3916916eb82a8",
+        "figure_json": "dd19187274060711ce4e19ba45f0851596c4c3298da18a58d60e6b284c5e2727",
+        "texture": "8ba3997c81bae283876640b62067653583f229bf1806c1b87e401db1c54e4c25",
+        "blend": "3507c4e2274fee6794459bda2618875771c261e256bdba783038e9a9136e81bf",
+        "render_4view": "4ac911ff337a01a94a10883bfc0b02e53a3a0b79cac73e1281dd634d694e7b55"
+      },
+      "blend_bytes": 110646,
+      "blender_qa": {
+        "tris": 240,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "canvas_mega_skate": {
+      "num": 149,
+      "code": "F10-14",
+      "id": "canvas_mega_skate",
+      "name_ru": "Раздутые скейт-кроссовки 2000-х",
+      "category": "footwear",
+      "slot": "feet",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 6,
+      "tris": 72,
+      "bbox_min": [
+        -5.33,
+        0.0,
+        -4.98
+      ],
+      "bbox_max": [
+        5.33,
+        4.75,
+        3.08
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/canvas_mega_skate.bbmodel",
+        "blend": "art/fashion/sources/canvas_mega_skate.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/canvas_mega_skate.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/canvas_mega_skate.png",
+        "render_4view": "docs/handoff/fashion/renders/canvas_mega_skate.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "5e50e72e8e5bb349166c2641a0467463d37522d1cb3da169f3bf5e38b3cadd57",
+        "figure_json": "c5548e3a7ab6bd18841bb82956766819aed47a37acad1d0fee9722eb59738c0c",
+        "texture": "63e0ca45b9fd504c0ced11911446b885460c1774cf0a65219f3cec848bfb84ab",
+        "blend": "77db7c516c77a0723a48365692af0dadf7d2bab924a4a32c4e84de9591a0e854",
+        "render_4view": "d5dcaa44ea1ca638bcdf8bf7ae869ac02e3020b1073bd34963dea6449e1fbd1c"
+      },
+      "blend_bytes": 108636,
+      "blender_qa": {
+        "tris": 72,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "strap_creeper_boot": {
+      "num": 150,
+      "code": "F10-15",
+      "id": "strap_creeper_boot",
+      "name_ru": "Панк-криперы с двойной плетёной подошвой",
+      "category": "footwear",
+      "slot": "feet",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 6,
+      "tris": 72,
+      "bbox_min": [
+        -5.08,
+        0.0,
+        -4.58
+      ],
+      "bbox_max": [
+        5.08,
+        5.5,
+        2.67
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/strap_creeper_boot.bbmodel",
+        "blend": "art/fashion/sources/strap_creeper_boot.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/strap_creeper_boot.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/strap_creeper_boot.png",
+        "render_4view": "docs/handoff/fashion/renders/strap_creeper_boot.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "3fa39c19282bd7cea490d457d7d27d0c8a1901cc2688554f69dd65685223d369",
+        "figure_json": "844e930e968c740efbe5f0a90f54f185e42cd433c035e467905e1b7293c433ba",
+        "texture": "abcbfb2839c40d2b53bc6e14f1e0a6968ef58f638188681dee86fb7dabbc4e53",
+        "blend": "49425612cbf3e6d3e87bf0066de7b142444a8515b4acc9aaae7cb771a38ec91e",
+        "render_4view": "2c579e513cec8e06136025333472858819c71dff56a3f194569b53ab9f1c8f09"
+      },
+      "blend_bytes": 107280,
+      "blender_qa": {
+        "tris": 72,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
     }
   }
 }
