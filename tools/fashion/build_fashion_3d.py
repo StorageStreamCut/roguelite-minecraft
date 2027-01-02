@@ -249,6 +249,8 @@ def main():
 
     for it in sel:
         aid = it["id"]
+        if "--skip-existing" in sys.argv and aid in idx_data["models"] and (BB_DIR / f"{aid}.bbmodel").exists():
+            continue
         nodes = _group_into_nodes(it)
         tex_img = pack_fashion_atlas(aid, nodes, it["material"], size=128, px_per_unit=2.0)
         tex_path = TEX_DIR / f"{aid}.png"

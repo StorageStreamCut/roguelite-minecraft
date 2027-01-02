@@ -241,6 +241,8 @@ def main():
 
     for m in sel:
         aid = m["id"]
+        if "--skip-existing" in args and (BLEND_DIR / f"{aid}.blend").exists() and (ROOT / "docs/handoff/fashion/renders" / f"{aid}.webp").exists():
+            continue
         cat = m["category"]
         fig = json.loads((RES / f"figures/fashion/{aid}.json").read_bytes())
         tex_p = RES / f"textures/entity/fashion/{aid}.png"

@@ -53,6 +53,8 @@ def main():
     done = 0
     for m in sel:
         aid = m["id"]
+        if "--skip-existing" in sys.argv and (OUT_DIR / f"{aid}.webp").exists() and "blend" in m.get("sha256", {}):
+            continue
         parts = [TMP_OUT / f"{aid}_{s}.png" for s, _ in labels]
         if not all(p.exists() for p in parts):
             print(f"SKIP MISSING PNGS: {aid}")
