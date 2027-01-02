@@ -1,6 +1,8 @@
 # Handoff — COSMETICS-3D-DRAFT (`46` новых черновых ассетов)
 
-**Статус:** `WAITING_FOR_APPROVAL` · **Дата:** `02.01.2027`
+**Статус:** `APPROVED_DRAFT` / `HANDOFF_READY` · **Дата:** `02.01.2027`
+**Утверждённый коммит черновиков (пустые манекены):** `832201f67f67b73df0713f5103cd2928c2139f68` (`46/46` заготовок, НЕ финальное качество).
+**Правило экипировки:** [cosmetics-equipment-slots.md](cosmetics-equipment-slots.md) · **Итоговый пакет передачи для Дотов:** [dots-handoff-ready.md](dots-handoff-ready.md)
 **Ветка:** **`feature/cosmetics-3d-draft`** (создана от **`feature/cosmetic-accessories` `110f241`**).
 **Неприкосновенность базы:**
 - Все **`6` ранее одобренных прототипов** (`plague_beak_visor`, `wyrm_ridge_pauldron`, `astral_quill_tome`, `hearth_ember_trail`, `clockwork_lantern_raven`, `eclipse_ascension_spawn`) проверены по **SHA-256 (`53` файла)** — **совпадение побайтно `100%`**.
@@ -32,4 +34,4 @@
 3. `15` эффектов следов (`7` декалей + `8` частиц) требуют подключения рендерера декалей/частиц на этапе интеграции; нецелесообразные объёмные меши для пыли/искр/лепестков не создавались.
 4. Для `inquisitor_wax_wrap` показана посадка на референсной рукояти; при интеграции привязывать к кости активного оружия.
 
-**Статус:** `COSMETICS-3D-DRAFT WAITING_FOR_APPROVAL`.
+**Статус:** `COSMETICS-3D-DRAFT APPROVED_DRAFT` (`832201f67f67b73df0713f5103cd2928c2139f68`) · `HANDOFF_READY`. Заготовки одобрены к передаче Дотам для поэтапной полировки.

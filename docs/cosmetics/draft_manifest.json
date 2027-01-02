@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "IN_PROGRESS",
+  "status": "APPROVED_DRAFT",
   "base_sha": "110f241",
   "approved_6_baseline_sha256": {
     "art/cosmetics/sources/plague_beak_visor.bbmodel": "50af09c8507bcb047c875896931fef2276f6740340888a1f28191275454ceb6b",
@@ -71,7 +71,7 @@
       "boxes": 10,
       "tris": 120,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/corvid_feather_mantle.bbmodel",
         "blend": "art/cosmetics/drafts/corvid_feather_mantle.blend",
@@ -86,7 +86,38 @@
         "blend": "f87594c2d39a68c6a235d6f7099f230a99c27100777d23528a781092f964ca39",
         "render": "1bc820bb9e1fd4298688d87665df355930d23686a066516691ca1e143ff855ec"
       },
-      "blend_bytes": 110089
+      "blend_bytes": 110089,
+      "equip_rule": {
+        "equip_slot": "back",
+        "mode": "replace",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [
+            "mantle",
+            "sword_mount"
+          ],
+          "ranger": [
+            "mantle",
+            "quiver",
+            "bow_hook"
+          ],
+          "mage": [
+            "mantle"
+          ],
+          "priest": [
+            "cape_l",
+            "cape_r"
+          ]
+        },
+        "layer_conflicts": [
+          "fashion bags/backpacks & overcoat hood"
+        ],
+        "keeps_untouched": [
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "banner_shroud": {
       "batch": "C1",
@@ -101,7 +132,7 @@
       "boxes": 8,
       "tris": 96,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/banner_shroud.bbmodel",
         "blend": "art/cosmetics/drafts/banner_shroud.blend",
@@ -116,7 +147,38 @@
         "blend": "cf1272e2dec835094ba53dde314f5a7c2b83511c5e2a077449609f27a20e9550",
         "render": "a6690a24515416e490669135789f270a375d95535f457dd80af9117dc74330d8"
       },
-      "blend_bytes": 108749
+      "blend_bytes": 108749,
+      "equip_rule": {
+        "equip_slot": "back",
+        "mode": "replace",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [
+            "mantle",
+            "sword_mount"
+          ],
+          "ranger": [
+            "mantle",
+            "quiver",
+            "bow_hook"
+          ],
+          "mage": [
+            "mantle"
+          ],
+          "priest": [
+            "cape_l",
+            "cape_r"
+          ]
+        },
+        "layer_conflicts": [
+          "fashion bags/backpacks & overcoat hood"
+        ],
+        "keeps_untouched": [
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "pelt_strap_cape": {
       "batch": "C1",
@@ -131,7 +193,7 @@
       "boxes": 5,
       "tris": 60,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/pelt_strap_cape.bbmodel",
         "blend": "art/cosmetics/drafts/pelt_strap_cape.blend",
@@ -146,7 +208,38 @@
         "blend": "01d2f8f7f51a70aac90aba32fff8497d1bcfb494bdfacb09724dd0f205fdb47e",
         "render": "ee9c368b81bbe0a8fa21b4c4d0597f0f9148e93c13448a6a53dba81c1354e945"
       },
-      "blend_bytes": 107954
+      "blend_bytes": 107954,
+      "equip_rule": {
+        "equip_slot": "back",
+        "mode": "replace",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [
+            "mantle",
+            "sword_mount"
+          ],
+          "ranger": [
+            "mantle",
+            "quiver",
+            "bow_hook"
+          ],
+          "mage": [
+            "mantle"
+          ],
+          "priest": [
+            "cape_l",
+            "cape_r"
+          ]
+        },
+        "layer_conflicts": [
+          "fashion bags/backpacks & overcoat hood"
+        ],
+        "keeps_untouched": [
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "inquisitor_scapular": {
       "batch": "C1",
@@ -161,7 +254,7 @@
       "boxes": 6,
       "tris": 72,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/inquisitor_scapular.bbmodel",
         "blend": "art/cosmetics/drafts/inquisitor_scapular.blend",
@@ -176,7 +269,38 @@
         "blend": "397bb5b0f5ca9839c71189f013bee927cf942c96fdb3df1f7d1da43933e2cc9d",
         "render": "21cef9fc14c38579eca01b5137a2f335725f68d1e1d9fe0db1cd4590148a27ad"
       },
-      "blend_bytes": 108639
+      "blend_bytes": 108639,
+      "equip_rule": {
+        "equip_slot": "back",
+        "mode": "replace",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [
+            "mantle",
+            "sword_mount"
+          ],
+          "ranger": [
+            "mantle",
+            "quiver",
+            "bow_hook"
+          ],
+          "mage": [
+            "mantle"
+          ],
+          "priest": [
+            "cape_l",
+            "cape_r"
+          ]
+        },
+        "layer_conflicts": [
+          "fashion bags/backpacks & overcoat hood"
+        ],
+        "keeps_untouched": [
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "moss_draped_poncho": {
       "batch": "C1",
@@ -191,7 +315,7 @@
       "boxes": 6,
       "tris": 72,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/moss_draped_poncho.bbmodel",
         "blend": "art/cosmetics/drafts/moss_draped_poncho.blend",
@@ -206,7 +330,38 @@
         "blend": "4e8fe60f300c61ab1195a2cd823f81c5ad7a165b530b22e5671b521b206e57a1",
         "render": "084b1f9e9aca2f73896ae9dabd64544d811be4e9525a52106c88b8245256392e"
       },
-      "blend_bytes": 111011
+      "blend_bytes": 111011,
+      "equip_rule": {
+        "equip_slot": "back",
+        "mode": "replace",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [
+            "mantle",
+            "sword_mount"
+          ],
+          "ranger": [
+            "mantle",
+            "quiver",
+            "bow_hook"
+          ],
+          "mage": [
+            "mantle"
+          ],
+          "priest": [
+            "cape_l",
+            "cape_r"
+          ]
+        },
+        "layer_conflicts": [
+          "fashion bags/backpacks & overcoat hood"
+        ],
+        "keeps_untouched": [
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "pharaoh_linen_stole": {
       "batch": "C1",
@@ -221,7 +376,7 @@
       "boxes": 7,
       "tris": 84,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/pharaoh_linen_stole.bbmodel",
         "blend": "art/cosmetics/drafts/pharaoh_linen_stole.blend",
@@ -236,7 +391,38 @@
         "blend": "b23da9af5b9e98f006a9afffb5ae2c792ce503a5b9f748ceb09d16fb1cb62a19",
         "render": "bf41b94b829afd5575f004b7d766d8f52120e83e563348f652cb21e725e0a233"
       },
-      "blend_bytes": 108909
+      "blend_bytes": 108909,
+      "equip_rule": {
+        "equip_slot": "back",
+        "mode": "replace",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [
+            "mantle",
+            "sword_mount"
+          ],
+          "ranger": [
+            "mantle",
+            "quiver",
+            "bow_hook"
+          ],
+          "mage": [
+            "mantle"
+          ],
+          "priest": [
+            "cape_l",
+            "cape_r"
+          ]
+        },
+        "layer_conflicts": [
+          "fashion bags/backpacks & overcoat hood"
+        ],
+        "keeps_untouched": [
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "ashfall_scarf_cloak": {
       "batch": "C1",
@@ -251,7 +437,7 @@
       "boxes": 4,
       "tris": 48,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/ashfall_scarf_cloak.bbmodel",
         "blend": "art/cosmetics/drafts/ashfall_scarf_cloak.blend",
@@ -266,7 +452,38 @@
         "blend": "9a21516fb7eaec5759f795db065fe09bc6a0f1f4a9738b848e13b0c1d8dbce38",
         "render": "c5ba8d4edcb7cd1e44d6523e5cb4b7ad3cd8c668612605a31620c2d9d8bd4d25"
       },
-      "blend_bytes": 109415
+      "blend_bytes": 109415,
+      "equip_rule": {
+        "equip_slot": "back",
+        "mode": "replace",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [
+            "mantle",
+            "sword_mount"
+          ],
+          "ranger": [
+            "mantle",
+            "quiver",
+            "bow_hook"
+          ],
+          "mage": [
+            "mantle"
+          ],
+          "priest": [
+            "cape_l",
+            "cape_r"
+          ]
+        },
+        "layer_conflicts": [
+          "fashion bags/backpacks & overcoat hood"
+        ],
+        "keeps_untouched": [
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "inquisitor_cross_rack": {
       "batch": "C1",
@@ -281,7 +498,7 @@
       "boxes": 6,
       "tris": 72,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/inquisitor_cross_rack.bbmodel",
         "blend": "art/cosmetics/drafts/inquisitor_cross_rack.blend",
@@ -296,7 +513,38 @@
         "blend": "4923de255c7cbe54373ecf5c409266375636170f2eae45f2c811cdbb6cb307ef",
         "render": "a04762eb2b968e2cb62bcc9126ba46c5c8fd99de1c6dd8a2e85576a8dc8c4e2b"
       },
-      "blend_bytes": 106778
+      "blend_bytes": 106778,
+      "equip_rule": {
+        "equip_slot": "back",
+        "mode": "replace",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [
+            "mantle",
+            "sword_mount"
+          ],
+          "ranger": [
+            "mantle",
+            "quiver",
+            "bow_hook"
+          ],
+          "mage": [
+            "mantle"
+          ],
+          "priest": [
+            "cape_l",
+            "cape_r"
+          ]
+        },
+        "layer_conflicts": [
+          "fashion bags/backpacks & overcoat hood"
+        ],
+        "keeps_untouched": [
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "sunken_anchor_rig": {
       "batch": "C1",
@@ -311,7 +559,7 @@
       "boxes": 6,
       "tris": 72,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/sunken_anchor_rig.bbmodel",
         "blend": "art/cosmetics/drafts/sunken_anchor_rig.blend",
@@ -326,7 +574,38 @@
         "blend": "3cc3f54760abc08bd85d4a7fa14a1f0a9ed5d85eeb0702bd8e34669ddf2e71e6",
         "render": "1a23fe4a639189782c3617ddb83a551e5c04745166f6e725c76118f8cccd1e86"
       },
-      "blend_bytes": 108626
+      "blend_bytes": 108626,
+      "equip_rule": {
+        "equip_slot": "back",
+        "mode": "replace",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [
+            "mantle",
+            "sword_mount"
+          ],
+          "ranger": [
+            "mantle",
+            "quiver",
+            "bow_hook"
+          ],
+          "mage": [
+            "mantle"
+          ],
+          "priest": [
+            "cape_l",
+            "cape_r"
+          ]
+        },
+        "layer_conflicts": [
+          "fashion bags/backpacks & overcoat hood"
+        ],
+        "keeps_untouched": [
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "coffin_lid_shield": {
       "batch": "C1",
@@ -341,7 +620,7 @@
       "boxes": 7,
       "tris": 84,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/coffin_lid_shield.bbmodel",
         "blend": "art/cosmetics/drafts/coffin_lid_shield.blend",
@@ -356,7 +635,38 @@
         "blend": "4442197b9586ce0b4aeefe8120a98f7498c59c8887e11e2b12f77419d0221180",
         "render": "b99776ee78fc0d3e00a7db9241b36946f1a93170eb1fd4f1224d36a45895d472"
       },
-      "blend_bytes": 109715
+      "blend_bytes": 109715,
+      "equip_rule": {
+        "equip_slot": "back",
+        "mode": "replace",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [
+            "mantle",
+            "sword_mount"
+          ],
+          "ranger": [
+            "mantle",
+            "quiver",
+            "bow_hook"
+          ],
+          "mage": [
+            "mantle"
+          ],
+          "priest": [
+            "cape_l",
+            "cape_r"
+          ]
+        },
+        "layer_conflicts": [
+          "fashion bags/backpacks & overcoat hood"
+        ],
+        "keeps_untouched": [
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "ash_cloth_wrap": {
       "batch": "C1",
@@ -371,7 +681,7 @@
       "boxes": 5,
       "tris": 60,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/ash_cloth_wrap.bbmodel",
         "blend": "art/cosmetics/drafts/ash_cloth_wrap.blend",
@@ -386,7 +696,27 @@
         "blend": "be25c28c691b3d39bb5b606ddecd4b6f58a834150172919f45517e6acfe476c8",
         "render": "893735d00cd8e8f8215d5a2b63291d007e66003be08c6ff8f4a0a83c3a22d68e"
       },
-      "blend_bytes": 105654
+      "blend_bytes": 105654,
+      "equip_rule": {
+        "equip_slot": "face",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ranger hood (Z=-2.3), warrior visor (Z=-1.7), fashion face_acc"
+        ],
+        "keeps_untouched": [
+          "head_base",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "carved_wood_stag": {
       "batch": "C1",
@@ -401,7 +731,7 @@
       "boxes": 8,
       "tris": 96,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/carved_wood_stag.bbmodel",
         "blend": "art/cosmetics/drafts/carved_wood_stag.blend",
@@ -416,7 +746,27 @@
         "blend": "6bc8afc855fc70554e76d096312ba1227dbea4d47efea460465a3b74a15739f5",
         "render": "255a917c2f619c4082bec7af6fe537ad379f544dfca1f77954ca157077ab0ced"
       },
-      "blend_bytes": 106328
+      "blend_bytes": 106328,
+      "equip_rule": {
+        "equip_slot": "face",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ranger hood (Z=-2.3), warrior visor (Z=-1.7), fashion face_acc"
+        ],
+        "keeps_untouched": [
+          "head_base",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "skull_jaw_guard": {
       "batch": "C1",
@@ -431,7 +781,7 @@
       "boxes": 8,
       "tris": 96,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/skull_jaw_guard.bbmodel",
         "blend": "art/cosmetics/drafts/skull_jaw_guard.blend",
@@ -446,7 +796,27 @@
         "blend": "9da2613152062afd9b8e119b2b9e4f75c15c6d0be9a1876f8c8605b32e7a3f66",
         "render": "afac6bc46ffcec280675474d68f238a04db4daa32c7d360ff46a5ffda9c072bd"
       },
-      "blend_bytes": 105515
+      "blend_bytes": 105515,
+      "equip_rule": {
+        "equip_slot": "face",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ranger hood (Z=-2.3), warrior visor (Z=-1.7), fashion face_acc"
+        ],
+        "keeps_untouched": [
+          "head_base",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "iron_cage_muzzle": {
       "batch": "C1",
@@ -461,7 +831,7 @@
       "boxes": 7,
       "tris": 84,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/iron_cage_muzzle.bbmodel",
         "blend": "art/cosmetics/drafts/iron_cage_muzzle.blend",
@@ -476,7 +846,27 @@
         "blend": "67d8a9e4849cca3be92ad717e053d38cd5e403d7480f16e782cfa25e7ff7ccb1",
         "render": "3dd65cb37d22fd4b1ca307540695e1ed53e8ada0aa6e9efc9f47cca4c99bd2a3"
       },
-      "blend_bytes": 105170
+      "blend_bytes": 105170,
+      "equip_rule": {
+        "equip_slot": "face",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ranger hood (Z=-2.3), warrior visor (Z=-1.7), fashion face_acc"
+        ],
+        "keeps_untouched": [
+          "head_base",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "cursed_tome_guard": {
       "batch": "C1",
@@ -491,7 +881,7 @@
       "boxes": 4,
       "tris": 48,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/cursed_tome_guard.bbmodel",
         "blend": "art/cosmetics/drafts/cursed_tome_guard.blend",
@@ -506,7 +896,28 @@
         "blend": "9f7d80bd460eeaa931749dc0e65852a45d0549690dc19b91739e1e05ffbf6cb0",
         "render": "e5f94a800074618fbfed15f3626830fcd781186520696126bca54fd8a11746ea"
       },
-      "blend_bytes": 106620
+      "blend_bytes": 106620,
+      "equip_rule": {
+        "equip_slot": "shoulders",
+        "mode": "replace",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [
+            "pauldron_r"
+          ],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "fashion puffers / avant_garde shoulders"
+        ],
+        "keeps_untouched": [
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "frost_horn_spaulders": {
       "batch": "C1",
@@ -521,7 +932,7 @@
       "boxes": 4,
       "tris": 48,
       "has_emissive": true,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/frost_horn_spaulders.bbmodel",
         "blend": "art/cosmetics/drafts/frost_horn_spaulders.blend",
@@ -536,7 +947,28 @@
         "blend": "1914654337dfb7a555be61e5ca59feeed17b79b0588e75df8ab2a458b7179104",
         "render": "2ddd820557a0a4fad36322d53ffe29a066d151a80da169fe608ff87798b68ed7"
       },
-      "blend_bytes": 106975
+      "blend_bytes": 106975,
+      "equip_rule": {
+        "equip_slot": "shoulders",
+        "mode": "replace",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [
+            "pauldron_r"
+          ],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "fashion puffers / avant_garde shoulders"
+        ],
+        "keeps_untouched": [
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "inquisitor_spike_rail": {
       "batch": "C1",
@@ -551,7 +983,7 @@
       "boxes": 5,
       "tris": 60,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/inquisitor_spike_rail.bbmodel",
         "blend": "art/cosmetics/drafts/inquisitor_spike_rail.blend",
@@ -566,7 +998,28 @@
         "blend": "7eaabbaffb716123fd55373301c3a36e62895687a6c4eae1f510d0d91f41707f",
         "render": "fa8ef63172fe3dba12ead3761ea881ac164f9632072cd0f8c92236ac092351fa"
       },
-      "blend_bytes": 105361
+      "blend_bytes": 105361,
+      "equip_rule": {
+        "equip_slot": "shoulders",
+        "mode": "replace",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [
+            "pauldron_r"
+          ],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "fashion puffers / avant_garde shoulders"
+        ],
+        "keeps_untouched": [
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "ash_bandage_guard": {
       "batch": "C1",
@@ -581,7 +1034,7 @@
       "boxes": 4,
       "tris": 48,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/ash_bandage_guard.bbmodel",
         "blend": "art/cosmetics/drafts/ash_bandage_guard.blend",
@@ -596,7 +1049,28 @@
         "blend": "605d9424ec36eaa9ceb2a88aa2c7f0aeb0ce8db734b9031a5f68181050282cc9",
         "render": "421ce7276e92f5d3f0243925f14534f28eca69e0b279aad7ca67082530580fe5"
       },
-      "blend_bytes": 105951
+      "blend_bytes": 105951,
+      "equip_rule": {
+        "equip_slot": "shoulders",
+        "mode": "replace",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [
+            "pauldron_r"
+          ],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "fashion puffers / avant_garde shoulders"
+        ],
+        "keeps_untouched": [
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "eclipse_hourglass": {
       "batch": "C1",
@@ -611,7 +1085,7 @@
       "boxes": 8,
       "tris": 96,
       "has_emissive": true,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/eclipse_hourglass.bbmodel",
         "blend": "art/cosmetics/drafts/eclipse_hourglass.blend",
@@ -626,7 +1100,28 @@
         "blend": "6005cc64528c1dba06bc815d5f4d41250e5ba9f2da39b2111e3a1c4f2df5d5df",
         "render": "7197e037cc6677647de794f9530b6b809e4df897dcf1a64e28abb6772d1c43c2"
       },
-      "blend_bytes": 108289
+      "blend_bytes": 108289,
+      "equip_rule": {
+        "equip_slot": "waist",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [
+            "pouch"
+          ],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "fashion waist bags / extra-long belts"
+        ],
+        "keeps_untouched": [
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "frost_owl_automaton": {
       "batch": "C2",
@@ -641,7 +1136,7 @@
       "boxes": 12,
       "tris": 144,
       "has_emissive": true,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/frost_owl_automaton.bbmodel",
         "blend": "art/cosmetics/drafts/frost_owl_automaton.blend",
@@ -656,7 +1151,27 @@
         "blend": "bdee072a701f324ef3f4908eed2716dcaaf27dcf6a336ea10bb40a7eec1c6cee",
         "render": "11f33e67f6e2dd77680f4e32397ef946cefc4bd3511e4be99e417cc78722f298"
       },
-      "blend_bytes": 112593
+      "blend_bytes": 112593,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "bone_moth_familiar": {
       "batch": "C2",
@@ -671,7 +1186,7 @@
       "boxes": 10,
       "tris": 120,
       "has_emissive": true,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/bone_moth_familiar.bbmodel",
         "blend": "art/cosmetics/drafts/bone_moth_familiar.blend",
@@ -686,7 +1201,27 @@
         "blend": "5fa7a42b25a29ce4701f8d890317280bf9d0ec12fa7bd54d6e7128dba43dd68b",
         "render": "1f35c4193e228bdaf1ddef1f36a59fecb674378ee008516d2d85790897fc9935"
       },
-      "blend_bytes": 109753
+      "blend_bytes": 109753,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "eclipse_eye_orb": {
       "batch": "C2",
@@ -701,7 +1236,7 @@
       "boxes": 11,
       "tris": 132,
       "has_emissive": true,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/eclipse_eye_orb.bbmodel",
         "blend": "art/cosmetics/drafts/eclipse_eye_orb.blend",
@@ -716,7 +1251,27 @@
         "blend": "976ecb6555613b0bd034894971a2693783165df7594a9bee72dd652fbd2c7c7c",
         "render": "61dd65ed6b3f613b3a042cef07fcd2fa100075f2298b4ec2aee7f5ca60a7b898"
       },
-      "blend_bytes": 110094
+      "blend_bytes": 110094,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "sand_scarab_drone": {
       "batch": "C2",
@@ -731,7 +1286,7 @@
       "boxes": 7,
       "tris": 84,
       "has_emissive": true,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/sand_scarab_drone.bbmodel",
         "blend": "art/cosmetics/drafts/sand_scarab_drone.blend",
@@ -746,7 +1301,27 @@
         "blend": "8197c3b5c4f349b3cda07636f2da770b14f646353cb280078f45a375aebd2509",
         "render": "d0623a67bf309c53b4968ba3aeeb9faf312d7bd359fb6ce44ef2708b37822e11"
       },
-      "blend_bytes": 107076
+      "blend_bytes": 107076,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "stone_glyph_tablet": {
       "batch": "C2",
@@ -761,7 +1336,7 @@
       "boxes": 5,
       "tris": 60,
       "has_emissive": true,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/stone_glyph_tablet.bbmodel",
         "blend": "art/cosmetics/drafts/stone_glyph_tablet.blend",
@@ -776,7 +1351,27 @@
         "blend": "66a0a9ea4ebed20c963eb05ac1455308095f63eafcfe0e6c74285e5cc9c95dc7",
         "render": "f13314f72c46eac569660ac6dac3cbfbd9205d9dd488331f25f463d425d12af1"
       },
-      "blend_bytes": 104665
+      "blend_bytes": 104665,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "armored_bat_courier": {
       "batch": "C2",
@@ -791,7 +1386,7 @@
       "boxes": 8,
       "tris": 96,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/armored_bat_courier.bbmodel",
         "blend": "art/cosmetics/drafts/armored_bat_courier.blend",
@@ -806,7 +1401,27 @@
         "blend": "a5a4f89a6e8cc222d187af42ea2710a660f98405e99a9992ebcb39cf258a020e",
         "render": "4146e50fa27a7e6e9d16a5ece82ccaea2f611fbd2d5c67b7fd5a0ab68edbb128"
       },
-      "blend_bytes": 108117
+      "blend_bytes": 108117,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "sea_shell_sprite": {
       "batch": "C2",
@@ -821,7 +1436,7 @@
       "boxes": 3,
       "tris": 36,
       "has_emissive": true,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/sea_shell_sprite.bbmodel",
         "blend": "art/cosmetics/drafts/sea_shell_sprite.blend",
@@ -836,7 +1451,27 @@
         "blend": "99b0dd01e7aaeb3960257bc0de737cac18936e0984bdbdca3582d05e8bde658b",
         "render": "e04f7fecc3d9783d9b5db5b8fb71bcc1f9b02a7bc81b793a279d10ced1948cce"
       },
-      "blend_bytes": 104818
+      "blend_bytes": 104818,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "inquisitor_wax_wrap": {
       "batch": "C2",
@@ -851,7 +1486,7 @@
       "boxes": 6,
       "tris": 72,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/inquisitor_wax_wrap.bbmodel",
         "blend": "art/cosmetics/drafts/inquisitor_wax_wrap.blend",
@@ -866,7 +1501,26 @@
         "blend": "6da323c19e9590cbd4ef665d7db680d3e7bb0fbafa5b589236b1cd2404ae4477",
         "render": "86afa981e7dc18b55e8d893dd0ede9c7c3affc98296d8c9205dea311709b78e4"
       },
-      "blend_bytes": 105602
+      "blend_bytes": 105602,
+      "equip_rule": {
+        "equip_slot": "weapon_fx",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "только одно украшение на активное оружие"
+        ],
+        "keeps_untouched": [
+          "weapon_geometry",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "lost_seal_stamp": {
       "batch": "C2",
@@ -881,7 +1535,7 @@
       "boxes": 16,
       "tris": 192,
       "has_emissive": true,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/lost_seal_stamp.bbmodel",
         "blend": "art/cosmetics/drafts/lost_seal_stamp.blend",
@@ -896,7 +1550,27 @@
         "blend": "8e234940bf3f4b270c752c0b4a5d2a168bb03d62ac90e4c6542a940ddb203e2b",
         "render": "4cd2b18e56b8bbf699626141143ef741314998433a4ab297169b83ebf3d3aa06"
       },
-      "blend_bytes": 124365
+      "blend_bytes": 124365,
+      "equip_rule": {
+        "equip_slot": "emote_pose",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "временная анимация; не меняет слоты одежды"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "frost_shatter_print": {
       "batch": "C3",
@@ -911,7 +1585,7 @@
       "boxes": 4,
       "tris": 48,
       "has_emissive": true,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/frost_shatter_print.bbmodel",
         "blend": "art/cosmetics/drafts/frost_shatter_print.blend",
@@ -926,7 +1600,27 @@
         "blend": "15f462213194f890a174d8801d020ec4fed0f7b4deeddc6e2c2472fdd0a68c8c",
         "render": "45fc821779fb3dc9765dac890672853a4bd157db21ca054c80267bc8e85b7e9c"
       },
-      "blend_bytes": 104108
+      "blend_bytes": 104108,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "dragon_scorch_claw": {
       "batch": "C3",
@@ -941,7 +1635,7 @@
       "boxes": 6,
       "tris": 72,
       "has_emissive": true,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/dragon_scorch_claw.bbmodel",
         "blend": "art/cosmetics/drafts/dragon_scorch_claw.blend",
@@ -956,7 +1650,27 @@
         "blend": "8d86f933dac6ed40217bf9473a6c83aec849c2ec97d92d76b2608d66682f4eb3",
         "render": "02faa090322df160d4c4227264facdf8c8779a190657de491d1d8245608dce27"
       },
-      "blend_bytes": 105490
+      "blend_bytes": 105490,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "vine_thorn_echo": {
       "batch": "C3",
@@ -971,7 +1685,7 @@
       "boxes": 4,
       "tris": 48,
       "has_emissive": false,
-      "status": "DRAFT_3D_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/vine_thorn_echo.bbmodel",
         "blend": "art/cosmetics/drafts/vine_thorn_echo.blend",
@@ -986,7 +1700,27 @@
         "blend": "25d1fd516ac82ceb39d2adb30f23412d1e5305a45ebd718f86696034507c4e8d",
         "render": "67639de4c54649aaf0f961316dba2de01096dc43a4b355ba93808d8d2d63ca89"
       },
-      "blend_bytes": 104066
+      "blend_bytes": 104066,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "archive_ink_steps": {
       "batch": "C3",
@@ -997,7 +1731,7 @@
       "socket": "root",
       "medium": "decal_draft",
       "why": "Плоские чернильные пятна под стопой — декаль дешевле и чище 3D-меша.",
-      "status": "DRAFT_EFFECT_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/archive_ink_steps.bbmodel",
         "blend": "art/cosmetics/drafts/archive_ink_steps.blend",
@@ -1012,7 +1746,27 @@
         "blend": "1da03d15777a5b8c0c551420102f2e09562e3d170a2c4af8e3143fb7892333f8",
         "render": "257d6d87d8e21ac7fe0fc7c250e68cb4ebc54e0289f3e073e9d00d30edb7dfaa"
       },
-      "blend_bytes": 101130
+      "blend_bytes": 101130,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "eclipse_crescent_wake": {
       "batch": "C3",
@@ -1023,7 +1777,7 @@
       "socket": "root",
       "medium": "decal_draft",
       "why": "Чёткий плоский отпечаток серпа на камне пола.",
-      "status": "DRAFT_EFFECT_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/eclipse_crescent_wake.bbmodel",
         "blend": "art/cosmetics/drafts/eclipse_crescent_wake.blend",
@@ -1038,7 +1792,27 @@
         "blend": "652c0e1fea2fea1e0881e8bf48ef5fee0ad0292073032d7eb3a36c814ce3b240",
         "render": "67c3a5ca907cd11b40811fbd92b40c54ae3bbace064e91629eb7aa958beae352"
       },
-      "blend_bytes": 101098
+      "blend_bytes": 101098,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "ancient_sand_glyphs": {
       "batch": "C3",
@@ -1049,7 +1823,7 @@
       "socket": "root",
       "medium": "decal_draft",
       "why": "Геометрический штамп ровно под подошвой.",
-      "status": "DRAFT_EFFECT_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/ancient_sand_glyphs.bbmodel",
         "blend": "art/cosmetics/drafts/ancient_sand_glyphs.blend",
@@ -1064,7 +1838,27 @@
         "blend": "fd42fda5d7f7e05a55dde298caf6050d0045ed7942de769c515da67824b0e7dd",
         "render": "ad840e79ca1c9d6cc4a9c6725729502455dafe2fe79670f0a34c2f365bfec187"
       },
-      "blend_bytes": 101062
+      "blend_bytes": 101062,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "inquisitor_wax_drops": {
       "batch": "C3",
@@ -1075,7 +1869,7 @@
       "socket": "root",
       "medium": "decal_draft",
       "why": "Плоские асимметричные кружки капель без объёмных боксов.",
-      "status": "DRAFT_EFFECT_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/inquisitor_wax_drops.bbmodel",
         "blend": "art/cosmetics/drafts/inquisitor_wax_drops.blend",
@@ -1090,7 +1884,27 @@
         "blend": "b4aeb5cc6d787ca181768795bf920b10d78977ce50e14334d3541a9fcfa3b41c",
         "render": "3b5aad57e7a1be59a1ad6b55c53487a26287d51feb50aae8bfd4e08958e6dbe2"
       },
-      "blend_bytes": 101147
+      "blend_bytes": 101147,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "lost_tile_echoes": {
       "batch": "C3",
@@ -1101,7 +1915,7 @@
       "socket": "root",
       "medium": "decal_draft",
       "why": "Квадратная мозаика под каждым шагом — идеальная декаль.",
-      "status": "DRAFT_EFFECT_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/lost_tile_echoes.bbmodel",
         "blend": "art/cosmetics/drafts/lost_tile_echoes.blend",
@@ -1116,7 +1930,27 @@
         "blend": "285b2d36e4d465deaa6d768d30df2c1a5d3c1c3980f978ea707cc5a206b83b33",
         "render": "d067c6eccb11d15746fde609ef405e520e95de223fe9254ec4492563bbeb6f1d"
       },
-      "blend_bytes": 100973
+      "blend_bytes": 100973,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "bone_dust_rings": {
       "batch": "C3",
@@ -1127,7 +1961,7 @@
       "socket": "root",
       "medium": "decal_draft",
       "why": "Тонкое расширяющееся кольцо у поверхности.",
-      "status": "DRAFT_EFFECT_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/bone_dust_rings.bbmodel",
         "blend": "art/cosmetics/drafts/bone_dust_rings.blend",
@@ -1142,7 +1976,27 @@
         "blend": "263794c427cd6bc69bb95cc74e4fadb16d6b8f35a00072154b5e1968d3be8e7a",
         "render": "8b575e49b2ac8d32928742666cfa1da3bc265adc0f7898c4607734b3afeef420"
       },
-      "blend_bytes": 101194
+      "blend_bytes": 101194,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "rune_chain_glow": {
       "batch": "C3",
@@ -1153,7 +2007,7 @@
       "socket": "root",
       "medium": "decal_draft",
       "why": "Вытянутый отпечаток звена цепи прямо на полу.",
-      "status": "DRAFT_EFFECT_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/rune_chain_glow.bbmodel",
         "blend": "art/cosmetics/drafts/rune_chain_glow.blend",
@@ -1168,7 +2022,27 @@
         "blend": "36ab50282321be9bec317a8a56cf00a3286a2079c1a21fd0bfc83906035a33f2",
         "render": "0dc9ed8d04518a6be1f89270a87930e116fc35524cdd516b1972dc44b7bad6b3"
       },
-      "blend_bytes": 100976
+      "blend_bytes": 100976,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "scattered_feather_wake": {
       "batch": "C3",
@@ -1179,7 +2053,7 @@
       "socket": "root",
       "medium": "particle_draft",
       "why": "Диагональное падение перьев — естественная частица, а не статичный куб.",
-      "status": "DRAFT_EFFECT_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/scattered_feather_wake.bbmodel",
         "blend": "art/cosmetics/drafts/scattered_feather_wake.blend",
@@ -1194,7 +2068,27 @@
         "blend": "ca802eab5e7510ed7b8889e4a2d9b28d8ba788022d8709a0c97d4769925ade8f",
         "render": "befa33a92b9232b2b539e741d434d8232d96d1b74431e1b2d8987367a427cbbe"
       },
-      "blend_bytes": 102083
+      "blend_bytes": 102083,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "moss_sprout_steps": {
       "batch": "C3",
@@ -1205,7 +2099,7 @@
       "socket": "root",
       "medium": "particle_draft",
       "why": "Едва заметные пыльца и мелкие листки у земли.",
-      "status": "DRAFT_EFFECT_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/moss_sprout_steps.bbmodel",
         "blend": "art/cosmetics/drafts/moss_sprout_steps.blend",
@@ -1220,7 +2114,27 @@
         "blend": "a950b14e7597f29455cdf495f4c7848bce9e394563657e692401bc6f9d0ce7e5",
         "render": "e44f0afe6fda08e046d617a5a6298502b87324fcbc406947397d4faf4605f04b"
       },
-      "blend_bytes": 101964
+      "blend_bytes": 101964,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "star_dust_pips": {
       "batch": "C3",
@@ -1231,7 +2145,7 @@
       "socket": "root",
       "medium": "particle_draft",
       "why": "Парящие звёздочки в воздухе требуют billboarding-частиц.",
-      "status": "DRAFT_EFFECT_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/star_dust_pips.bbmodel",
         "blend": "art/cosmetics/drafts/star_dust_pips.blend",
@@ -1246,7 +2160,27 @@
         "blend": "94ae705280e93051fe37e133f49322fbcadd5028ed3baae0b3f50d6f9da44fbd",
         "render": "d16437825c21504db8fb1043a410f6d2912010c978feb0cfcc2c499949dfa898"
       },
-      "blend_bytes": 102105
+      "blend_bytes": 102105,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "ash_drift_ribbons": {
       "batch": "C3",
@@ -1257,7 +2191,7 @@
       "socket": "root",
       "medium": "particle_draft",
       "why": "Рассеивающиеся тонкие шлейфы пепла на уровне щиколоток.",
-      "status": "DRAFT_EFFECT_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/ash_drift_ribbons.bbmodel",
         "blend": "art/cosmetics/drafts/ash_drift_ribbons.blend",
@@ -1272,7 +2206,27 @@
         "blend": "f86052e4228dd05412e8c701ca7cff32b0eebfa2c64e6801522d9be28dce5f50",
         "render": "889523be1f74d25cbf59ec6f6953081738a8da9a7c74e64779c16e0ede7a89b7"
       },
-      "blend_bytes": 101745
+      "blend_bytes": 101745,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "iron_spark_scrape": {
       "batch": "C3",
@@ -1283,7 +2237,7 @@
       "socket": "root",
       "medium": "particle_draft",
       "why": "Короткие острые искры с затуханием и скоростью.",
-      "status": "DRAFT_EFFECT_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/iron_spark_scrape.bbmodel",
         "blend": "art/cosmetics/drafts/iron_spark_scrape.blend",
@@ -1298,7 +2252,27 @@
         "blend": "de4c89c2dfe43e1245866f8acff0c0e6146c68ac64caeb6d14f340a291fbc1d5",
         "render": "d693705883c6343c9b544ac8a284aa0cf4954e8c60d7a5b0cab039607acf9690"
       },
-      "blend_bytes": 102202
+      "blend_bytes": 102202,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "sea_foam_curl": {
       "batch": "C3",
@@ -1309,7 +2283,7 @@
       "socket": "root",
       "medium": "particle_draft",
       "why": "Воздушные пузырьки и завитки пены.",
-      "status": "DRAFT_EFFECT_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/sea_foam_curl.bbmodel",
         "blend": "art/cosmetics/drafts/sea_foam_curl.blend",
@@ -1324,7 +2298,27 @@
         "blend": "b4ab1fbb88e2e9a1eb465c57cbaf7f16d82d0b9d9c86c95dc5ded1f64f110458",
         "render": "dcb7ea3dd1fea72f0f8ed77a0eb61932a5d06861e6c81ed67dde0c20e6d9ed3e"
       },
-      "blend_bytes": 102340
+      "blend_bytes": 102340,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "petal_ash_mix": {
       "batch": "C3",
@@ -1335,7 +2329,7 @@
       "socket": "root",
       "medium": "particle_draft",
       "why": "Свободно парящие плоские лепестки с вращением.",
-      "status": "DRAFT_EFFECT_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/petal_ash_mix.bbmodel",
         "blend": "art/cosmetics/drafts/petal_ash_mix.blend",
@@ -1350,7 +2344,27 @@
         "blend": "e05e2629f4092946e6df73615e48b52e14930e8efee32456888446c86b1f00a7",
         "render": "550f92a9f9c3cfec952b1f6eacd3d742d60d4c1e0d1241df9b715cc423892570"
       },
-      "blend_bytes": 102141
+      "blend_bytes": 102141,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     },
     "moon_silver_dust": {
       "batch": "C3",
@@ -1361,7 +2375,7 @@
       "socket": "root",
       "medium": "particle_draft",
       "why": "Деликатный звёздный пунктир, идеально для particle sprite.",
-      "status": "DRAFT_EFFECT_READY",
+      "status": "APPROVED_DRAFT",
       "files": {
         "bbmodel": "art/cosmetics/drafts/moon_silver_dust.bbmodel",
         "blend": "art/cosmetics/drafts/moon_silver_dust.blend",
@@ -1376,7 +2390,57 @@
         "blend": "142a625e111e071e0bd46a4e72904a1c90dc53da476844ac4fcdb0d90e7fcdff",
         "render": "c18db531daab57848c5f9f90868393a70ef35164da2d72385c11b6f051755090"
       },
-      "blend_bytes": 102008
+      "blend_bytes": 102008,
+      "equip_rule": {
+        "equip_slot": "aura_trail",
+        "mode": "overlay",
+        "restore_on_unequip": true,
+        "replaces_class_parts": {
+          "warrior": [],
+          "ranger": [],
+          "mage": [],
+          "priest": []
+        },
+        "layer_conflicts": [
+          "ограничение плотности частиц в бою/мультиплеере"
+        ],
+        "keeps_untouched": [
+          "all_slots",
+          "weapon",
+          "abilities",
+          "stats"
+        ]
+      }
     }
-  }
+  },
+  "approved_draft_sha": "832201f67f67b73df0713f5103cd2928c2139f68",
+  "approved_date": "2027-01-02",
+  "approved_final_6_ids": [
+    "plague_beak_visor",
+    "wyrm_ridge_pauldron",
+    "astral_quill_tome",
+    "hearth_ember_trail",
+    "clockwork_lantern_raven",
+    "eclipse_ascension_spawn"
+  ],
+  "reference_only_18_ids": [
+    "ashen_watch_cloak",
+    "glacier_pelage_cape",
+    "ashen_moth_wings",
+    "stained_glass_pinions",
+    "porcelain_half_mask",
+    "fractured_eclipse_halo",
+    "thorns_of_vespers",
+    "vespers_bell_pauldron",
+    "reliquary_lantern_pack",
+    "ossuary_censer_belt",
+    "shattered_brass_orrery",
+    "frost_abyss_spires",
+    "necrotic_wisp_braziers",
+    "salt_crystal_wake",
+    "lantern_jelly_drifter",
+    "eclipse_chain_wrap",
+    "frostbite_shard_sheath",
+    "citadel_kneel_salute"
+  ]
 }
