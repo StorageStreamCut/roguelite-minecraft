@@ -1,0 +1,131 @@
+{
+  "release": {
+    "id": 507515710,
+    "name": "NPC Lab - Batch 02 Revision R3 - IN_PROGRESS",
+    "tag_name": "npc-lab-batch02-r3",
+    "draft": true,
+    "prerelease": true,
+    "target_commitish": "2253beeb12c574c18d1f0204dd2590105fad939f",
+    "html_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/untagged-283407b8f5670363e659"
+  },
+  "sourceCommit": "046b6ec3b9d6705748953b0e32b332dd14ffffb1",
+  "assets": [
+    {
+      "id": 989817122,
+      "name": "Marek-R3-A-e709ceae-body-main-025x.mp4",
+      "size": 9726316,
+      "digest": "sha256:07ec89e411c81dc5f5fd50ece73b4c725da0df501bae86f13bde06734cc2f078",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Marek-R3-A-e709ceae-body-main-025x.mp4"
+    },
+    {
+      "id": 989817597,
+      "name": "Marek-R3-A-e709ceae-body-main-1x.mp4",
+      "size": 4215006,
+      "digest": "sha256:fc867b1e5960fc6ed0bda7df53986130ff87f7b2272688bfcf9cfb47d9e059ec",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Marek-R3-A-e709ceae-body-main-1x.mp4"
+    },
+    {
+      "id": 989817742,
+      "name": "Marek-R3-A-e709ceae-feet-brake-turn-main-025x.mp4",
+      "size": 869425,
+      "digest": "sha256:7fc0d730ef6fe35f4d0f468401de1ef9e313f60c840e192d72d91ba509d23261",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Marek-R3-A-e709ceae-feet-brake-turn-main-025x.mp4"
+    },
+    {
+      "id": 989817872,
+      "name": "Marek-R3-A-e709ceae-feet-brake-turn-right-025x.mp4",
+      "size": 829769,
+      "digest": "sha256:0b4fda325032a7618127636fcd5d5a17697ddc359cc4ccc38ab02ee8716c4710",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Marek-R3-A-e709ceae-feet-brake-turn-right-025x.mp4"
+    },
+    {
+      "id": 989818120,
+      "name": "Marek-R3-A-e709ceae-feet-walk-025x.mp4",
+      "size": 852995,
+      "digest": "sha256:241a637e80bec76edf357c70a23896af5dc6f32971df8a1132664831dd97efae",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Marek-R3-A-e709ceae-feet-walk-025x.mp4"
+    },
+    {
+      "id": 989818324,
+      "name": "Marek-R3-A-e709ceae-optics-detail-025x.mp4",
+      "size": 1568984,
+      "digest": "sha256:1efeed4b6e79738442ff1a6c3d1fa122a5b4280f79c0c26740798968ca2834f1",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Marek-R3-A-e709ceae-optics-detail-025x.mp4"
+    },
+    {
+      "id": 989818762,
+      "name": "Marek-R3-A-e709ceae-optics-detail-1x.mp4",
+      "size": 534069,
+      "digest": "sha256:b0dd22b8d89e0d5bbd6f97ccf96259976563788927fb9945965a4c468268bd87",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Marek-R3-A-e709ceae-optics-detail-1x.mp4"
+    },
+    {
+      "id": 989818906,
+      "name": "Marek-R3-A-e709ceae-path-main-025x.mp4",
+      "size": 2027936,
+      "digest": "sha256:4cb82587a006444c9302ee476956ddc1787a4cff4d6de7211a945846bd0a4ad7",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Marek-R3-A-e709ceae-path-main-025x.mp4"
+    },
+    {
+      "id": 989819318,
+      "name": "Marek-R3-A-e709ceae-path-main-1x.mp4",
+      "size": 758018,
+      "digest": "sha256:572b57c27d0213b8f3da8c3cd713ca79b7da50b92c454bb56a28820bd4a762f2",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Marek-R3-A-e709ceae-path-main-1x.mp4"
+    },
+    {
+      "id": 989819430,
+      "name": "Marek-R3-A-e709ceae-path-right-025x.mp4",
+      "size": 1696885,
+      "digest": "sha256:114fab8983283af2985410c63280a43fa36b79a8744214f4fb6e8eed3e7b98b2",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Marek-R3-A-e709ceae-path-right-025x.mp4"
+    },
+    {
+      "id": 989819704,
+      "name": "Marek-R3-A-e709ceae-path-right-1x.mp4",
+      "size": 766412,
+      "digest": "sha256:feac9ad779a14df8d6426a812efa5045173377b1c21c8ebcfa17c3bb1cbf916d",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Marek-R3-A-e709ceae-path-right-1x.mp4"
+    },
+    {
+      "id": 989819817,
+      "name": "Marek-R3-A-e709ceae-vial-detail-025x.mp4",
+      "size": 1774343,
+      "digest": "sha256:07a760bad8038cfb1d577e20f878d0d25197e99a0f1db351078e61f8aa752193",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Marek-R3-A-e709ceae-vial-detail-025x.mp4"
+    },
+    {
+      "id": 989819950,
+      "name": "Marek-R3-A-e709ceae-vial-detail-1x.mp4",
+      "size": 587076,
+      "digest": "sha256:5514b548c0d759c75a87b67e336043002e88e768205ae2124a7671ddd2162579",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/Marek-R3-A-e709ceae-vial-detail-1x.mp4"
+    },
+    {
+      "id": 989820093,
+      "name": "NPC-004-Marek-R3-A-e709ceae-native-evidence.zip",
+      "size": 11312725,
+      "digest": "sha256:f3140c02ce6a8a74890d21e1d6c5977d02de808fb6ffbebfe60f4e33a7722b6e",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/NPC-004-Marek-R3-A-e709ceae-native-evidence.zip"
+    }
+  ],
+  "verifiedTotalAssets": 39,
+  "preservedMaraAssets": 11,
+  "preservedRutaAssets": 14,
+  "preservedR2Assets": 18,
+  "ownerApproval": "NOT_GRANTED"
+}
