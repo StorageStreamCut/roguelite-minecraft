@@ -1,0 +1,88 @@
+{
+  "source_sha256": "d0e3d0e7f84973eb6b431d7417085bb23ef6a999099fc87414729eb2bf8449d7",
+  "sample_hz": 36,
+  "per_phase": {
+    "idle": {
+      "samples": 123,
+      "floor_min_blocks": -5.3949769096561795e-08,
+      "support_point_drift_max_blocks": 3.1194718801168085e-07,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        5.3338155225901573e-08,
+        5.3544496836366307e-08
+      ]
+    },
+    "start": {
+      "samples": 37,
+      "floor_min_blocks": -0.00014843326061964035,
+      "support_point_drift_max_blocks": 0.0006376531666030565,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.08035741746425629,
+        5.35904831622247e-08
+      ]
+    },
+    "walk": {
+      "samples": 146,
+      "floor_min_blocks": -5.680522008333355e-05,
+      "support_point_drift_max_blocks": 0.00043671718619364496,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.07847544550895691,
+        0.07867156714200974
+      ]
+    },
+    "stop": {
+      "samples": 38,
+      "floor_min_blocks": -6.329547613859177e-05,
+      "support_point_drift_max_blocks": 0.0022313596195843695,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        6.7429283490128e-08,
+        0.07356555759906769
+      ]
+    },
+    "turn": {
+      "samples": 77,
+      "floor_min_blocks": -9.040159966389183e-06,
+      "support_point_drift_max_blocks": 0.001937665064155053,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        0.0839645192027092,
+        0.06669557839632034
+      ]
+    },
+    "assess_specimen": {
+      "samples": 173,
+      "floor_min_blocks": -1.725782681205601e-06,
+      "support_point_drift_max_blocks": 7.996802249550068e-07,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        2.2773834018607886e-07,
+        2.1598789601284807e-07
+      ]
+    },
+    "check_vial": {
+      "samples": 132,
+      "floor_min_blocks": -4.22975745095755e-06,
+      "support_point_drift_max_blocks": 9.936125123245582e-07,
+      "shoe_shin_nearest_max_blocks": 0,
+      "max_visible_lift": [
+        2.447591498366819e-07,
+        2.3980800278877723e-07
+      ]
+    }
+  },
+  "scope": "Blender evaluated visual mesh, not physics simulation or native Minecraft.",
+  "optical_summary": {
+    "assess_specimen": {
+      "fwd_min_over_whole_clip": 0.08875,
+      "side_error_min_over_whole_clip": 0.02396,
+      "gap_nose_to_specimen_min_over_whole_clip": 0.17983
+    },
+    "check_vial": {
+      "palm_to_cork_gap_blocks_min_over_whole_clip": 0.004173,
+      "thumb_to_cork_gap_blocks_min_over_whole_clip": 0.0
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "blend": "npc-004-r2.blend",
+  "action": "PREVIEW | 004 | full sequence",
+  "motion": "inputs/motion.json",
+  "shape": "inputs/shape-uv.json",
+  "out": "NEW-REEL",
+  "upsample": 1,
+  "walk_angle": 38,
+  "work_angle": 30,
+  "resolution": [
+    768,
+    432
+  ],
+  "batch_draw": true,
+  "detail_shots": [
+    {
+      "clip": "assess_specimen",
+      "angle": -26,
+      "relative_head": true,
+      "nearcam": 0.23,
+      "height": 1.12,
+      "tilt": 0,
+      "anchors": [
+        [
+          "head loupe frame",
+          0.11
+        ],
+        [
+          "head loupe frame 2",
+          0.11
+        ],
+        [
+          "head loupe frame 3",
+          0.11
+        ],
+        [
+          "head loupe frame 4",
+          0.11
+        ],
+        [
+          "silvery leaf 5",
+          0.32
+        ],
+        [
+          "lower_l palm",
+          0.24
+        ]
+      ],
+      "trim": [
+        0.2,
+        0.85
+      ]
+    },
+    {
+      "clip": "check_vial",
+      "angle": -40,
+      "height": 1.41,
+      "tilt": 0.2,
+      "anchors": [
+        [
+          "@head",
+          0.25
+        ],
+        [
+          "flask 1 cork",
+          0.45
+        ],
+        [
+          "@grip_r",
+          0.3
+        ]
+      ],
+      "trim": [
+        0.2,
+        0.85
+      ]
+    }
+  ],
+  "labels": {
+    "assess_specimen": "Осмотр через лупу",
+    "check_vial": "Проверка пробки"
+  },
+  "feet_trim": {
+    "walk": [
+      0.04,
+      0.98
+    ],
+    "turn": [
+      0.15,
+      1.08
+    ],
+    "stop": [
+      0.07,
+      0.87
+    ]
+  },
+  "optics": {
+    "loupe": [
+      "head loupe frame",
+      "head loupe frame 2",
+      "head loupe frame 3",
+      "head loupe frame 4"
+    ],
+    "specimen": [
+      "silvery leaf 5",
+      "amber flower 1",
+      "amber flower 0",
+      "amber flower 2",
+      "silvery leaf 4",
+      "silvery leaf 3",
+      "silvery leaf 2",
+      "silvery leaf 1",
+      "silvery leaf 0"
+    ],
+    "nose": [
+      "nose bridge",
+      "nose tip"
+    ],
+    "clips": [
+      "assess_specimen"
+    ],
+    "cork": "flask 1 cork",
+    "palm": "lower_r palm",
+    "thumb": "lower_r thumb",
+    "vial_clip": "check_vial"
+  },
+  "preview": false
+}

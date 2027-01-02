@@ -1,0 +1,40 @@
+{
+  "npc": "NPC-LAB-004",
+  "source_sha256": "d0e3d0e7f84973eb6b431d7417085bb23ef6a999099fc87414729eb2bf8449d7",
+  "scope": "Frozen C, independent art-lab checks; no native Minecraft/NeoForge claim. Owner approval is separate.",
+  "votes": {
+    "art_direction": {
+      "decision": "PASS",
+      "basis": "Four actual neutral views, 25 phase frames and 10 optical alternatives. Distinct from Ruta; raised stance and differentiated bottles; no z-fight at either hem; 05-02 and 06-02 separate loupe and bottle gestures."
+    },
+    "geometry": {
+      "decision": "PASS",
+      "basis": "Confirmed source SHA, four final views, close legs at 94/107 and final work poses; tall outline, separate back press and separated long tails. Knees remain attached; both fore and aft hems no longer wiggle."
+    },
+    "materials": {
+      "decision": "PASS",
+      "basis": "Four actual neutral views, 1014/1014 face UVs and packed atlas ba069e76; revised graying hair and beard, linen lining, wooden press and distinct medicine bottles read."
+    },
+    "rig": {
+      "decision": "PASS",
+      "basis": "Reopened Blender 4.3.2; 23 pivots, 169 editable rigid cuboids and 1014 verified faces; palms follow grip; specimen in left, three flasks attached to torso. Seven clips plus trajectory once in review. 154 FK checks."
+    },
+    "motion": {
+      "decision": "PASS",
+      "basis": "Motion eca6af48; reviewed final neutral poses, C 10 optical stills and source hand/foot performance. Long stance and readable lift, floating specimen forward of lens, thumb reaches real cork and returns; sampled in Blender, not a simulator."
+    },
+    "independent_qa": {
+      "decision": "PASS",
+      "basis": "Reopened C; matched four original views, 25 phase/close-up poses, optical-axis comparison and independently sampled real 484-frame uncut body movement (three consecutive cycles, step turn, both craft gestures). Criterion: no model fall-through or crop, cuffs remain physically continuous; lowered optical close-up separates lens from dry flower, second shot retains cork/hand. Per-vertex support and prop distances supplied separately.",
+      "limits": "Source is Blender Workbench; no game client, slopes or runtime interaction. Final MP4 encoding/decode recorded separately."
+    }
+  },
+  "internal_gate": "PASS",
+  "owner_approval": "NOT_GRANTED",
+  "full_body_chapter": {
+    "frames": 484,
+    "frames_per_second": 24,
+    "visually_sampled_phases": 18,
+    "full_stream_decoded": true
+  }
+}

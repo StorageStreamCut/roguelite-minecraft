@@ -8,8 +8,8 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 | Existing ID | Name | State | Current next step |
 |---|---|---|---|
 | LAB-003 | Рута | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
-| LAB-004 | Марек | IN_PROGRESS | All six now working on tall/slender redesign, pack, and gestures |
-| LAB-005 | Весна | IN_PROGRESS | Waiting for internal LAB-004 review |
+| LAB-004 | Марек | IN_PROGRESS · INTERNAL PASS 6/6 | Motion/art passed; final videos and draft assets pending |
+| LAB-005 | Весна | IN_PROGRESS | All six now revising glassblower distinct form and gestures |
 | LAB-006 | Ада | IN_PROGRESS | Waiting for internal LAB-005 review |
 | LAB-007 | Мара | IN_PROGRESS | Waiting for internal LAB-006 review |
 | LAB-008 | Иво | IN_PROGRESS | Waiting for internal LAB-007 review |
@@ -19,6 +19,11 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 - Current [C source](npc-003-cobbler/) SHA-256 `.blend`: `f7ca7cce94e1692931b4e38c8c05da434ea8891879a15653b18058a0cbcdd59c`. Shape `596fc4c8`, UV `9f512864`, atlas `04f864e7`, motion `d662c3a8`. Seven revised local clips. [Six-role acceptance](npc-003-cobbler/review/acceptance.json). QA independently decoded both continuous chapters (456+492 real frames, 19.75 s) and viewed poses and prop/foot contacts. Technical and artistic internal gate PASS on one exact C SHA; all three final videos decoded and their draft assets verified.
 - [Separate R2 draft release](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/untagged-c73b414110e5e0376ebe) created; no public publication.
 - Source and individual backups verified on PC. Actual motion review and six-role internal gate for 003 completed; 004 begins now with all six. Three final videos and Windows archive verified; no owner approval. [Recording hashes](npc-003-cobbler/review/recordings.json).
+
+## Checkpoint · LAB-004 C
+
+- [C source](npc-004-apothecary/), SHA-256 `.blend` `d0e3d0e7f84973eb6b431d7417085bb23ef6a999099fc87414729eb2bf8449d7`, `.bbmodel` `40062a0f657d73faafe7cd887c73a2790698af00b2785cdc2c1f6043bd2ad82a`, shape `f06e460d`, UV `9ff90de1`, atlas `ba069e76`, motion `eca6af48`. [Six-role acceptance](npc-004-apothecary/review/acceptance.json). QA independently decoded 484 continuous body frames at 24 fps and reviewed three consecutive cycles, start/stop/turn, loupe inspection and cork check. All six signed exact source; owner has not approved.
+- Prior defects returned and closed: hair/beard tone, clipping hem, crouch in idle and palms assigned to forearms instead of grip. Final 004 media packaging continues in background; all six advance to 005.
 
 ## LAB-003 media
 
