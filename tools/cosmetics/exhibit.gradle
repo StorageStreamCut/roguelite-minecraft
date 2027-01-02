@@ -4,5 +4,9 @@ gradle.beforeProject { project ->
     if (project.parent == null) project.afterEvaluate {
         project.sourceSets.dev.java.srcDir(project.file('tools/cosmetics/exhibit'))
         project.neoForge.runs.client.programArguments.addAll '--width', '1280', '--height', '720'
+        def only = project.providers.gradleProperty('only').getOrElse('')
+        if (!only.isEmpty()) {
+            project.neoForge.runs.client.systemProperty 'lastcitadel.only', only
+        }
     }
 }

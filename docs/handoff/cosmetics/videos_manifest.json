@@ -61,13 +61,13 @@
   },
   {
     "file": "eclipse_chain_wrap_025x.mp4",
-    "bytes": 835206,
-    "sha256": "a7009db55830c676da58f7a6ab9133861ef672a1f673f2d51a22dc5d6091fa63"
+    "bytes": 525682,
+    "sha256": "a7f925b641037ab34fb277d9dc6e191c8c6850e053d1583b84e8263a3b3971f0"
   },
   {
     "file": "eclipse_chain_wrap_1x.mp4",
-    "bytes": 1007905,
-    "sha256": "269342c6919b13c4f46f6f3d48c83e2d2421c6016b9d671c9c2d5fa4dad4591a"
+    "bytes": 634727,
+    "sha256": "bdd20e2f3c646f7f1c6f006ff55c6b8be48a02c5c1ff8a8b6647b115cb7530d2"
   },
   {
     "file": "fractured_eclipse_halo_025x.mp4",
@@ -91,13 +91,13 @@
   },
   {
     "file": "frostbite_shard_sheath_025x.mp4",
-    "bytes": 649550,
-    "sha256": "645e20c196a112a8ce8432002b6d0171251b9de4370081547e6aeb2c2b896e9f"
+    "bytes": 540810,
+    "sha256": "ab21c877603b89e0857ac7715240c1cdd161f531b43feb2ca5505b9fc8c40ca7"
   },
   {
     "file": "frostbite_shard_sheath_1x.mp4",
-    "bytes": 800904,
-    "sha256": "9aca6f07e4a306315d007c51fc421930f83b8c3b1f63f1d200d4068ab9faa0e9"
+    "bytes": 638636,
+    "sha256": "f8d6d5383a39832291b96c4e70db5fc66f30b89a1f56cd5ea98543eafd80cdb8"
   },
   {
     "file": "glacier_pelage_cape_025x.mp4",
@@ -191,12 +191,12 @@
   },
   {
     "file": "wyrm_ridge_pauldron_025x.mp4",
-    "bytes": 632779,
-    "sha256": "595d62a310fd3b3191cc6d5075fa2a8647cd88733fd7905ae1233150b12bbed0"
+    "bytes": 575530,
+    "sha256": "fa9907fac4ea1d49227a24631de4721f22c1641371dfb128df753a9804baded9"
   },
   {
     "file": "wyrm_ridge_pauldron_1x.mp4",
-    "bytes": 781718,
-    "sha256": "cd62d8b4727919116f6c0e2d19977c3262ef341004d5d78d1843ee61d11315a1"
+    "bytes": 691791,
+    "sha256": "1e907fb7a5f843a404d9a9aa2df627e3c6ddb3ca0ef48f1941f659e78b12c06a"
   }
 ]

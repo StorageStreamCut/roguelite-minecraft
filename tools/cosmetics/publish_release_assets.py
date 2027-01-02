@@ -81,15 +81,26 @@ def main():
             print(f"RELEASE_CREATE_ERROR: HTTP {ce.code} {ce.reason}")
             return
 
+    import sys
+    replace_ids = set()
+    if "--replace" in sys.argv:
+        raw = sys.argv[sys.argv.index("--replace") + 1]
+        replace_ids = {x.strip() for x in raw.split(",") if x.strip()}
+
     upload_base = rel["upload_url"].split("{", 1)[0]
     existing = {a["name"]: a for a in rel.get("assets", [])}
     results = []
     for p in mp4s:
-        if p.name in existing:
+        base_id = p.stem.rsplit("_", 1)[0]
+        if p.name in existing and base_id not in replace_ids:
             a = existing[p.name]
             results.append({"name": p.name, "size": a["size"], "url": a["browser_download_url"]})
             print(f"EXISTS {p.name}")
             continue
+        if p.name in existing and base_id in replace_ids:
+            old_id = existing[p.name]["id"]
+            api_req("DELETE", f"https://api.github.com/repos/{REPO}/releases/assets/{old_id}", token)
+            print(f"DELETED OLD {p.name} (asset {old_id})")
         q = urllib.parse.urlencode({"name": p.name})
         try:
             a = api_req("POST", f"{upload_base}?{q}", token, p.read_bytes(), content_type="video/mp4")

@@ -123,7 +123,7 @@ public final class CosmeticsExhibit {
         new Shot("stained_glass_pinions",   "priest",  "1x",    2.8, 1.0,  148, 212, 3.95, 1.55, 1.30, true),
         new Shot("stained_glass_pinions",   "priest",  "025x",  2.4, 0.25, 168, 192, 3.80, 1.55, 1.30, true),
         // Cat 3: Masks (static sculptural)
-        new Shot("porcelain_half_mask",     "ranger",  "still", 0.1, 1.0,  -22,  22, 1.95, 1.78, 1.65, false),
+        new Shot("porcelain_half_mask",     "ranger",  "still", 0.1, 1.0,  -12,  12, 2.05, 1.72, 1.66, false),
         new Shot("plague_beak_visor",       "warrior", "still", 0.1, 1.0,  -30,  30, 2.15, 1.80, 1.68, false),
         // Cat 4: Crowns & Halos
         new Shot("fractured_eclipse_halo",  "mage",    "1x",    2.8, 1.0,  -22,  22, 3.45, 2.05, 1.75, false),
@@ -131,8 +131,8 @@ public final class CosmeticsExhibit {
         new Shot("thorns_of_vespers",       "priest",  "still", 0.1, 1.0,  -25,  25, 2.25, 2.15, 1.92, false),
         // Cat 5: Pauldrons
         new Shot("vespers_bell_pauldron",   "priest",  "still", 0.1, 1.0,   38,  38, 2.75, 1.65, 1.40, false),
-        new Shot("wyrm_ridge_pauldron",     "warrior", "1x",    2.6, 1.0,   25,  70, 3.10, 1.65, 1.40, false),
-        new Shot("wyrm_ridge_pauldron",     "warrior", "025x",  2.4, 0.25,  38,  54, 2.95, 1.65, 1.40, false),
+        new Shot("wyrm_ridge_pauldron",     "warrior", "1x",    2.6, 1.0,  108, 144, 3.05, 1.88, 1.48, true),
+        new Shot("wyrm_ridge_pauldron",     "warrior", "025x",  2.4, 0.25, 118, 134, 2.95, 1.88, 1.48, true),
         // Cat 6: Relics & Belt
         new Shot("reliquary_lantern_pack",  "warrior", "1x",    2.6, 1.0,  140, 220, 3.20, 1.55, 1.25, true),
         new Shot("reliquary_lantern_pack",  "warrior", "025x",  2.4, 0.25, 155, 175, 3.00, 1.50, 1.25, true),
@@ -158,17 +158,29 @@ public final class CosmeticsExhibit {
         new Shot("clockwork_lantern_raven", "priest",  "025x",  2.4, 0.25, -28, -12, 3.10, 2.10, 1.85, false),
         new Shot("lantern_jelly_drifter",   "ranger",  "1x",    2.8, 1.0,   15,  60, 3.30, 1.95, 1.65, false),
         new Shot("lantern_jelly_drifter",   "ranger",  "025x",  2.4, 0.25,  25,  48, 3.15, 1.95, 1.65, false),
-        // Cat 11: Weapon FX
-        new Shot("eclipse_chain_wrap",      "warrior", "1x",    2.6, 1.0,  -55, -10, 2.85, 1.55, 1.32, false),
-        new Shot("eclipse_chain_wrap",      "warrior", "025x",  2.4, 0.25, -40, -22, 2.70, 1.55, 1.32, false),
-        new Shot("frostbite_shard_sheath",  "mage",    "1x",    2.6, 1.0,  -55, -10, 2.85, 1.60, 1.38, false),
-        new Shot("frostbite_shard_sheath",  "mage",    "025x",  2.4, 0.25, -40, -22, 2.70, 1.60, 1.38, false),
+        // Cat 11: Weapon FX (standalone showcase blade so hero weapon/staff never collides)
+        new Shot("eclipse_chain_wrap",      "NONE",    "1x",    2.6, 1.0,  -42,  22, 2.15, 1.45, 1.25, false),
+        new Shot("eclipse_chain_wrap",      "NONE",    "025x",  2.4, 0.25, -24,  -2, 2.05, 1.45, 1.25, false),
+        new Shot("frostbite_shard_sheath",  "NONE",    "1x",    2.6, 1.0,  -42,  22, 2.15, 1.45, 1.25, false),
+        new Shot("frostbite_shard_sheath",  "NONE",    "025x",  2.4, 0.25, -24,  -2, 2.05, 1.45, 1.25, false),
         // Cat 12: Emotes & Poses (standalone articulated mannequins!)
         new Shot("citadel_kneel_salute",    "NONE",    "1x",    3.2, 1.0,  -38,  28, 3.20, 1.45, 0.95, false),
         new Shot("citadel_kneel_salute",    "NONE",    "025x",  2.4, 0.25, -24,  -6, 3.05, 1.40, 0.95, false),
         new Shot("eclipse_ascension_spawn", "NONE",    "1x",    3.2, 1.0,  -32,  32, 3.55, 1.75, 1.25, false),
         new Shot("eclipse_ascension_spawn", "NONE",    "025x",  2.4, 0.25, -18,  10, 3.40, 1.75, 1.25, false)
     );
+
+    private static final List<Shot> ACTIVE_SHOTS = buildActiveShots();
+    private static List<Shot> buildActiveShots() {
+        String only = System.getProperty("lastcitadel.only", "").trim();
+        if (only.isEmpty()) return SHOTS;
+        java.util.Set<String> keep = new java.util.HashSet<>();
+        for (String p : only.split(",")) {
+            String t = p.trim();
+            if (!t.isEmpty()) keep.add(t);
+        }
+        return SHOTS.stream().filter(s -> keep.contains(s.accId())).toList();
+    }
 
     private static volatile boolean stageReady;
     private static volatile Exception failure;
@@ -319,7 +331,7 @@ public final class CosmeticsExhibit {
     private static void renderRig(PoseStack stack, VertexConsumer out, Rig rig, ResourceLocation overrideLight,
                                   int packedLight, double tSec, float ox, float oy, float oz) {
         Map<String, Vector3f> rotD = new HashMap<>(), posD = new HashMap<>(), scaleV = new HashMap<>();
-        if (rig.idle != null) {
+        if (rig.idle != null && tSec >= 0.0) {
             double wt = rig.idle.loop && rig.idle.length > 0 ? (tSec % rig.idle.length) : tSec;
             for (Channel ch : rig.idle.channels) {
                 Vector3f v = eval(ch, wt);
@@ -482,17 +494,20 @@ public final class CosmeticsExhibit {
     }
 
     @SubscribeEvent public static void beforeFrame(RenderFrameEvent.Pre event) {
-        if (!ENABLED || !recording || finished || shotIdx >= SHOTS.size()) return;
+        if (!ENABLED || !recording || finished || shotIdx >= ACTIVE_SHOTS.size()) return;
         var mc = Minecraft.getInstance();
-        Shot s = SHOTS.get(shotIdx);
+        Shot s = ACTIVE_SHOTS.get(shotIdx);
         int totalFrames = Math.max(1, (int) Math.round(s.durationSec * FPS));
         double frac = totalFrames <= 1 ? 0.0 : (double) frameIdx / (totalFrames - 1);
         double ang = Math.toRadians(s.orbitStartDeg + (s.orbitEndDeg - s.orbitStartDeg) * frac);
-        // Model faces -Z in local space; camera sits around (0.5, STAGE_Y, 0.5)
-        double cx = 0.5 + Math.sin(ang) * s.distBlocks;
-        double cz = 0.5 - Math.cos(ang) * s.distBlocks;
+        boolean weaponFx = s.accId.equals("eclipse_chain_wrap") || s.accId.equals("frostbite_shard_sheath");
+        double tx = weaponFx ? (0.5 - 13.5 / 16.0) : 0.5;
+        double ty = STAGE_Y + s.targetY;
+        double tz = weaponFx ? (0.5 - 7.5 / 16.0) : (0.5 + ((s.accId.equals("hearth_ember_trail") || s.accId.equals("salt_crystal_wake")) ? 0.9 : 0.0));
+        // Model faces -Z in local space; camera orbits around target
+        double cx = tx + Math.sin(ang) * s.distBlocks;
+        double cz = tz - Math.cos(ang) * s.distBlocks;
         double cy = STAGE_Y + s.camYOff;
-        double tx = 0.5, ty = STAGE_Y + s.targetY, tz = 0.5 + ((s.accId.equals("hearth_ember_trail") || s.accId.equals("salt_crystal_wake")) ? 0.9 : 0.0);
         double dx = tx - cx, dy = ty - cy, dz = tz - cz;
         float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
         float pitch = (float) (-Math.toDegrees(Math.atan2(dy, Math.hypot(dx, dz))));
@@ -504,10 +519,10 @@ public final class CosmeticsExhibit {
     }
 
     @SubscribeEvent public static void renderStage(RenderLevelStageEvent event) {
-        if (!ENABLED || !recording || finished || shotIdx >= SHOTS.size()) return;
+        if (!ENABLED || !recording || finished || shotIdx >= ACTIVE_SHOTS.size()) return;
         if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_ENTITIES) return;
         var mc = Minecraft.getInstance();
-        Shot s = SHOTS.get(shotIdx);
+        Shot s = ACTIVE_SHOTS.get(shotIdx);
         double tSec = ((double) frameIdx / FPS) * s.speedScale;
         PoseStack stack = event.getPoseStack();
         var camPos = event.getCamera().getPosition();
@@ -518,7 +533,9 @@ public final class CosmeticsExhibit {
 
         Rig hero = s.hero.equals("NONE") ? null : HERO_RIGS.get(s.hero);
         if (hero != null) {
-            renderRig(stack, buffers.getBuffer(RenderType.entityCutoutNoCull(hero.texLoc)), hero, null, LIGHT, tSec * 0.65, 0, 0, 0);
+            // Static head masks use hero rest pose so un-parented exhibit rendering doesn't drift off the head bone
+            double heroTime = s.accId.equals("porcelain_half_mask") ? -1.0 : tSec * 0.65;
+            renderRig(stack, buffers.getBuffer(RenderType.entityCutoutNoCull(hero.texLoc)), hero, null, LIGHT, heroTime, 0, 0, 0);
         }
         Rig cos = COSMETIC_RIGS.get(s.accId);
         if (cos != null) {
@@ -535,13 +552,13 @@ public final class CosmeticsExhibit {
     @SubscribeEvent public static void afterFrame(RenderFrameEvent.Post event) {
         if (!ENABLED || !recording || finished) return;
         var mc = Minecraft.getInstance();
-        if (shotIdx >= SHOTS.size()) {
+        if (shotIdx >= ACTIVE_SHOTS.size()) {
             finished = true;
             mc.stop();
             return;
         }
         try {
-            Shot s = SHOTS.get(shotIdx);
+            Shot s = ACTIVE_SHOTS.get(shotIdx);
             int totalFrames = Math.max(1, (int) Math.round(s.durationSec * FPS));
             Path clipDir = outDir.resolve(s.accId + "_" + s.speedTag);
             Files.createDirectories(clipDir);
@@ -563,7 +580,7 @@ public final class CosmeticsExhibit {
                 System.out.println("MC SHOT DONE: " + s.accId + "_" + s.speedTag + " (" + totalFrames + " frames)");
                 frameIdx = 0;
                 shotIdx++;
-                if (shotIdx >= SHOTS.size()) {
+                if (shotIdx >= ACTIVE_SHOTS.size()) {
                     finished = true;
                     mc.stop();
                 }

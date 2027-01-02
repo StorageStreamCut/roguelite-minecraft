@@ -25,14 +25,22 @@ def sha256_file(p: Path) -> str:
 
 
 def main():
+    import sys
+    only = set()
+    if "--only" in sys.argv:
+        raw = sys.argv[sys.argv.index("--only") + 1]
+        only = {x.strip() for x in raw.split(",") if x.strip()}
+
     DOCS_OUT.mkdir(parents=True, exist_ok=True)
     VID_OUT.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((ROOT / "docs/cosmetics/prototypes_manifest.json").read_bytes())
 
-    # 1. Convert all 24 Minecraft stills to crisp compact WebP
+    # 1. Convert Minecraft stills to crisp compact WebP
     still_count = 0
     for p in manifest["prototypes"]:
         aid = p["id"]
+        if only and aid not in only:
+            continue
         src = STILLS_IN / f"mc_{aid}.png"
         if src.exists():
             im = Image.open(src).convert("RGB")
@@ -40,25 +48,27 @@ def main():
             still_count += 1
         else:
             print(f"MISSING STILL: {src}")
-    print(f"MC STILLS CONVERTED: {still_count} / {len(manifest['prototypes'])}")
+    print(f"MC STILLS CONVERTED: {still_count}")
 
-    # 2. Encode all animated clip folders (1x and 0.25x) to H.264 MP4 in .tools/cosmetics/videos/ (git-ignored!)
+    # 2. Encode animated clip folders (1x and 0.25x) to H.264 MP4 in .tools/cosmetics/videos/ (git-ignored!)
     sha_lines = []
     vid_meta = []
     for clip_dir in sorted(d for d in MC_FRAMES.iterdir() if d.is_dir() and d.name != "_stills" and not d.name.endswith("_still")):
+        base_id = clip_dir.name.rsplit("_", 1)[0]
         mp4 = VID_OUT / f"{clip_dir.name}.mp4"
-        res = subprocess.run([
-            BLENDER, "--background", "--factory-startup", "--python-exit-code", "1",
-            "--python", str(ENC_SCRIPT), "--", str(clip_dir), str(mp4), "30"
-        ], capture_output=True, text=True)
-        if res.returncode != 0:
-            print(f"ENCODE FAILED {clip_dir.name}:\n{res.stderr[-400:]}")
-            continue
+        if not only or base_id in only or not mp4.exists():
+            res = subprocess.run([
+                BLENDER, "--background", "--factory-startup", "--python-exit-code", "1",
+                "--python", str(ENC_SCRIPT), "--", str(clip_dir), str(mp4), "30"
+            ], capture_output=True, text=True)
+            if res.returncode != 0:
+                print(f"ENCODE FAILED {clip_dir.name}:\n{res.stderr[-400:]}")
+                continue
         dig = sha256_file(mp4)
         sz = mp4.stat().st_size
         sha_lines.append(f"{dig}  {mp4.name}")
         vid_meta.append({"file": mp4.name, "bytes": sz, "sha256": dig})
-        print(f"ENCODED {mp4.name:38s} {sz/1024:7.1f} KiB  {dig[:12]}")
+        print(f"VIDEO {mp4.name:38s} {sz/1024:7.1f} KiB  {dig[:12]}")
 
     (DOCS_OUT / "videos.sha256").write_text("\n".join(sha_lines) + "\n", encoding="utf-8")
     (DOCS_OUT / "videos_manifest.json").write_text(json.dumps(vid_meta, indent=2), encoding="utf-8")

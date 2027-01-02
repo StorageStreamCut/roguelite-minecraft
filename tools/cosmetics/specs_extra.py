@@ -129,7 +129,7 @@ def build_porcelain_half_mask():
     return {
         "id": "porcelain_half_mask", "concept_id": "C03-01", "name_ru": "Полумаска фарфорового пилигрима",
         "category": "masks", "rarity": "rare", "socket": "head", "animated": False, "nodes": nodes,
-        "class_offsets": {"default": [0, 0, 0], "warrior": [0, 0.3, -1.4], "ranger": [0, 0.0, -1.2], "mage": [0, -1.6, 0.4], "priest": [0, 0.4, -0.8]},
+        "class_offsets": {"default": [0, 0, 0], "warrior": [0, 0.2, -1.7], "ranger": [0, -0.5, -2.3], "mage": [0, -1.6, 0.4], "priest": [0, 0.4, -1.0]},
         "animations": {},
     }
 
