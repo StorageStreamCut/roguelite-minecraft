@@ -1,0 +1,37 @@
+// Dev only. Keep the approved artifacts and working saves outside the build and test directories.
+gradle.beforeProject { project ->
+    if (project.parent != null) return
+    project.layout.buildDirectory.set(project.file('build/BR04/out'))
+    project.afterEvaluate {
+        def base = project.file('build/BR04').canonicalFile
+        def name = project.findProperty('trial') ?: 'first'
+        assert name ==~ /[a-z0-9-]+/
+        if (project.findProperty('probe') == 'br04') {
+            def dir = project.file(project.property('clientDir')).canonicalFile
+            assert dir.parentFile == base && dir.name == 'view-' + name
+            assert new File(dir, 'saves/Tidewatch/level.dat').isFile()
+            assert new File(dir, 'saves/Tidewatch/lastcitadel/tidewatch.json').isFile()
+            assert !new File(dir, 'logs').exists()
+            project.sourceSets.dev.java.setSrcDirs([project.file('tools/br04/camera')])
+            project.sourceSets.dev.resources.setSrcDirs([new File(dir, 'dev-resources')])
+            project.neoForge.runs.client.programArguments.addAll '--width', '1600', '--height', '900'
+            project.tasks.named('runClient').configure {
+                maxHeapSize = '3300m'
+                jvmArgs '-XX:ActiveProcessorCount=4'
+            }
+        }
+        def server = new File(base, 'server-' + name)
+        if (project.gradle.startParameter.taskNames.contains("runGameTestServer")) assert !server.exists()
+        project.neoForge.runs.gameTestServer.gameDirectory = server
+        project.tasks.named('runGameTestServer').configure {
+            doFirst {
+                assert !new File(server, 'server.properties').exists()
+                assert !new File(server, 'world').exists()
+                server.mkdirs()
+                new File(server, 'server.properties').setText('server-ip=127.0.0.1\n', 'UTF-8')
+            }
+            maxHeapSize = '2400m'
+            jvmArgs '-XX:ActiveProcessorCount=4'
+        }
+    }
+}

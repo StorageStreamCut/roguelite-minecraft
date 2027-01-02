@@ -9,10 +9,12 @@ import static dev.lastcitadel.api.Contract.*;
 final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
     private final Heroes heroes;
     private final Regalia regalia = new Regalia();
+    final PracticeRange practice;
     private final Training training = new Training();
     KingdomGameplay() { this(ServerBridge::current); }
     KingdomGameplay(java.util.function.Function<net.minecraft.server.level.ServerPlayer, Optional<RunContext>> current) {
         heroes = new Heroes(current);
+        practice = new PracticeRange(PracticeRange.TIDEWATCH, current);
     }
     private final Map<ResourceLocation, WorldContentManifest> worlds = Map.of(KINGDOM, Kingdom.manifest());
     public ClassService classes() { return heroes; }
@@ -97,6 +99,7 @@ final class KingdomGameplay implements Gameplay, Gameplay.ContentRegistry {
     }
     public void stop() {
         regalia.stop();
+        practice.stop();
         training.stop();
         heroes.stop();
     }
