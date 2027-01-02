@@ -13329,6 +13329,1090 @@
         "neg_scale": 0,
         "bad_uv": 0
       }
+    },
+    "archive_motorcycle_tote": {
+      "num": 167,
+      "code": "F12-02",
+      "id": "archive_motorcycle_tote",
+      "name_ru": "Мягкая кожаная сумка с заклёпками",
+      "category": "bags_belts",
+      "slot": "back_bag",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        4.15,
+        8.8,
+        -4.8
+      ],
+      "bbox_max": [
+        8.92,
+        23.3,
+        3.8
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.8
+        ],
+        "ranger": [
+          0,
+          0.2,
+          0.5
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.3
+        ],
+        "priest": [
+          0,
+          0.2,
+          0.6
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/archive_motorcycle_tote.bbmodel",
+        "blend": "art/fashion/sources/archive_motorcycle_tote.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/archive_motorcycle_tote.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/archive_motorcycle_tote.png",
+        "render_4view": "docs/handoff/fashion/renders/archive_motorcycle_tote.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "bfa8788bd01be9ec8c8bf8343c2e76983e9089c7524fb967ff5214997d5b91d5",
+        "figure_json": "24fac755b0b56a733e1a9db02772ebeecf43b9bc65717443ebea145690a7e25d",
+        "texture": "313496a3452147e0d593c57ef8f13937078a32188ff864bbd998d05b55752bd9",
+        "blend": "ae2de2d7b64da097e877aef48e2feeecd4165e1f086fcc908db15d8b01f11cc5",
+        "render_4view": "8a77bbec0c6beddf63e4eb1f65c759b4cad258bf9818ac2298479be9c68c8b15"
+      },
+      "blend_bytes": 103841,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "oversized_trash_pouch": {
+      "num": 168,
+      "code": "F12-03",
+      "id": "oversized_trash_pouch",
+      "name_ru": "Огромный мягкий рюкзак-мешок",
+      "category": "bags_belts",
+      "slot": "back_bag",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -4.9,
+        11.5,
+        -2.73
+      ],
+      "bbox_max": [
+        4.9,
+        24.1,
+        8.05
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.8
+        ],
+        "ranger": [
+          0,
+          0.2,
+          0.5
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.3
+        ],
+        "priest": [
+          0,
+          0.2,
+          0.6
+        ]
+      },
+      "collisions": [
+        "Спинной выступ Z=8.05: на Воине (меч Z=10.66) и Следопыте (колчан Z=8.72) нужен hide_back_gear."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/oversized_trash_pouch.bbmodel",
+        "blend": "art/fashion/sources/oversized_trash_pouch.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/oversized_trash_pouch.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/oversized_trash_pouch.png",
+        "render_4view": "docs/handoff/fashion/renders/oversized_trash_pouch.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "3d3244f3244b52164cb64039c1948db19abc39eb132b616af430255e24c40fcc",
+        "figure_json": "cef963cf6ed9731528731243f8c7e57512c8f09549fcf313a03389af015d2565",
+        "texture": "35d658c5ed760d85d6e3722b00c459d07ea49b4804cceb4c3bc3f2a477989c99",
+        "blend": "fc458415932354acb9ccf561b5f5ddc4dcb044fbef58a7f9d0cb895ad0670118",
+        "render_4view": "009cb7b54cc866a2043aa24d425acecd4927d38cb20fd8dff56a2a5c8edda1a7"
+      },
+      "blend_bytes": 106827,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "triple_pouch_belt": {
+      "num": 169,
+      "code": "F12-04",
+      "id": "triple_pouch_belt",
+      "name_ru": "Тройная поясная сумка-патронташ",
+      "category": "bags_belts",
+      "slot": "back_bag",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -4.7,
+        10.0,
+        -4.6
+      ],
+      "bbox_max": [
+        4.7,
+        13.4,
+        2.6
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.8
+        ],
+        "ranger": [
+          0,
+          0.2,
+          0.5
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.3
+        ],
+        "priest": [
+          0,
+          0.2,
+          0.6
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/triple_pouch_belt.bbmodel",
+        "blend": "art/fashion/sources/triple_pouch_belt.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/triple_pouch_belt.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/triple_pouch_belt.png",
+        "render_4view": "docs/handoff/fashion/renders/triple_pouch_belt.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "927b793a003acb0e2919079ab590d53494d0e90aff7b36c4ebd9d7a21b86508f",
+        "figure_json": "7c08b66840ac1d2541fcb92e3112f700248872225cd659f88305b5e5a53350b8",
+        "texture": "79045c3dce3a2d8a266cce77d8838f0f9f35dae5c407336605aa313793b22d9d",
+        "blend": "e9fc3df56ab135e6451cf76257710978c7f8e85e5a2b7e690890325f98fd2960",
+        "render_4view": "1fe618d66beca6957a8c0d59380ae714d2f717f818d384aabcccec3b5ba91958"
+      },
+      "blend_bytes": 103667,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "retro_sport_duffel": {
+      "num": 170,
+      "code": "F12-05",
+      "id": "retro_sport_duffel",
+      "name_ru": "Винтажная спортивная сумка-тубус",
+      "category": "bags_belts",
+      "slot": "back_bag",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -5.7,
+        14.25,
+        1.9
+      ],
+      "bbox_max": [
+        5.7,
+        20.55,
+        7.9
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.8
+        ],
+        "ranger": [
+          0,
+          0.2,
+          0.5
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.3
+        ],
+        "priest": [
+          0,
+          0.2,
+          0.6
+        ]
+      },
+      "collisions": [
+        "Спинной выступ Z=7.9: на Воине (меч Z=10.66) и Следопыте (колчан Z=8.72) нужен hide_back_gear."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/retro_sport_duffel.bbmodel",
+        "blend": "art/fashion/sources/retro_sport_duffel.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/retro_sport_duffel.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/retro_sport_duffel.png",
+        "render_4view": "docs/handoff/fashion/renders/retro_sport_duffel.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "162beabd355048929bacbe3c88b18855762a71dcef41afbadcc08def90929441",
+        "figure_json": "7b7567af42a977816e467783b0a511184b940dd6271b1c3f00854147427723b2",
+        "texture": "b4b45e00de73f27ca4986ab6d3198a644a580c0cceaa24c301905408bb38f507",
+        "blend": "8cbbb985a4a9ac9e0cdbb02d37d6ae491f289937f5724b26f8444843e555652b",
+        "render_4view": "101b078c36907fdf9616bd59e9279769e11288451d84e0f6f6b7b367613cfee3"
+      },
+      "blend_bytes": 105196,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "metal_chain_harness": {
+      "num": 171,
+      "code": "F12-06",
+      "id": "metal_chain_harness",
+      "name_ru": "Ременная портупея с цепями",
+      "category": "bags_belts",
+      "slot": "back_bag",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 6,
+      "tris": 72,
+      "bbox_min": [
+        -4.5,
+        11.9,
+        -2.85
+      ],
+      "bbox_max": [
+        4.5,
+        24.1,
+        2.65
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.8
+        ],
+        "ranger": [
+          0,
+          0.2,
+          0.5
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.3
+        ],
+        "priest": [
+          0,
+          0.2,
+          0.6
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/metal_chain_harness.bbmodel",
+        "blend": "art/fashion/sources/metal_chain_harness.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/metal_chain_harness.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/metal_chain_harness.png",
+        "render_4view": "docs/handoff/fashion/renders/metal_chain_harness.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "3e7c0b2f6238b929144c4df1d0d82698ca3551ad3b99b32ce7bf913f947df804",
+        "figure_json": "8226c4c0b01530811a0b788d77b8b8b923c2153e8132929895421be27fbb7006",
+        "texture": "d8575c0b62029fd739f8bd5d435d48f7854675a1ef9e102d5b8c3df357dda62a",
+        "blend": "19dd8a1d957891268f61189813f1a610b02799d7428fe589ddb050eb62e93b76",
+        "render_4view": "4ca70b278b5ff675c2f80dd5979246144c98549085331acbc486a37e9fe83862"
+      },
+      "blend_bytes": 104485,
+      "blender_qa": {
+        "tris": 72,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "double_tongue_belt": {
+      "num": 172,
+      "code": "F12-07",
+      "id": "double_tongue_belt",
+      "name_ru": "Сверхдлинный двойной ремень",
+      "category": "bags_belts",
+      "slot": "back_bag",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -4.6,
+        3.9,
+        -3.9
+      ],
+      "bbox_max": [
+        5.08,
+        13.6,
+        2.6
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.8
+        ],
+        "ranger": [
+          0,
+          0.2,
+          0.5
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.3
+        ],
+        "priest": [
+          0,
+          0.2,
+          0.6
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/double_tongue_belt.bbmodel",
+        "blend": "art/fashion/sources/double_tongue_belt.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/double_tongue_belt.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/double_tongue_belt.png",
+        "render_4view": "docs/handoff/fashion/renders/double_tongue_belt.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "690b833d22e25aaac5077dda9893edc2896bc2a23f6521f5394fcf021745b225",
+        "figure_json": "dfc6b393eb1c4633e9faa1a24973d71e90426411f67d61c4ca9d5b1ef5d53eea",
+        "texture": "7f9063716ab4490900bb77e8b9e3f4ce29654ab8ce8d1dffe64dedd9cb96957d",
+        "blend": "3c73f8b1046610ef7869452017b4b228cbcbfdcfd076150e3eb87aace049a86e",
+        "render_4view": "3dc97c1ea0052b09af13c8053295896f352f8caa769cc2028d917f1569b80c09"
+      },
+      "blend_bytes": 103313,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "canvas_messenger_slouch": {
+      "num": 173,
+      "code": "F12-08",
+      "id": "canvas_messenger_slouch",
+      "name_ru": "Огромная почтальонка из канваса",
+      "category": "bags_belts",
+      "slot": "back_bag",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        4.15,
+        8.8,
+        -4.8
+      ],
+      "bbox_max": [
+        8.92,
+        23.3,
+        3.8
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.8
+        ],
+        "ranger": [
+          0,
+          0.2,
+          0.5
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.3
+        ],
+        "priest": [
+          0,
+          0.2,
+          0.6
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/canvas_messenger_slouch.bbmodel",
+        "blend": "art/fashion/sources/canvas_messenger_slouch.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/canvas_messenger_slouch.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/canvas_messenger_slouch.png",
+        "render_4view": "docs/handoff/fashion/renders/canvas_messenger_slouch.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "400d408c53e11d7c3b233d2d7577fd5bdb416b57640e63aac2ac7232746e5ed0",
+        "figure_json": "40fcd2399f406c4aa9e0da80fab2c27941deef05a2c90a063de5f939e347767c",
+        "texture": "d6f026fe96405cb3b3a2f6d3e02d0f4155dd0da8f9cf90e38b815ceed9fd216c",
+        "blend": "5d336e4ef74bd226862069498c0ed82927fb4031e5bb3422b858096eb0939489",
+        "render_4view": "7498dd6d133a02d18fcb017cd381a7ca1606299f5fc3737b0ad0814ebeec6b5d"
+      },
+      "blend_bytes": 103795,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "pyramid_stud_belt": {
+      "num": 174,
+      "code": "F12-09",
+      "id": "pyramid_stud_belt",
+      "name_ru": "Ремень с двойным рядом пирамид",
+      "category": "bags_belts",
+      "slot": "back_bag",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -4.6,
+        3.9,
+        -3.9
+      ],
+      "bbox_max": [
+        5.08,
+        13.6,
+        2.6
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.8
+        ],
+        "ranger": [
+          0,
+          0.2,
+          0.5
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.3
+        ],
+        "priest": [
+          0,
+          0.2,
+          0.6
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/pyramid_stud_belt.bbmodel",
+        "blend": "art/fashion/sources/pyramid_stud_belt.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/pyramid_stud_belt.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/pyramid_stud_belt.png",
+        "render_4view": "docs/handoff/fashion/renders/pyramid_stud_belt.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "01d8f68d10a1a13f667faff8fb69b0fa2b63e6d693f547d1a53f12eb88e70b91",
+        "figure_json": "5717332478b008462add21e65dbec4800a1c196d76f9613ea2aeb8c64a81f22e",
+        "texture": "3a0e1cf139ae216812309ba735c97fe7ae6050bdd847bdb9b87b1136279ecc29",
+        "blend": "7b582137bb6634308059b2f61509559b1706a27b33d776dfcae1cebc2c584a27",
+        "render_4view": "a234f22a3d0b59165a5cd44244c2e6ebcac8409d126689aab7c96d9100aaaf71"
+      },
+      "blend_bytes": 102872,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "sculpt_spine_pack": {
+      "num": 175,
+      "code": "F12-10",
+      "id": "sculpt_spine_pack",
+      "name_ru": "Каркасный рюкзак-панцирь",
+      "category": "bags_belts",
+      "slot": "back_bag",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -4.9,
+        11.5,
+        -2.73
+      ],
+      "bbox_max": [
+        4.9,
+        24.1,
+        8.05
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.8
+        ],
+        "ranger": [
+          0,
+          0.2,
+          0.5
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.3
+        ],
+        "priest": [
+          0,
+          0.2,
+          0.6
+        ]
+      },
+      "collisions": [
+        "Спинной выступ Z=8.05: на Воине (меч Z=10.66) и Следопыте (колчан Z=8.72) нужен hide_back_gear."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/sculpt_spine_pack.bbmodel",
+        "blend": "art/fashion/sources/sculpt_spine_pack.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/sculpt_spine_pack.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/sculpt_spine_pack.png",
+        "render_4view": "docs/handoff/fashion/renders/sculpt_spine_pack.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "351a193c530f7fcd1065419b201830404a7b8b5627ab1ef3d75e589ffca7ba00",
+        "figure_json": "53a9a507a8b38aa8e82fa37d339246bcdc3d912281aebea83f86d8722af9ace5",
+        "texture": "b6d83e12bab7823944fb4ffba5b37d2031892fe68adac48abe2be3ce41777b2d",
+        "blend": "cfeca587574ae791d7dad9fdd4ef3fb5bf6b14ba673e8cef0a925044cab54e1b",
+        "render_4view": "83f82f9491f25d6d985a70ca2e50c9eb50fa28d631040a4bcdd1c49f5d6ec52b"
+      },
+      "blend_bytes": 105671,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "parachute_sling_hobo": {
+      "num": 176,
+      "code": "F12-11",
+      "id": "parachute_sling_hobo",
+      "name_ru": "Парашютная нейлоновая сумка-полумесяц",
+      "category": "bags_belts",
+      "slot": "back_bag",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 14,
+      "tris": 168,
+      "bbox_min": [
+        -4.8,
+        12.7,
+        -4.52
+      ],
+      "bbox_max": [
+        4.3,
+        23.9,
+        2.82
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.8
+        ],
+        "ranger": [
+          0,
+          0.2,
+          0.5
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.3
+        ],
+        "priest": [
+          0,
+          0.2,
+          0.6
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/parachute_sling_hobo.bbmodel",
+        "blend": "art/fashion/sources/parachute_sling_hobo.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/parachute_sling_hobo.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/parachute_sling_hobo.png",
+        "render_4view": "docs/handoff/fashion/renders/parachute_sling_hobo.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "5d2e2d7ca85f77088ab1e3bc7fb8667aaa84ee32e4862b9210d394c6482202db",
+        "figure_json": "4f336ad3ff33ff6baf07605481fc62e264926d131145c7cd0c0487bbee5176ae",
+        "texture": "6b8b9763cab99b409edf860c4a150dfccec12fafe5c28f3cc21916d0e9a80834",
+        "blend": "3b5cb681899281155f700ae0a3168c2addac6440db378f74f8873223f986c25a",
+        "render_4view": "777a868341eba98d8321851d1b768f7fb75162821d2dacbf4b1b5fdc0f64bccb"
+      },
+      "blend_bytes": 105656,
+      "blender_qa": {
+        "tris": 168,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "vinyl_clear_tote": {
+      "num": 177,
+      "code": "F12-12",
+      "id": "vinyl_clear_tote",
+      "name_ru": "Прозрачная архивная сумка-шопер",
+      "category": "bags_belts",
+      "slot": "back_bag",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        4.15,
+        8.8,
+        -4.8
+      ],
+      "bbox_max": [
+        8.92,
+        23.3,
+        3.8
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.8
+        ],
+        "ranger": [
+          0,
+          0.2,
+          0.5
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.3
+        ],
+        "priest": [
+          0,
+          0.2,
+          0.6
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/vinyl_clear_tote.bbmodel",
+        "blend": "art/fashion/sources/vinyl_clear_tote.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/vinyl_clear_tote.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/vinyl_clear_tote.png",
+        "render_4view": "docs/handoff/fashion/renders/vinyl_clear_tote.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "9b659f317982181bdb04ff6a3e0cd8b7c9393c6043c289268a76abd680f79e09",
+        "figure_json": "e4043a2172ffff4022fb67df14fb647e9596857f93a811a187947cf98657bb3e",
+        "texture": "0cf9bfcfb0bb0643279cab35e2276cd10eb992b215b49f66a811d0e123d72a4d",
+        "blend": "42edc15cbcb301b25bc756ef93c973cb18a105e13ac8c6417f3ec88a6b38db5f",
+        "render_4view": "6cb77f788d25f1c0b876ec117f6a65313e644468732a9b3ae981470b48a6f3ee"
+      },
+      "blend_bytes": 102744,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "belt_chain_carabiner": {
+      "num": 178,
+      "code": "F12-13",
+      "id": "belt_chain_carabiner",
+      "name_ru": "Поясная цепь с тремя карабинами",
+      "category": "bags_belts",
+      "slot": "back_bag",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -4.6,
+        3.9,
+        -3.9
+      ],
+      "bbox_max": [
+        5.08,
+        13.6,
+        2.6
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.8
+        ],
+        "ranger": [
+          0,
+          0.2,
+          0.5
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.3
+        ],
+        "priest": [
+          0,
+          0.2,
+          0.6
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/belt_chain_carabiner.bbmodel",
+        "blend": "art/fashion/sources/belt_chain_carabiner.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/belt_chain_carabiner.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/belt_chain_carabiner.png",
+        "render_4view": "docs/handoff/fashion/renders/belt_chain_carabiner.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "3776e797a0c752126d81d1eacf74987bea935c95b37dcc8611b91f6ee1ecc4b5",
+        "figure_json": "16601499f4d62d831485b0ee488b963452170f55109de8cf626d9e03b9a36f30",
+        "texture": "040030fdadd1bb6f0bf0499a4e42c05a0fdbf0fa47112b427e56dd8b859f3bf0",
+        "blend": "30b2c8a3a106aeb359586084eef2bd7a8bc0c9b3aaf7118a16cb98f85fd7b0c4",
+        "render_4view": "4d19b8a83f8237b374bac8b8cadad17c5053a4956ddfdf7c0de9f90fd9eeb3d6"
+      },
+      "blend_bytes": 103225,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "zip_accordion_fanny": {
+      "num": 179,
+      "code": "F12-14",
+      "id": "zip_accordion_fanny",
+      "name_ru": "Складчатая нагрудная поясная сумка",
+      "category": "bags_belts",
+      "slot": "back_bag",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 14,
+      "tris": 168,
+      "bbox_min": [
+        -4.8,
+        12.7,
+        -4.52
+      ],
+      "bbox_max": [
+        4.3,
+        23.9,
+        2.82
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.8
+        ],
+        "ranger": [
+          0,
+          0.2,
+          0.5
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.3
+        ],
+        "priest": [
+          0,
+          0.2,
+          0.6
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/zip_accordion_fanny.bbmodel",
+        "blend": "art/fashion/sources/zip_accordion_fanny.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/zip_accordion_fanny.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/zip_accordion_fanny.png",
+        "render_4view": "docs/handoff/fashion/renders/zip_accordion_fanny.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "eff0ab630c40082667fa437ec3306a33e78e8f92e9ec64e54d6392892d011620",
+        "figure_json": "e6ce37065569c24ff3b257761102ac04f592a9b07d4fd1a0e4a7b2c4f16075c0",
+        "texture": "c18d2c7d06e696fd9159aec9c8da3d8d64e01c16673eb4f3de4ddaef0925a067",
+        "blend": "82a8c2eb8940e63072a7b82d4a69f65eaa9a3bc2ecf25812d48de54cee2c66e9",
+        "render_4view": "4414c7971f244d251f43a4155b03b375b9c847314634979f14f8116573bb2155"
+      },
+      "blend_bytes": 105763,
+      "blender_qa": {
+        "tris": 168,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "plaid_bum_flap_belt": {
+      "num": 180,
+      "code": "F12-15",
+      "id": "plaid_bum_flap_belt",
+      "name_ru": "Съёмный пояс-клапан «bum flap»",
+      "category": "bags_belts",
+      "slot": "back_bag",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -4.7,
+        10.0,
+        -4.6
+      ],
+      "bbox_max": [
+        4.7,
+        13.4,
+        2.6
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.4,
+          0.8
+        ],
+        "ranger": [
+          0,
+          0.2,
+          0.5
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.3
+        ],
+        "priest": [
+          0,
+          0.2,
+          0.6
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/plaid_bum_flap_belt.bbmodel",
+        "blend": "art/fashion/sources/plaid_bum_flap_belt.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/plaid_bum_flap_belt.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/plaid_bum_flap_belt.png",
+        "render_4view": "docs/handoff/fashion/renders/plaid_bum_flap_belt.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "5037d1c9cbba6f35e1daad2564494f5fce62fccded8eaa476c740ffcd4ef5ec9",
+        "figure_json": "b404ebd6a43bad56fe348a9af50b5665a657602c9c1e748baf4aeb58fe1c1dfe",
+        "texture": "48e49fa4b950dbde7d6d0cc4af40858850df248ff117d91f4f014a7793f2b6f3",
+        "blend": "25f9f8a9f1b7c7a4530830003d9fccb09620c04f8541471b913aed8a6bf22865",
+        "render_4view": "9d6d5effb823c15ab60e8b52c99ad49b8b73802b8a1bb0da6c6f88ff7e324a42"
+      },
+      "blend_bytes": 104469,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
     }
   }
 }
