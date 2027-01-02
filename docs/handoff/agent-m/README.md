@@ -1,6 +1,6 @@
 # M-R01 · Дозорный красильного двора
 
-**WAITING_FOR_APPROVAL** · [Видео 1× · 19,53 с](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-m-r01/M-R01-Grey-Noon-1x.mp4) · [Видео 0,25× · 78,13 с](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-m-r01/M-R01-Grey-Noon-025x.mp4) · [SHA-256](SHA256SUMS). В плеере оставьте скорость 1×. Для замедленного ролика умножайте отметки ниже на четыре.
+**Архив v1 · визуал отклонён** · [Видео 1× · 19,53 с](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-m-r01/M-R01-Grey-Noon-1x.mp4) · [Видео 0,25× · 78,13 с](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-m-r01/M-R01-Grey-Noon-025x.mp4) · [SHA-256](SHA256SUMS). В плеере оставьте скорость 1×. Для замедленного ролика умножайте отметки ниже на четыре.
 
 [Протокол и статус](../agent-m.md) · [Редактируемые исходники и подключение B](../../../art/m-r01/README.md) · [Поиск силуэта](frames/silhouettes.png)
 

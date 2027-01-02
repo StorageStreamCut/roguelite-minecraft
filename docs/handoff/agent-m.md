@@ -1,12 +1,16 @@
 # M-R01 · Проклятый солдат · альтернатива для ревью
 
-**M-R01 · WAITING_FOR_APPROVAL** · 02.01.2027 · `feature/mob-art` · `D:\LastCitadel-M`
+**M-R01 v2 · IN_PROGRESS** · `feature/mob-art` · `D:\LastCitadel-M`
+
+Владелец отклонил визуал v1. Сохранённый показ: `a076e804ce1610de7fb2433fa02f3ff80f079520`; код и ресурсы `7fe30f24ba0f3446ee5fc8c29785a0861a28f0ea`. Пересмотр: холодная серая сталь без повторных полос, утопленный взгляд, выцветшая ткань с рельефом и оборванной аркой. Новый вариант в `art/m-r01/v2`, движение общее. Сравнить 128² и 512² на одном месте улицы у красильщиков, в одних позах, на стенде LC-M. [Состояние](agent-m/state.json).
+
+## Архив v1 · визуал отклонён
 
 [Галерея и таймкоды](agent-m/README.md) · [1×](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-m-r01/M-R01-Grey-Noon-1x.mp4) · [0,25×](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/media-m-r01/M-R01-Grey-Noon-025x.mp4) · [SHA256SUMS](agent-m/SHA256SUMS) · [Исходники и контракт B](../../art/m-r01/README.md) · [Состояние](agent-m/state.json)
 
 ![Дозорный: четыре ракурса и три момента удара](agent-m/frames/review.webp)
 
-**SHA снятой модели и тег `media-m-r01`: `7fe30f24ba0f3446ee5fc8c29785a0861a28f0ea`.** Последний коммит передачи: `git log -1 --format=%H -- docs/handoff/agent-m/state.json`. Ожидается решение владельца по сравнению с текущим `SOLDIER`. До него не подключать ресурсы и не начинать очередь мобов.
+**SHA первой модели и тег `media-m-r01`: `7fe30f24ba0f3446ee5fc8c29785a0861a28f0ea`.** Старый показ остаётся доступен для сравнения. До решения владельца не подключать ресурсы и не начинать очередь мобов.
 
 ## Сверка и план
 

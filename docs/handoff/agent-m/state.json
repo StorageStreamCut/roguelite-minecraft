@@ -1,15 +1,15 @@
 {
-  "stage": "M-R01",
-  "status": "WAITING_FOR_APPROVAL",
-  "assetSha": "7fe30f24ba0f3446ee5fc8c29785a0861a28f0ea",
+  "stage": "M-R01/v2-materials",
+  "status": "IN_PROGRESS",
+  "v1Review": "a076e804ce1610de7fb2433fa02f3ff80f079520",
+  "v1Rejected": "7fe30f24ba0f3446ee5fc8c29785a0861a28f0ea",
   "branch": "feature/mob-art",
   "baseSha": "0df3a7271aa236572f5843d63819e8f6a400a4a3",
   "standSha": "3aec3d23f6c339e1c43f4cd310faa9e56c6330de",
   "bReviewedSha": "8aff0c7cad0497844c117046ee19d8a34dc2be93",
   "cSha": "157528acf01354325530a292bde18984a05870c6",
-  "done": ["identity and skills", "3 silhouettes", "74 boxes and atlas", "8 clips, contacts and Blender readback", "1172 Grey Noon framebuffer frames", "2 videos HTTPS SHA-256 verified", "B contract"],
-  "paths": ["art/m-r01/README.md", "docs/handoff/agent-m/README.md", "docs/handoff/agent-m/SHA256SUMS", ".m-local/record.ps1", ".m-local/media"],
-  "release": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/media-m-r01",
-  "todo": ["owner review only; no production hookup or further mobs"],
-  "next": "git ls-remote origin refs/heads/feature/mob-art refs/tags/media-m-r01"
+  "done": ["v1 retained; visual rejected", "LC-M and B JAR verified", "shared 8 clips locked"],
+  "paths": ["art/m-r01/v2", "art/m-r01/export/motion/soldier.json", "docs/handoff/agent-m/v2", ".m-local/desktop.py"],
+  "todo": ["paint and relief", "rig + contact QA", "matched captures", "QA-I03 release"],
+  "next": "python -B art/m-r01/v2/inspect_asset.py"
 }
