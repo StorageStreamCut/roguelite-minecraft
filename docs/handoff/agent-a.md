@@ -1,5 +1,17 @@
 # Передача от A
 
+**A · R-LOBBY-NIGHT · «Серебро» · WAITING_FOR_APPROVAL · 02.01.2027**
+
+[Альбом, 18 сцен](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/r-lobby-night-3c7bf926/R-LOBBY-NIGHT-3c7bf926.html) · [Врата → арена → возврат, 20,67 с](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/r-lobby-night-3c7bf926/R-LOBBY-NIGHT-3c7bf926.mp4) · [Кадры](r-lobby-night/README.md) · [Протокол и откат](r-lobby-night/checks.md) · [SHA-256](r-lobby-night/release.sha256) · [Release Assets](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/r-lobby-night-3c7bf926)
+
+Ветка `feature/core-run`. [Игровой код A](https://github.com/StorageStreamCut/roguelite-minecraft/commit/3c7bf9262f6d55d04ea38a760f152aee3146e132) — `3c7bf9262f6d55d04ea38a760f152aee3146e132`. [Снимок доказательств](https://github.com/StorageStreamCut/roguelite-minecraft/commit/059c902634d4dae5fda4b570295fee6de000b658) — `059c902634d4dae5fda4b570295fee6de000b658`. В JAR показа 351 класс, SHA-256 `83c12973d5f7d00cc137767d22c23448b930fa70e76ebc27edd22cbc89d4039e`. Локальный альбом — `build/R-LOBBY-NIGHT-3c7bf926/index.html`. Профиль и откат лежат рядом. В `build/libs` сохранена версия B-R04.
+
+B-R05 дал утверждённую палитру. Полночь 18 000 действует только в Tidewatch. В арене остаются 13 000 и прежний Grey Noon. В пяти успешных сессиях A получены 110 PNG и 812 шагов. Сохранены вход, Iris ON/OFF, клиент без Iris, личные цели, таверна, переход через Врата, контрольное поражение, возврат, перезапуск, ход времени и состояние игрока вне режима. Эталонные файлы E совпали 30/30. Ранее прошли 43 целевых теста, 198 JUnit и два прогона по 48 обязательных GameTest. Перенос контекста — `d61d2af6`, 13/13. Существующий скрипт профиля сохранён в `bec3d9ce`.
+
+Отдельная попытка `duet01` завершена без повтора. Оба игрока погибли от слизней в обычном мире до входа. Парный сценарий на этом SHA не подтверждён. Предыдущая приёмка B-R04 остаётся в силе. Утверждение интеграции ночи и финальная упаковка ещё не выполнены.
+
+**Дальше — ждать решения владельца по R-LOBBY-NIGHT.** До решения никаких новых проверок или сборок. B-R06 Хольта оставлен для отдельного поручения после приёмки. D-R05 не затронут.
+
 **A · B-R04 · Тренировочный двор · APPROVED · 02.01.2027**
 
 [Кадры четырёх классов](b-r04-integration/README.md) · [Сравнение двух клиентов, 7,13 с](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/b-r04-integration-fd7bf588/B-R04-fd7bf588-04-duet.mp4) · [Двор, 21 с](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/b-r04-integration-fd7bf588/B-R04-fd7bf588-01-yard.mp4) · [Протокол](b-r04-integration/checks.md) · [SHA-256](b-r04-integration/SHA256SUMS) · [Release Assets](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/b-r04-integration-fd7bf588)
