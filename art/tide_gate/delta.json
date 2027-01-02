@@ -1,0 +1,108 @@
+{
+  "task": "QA-B02",
+  "base": "02c81ec39778750861f79bd0f9a74f10a4997410",
+  "sourceInventory": "docs/handoff/qa-b01/delivery.sha256",
+  "workshop": "Tidewatch",
+  "placement": {
+    "origin": [
+      -72,
+      74,
+      -143
+    ],
+    "rotation": 0,
+    "station": "PORTAL/kingdom",
+    "markerLocal": [
+      72,
+      16,
+      39
+    ],
+    "markerWorld": [
+      0,
+      90,
+      -104
+    ],
+    "facing": "NORTH"
+  },
+  "replace": {
+    "min": [
+      -3,
+      90,
+      -107
+    ],
+    "maxInclusive": [
+      3,
+      96,
+      -107
+    ],
+    "expected": "lastcitadel:tide_kingdom[facing=south,tile=(96-y)*7+x+3]",
+    "fill": "lastcitadel:tide_gate_back",
+    "key": [
+      0,
+      93,
+      -107
+    ],
+    "keyBlock": "lastcitadel:tide_gate",
+    "blockEntity": "lastcitadel:tide_gate",
+    "cells": 49,
+    "chunks": 2
+  },
+  "front": {
+    "face": "SOUTH",
+    "center": [
+      0.5,
+      92.76,
+      -106
+    ],
+    "radii": [
+      2.52,
+      3.28
+    ],
+    "minY": 90
+  },
+  "variants": {
+    "Tidewatch": {
+      "dimension": "minecraft:overworld",
+      "storage": "region",
+      "regions": {
+        "r.-1.-1.mca": {
+          "before": "cbca1cdc701e12881f3cfe247471fd6f89735e387f8a20000fc9eb480e8fb6fa",
+          "after": "6843b003e918021dded72fbe2f8e84fbc1ce6872d23d01e94cbb80aa9973e3be"
+        },
+        "r.-1.0.mca": {
+          "before": "352494d840ad1826dfc5fdf09d83db89e4b1922a9e71631606ba19a89bd03e05",
+          "after": "352494d840ad1826dfc5fdf09d83db89e4b1922a9e71631606ba19a89bd03e05"
+        },
+        "r.0.-1.mca": {
+          "before": "e9a3bb841bf36726f9c5d146845c24775be7639d92a50ae7f6f0ce4cd8eb996d",
+          "after": "15de7df555a7574344274240a81837f679ad4dd38412eb0ff96175f3e57c89b0"
+        },
+        "r.0.0.mca": {
+          "before": "634a1720eb28d8deadf871642f4b4045cba833ef4470a68aa4e97671ad7eec66",
+          "after": "634a1720eb28d8deadf871642f4b4045cba833ef4470a68aa4e97671ad7eec66"
+        }
+      }
+    },
+    "Tidewatch-A": {
+      "dimension": "lastcitadel:tidewatch",
+      "storage": "dimensions/lastcitadel/tidewatch/region",
+      "regions": {
+        "r.-1.-1.mca": {
+          "before": "60a2f333481868b95cc296cf5bbb9e2390b345b27b9791800245fea7b098343f",
+          "after": "932fe896483588778b388abc66a5ec64f8705032504835382fd7c11628030925"
+        },
+        "r.-1.0.mca": {
+          "before": "1de1d10d059d838c7d5e0d08d236beeeb48c0e19e150a67f2a6ef77863c39d5b",
+          "after": "1de1d10d059d838c7d5e0d08d236beeeb48c0e19e150a67f2a6ef77863c39d5b"
+        },
+        "r.0.-1.mca": {
+          "before": "cb062d3941f72b10538cab77f2a0511c6d018ebff149b6853995994ed4a688a0",
+          "after": "162219fc850e6eccee597b13dd15f5168bfb648542abcb0dbcd2494f452ce1b1"
+        },
+        "r.0.0.mca": {
+          "before": "8fb0c9c583bc5f6cf3cf04080d362e51f24cea82fe2a4cf2ab0460f9c46bf9c2",
+          "after": "8fb0c9c583bc5f6cf3cf04080d362e51f24cea82fe2a4cf2ab0460f9c46bf9c2"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+// Dev only. Use with a fresh session produced by session.py.
+gradle.beforeProject { project ->
+    if (project.parent != null) return
+    project.afterEvaluate {
+        def dir = project.file(project.property('clientDir')).canonicalFile
+        def qa = project.file('art/tide_gate')
+        assert dir.parentFile == project.file('build/QA-B02').canonicalFile
+        assert project.property('probe') == 'tide-gate' && dir.name.startsWith('view-')
+        assert new File(dir,'saves/Tidewatch/level.dat').isFile()
+        assert !new File(dir,'logs').exists()
+        project.sourceSets.dev.java.setSrcDirs([new File(qa,'camera')])
+        def record = project.findProperty('movie') ?: 'off'
+        assert record in ['off','1','4']
+        def run = project.neoForge.runs.client
+        run.programArguments.addAll '--width', record=='off' ? '1600' : '1280',
+                '--height', record=='off' ? '900' : '720'
+        run.systemProperty 'gate.movie', record
+        if (record != 'off') run.systemProperty 'gate.encoder', project.property('encoder')
+        project.tasks.named('runClient').configure {
+            maxHeapSize = '3300m'
+            jvmArgs '-XX:ActiveProcessorCount=4'
+        }
+    }
+}

@@ -1,0 +1,18 @@
+// No "clean" in the repository's build directory. QA-B01 exports live there.
+gradle.beforeProject { project ->
+    if (project.parent != null) return
+    project.afterEvaluate {
+        def home = project.file('build/QA-B02/server-' + project.property('testCopy')).canonicalFile
+        assert home.parentFile == project.file('build/QA-B02').canonicalFile
+        assert !home.exists()
+        project.neoForge.runs.gameTestServer.gameDirectory = home
+        project.tasks.named('runGameTestServer').configure {
+            doFirst {
+                home.mkdirs()
+                new File(home, 'server.properties').setText('server-ip=127.0.0.1\n', 'UTF-8')
+            }
+            maxHeapSize = '2400m'
+            jvmArgs '-XX:ActiveProcessorCount=4'
+        }
+    }
+}
