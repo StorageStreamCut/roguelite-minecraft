@@ -1,0 +1,79 @@
+{
+  "npc": "NPC-LAB-006",
+  "stable_figure_id": "lastcitadel:npc/lab/wax_stair_beekeeper",
+  "rig": "lastcitadel:npc/humanoid_v1",
+  "front": "-Z",
+  "unit_scale": 16,
+  "atlas": [
+    512,
+    512
+  ],
+  "authoring_geometry": {
+    "cuboids": 123,
+    "rig_nodes": 21,
+    "embedded_bb_texture_matches_png": true
+  },
+  "clips": {
+    "idle": {
+      "id": "npc_lab_006/idle",
+      "duration_s": 4.0,
+      "fps": 24,
+      "loop": true
+    },
+    "walk": {
+      "id": "npc_lab_006/walk",
+      "duration_s": 1.25,
+      "fps": 24,
+      "loop": true
+    },
+    "start_walk": {
+      "id": "npc_lab_006/start_walk",
+      "duration_s": 1.25,
+      "fps": 24,
+      "loop": false
+    },
+    "stop_walk": {
+      "id": "npc_lab_006/stop_walk",
+      "duration_s": 1.25,
+      "fps": 24,
+      "loop": false
+    },
+    "inspect_comb": {
+      "id": "npc_lab_006/inspect_comb",
+      "duration_s": 4.25,
+      "fps": 24,
+      "loop": false
+    },
+    "work_bellows": {
+      "id": "npc_lab_006/work_bellows",
+      "duration_s": 3.5833333333333335,
+      "fps": 24,
+      "loop": false
+    }
+  },
+  "native_blender_sample": {
+    "frames": 458,
+    "prop_body_pairs_penetrating_0.002": [],
+    "floor_min_blocks": -6.938353180885315e-08,
+    "stance": {
+      "73-102": {
+        "stance_intervals": 4,
+        "max_world_sole_drift_blocks": 0.0
+      },
+      "103-192": {
+        "stance_intervals": 7,
+        "max_world_sole_drift_blocks": 0.0
+      },
+      "193-222": {
+        "stance_intervals": 2,
+        "max_world_sole_drift_blocks": 0.0
+      }
+    }
+  },
+  "verification_limits": [
+    "No Minecraft client or Blockbench viewport run for this candidate.",
+    "Collider and gameplay registration not tested or modified.",
+    "Shoe tests cover the reviewer route and authored stance schedule; clothing layering is intentional.",
+    "SAT check covers accessory vs body, head and legs; not an exhaustive whole-wardrobe penetration test."
+  ]
+}
