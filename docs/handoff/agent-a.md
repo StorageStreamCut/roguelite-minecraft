@@ -1,5 +1,17 @@
 # Передача от A
 
+**QA-A01.2 · Витрина над торговцем · WAITING_FOR_APPROVAL · 02.01.2027**
+
+[Кадры и таймкоды](qa-a012-shop/README.md) · [Протокол и версии](qa-a012-shop/checks.md) · [Три видео и 50 PNG](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/qa-a01-2-shop-a2a22881) · [SHA256SUMS](qa-a012-shop/SHA256SUMS) · [План проверки](../test-plan.md#qa-a012-shop)
+
+Проверен [код `a2a228817c4aba51031a6200b2f4deb994f53dde`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/a2a228817c4aba51031a6200b2f4deb994f53dde) в `feature/core-run`. Дерево `src` осталось `408d43f118e7d4d2ee6c281e946759d0d84f0ff0`. SHA-256 исходного JAR — `183fd4fd4516bba8dcec334b1abc33512f6a7b47725236ed7b940117135aa3be`. Сверены сохранённые результаты 186/186 JUnit и 45/45 GameTest, состав JAR и тестовые копии. В этой передаче только доказательства и документация. [Решение владельца по предыдущему показу](https://github.com/StorageStreamCut/roguelite-minecraft/commit/5a9fdbdda18514100beef576edfe41e9cd9b60c1) сохранено, новые правки витрины ждут отдельной приёмки.
+
+Начните с [одиночного прохода · 24,8 с](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/qa-a01-2-shop-a2a22881/QA-A01.2-a2a22881-01-shop.mp4). Прицел меняет выделенный слот, арбалет поворачивается на 262°. «Отмена» оставляет 56 монет и возвращает к тому же слоту. Повторный ПКМ и «Купить» выдают арбалет за 18. Портал открывает карту. В [парном проходе](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/qa-a01-2-shop-a2a22881/QA-A01.2-a2a22881-02-duo.mp4) после возрождения остаётся 23. В отдельной проверке Жрец покупает скипетр, оба видят 7. Участнику отказано в завершении торговли и выборе пути. У обоих клиентов совпали 37 узлов маршрута. Итоговые прогоны `solo5`, `reel2` и `duo5` завершились с кодом 0. Съёмка шла с игрового буфера на отдельной невидимой станции без фокуса и ввода ОС.
+
+На шаге 146 в `review1` срок двух предложений истёк до попытки нажатия. Это не засчитано как отмена. Из этого прогона отобраны только успешные кадры до сбоя. Все 66 исходных файлов снимков сохранены локально. Кнопки и подписи F8 в меню отсутствуют, клавиша смены темы работает. В [переходе](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/qa-a01-2-shop-a2a22881/QA-A01.2-a2a22881-03-entry.mp4) видна короткая строка без большой плашки. Модели оружия, портала маршрута и аксессуаров временные. Наблюдения по HUD, загрузке и перекрытию обзора записаны в протоколе. Другие этапы не менялись.
+
+---
+
 **QA-A01.2 · APPROVED · 02.01.2027**
 
 Владелец одобрил [показ `828e542ade2a875eca8dae3cf19be2a05cdf3675`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/828e542ade2a875eca8dae3cf19be2a05cdf3675) для кода `25b6b11390d7d1b63466c1d48d34d9fa2f64a41a`. Решение относится только к QA-A01.2. Статусы QA-A01 и A-R06 остаются прежними.
