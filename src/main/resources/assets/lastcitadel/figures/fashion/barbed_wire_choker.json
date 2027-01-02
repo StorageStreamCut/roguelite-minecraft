@@ -1,0 +1,127 @@
+{
+  "id": "lastcitadel:fashion/barbed_wire_choker",
+  "code": "F13-02",
+  "name_ru": "Колючий чокер с замком-булавкой",
+  "category": "jewelry",
+  "slot": "jewelry",
+  "draft": true,
+  "units": 16,
+  "atlas": [
+    128,
+    128
+  ],
+  "texture": "lastcitadel:textures/entity/fashion/barbed_wire_choker.png",
+  "class_offsets": {
+    "default": [
+      0,
+      0,
+      0
+    ],
+    "warrior": [
+      0,
+      0.0,
+      0.0
+    ],
+    "ranger": [
+      0,
+      0.0,
+      0.0
+    ],
+    "mage": [
+      0,
+      0.0,
+      0.0
+    ],
+    "priest": [
+      0,
+      0.0,
+      0.0
+    ]
+  },
+  "nodes": {
+    "root": {
+      "parent": null,
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boxes": []
+    },
+    "neck_chain": {
+      "parent": "root",
+      "offset": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "boxes": [
+        {
+          "center": [
+            0.0,
+            23.0,
+            0.0
+          ],
+          "size": [
+            9.0,
+            0.5,
+            5.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv": {
+            "down": [
+              1,
+              1,
+              19,
+              11
+            ],
+            "up": [
+              20,
+              1,
+              38,
+              11
+            ],
+            "north": [
+              39,
+              1,
+              57,
+              3
+            ],
+            "south": [
+              58,
+              1,
+              76,
+              3
+            ],
+            "east": [
+              77,
+              1,
+              87,
+              3
+            ],
+            "west": [
+              88,
+              1,
+              98,
+              3
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

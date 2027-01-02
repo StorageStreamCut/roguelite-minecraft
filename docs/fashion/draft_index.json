@@ -14413,6 +14413,1161 @@
         "neg_scale": 0,
         "bad_uv": 0
       }
+    },
+    "heavy_curb_chain": {
+      "num": 181,
+      "code": "F13-01",
+      "id": "heavy_curb_chain",
+      "name_ru": "Массивная кубинская цепь на шею",
+      "category": "jewelry",
+      "slot": "jewelry",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 1,
+      "tris": 12,
+      "bbox_min": [
+        -4.5,
+        21.38,
+        -2.5
+      ],
+      "bbox_max": [
+        4.5,
+        22.23,
+        2.5
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/heavy_curb_chain.bbmodel",
+        "blend": "art/fashion/sources/heavy_curb_chain.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/heavy_curb_chain.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/heavy_curb_chain.png",
+        "render_4view": "docs/handoff/fashion/renders/heavy_curb_chain.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "e624d9fa0ef8c7c85094904bcdadb6ddef1febec67c04a21ff6c8e4df7cec096",
+        "figure_json": "c00b5da93fad9a6b2c234acca52e908741b1fdf970040d09e8b6dbd70c99f3e0",
+        "texture": "f34b2c24da2f1563382d9f9f88b8023850b7f799c4ce461eae9b5c3088d439c0",
+        "blend": "e81d182369060d76656e4963f5a4b41de3ddf0f2b0c6b74434e9d92729351da1",
+        "render_4view": "52a9a1838533203ce0ec6798d403e437ef8e4ee0f223ad55a59f0bf09424eaa6"
+      },
+      "blend_bytes": 100616,
+      "blender_qa": {
+        "tris": 12,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "barbed_wire_choker": {
+      "num": 182,
+      "code": "F13-02",
+      "id": "barbed_wire_choker",
+      "name_ru": "Колючий чокер с замком-булавкой",
+      "category": "jewelry",
+      "slot": "jewelry",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 1,
+      "tris": 12,
+      "bbox_min": [
+        -4.5,
+        22.75,
+        -2.5
+      ],
+      "bbox_max": [
+        4.5,
+        23.25,
+        2.5
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/barbed_wire_choker.bbmodel",
+        "blend": "art/fashion/sources/barbed_wire_choker.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/barbed_wire_choker.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/barbed_wire_choker.png",
+        "render_4view": "docs/handoff/fashion/renders/barbed_wire_choker.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "e9b1ef4b7d7cdec5fae9edd0c2579e97840d02b1806b906dedb54dd34993d504",
+        "figure_json": "fca9e49c722a758b38471339c809ba6a5b1bb1b46eaefe5b2a3282fb3fdd7923",
+        "texture": "4f0c165ec04fe803b029ecfaadb5ee01df132ee3d6de3d6208d667562c17a67a",
+        "blend": "91fc4f4cf93254af014be417f8fb8146e9b208e0f170a08bab36c0119637d9db",
+        "render_4view": "035a8be155be6dd374f70773da86a707b5bea92ccb170859f7727553595a7ea3"
+      },
+      "blend_bytes": 100862,
+      "blender_qa": {
+        "tris": 12,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "pearl_chain_hybrid": {
+      "num": 183,
+      "code": "F13-03",
+      "id": "pearl_chain_hybrid",
+      "name_ru": "Двойное ожерелье «жемчуг + сталь»",
+      "category": "jewelry",
+      "slot": "jewelry",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -4.5,
+        15.2,
+        -2.95
+      ],
+      "bbox_max": [
+        4.5,
+        22.05,
+        2.5
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/pearl_chain_hybrid.bbmodel",
+        "blend": "art/fashion/sources/pearl_chain_hybrid.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/pearl_chain_hybrid.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/pearl_chain_hybrid.png",
+        "render_4view": "docs/handoff/fashion/renders/pearl_chain_hybrid.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "36a71d924aaa9445479f3b77b74dbde45b898b9560b08bdbe6b6b98cbf3f3edd",
+        "figure_json": "27d1f162b49b3bb67fd7b29458b9da5f434d98107e5be47095ebcc481625e8ac",
+        "texture": "7b9cc09c4963618b4719c9e2a8b7b1a41ea9248532d7b4c520000ea4421665f1",
+        "blend": "2140569475acaf10601ccc07d6b05980916cfebe12757f2df4d976b71420d688",
+        "render_4view": "a64ac1ec46047f75fe8ea08ee1837279a523057ab837c73948b13f7099cfd750"
+      },
+      "blend_bytes": 102033,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "padlock_lariat_chain": {
+      "num": 184,
+      "code": "F13-04",
+      "id": "padlock_lariat_chain",
+      "name_ru": "Цепь-лассо с массивным замком",
+      "category": "jewelry",
+      "slot": "jewelry",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -4.5,
+        16.5,
+        -3.2
+      ],
+      "bbox_max": [
+        4.5,
+        22.05,
+        2.5
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/padlock_lariat_chain.bbmodel",
+        "blend": "art/fashion/sources/padlock_lariat_chain.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/padlock_lariat_chain.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/padlock_lariat_chain.png",
+        "render_4view": "docs/handoff/fashion/renders/padlock_lariat_chain.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "1697563ff46b4f3c0d47fd65cc1396984f7423483d03292e6c4007d23e976f11",
+        "figure_json": "ed6abae435ba65226cdf2c413432f2b4881bf97f3081978534dc37d47e20b94b",
+        "texture": "d732cf87b7f2f5dd3e95c8764b8fdfca1f9a000b106279fe867e0f84da671eb8",
+        "blend": "87d9d11c37aa685932a9c5b08cdfe04aec9e767175f9c767844e0ed5b0370223",
+        "render_4view": "71cdaf7c8270626781df6a3e3ecda081b3d4148edd8ad41d16a0f48c124d7238"
+      },
+      "blend_bytes": 101830,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "stacked_armor_rings": {
+      "num": 185,
+      "code": "F13-05",
+      "id": "stacked_armor_rings",
+      "name_ru": "Набор широких колец на обе руки",
+      "category": "jewelry",
+      "slot": "jewelry",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -8.92,
+        12.9,
+        -2.45
+      ],
+      "bbox_max": [
+        8.92,
+        15.1,
+        2.45
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/stacked_armor_rings.bbmodel",
+        "blend": "art/fashion/sources/stacked_armor_rings.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/stacked_armor_rings.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/stacked_armor_rings.png",
+        "render_4view": "docs/handoff/fashion/renders/stacked_armor_rings.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "2962db2a75235158d526d52c49dd41bba4b0aa774167104085e8ce6143fbe684",
+        "figure_json": "14ba049701155c11bf859465801e163e7822e625fe5d999a9ade4c77a79d67c4",
+        "texture": "da06c43dc992e237a99288b083f52a487d022c37cbe24f38168e97a7cfa041db",
+        "blend": "04341fc8533ec3f10bb831eff3864e226849c3ce20e1e6994edb32e7e3f1100e",
+        "render_4view": "d7e5bff6e766b9732d0e47dde879c5828bc04eeae6732568d56ff7ff5ed65b8a"
+      },
+      "blend_bytes": 102396,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "spiked_leather_cuff": {
+      "num": 186,
+      "code": "F13-06",
+      "id": "spiked_leather_cuff",
+      "name_ru": "Широкий кожаный браслет с шипами",
+      "category": "jewelry",
+      "slot": "jewelry",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -8.92,
+        12.9,
+        -2.45
+      ],
+      "bbox_max": [
+        8.92,
+        15.1,
+        2.45
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/spiked_leather_cuff.bbmodel",
+        "blend": "art/fashion/sources/spiked_leather_cuff.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/spiked_leather_cuff.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/spiked_leather_cuff.png",
+        "render_4view": "docs/handoff/fashion/renders/spiked_leather_cuff.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "9d95416566656ac93d879987552bcdb6a846f0e09f2dac1ca2f2e4a4cd3b2ebb",
+        "figure_json": "f0f1b2cefc6db893dcc123fc5aa72d5d70d17dfe77f7214e098e0f979aa0e4ea",
+        "texture": "3e38a12e9ee0daca65a0e22f7d455765800b2b00a0005dd079d9a0907f774736",
+        "blend": "e49eba2954270da2b7fced56ed642c89579a971e234403e92c2371f97dac3f59",
+        "render_4view": "f7280d42bff090b10f4e3463c69892dad25a61f066024589d31120f6725a9475"
+      },
+      "blend_bytes": 102432,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "industrial_bolt_bangle": {
+      "num": 187,
+      "code": "F13-07",
+      "id": "industrial_bolt_bangle",
+      "name_ru": "Разомкнутый браслет-скоба",
+      "category": "jewelry",
+      "slot": "jewelry",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -8.92,
+        12.9,
+        -2.45
+      ],
+      "bbox_max": [
+        8.92,
+        15.1,
+        2.45
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/industrial_bolt_bangle.bbmodel",
+        "blend": "art/fashion/sources/industrial_bolt_bangle.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/industrial_bolt_bangle.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/industrial_bolt_bangle.png",
+        "render_4view": "docs/handoff/fashion/renders/industrial_bolt_bangle.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "daa5bf95fec6fce79123467353396820e2740083f4449dd0af7a736f097106c3",
+        "figure_json": "56fdb7a8a80ea361d9fb677bce1aa68bf961769317fff654b0a21d3eb4b8758c",
+        "texture": "d3ea2749e2d5f600b74df0bbc1cb1d6f0df1d82b11bb531863eca47ab6dfe080",
+        "blend": "6d7554fd4aaeb92ecde6444f42875aef3f350e8a0a0a13c51cd232f6840bf2b5",
+        "render_4view": "6a1a6c9cf5578fb14dd7d2b69d63ae6504f2deeac13350dd4ef1a84d4893a703"
+      },
+      "blend_bytes": 102365,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "double_septum_pierce": {
+      "num": 188,
+      "code": "F13-08",
+      "id": "double_septum_pierce",
+      "name_ru": "Набор пирсинга: септум и бровь",
+      "category": "jewelry",
+      "slot": "jewelry",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -2.48,
+        25.2,
+        -4.6
+      ],
+      "bbox_max": [
+        4.57,
+        30.35,
+        -0.75
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/double_septum_pierce.bbmodel",
+        "blend": "art/fashion/sources/double_septum_pierce.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/double_septum_pierce.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/double_septum_pierce.png",
+        "render_4view": "docs/handoff/fashion/renders/double_septum_pierce.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "aa73ea19ce33b80308295459bd38ed0087ee91cdef3faee16558176671cc77d3",
+        "figure_json": "be5b4e25cd86671f6805546df4a707b08280bda7fc973c0188231bc70c8a06ce",
+        "texture": "1fc493317f99a44857a81a89275a57284663e67bace7c79d08e22dfc43a31500",
+        "blend": "c1a8ad53a3638d430d80d16efd3a11140b21266f43466ac9bdd87e251f7785f9",
+        "render_4view": "1e6eba393b81256034c422a7472fde5376f26fc10158608af693a1c809c984aa"
+      },
+      "blend_bytes": 100411,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "chain_ear_cuff": {
+      "num": 189,
+      "code": "F13-09",
+      "id": "chain_ear_cuff",
+      "name_ru": "Кафф-серьга с висящей цепью к губе",
+      "category": "jewelry",
+      "slot": "jewelry",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -2.48,
+        25.2,
+        -4.6
+      ],
+      "bbox_max": [
+        4.57,
+        30.35,
+        -0.75
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/chain_ear_cuff.bbmodel",
+        "blend": "art/fashion/sources/chain_ear_cuff.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/chain_ear_cuff.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/chain_ear_cuff.png",
+        "render_4view": "docs/handoff/fashion/renders/chain_ear_cuff.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "d9c577174df015c9f4a37e77b6349f26b4a9cf478b8c19a18731433414a172c7",
+        "figure_json": "72f2bdcd34e3fe350cd9278a69d6e5e7542b4fd1d187523b21e1846b2f68b229",
+        "texture": "a3e05e174c3f219f0885efdc744348cf8304cda676af2a1522a892cedfe986a7",
+        "blend": "bb26a7b2eb82584bd1c5ffdf9a2a7b16f5d4b2393dc632c5a9e290aa84d1c8fa",
+        "render_4view": "8c2294064c6fd6da7e26c18d826cba8bd48c69ad305fb7ed4e034335c9dd8e22"
+      },
+      "blend_bytes": 100542,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "layered_wallet_keys": {
+      "num": 190,
+      "code": "F13-10",
+      "id": "layered_wallet_keys",
+      "name_ru": "Длинный подвес с ключницей и битой",
+      "category": "jewelry",
+      "slot": "jewelry",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -4.5,
+        15.2,
+        -2.95
+      ],
+      "bbox_max": [
+        4.5,
+        22.05,
+        2.5
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/layered_wallet_keys.bbmodel",
+        "blend": "art/fashion/sources/layered_wallet_keys.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/layered_wallet_keys.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/layered_wallet_keys.png",
+        "render_4view": "docs/handoff/fashion/renders/layered_wallet_keys.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "6967434ffb250dcf675e6d6dab6f33c1521a68a7e0796cbe9d43d4c74f0296ce",
+        "figure_json": "9fcc1a79a1b11f3f3e7a08ed5f7169a3ceec11e21a7e0c1cb4d27ab0fe389263",
+        "texture": "49de1322d7435a4b82889c8a10481ea2615c8836cba88f7a84f9baf74a29f986",
+        "blend": "5808d9a8592da4defd5f664be60cd34463bb2165391981c17107b750e808e56e",
+        "render_4view": "faa0a4a62ee77e763586fbb00d9b4fe215331cf94d7d1fd4855b27ea4533a86e"
+      },
+      "blend_bytes": 102421,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "safety_pin_ear_drop": {
+      "num": 191,
+      "code": "F13-11",
+      "id": "safety_pin_ear_drop",
+      "name_ru": "Серьга в виде крупной английской булавки",
+      "category": "jewelry",
+      "slot": "jewelry",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -2.48,
+        25.2,
+        -4.6
+      ],
+      "bbox_max": [
+        4.57,
+        30.35,
+        -0.75
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/safety_pin_ear_drop.bbmodel",
+        "blend": "art/fashion/sources/safety_pin_ear_drop.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/safety_pin_ear_drop.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/safety_pin_ear_drop.png",
+        "render_4view": "docs/handoff/fashion/renders/safety_pin_ear_drop.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "5742ac921a08cfa370d065b8d6ef21dc4ed888a0a68aaf70e3d47214d176739d",
+        "figure_json": "31d2130d2b00bedcbbfa611eb2ab63b39243dd9be851008b3a91ba5da7a00b42",
+        "texture": "2fcfb6329a15a874cb9f7bd4c96096ac904c07ce6619965e813a2c84021c3e79",
+        "blend": "2ac2b777c90b0515fdb02c494c81dc686774b61803dd2d746e110069650cc540",
+        "render_4view": "43b29eb88ba149eb306ea0878b1c5070454a059b23569ab253f1714f8fc42bc4"
+      },
+      "blend_bytes": 100307,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "wire_coil_torc": {
+      "num": 192,
+      "code": "F13-12",
+      "id": "wire_coil_torc",
+      "name_ru": "Жёсткое колье-торк из витой проволоки",
+      "category": "jewelry",
+      "slot": "jewelry",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 1,
+      "tris": 12,
+      "bbox_min": [
+        -4.5,
+        22.75,
+        -2.5
+      ],
+      "bbox_max": [
+        4.5,
+        23.25,
+        2.5
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/wire_coil_torc.bbmodel",
+        "blend": "art/fashion/sources/wire_coil_torc.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/wire_coil_torc.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/wire_coil_torc.png",
+        "render_4view": "docs/handoff/fashion/renders/wire_coil_torc.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "f11c65d41fe2d4c0d43308e566503b9a7893911261fa98a4e79b9decdd692ab4",
+        "figure_json": "9c081d120d149b44e261bbcd6ff09b5351348002d70dfa7e9a7d27219c39676a",
+        "texture": "0643ccd1c29820f5dcd0e13417b2e02fcee6099daa760ac1a0fedc22c7702513",
+        "blend": "04ca0e4c4fc166a56bad4c3da51d19ffb8f6cb6d1263a74fdfadf4f8f48e8b2d",
+        "render_4view": "5a9cb651b7718b3c45de13e9f0c6d0c5e021d2b2c94fead4ffc15ef715acee19"
+      },
+      "blend_bytes": 100503,
+      "blender_qa": {
+        "tris": 12,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "beaded_bone_rosary": {
+      "num": 193,
+      "code": "F13-13",
+      "id": "beaded_bone_rosary",
+      "name_ru": "Удлинённые тёмные бусы с геометрическим жетоном",
+      "category": "jewelry",
+      "slot": "jewelry",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -4.5,
+        15.2,
+        -2.95
+      ],
+      "bbox_max": [
+        4.5,
+        22.05,
+        2.5
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/beaded_bone_rosary.bbmodel",
+        "blend": "art/fashion/sources/beaded_bone_rosary.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/beaded_bone_rosary.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/beaded_bone_rosary.png",
+        "render_4view": "docs/handoff/fashion/renders/beaded_bone_rosary.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "229678e0ad91aecd19acda464b91eb5bb2bf2f4f6342039ad64d584c74687085",
+        "figure_json": "c72ab5e934b514eef4e0c476e62c81989d74c44860ff49c35a66d01865e3efa3",
+        "texture": "63346f595a4e8f6dfc5a3b1df28b56e381ead56ef44db4500fc92c097c4ee115",
+        "blend": "b7994ba052b7dbe1f79df9512b43a6aff2ebfa20c3f346fd010cd5abeb4c91ac",
+        "render_4view": "818c567fed517a2ea8ec6743a80cde5a8e2236b87ebc4240031883b9f3dc3c71"
+      },
+      "blend_bytes": 102812,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "chain_armband_sleeve": {
+      "num": 194,
+      "code": "F13-14",
+      "id": "chain_armband_sleeve",
+      "name_ru": "Многорядный браслет поверх рукава",
+      "category": "jewelry",
+      "slot": "jewelry",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -8.92,
+        12.9,
+        -2.45
+      ],
+      "bbox_max": [
+        8.92,
+        15.1,
+        2.45
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/chain_armband_sleeve.bbmodel",
+        "blend": "art/fashion/sources/chain_armband_sleeve.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/chain_armband_sleeve.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/chain_armband_sleeve.png",
+        "render_4view": "docs/handoff/fashion/renders/chain_armband_sleeve.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "dcbeeeea45b478777253f105690ca722519681f77d9f8395090ae1ad807c563e",
+        "figure_json": "58bad7de927bfad56ec32b7710cc27cf768ec60ebe72eae50c140fa40f5430f3",
+        "texture": "0361ef6e56b83f8771b346e390865986db5581ce160762078fd980e87347a39f",
+        "blend": "810cd603832ceff37029e82e998bcfbbfdbf958a269a1c00b4899a89f6634aec",
+        "render_4view": "2456c40b589de0f0c9b18c2cd86b370a1439be5ab1a020aace23248716372f8d"
+      },
+      "blend_bytes": 102728,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "body_chain_diagonal": {
+      "num": 195,
+      "code": "F13-15",
+      "id": "body_chain_diagonal",
+      "name_ru": "Диагональная нагрудная цепь-лента",
+      "category": "jewelry",
+      "slot": "jewelry",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 6,
+      "tris": 72,
+      "bbox_min": [
+        -4.17,
+        12.93,
+        -2.68
+      ],
+      "bbox_max": [
+        4.22,
+        23.57,
+        -2.23
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/body_chain_diagonal.bbmodel",
+        "blend": "art/fashion/sources/body_chain_diagonal.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/body_chain_diagonal.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/body_chain_diagonal.png",
+        "render_4view": "docs/handoff/fashion/renders/body_chain_diagonal.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "1ac2d9f1ca577f705a027d0f7a6aec5b24c147dadad6a48e591087e4eac3d7cc",
+        "figure_json": "51fa3bd44cb0b2e972e38a27face9cf7266c379d6c297445141090dd5685b15a",
+        "texture": "27db782dfc1914944129cc69caaf7ffbb3551869abe9d21ccf26f1fdc8ffd76a",
+        "blend": "b04f78884e907298b39d57a476f6d5c5d172b6df0f4b64e3e6627ab082f5de9f",
+        "render_4view": "061a1d7c220966dc3d8fb402474afd371a51d87c375e8930a544a463d821c933"
+      },
+      "blend_bytes": 101380,
+      "blender_qa": {
+        "tris": 72,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
     }
   }
 }
