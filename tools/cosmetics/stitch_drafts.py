@@ -35,11 +35,13 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     man = json.loads(MAN.read_bytes())
     sel = [a for a in man["assets"].values() if batch == "all" or a["batch"] == batch]
-    labels = [("f", "ФАС"), ("s", "ПРОФИЛЬ"), ("b", "СПИНА"), ("q", "3/4")]
+    labels_def = [("f", "ФАС"), ("s", "ПРОФИЛЬ"), ("b", "СПИНА"), ("q", "3/4")]
+    labels_trail = [("f", "СЗАДИ"), ("s", "СПРАВА"), ("b", "СЛЕВА"), ("q", "СВЕРХУ")]
     f_l, f_h = font(13, True), font(16, True)
     cnt = 0
     for a in sel:
         aid = a["id"]
+        labels = labels_trail if a["category"] == "trails" else labels_def
         parts = [TMP / f"{aid}_{s}.png" for s, _ in labels]
         if not all(p.exists() for p in parts):
             continue

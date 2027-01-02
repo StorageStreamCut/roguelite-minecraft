@@ -83,20 +83,24 @@ def make_solid(name, rgba):
 
 
 def add_mannequin(coll):
-    mat = make_solid("REF_Mat", (0.28, 0.30, 0.35, 1.0))
+    head_mat = make_solid("REF_Head", (0.48, 0.50, 0.55, 1.0))
+    torso_mat = make_solid("REF_Torso", (0.40, 0.42, 0.47, 1.0))
+    limb_mat = make_solid("REF_Limb", (0.44, 0.46, 0.51, 1.0))
+    eye_mat = make_solid("REF_Eye", (0.10, 0.12, 0.15, 1.0))
     root = bpy.data.objects.new("REF_Mannequin", None)
     coll.objects.link(root)
-    for nm, loc, sz in [
-        ("head", (0, 0, 28), (8, 8, 8)), ("torso", (0, 0, 18), (8, 4, 12)),
-        ("arm_r", (-6, 0, 18), (4, 4, 12)), ("arm_l", (6, 0, 18), (4, 4, 12)),
-        ("leg_r", (-2, 0, 6), (4, 4, 12)), ("leg_l", (2, 0, 6), (4, 4, 12)),
+    for nm, loc, sz, mt in [
+        ("head", (0, 0, 28), (8, 8, 8), head_mat), ("torso", (0, 0, 18), (8, 4, 12), torso_mat),
+        ("arm_r", (-6, 0, 18), (4, 4, 12), limb_mat), ("arm_l", (6, 0, 18), (4, 4, 12), limb_mat),
+        ("leg_r", (-2, 0, 6), (4, 4, 12), limb_mat), ("leg_l", (2, 0, 6), (4, 4, 12), limb_mat),
+        ("eye_r", (-1.7, 4.08, 28.4), (1.3, 0.2, 0.7), eye_mat), ("eye_l", (1.7, 4.08, 28.4), (1.3, 0.2, 0.7), eye_mat),
     ]:
         bpy.ops.mesh.primitive_cube_add(size=1.0, location=loc)
         o = bpy.context.active_object
         o.name = f"REF_{nm}"
         o.scale = sz
         bpy.ops.object.transform_apply(scale=True)
-        o.data.materials.append(mat)
+        o.data.materials.append(mt)
         for c in list(o.users_collection):
             c.objects.unlink(o)
         coll.objects.link(o)
@@ -172,11 +176,15 @@ def main():
         scene.collection.children.link(cg)
         scene.collection.children.link(cr)
         add_mannequin(cr)
+        # Hide standing mannequin for standalone crouching pose figurine & elevate view for ground trails!
+        if aid == "lost_seal_stamp":
+            cr.hide_render = True
+            cr.hide_viewport = True
 
         if "figure_json" in a["files"]:
             fig = json.loads((ROOT / a["files"]["figure_json"]).read_bytes())
             tex_p = ROOT / a["files"]["texture"]
-            em_p = TEX_EMP = tex_p.with_name(f"{aid}_emissive.png")
+            em_p = tex_p.with_name(f"{aid}_emissive.png")
             mat = make_mat(f"M_{aid}", tex_p, em_p if em_p.exists() else None)
             axes = bpy.data.objects.new(aid, None)
             axes.rotation_euler.x = math.pi / 2
@@ -190,22 +198,24 @@ def main():
                 o.rotation_euler = rad(nd["rotation"])
                 objs[nm] = o
                 cg.objects.link(o)
-            dist = 46 if a["category"] in ("masks",) else (58 if a["category"] == "trails" else 74)
-            zcam = 28 if a["category"] == "masks" else (24 if a["category"] == "trails" else 26)
-            tgt = Vector((0, 0, 27)) if a["category"] == "masks" else (Vector((0, -4, 3)) if a["category"] == "trails" else Vector((0, 0, 18)))
+            dist = 46 if a["category"] in ("masks",) else (48 if a["category"] == "trails" else 74)
+            zcam = 28 if a["category"] in ("masks", "trails") else 26
+            tgt = Vector((0, 0, 27)) if a["category"] == "masks" else (Vector((0, -6, 2)) if a["category"] == "trails" else Vector((0, 0, 18)))
+            if aid == "lost_seal_stamp":
+                dist, zcam, tgt = 62, 24, Vector((0, 0, 14))
         else:
             # Ground decal quad or particle billboard cards!
             tex_p = ROOT / a["files"]["texture"]
             mat = make_mat(f"M_{aid}", tex_p)
             if a["medium"] == "decal_draft":
-                bpy.ops.mesh.primitive_plane_add(size=14.0, location=(0, -10.0, 0.2))
+                bpy.ops.mesh.primitive_plane_add(size=14.0, location=(0, -10.0, 0.25))
                 o = bpy.context.active_object
                 o.name = f"{aid}_decal"
                 o.data.materials.append(mat)
                 for c in list(o.users_collection):
                     c.objects.unlink(o)
                 cg.objects.link(o)
-                dist, zcam, tgt = 48, 28, Vector((0, -8, 2))
+                dist, zcam, tgt = 40, 34, Vector((0, -10, 0.5))
             else:
                 for k, (lx, ly, lz) in enumerate([(-6, -12, 8), (4, -18, 13), (0, -24, 10)]):
                     bpy.ops.mesh.primitive_plane_add(size=7.0, location=(lx, ly, lz), rotation=(math.pi / 2, 0, 0))
@@ -220,12 +230,23 @@ def main():
                     for c in list(o.users_collection):
                         c.objects.unlink(o)
                     cg.objects.link(o)
-                dist, zcam, tgt = 56, 22, Vector((0, -12, 10))
+                dist, zcam, tgt = 50, 26, Vector((0, -14, 9))
 
         bpy.ops.wm.save_as_mainfile(filepath=str(BLEND_DIR / f"{aid}.blend"), compress=True)
-        for suf, loc in [
-            ("f", (0, dist, zcam)), ("s", (dist, 0, zcam)), ("b", (0, -dist, zcam)), ("q", (-dist * 0.58, -dist * 0.80, zcam + 4)) if a["category"] in ("cloaks", "wings_back", "trails") else ("q", (-dist * 0.58, dist * 0.80, zcam + 2)),
-        ]:
+        if a["medium"] == "particle_draft":
+            shots = [("f", (-24, -46, 20)), ("s", (36, -16, 20)), ("b", (0, -54, 22)), ("q", (28, -36, 32))]
+        elif a["category"] == "trails":
+            shots = [
+                ("f", (0, -dist, zcam + 4)),   # rear-high view unobstructed!
+                ("s", (dist, -8, zcam)),
+                ("b", (-dist, -8, zcam)),
+                ("q", (0, -10, 42)),           # top-down!
+            ]
+        elif a["category"] in ("cloaks", "wings_back"):
+            shots = [("f", (0, dist, zcam)), ("s", (dist, 0, zcam)), ("b", (0, -dist, zcam)), ("q", (-dist * 0.58, -dist * 0.80, zcam + 4))]
+        else:
+            shots = [("f", (0, dist, zcam)), ("s", (dist, 0, zcam)), ("b", (0, -dist, zcam)), ("q", (-dist * 0.58, dist * 0.80, zcam + 2))]
+        for suf, loc in shots:
             aim(cam, loc, tgt)
             scene.render.filepath = str(TMP_OUT / f"{aid}_{suf}.png")
             bpy.ops.render.render(write_still=True)

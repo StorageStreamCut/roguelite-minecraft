@@ -83,10 +83,10 @@
         "bbmodel": "3918282197ddf8f6b8b7d2f5e227df3ab1b9bd99093175c248be0968c7becd82",
         "figure_json": "03512c177f12cf5b050d76d82ed1f7b80c1e0ef1fd757df6ba06bec45c60a14d",
         "texture": "cf198bf0a3d3a81f758355e33e0aa8ebaf1836ed0f1927a86d3ed4608a1da72e",
-        "blend": "f9c1a2462e0fc12ba32792b205cddf2e3539d1e39f49c22898c9de7377ea0bd6",
-        "render": "0506fc8f6f7757788785da1d6255fcd4a122d0b41b74fa05b74735d460436b67"
+        "blend": "f87594c2d39a68c6a235d6f7099f230a99c27100777d23528a781092f964ca39",
+        "render": "1bc820bb9e1fd4298688d87665df355930d23686a066516691ca1e143ff855ec"
       },
-      "blend_bytes": 105845
+      "blend_bytes": 110089
     },
     "banner_shroud": {
       "batch": "C1",
@@ -113,10 +113,10 @@
         "bbmodel": "a27bc67c32309284b8e98463a2347135f080d5dadc3fd661d67720abab16631b",
         "figure_json": "c0ce67e3fc04330c269368f444af3eca3b35cd754dafaab662f94e8cc8fd4e42",
         "texture": "313bd27d34671acd13576c02b66e79e73b725627f7f9ab313f40132315eb2902",
-        "blend": "0ced372ee302ddc9d1607ca621a14c2fd70fae48e491a692d1c3c1ba497936f1",
-        "render": "edc7fec039febcba27f0473b17528be4e782e472acad3946e023c85ec576b006"
+        "blend": "cf1272e2dec835094ba53dde314f5a7c2b83511c5e2a077449609f27a20e9550",
+        "render": "a6690a24515416e490669135789f270a375d95535f457dd80af9117dc74330d8"
       },
-      "blend_bytes": 104561
+      "blend_bytes": 108749
     },
     "pelt_strap_cape": {
       "batch": "C1",
@@ -143,10 +143,10 @@
         "bbmodel": "3f3d32c03676d0b6717ed5509ee4793159fd51675534c3e0f62c9ab91adeacd1",
         "figure_json": "324039847523c092797855196bc07cbdfb28e9c25faf3c060757befd896f1a85",
         "texture": "7aed75ee3cd42b96efbd06178f4968516a73341952f64e43bf13408b0b75c08b",
-        "blend": "561c96c0cd340db4ee341599dba959f55364d5e59f9b388e05a0b8217a7fa66f",
-        "render": "155a29b9ab09af6d0ec9bf16b70cc896a0b5c8e0aa96fb85c959b000a6fd331a"
+        "blend": "01d2f8f7f51a70aac90aba32fff8497d1bcfb494bdfacb09724dd0f205fdb47e",
+        "render": "ee9c368b81bbe0a8fa21b4c4d0597f0f9148e93c13448a6a53dba81c1354e945"
       },
-      "blend_bytes": 103987
+      "blend_bytes": 107954
     },
     "inquisitor_scapular": {
       "batch": "C1",
@@ -173,10 +173,10 @@
         "bbmodel": "77ad574146fcb9a5236f8489d1be72408e8ff91851957a65f561abbb75b11dd0",
         "figure_json": "af60c98a286782cbf13a4281a957a539df295a5eae299b70a0c837ea91fb522d",
         "texture": "d30d18b65130c4066b5760592a74a9859788423111504b9d992626887f5a7a7d",
-        "blend": "2eee333afab0514ee093166dc1ce9c4e1da81c303a5ecd08a91ae3cf380a6f11",
-        "render": "839040430c53199461f9dd2d785f82786f64f81a97c50cd4597cd0d91bdc407d"
+        "blend": "397bb5b0f5ca9839c71189f013bee927cf942c96fdb3df1f7d1da43933e2cc9d",
+        "render": "21cef9fc14c38579eca01b5137a2f335725f68d1e1d9fe0db1cd4590148a27ad"
       },
-      "blend_bytes": 104770
+      "blend_bytes": 108639
     },
     "moss_draped_poncho": {
       "batch": "C1",
@@ -203,10 +203,10 @@
         "bbmodel": "efc61bc0b7d17ed59e0336119be915ebda1729a1bb8282b265f23eea14f42c05",
         "figure_json": "1a4ed75a86fdb0dc5545d31ef00993211f55ec250c2585934f97300f4084daef",
         "texture": "e6bb168d71152e8f386d888955ac16416dc504ccdf06b7fa2dedbe629eab7455",
-        "blend": "6f1b92d275e14acf0044e5cd5a85b0758dce416e05b380251d842076d17fe64c",
-        "render": "e5e83991628601b27650d787e308ca4c4585f75def482e84d48c5ea89d2caf15"
+        "blend": "4e8fe60f300c61ab1195a2cd823f81c5ad7a165b530b22e5671b521b206e57a1",
+        "render": "084b1f9e9aca2f73896ae9dabd64544d811be4e9525a52106c88b8245256392e"
       },
-      "blend_bytes": 107016
+      "blend_bytes": 111011
     },
     "pharaoh_linen_stole": {
       "batch": "C1",
@@ -233,10 +233,10 @@
         "bbmodel": "69a554dd12d99537eeaae78a59d09f449bee9a93c2354c2a49b89ea592f5ad60",
         "figure_json": "056f1ceb0ec274696a094133344815a05abc79506afcecff12f07f137ef8a00f",
         "texture": "3bb627c6458ba98aeed071d149fbc004d049a7596101df64f9194853c604c7b3",
-        "blend": "29c1d729932da017fff6e211ab8f681059f39d7bde21e982f49ae27c16baa95f",
-        "render": "5575c43275b88083685174d1e437910be4169eb8b7889dbde1127d2b0c09660d"
+        "blend": "b23da9af5b9e98f006a9afffb5ae2c792ce503a5b9f748ceb09d16fb1cb62a19",
+        "render": "bf41b94b829afd5575f004b7d766d8f52120e83e563348f652cb21e725e0a233"
       },
-      "blend_bytes": 104971
+      "blend_bytes": 108909
     },
     "ashfall_scarf_cloak": {
       "batch": "C1",
@@ -263,10 +263,10 @@
         "bbmodel": "ffa456c7c72fec6462a7df7b25365f28b5e61668dd591a00307c9d04296287bb",
         "figure_json": "c05ad38a219c4b2f9f12b2f32e03e29ab53133cb7603ffe62c632437aa1b3880",
         "texture": "31fa9d898c4aa0bfa664b3af9dbe71f0ba56b8e8ef1b467ed145f9e333ef1c54",
-        "blend": "a046b286b49746e1aa4fd425d95868ab2e0c0ff8b7f44ef3ae60b9f5e3369b2b",
-        "render": "2e8399f76dd899b1bae1392d0b164ba434ff041888e74358907c2b7657ef2471"
+        "blend": "9a21516fb7eaec5759f795db065fe09bc6a0f1f4a9738b848e13b0c1d8dbce38",
+        "render": "c5ba8d4edcb7cd1e44d6523e5cb4b7ad3cd8c668612605a31620c2d9d8bd4d25"
       },
-      "blend_bytes": 105333
+      "blend_bytes": 109415
     },
     "inquisitor_cross_rack": {
       "batch": "C1",
@@ -293,10 +293,10 @@
         "bbmodel": "60209ff8d2fe67fdaca22f46fc74960f3a35ca2286ccbd57fbf70563b742878d",
         "figure_json": "d634061b26b6246f6a182aba1d74ca37c42b3510e9bb554b1f02f14692ddd7b9",
         "texture": "2d5e035fbfe1f969136998209ce4311590beb13191be056db180ddece8cb701e",
-        "blend": "2f286999bdafd773f7e10d9c2a2bf44a64d10f146ada948347af7dc47a6a9645",
-        "render": "9679f4fe7c8a7292706a8289529d543d279a1515398d730caac6fd76c87f501f"
+        "blend": "4923de255c7cbe54373ecf5c409266375636170f2eae45f2c811cdbb6cb307ef",
+        "render": "a04762eb2b968e2cb62bcc9126ba46c5c8fd99de1c6dd8a2e85576a8dc8c4e2b"
       },
-      "blend_bytes": 102705
+      "blend_bytes": 106778
     },
     "sunken_anchor_rig": {
       "batch": "C1",
@@ -323,10 +323,10 @@
         "bbmodel": "715df5b9d2313c2a87adc36de71a4d949b5efba644518d6414b4b4ee3fe88885",
         "figure_json": "3de6cbd79a4d7f6c29a59abcebdb0eae896f25edc83eceb6ad4c6791a9e5faa3",
         "texture": "50e842ff8f429e8c6fed256b89ff39937c251e38fb54c09cd136d687f9ce2c41",
-        "blend": "a2a268ab5c2b7715560a2a978e918633264560a1448fdd0d2af4607cef71e09e",
-        "render": "d1784acd5168d68fd151fbbe07b448ecbf82b7c84e06fbae6022b439fee5c271"
+        "blend": "3cc3f54760abc08bd85d4a7fa14a1f0a9ed5d85eeb0702bd8e34669ddf2e71e6",
+        "render": "1a23fe4a639189782c3617ddb83a551e5c04745166f6e725c76118f8cccd1e86"
       },
-      "blend_bytes": 104665
+      "blend_bytes": 108626
     },
     "coffin_lid_shield": {
       "batch": "C1",
@@ -353,10 +353,10 @@
         "bbmodel": "690ed422444eb77e49740f601aa252b09b3d5676e602d756805c158260bb2145",
         "figure_json": "364b73b1cb752ddd3eef8c129abd2d5427cdc0678d4227a4ec64fadd32f8410d",
         "texture": "b6dfb6f5b878aa046e813cce9303ac382fe29b302b02976196cb7062c02b7a77",
-        "blend": "1201734eb7df0fcc72fe28f3d9cc5522c66ca73488e02013c609ed0e09012734",
-        "render": "d8d56b9245213a0f84d1535b71c76aedc1a781bb6f9891132948e136f22d357d"
+        "blend": "4442197b9586ce0b4aeefe8120a98f7498c59c8887e11e2b12f77419d0221180",
+        "render": "b99776ee78fc0d3e00a7db9241b36946f1a93170eb1fd4f1224d36a45895d472"
       },
-      "blend_bytes": 105621
+      "blend_bytes": 109715
     },
     "ash_cloth_wrap": {
       "batch": "C1",
@@ -383,10 +383,10 @@
         "bbmodel": "32a23e8e80b509b6744a9c4a10ca93a9596294ab11b5abab943ca2a4d6ffdeca",
         "figure_json": "a0ef1a52d36e634d1560651fab8290b9c91f5a6cb733e1cbc06956a3d6dcf64d",
         "texture": "944dc0e1adb42ae8e99fe10c4c7f7cb3ed616542a09a736aa6d69ad969d83ae4",
-        "blend": "c209760cff83e00e7126315f1d821fcd910f1145e1097ab9dd88bab72c477e5f",
-        "render": "5abb14783fb0b54121f57a368fd46db208be3c877dbba6203913f552417ac49d"
+        "blend": "be25c28c691b3d39bb5b606ddecd4b6f58a834150172919f45517e6acfe476c8",
+        "render": "893735d00cd8e8f8215d5a2b63291d007e66003be08c6ff8f4a0a83c3a22d68e"
       },
-      "blend_bytes": 101632
+      "blend_bytes": 105654
     },
     "carved_wood_stag": {
       "batch": "C1",
@@ -413,10 +413,10 @@
         "bbmodel": "ec88a095f8988fe402a3a238bd562fe9d2f035df011c9467efba8012d96d2de9",
         "figure_json": "73caa2b035602ce7606323de85c03ae850f2dbc0984d4453a377f08f732ce9e3",
         "texture": "90f38522d9a5aba51abafa04d113eea8cb7ef01589c18c54b52b37f6b0ca4c3e",
-        "blend": "9ac8f892693fa4c973cf704e22f128bdd11ecd471eb4955ba7bd56caaf20fd7c",
-        "render": "6e549e0812ec4765167d9c6a32af791754cfa5c1df023fdfc0d139cde96fad93"
+        "blend": "6bc8afc855fc70554e76d096312ba1227dbea4d47efea460465a3b74a15739f5",
+        "render": "255a917c2f619c4082bec7af6fe537ad379f544dfca1f77954ca157077ab0ced"
       },
-      "blend_bytes": 102275
+      "blend_bytes": 106328
     },
     "skull_jaw_guard": {
       "batch": "C1",
@@ -443,10 +443,10 @@
         "bbmodel": "c29f44aa3cb56436fffb027b65631547bb8a7fd3162052057d75aa808318d405",
         "figure_json": "701ac30455d70fb61a1ca858cf9933c54b6fb7ac7c610263608112f4c5c91f0e",
         "texture": "5941f7b285f608a0ea268af2c5b57a0f928f9ef5b58e018669528cf550769e81",
-        "blend": "7371dc659b03773e2d240f0476abce792dee42acf03c823ada92a7febff5fa54",
-        "render": "69ef284a9aed55809ea5ee783d65d0951b63ff418110c6d65e1908ccffe5f14a"
+        "blend": "9da2613152062afd9b8e119b2b9e4f75c15c6d0be9a1876f8c8605b32e7a3f66",
+        "render": "afac6bc46ffcec280675474d68f238a04db4daa32c7d360ff46a5ffda9c072bd"
       },
-      "blend_bytes": 101592
+      "blend_bytes": 105515
     },
     "iron_cage_muzzle": {
       "batch": "C1",
@@ -473,10 +473,10 @@
         "bbmodel": "faab589d72a05fca9648eaef99d4dc9d420f1cecf308d8dfc57d9b5ad58dc2f7",
         "figure_json": "4772dafc9fb043149448797ed4da94b420f99b5653a8f2f4ef253b971714236e",
         "texture": "0b47508463769451663a532daaf4d61d0d28b50938f63ad69e79071b575bc152",
-        "blend": "c08f19eacd5d2eba7696be6dac7f68e6d73f21bac83d978af832872fdd90f5a9",
-        "render": "8ca2212824439aa4b70b4ceccbdf87fe4d059706acede9e5b1294621214f15b9"
+        "blend": "67d8a9e4849cca3be92ad717e053d38cd5e403d7480f16e782cfa25e7ff7ccb1",
+        "render": "3dd65cb37d22fd4b1ca307540695e1ed53e8ada0aa6e9efc9f47cca4c99bd2a3"
       },
-      "blend_bytes": 101256
+      "blend_bytes": 105170
     },
     "cursed_tome_guard": {
       "batch": "C1",
@@ -503,10 +503,10 @@
         "bbmodel": "8abb2767490f939b2502b91f97c5905b51b22d191a807acf81acdf82fa76d32e",
         "figure_json": "0e3e6aba24b2a99b552fb0c6c03829f42d8a4672ccdb847ab15c8e5f49bff7b5",
         "texture": "9b8fdfbd17e5c867ee68c07cbaeffb0e14964f005a3b26e75e1668767c53a618",
-        "blend": "f9c33a9b2970f86bc051158198c9c857e3a9c1acfc9db8b6b6ac9f4c238a3f5c",
-        "render": "1ea4f0c68af524702d8f1cd6b26e450044ce165243e2aa5d07e4fb76d8e7dd20"
+        "blend": "9f7d80bd460eeaa931749dc0e65852a45d0549690dc19b91739e1e05ffbf6cb0",
+        "render": "e5f94a800074618fbfed15f3626830fcd781186520696126bca54fd8a11746ea"
       },
-      "blend_bytes": 102635
+      "blend_bytes": 106620
     },
     "frost_horn_spaulders": {
       "batch": "C1",
@@ -533,10 +533,10 @@
         "bbmodel": "b14687597b241ff466026676968bd8a45a892b69d82f7a7f6babcf5014d02409",
         "figure_json": "cad2d503fd5a5d0daa8b9f1102b2d3bd202933ad7490a771401b4f5169c1d1a2",
         "texture": "d4ada9799089c479190ff46129d166c0b0d2450977de65a0e006a62f18b8706d",
-        "blend": "5345fcc7d2f1b1b6d2c2903931b8f4299adcc1fa30553756e31d928a9020a619",
-        "render": "c8a9e29ea2bccb4f35bd035af22b0aaccd702458ea3fc42726c5888374f997bc"
+        "blend": "1914654337dfb7a555be61e5ca59feeed17b79b0588e75df8ab2a458b7179104",
+        "render": "2ddd820557a0a4fad36322d53ffe29a066d151a80da169fe608ff87798b68ed7"
       },
-      "blend_bytes": 102968
+      "blend_bytes": 106975
     },
     "inquisitor_spike_rail": {
       "batch": "C1",
@@ -563,10 +563,10 @@
         "bbmodel": "58a5aada39cf203fe076eaeca4aa403f40cfd85338012c63988c85dc4339e9f4",
         "figure_json": "7bf1a783fad600dcfdd73130f81c6d31e3f249d36fb4aa9b369a8e6c751f8b76",
         "texture": "e8cb1af4a41c1fd2f8c512b8ea11aa227d9de7483ffff7f0eee9b5975c62ef1e",
-        "blend": "f536625be6045fa75e4dbd7fff5b0e6f6679754458ba8ce7624dddbedff61dc7",
-        "render": "170a5f7a7682fd8247d165ec9aaced7797d25f92036088c37648f6869391837e"
+        "blend": "7eaabbaffb716123fd55373301c3a36e62895687a6c4eae1f510d0d91f41707f",
+        "render": "fa8ef63172fe3dba12ead3761ea881ac164f9632072cd0f8c92236ac092351fa"
       },
-      "blend_bytes": 101406
+      "blend_bytes": 105361
     },
     "ash_bandage_guard": {
       "batch": "C1",
@@ -593,10 +593,10 @@
         "bbmodel": "caa1ac1f89ae8f93b4ed414a9d92b058856574dad119c2b4917cd7c92cbb55d6",
         "figure_json": "69b4392345c12d4bf6cad7f485df9aa57244060deae7083a7d2f8987c0155df6",
         "texture": "54f4ab989e9c3822ce86ea5672a487331d43b89138649c040f8bee901b8f8b7b",
-        "blend": "f131571f89288b61d38f7ba65e84593466c440fa79ee5bcac6000753e89d2677",
-        "render": "27e8d47c6c781115906295401b029e95e0f7f35931417a82dd86c79a09b58268"
+        "blend": "605d9424ec36eaa9ceb2a88aa2c7f0aeb0ce8db734b9031a5f68181050282cc9",
+        "render": "421ce7276e92f5d3f0243925f14534f28eca69e0b279aad7ca67082530580fe5"
       },
-      "blend_bytes": 101886
+      "blend_bytes": 105951
     },
     "eclipse_hourglass": {
       "batch": "C1",
@@ -623,10 +623,10 @@
         "bbmodel": "6ee841a0a7614e61940519fa48cf22b3b48f7c84e157185b4a0df6e338c1433b",
         "figure_json": "060473e17b69293b85d6947a601df3d5a43cd2bde340781085f4d7ee5a8755c1",
         "texture": "90eacfd78ab206b81ad2ce071c2e5973706de94f45f7c1aa27348cf805de3cad",
-        "blend": "19146e2d9a242ac2ce33a639978614706c45054b05d34d30bf4e8bc7b652870d",
-        "render": "bb09b091bc039ac3fbf6ce8c3b692f6761fc5f5aea20fe33792bc65aa9c4401d"
+        "blend": "6005cc64528c1dba06bc815d5f4d41250e5ba9f2da39b2111e3a1c4f2df5d5df",
+        "render": "7197e037cc6677647de794f9530b6b809e4df897dcf1a64e28abb6772d1c43c2"
       },
-      "blend_bytes": 104272
+      "blend_bytes": 108289
     },
     "frost_owl_automaton": {
       "batch": "C2",
@@ -653,10 +653,10 @@
         "bbmodel": "73d6a29d6eedebf9775421b9eb922e95b471d0ba6b64300f3b6ef2ed2423cd62",
         "figure_json": "e3efa5a78786f1a58de809eba443942fd359996ed2eceec3bdc115b2c431128f",
         "texture": "808428a750107e9f0164f4ad9ed529a911c463be814596d60d0d955097562430",
-        "blend": "ad734601ff2c108e7270874d66a1efa4f8336a13d28853f74372ef430a0b7775",
-        "render": "650089342d42ab7aa5ad24abae174f12c34b15034d8aa57abc75de2d4e337945"
+        "blend": "bdee072a701f324ef3f4908eed2716dcaaf27dcf6a336ea10bb40a7eec1c6cee",
+        "render": "11f33e67f6e2dd77680f4e32397ef946cefc4bd3511e4be99e417cc78722f298"
       },
-      "blend_bytes": 108565
+      "blend_bytes": 112593
     },
     "bone_moth_familiar": {
       "batch": "C2",
@@ -683,10 +683,10 @@
         "bbmodel": "2ab3ca65893bdfea3c2f79c99017c5ecbcf46d86aba0afd5b270ec1f6979728a",
         "figure_json": "de8e556ee2d465d057422ce1f2d4e2c107e31697d162bb0eefb8be438cbd9b9c",
         "texture": "420128228334cd943d5354210fb2feb466ba24074429d31cdedc5af2b5b9cec3",
-        "blend": "010ec445cba56dbcf766fc07eedf9976e8350acc9be8fa5e5d5ea91227a497f4",
-        "render": "b30760472d69f202b4a382794c3f7305e7c152697a5f3a1e2d8d2ad8219f460f"
+        "blend": "5fa7a42b25a29ce4701f8d890317280bf9d0ec12fa7bd54d6e7128dba43dd68b",
+        "render": "1f35c4193e228bdaf1ddef1f36a59fecb674378ee008516d2d85790897fc9935"
       },
-      "blend_bytes": 105587
+      "blend_bytes": 109753
     },
     "eclipse_eye_orb": {
       "batch": "C2",
@@ -713,10 +713,10 @@
         "bbmodel": "91db2b1fd8ad3bdc4e1e640f31a105f2e4e31ddfa7340a74bc943fcfa3db47f3",
         "figure_json": "de601f85b27a4c835665318f405b5fb491514c8901f688340283d75aa6cb9225",
         "texture": "ae6e170cd1d10cc43c77091d651286466e65ce3c1a4fb160b03fd93459eebf80",
-        "blend": "ef22f280ee24aee6f7c41025c019a5d65ed0aedd3c930845d909e62ed2eb453e",
-        "render": "1c720a1ded972b7b626e109cff01ab1db137e987b056e3c5081999abdbc2d64a"
+        "blend": "976ecb6555613b0bd034894971a2693783165df7594a9bee72dd652fbd2c7c7c",
+        "render": "61dd65ed6b3f613b3a042cef07fcd2fa100075f2298b4ec2aee7f5ca60a7b898"
       },
-      "blend_bytes": 106277
+      "blend_bytes": 110094
     },
     "sand_scarab_drone": {
       "batch": "C2",
@@ -743,10 +743,10 @@
         "bbmodel": "3274a7b42f00b36c7147737f37dc133dc452ac56f9737f8991375707c4ce4164",
         "figure_json": "5152416e76b680c14312ef9e4bcaa0ea9a8441822c9b7da6f7cb6c75a71ba488",
         "texture": "9fa5b22ff8a52f9ec5371293cc21a5f2969f595c4b995eb0edfdec1a1df54723",
-        "blend": "69f71d0ac09a655774c2e594e929caa339c964762a698730eed5e1559ce82f47",
-        "render": "11a56a2079e840c9725ead9e6f3e4855c1d6ef99607aa9b57fecf1b7f52b0e21"
+        "blend": "8197c3b5c4f349b3cda07636f2da770b14f646353cb280078f45a375aebd2509",
+        "render": "d0623a67bf309c53b4968ba3aeeb9faf312d7bd359fb6ce44ef2708b37822e11"
       },
-      "blend_bytes": 103185
+      "blend_bytes": 107076
     },
     "stone_glyph_tablet": {
       "batch": "C2",
@@ -773,10 +773,10 @@
         "bbmodel": "f732f4fda7befa6c1b86315920fd7fd5eb1f9081303e1a7e2e2009016ed1513d",
         "figure_json": "9259fda0d8bac1d3f28d8afd7d66b2639622da96eff73f17a5e85db89e4f468c",
         "texture": "e236fb839757cfd1ee2a7f3f614ab9ec0944987fa45232af8bc3f27fe2ce68ec",
-        "blend": "45bcb117cb8c0f7026e9cf21fcccb7ed5295cb8b1a5ef12d828ae8ac5b52cfb5",
-        "render": "5f7027a757c7c3d3cd161491c807cad24137e8a90d75c9d81e795ae78eba9ddb"
+        "blend": "66a0a9ea4ebed20c963eb05ac1455308095f63eafcfe0e6c74285e5cc9c95dc7",
+        "render": "f13314f72c46eac569660ac6dac3cbfbd9205d9dd488331f25f463d425d12af1"
       },
-      "blend_bytes": 100679
+      "blend_bytes": 104665
     },
     "armored_bat_courier": {
       "batch": "C2",
@@ -803,10 +803,10 @@
         "bbmodel": "4606fb1bcf729775ccb1c43c8e96f9234c5002c27f51d67e6d4710f7336407a2",
         "figure_json": "ca72c18e6551d4bea8858bcb34d884fb8f09334c040f6d887c32ee76cf2e4aec",
         "texture": "0fa353e6f58dad4ee8e3c91b1edeba38e20ca56c389c8fb8b8b602ff4ea483c8",
-        "blend": "3aa8d559e14b04314bdcd7ab26fbc59d7b24d61a86bb6c7c70c5b16bac168a61",
-        "render": "97203391690957e0d0e263e01adacb91860cf92c5b19e815226ed823d2e6ce49"
+        "blend": "a5a4f89a6e8cc222d187af42ea2710a660f98405e99a9992ebcb39cf258a020e",
+        "render": "4146e50fa27a7e6e9d16a5ece82ccaea2f611fbd2d5c67b7fd5a0ab68edbb128"
       },
-      "blend_bytes": 104034
+      "blend_bytes": 108117
     },
     "sea_shell_sprite": {
       "batch": "C2",
@@ -833,10 +833,10 @@
         "bbmodel": "5015d63ff79a66a5aee611e24f2720cef36947439c572f701e899cc772a2653d",
         "figure_json": "50c51bac38110c4f5cfe0bae75f035f08ac874a3d4ab776e42f9f4f8507471c0",
         "texture": "e969e9b3f25ae9ec8706d2908ee4c808d1a82567fa577c797e8ffc3fc2cb1cf9",
-        "blend": "e3552f08c4f75ba1698e15ddc26818a48cc7cd2d512fb9c955d9edf8841defd8",
-        "render": "6f67237b354eb7f274bea044adcb247b7e17864f8b5dca33938029bf95ca9e79"
+        "blend": "99b0dd01e7aaeb3960257bc0de737cac18936e0984bdbdca3582d05e8bde658b",
+        "render": "e04f7fecc3d9783d9b5db5b8fb71bcc1f9b02a7bc81b793a279d10ced1948cce"
       },
-      "blend_bytes": 100803
+      "blend_bytes": 104818
     },
     "inquisitor_wax_wrap": {
       "batch": "C2",
@@ -863,10 +863,10 @@
         "bbmodel": "caf0c79553f0bf56f64cfd158377aaf95607f0b8e946e64a7a9827be39ae776b",
         "figure_json": "c2cb1cb7c35d4eb8ed21f1f577d210994b0082f9f5a812d1f85ce372d056ca5f",
         "texture": "865eace467e2e3d96d01ba315a3601ddb36694c01f428cdb448081b9beb838ca",
-        "blend": "afe31e7219145864c91beab65bb30d81366bc97cc082214080dd8cb3294c4f2a",
-        "render": "cda9480ab3b4b21e453761a9b69fa2d53651ce7a6fc171011a265afc7c20875d"
+        "blend": "6da323c19e9590cbd4ef665d7db680d3e7bb0fbafa5b589236b1cd2404ae4477",
+        "render": "86afa981e7dc18b55e8d893dd0ede9c7c3affc98296d8c9205dea311709b78e4"
       },
-      "blend_bytes": 101472
+      "blend_bytes": 105602
     },
     "lost_seal_stamp": {
       "batch": "C2",
@@ -893,10 +893,10 @@
         "bbmodel": "b93504eea3c14e4def8fd4cd6cb0ad1552e9c4e7fbe3def9c503d2c65b03fce4",
         "figure_json": "3967dcb78491d9085f89ce3362f62832b85f5eccdda2650d11b6e713ebce3ca3",
         "texture": "823f223766400a7f1867a702e1d3285fff3b9156007a352b12079064142cf105",
-        "blend": "1d647f364bc372a8a70e25b9e7724b905638ef010a95c8cce43489091b727d22",
-        "render": "3ea3a64e9c15876fa0040051b90638b0913ed13dddc97c09d3185d5e166b68d1"
+        "blend": "8e234940bf3f4b270c752c0b4a5d2a168bb03d62ac90e4c6542a940ddb203e2b",
+        "render": "4cd2b18e56b8bbf699626141143ef741314998433a4ab297169b83ebf3d3aa06"
       },
-      "blend_bytes": 120446
+      "blend_bytes": 124365
     },
     "frost_shatter_print": {
       "batch": "C3",
@@ -923,10 +923,10 @@
         "bbmodel": "38eb49ddd2b07273ff73dcdc6911866493547375575b00ea7ac20ab4e3f8982f",
         "figure_json": "785b60cb07a9f537377664fca12a492d4e7f85d9bf7e24b1f668fba6285929a1",
         "texture": "a3440663552b71fdcc60e312b61c6c8e919477475f26679004452052a3063d00",
-        "blend": "280f7bc48fbcd0e4a81baa5eec4a95ab3db18a64a381746665fb2927a8c09325",
-        "render": "52a353070578c41759487b3b81cb006a881c73c538972050cd75db6008d474c4"
+        "blend": "15f462213194f890a174d8801d020ec4fed0f7b4deeddc6e2c2472fdd0a68c8c",
+        "render": "45fc821779fb3dc9765dac890672853a4bd157db21ca054c80267bc8e85b7e9c"
       },
-      "blend_bytes": 100075
+      "blend_bytes": 104108
     },
     "dragon_scorch_claw": {
       "batch": "C3",
@@ -953,10 +953,10 @@
         "bbmodel": "9717b90129105ca7bfb7505004b55b94c3bfb537ab52a8e7ce872161801de973",
         "figure_json": "64176f78248bb305f8c4c9926b94c7b7e598b1f06b0b03353959c57a67bdae6a",
         "texture": "8548d9f233ca8209de97306c029e788e893d5b281d301f31fb5a80f65eff34f9",
-        "blend": "4d4798de43714ec59a19488d0f8d5592aead3968566843125c46a2e1c5b4de2f",
-        "render": "bac3e454b775790f8037c6f0bd1de6afe265b0643eae90d50ef8e67eea70f190"
+        "blend": "8d86f933dac6ed40217bf9473a6c83aec849c2ec97d92d76b2608d66682f4eb3",
+        "render": "02faa090322df160d4c4227264facdf8c8779a190657de491d1d8245608dce27"
       },
-      "blend_bytes": 101450
+      "blend_bytes": 105490
     },
     "vine_thorn_echo": {
       "batch": "C3",
@@ -983,10 +983,10 @@
         "bbmodel": "47c96ae02d55c910c51d41d8c25f044b544ec3a60638e5e8e34e6f72fec6ec9e",
         "figure_json": "0abbeecdb723697002a46a63c56a98477da78ec14e117a19f920e153c0fb72d0",
         "texture": "a2e74f1b97e57a12df55aaf9aa51d617dc2fa09a71357c30ad18a088abd77956",
-        "blend": "114c66370453338427cde9eea5392205ef5f57d29eafb93ca47106a653b22214",
-        "render": "60bba64b36d5385b1032ca0ae80d22b0bf3cc9ef728d0cc9ae62573f2a956130"
+        "blend": "25d1fd516ac82ceb39d2adb30f23412d1e5305a45ebd718f86696034507c4e8d",
+        "render": "67639de4c54649aaf0f961316dba2de01096dc43a4b355ba93808d8d2d63ca89"
       },
-      "blend_bytes": 100061
+      "blend_bytes": 104066
     },
     "archive_ink_steps": {
       "batch": "C3",
@@ -1009,10 +1009,10 @@
         "bbmodel": "9567fe48b2a18362830cf4be2edaa914e413825d8674ff82bca4356b4d255c0f",
         "spec_json": "52408289c618dd3e04e48055bdafaf4305d6cc978d66a8e73f980491ffa477d8",
         "texture": "3a02590b23b952dabe57b48e1f18e35bd072ae6107ac2195160bcba7e0f0537d",
-        "blend": "f3a9c4d6d68b6f8dcc4f19c472980c50e04e594eda8beb5eea965cad08eae240",
-        "render": "c9be0cc4b8aeaafecadf7d240749032e4491c9f97d78b82432e871a3ca0ca123"
+        "blend": "1da03d15777a5b8c0c551420102f2e09562e3d170a2c4af8e3143fb7892333f8",
+        "render": "257d6d87d8e21ac7fe0fc7c250e68cb4ebc54e0289f3e073e9d00d30edb7dfaa"
       },
-      "blend_bytes": 97176
+      "blend_bytes": 101130
     },
     "eclipse_crescent_wake": {
       "batch": "C3",
@@ -1035,10 +1035,10 @@
         "bbmodel": "9f2637396de2c8d7045db1e7cd559b8103a816caa0be3e05a2eb305755e9e7fb",
         "spec_json": "9a49b50f6eb6aa51639e43017604c07d9d282e533c6a884843aede1b1a1aec2c",
         "texture": "ffc2253bcd9804206b624c4d1bf493991a172c024bd593251454df22f82b3474",
-        "blend": "21f7e06d3c6756a398f493db74579afc4e09bbe3ef66298f7c0a9b712ed9ffbf",
-        "render": "8e0bfd2a4b5c655088f05b89c9cea94133cc4778c0ccbf2dd3313bed66232d21"
+        "blend": "652c0e1fea2fea1e0881e8bf48ef5fee0ad0292073032d7eb3a36c814ce3b240",
+        "render": "67c3a5ca907cd11b40811fbd92b40c54ae3bbace064e91629eb7aa958beae352"
       },
-      "blend_bytes": 97091
+      "blend_bytes": 101098
     },
     "ancient_sand_glyphs": {
       "batch": "C3",
@@ -1061,10 +1061,10 @@
         "bbmodel": "e87d6a7a6be13d1ddebb2c3ec817a2acf7d695fe26dc61d6dcbce5039a262021",
         "spec_json": "40aa347cb87b56cdfa0789483f625f65f2daefc2f8e805cda98afee2fbc38f71",
         "texture": "0f1dbcd86d4bfcdfae68b5c9cb82be7d80ce15e4ee31cc1e619a05fe91777066",
-        "blend": "6b13a7fb4a8ba43d626cf83f9d1a9375613db8930edadf9646fefc85e12ba461",
-        "render": "dd483117faa3229b8e360ab0879a151ce55e279d18aca492d141dc625f07f0d4"
+        "blend": "fd42fda5d7f7e05a55dde298caf6050d0045ed7942de769c515da67824b0e7dd",
+        "render": "ad840e79ca1c9d6cc4a9c6725729502455dafe2fe79670f0a34c2f365bfec187"
       },
-      "blend_bytes": 96999
+      "blend_bytes": 101062
     },
     "inquisitor_wax_drops": {
       "batch": "C3",
@@ -1087,10 +1087,10 @@
         "bbmodel": "a45af88848523bfc8a88871c2f6cb747aee8f366620d385ea171e4ee540c455b",
         "spec_json": "dbbd621273cb80b6a0b6c83c3c4d3b751201be0d0ec7949c624312942ace851d",
         "texture": "652aba056b568f7cdd9cd8f5e7a25cebef84c7948151b8dfec8ed7003252bb5e",
-        "blend": "018cf5137f6236a6842dbd49baa5938afcf94eaa958a47099809c5c9c6d86ba3",
-        "render": "478f261ff540454ee7e91bca0b7af4254110469fd56ecb53e6d993d1614653d3"
+        "blend": "b4aeb5cc6d787ca181768795bf920b10d78977ce50e14334d3541a9fcfa3b41c",
+        "render": "3b5aad57e7a1be59a1ad6b55c53487a26287d51feb50aae8bfd4e08958e6dbe2"
       },
-      "blend_bytes": 97083
+      "blend_bytes": 101147
     },
     "lost_tile_echoes": {
       "batch": "C3",
@@ -1113,10 +1113,10 @@
         "bbmodel": "1431976a6ad6fefed1bb687a3cbaca7b187bb9906704f70e05cb8b91fefc20b9",
         "spec_json": "8e0cde9800ee490cfad68eac76bc8707466f544fa6092f85e5c682784bc466a2",
         "texture": "98185a04ae5c5661b8577f6cb016a10ad7d3f0007778301f0fbf5aae5a0ef714",
-        "blend": "c9a7c9ed8ff5e140b87cdf96da2392b98e51647e359b122b8d4305872132f71f",
-        "render": "8ef859e0237a43f9639faf34f39a3bd316a7a52772d9030d008754164c895997"
+        "blend": "285b2d36e4d465deaa6d768d30df2c1a5d3c1c3980f978ea707cc5a206b83b33",
+        "render": "d067c6eccb11d15746fde609ef405e520e95de223fe9254ec4492563bbeb6f1d"
       },
-      "blend_bytes": 97008
+      "blend_bytes": 100973
     },
     "bone_dust_rings": {
       "batch": "C3",
@@ -1139,10 +1139,10 @@
         "bbmodel": "d510b36e9f0fce337a319f77aeb3f7f9b9f43c0fb04c057b8f3394b996c3e423",
         "spec_json": "300bf967a2fec168268bc68dfebca853c41900b61b0ba72edde197dd69ae29e9",
         "texture": "53c56f14754cfff7a995ab88c4ec415337ffc0be94229ddf8a8b843334e27592",
-        "blend": "c141aa99f2b9779aaa4cf047602198252935ad7906eb45963a2ebc29f12e84d1",
-        "render": "c4239fa22b3db96f8738a59650f3543f0727d2f1a8a81ac9bf26b5ffc2c164fa"
+        "blend": "263794c427cd6bc69bb95cc74e4fadb16d6b8f35a00072154b5e1968d3be8e7a",
+        "render": "8b575e49b2ac8d32928742666cfa1da3bc265adc0f7898c4607734b3afeef420"
       },
-      "blend_bytes": 97170
+      "blend_bytes": 101194
     },
     "rune_chain_glow": {
       "batch": "C3",
@@ -1165,10 +1165,10 @@
         "bbmodel": "72e7d0ca6a6dfcae8dfe660603dfc7c9c811b643a67fd647062387ede4df5877",
         "spec_json": "624cfee05ff6758b00c165fc23d358bd62c0ffe024aa671ce7365693a8a74e0c",
         "texture": "adfd969af53c37683b67e996db4e4c0a1795e926b262917abd8ed8dc018cb419",
-        "blend": "3cee1b122509ef6954bde8a42dd65dd12906222638bb4957ae41446462c2b662",
-        "render": "79b39ebfa83d103a3d1afe764dee49e602ee1fe5f78953688ebf139f1c053713"
+        "blend": "36ab50282321be9bec317a8a56cf00a3286a2079c1a21fd0bfc83906035a33f2",
+        "render": "0dc9ed8d04518a6be1f89270a87930e116fc35524cdd516b1972dc44b7bad6b3"
       },
-      "blend_bytes": 96977
+      "blend_bytes": 100976
     },
     "scattered_feather_wake": {
       "batch": "C3",
@@ -1191,10 +1191,10 @@
         "bbmodel": "71d9add5a48292f62ff860f38933ceeb6643e893d0be1739aecbcf134be09ba6",
         "spec_json": "8634ede4290f2c9a857b25717d8da20f8f79bdfb7467837d9c632b49a4ae6d92",
         "texture": "0e25ab24c702f827a25e0ec5ae400426d878fe3a8e1ec98e85f4ee0340bd1819",
-        "blend": "7c04184922c7a75046e3648934afe421754ea7c7b885ef751d6fceda7b7f3545",
-        "render": "e91e7eaecb10e66acce399e5950b87a4f82d0803cae711f1c5c0b45c23b7b614"
+        "blend": "ca802eab5e7510ed7b8889e4a2d9b28d8ba788022d8709a0c97d4769925ade8f",
+        "render": "befa33a92b9232b2b539e741d434d8232d96d1b74431e1b2d8987367a427cbbe"
       },
-      "blend_bytes": 98210
+      "blend_bytes": 102083
     },
     "moss_sprout_steps": {
       "batch": "C3",
@@ -1217,10 +1217,10 @@
         "bbmodel": "98fbcb727861332a0f9c62a1a6fe65f19a55aeab612ed9fa9c2f57af5a7276c8",
         "spec_json": "2cda9593739a9048e7c9e87253075728053efa7e4bedbb1f4fa6e16875898a05",
         "texture": "1c4bdc545ea32bcaef227dafc319a28607c648807c57306d279eac6ed016cd2a",
-        "blend": "51c313e0bac6e4e7214c86430ec7664f20cebbb0d9a8c7eb2f51c8bc508c8a46",
-        "render": "eff3e5032d15a5e8dfdc6795a71ec8c9c2cfd321131f0a2babd374b9f7690845"
+        "blend": "a950b14e7597f29455cdf495f4c7848bce9e394563657e692401bc6f9d0ce7e5",
+        "render": "e44f0afe6fda08e046d617a5a6298502b87324fcbc406947397d4faf4605f04b"
       },
-      "blend_bytes": 97755
+      "blend_bytes": 101964
     },
     "star_dust_pips": {
       "batch": "C3",
@@ -1243,10 +1243,10 @@
         "bbmodel": "5045ab2316bd7edc6b5758f29703aeda0f765ca40f35c45a3165e1700cca4d7d",
         "spec_json": "fc5c5a3d6354a6e401bfda8888b716a5935c4203847aa4927dced6e651beacba",
         "texture": "a69fc91c552c6c1bf6938dcb2375efb163df056e98e08025ad4a9f428606d96d",
-        "blend": "75e85b9dc125a407109ce0e1ebd4074b750de101d68212c5a96f20ca005231f7",
-        "render": "3430d289a01d6ccd743b92b30287c58bdcedd0fc64c62f8385b0712be9113ec5"
+        "blend": "94ae705280e93051fe37e133f49322fbcadd5028ed3baae0b3f50d6f9da44fbd",
+        "render": "d16437825c21504db8fb1043a410f6d2912010c978feb0cfcc2c499949dfa898"
       },
-      "blend_bytes": 97910
+      "blend_bytes": 102105
     },
     "ash_drift_ribbons": {
       "batch": "C3",
@@ -1269,10 +1269,10 @@
         "bbmodel": "484c941f41a865a2d9f57ea9244e93f5425b62f47586371af0c1cff82910c1b9",
         "spec_json": "ef22eeff6226fdcf8a41f7d50f05a98df6bb8b4b8c6debba28fc650f778cd7e6",
         "texture": "3219be7b12a9bd1d3bfcf7eb70b7673e9d5ecbd1e8b857c8690e00f2f8ae9a3b",
-        "blend": "fea40ae471f4f2e71787fccd854a7579002938692eba2d4f60deb9c8c429da87",
-        "render": "04547cbe5c1031437f1b5d37689eefea417e645cbb06daa325648bd43cb3f9fd"
+        "blend": "f86052e4228dd05412e8c701ca7cff32b0eebfa2c64e6801522d9be28dce5f50",
+        "render": "889523be1f74d25cbf59ec6f6953081738a8da9a7c74e64779c16e0ede7a89b7"
       },
-      "blend_bytes": 97606
+      "blend_bytes": 101745
     },
     "iron_spark_scrape": {
       "batch": "C3",
@@ -1295,10 +1295,10 @@
         "bbmodel": "fc9ad8383fbf786c0950413fe8598c9cd91bce8ea54f522a1dd7718732696f2b",
         "spec_json": "3e985b22ebb02368b4d750ae17daeee062aae53350926efeec8ca2f0af562146",
         "texture": "53d2c88ca2678ae643849d7120eceb3938310cb558a04b753d9044e26520df3d",
-        "blend": "06ece81ffb05bd73c18176351a7664a266ca0d33ebf78ca28adac81293904ec2",
-        "render": "b2f4d8b11b28384145aa5bd04671589c9d8abf0f9e1818a86e40ac495603d153"
+        "blend": "de4c89c2dfe43e1245866f8acff0c0e6146c68ac64caeb6d14f340a291fbc1d5",
+        "render": "d693705883c6343c9b544ac8a284aa0cf4954e8c60d7a5b0cab039607acf9690"
       },
-      "blend_bytes": 98125
+      "blend_bytes": 102202
     },
     "sea_foam_curl": {
       "batch": "C3",
@@ -1321,10 +1321,10 @@
         "bbmodel": "11577aa0b8c27ce4130cd2e07c6c63c51d3f726ec78445c628c535964112773b",
         "spec_json": "bdf10b30b9eac835791620cfd97009cd52c37cc6e63ccb2bff3577365dd74933",
         "texture": "2ab19d67e1a833cd8e9f4730b1b84734640517106e8844cd1e03eb0c7e1ae8e4",
-        "blend": "5a62c4e1c5e18974ffcd0c71b2d77f6ce22065620782d56228bd907c80e2cfee",
-        "render": "b58322421077e2507f5ced21ce6a37480dac783d91b99c255a51d40b4c5be11a"
+        "blend": "b4ab1fbb88e2e9a1eb465c57cbaf7f16d82d0b9d9c86c95dc5ded1f64f110458",
+        "render": "dcb7ea3dd1fea72f0f8ed77a0eb61932a5d06861e6c81ed67dde0c20e6d9ed3e"
       },
-      "blend_bytes": 98301
+      "blend_bytes": 102340
     },
     "petal_ash_mix": {
       "batch": "C3",
@@ -1347,10 +1347,10 @@
         "bbmodel": "c6af2ffd94a3e2ca94a0c6818a6153fd1182898b3a87b9e272eebdd70ce693e6",
         "spec_json": "83c3fe5ecbe2c7f54c2725250ee8a517c0749e6332804449d9473786405589d8",
         "texture": "ffd16d5982ad3cb6c4a4b0f5b1c84f04c4cf2ce4c1e659255bae626628954ea2",
-        "blend": "fa05ef4a895d1266093bb94d37d580624415053cfa692b4efb100907da0a4540",
-        "render": "2d9fa895bf790127c276b5a452e063e74776afe7cb5f87e3ac466ab84a4cde72"
+        "blend": "e05e2629f4092946e6df73615e48b52e14930e8efee32456888446c86b1f00a7",
+        "render": "550f92a9f9c3cfec952b1f6eacd3d742d60d4c1e0d1241df9b715cc423892570"
       },
-      "blend_bytes": 98113
+      "blend_bytes": 102141
     },
     "moon_silver_dust": {
       "batch": "C3",
@@ -1373,10 +1373,10 @@
         "bbmodel": "45cf69ae28d6b0a9daf048a0d4e5cadb1f47b0787f7eb06eb3e5c9c391127dff",
         "spec_json": "21126a50e83de705c0922c6c327c37e06c016b325835f21c922355ba26c00b11",
         "texture": "1f15bc1795febf6e974d0a9500f245856394794d51c9e1fac0f49833c6c6effc",
-        "blend": "6d3ae7f53827c6e0dc3d34c353c40a343a3754f864797a2036d223ed20ec11ef",
-        "render": "3706fba903fad1581f262041e6c368cdd648871afa9d03222e4c334fc9e029e4"
+        "blend": "142a625e111e071e0bd46a4e72904a1c90dc53da476844ac4fcdb0d90e7fcdff",
+        "render": "c18db531daab57848c5f9f90868393a70ef35164da2d72385c11b6f051755090"
       },
-      "blend_bytes": 97955
+      "blend_bytes": 102008
     }
   }
 }
