@@ -17,6 +17,7 @@ final class Party {
     ResourceLocation world;
     Difficulty difficulty = Difficulty.NORMAL;
     long revision = 1;
+    boolean starting;
     Journey run;
 
     Party(Seat first, ResourceLocation world) {

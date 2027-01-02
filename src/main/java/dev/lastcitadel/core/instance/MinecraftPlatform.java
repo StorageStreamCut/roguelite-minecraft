@@ -155,6 +155,21 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
         });
     }
 
+    /** Only an already opened, occupied Tidewatch can issue its placed marker. No loading from a lease check. */
+    public Marker trainingMarker(ServerPlayer player) {
+        if (lobby == null || !lobby.opened || lobby.failed || lobby.released || occupied.get(player.getUUID()) != lobby
+                || player.level().dimension() != TIDEWATCH || !lobby.inside(player)) return null;
+        return lobby.training;
+    }
+
+    static Marker takeTrainingMarker(List<Marker> markers) {
+        var training = markers.stream().filter(m -> m.type() == MarkerType.TRAINING).toList();
+        markers.removeIf(m -> m.type() == MarkerType.TRAINING);
+        if (training.size() != 1) return null;
+        var marker = training.getFirst();
+        return marker.at() != null && "training".equals(marker.tag()) ? marker : null;
+    }
+
     public boolean portal(RunEngine engine, ServerPlayer player, BlockHitResult hit) {
         UUID id = player.getUUID();
         if (lobby == null || occupied.get(id) != lobby || player.level() != lobbyLevel
@@ -216,6 +231,7 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
         private final AreaPool.Area area;
         private final ArenaObjects objects;
         private final int floor;
+        private Marker training;
         private boolean opened;
         private boolean failed;
         private boolean released;
@@ -241,6 +257,7 @@ public final class MinecraftPlatform implements Platform, AutoCloseable {
                                 && role != Role.MINIBOSS && role != Role.FINAL_BOSS) continue;
                         markers.add(marker);
                     }
+                    if (address.equals(LOBBY) && area.lease().permanent()) training = takeTrainingMarker(markers);
                     objects.open(markers);
                     opened = true;
                     if (area.lease().permanent())

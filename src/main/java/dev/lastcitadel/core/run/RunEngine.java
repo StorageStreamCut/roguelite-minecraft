@@ -17,11 +17,20 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
 import net.minecraft.resources.ResourceLocation;
 import static dev.lastcitadel.api.Contract.*;
 
 /** Server-authoritative group membership, dispatch, revisions and delivery. One instance per server. */
 public final class RunEngine {
+    /** Lobby-only equipment custody. The supplier captures the exact party, seat and confirmed role. */
+    public interface Practice {
+        default void update(UUID id, ResourceLocation role, BooleanSupplier eligible) {}
+        default void close(UUID id) {}
+        default Result act(UUID id, Verb verb, int slot) { return Result.WRONG_PHASE; }
+    }
+
+    private final Practice practice;
     private final Thread owner = Thread.currentThread();
     private final Platform host;
     private final Rules rules;
@@ -38,6 +47,11 @@ public final class RunEngine {
     private long clock;
 
     public RunEngine(Platform platform, Rules rules, ProfileStore store, Gameplay content, boolean shortRun) {
+        this(platform, rules, store, content, shortRun, new Practice() {});
+    }
+    public RunEngine(Platform platform, Rules rules, ProfileStore store, Gameplay content, boolean shortRun,
+                     Practice practice) {
+        this.practice = practice;
         this.host = platform;
         this.rules = rules;
         this.profiles = new Profiles(store, content);
@@ -65,6 +79,7 @@ public final class RunEngine {
     }
     public void connect(UUID id, String name) {
         checkThread();
+        practice.close(id);
         online.put(id, name);
         windows.put(id, new RequestWindow());
         var party = membership.get(id);
@@ -84,6 +99,7 @@ public final class RunEngine {
     }
     public void disconnect(UUID id) {
         checkThread();
+        practice.close(id);
         online.remove(id);
         windows.remove(id);
         published.remove(id);
@@ -112,6 +128,7 @@ public final class RunEngine {
         p.reset();
     }
     private Seat detach(Party p, UUID id) {
+        practice.close(id);
         var s = p.seats.remove(id);
         membership.remove(id);
         removeInvites(id);
@@ -184,9 +201,14 @@ public final class RunEngine {
             return p.run.open(s, panel);
         }
         if (p.run != null) return p.run.act(s, in);
+        if (in.verb() == Verb.ABILITY || in.verb() == Verb.WEAPON) {
+            if (in.value() < 0 || in.value() > 1 || !NONE.equals(in.target()) || !EMPTY.equals(in.key()))
+                return Result.INVALID;
+            if (!mayPractice(p, s, s.role)) return Result.WRONG_PHASE;
+            return practice.act(actor, in.verb(), in.value());
+        }
         if (in.verb() == Verb.EXIT) {
-            host.exit(actor);
-            detach(p, actor);
+            exitLobby(p, actor);
             return Result.OK;
         }
         if (in.verb() == Verb.LEAVE) {
@@ -210,8 +232,8 @@ public final class RunEngine {
             return Result.OK;
         }
         if (in.verb() == Verb.SELECT_CLASS) {
-            if (!game.classes().canSelect(actor, in.key()) || game.classes().catalog().stream()
-                    .noneMatch(c -> c.display().id().equals(in.key()))) return Result.INVALID;
+            if (!selectable(actor, in.key())) return Result.INVALID;
+            practice.close(actor);
             s.role = in.key();
             s.ready = false;
             s.panel = Panel.PARTY;
@@ -257,6 +279,23 @@ public final class RunEngine {
         };
     }
 
+    private boolean selectable(UUID id, ResourceLocation role) {
+        return !EMPTY.equals(role) && game.classes().canSelect(id, role) && game.classes().catalog().stream()
+                .anyMatch(c -> c.display().id().equals(role));
+    }
+
+    private boolean mayPractice(Party party, Seat seat, ResourceLocation role) {
+        return party.run == null && !party.starting && membership.get(seat.id) == party
+                && party.seats.get(seat.id) == seat && seat.alive() && seat.panel == Panel.NONE
+                && role.equals(seat.role) && selectable(seat.id, role);
+    }
+
+    private void exitLobby(Party p, UUID actor) {
+        practice.close(actor);
+        host.exit(actor);
+        detach(p, actor);
+    }
+
     private Result invite(Party p, UUID target) {
         if (p.seats.size() >= 4) return Result.FULL;
         Party other = membership.get(target);
@@ -273,17 +312,25 @@ public final class RunEngine {
         if (!host.nearLobby(p.leader, MarkerType.PORTAL)) return Result.TOO_FAR;
         if (parties.values().stream().filter(a -> a.run != null).count() >= rules.activeRuns()) return Result.NO_SPACE;
         for (Seat s : p.seats.values()) if (!game.classes().canSelect(s.id, s.role)) return Result.INCOMPATIBLE;
-        Journey run = new Journey(p, host, rules, profiles, game, clock, shortRun);
-        var result = run.prepare(0);
-        if (result == Result.OK) {
-            p.run = run;
-            p.seats.values().forEach(s -> {
-                removeInvites(s.id);
-                s.outcome = Result.OK;
-                s.summary = "";
-            });
+        // prepare reserves the room before p.run is assigned. Revoke the whole group first.
+        if (p.starting) return Result.BUSY;
+        p.starting = true;
+        try {
+            p.seats.keySet().forEach(practice::close);
+            Journey run = new Journey(p, host, rules, profiles, game, clock, shortRun);
+            var result = run.prepare(0);
+            if (result == Result.OK) {
+                p.run = run;
+                p.seats.values().forEach(s -> {
+                    removeInvites(s.id);
+                    s.outcome = Result.OK;
+                    s.summary = "";
+                });
+            }
+            return result;
+        } finally {
+            p.starting = false;
         }
-        return result;
     }
 
     public void interact(UUID actor, UUID run, int node, Marker marker) {
@@ -305,8 +352,7 @@ public final class RunEngine {
                     return;
                 }
                 if (marker.type() == MarkerType.EXIT) {
-                    host.exit(actor);
-                    detach(p, actor);
+                    exitLobby(p, actor);
                     send(actor, NONE, Result.OK, true);
                     return;
                 }
@@ -337,6 +383,7 @@ public final class RunEngine {
         if (required == null && panel != Panel.PARTY && panel != Panel.DIRECTORY && panel != Panel.CLASS)
             return Result.WRONG_PHASE;
         if (required != null && !host.nearLobby(s.id, required)) return Result.TOO_FAR;
+        practice.close(s.id);
         s.panel = panel;
         return Result.OK;
     }
@@ -346,7 +393,10 @@ public final class RunEngine {
         var p = membership.get(id);
         if (p == null) return false;
         if (p.run != null) guard(p, () -> p.run.souls.die(id));
-        else host.lobby(id);
+        else {
+            practice.close(id);
+            host.lobby(id);
+        }
         return true;
     }
 
@@ -377,7 +427,12 @@ public final class RunEngine {
             if (r == null) {
                 for (var s : List.copyOf(p.seats.values())) {
                     if (!s.online && clock - s.offlineSince >= rules.reconnectTimeout()) detach(p, s.id);
-                    else if (s.online && clock % 20 == 0) refreshContacts(s);
+                    else if (s.online) {
+                        var role = s.role;
+                        if (!p.starting && s.panel == Panel.NONE && !EMPTY.equals(role))
+                            practice.update(s.id, role, () -> mayPractice(p, s, role));
+                        if (clock % 20 == 0) refreshContacts(s);
+                    }
                 }
                 continue;
             }
@@ -398,6 +453,7 @@ public final class RunEngine {
     public void stop() {
         checkThread();
         for (Party p : parties.values()) {
+            p.seats.keySet().forEach(practice::close);
             if (p.run != null) { p.run.end(false, Result.DISCONNECTED); p.run.finish(); }
             for (Seat s : p.seats.values()) if (s.online) guard(p, () -> host.exit(s.id));
         }

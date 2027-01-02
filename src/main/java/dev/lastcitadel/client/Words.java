@@ -32,7 +32,7 @@ final class Words {
             case RELICS -> "Хранитель реликвий";
             case TAILOR -> "Портной";
             case CHALLENGES -> "Доска испытаний";
-            case TRAINING -> "Тренировочный двор";
+            case TRAINING -> ""; // Reserved v1 value. The yard has no station or title.
             case TAVERN -> "Таверна";
         };
     }

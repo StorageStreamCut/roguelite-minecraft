@@ -6,6 +6,7 @@ import dev.lastcitadel.core.instance.MinecraftPlatform;
 import dev.lastcitadel.core.profile.PlayerReturn;
 import dev.lastcitadel.core.profile.ProfileData;
 import dev.lastcitadel.core.run.RunEngine;
+import dev.lastcitadel.gameplay.PracticeRange;
 import java.io.IOException;
 import java.util.UUID;
 import net.minecraft.server.MinecraftServer;
@@ -25,6 +26,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerContainerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerXpEvent;
@@ -37,6 +39,7 @@ public final class ServerSession implements AutoCloseable {
     private final MinecraftServer server;
     private final MinecraftPlatform platform;
     private final RunEngine engine;
+    private final PracticeLoans practice;
 
     public ServerSession(MinecraftServer server, Gameplay game, boolean shortRun) throws IOException {
         this.server = server;
@@ -46,7 +49,8 @@ public final class ServerSession implements AutoCloseable {
         var key = worlds.containsKey(KINGDOM) ? KINGDOM : worlds.keySet().stream().sorted().findFirst().orElseThrow();
         platform = new MinecraftPlatform(server, rules, worlds.get(key), shortRun,
                 (player, spawn) -> game.lobby(player, spawn, profiles.read(player.getUUID())));
-        engine = new RunEngine(platform, rules, profiles, game, shortRun);
+        practice = new PracticeLoans(server, platform::trainingMarker, PracticeRange.of(game).orElse(null));
+        engine = new RunEngine(platform, rules, profiles, game, shortRun, practice);
         NeoForge.EVENT_BUS.register(this);
         ServerBridge.install(server, engine::current);
     }
@@ -65,7 +69,18 @@ public final class ServerSession implements AutoCloseable {
 
     @SubscribeEvent public void clonePlayer(PlayerEvent.Clone event) {
         if (event.getOriginal() instanceof ServerPlayer previous && joined(previous)
-                && event.getEntity() instanceof ServerPlayer next) PlayerReturn.respawn(previous, next);
+                && event.getEntity() instanceof ServerPlayer next) {
+            practice.close(previous);
+            PlayerReturn.respawn(previous, next);
+        }
+    }
+
+    @SubscribeEvent public void changedWorld(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p && p.server == server) practice.close(p);
+    }
+
+    @SubscribeEvent public void container(PlayerContainerEvent.Open event) {
+        if (event.getEntity() instanceof ServerPlayer p && p.server == server) practice.close(p);
     }
 
     @SubscribeEvent public void logout(PlayerEvent.PlayerLoggedOutEvent event) {
@@ -97,7 +112,8 @@ public final class ServerSession implements AutoCloseable {
             if (event.getSource().is(DamageTypes.STARVE) || frozen(p)
                     || attacker instanceof Player || attacker != null && !platform.belongs(p, attacker))
                 event.setCanceled(true);
-        } else if (attacker instanceof ServerPlayer p && joined(p) && (frozen(p) || !platform.belongs(p, target))) {
+        } else if (attacker instanceof ServerPlayer p && joined(p) && (frozen(p) || !platform.belongs(p, target))
+                && !practice.permitsDamage(p, target, event.getSource())) {
             event.setCanceled(true);
         }
     }
@@ -121,7 +137,8 @@ public final class ServerSession implements AutoCloseable {
 
     @SubscribeEvent public void attack(AttackEntityEvent event) {
         if (event.getEntity() instanceof ServerPlayer p && joined(p)
-                && (frozen(p) || !platform.belongs(p, event.getTarget()))) event.setCanceled(true);
+                && (frozen(p) || !platform.belongs(p, event.getTarget()))
+                && !practice.permitsAttack(p, event.getTarget())) event.setCanceled(true);
     }
 
     @SubscribeEvent public void breakBlock(BlockEvent.BreakEvent event) {
@@ -160,6 +177,7 @@ public final class ServerSession implements AutoCloseable {
 
     @SubscribeEvent public void interact(PlayerInteractEvent.EntityInteract event) {
         if (event.getEntity() instanceof ServerPlayer p && joined(p)) {
+            if (practice.owns(p, event.getTarget())) return;
             if (event.getHand() == InteractionHand.MAIN_HAND) platform.interact(engine, p, event.getTarget());
             event.setCancellationResult(InteractionResult.SUCCESS);
             event.setCanceled(true);

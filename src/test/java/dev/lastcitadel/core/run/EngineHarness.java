@@ -54,6 +54,7 @@ final class EngineHarness implements Platform {
     final boolean shortRun;
     int grants, restores, cleanups, handlerCleanup;
     int guardCredit, guardCleanup, offerCalls;
+    Runnable onReserve = () -> {};
     boolean separateRoom;
     boolean rejectGrant, failRestore, throwingTick, rejectReserve;
     Status nextStatus = Status.READY;
@@ -155,9 +156,12 @@ final class EngineHarness implements Platform {
         this(shortRun, new ProfileData());
     }
     EngineHarness(boolean shortRun, ProfileData profiles) {
+        this(shortRun, profiles, new RunEngine.Practice() {});
+    }
+    EngineHarness(boolean shortRun, ProfileData profiles, RunEngine.Practice practice) {
         this.shortRun = shortRun;
         this.profiles = profiles;
-        engine = new RunEngine(this, rules, profiles, game, shortRun);
+        engine = new RunEngine(this, rules, profiles, game, shortRun, practice);
     }
     private static <T> T roundTrip(StreamCodec<FriendlyByteBuf, T> codec, T packet) {
         var buffer = new FriendlyByteBuf(Unpooled.buffer());
@@ -264,6 +268,7 @@ final class EngineHarness implements Platform {
     public boolean nearLobby(UUID id, MarkerType marker) { return inLobby.contains(id) && !tooFar.contains(id); }
     public long nextSeed() { return seed++; }
     public Optional<Arena> reserve(UUID run, int node, long seed, NodeType kind, WorldContentManifest manifest, Entry entry) {
+        onReserve.run();
         if (rejectReserve) return Optional.empty();
         var origin = new Point(1024 * (arenas.size() + 1), 80, 0);
         var plan = entry == Entry.APPROACH ? Plans.approach(manifest, origin, kind, seed, rules)

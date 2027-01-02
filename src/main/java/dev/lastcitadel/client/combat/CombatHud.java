@@ -4,6 +4,7 @@ import dev.lastcitadel.StationFocus;
 import dev.lastcitadel.TidewatchLobby;
 import dev.lastcitadel.api.ClientBridge;
 import dev.lastcitadel.gameplay.Hero;
+import dev.lastcitadel.gameplay.PracticeTarget;
 import dev.lastcitadel.client.ClientNetwork;
 import dev.lastcitadel.client.MenuArt;
 import dev.lastcitadel.client.UiViewport;
@@ -75,16 +76,26 @@ public final class CombatHud {
         return null;
     }
 
+    // Only the owner tracks these hitboxes. This is an input hint, never permission to hit anything.
+    private static boolean practicing(Minecraft mc, View view) {
+        return mc.player != null && view != null && view.run().phase().lobby() && NONE.equals(view.run().runId())
+                && !NONE.equals(view.party().partyId()) && view.panel() == Panel.NONE && mc.level != null
+                && TidewatchLobby.DIMENSION.equals(mc.level.dimension().location())
+                && !mc.level.getEntitiesOfClass(PracticeTarget.class, mc.player.getBoundingBox().inflate(16)).isEmpty();
+    }
+
     // Consume before Minecraft.handleKeybinds. The server still enforces the equipped slot.
     @SubscribeEvent public static void beforeInput(ClientTickEvent.Pre event) {
         var mc = Minecraft.getInstance();
-        var me = self(ClientBridge.current().orElse(null));
-        if (me==null || me.life()!=Life.ALIVE || mc.screen!=null || mc.isPaused() || !mc.isWindowActive()) {
+        var view = ClientBridge.current().orElse(null);
+        var me = self(view);
+        boolean practice = practicing(mc, view);
+        if ((!practice && (me == null || me.life() != Life.ALIVE)) || mc.screen != null || mc.isPaused() || !mc.isWindowActive()) {
             // A menu can close during this tick, before the Post event consumes clicks.
             for (var key : KEYS) drain(key);
             return;
         }
-        for (var slot : mc.options.keyHotbarSlots) drain(slot);
+        if (!practice) for (var slot : mc.options.keyHotbarSlots) drain(slot);
         drain(mc.options.keySwapOffhand);
         drain(mc.options.keyDrop);
         drain(mc.options.keyInventory);
@@ -167,21 +178,25 @@ public final class CombatHud {
             revived.values().removeIf(ticks -> ticks <= 0);
         }
         var player = self(view);
+        boolean combat = player != null && player.life() == Life.ALIVE && view.run().phase() == Phase.ACTIVE_NODE
+                && (view.panel() == Panel.NONE || view.panel() == Panel.SHOP);
+        boolean practice = practicing(mc, view);
         drain(DETAILS);
         for (int i = 0; i < KEYS.length; i++) {
             boolean pressed = false;
             while (KEYS[i].consumeClick()) pressed = true;
             boolean repeated = held[i] && KEYS[i].isDown();
             held[i] = KEYS[i].isDown();
-            if (pressed && !repeated && player != null && player.life() == Life.ALIVE
-                    && view.run().phase() == Phase.ACTIVE_NODE && (view.panel() == Panel.NONE || view.panel() == Panel.SHOP)
+            if (pressed && !repeated && (combat || practice)
                     && mc.screen == null && !mc.isPaused() && mc.isWindowActive()) {
                 // In a duplicate binding prefer the first command in the controls list.
                 boolean conflict = false;
                 for (int earlier=0; earlier<i; earlier++) if (KEYS[i].same(KEYS[earlier])) conflict = true;
                 if (conflict) continue;
-                var stats = player.combat();
-                if (i==0 && stats.firstCooldown()>0 || i==1 && stats.secondCooldown()>0) continue;
+                if (combat) {
+                    var stats = player.combat();
+                    if (i==0 && stats.firstCooldown()>0 || i==1 && stats.secondCooldown()>0) continue;
+                }
                 ClientBridge.send(i < 2 ? Verb.ABILITY : Verb.WEAPON, NONE, EMPTY, i % 2);
             }
         }
