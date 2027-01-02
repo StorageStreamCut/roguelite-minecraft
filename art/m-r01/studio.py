@@ -7,9 +7,11 @@ import bpy
 from mathutils import Matrix, Vector, Euler
 from bpy_extras import anim_utils
 
-here = Path(__file__).resolve().parent
+base = Path(__file__).resolve().parent
+args = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+here = base / 'v2' if 'v2' in args else base
 model = json.loads((here / 'export/figures/soldier.json').read_bytes())
-motion = json.loads((here / 'export/motion/soldier.json').read_bytes())
+motion = json.loads((base / 'export/motion/soldier.json').read_bytes())
 png = here / 'export/textures/entity/soldier.png'
 output = here / 'soldier.blend'
 axes = Matrix(((1, 0, 0), (0, 0, 1), (0, -1, 0)))

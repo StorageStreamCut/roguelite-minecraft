@@ -33,13 +33,13 @@ def separation(first, second):
     return np.max(np.where(norm[:, None, None, :] < 1e-7, -np.inf, gaps), axis=-1)
 
 
-def audit():
-    bb = json.loads(Path(__file__).with_name('soldier.bbmodel').read_bytes())
+def audit(folder=Path(__file__).resolve().parent):
+    bb = json.loads((folder/'soldier.bbmodel').read_bytes())
     names = {c['uuid']: c['name'] for c in bb['elements']}
     parts = {g['name']: [names[k] for k in g['children']] for g in bb['outliner']}
     free = {'blade','belly','point','chipped_point','quillon','hook','pommel',
             'knuckles','glove','wrist','bracer'}
-    mesh = json.loads(motion.MODEL.read_bytes())
+    mesh = json.loads((folder/'export/figures/soldier.json').read_bytes())
     data = json.loads(motion.OUTPUT.read_bytes())
     for name, clip in data['clips'].items():
         obs = {k: boxes(mesh[k], clip, j) for j, k in enumerate(data['joints'])}
