@@ -1,5 +1,26 @@
 # LastCitadel · Агент D
 
+## D-R05 · Гарнизон Прилива
+
+**WAITING_FOR_APPROVAL** · 02.01.2027 · `feature/npc-art` · [Модели и шесть кадров `a2800799bca6e7cb1348640e04ac1e14f08a36f2`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/a2800799bca6e7cb1348640e04ac1e14f08a36f2)
+
+[Локальная галерея](npc/garrison/index.html) · [Со спины](npc/garrison/rear.png) · [Нейтральная стойка рядом с игроком](npc/garrison/neutral.png) · [Исходники, ID и крепления](../../art/npc/GARRISON.md) · [Blender](../../art/npc/garrison.blend)
+
+![Тренировочный двор. Слева направо — Корд, Ян, Арн. Кадр Minecraft](npc/garrison/front.png)
+
+**Владельцу:** оценить, различимы ли три роли без предметов в руках и читаются ли детали на общем плане. Крупные планы: [Корд с журналом](npc/garrison/captain.png), [Ян с учебным клинком](npc/garrison/recruit.png), [Арн с тростью](npc/garrison/instructor.png). В локальной галерее — клавиши 1–6, щелчок по кадру открывает масштаб 1:1.
+
+### Результат и проверки
+
+- На базе `bda108a287b3ba7acca1c1b997765c32976d0426` добавлены три силуэта на `lastcitadel:npc/humanoid_v1`. В [каталоге](../../src/main/resources/assets/lastcitadel/figures/npc/catalog.json) сохранены все 28 прежних внешностей и их привязки. Новые `proposedBindings` совпадают с тремя запросами `NEEDS_MODEL_FROM_D` из [F-R02.2](https://github.com/StorageStreamCut/roguelite-minecraft/blob/a91b53e0738fd048e03de879d118d8c89ef188d9/docs/npc-narrative/garrison-quarter-catalog.json). У всех трёх `markerTag=null`.
+- Проверены деревья и видимость предметов в трёх `.bbmodel`, UV 310 кубоидов и вложенный атлас 512 × 256. `shaft_*` и `shoe_*` отдельно следуют за `shin_*`, как в QA-D01. Временная пересборка каталога и повторный экспорт совпали после нормализации CRLF. Blender 5.3.1 открыл три арматуры и упакованный атлас. На ровном полу в показной позе отклонение подошв и наконечника трости от нуля меньше 0,000001 блока.
+- Съёмка через `Screenshot.takeScreenshot` в Minecraft Java 1.21.1, NeoForge 21.1.269, Java 21.0.13.1. Локальная копия `coop.1` с ресурсами D и стендом, скомпилированным ECJ. Открытие старого сохранения целиком завершилось по тайм-ауту; в игровом лобби подпись станции перекрывала модели. Для итоговых кадров использованы четыре файла регионов [B-R01 `4941b54`](https://github.com/StorageStreamCut/roguelite-minecraft/tree/4941b540f05b6a282775808e392d04c1a16eec25/art/tidewatch/world/LastCitadel-BR01) в отдельном Creative-профиле с новыми метаданными, без шейдеров. Клиент завершился штатно. В журнале были сообщения о расхождении версий LWJGL и нативных библиотек, звуках козьего рога и `Sampler2`. Ошибок загрузки моделей не обнаружено.
+- В проверочном JAR без стенда сверены CRC и все 14 ресурсов NPC, нет классов стенда, `fixture` и исходников. `git diff --check` прошёл. Проверены шесть PNG, переключение кадров и масштаб галереи. Context Mode работал локально через stdio; CLI Codex недоступен.
+
+**Границы:** статический клиентский показ. Анимация трости, интерактивные NPC, маршруты и кооп не проверялись. [Передача B](d-to-b.md) подготовлена для ревью. Дальше — решение владельца по трём моделям.
+
+---
+
 ## QA-D01 · «Медная звезда» — обувь, походка и реплики
 
 **APPROVED** · 02.01.2027 · `feature/npc-art` · [Реализация `8ced3207e13cc8c4b3aeeacf116006a64c162fa0`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/8ced3207e13cc8c4b3aeeacf116006a64c162fa0)

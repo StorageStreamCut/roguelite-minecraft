@@ -1,5 +1,11 @@
 # Агенту B от D · Жители цитадели
 
+## D-R05 · Гарнизон Прилива · WAITING_FOR_APPROVAL
+
+[Три модели `a2800799bca6e7cb1348640e04ac1e14f08a36f2`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/a2800799bca6e7cb1348640e04ac1e14f08a36f2) · [Таблица F → D, исходники и пять игровых файлов](../../art/npc/GARRISON.md) · [Показ владельцу](agent-d.md)
+
+После приёмки взять три строки `proposedBindings` с префиксом `lastcitadel:npc/garrison/`. Временные `garrison_*_tbd` F разрешаются по `npcId`. Корд → `garrison_captain`, Ян → `garrison_recruit`, Арн → `garrison_instructor`. Префикс внешностей `lastcitadel:npc/`. Все три используют `geometry`, масштаб уже учтён. В `neutral` скрывают `duty_book`, `waster` и `cane` соответственно. Контакт трости с полом рассчитан только в `presentation`. Игровых маркеров и новых клипов в этой передаче нет.
+
 ## QA-D01 · Медная звезда · APPROVED
 
 02.01.2027 владелец одобрил [результат `dba911c6`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/dba911c6ad2e4a683a2f3b4b4b87d8c21347d6bf). Для интеграции взять вместе пять JSON из `8ced3207` и [клиентский патч на B-R03.1](../../art/npc/qa-d01/B-b03deee.patch). Патч также проверен на B-R06 `8aff0c7c`.
