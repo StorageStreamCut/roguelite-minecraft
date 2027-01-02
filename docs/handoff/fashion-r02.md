@@ -1,6 +1,8 @@
 # Handoff — FASHION-R02 (`240` черновых 3D-моделей)
 
-**Статус:** `WAITING_FOR_APPROVAL` · **Дата:** `02.01.2027`
+**Статус:** `APPROVED_DRAFT` / `HANDOFF_READY` · **Дата:** `02.01.2027`
+**Утверждённый коммит черновиков (пустые манекены):** `815df3c992a595c44703065814ac32816dae441e` (`240/240` заготовок, НЕ финальное качество).
+**Правило экипировки:** [cosmetics-equipment-slots.md](cosmetics-equipment-slots.md) · **Итоговый пакет передачи для Дотов:** [dots-handoff-ready.md](dots-handoff-ready.md)
 **Ветка:** **`feature/fashion-concepts`** (база одобренных концептов **`d5fbcd6`**; `main`/A/B/D, `src/main/java` и `feature/cosmetic-accessories` `110f241` **не затрагивались**).
 **Context Mode:** локальный `context-mode` установлен для Codex; в сессии Antigravity MCP-инструменты `ctx_*` не подключены, все проверки/сборки выполнены локально.
 
@@ -43,4 +45,4 @@ python -B tools/fashion/stitch_batch.py --batch all --skip-existing
 python -B tools/fashion/finalize_fashion_r02.py
 ```
 
-**Статус:** `FASHION-R02 WAITING_FOR_APPROVAL`. Магазин, валюта, баланс и `src/main/java` не менялись.
+**Статус:** `FASHION-R02 APPROVED_DRAFT` (`815df3c992a595c44703065814ac32816dae441e`) · `HANDOFF_READY`. Заготовки одобрены к передаче Дотам для поэтапной полировки; магазин, валюта, баланс и `src/main/java` не менялись.
