@@ -4,14 +4,51 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import numpy as np
 from PIL import Image
 import recast
+from enamel import DEVICE
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import forge
 import motion
 import contact
+
+
+def check_crest(model, data):
+    """Attachment overlap is intentional; covering the embroidery is not."""
+    cloak = model['cloak']
+    x, y, _, width = cloak['boxes'][0][:4]
+    row, col = np.nonzero(np.asarray(DEVICE))
+    # Sample the face that actually carries each stitch, including raised folds.
+    points = []
+    for dx, dy in ((.5,.5),(.01,.01),(.99,.01),(.99,.99),(.01,.99)):
+        u, v = x + width - (col+dx)/4, y + (row+dy)/4
+        z = np.full_like(u, -np.inf)
+        for a,b,c,w,h,d,*_ in cloak['boxes']:
+            mask = (a <= u) & (u <= a+w) & (b <= v) & (v <= b+h)
+            z[mask] = np.maximum(z[mask], c+d)
+        assert np.isfinite(z).all()
+        points.append(np.stack((u,v,z), axis=-1))
+    j = data['joints'].index('cloak')
+    clearance = np.inf
+    for name, clip in data['clips'].items():
+        # Check all stitch centres and, through the fastest twist, their corners.
+        samples = np.concatenate(points) if name == 'attack' else points[0]
+        _, axes, _ = contact.boxes(cloak, clip, j)
+        offset = np.asarray(clip['frames'])[:,6*j:6*j+3] + cloak['pivot']
+        world = samples @ axes + offset[:,None,:]
+        centres, body_axes, half = contact.boxes(model['body'], clip, data['joints'].index('body'))
+        inverse = body_axes.transpose(0,2,1)
+        local = world @ inverse
+        for centre, size in zip((centres @ inverse).transpose(1,0,2), half, strict=True):
+            gap = (np.abs(local-centre[:,None,:])-size).max(axis=-1)
+            frame, sample = np.unravel_index(gap.argmin(), gap.shape)
+            stitch = sample % len(row)
+            assert gap.min() > 0, ('buried crest', name, frame, col[stitch], row[stitch])
+            clearance = min(clearance, gap.min())
+    print(f'Crest: {len(row)} stitch sites, minimum sampled torso clearance {clearance:.4f}')
 
 
 def check():
@@ -60,6 +97,7 @@ def check():
     assert not cubes
     print('Opaque face texels:', pixels, 'faces:', face_count, 'colours:',len(im.getcolors(512**2)))
     data = json.loads(motion.OUTPUT.read_bytes())
+    check_crest(model, data)
     corners = motion.geometry(model_path)
     assert motion.bake(corners) == data, 'v2 changes baked movement'
     motion.audit(data, corners)

@@ -32,7 +32,9 @@ def shapes():
         # Raised ridges at three different depths and a staggered cut to the hem.
         ('pleat', 'cloth', [-2.87, 1.32, .64, 1, 11, 1]),
         ('gather', 'cloth', [-2.66, .09, .32, 5, 2, 1]),
-        ('fold_return', 'cloth', [2.65, 2.19, .58, 2, 10, 1]),
+        # Turn the embroidered rib over the cuirass as the torso twists on contact.
+        # Both edges land on the cloth's quarter-unit stitch grid.
+        ('fold_return', 'cloth', [.92, 1.66, -.14, 3, 10, 2]),
         ('crest_fold', 'cloth', [.72, 7.84, .49, 1, 7, 1]),
         ('tail_crease', 'cloth', [3.08, 11.7, .71, 1, 6, 1]),
         ('fray', 'lining', [-1.92, 10.04, -.03, 1, 3, 1]),
