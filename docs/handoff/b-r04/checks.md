@@ -12,6 +12,7 @@
 | Проверенный origin/feature/core-run | `f62d3066d036b3899c161942d36c2f1a741d4366` |
 | 18 сохранённых файлов с незавершённой работой | [`9aff08e7f43797b177c87722ceef7de31fe7e2c5`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/9aff08e7f43797b177c87722ceef7de31fe7e2c5) |
 | Реализация, клиентские проверки и тесты | [`193ab07fe1655a7a31b88fbe8cdee22fd3822ff0`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/193ab07fe1655a7a31b88fbe8cdee22fd3822ff0) |
+| Показ B-R04, одобренный владельцем 02.01.2027 | [`467a553f45d45234e626265ab9099bf940d372ed`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/467a553f45d45234e626265ab9099bf940d372ed) |
 
 Использован локальный Context Mode. Перед работой проверены `context-mode doctor --agents codex` и `codex mcp list`. Для ТЗ использованы `ctx_index` и `ctx_search`, для журналов и диффов — `ctx_execute`. Дополнительный `ctx_doctor` во вспомогательном процессе сообщил расхождение D3 с записью MCP хоста. Локальный сервер Codex работал. Конфигурация пользователя не менялась.
 

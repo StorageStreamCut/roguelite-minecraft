@@ -1,6 +1,10 @@
 # B-R04 · Контракт для A
 
-**Изолированное B готово к ревью. Подключение A не выполнено.** [Показ](README.md) · [Проверки](checks.md) · [Серверный вход B](https://github.com/StorageStreamCut/roguelite-minecraft/blob/193ab07fe1655a7a31b88fbe8cdee22fd3822ff0/src/main/java/dev/lastcitadel/gameplay/PracticeRange.java) · [Защита лобби A](https://github.com/StorageStreamCut/roguelite-minecraft/blob/f62d3066d036b3899c161942d36c2f1a741d4366/src/main/java/dev/lastcitadel/core/ServerSession.java#L88-L125)
+**B-R04 · APPROVED · 02.01.2027**
+
+Одобрена изолированная реализация B. Подключение A не выполнено.
+
+[Показ](README.md) · [Проверки](checks.md) · [Серверный вход B](https://github.com/StorageStreamCut/roguelite-minecraft/blob/193ab07fe1655a7a31b88fbe8cdee22fd3822ff0/src/main/java/dev/lastcitadel/gameplay/PracticeRange.java) · [Защита лобби A](https://github.com/StorageStreamCut/roguelite-minecraft/blob/f62d3066d036b3899c161942d36c2f1a741d4366/src/main/java/dev/lastcitadel/core/ServerSession.java#L88-L125)
 
 Целевая версия A — `f62d3066d036b3899c161942d36c2f1a741d4366`. Реализация B — `193ab07fe1655a7a31b88fbe8cdee22fd3822ff0`. Все вызовы с `ServerPlayer` выполняются на потоке данного сервера. Использовать текущий объект игрока из соединения. Значения клиента не выдают прав, класс, координаты, цель и урон определяет сервер.
 
