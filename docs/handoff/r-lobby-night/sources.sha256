@@ -1,0 +1,5 @@
+82145c663eaf187c8eab5d82c48125276c930f28b98c291bdf065a52b1ea420d  src/main/java/dev/lastcitadel/client/combat/night/NightSky.java
+e79dd1b91e648fc1c5186a6e0f4dba79c6ca126f39e5a80137a80b0c658eeaa6  src/main/java/dev/lastcitadel/client/combat/night/TideNight.java
+ea9b2996d37bd98a430175db4ffcf115905db8ffe1511f2248e4353c0576d820  src/main/resources/assets/lastcitadel/textures/environment/tide_night.png
+4f3001cdc4119bbcb764a8a20f7cc0cfa3372157d2d7a9844cfa6fb60912cd2a  src/main/resources/data/lastcitadel/dimension_type/tidewatch.json
+b83e609dc4b64f222565a8806c8949795fdeeaabd47adea1b06445d9f31187cb  src/test/java/dev/lastcitadel/TidewatchNightTest.java
