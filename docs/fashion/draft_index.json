@@ -10182,6 +10182,1020 @@
         "neg_scale": 0,
         "bad_uv": 0
       }
+    },
+    "croptop_shiny_puffer": {
+      "num": 123,
+      "code": "F09-03",
+      "id": "croptop_shiny_puffer",
+      "name_ru": "Короткий глянцевый пуховик-дутыш",
+      "category": "puffers_bombers",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 14,
+      "tris": 168,
+      "bbox_min": [
+        -9.84,
+        10.58,
+        -4.1
+      ],
+      "bbox_max": [
+        9.84,
+        24.29,
+        4.1
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/croptop_shiny_puffer.bbmodel",
+        "blend": "art/fashion/sources/croptop_shiny_puffer.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/croptop_shiny_puffer.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/croptop_shiny_puffer.png",
+        "render_4view": "docs/handoff/fashion/renders/croptop_shiny_puffer.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "c75c4d80c2dab87cbdefa84bd2a9a4f4110af5d63603821c91494baa101941bd",
+        "figure_json": "a4df522d74f1b974d7289b06da7770e4b4f3c1d48ca11aaad4377e9d716635dd",
+        "texture": "b1ee85ece51b6cbab9294a9fa6870c0def8069d07e8c412c40f95481449d0cb0",
+        "blend": "cf5e28512f6cba6f688111d89533ba3a8bb4528384232a14692ab27ded08b5d9",
+        "render_4view": "78abe3034f2cbc0585a8b965e85a32b025a23945ea8df79d18bdd3acd5862618"
+      },
+      "blend_bytes": 118041,
+      "blender_qa": {
+        "tris": 168,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "tactical_chest_vest": {
+      "num": 124,
+      "code": "F09-04",
+      "id": "tactical_chest_vest",
+      "name_ru": "Многокарманный жилет-разгрузка",
+      "category": "puffers_bombers",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -5.7,
+        11.4,
+        -3.95
+      ],
+      "bbox_max": [
+        5.7,
+        24.4,
+        3.3
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/tactical_chest_vest.bbmodel",
+        "blend": "art/fashion/sources/tactical_chest_vest.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/tactical_chest_vest.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/tactical_chest_vest.png",
+        "render_4view": "docs/handoff/fashion/renders/tactical_chest_vest.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "93f79bde9e5329a6e8c74ef0069157d94207dcf89a4a0fc3245b09fb12586a0f",
+        "figure_json": "57aeeb9ba7f71767c2dc0b790c0b78dd1b0b9b6b812bd746d7a08a0f96d07321",
+        "texture": "812142b42cdb1025f38921a60506eb059ae4251e8a38a3a50157c22aa7323b3d",
+        "blend": "69e869a68b68bc029eb7e7bf9fc39cd094bc3c3ef4e0d4424410086a5371b350",
+        "render_4view": "9f6be588e0f4f3a9210c8d08b0fc89787346bc1e5302cccdec76782e5f9e5ba0"
+      },
+      "blend_bytes": 104752,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "cropped_flight_bomber": {
+      "num": 125,
+      "code": "F09-05",
+      "id": "cropped_flight_bomber",
+      "name_ru": "Укороченный MA-1 со сборкой на рукавах",
+      "category": "puffers_bombers",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 5,
+      "tris": 60,
+      "bbox_min": [
+        -9.34,
+        10.58,
+        -3.3
+      ],
+      "bbox_max": [
+        9.34,
+        24.4,
+        3.3
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/cropped_flight_bomber.bbmodel",
+        "blend": "art/fashion/sources/cropped_flight_bomber.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/cropped_flight_bomber.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/cropped_flight_bomber.png",
+        "render_4view": "docs/handoff/fashion/renders/cropped_flight_bomber.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "debc79fbadc636ebac30c7e7ff211851d89228713dcb46f24c5818e58c58a0f0",
+        "figure_json": "72ca97d9573c20b521bf249e6c41205eb14e8150c040c6933b4549483fd63fa0",
+        "texture": "203da53e55916362707d9d6c2920d4fa39f0370c3e1c8db9cf2ad2ef52137f8a",
+        "blend": "2d0702edff8ab6f413d63d52f69bef30919c13aceadb7e10e67223f54f7a894e",
+        "render_4view": "a99855163fc0c3a92121c469d237bc39bdb0bf639a857966c3a6101cf5eff6c5"
+      },
+      "blend_bytes": 112995,
+      "blender_qa": {
+        "tris": 60,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "puffer_vest_highcollar": {
+      "num": 126,
+      "code": "F09-06",
+      "id": "puffer_vest_highcollar",
+      "name_ru": "Дутый жилет со стоячим воротом-трубой",
+      "category": "puffers_bombers",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 6,
+      "tris": 72,
+      "bbox_min": [
+        -6.17,
+        11.36,
+        -3.6
+      ],
+      "bbox_max": [
+        6.17,
+        24.29,
+        3.6
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/puffer_vest_highcollar.bbmodel",
+        "blend": "art/fashion/sources/puffer_vest_highcollar.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/puffer_vest_highcollar.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/puffer_vest_highcollar.png",
+        "render_4view": "docs/handoff/fashion/renders/puffer_vest_highcollar.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "8a28f0e263441185795c0cd155e38a76e9db8f24acdbbf09cd1dc19a84c8a1ee",
+        "figure_json": "9042e9a7cfdf933dd608b9204f22a4d39ebfd79b19801b949a8cda34ddb53fc3",
+        "texture": "484720d914823f0225c59aa5e5d49a8082fa9fc325a3782b44cb6ec015d26c33",
+        "blend": "8a66733fccc8d56d8ec27b7c93c93dd200810f2758482ec4b25dbde7ad0c3002",
+        "render_4view": "ae6e04c5bccf2cf902b588c7de9b56db3be49e311ad06e36eceb48490d826374"
+      },
+      "blend_bytes": 111503,
+      "blender_qa": {
+        "tris": 72,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "leather_down_jacket": {
+      "num": 127,
+      "code": "F09-07",
+      "id": "leather_down_jacket",
+      "name_ru": "Кожаный объёмный пуховик",
+      "category": "puffers_bombers",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 16,
+      "tris": 192,
+      "bbox_min": [
+        -9.94,
+        10.58,
+        -4.1
+      ],
+      "bbox_max": [
+        9.94,
+        24.29,
+        4.1
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/leather_down_jacket.bbmodel",
+        "blend": "art/fashion/sources/leather_down_jacket.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/leather_down_jacket.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/leather_down_jacket.png",
+        "render_4view": "docs/handoff/fashion/renders/leather_down_jacket.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "8b88cddd6ca1331adc784874b18c8e1b218c1bffafed111f80a83d42f5f78a07",
+        "figure_json": "18c312012941cdfa507a380221c6f7630913e64bcdc31318fb1c89abeb5de998",
+        "texture": "80ea3cd108720824aa1c42b105d224c82f6b9a0a57057ac1a865022bfa7cb770",
+        "blend": "cf30545884b8dcbe4168379202b8632bc52dce7c5104c920ad09079f5c2b6190",
+        "render_4view": "7199557e149af8a7e3643c23f034f55e7bdfe151af56a06f01038d40087ede7d"
+      },
+      "blend_bytes": 123856,
+      "blender_qa": {
+        "tris": 192,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "reversible_quilt_liner": {
+      "num": 128,
+      "code": "F09-08",
+      "id": "reversible_quilt_liner",
+      "name_ru": "Армейский стёганый лайнер-куртка",
+      "category": "puffers_bombers",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 5,
+      "tris": 60,
+      "bbox_min": [
+        -8.58,
+        10.58,
+        -3.3
+      ],
+      "bbox_max": [
+        8.58,
+        24.4,
+        3.3
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/reversible_quilt_liner.bbmodel",
+        "blend": "art/fashion/sources/reversible_quilt_liner.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/reversible_quilt_liner.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/reversible_quilt_liner.png",
+        "render_4view": "docs/handoff/fashion/renders/reversible_quilt_liner.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "0296f0108b5bfce428db302090683c7ab2939ce2889a34af33f9d1998a3d9289",
+        "figure_json": "7c61f26f9771317cf74f0dcdfb3883088ba2fd37121eae6a1005a899c6172fb5",
+        "texture": "993c6169ae6eedceb533575c067e60940fce631d2e0965abdd39a151673108f6",
+        "blend": "b43e5d24ca69925ca5cf6d469740d0bd7ead2e3612424439d985f62e7305f504",
+        "render_4view": "df4771cbeb3721b37f64df11583e09f84d12704523ad36bfada8576231dac2ac"
+      },
+      "blend_bytes": 110424,
+      "blender_qa": {
+        "tris": 60,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "asym_wrap_puffer": {
+      "num": 129,
+      "code": "F09-09",
+      "id": "asym_wrap_puffer",
+      "name_ru": "Пуховик-одеяло с косой запашкой",
+      "category": "puffers_bombers",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 16,
+      "tris": 192,
+      "bbox_min": [
+        -10.14,
+        10.58,
+        -4.1
+      ],
+      "bbox_max": [
+        10.14,
+        24.29,
+        4.1
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/asym_wrap_puffer.bbmodel",
+        "blend": "art/fashion/sources/asym_wrap_puffer.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/asym_wrap_puffer.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/asym_wrap_puffer.png",
+        "render_4view": "docs/handoff/fashion/renders/asym_wrap_puffer.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "8bc856dd41503ae6d9b45dccc171b19a3268548da4bb170c763fce86ddc338eb",
+        "figure_json": "7c9eb44681b7313109b51abc58c8fa81d66d8200aa8ca22ecf39ab546194e3b9",
+        "texture": "4228b8e6b5eea9e9bbe006c450e7a7cfcbcf5adb09db32f1ec45a6be0178c899",
+        "blend": "41fda567dd79563bebf816dd48151e55349493d5f6ba6ea106a0f9f91978d6fb",
+        "render_4view": "56ef116d65651c7b21acae9b9c308fc840db4b8c5693ead880feff28cf19abc0"
+      },
+      "blend_bytes": 120627,
+      "blender_qa": {
+        "tris": 192,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "varsity_archive_bomber": {
+      "num": 130,
+      "code": "F09-10",
+      "id": "varsity_archive_bomber",
+      "name_ru": "Винтажный варсити-бомбер без лого",
+      "category": "puffers_bombers",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 5,
+      "tris": 60,
+      "bbox_min": [
+        -8.78,
+        10.58,
+        -3.3
+      ],
+      "bbox_max": [
+        8.78,
+        24.4,
+        3.3
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/varsity_archive_bomber.bbmodel",
+        "blend": "art/fashion/sources/varsity_archive_bomber.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/varsity_archive_bomber.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/varsity_archive_bomber.png",
+        "render_4view": "docs/handoff/fashion/renders/varsity_archive_bomber.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "3216b1ec74c9f7c1e65fcb174c459397ba6983de13b4bd6dadd362c62af46eaf",
+        "figure_json": "59804d30394eb0a18d49542ed2952f06e6a97f9585867bf99679d4e649b6ea75",
+        "texture": "c09059e6d981fd5121831f2f7c1b2510d7d16d387dc60abb7368f65e12beb3aa",
+        "blend": "39a32c724ee47157bf59da7ace39e9c15080c43e58b52b30b2c2c2d164797d72",
+        "render_4view": "84bcc13f3e23e6bc1f3de122439c53218b21c1de5e5cd0722630107769dd7201"
+      },
+      "blend_bytes": 112989,
+      "blender_qa": {
+        "tris": 60,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "sling_harness_vest": {
+      "num": 131,
+      "code": "F09-11",
+      "id": "sling_harness_vest",
+      "name_ru": "Укороченный техвир-жилет со слингом",
+      "category": "puffers_bombers",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 1,
+      "tris": 12,
+      "bbox_min": [
+        -5.8,
+        14.0,
+        -3.3
+      ],
+      "bbox_max": [
+        5.8,
+        24.4,
+        3.3
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/sling_harness_vest.bbmodel",
+        "blend": "art/fashion/sources/sling_harness_vest.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/sling_harness_vest.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/sling_harness_vest.png",
+        "render_4view": "docs/handoff/fashion/renders/sling_harness_vest.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "84b2f8b9a7667920280829643dd376ebb4eae8bc572354522581aac9414c86e1",
+        "figure_json": "56d29e4358dcc681c41748906c5bdd1f97a86bf2862a4e993fec77b45e936c7c",
+        "texture": "5d629a817963cc66199ae005a09db36c40d574e565a7e2e95d5c114d7a525796",
+        "blend": "4b865e6ac0b977059aafbe879fd6863b3e397f2f7dfc8fa194b00206ba6e0e95",
+        "render_4view": "ac2b6d62facd2b3734f2a29e9fc0f6d4babfcf41bb0149aac14dd8f98b2da118"
+      },
+      "blend_bytes": 103102,
+      "blender_qa": {
+        "tris": 12,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "oversized_bomber_cape": {
+      "num": 132,
+      "code": "F09-12",
+      "id": "oversized_bomber_cape",
+      "name_ru": "Бомбер с длинным капюшоном-шалью",
+      "category": "puffers_bombers",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -9.39,
+        10.58,
+        -3.3
+      ],
+      "bbox_max": [
+        9.39,
+        27.5,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/oversized_bomber_cape.bbmodel",
+        "blend": "art/fashion/sources/oversized_bomber_cape.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/oversized_bomber_cape.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/oversized_bomber_cape.png",
+        "render_4view": "docs/handoff/fashion/renders/oversized_bomber_cape.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "0f344834a35e9bf01e4f0bf200b300975a0e46c80d138698c7a4372a91046b28",
+        "figure_json": "95b46ba949f109afcf6e73f8870d268c12f5618878f7aca8771c506b235ccf47",
+        "texture": "0583430621801e466ba8cc7206ca9b21c969ee85c75957bb8bb803a24d096b42",
+        "blend": "2457a57764412a70b1e07fe21786dee74ab6ae7ebc286d3e747794b757e0f359",
+        "render_4view": "f80e55b5100bf16ef25b1a562ba85c15471bc18d1c08e06fd853105c5f502f5e"
+      },
+      "blend_bytes": 113765,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "distressed_work_vest": {
+      "num": 133,
+      "code": "F09-13",
+      "id": "distressed_work_vest",
+      "name_ru": "Рваный канвасный жилет с шерпой",
+      "category": "puffers_bombers",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 1,
+      "tris": 12,
+      "bbox_min": [
+        -5.75,
+        11.4,
+        -3.3
+      ],
+      "bbox_max": [
+        5.75,
+        24.4,
+        3.3
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/distressed_work_vest.bbmodel",
+        "blend": "art/fashion/sources/distressed_work_vest.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/distressed_work_vest.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/distressed_work_vest.png",
+        "render_4view": "docs/handoff/fashion/renders/distressed_work_vest.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "56a0b7b0e3f3541771f85a9c450242fd17a0ab72c75e61c2e414082a96928470",
+        "figure_json": "b7c34ba8257ade0bc6e04f3409387eb51f7d18096f84ed59dcd43001a62e8764",
+        "texture": "e6a6e803558a7f83985c58ad2b70e51fc07ec8ee868721273c4cafd308ca3b52",
+        "blend": "de8f54f89c4039a19048535d0b624b0cc7920e6acbc3a44a3fb7b9a8f6f11ecc",
+        "render_4view": "dbdd4248d114a0584e96234604386a879b27b5ef59f71b22199a3e457c059d1b"
+      },
+      "blend_bytes": 103454,
+      "blender_qa": {
+        "tris": 12,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "metallic_foil_puffer": {
+      "num": 134,
+      "code": "F09-14",
+      "id": "metallic_foil_puffer",
+      "name_ru": "Серебристый архивный пуховик Y2K",
+      "category": "puffers_bombers",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 14,
+      "tris": 168,
+      "bbox_min": [
+        -9.84,
+        10.58,
+        -4.1
+      ],
+      "bbox_max": [
+        9.84,
+        24.29,
+        4.1
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/metallic_foil_puffer.bbmodel",
+        "blend": "art/fashion/sources/metallic_foil_puffer.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/metallic_foil_puffer.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/metallic_foil_puffer.png",
+        "render_4view": "docs/handoff/fashion/renders/metallic_foil_puffer.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "211634d3f257c8f4a575e9b06e14fbf4673727ce7c0c3cfc41bead56cfbc2e85",
+        "figure_json": "b37273a600dd7f090b68f6042e63fb51ed8c7abe2862bbf8f7f88ee6643c3a89",
+        "texture": "741cbfd575b1d651311beef839edfc2f750ac96e5a4982a5b02be8c9180e91bb",
+        "blend": "af4a53a61bed70307b80e8fb0e46a56fae3c367805ccc25c40d14c89b7ba0aab",
+        "render_4view": "4b92b493f2c6eed72abf0fe11dd119ef15d4fb797b30e594eae9edd42146b902"
+      },
+      "blend_bytes": 118802,
+      "blender_qa": {
+        "tris": 168,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "goth_zip_gilet": {
+      "num": 135,
+      "code": "F09-15",
+      "id": "goth_zip_gilet",
+      "name_ru": "Длинный кожаный жилет с высокой шеей",
+      "category": "puffers_bombers",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 1,
+      "tris": 12,
+      "bbox_min": [
+        -5.7,
+        7.0,
+        -3.3
+      ],
+      "bbox_max": [
+        5.7,
+        24.4,
+        3.3
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/goth_zip_gilet.bbmodel",
+        "blend": "art/fashion/sources/goth_zip_gilet.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/goth_zip_gilet.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/goth_zip_gilet.png",
+        "render_4view": "docs/handoff/fashion/renders/goth_zip_gilet.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "7d26a533b50685b3b52925c5b5fe256bdc2c328ba9b8f794267da0b99a747237",
+        "figure_json": "eef71d29108139409cf4dd458717c90cbf9f581c978cfcf6ac39d4c79944daef",
+        "texture": "97fa3b89f143595184bc41ae614d13c31b8a947ac75ec35f26292554c9cc729e",
+        "blend": "bb883d812c6405306651c5e4cba14d026fb5d1c0649b1d89326c9522b76a73ce",
+        "render_4view": "098b926370852b2cd8fffb5ca2dfe8b7c91b117d41a257effd7ba3a0ab8b812d"
+      },
+      "blend_bytes": 104791,
+      "blender_qa": {
+        "tris": 12,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
     }
   }
 }
