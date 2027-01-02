@@ -1,0 +1,41 @@
+// Optional, client-only QA harness. Never mix review classes, saves or A's fixtures into the game.
+gradle.beforeProject { p ->
+    if (p.parent != null) return
+    p.layout.buildDirectory.set(p.file('build/BR05/out'))
+    p.afterEvaluate {
+        def base = p.file('build/BR05').canonicalFile
+        def name = p.findProperty('trial') ?: 'first'
+        assert name ==~ /[a-z0-9-]+/
+        if (p.findProperty('probe') == 'br05') {
+            def dir = p.file(p.property('clientDir')).canonicalFile
+            assert dir.parentFile == base && dir.name == 'view-' + name
+            assert new File(dir, 'saves/Tidewatch/level.dat').isFile()
+            assert new File(dir, 'saves/Tidewatch/lastcitadel/tidewatch.json').isFile()
+            assert !new File(dir, 'logs').exists()
+            def passed = new File(dir, 'BR05.pass')
+            assert !passed.exists()
+            p.sourceSets.dev.java.setSrcDirs([p.file('art/tide_night/review/camera')])
+            p.sourceSets.dev.resources.setSrcDirs([new File(dir, 'dev-resources')])
+            p.neoForge.runs.client.programArguments.addAll '--width', '1600', '--height', '900'
+            p.tasks.named('runClient').configure {
+                doLast {
+                    if (!passed.isFile()) throw new GradleException('B-R05 camera did not confirm the frames')
+                }
+                maxHeapSize = '3600m'
+                jvmArgs '-XX:ActiveProcessorCount=4'
+            }
+        }
+        def server = new File(base, 'server-' + name)
+        if (p.gradle.startParameter.taskNames.contains('runGameTestServer')) assert !server.exists()
+        p.neoForge.runs.gameTestServer.gameDirectory = server
+        p.tasks.named('runGameTestServer').configure {
+            doFirst {
+                assert !server.exists()
+                server.mkdirs()
+                new File(server, 'server.properties').setText('server-ip=127.0.0.1\n', 'UTF-8')
+            }
+            maxHeapSize = '2400m'
+            jvmArgs '-XX:ActiveProcessorCount=4'
+        }
+    }
+}
