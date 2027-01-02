@@ -1,4 +1,6 @@
-# LastCitadel · NPC Lab · Batch 02 — WAITING_FOR_APPROVAL
+# LastCitadel · NPC Lab · Batch 02 — IN_PROGRESS (R2 requested)
+
+**Owner did not approve this archived candidate.** Follow the separate [R2 revision registry](revision-r2/REGISTRY.md); prior models and media are preserved without changes. This document below records the previous review candidate, not an accepted batch.
 
 **Exact source / draft target SHA:** `d91a63a3f4c803dd68231d2c87a046d3d5f179ba`. [Draft release: 12 verified videos (owner login required)](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/untagged-33c0ff0211ce0444f2bb) · [Gallery](batch02-review.webp) · [Manifest](BATCH02-MANIFEST.json).
 
