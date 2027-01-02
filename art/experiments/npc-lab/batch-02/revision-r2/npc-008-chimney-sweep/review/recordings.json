@@ -1,0 +1,38 @@
+[
+  {
+    "file": "NPC-008-Ivo-R2-1x.mp4",
+    "sha256": "4cf4198c3c9ec7fe609da33a413b78ac1fb5df06b212b869e5c6bac50bf0ad95",
+    "bytes": 2114910,
+    "fully_decoded": true,
+    "expected_seconds": 30.75,
+    "width": 768,
+    "height": 432,
+    "r_frame_rate": "24/1",
+    "duration": "30.750000",
+    "nb_frames": "738"
+  },
+  {
+    "file": "NPC-008-Ivo-R2-025x.mp4",
+    "sha256": "933ba7bb127c34af8fb8cad0f31a8c1071e0d0842b1b9df38b7959333b0a7afe",
+    "bytes": 3844059,
+    "fully_decoded": true,
+    "expected_seconds": 123.0,
+    "width": 768,
+    "height": 432,
+    "r_frame_rate": "24/1",
+    "duration": "123.000000",
+    "nb_frames": "2952"
+  },
+  {
+    "file": "NPC-008-Ivo-R2-Feet-025x.mp4",
+    "sha256": "06d68242c93a021fd57e6ad3d185f20c877b03d0280e11570d3adfdbfe63f03c",
+    "bytes": 533656,
+    "fully_decoded": true,
+    "expected_seconds": 10.666666666666666,
+    "width": 768,
+    "height": 432,
+    "r_frame_rate": "24/1",
+    "duration": "10.666667",
+    "nb_frames": "256"
+  }
+]

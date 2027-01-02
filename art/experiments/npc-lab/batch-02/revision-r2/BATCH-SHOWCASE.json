@@ -1,0 +1,176 @@
+{
+  "scope": "Optional 1x excerpt from eighteen already-delivered real Blender shots for quickly comparing the six; full-length unaltered review reels remain separate. No Minecraft recording or new artwork.",
+  "sha256": "e913a2fae00d423b89f1bab848c66f1204d346ebd04cda924c1c63c54ca29d9e",
+  "file": "NPC-LAB-02-R2-Six-NPCs-1x.mp4",
+  "bytes": 2766796,
+  "fully_decoded": true,
+  "width": 768,
+  "height": 432,
+  "r_frame_rate": "24/1",
+  "duration": "47.541667",
+  "nb_frames": "1141",
+  "edit_list": [
+    {
+      "npc": "003",
+      "source": "NPC-003-Ruta-R2-1x.mp4",
+      "original_sha256": "e005fdcb8e7c9c5e0828c326f6410214f29e5c31d4d28a0c465cd51a2a7f850b",
+      "label": "walk",
+      "source_in_s": 2.5833333333333335,
+      "edit_in_s": 0.0,
+      "frames": 60
+    },
+    {
+      "npc": "003",
+      "source": "NPC-003-Ruta-R2-1x.mp4",
+      "original_sha256": "e005fdcb8e7c9c5e0828c326f6410214f29e5c31d4d28a0c465cd51a2a7f850b",
+      "label": "inspect_welt",
+      "source_in_s": 25.125,
+      "edit_in_s": 2.5,
+      "frames": 66
+    },
+    {
+      "npc": "003",
+      "source": "NPC-003-Ruta-R2-1x.mp4",
+      "original_sha256": "e005fdcb8e7c9c5e0828c326f6410214f29e5c31d4d28a0c465cd51a2a7f850b",
+      "label": "buff_heel",
+      "source_in_s": 29.5,
+      "edit_in_s": 5.25,
+      "frames": 66
+    },
+    {
+      "npc": "004",
+      "source": "NPC-004-Marek-R2-1x.mp4",
+      "original_sha256": "b3000ec863080a5544f9a16b0f8e0f7a4dda4dbd5debed626788732e4f5cf37e",
+      "label": "walk",
+      "source_in_s": 2.8333333333333335,
+      "edit_in_s": 8.0,
+      "frames": 60
+    },
+    {
+      "npc": "004",
+      "source": "NPC-004-Marek-R2-1x.mp4",
+      "original_sha256": "b3000ec863080a5544f9a16b0f8e0f7a4dda4dbd5debed626788732e4f5cf37e",
+      "label": "assess_specimen",
+      "source_in_s": 23.0,
+      "edit_in_s": 10.5,
+      "frames": 66
+    },
+    {
+      "npc": "004",
+      "source": "NPC-004-Marek-R2-1x.mp4",
+      "original_sha256": "b3000ec863080a5544f9a16b0f8e0f7a4dda4dbd5debed626788732e4f5cf37e",
+      "label": "check_vial",
+      "source_in_s": 25.958333333333332,
+      "edit_in_s": 13.25,
+      "frames": 57
+    },
+    {
+      "npc": "005",
+      "source": "NPC-005-Vesna-R2-1x.mp4",
+      "original_sha256": "0ef1d9ef679c3fe3d705569ccee2b039ba93ce3c0e5bc4952b6cced048e467a3",
+      "label": "walk",
+      "source_in_s": 2.5,
+      "edit_in_s": 15.625,
+      "frames": 60
+    },
+    {
+      "npc": "005",
+      "source": "NPC-005-Vesna-R2-1x.mp4",
+      "original_sha256": "0ef1d9ef679c3fe3d705569ccee2b039ba93ce3c0e5bc4952b6cced048e467a3",
+      "label": "inspect_glass",
+      "source_in_s": 22.333333333333332,
+      "edit_in_s": 18.125,
+      "frames": 66
+    },
+    {
+      "npc": "005",
+      "source": "NPC-005-Vesna-R2-1x.mp4",
+      "original_sha256": "0ef1d9ef679c3fe3d705569ccee2b039ba93ce3c0e5bc4952b6cced048e467a3",
+      "label": "blow_test",
+      "source_in_s": 25.25,
+      "edit_in_s": 20.875,
+      "frames": 64
+    },
+    {
+      "npc": "006",
+      "source": "NPC-006-Ada-R2-1x.mp4",
+      "original_sha256": "0b64459361f3bbbc841a9704ba52ce42bc76cce09734e2551f772c9c34c834d1",
+      "label": "walk",
+      "source_in_s": 3.0,
+      "edit_in_s": 23.541666666666668,
+      "frames": 60
+    },
+    {
+      "npc": "006",
+      "source": "NPC-006-Ada-R2-1x.mp4",
+      "original_sha256": "0b64459361f3bbbc841a9704ba52ce42bc76cce09734e2551f772c9c34c834d1",
+      "label": "inspect_comb",
+      "source_in_s": 25.541666666666668,
+      "edit_in_s": 26.041666666666668,
+      "frames": 66
+    },
+    {
+      "npc": "006",
+      "source": "NPC-006-Ada-R2-1x.mp4",
+      "original_sha256": "0b64459361f3bbbc841a9704ba52ce42bc76cce09734e2551f772c9c34c834d1",
+      "label": "work_bellows",
+      "source_in_s": 29.166666666666668,
+      "edit_in_s": 28.791666666666668,
+      "frames": 66
+    },
+    {
+      "npc": "007",
+      "source": "NPC-007-Mara-R2-1x.mp4",
+      "original_sha256": "52384ba089fd4e3abe4f0df6c993b9979969cadd61358437f847ff0ed8aef814",
+      "label": "walk",
+      "source_in_s": 2.8333333333333335,
+      "edit_in_s": 31.541666666666668,
+      "frames": 60
+    },
+    {
+      "npc": "007",
+      "source": "NPC-007-Mara-R2-1x.mp4",
+      "original_sha256": "52384ba089fd4e3abe4f0df6c993b9979969cadd61358437f847ff0ed8aef814",
+      "label": "sweep_stone",
+      "source_in_s": 26.0,
+      "edit_in_s": 34.041666666666664,
+      "frames": 66
+    },
+    {
+      "npc": "007",
+      "source": "NPC-007-Mara-R2-1x.mp4",
+      "original_sha256": "52384ba089fd4e3abe4f0df6c993b9979969cadd61358437f847ff0ed8aef814",
+      "label": "silent_salute",
+      "source_in_s": 30.083333333333332,
+      "edit_in_s": 36.791666666666664,
+      "frames": 66
+    },
+    {
+      "npc": "008",
+      "source": "NPC-008-Ivo-R2-1x.mp4",
+      "original_sha256": "4cf4198c3c9ec7fe609da33a413b78ac1fb5df06b212b869e5c6bac50bf0ad95",
+      "label": "walk",
+      "source_in_s": 2.4583333333333335,
+      "edit_in_s": 39.541666666666664,
+      "frames": 60
+    },
+    {
+      "npc": "008",
+      "source": "NPC-008-Ivo-R2-1x.mp4",
+      "original_sha256": "4cf4198c3c9ec7fe609da33a413b78ac1fb5df06b212b869e5c6bac50bf0ad95",
+      "label": "sight_flue",
+      "source_in_s": 21.791666666666668,
+      "edit_in_s": 42.041666666666664,
+      "frames": 66
+    },
+    {
+      "npc": "008",
+      "source": "NPC-008-Ivo-R2-1x.mp4",
+      "original_sha256": "4cf4198c3c9ec7fe609da33a413b78ac1fb5df06b212b869e5c6bac50bf0ad95",
+      "label": "test_brush",
+      "source_in_s": 25.416666666666668,
+      "edit_in_s": 44.791666666666664,
+      "frames": 66
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-# NPC Lab · Batch 02 Revision R2 — IN_PROGRESS
+# NPC Lab · Batch 02 Revision R2 — WAITING_FOR_APPROVAL
 
 Owner returned all six existing NPC 003–008 for revision. Baseline `cb74fbb2bf882aacf470b30cb0db5177e9711648` is preserved, not approved. The prior 12 videos and original editable sources remain unchanged. No new NPCs, no integration into runtime or other branches. Approved walk-v2 remains `91bcc5b5068d68dcc6f052f53ed29697dda41a5c`; D references `a6ad1a79ca6c6b98931d3d6b762ab0d2af3475b4`.
 
@@ -12,7 +12,7 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 | LAB-005 | Весна | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-006 | Ада | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
 | LAB-007 | Мара | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting whole batch |
-| LAB-008 | Иво | IN_PROGRESS · INTERNAL PASS 6/6 | Motion/art passed; final videos and draft assets pending |
+| LAB-008 | Иво | WAITING_FOR_APPROVAL · INTERNAL PASS 6/6 | 3 verified draft release videos; awaiting owner |
 
 ## Checkpoint · LAB-003 C
 
@@ -43,7 +43,7 @@ Exactly six actual GPT-6.2 Astra agents, Ultra effort, all six working on each e
 ## Checkpoint · LAB-008 V6
 
 - [Final V6 source](npc-008-chimney-sweep/), `.blend` `415432428a8822ce429b6f3931e0c0f235962562975395f6a4b7957f07b8f743`, `.bbmodel` `b6501cb44bbfcb78c6dda691040202052541abfe4bbfe36846a9304ee93aede8`, shape `a5bc19bd`, UV `4792af74`, atlas `4a476e47`, motion `9d7f890f`. [Six-role acceptance](npc-008-chimney-sweep/review/acceptance.json). QA decoded all 449 continuous frames at 24 fps and reviewed 34 movement phases, four sides and 28 other work/support views.
-- Returned and corrected rod/hat interference, scarf visibility, grip and wire occlusion. Separate sight-up and inspection-down gestures, real anchored spring flex. Remaining brief soft sleeve graze .089u in three samples and wire tip/glove .1224u at release (<.008 block) disclosed and approved internally. No native Minecraft claim. All six NPCs now have internal PASS, only final Ivo media and draft upload remain.
+- Returned and corrected rod/hat interference, scarf visibility, grip and wire occlusion. Separate sight-up and inspection-down gestures, real anchored spring flex. Remaining brief soft sleeve graze .089u in three samples and wire tip/glove .1224u at release (<.008 block) disclosed and approved internally. No native Minecraft claim. All six NPCs have internal PASS; all three Ivo videos fully decoded and their PC/draft assets verified. [Recording hashes](npc-008-chimney-sweep/review/recordings.json).
 - [Common-scale six NPC lineup](npc-008-chimney-sweep/review/NpcLab-Batch02-R2-Lineup.webp), [all four views](npc-008-chimney-sweep/review/NpcLab-Batch02-R2-AllViews.webp), [original R1 vs R2](npc-008-chimney-sweep/review/batch-R1-R2-six.webp), [measured headgear vs props](npc-008-chimney-sweep/review/NpcLab-Batch02-R2-HeadHeights.json). No new NPC authorised; do not begin another.
 
 ## LAB-003 media
@@ -87,6 +87,22 @@ Draft assets; access for the repository owner, not publicly published.
 - [NPC-007-Mara-R2-Feet-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-007-Mara-R2-Feet-025x.mp4) — asset `988087255`, 478,864 bytes, `sha256:e70a0c0edd9251cbef7e353db322149bf60d84aabacef53d1244154a450fb0af`.
 
 Draft assets; access for the repository owner, not publicly published.
+
+## LAB-008 media
+
+- [NPC-008-Ivo-R2-1x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-008-Ivo-R2-1x.mp4) — asset `988133432`, 2,114,910 bytes, `sha256:4cf4198c3c9ec7fe609da33a413b78ac1fb5df06b212b869e5c6bac50bf0ad95`.
+- [NPC-008-Ivo-R2-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-008-Ivo-R2-025x.mp4) — asset `988133813`, 3,844,059 bytes, `sha256:933ba7bb127c34af8fb8cad0f31a8c1071e0d0842b1b9df38b7959333b0a7afe`.
+- [NPC-008-Ivo-R2-Feet-025x.mp4](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-c73b414110e5e0376ebe/NPC-008-Ivo-R2-Feet-025x.mp4) — asset `988134312`, 533,656 bytes, `sha256:06d68242c93a021fd57e6ad3d185f20c877b03d0280e11570d3adfdbfe63f03c`.
+
+Draft assets; access for the repository owner, not publicly published.
+
+## Final handoff · WAITING_FOR_APPROVAL
+
+- All six existing NPC 003–008 revised sequentially, exactly six Astra 6.2 Ultra roles, 36 internal PASS votes, 42 local clips, six editable Blender/Blockbench sets with atlas/UV/rig and source hashes. All six owner approval states remain NOT_GRANTED. 18 fully decoded, SHA-verified MP4 draft assets (normal, quarter-speed, feet close-up).
+- Exact common-scale source checkpoint `16e040b0bfdf1dc569aab41cead51460ac593e11`; this registry records the delivery after the source commit. Current branch `feature/npc-lab-experiments`. [Per-clip source/hash registry](CLIPS.json), [draft review release](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/untagged-c73b414110e5e0376ebe). All six media files sets verified on owner PC `D:\LastCitadel-NPC-Lab-GameTest\delivery\NPC-LAB-02-R2-release-media`.
+- Quick review `NPC-LAB-02-R2-Six-NPCs-1x.mp4` (47.54 s, same owner PC folder), [exact excerpt source manifest](BATCH-SHOWCASE.json), SHA-256 `e913a2fae00d423b89f1bab848c66f1204d346ebd04cda924c1c63c54ca29d9e`. Optional zip `NPC-LAB-02-R2-008-qa-1798872280693842016-4beb2e2cbb02.zip`, SHA `4beb2e2cbb0276f1857e8c8720246aa07aa9a582dee238d40df20c52465bdde1`. [All six before/after](npc-008-chimney-sweep/review/batch-R1-R2-six.webp).
+- Limitations: footage and contact checks are genuine Blender 4.3.2, not Minecraft or NeoForge client gameplay. Existing isolated lab has no compatible generic exhibit without changes to runtime; none made. Brief soft rag/left-sleeve/outer-wire contact exceptions documented per NPC 007/008, not hidden. No main modifications, no integration, no public release.
+- **Exact next step:** STOP. The owner reviews the 18 videos and matched panels and either approves or returns specific NPC/clip defects. Do not start 009, a new batch, or integration without owner authorization. A successor fetches origin, checks current HEAD, dirty files, main and both registries; preserve previous approved NPC 001/002 and R1 archive. If returned, assign only the genuinely needed correction to current roles and re-review exact new source before changing approval status.
 
 ## Owner's quality gate
 Each role examines actual D-R01–R04 .blend/.bbmodel/atlases, authentic 1×/0.25× D videos, approved walk-v2 actual source and playback, and prior Batch 02 footage before authoring. Differences in height and build must be visibly structural (not uniform scaled torsos); layered geometry and directional texture/materials, individual front/back/profile/three-quarter silhouettes. Every character's idle/start/walk/stop/turn and occupation actions revised with visible weight transfer, head/torso engagement, secured props, heel/toe contact, individual cadence, no masking by camera. Matched before/after, common light and scale, full body and close feet, normal and quarter speed. Clearly label Blender vs native Minecraft. Store source/compact images/hashes and verified release asset references; MP4 never in Git. Each NPC's handoff will record all six sign-offs and exact remaining limitations.
