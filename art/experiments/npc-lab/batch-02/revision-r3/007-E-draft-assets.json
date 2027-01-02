@@ -1,0 +1,101 @@
+{
+  "release": {
+    "id": 507515710,
+    "name": "NPC Lab - Batch 02 Revision R3 - IN_PROGRESS",
+    "tag_name": "npc-lab-batch02-r3",
+    "draft": true,
+    "prerelease": true,
+    "target_commitish": "2253beeb12c574c18d1f0204dd2590105fad939f",
+    "html_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/untagged-283407b8f5670363e659"
+  },
+  "assets": [
+    {
+      "id": 989160067,
+      "name": "E-ec79efb8-body-main-025x.mp4",
+      "size": 12635343,
+      "digest": "sha256:ff6c35f9d203638d8a41374cf68b26a98a45d2d414d7ff51a6903e414c0ec85e",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/E-ec79efb8-body-main-025x.mp4"
+    },
+    {
+      "id": 989161266,
+      "name": "E-ec79efb8-body-main-1x.mp4",
+      "size": 4467664,
+      "digest": "sha256:4c0d1f461aa49fa6e5b5e307e9d43d70138874f97f2cf99119745bd7e1f38513",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/E-ec79efb8-body-main-1x.mp4"
+    },
+    {
+      "id": 989161469,
+      "name": "E-ec79efb8-feet-stop-025x.mp4",
+      "size": 234933,
+      "digest": "sha256:4826a8b81d2a00207883acd335219cc1bae56a89cccc8f965c0d085da0e9d0f4",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/E-ec79efb8-feet-stop-025x.mp4"
+    },
+    {
+      "id": 989161593,
+      "name": "E-ec79efb8-feet-walk-025x.mp4",
+      "size": 1264314,
+      "digest": "sha256:b934e2195c343910c9b08faf7352352c5d2c61234ad5adb33524fc71f6ecce04",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/E-ec79efb8-feet-walk-025x.mp4"
+    },
+    {
+      "id": 989161726,
+      "name": "E-ec79efb8-path-main-025x.mp4",
+      "size": 2524732,
+      "digest": "sha256:051aeb96240ea8592415543b140784f9999af626cc4d6d59c1ea9fd777408a85",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/E-ec79efb8-path-main-025x.mp4"
+    },
+    {
+      "id": 989161915,
+      "name": "E-ec79efb8-path-main-1x.mp4",
+      "size": 859033,
+      "digest": "sha256:a3924d3f1225d541b78a0cc971fb4a15830e953a406dda4c247de0ba5c58cffd",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/E-ec79efb8-path-main-1x.mp4"
+    },
+    {
+      "id": 989162097,
+      "name": "E-ec79efb8-path-right-025x.mp4",
+      "size": 2441540,
+      "digest": "sha256:38d87a7d0b243edfa326f51f4e33fbb533999c0864d2e8e0ee26d65491d35435",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/E-ec79efb8-path-right-025x.mp4"
+    },
+    {
+      "id": 989162459,
+      "name": "E-ec79efb8-path-right-1x.mp4",
+      "size": 853977,
+      "digest": "sha256:ab843b7e3a0d87403d8eee51d3323a15d4d5204f3e60ac2c272c256baf38deca",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/E-ec79efb8-path-right-1x.mp4"
+    },
+    {
+      "id": 989162693,
+      "name": "E-ec79efb8-work-salute-front-025x.mp4",
+      "size": 2569916,
+      "digest": "sha256:028b8189ebd179a3d5421e1730ed1d64c03fdd40085501cbbf0d844cb84f01f5",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/E-ec79efb8-work-salute-front-025x.mp4"
+    },
+    {
+      "id": 989162819,
+      "name": "E-ec79efb8-work-salute-front-1x.mp4",
+      "size": 879043,
+      "digest": "sha256:a2dfaa2376792d2631ce6037cf1ee9ae951027e1e0e2a1b48a797e778ac1747a",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/E-ec79efb8-work-salute-front-1x.mp4"
+    },
+    {
+      "id": 989163118,
+      "name": "NPC-007-Mara-R3-E-ec79efb8-native-evidence.zip",
+      "size": 6372646,
+      "digest": "sha256:8a7e9c2a60c45adf56ad2cff7516d964ad7df6062d5caa05119eb4f199ef269d",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/untagged-283407b8f5670363e659/NPC-007-Mara-R3-E-ec79efb8-native-evidence.zip"
+    }
+  ]
+}

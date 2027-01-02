@@ -1,0 +1,2 @@
+# Preserve exact SHA-identified draft asset receipt only.
+007-E-draft-assets.json -text whitespace=cr-at-eol
