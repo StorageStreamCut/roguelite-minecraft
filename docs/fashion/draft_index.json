@@ -16660,6 +16660,1098 @@
         "neg_scale": 0,
         "bad_uv": 0
       }
+    },
+    "bondage_strap_jacket": {
+      "num": 212,
+      "code": "F15-02",
+      "id": "bondage_strap_jacket",
+      "name_ru": "Короткая куртка с ремнями-путами",
+      "category": "diy_subculture",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 8,
+      "tris": 96,
+      "bbox_min": [
+        -8.58,
+        10.58,
+        -3.35
+      ],
+      "bbox_max": [
+        8.58,
+        24.4,
+        3.35
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/bondage_strap_jacket.bbmodel",
+        "blend": "art/fashion/sources/bondage_strap_jacket.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/bondage_strap_jacket.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/bondage_strap_jacket.png",
+        "render_4view": "docs/handoff/fashion/renders/bondage_strap_jacket.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "bbfc88cb6058aa93ce47430b6981c6b1706c5bf121202ff1a0f8d2708ff42c0d",
+        "figure_json": "1cf20003572e6799be1644491a73c7c1ea2106ab1d8b21d0ff2340884dcade41",
+        "texture": "8f1026bfceb719fa605bf01b30ab443cb94c7a3d8f1e17b8f234c9f065cc0663",
+        "blend": "c605e139df7a6d93330a3809b2f3c8a0b1c2b6a87dc350df88db106cf0c52085",
+        "render_4view": "282cc7628c90d9d997a12847483bd6b98b54b8b24ed8bd30b6fdb4d768806d6f"
+      },
+      "blend_bytes": 117689,
+      "blender_qa": {
+        "tris": 96,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "torn_fishnet_layered": {
+      "num": 213,
+      "code": "F15-03",
+      "id": "torn_fishnet_layered",
+      "name_ru": "Многослойный топ из рваной сетки",
+      "category": "diy_subculture",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 6,
+      "tris": 72,
+      "bbox_min": [
+        -8.18,
+        10.58,
+        -3.33
+      ],
+      "bbox_max": [
+        8.18,
+        24.5,
+        3.33
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/torn_fishnet_layered.bbmodel",
+        "blend": "art/fashion/sources/torn_fishnet_layered.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/torn_fishnet_layered.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/torn_fishnet_layered.png",
+        "render_4view": "docs/handoff/fashion/renders/torn_fishnet_layered.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "946c91bc8d813900a8736c6dd5adb364786485a3cefee18ef1af2f2f7185a311",
+        "figure_json": "295632407ac912826aba23d74ba510faf737e1031faafc3ca1e86754289961a9",
+        "texture": "a0fe110f719c82e74a3493a0a1bc7fbddc6316d54eba7b919772f233b79f7cf7",
+        "blend": "2bfe7c47fba5befbf79f3c170bc592e91f65d43a229d6a392347ee6ed639427f",
+        "render_4view": "497db35b1f6a4e4ed1f44ad0ed98792b89b2c7178553f169b0a3f3c6e31c0383"
+      },
+      "blend_bytes": 113337,
+      "blender_qa": {
+        "tris": 72,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "safety_pin_blazer": {
+      "num": 214,
+      "code": "F15-04",
+      "id": "safety_pin_blazer",
+      "name_ru": "Офисный пиджак, сшитый булавками",
+      "category": "diy_subculture",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 5,
+      "tris": 60,
+      "bbox_min": [
+        -8.58,
+        10.58,
+        -3.15
+      ],
+      "bbox_max": [
+        8.58,
+        24.4,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/safety_pin_blazer.bbmodel",
+        "blend": "art/fashion/sources/safety_pin_blazer.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/safety_pin_blazer.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/safety_pin_blazer.png",
+        "render_4view": "docs/handoff/fashion/renders/safety_pin_blazer.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "3e0a0d1f43a3201be01d03e8d41bca7c6a9f0043c1259fda1230d327efc30bfb",
+        "figure_json": "edef5ec287366105e19f7716489c421d6d11f3170e0d3e4950a40f190fb314bf",
+        "texture": "ea9383d036393a3fe637e8b7d48862be4156d1e591bd7ccac9e0a03cdfc1433a",
+        "blend": "531e2db55d20cf3010a9886566fb7a58218f08c58e8f15b1c5d510cb30174526",
+        "render_4view": "f12b92a12c8b844ddaf68ecf238f3fa9f18488424c18af72e299e214f41a57bb"
+      },
+      "blend_bytes": 112060,
+      "blender_qa": {
+        "tris": 60,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "cobweb_distressed_knit": {
+      "num": 215,
+      "code": "F15-05",
+      "id": "cobweb_distressed_knit",
+      "name_ru": "Выцветший джемпер-«паутина»",
+      "category": "diy_subculture",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -8.78,
+        10.58,
+        -3.32
+      ],
+      "bbox_max": [
+        8.78,
+        24.4,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/cobweb_distressed_knit.bbmodel",
+        "blend": "art/fashion/sources/cobweb_distressed_knit.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/cobweb_distressed_knit.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/cobweb_distressed_knit.png",
+        "render_4view": "docs/handoff/fashion/renders/cobweb_distressed_knit.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "1a3d498c48e3856baf66216f93162c76ecac139aa5d71eb3e1c533d39cd1e109",
+        "figure_json": "3422a9731d26471d1f1bf26f7a8d93a96af8477da4ad90146ceef13b69ff9434",
+        "texture": "226be2c5f1aba6ecb161345cb8de1d8573745f8c12983667c62c1850ab8a06b0",
+        "blend": "e06061727f952062e8b0b436c32cfff2e8ae6f0635a37059a534e5668e320a80",
+        "render_4view": "1f71f37459aeb18705a129ddf34f1c762ed1b268dce962d2ba125a667ed51e38"
+      },
+      "blend_bytes": 112394,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "diy_bleach_flannel_coat": {
+      "num": 216,
+      "code": "F15-06",
+      "id": "diy_bleach_flannel_coat",
+      "name_ru": "Удлинённая фланель в брызгах отбеливателя",
+      "category": "diy_subculture",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 11,
+      "tris": 132,
+      "bbox_min": [
+        -8.73,
+        7.0,
+        -3.32
+      ],
+      "bbox_max": [
+        8.73,
+        24.4,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/diy_bleach_flannel_coat.bbmodel",
+        "blend": "art/fashion/sources/diy_bleach_flannel_coat.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/diy_bleach_flannel_coat.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/diy_bleach_flannel_coat.png",
+        "render_4view": "docs/handoff/fashion/renders/diy_bleach_flannel_coat.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "7ba13ace704b99b90b15371b657e5b9693c54b74eb8876fed09ebf0c507119ab",
+        "figure_json": "56c64c49a5f6c2da2cb322645346a5ae0d7d522f76a15f3f045d37c1a8d6d847",
+        "texture": "02e98b24be29821f1251c07455b4880a2ffb7e23202a37d7e33a0e41d4d6e1e9",
+        "blend": "6ed8d3b07bc37943f8c7cf54e52c27bc9b7c141de50c16b7f73d140474d2ee21",
+        "render_4view": "7b8caaf8eb7e3ad06d37eeff52fcd8ccc2640b845095d128072640f89bb46607"
+      },
+      "blend_bytes": 116801,
+      "blender_qa": {
+        "tris": 132,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "buckled_arm_harness_top": {
+      "num": 217,
+      "code": "F15-07",
+      "id": "buckled_arm_harness_top",
+      "name_ru": "Нагрудный топ из широких ремней",
+      "category": "diy_subculture",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 2,
+      "boxes": 4,
+      "tris": 48,
+      "bbox_min": [
+        -5.8,
+        11.4,
+        -3.35
+      ],
+      "bbox_max": [
+        5.8,
+        24.4,
+        3.35
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/buckled_arm_harness_top.bbmodel",
+        "blend": "art/fashion/sources/buckled_arm_harness_top.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/buckled_arm_harness_top.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/buckled_arm_harness_top.png",
+        "render_4view": "docs/handoff/fashion/renders/buckled_arm_harness_top.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "b5be19fc6e42a2dec8d137e9403343e0701e7a35de7a7cf3f1dee0438c9617d6",
+        "figure_json": "f8b19b4f6250f22dde47d202444965c5ae4fd936a8297ab385f943a799eba3a9",
+        "texture": "09168d3e203770b5fe0c09072888bdf720fb6029a0707153c379c8482389e65f",
+        "blend": "318c5b1861a841cc1cff6e61fa805df44cda6fee9ef3802fc65570d4988411e4",
+        "render_4view": "806ad46de77e3ec02a6177f6e4675aa2526fd99ecd7061411209c2423b4c5a65"
+      },
+      "blend_bytes": 109234,
+      "blender_qa": {
+        "tris": 48,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "graffiti_marker_trench": {
+      "num": 218,
+      "code": "F15-08",
+      "id": "graffiti_marker_trench",
+      "name_ru": "Рабочий плащ в ручных маркерных штрихах",
+      "category": "diy_subculture",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 5,
+      "tris": 60,
+      "bbox_min": [
+        -9.29,
+        7.0,
+        -3.15
+      ],
+      "bbox_max": [
+        9.29,
+        24.4,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/graffiti_marker_trench.bbmodel",
+        "blend": "art/fashion/sources/graffiti_marker_trench.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/graffiti_marker_trench.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/graffiti_marker_trench.png",
+        "render_4view": "docs/handoff/fashion/renders/graffiti_marker_trench.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "136271f707fb36231bb8d8ea62edc05d85362d317ecca6e72fa10a9776c6c436",
+        "figure_json": "5a1291799a487ac78f793f5d528570065753018ab5dac6282bdbc62b4eb31b9e",
+        "texture": "5aa0c92f8a26c43b6ecfcc9e1530e2b12fff71847adf04b1f4f4a5bee9d693a7",
+        "blend": "50792abcd05326833d9f9b22f6aaf484c73b5a49d58778b7ae7270eb1ffeff0c",
+        "render_4view": "1bf797a2c30892821ff4d1788fb981a30bf73fcd434fd5ee863c1bd632a5780a"
+      },
+      "blend_bytes": 109994,
+      "blender_qa": {
+        "tris": 60,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "patch_plaid_kilt": {
+      "num": 219,
+      "code": "F15-09",
+      "id": "patch_plaid_kilt",
+      "name_ru": "Асимметричный клетчатый килт поверх брюк",
+      "category": "diy_subculture",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 11,
+      "tris": 132,
+      "bbox_min": [
+        -8.48,
+        10.58,
+        -3.32
+      ],
+      "bbox_max": [
+        8.48,
+        24.4,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/patch_plaid_kilt.bbmodel",
+        "blend": "art/fashion/sources/patch_plaid_kilt.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/patch_plaid_kilt.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/patch_plaid_kilt.png",
+        "render_4view": "docs/handoff/fashion/renders/patch_plaid_kilt.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "11ac988eeff3b84924bbf7722105f7b34dd50c2d91a98b1c0d9ea7c0031b1593",
+        "figure_json": "42638379fc4cc7252f059970221b492c41282f8cdbac55def615e22e9d3faac8",
+        "texture": "95d2ace833ec8fef993134b259cc9a68d152b320b2a57bd224a615a56cf3cf38",
+        "blend": "047a4440d78cc1f336398f2965f463a39fb25531a42fd40c11fc45cef72b7fa0",
+        "render_4view": "a197d627f0e3a0614f6a8f71a6de3e52c7c3ade09f84596a9152a7e814e46711"
+      },
+      "blend_bytes": 117097,
+      "blender_qa": {
+        "tris": 132,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "zip_sleeve_hood_vest": {
+      "num": 220,
+      "code": "F15-10",
+      "id": "zip_sleeve_hood_vest",
+      "name_ru": "Рваное худи с вырезанными рукавами",
+      "category": "diy_subculture",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 3,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -5.9,
+        11.4,
+        -3.15
+      ],
+      "bbox_max": [
+        5.9,
+        27.5,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/zip_sleeve_hood_vest.bbmodel",
+        "blend": "art/fashion/sources/zip_sleeve_hood_vest.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/zip_sleeve_hood_vest.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/zip_sleeve_hood_vest.png",
+        "render_4view": "docs/handoff/fashion/renders/zip_sleeve_hood_vest.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "050613042379fa3214f8e054f56ff2821702231241b6b9eb0f62f5c4f05de5e7",
+        "figure_json": "e3ffddc300d119e9d8776b7ec655a9b627d78fd086aeb030d70e0cdf6d03b308",
+        "texture": "4cc44a16ff90eb6956630fb8d6b1582e4e6e7b6b3311a9c04e77deba7b745b5d",
+        "blend": "ff45e1f4704f103807095959a9bc7cb3e7d24a5e1ff7501ced41533cad3feac7",
+        "render_4view": "8ba78e30f02e278c03ae837a06a0e7d605e7fa28e25401e54df850b2fb487683"
+      },
+      "blend_bytes": 107679,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "duct_tape_patched_jkt": {
+      "num": 221,
+      "code": "F15-11",
+      "id": "duct_tape_patched_jkt",
+      "name_ru": "DIY-бомбер, укреплённый матовой лентой",
+      "category": "diy_subculture",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 5,
+      "tris": 60,
+      "bbox_min": [
+        -8.78,
+        10.58,
+        -3.15
+      ],
+      "bbox_max": [
+        8.78,
+        24.4,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/duct_tape_patched_jkt.bbmodel",
+        "blend": "art/fashion/sources/duct_tape_patched_jkt.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/duct_tape_patched_jkt.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/duct_tape_patched_jkt.png",
+        "render_4view": "docs/handoff/fashion/renders/duct_tape_patched_jkt.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "28c34543b9a67d0de3120edee654142c79a1292c6a92a4197b38afeff17c016a",
+        "figure_json": "ea8e20de642f37ae312cb8440e8f10db1229f4c2c7b608f8e1872a1e4f8e7a6d",
+        "texture": "d435dc32bca972fb3381de62ef43fd2bb675799fa96c93f7acdfa6ea832bb471",
+        "blend": "bc31e2f0faf8460cdf938239ca82acffba09c1dff3816a2da7038eae0990fcb1",
+        "render_4view": "fcf572b69f7503d9398e9b9ea0cb8cd7477b66c30472f57552a8f010a2883cd2"
+      },
+      "blend_bytes": 110532,
+      "blender_qa": {
+        "tris": 60,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "laced_corset_tee": {
+      "num": 222,
+      "code": "F15-12",
+      "id": "laced_corset_tee",
+      "name_ru": "Футболка с корсетной шнуровкой сбоку",
+      "category": "diy_subculture",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 5,
+      "tris": 60,
+      "bbox_min": [
+        -8.48,
+        10.58,
+        -3.15
+      ],
+      "bbox_max": [
+        8.48,
+        24.4,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/laced_corset_tee.bbmodel",
+        "blend": "art/fashion/sources/laced_corset_tee.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/laced_corset_tee.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/laced_corset_tee.png",
+        "render_4view": "docs/handoff/fashion/renders/laced_corset_tee.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "9aa3c7e49711bd7b5c13e61228c855d6c87d99775638ab44502388749e321ed7",
+        "figure_json": "47d9054582d12697d0bff8bd3c24e725c91d6916becd8ea39c5e22e1601fa4db",
+        "texture": "06d5676e4e43f9f29a707a47aa7a58db77427f5ffad626df91e5230517a7e5c7",
+        "blend": "e5f4a40a5b56eca55e701788bd570bfb3ab294fc5406399b86a6c2b71658b456",
+        "render_4view": "89b52a6bd63d6e866666199fdf641e9d8fd48e5fd3061d4c1c7af05d9123acbb"
+      },
+      "blend_bytes": 111656,
+      "blender_qa": {
+        "tris": 60,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "torn_cuff_leather_sh": {
+      "num": 223,
+      "code": "F15-13",
+      "id": "torn_cuff_leather_sh",
+      "name_ru": "Потёртая кожаная рубашка-шрам",
+      "category": "diy_subculture",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 5,
+      "tris": 60,
+      "bbox_min": [
+        -8.58,
+        10.58,
+        -3.15
+      ],
+      "bbox_max": [
+        8.58,
+        24.4,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/torn_cuff_leather_sh.bbmodel",
+        "blend": "art/fashion/sources/torn_cuff_leather_sh.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/torn_cuff_leather_sh.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/torn_cuff_leather_sh.png",
+        "render_4view": "docs/handoff/fashion/renders/torn_cuff_leather_sh.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "8ad4d4800b42c0b9de3b456428633dcb5d8367676b7644a348d31195b3d33ed6",
+        "figure_json": "eb2d1fca9f2bd977d006569c6b86b254e34f0de69da0569c41680c9018cf7cd0",
+        "texture": "d0e04e55201a42669890c93a65ec4eae1b62d0c5367698541c922bf1307d9f8b",
+        "blend": "20e6f2bb28fc37a46dbd9d8f24c6490562d9c933b89493f5ff6ca1ede6bc2fe5",
+        "render_4view": "a9706c6eac48d9aa38e3ab803ba13d2c51cba4e4b8aa2cc8049c3900074e71c3"
+      },
+      "blend_bytes": 113175,
+      "blender_qa": {
+        "tris": 60,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "moth_eaten_cardigan": {
+      "num": 224,
+      "code": "F15-14",
+      "id": "moth_eaten_cardigan",
+      "name_ru": "Растянутый дедушкин кардиган гранж",
+      "category": "diy_subculture",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -9.24,
+        10.58,
+        -3.32
+      ],
+      "bbox_max": [
+        9.24,
+        24.4,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/moth_eaten_cardigan.bbmodel",
+        "blend": "art/fashion/sources/moth_eaten_cardigan.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/moth_eaten_cardigan.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/moth_eaten_cardigan.png",
+        "render_4view": "docs/handoff/fashion/renders/moth_eaten_cardigan.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "c94817d1dd8869fd1f90f8f94f5b17b0bbfd2202ffea42804082045705806f3f",
+        "figure_json": "e8e441478689ed5e5673bece11def1fc584f660f4c36be241706f80bfd6180ad",
+        "texture": "50d068505c487601100481eb005a0402cc15ad6d9b13b6d0113cb334fa5daa29",
+        "blend": "14e318408b16b2f158631060c3728161b9c843b3fa5edcb52c2773173de4f2d1",
+        "render_4view": "57643d255fed5adf52d215a90895cdf60106a88c019e751e6fc77ece4befd373"
+      },
+      "blend_bytes": 113976,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "chained_shroud_hood": {
+      "num": 225,
+      "code": "F15-15",
+      "id": "chained_shroud_hood",
+      "name_ru": "Длинная готическая мантия-балахон",
+      "category": "diy_subculture",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -8.68,
+        7.0,
+        -3.15
+      ],
+      "bbox_max": [
+        8.68,
+        27.5,
+        5.2
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/chained_shroud_hood.bbmodel",
+        "blend": "art/fashion/sources/chained_shroud_hood.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/chained_shroud_hood.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/chained_shroud_hood.png",
+        "render_4view": "docs/handoff/fashion/renders/chained_shroud_hood.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "c96da7613db06f30085fcfac7caca7a390178090e13072848762ac2d4b5b7364",
+        "figure_json": "894964a7f2a17a192d4e503aadd42c111bfb990979d080bd0886d1ef73c18930",
+        "texture": "6dcd2a515584313faa151d0fcefd76b010d83c1e80794ad59d0aa46c2c41c71c",
+        "blend": "e4f19f631b9ba26636da9ef02e93c4b64977e82ef6e6eed1a7db0c80c1e42ad0",
+        "render_4view": "cbea50325cabe7783071018eb81e0958e72cc1502685b6343e6f9d3818387cd2"
+      },
+      "blend_bytes": 111596,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
     }
   }
 }
