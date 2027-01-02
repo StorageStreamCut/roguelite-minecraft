@@ -2946,6 +2946,1036 @@
         "neg_scale": 0,
         "bad_uv": 0
       }
+    },
+    "mud_washed_puddle": {
+      "num": 17,
+      "code": "F02-02",
+      "id": "mud_washed_puddle",
+      "name_ru": "Винтажные джинсы с грязным смывом",
+      "category": "jeans",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -6.88,
+        0.0,
+        -4.24
+      ],
+      "bbox_max": [
+        6.88,
+        13.5,
+        3.22
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/mud_washed_puddle.bbmodel",
+        "blend": "art/fashion/sources/mud_washed_puddle.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/mud_washed_puddle.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/mud_washed_puddle.png",
+        "render_4view": "docs/handoff/fashion/renders/mud_washed_puddle.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "a471d5d911b1fe91b7d0a7e1a19ce669453c8977bd5cbdce0af2484a209a2504",
+        "figure_json": "6b0a30cee9166cdb07357de1c4924bedfdf5f573ae2de05a6f3d01fd61be52ee",
+        "texture": "68f469f9c09e926f98bcddcc6da08a5614388bcb8ef949352f4c79728052827e",
+        "blend": "cd36d8f9a15dc4a4a100080d73e5ff45ad6053ed88875f52a0c5015f400667fe",
+        "render_4view": "fb4c751ae0cdbb578226cdd353c5cc64d688f812b1833c0f83a5f8599e917817"
+      },
+      "blend_bytes": 114537,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "curved_seam_arch": {
+      "num": 19,
+      "code": "F02-04",
+      "id": "curved_seam_arch",
+      "name_ru": "Джинсы с дуговыми коленями",
+      "category": "jeans",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 3,
+      "tris": 36,
+      "bbox_min": [
+        -6.45,
+        0.15,
+        -3.3
+      ],
+      "bbox_max": [
+        6.45,
+        13.5,
+        3.3
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/curved_seam_arch.bbmodel",
+        "blend": "art/fashion/sources/curved_seam_arch.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/curved_seam_arch.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/curved_seam_arch.png",
+        "render_4view": "docs/handoff/fashion/renders/curved_seam_arch.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "56064f5a5d791ce4a15174eefdfb3010057a0d6fbbd03827675ffa193c4ba5a1",
+        "figure_json": "8a84c5187539d3ecddb79dc103d1ff50a5e7a81f2a1a380be3429216c529db30",
+        "texture": "59913f99f60d28970b123166c30378f70a4e0d052b39c368e418ec89cf72edf7",
+        "blend": "e2468bff351e9e7f856243d4bc40413ce325ff9b3c347493b9e0ec37eb1c8c27",
+        "render_4view": "a19443b367432cef490c21fc0208ed03d27298fda7cdcc10871bf976f4bc61c8"
+      },
+      "blend_bytes": 108772,
+      "blender_qa": {
+        "tris": 36,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "carpenter_double_knee": {
+      "num": 20,
+      "code": "F02-05",
+      "id": "carpenter_double_knee",
+      "name_ru": "Рабочие джинсы Double-Knee",
+      "category": "jeans",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 6,
+      "tris": 72,
+      "bbox_min": [
+        -6.21,
+        0.15,
+        -3.19
+      ],
+      "bbox_max": [
+        5.85,
+        13.5,
+        3.04
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/carpenter_double_knee.bbmodel",
+        "blend": "art/fashion/sources/carpenter_double_knee.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/carpenter_double_knee.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/carpenter_double_knee.png",
+        "render_4view": "docs/handoff/fashion/renders/carpenter_double_knee.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "bfee493b658ab0870a7486ba3d6dcbd92a122584de07cc5fb9fad692fa87131d",
+        "figure_json": "fced10d4bd754b626a5e39a101cb3c1f35a53e0df46dbbbe411617b33662ea16",
+        "texture": "798fbaadc2ca99afe4bb85af8ce040546a2b6c9b963961ec3e2fdd02786715e3",
+        "blend": "3bc3d16f744427e7dbda0e113c738a62cee58a804e3a398d049a7555afe3bde4",
+        "render_4view": "05c3056c710cb74ab3d8356fc34a7c4e5ee58002f5a46b5e78b928093e326458"
+      },
+      "blend_bytes": 110691,
+      "blender_qa": {
+        "tris": 72,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "bleached_splatter_art": {
+      "num": 21,
+      "code": "F02-06",
+      "id": "bleached_splatter_art",
+      "name_ru": "Выбеленные джинсы в пятнах краски",
+      "category": "jeans",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 11,
+      "tris": 132,
+      "bbox_min": [
+        -5.92,
+        0.15,
+        -2.98
+      ],
+      "bbox_max": [
+        5.92,
+        13.5,
+        2.98
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/bleached_splatter_art.bbmodel",
+        "blend": "art/fashion/sources/bleached_splatter_art.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/bleached_splatter_art.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/bleached_splatter_art.png",
+        "render_4view": "docs/handoff/fashion/renders/bleached_splatter_art.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "d72ba2c1bfe022fe1484bd36632e8e9ce42cffdc77c584f2ccc2d11abc86da87",
+        "figure_json": "469fde90ebe1fcb005557b52ce2d110daaaaacf2f55e4504d7ce9a53a295f837",
+        "texture": "193bb1460d14db8e6812027ef4804d1b5ea9504758a846c947ac360de3d29dab",
+        "blend": "ad05302d6a5157354076ee67513f59a3ed54fe38eff2a073365e70be81c739ff",
+        "render_4view": "44473133101913763e4d1af489f18e5b93fbacd39099eb65a126a2278671a800"
+      },
+      "blend_bytes": 113109,
+      "blender_qa": {
+        "tris": 132,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "waxed_stacked_slim": {
+      "num": 22,
+      "code": "F02-07",
+      "id": "waxed_stacked_slim",
+      "name_ru": "Вощёные джинсы «гармошка»",
+      "category": "jeans",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -5.33,
+        0.0,
+        -3.78
+      ],
+      "bbox_max": [
+        5.33,
+        13.5,
+        2.75
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/waxed_stacked_slim.bbmodel",
+        "blend": "art/fashion/sources/waxed_stacked_slim.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/waxed_stacked_slim.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/waxed_stacked_slim.png",
+        "render_4view": "docs/handoff/fashion/renders/waxed_stacked_slim.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "656aa0d890b5acfe3df3df92829b783c3a5f6bf3e67d5ab9d8c91183c6157cf7",
+        "figure_json": "e406731c1138eaaf85a41851afc2eb08dceece1e4658b92b2ced547de8aac4b2",
+        "texture": "86d22c5e29ee80f52c1ebf8db0b8d0a72226ef5dc931d733fa79d7eb7df8200a",
+        "blend": "88d62d9697b2cce5874f83da5dfe1abd43a00996737a04fbad150b74be7755ad",
+        "render_4view": "aa952012117ed1204a4db8f5e7a262394f0b8c7774748f825aa9e6bcc648b9d1"
+      },
+      "blend_bytes": 111323,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "reversed_inside_out": {
+      "num": 23,
+      "code": "F02-08",
+      "id": "reversed_inside_out",
+      "name_ru": "Джинсы наизнанку",
+      "category": "jeans",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -5.85,
+        0.15,
+        -3.11
+      ],
+      "bbox_max": [
+        5.85,
+        13.5,
+        2.96
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/reversed_inside_out.bbmodel",
+        "blend": "art/fashion/sources/reversed_inside_out.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/reversed_inside_out.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/reversed_inside_out.png",
+        "render_4view": "docs/handoff/fashion/renders/reversed_inside_out.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "7dfe56a9d6996dcc32cd7892ee1389ff1b1fc2497ade51d0f666f077071864ed",
+        "figure_json": "84ada6ac52005d9f45d19206b242af7dc32fda8720bff1d2b36b0e764c75b5d1",
+        "texture": "2e536e4fa3ef5f2ea7e17984fe89bfeaec7695aa1f73d5ae61a43051a0fb1243",
+        "blend": "78429e027e30afc6d885e6cb1fbd559649bf56b7d55800ed1db0ea2f408a0c17",
+        "render_4view": "5f5f0275dea93d26b28223b41becb5b84c594d036c95af7c40e5948fb763aa4f"
+      },
+      "blend_bytes": 111463,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "patchwork_selvedge": {
+      "num": 24,
+      "code": "F02-09",
+      "id": "patchwork_selvedge",
+      "name_ru": "Квилт-джинсы из 3 оттенков индиго",
+      "category": "jeans",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -6.22,
+        0.15,
+        -3.11
+      ],
+      "bbox_max": [
+        6.22,
+        13.5,
+        3.11
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/patchwork_selvedge.bbmodel",
+        "blend": "art/fashion/sources/patchwork_selvedge.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/patchwork_selvedge.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/patchwork_selvedge.png",
+        "render_4view": "docs/handoff/fashion/renders/patchwork_selvedge.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "ed238a7db0b5cae16f774e1841e3aeaf9387660d7d4b1cdce169b460d8d6d635",
+        "figure_json": "225d43332e01e0b107d5bb83fb33e03271f64d6bd27cb13a166a3680dc06fc3a",
+        "texture": "9b2b9cb038de5a9ddb95d002deccbab435120a421ee163fa83646038d7d4c21a",
+        "blend": "f2a9268abc320c433978ec25b7421c989bda29d39608e055104157db9e4c5574",
+        "render_4view": "ade1a60af67ee7128e328035087a0484e319cd91323975eadccace73e3269a4b"
+      },
+      "blend_bytes": 113977,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "zip_knee_convertible": {
+      "num": 25,
+      "code": "F02-10",
+      "id": "zip_knee_convertible",
+      "name_ru": "Джинсы-трансформеры на молниях",
+      "category": "jeans",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 5,
+      "tris": 60,
+      "bbox_min": [
+        -6.22,
+        0.15,
+        -3.13
+      ],
+      "bbox_max": [
+        6.22,
+        13.5,
+        3.13
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/zip_knee_convertible.bbmodel",
+        "blend": "art/fashion/sources/zip_knee_convertible.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/zip_knee_convertible.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/zip_knee_convertible.png",
+        "render_4view": "docs/handoff/fashion/renders/zip_knee_convertible.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "771850447457a018dc8dd879b3df43f756e9c3e190e0713cd352dea74ddbdc1c",
+        "figure_json": "54e0647e72f983b275624e577471e20471eae2af2bb6173026874f13af4c928e",
+        "texture": "f18001bdfaf7cea5ce44c607406735382536f7f4df20d1e8bd200d46822fd342",
+        "blend": "94f488b0dd989c83937a05211f7f411d41edc893e1359426f600ca3ba9285f84",
+        "render_4view": "f0bfba0ec81b140c2c94df6d857789cfb84da14327b105bf18c31217ee2ecfab"
+      },
+      "blend_bytes": 110818,
+      "blender_qa": {
+        "tris": 60,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "flare_split_denim": {
+      "num": 26,
+      "code": "F02-11",
+      "id": "flare_split_denim",
+      "name_ru": "Длинный клёш с разрезом спереди",
+      "category": "jeans",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -5.7,
+        0.0,
+        -3.17
+      ],
+      "bbox_max": [
+        5.7,
+        13.5,
+        2.75
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/flare_split_denim.bbmodel",
+        "blend": "art/fashion/sources/flare_split_denim.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/flare_split_denim.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/flare_split_denim.png",
+        "render_4view": "docs/handoff/fashion/renders/flare_split_denim.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "3a688cd3c95842a52a52f3d8ffca4f79f71bd828de848fe3e6a71c5f20b8de4b",
+        "figure_json": "14abab82836cd2dbc7fd73f4e03536aa00bb9ce3e1a8a805554cd8885a6cddb0",
+        "texture": "3b5d7680797b7a5eebb576db595356bab36cff6a01109c48d2cc8eb590d74fa8",
+        "blend": "7d8221fcd2347ac11f699f5865bb642a0983a3ebc86580bcb48dcfdd3a97822b",
+        "render_4view": "88d26d9b584ac94a08e8f8d74d2115c214a07c461e4377ab7a6c8005357d9c10"
+      },
+      "blend_bytes": 112292,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "side_lace_denim": {
+      "num": 27,
+      "code": "F02-12",
+      "id": "side_lace_denim",
+      "name_ru": "Джинсы со шнуровкой по бедру",
+      "category": "jeans",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 13,
+      "tris": 156,
+      "bbox_min": [
+        -5.67,
+        0.15,
+        -2.87
+      ],
+      "bbox_max": [
+        5.67,
+        13.5,
+        2.87
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/side_lace_denim.bbmodel",
+        "blend": "art/fashion/sources/side_lace_denim.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/side_lace_denim.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/side_lace_denim.png",
+        "render_4view": "docs/handoff/fashion/renders/side_lace_denim.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "ae7d1cc39711f4a9f025c604eab61c5d097bc770e1aa7d9de8acf92445c60e81",
+        "figure_json": "5fb04816178b3a0c4afe1bd32209869044e050b7ab02e1fab85887fb3e67d1cd",
+        "texture": "8c8a69d8f7ccc4258bc88056c572135e64f7806b72ceac042ebd6b060c45df87",
+        "blend": "45096e710ad41c244623176807257c037c8207810344f95a741e0428575afee1",
+        "render_4view": "5db7718087c09cf3fced8a3989f07452017dbab37a159aee2d0907dc583aa2ad"
+      },
+      "blend_bytes": 110266,
+      "blender_qa": {
+        "tris": 156,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "pleated_denim_culotte": {
+      "num": 28,
+      "code": "F02-13",
+      "id": "pleated_denim_culotte",
+      "name_ru": "Широкие джинсы-кюлоты со складками",
+      "category": "jeans",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -6.92,
+        0.15,
+        -3.42
+      ],
+      "bbox_max": [
+        6.92,
+        13.5,
+        3.41
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/pleated_denim_culotte.bbmodel",
+        "blend": "art/fashion/sources/pleated_denim_culotte.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/pleated_denim_culotte.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/pleated_denim_culotte.png",
+        "render_4view": "docs/handoff/fashion/renders/pleated_denim_culotte.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "e041d96b685bdf311a4bfb0c43bc2f994e0eb0492cf7b18ea6a119e181e1ced6",
+        "figure_json": "ea7e5f4a593e8975cec748edcbdf8a2e74b0c14672a7fa2d7087fb4dbcb0ae20",
+        "texture": "edc220f73ab9d348e5bce91a1ee35d1296031d5cc244d1e41464adb14c37d3fc",
+        "blend": "bd99411ffee7532935b09c33c0bafe85ca5d2b4925703aac2b569bbe04ea4993",
+        "render_4view": "bb88968963563d35622f8f5d499acf977d79f02417b061afb1bfdc198c9b0782"
+      },
+      "blend_bytes": 115354,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "rust_overdye_baggy": {
+      "num": 29,
+      "code": "F02-14",
+      "id": "rust_overdye_baggy",
+      "name_ru": "Окрашенные ржавчиной винтажные джинсы",
+      "category": "jeans",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -6.57,
+        0.0,
+        -4.11
+      ],
+      "bbox_max": [
+        6.57,
+        13.5,
+        3.09
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/rust_overdye_baggy.bbmodel",
+        "blend": "art/fashion/sources/rust_overdye_baggy.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/rust_overdye_baggy.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/rust_overdye_baggy.png",
+        "render_4view": "docs/handoff/fashion/renders/rust_overdye_baggy.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "029fbea19b284a8284c50f3266e8347a76de4756b8ab615ec650d8fa798faddc",
+        "figure_json": "d4a0ce656034b69a9681f66dea3789e882acb32d6165db8fd43adef9f964619c",
+        "texture": "771e802f7b35169982530f9040acf293caf5ecfe8b3670a762509702db1e3239",
+        "blend": "45fe2a6e19b764836f1763c9d6846e16ed6048cc9e7312cfec6b9af4d567a774",
+        "render_4view": "67955a31d4e5a2e9885d4a3cb31b594b613be414999c266960a1d8fd0825d377"
+      },
+      "blend_bytes": 113755,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "strap_cuff_balloon": {
+      "num": 30,
+      "code": "F02-15",
+      "id": "strap_cuff_balloon",
+      "name_ru": "Джинсы-баллоны с ремешками внизу",
+      "category": "jeans",
+      "slot": "legs",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 4,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -6.55,
+        0.75,
+        -3.35
+      ],
+      "bbox_max": [
+        6.55,
+        13.5,
+        3.35
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [
+        "Широкие штанины: у Воина низ щита опускается до Y=1.97; у Мага/Жреца нижняя пола мантии перекрывает верх брюк."
+      ],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Добавить кости колена/голени (thigh_l/r, shin_l/r) и весовую привязку под анимацию ходьбы и бега.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/strap_cuff_balloon.bbmodel",
+        "blend": "art/fashion/sources/strap_cuff_balloon.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/strap_cuff_balloon.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/strap_cuff_balloon.png",
+        "render_4view": "docs/handoff/fashion/renders/strap_cuff_balloon.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "52f1a35de6886599d143ee10766e5e30093c4c6ea6a96c63add58921095e18aa",
+        "figure_json": "a7ba4d71499240bc8c837a5ec5faa832410f24ba5db61432efec33e0868b92f7",
+        "texture": "072c7cf8542f6f330fbfe99667a4ff384c1331036d600335fdbab7571e5be545",
+        "blend": "ab0a1ddc40e308dd223fcf9401715c3d665339f1f251a5c10cf46cae2b35c4b9",
+        "render_4view": "ccca469697ffa35a1151c1bffcad1cf0a9c8a9abe0816d9d517ea8ac120f02dd"
+      },
+      "blend_bytes": 112038,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
     }
   }
 }
