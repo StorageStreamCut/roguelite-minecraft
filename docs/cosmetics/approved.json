@@ -1,0 +1,1391 @@
+{
+  "schema": 1,
+  "status": "APPROVED_PACK_READY_FOR_HANDOFF",
+  "decision_date": "2027-01-02",
+  "collection": "Реликвии Пепла и Клятвы",
+  "branch": "feature/cosmetic-accessories",
+  "base_commit_sha": "4fd76fc",
+  "source_catalog": "docs/cosmetics/concepts.json",
+  "release_tag": "cosmetics-media-v2",
+  "release_url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/cosmetics-media-v2",
+  "integration_status": "NOT_INTEGRATED_INTO_MAIN_MOD",
+  "scope_rules": [
+    "Strictly cosmetic: no combat stats, no shop/currency/prices/balance yet.",
+    "Do NOT modify src/main/java or branches A/B/C/D/E/F until owner requests integration.",
+    "Do NOT commit .mp4/.webm/.mov/.avi files into Git (QA-I03: use GitHub Release Assets)."
+  ],
+  "summary": {
+    "total_approved": 52,
+    "ready_3d_count": 6,
+    "concept_only_count": 46,
+    "by_batch": {
+      "batch_1_wearables": 19,
+      "batch_3_trails_particle_review": 18,
+      "batch_2_complex": 9
+    },
+    "by_category_total": {
+      "cloaks": 7,
+      "wings_back": 3,
+      "masks": 5,
+      "pauldrons": 5,
+      "relics_belt": 1,
+      "orbitals": 1,
+      "trails": 19,
+      "pets": 8,
+      "weapon_fx": 1,
+      "emotes_poses": 2
+    },
+    "unselected_existing_3d_kept_as_reference": 18
+  },
+  "ready_3d": [
+    {
+      "num": 42,
+      "code": "C03-02",
+      "asset_id": "plague_beak_visor",
+      "name_ru": "Латунный клюв дознавателя",
+      "name_en": "Brass-Bound Rook Visor",
+      "category": "masks",
+      "theme": "inquisition",
+      "rarity": "epic",
+      "socket": "head",
+      "animated": false,
+      "nodes": 2,
+      "boxes": 13,
+      "tris": 156,
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.2,
+          -1.6
+        ],
+        "ranger": [
+          0,
+          -0.1,
+          -1.4
+        ],
+        "mage": [
+          0,
+          -1.6,
+          0.2
+        ],
+        "priest": [
+          0,
+          0.3,
+          -1.0
+        ]
+      },
+      "files": {
+        "bbmodel": "art/cosmetics/sources/plague_beak_visor.bbmodel",
+        "blend": "art/cosmetics/sources/plague_beak_visor.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics/plague_beak_visor.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/plague_beak_visor.png",
+        "emissive_texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/plague_beak_visor_emissive.png",
+        "animations": [],
+        "mc_screenshot": "docs/handoff/cosmetics/mc_plague_beak_visor.webp",
+        "blender_sheet": "docs/handoff/cosmetics/plague_beak_visor_sheet.webp",
+        "class_sheet": "docs/handoff/cosmetics/plague_beak_visor_classes.webp"
+      },
+      "release_videos": []
+    },
+    {
+      "num": 82,
+      "code": "C05-02",
+      "asset_id": "wyrm_ridge_pauldron",
+      "name_ru": "Наплечник драконьего гребня",
+      "name_en": "Wyrm-Ridge Pauldron",
+      "category": "pauldrons",
+      "theme": "dragons",
+      "rarity": "mythic",
+      "socket": "torso",
+      "animated": true,
+      "nodes": 3,
+      "boxes": 12,
+      "tris": 144,
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          1.8,
+          2.0,
+          0.0
+        ],
+        "ranger": [
+          -1.4,
+          -0.2,
+          0.0
+        ],
+        "mage": [
+          -1.2,
+          -0.2,
+          0.0
+        ],
+        "priest": [
+          0.0,
+          0.4,
+          0.0
+        ]
+      },
+      "files": {
+        "bbmodel": "art/cosmetics/sources/wyrm_ridge_pauldron.bbmodel",
+        "blend": "art/cosmetics/sources/wyrm_ridge_pauldron.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics/wyrm_ridge_pauldron.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/wyrm_ridge_pauldron.png",
+        "emissive_texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/wyrm_ridge_pauldron_emissive.png",
+        "animations": [
+          "src/main/resources/assets/lastcitadel/neoforge/animations/entity/cosmetics/wyrm_ridge_pauldron/idle.json"
+        ],
+        "mc_screenshot": "docs/handoff/cosmetics/mc_wyrm_ridge_pauldron.webp",
+        "blender_sheet": "docs/handoff/cosmetics/wyrm_ridge_pauldron_sheet.webp",
+        "class_sheet": "docs/handoff/cosmetics/wyrm_ridge_pauldron_classes.webp"
+      },
+      "release_videos": [
+        {
+          "file": "wyrm_ridge_pauldron_1x.mp4",
+          "speed": "1x",
+          "bytes": 691791,
+          "sha256": "1e907fb7a5f843a404d9a9aa2df627e3c6ddb3ca0ef48f1941f659e78b12c06a",
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/wyrm_ridge_pauldron_1x.mp4"
+        },
+        {
+          "file": "wyrm_ridge_pauldron_025x.mp4",
+          "speed": "025x",
+          "bytes": 575530,
+          "sha256": "fa9907fac4ea1d49227a24631de4721f22c1641371dfb128df753a9804baded9",
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/wyrm_ridge_pauldron_025x.mp4"
+        }
+      ]
+    },
+    {
+      "num": 122,
+      "code": "C07-02",
+      "asset_id": "astral_quill_tome",
+      "name_ru": "Гримуар с пишущим пером",
+      "name_en": "Astral Quill & Tome",
+      "category": "orbitals",
+      "theme": "star_magic",
+      "rarity": "mythic",
+      "socket": "root",
+      "animated": true,
+      "nodes": 5,
+      "boxes": 16,
+      "tris": 192,
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          2.2,
+          1.0,
+          0
+        ],
+        "ranger": [
+          0.4,
+          0.6,
+          0
+        ],
+        "mage": [
+          4.0,
+          4.0,
+          0
+        ],
+        "priest": [
+          1.8,
+          1.2,
+          1.5
+        ]
+      },
+      "files": {
+        "bbmodel": "art/cosmetics/sources/astral_quill_tome.bbmodel",
+        "blend": "art/cosmetics/sources/astral_quill_tome.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics/astral_quill_tome.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/astral_quill_tome.png",
+        "emissive_texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/astral_quill_tome_emissive.png",
+        "animations": [
+          "src/main/resources/assets/lastcitadel/neoforge/animations/entity/cosmetics/astral_quill_tome/idle.json"
+        ],
+        "mc_screenshot": "docs/handoff/cosmetics/mc_astral_quill_tome.webp",
+        "blender_sheet": "docs/handoff/cosmetics/astral_quill_tome_sheet.webp",
+        "class_sheet": "docs/handoff/cosmetics/astral_quill_tome_classes.webp"
+      },
+      "release_videos": [
+        {
+          "file": "astral_quill_tome_1x.mp4",
+          "speed": "1x",
+          "bytes": 834207,
+          "sha256": "7f43a8fa4335ccceb7480e9efdbe4f5f1592a53e4469c0418fa2fa916422d9c6",
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/astral_quill_tome_1x.mp4"
+        },
+        {
+          "file": "astral_quill_tome_025x.mp4",
+          "speed": "025x",
+          "bytes": 619151,
+          "sha256": "f617bd6d30656375822ff41f060441fe88f1905dd44adab45185bf521b54db53",
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/astral_quill_tome_025x.mp4"
+        }
+      ]
+    },
+    {
+      "num": 161,
+      "code": "C09-01",
+      "asset_id": "hearth_ember_trail",
+      "name_ru": "Угли угасшего очага",
+      "name_en": "Dying Hearth Footprints",
+      "category": "trails",
+      "theme": "ash",
+      "rarity": "rare",
+      "socket": "root",
+      "animated": true,
+      "nodes": 13,
+      "boxes": 41,
+      "tris": 492,
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0,
+          0
+        ],
+        "ranger": [
+          0,
+          0,
+          0
+        ],
+        "mage": [
+          0,
+          0,
+          0
+        ],
+        "priest": [
+          0,
+          0,
+          0
+        ]
+      },
+      "files": {
+        "bbmodel": "art/cosmetics/sources/hearth_ember_trail.bbmodel",
+        "blend": "art/cosmetics/sources/hearth_ember_trail.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics/hearth_ember_trail.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/hearth_ember_trail.png",
+        "emissive_texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/hearth_ember_trail_emissive.png",
+        "animations": [
+          "src/main/resources/assets/lastcitadel/neoforge/animations/entity/cosmetics/hearth_ember_trail/idle.json"
+        ],
+        "mc_screenshot": "docs/handoff/cosmetics/mc_hearth_ember_trail.webp",
+        "blender_sheet": "docs/handoff/cosmetics/hearth_ember_trail_sheet.webp",
+        "class_sheet": "docs/handoff/cosmetics/hearth_ember_trail_classes.webp"
+      },
+      "release_videos": [
+        {
+          "file": "hearth_ember_trail_1x.mp4",
+          "speed": "1x",
+          "bytes": 851167,
+          "sha256": "a4a048b81787ae98e0cba64c43241d70bcf29829c8a4891c7c68a608fd944421",
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/hearth_ember_trail_1x.mp4"
+        },
+        {
+          "file": "hearth_ember_trail_025x.mp4",
+          "speed": "025x",
+          "bytes": 687260,
+          "sha256": "17b1cfbd4fdb7a4bc944e99fba7bc24d82b9d44a14701ce45d64969ec127c034",
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/hearth_ember_trail_025x.mp4"
+        }
+      ]
+    },
+    {
+      "num": 181,
+      "code": "C10-01",
+      "asset_id": "clockwork_lantern_raven",
+      "name_ru": "Железный Ворон-Фонарщик",
+      "name_en": "Clockwork Lantern Raven",
+      "category": "pets",
+      "theme": "lost_civ",
+      "rarity": "mythic",
+      "socket": "root",
+      "animated": true,
+      "nodes": 9,
+      "boxes": 31,
+      "tris": 372,
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          -1.5,
+          0.8,
+          1.0
+        ],
+        "ranger": [
+          0.0,
+          0.5,
+          1.0
+        ],
+        "mage": [
+          -3.0,
+          4.8,
+          1.8
+        ],
+        "priest": [
+          0.0,
+          1.0,
+          0.5
+        ]
+      },
+      "files": {
+        "bbmodel": "art/cosmetics/sources/clockwork_lantern_raven.bbmodel",
+        "blend": "art/cosmetics/sources/clockwork_lantern_raven.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics/clockwork_lantern_raven.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/clockwork_lantern_raven.png",
+        "emissive_texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/clockwork_lantern_raven_emissive.png",
+        "animations": [
+          "src/main/resources/assets/lastcitadel/neoforge/animations/entity/cosmetics/clockwork_lantern_raven/idle.json"
+        ],
+        "mc_screenshot": "docs/handoff/cosmetics/mc_clockwork_lantern_raven.webp",
+        "blender_sheet": "docs/handoff/cosmetics/clockwork_lantern_raven_sheet.webp",
+        "class_sheet": "docs/handoff/cosmetics/clockwork_lantern_raven_classes.webp"
+      },
+      "release_videos": [
+        {
+          "file": "clockwork_lantern_raven_1x.mp4",
+          "speed": "1x",
+          "bytes": 1066216,
+          "sha256": "d89bd5226415ea594582e9318b3b7f1081b1b9a3e5f77261515446b32af5eabd",
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/clockwork_lantern_raven_1x.mp4"
+        },
+        {
+          "file": "clockwork_lantern_raven_025x.mp4",
+          "speed": "025x",
+          "bytes": 802864,
+          "sha256": "66cae7f6af38c1fcb60e835f44d3fb5e2bb7b27ad4f81bdf1f8b97179333172d",
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/clockwork_lantern_raven_025x.mp4"
+        }
+      ]
+    },
+    {
+      "num": 222,
+      "code": "C12-02",
+      "asset_id": "eclipse_ascension_spawn",
+      "name_ru": "Явление из затмения",
+      "name_en": "Eclipse Ascension Spawn",
+      "category": "emotes_poses",
+      "theme": "eclipse",
+      "rarity": "mythic",
+      "socket": "root",
+      "animated": true,
+      "nodes": 9,
+      "boxes": 19,
+      "tris": 228,
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0,
+          0
+        ],
+        "ranger": [
+          0,
+          0,
+          0
+        ],
+        "mage": [
+          0,
+          0,
+          0
+        ],
+        "priest": [
+          0,
+          0,
+          0
+        ]
+      },
+      "files": {
+        "bbmodel": "art/cosmetics/sources/eclipse_ascension_spawn.bbmodel",
+        "blend": "art/cosmetics/sources/eclipse_ascension_spawn.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/cosmetics/eclipse_ascension_spawn.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/eclipse_ascension_spawn.png",
+        "emissive_texture": "src/main/resources/assets/lastcitadel/textures/entity/cosmetics/eclipse_ascension_spawn_emissive.png",
+        "animations": [
+          "src/main/resources/assets/lastcitadel/neoforge/animations/entity/cosmetics/eclipse_ascension_spawn/idle.json"
+        ],
+        "mc_screenshot": "docs/handoff/cosmetics/mc_eclipse_ascension_spawn.webp",
+        "blender_sheet": "docs/handoff/cosmetics/eclipse_ascension_spawn_sheet.webp",
+        "class_sheet": "docs/handoff/cosmetics/eclipse_ascension_spawn_classes.webp"
+      },
+      "release_videos": [
+        {
+          "file": "eclipse_ascension_spawn_1x.mp4",
+          "speed": "1x",
+          "bytes": 851349,
+          "sha256": "900251bbdbcb4990995441e5bab4ceb566d6235fe0df35a60c1530b36e58cc09",
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/eclipse_ascension_spawn_1x.mp4"
+        },
+        {
+          "file": "eclipse_ascension_spawn_025x.mp4",
+          "speed": "025x",
+          "bytes": 576502,
+          "sha256": "4ef938f3ff929c6df1808c7e448968824747335e0eaf198be7f210cb9c5294fe",
+          "url": "https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/cosmetics-media-v2/eclipse_ascension_spawn_025x.mp4"
+        }
+      ]
+    }
+  ],
+  "concept_only": [
+    {
+      "num": 3,
+      "code": "C01-03",
+      "asset_id": "corvid_feather_mantle",
+      "name_ru": "Воронья пелерина-чешуя",
+      "name_en": "Corvid Feather Mantle",
+      "category": "cloaks",
+      "category_ru": "Плащи и мантии",
+      "theme": "necromancy",
+      "rarity": "epic",
+      "socket": "back",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Укороченный ступенчатый конус с косым правым срезом.",
+      "materials": "Угольно-синее перо, вощёная мешковина, костяная пряжка, потёртая кожа.",
+      "motion": "Дрожание нижнего яруса перьев в покое и раскрытие веером в прыжке.",
+      "description": "Короткая наплечная пелерина из четырёх ярусов клиновидных перьев ворона.",
+      "sketch": "docs/handoff/cosmetics/sketches/003.webp"
+    },
+    {
+      "num": 4,
+      "code": "C01-04",
+      "asset_id": "banner_shroud",
+      "name_ru": "Рваный саван знаменосца",
+      "name_en": "Banner-Bearer Shroud",
+      "category": "cloaks",
+      "category_ru": "Плащи и мантии",
+      "theme": "cursed_knights",
+      "rarity": "rare",
+      "socket": "back",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Длинная узкая вертикальная лента с боковым разрезом и зубцами.",
+      "materials": "Выцветшая льняная парча, чёрное железо, тусклый медный наконечник.",
+      "motion": "Волнообразное скручивание трёх секций полотнища.",
+      "description": "Узкий гарнизонный вымпел на кованой поперечине с вырезанным гербом башни.",
+      "sketch": "docs/handoff/cosmetics/sketches/004.webp"
+    },
+    {
+      "num": 5,
+      "code": "C01-05",
+      "asset_id": "pelt_strap_cape",
+      "name_ru": "Пелерина охотника на ремнях",
+      "name_en": "Strapped Hide Mantle",
+      "category": "cloaks",
+      "category_ru": "Плащи и мантии",
+      "theme": "forest_spirits",
+      "rarity": "common",
+      "socket": "back",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Короткая диагональная драпировка до поясницы без длинных полов.",
+      "materials": "Серо-бурый мех, промасленная кожа, кованые железные пряжки.",
+      "motion": "Статичный рельефный силуэт с лёгким смещением при беге.",
+      "description": "Короткая походная шкура, перетянутая тремя сыромятными ремнями с пряжками.",
+      "sketch": "docs/handoff/cosmetics/sketches/005.webp"
+    },
+    {
+      "num": 8,
+      "code": "C01-08",
+      "asset_id": "inquisitor_scapular",
+      "name_ru": "Мантия суда и печати",
+      "name_en": "Inquisitor Scapular",
+      "category": "cloaks",
+      "category_ru": "Плащи и мантии",
+      "theme": "inquisition",
+      "rarity": "epic",
+      "socket": "back",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Широкий прямоугольный ворот, свисающая вертикальная епитрахиль со штампами.",
+      "materials": "Тяжёлое бордовое сукно, серое железо, красный сургуч, пеньковая лента.",
+      "motion": "Покачивание подвесных печатей при каждом шаге.",
+      "description": "Жёсткий плечевой скапулярий с длинной передне-задней полосой и тремя сургучными печатями.",
+      "sketch": "docs/handoff/cosmetics/sketches/008.webp"
+    },
+    {
+      "num": 11,
+      "code": "C01-11",
+      "asset_id": "moss_draped_poncho",
+      "name_ru": "Пончо лесного погоста",
+      "name_en": "Moss-Draped Poncho",
+      "category": "cloaks",
+      "category_ru": "Плащи и мантии",
+      "theme": "forest_spirits",
+      "rarity": "common",
+      "socket": "back",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Ровный ромбовидный силуэт с бахромой и несимметричной веткой на плече.",
+      "materials": "Оливковая шерсть, сырой мох, тёмное дерево застёжки, льняные нити.",
+      "motion": "Лёгкое колыхание бахромы на ходу.",
+      "description": "Свободное треугольное пончо из старой шерсти с пучками седого лишайника на плечах.",
+      "sketch": "docs/handoff/cosmetics/sketches/011.webp"
+    },
+    {
+      "num": 12,
+      "code": "C01-12",
+      "asset_id": "pharaoh_linen_stole",
+      "name_ru": "Ленты забытой династии",
+      "name_en": "Lost-Dynasty Linen Stole",
+      "category": "cloaks",
+      "category_ru": "Плащи и мантии",
+      "theme": "lost_civ",
+      "rarity": "rare",
+      "socket": "back",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Веер из четырёх длинных узких лент, разделённых просветами.",
+      "materials": "Потемневший лён, бирюзовая керамика, позеленевшая медь, вощёный шнур.",
+      "motion": "Независимое отставание каждой ленты при движении.",
+      "description": "Четыре параллельные забинтованные полосы выцветшего полотна с бирюзовыми зажимами.",
+      "sketch": "docs/handoff/cosmetics/sketches/012.webp"
+    },
+    {
+      "num": 18,
+      "code": "C01-18",
+      "asset_id": "ashfall_scarf_cloak",
+      "name_ru": "Длинный шарф пепельного странника",
+      "name_en": "Ashfall Long Scarf",
+      "category": "cloaks",
+      "category_ru": "Плащи и мантии",
+      "theme": "ash",
+      "rarity": "common",
+      "socket": "back",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Высокий мягкий ворот и два длинных асимметричных хвоста.",
+      "materials": "Угольный войлок, серая шерсть, медная булавка.",
+      "motion": "Живой развевающийся шлейф двух концов при любом движении.",
+      "description": "Толстый обожжённый шарф в три оборота вокруг шеи с парой неравных длинных концов.",
+      "sketch": "docs/handoff/cosmetics/sketches/018.webp"
+    },
+    {
+      "num": 32,
+      "code": "C02-12",
+      "asset_id": "inquisitor_cross_rack",
+      "name_ru": "Походный крест дознавателя",
+      "name_en": "Inquisitor Iron Standard",
+      "category": "wings_back",
+      "category_ru": "Крылья и спинные конструкции",
+      "theme": "inquisition",
+      "rarity": "rare",
+      "socket": "back",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Высокий узкий вертикальный силуэт с поперечиной на уровне головы.",
+      "materials": "Чёрное железо, состаренная латунь, сургучная табличка.",
+      "motion": "Статичный авторитетный силуэт с лёгкой раскачкой цепи.",
+      "description": "Тяжёлое перекрестие из кованого железа с двумя короткими цепями и номером этапа.",
+      "sketch": "docs/handoff/cosmetics/sketches/032.webp"
+    },
+    {
+      "num": 34,
+      "code": "C02-14",
+      "asset_id": "sunken_anchor_rig",
+      "name_ru": "Разломанный якорь матроса",
+      "name_en": "Sunken Anchor Rig",
+      "category": "wings_back",
+      "category_ru": "Крылья и спинные конструкции",
+      "theme": "sea_legends",
+      "rarity": "common",
+      "socket": "back",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Косая крестовина с крупными зазубренными лапами за плечом.",
+      "materials": "Ржавое железо, мокрый канат, морской известняк.",
+      "motion": "Тяжёлый статичный предмет спины.",
+      "description": "Покрытый ракушками старый железный якорь, притянутый канатом по диагонали спины.",
+      "sketch": "docs/handoff/cosmetics/sketches/034.webp"
+    },
+    {
+      "num": 40,
+      "code": "C02-20",
+      "asset_id": "coffin_lid_shield",
+      "name_ru": "Крышка фамильного саркофага",
+      "name_en": "Coffin-Lid Reliquary",
+      "category": "wings_back",
+      "category_ru": "Крылья и спинные конструкции",
+      "theme": "necromancy",
+      "rarity": "common",
+      "socket": "back",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Узкая трапеция за спиной с массивными петлями и трещиной.",
+      "materials": "Мореный дуб, ржавое железо, сухая глина.",
+      "motion": "Статичный брутальный объект спины.",
+      "description": "Окованная железом трапециевидная доска-крышка с выбитым сколом в углу.",
+      "sketch": "docs/handoff/cosmetics/sketches/040.webp"
+    },
+    {
+      "num": 45,
+      "code": "C03-05",
+      "asset_id": "ash_cloth_wrap",
+      "name_ru": "Бинты пепельной клятвы",
+      "name_en": "Ash-Stained Cloth Wrap",
+      "category": "masks",
+      "category_ru": "Маски и забрала",
+      "theme": "ash",
+      "rarity": "common",
+      "socket": "head",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Мягкая многослойная лента, закрывающая нос и подбородок.",
+      "materials": "Прокопчённый лён, зольные разводы, пеньковый шнурок.",
+      "motion": "Статичный бытовой силуэт.",
+      "description": "Неровно перевязанная нижняя часть лица с тёмным узлом сзади.",
+      "sketch": "docs/handoff/cosmetics/sketches/045.webp"
+    },
+    {
+      "num": 47,
+      "code": "C03-07",
+      "asset_id": "carved_wood_stag",
+      "name_ru": "Деревянная личина лесного оленя",
+      "name_en": "Carved Stag-Bark Mask",
+      "category": "masks",
+      "category_ru": "Маски и забрала",
+      "theme": "forest_spirits",
+      "rarity": "rare",
+      "socket": "head",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Заострённая книзу капля с асимметричным сучком над бровью.",
+      "materials": "Старая кора, зелёный мох, обугленный узор, верёвка.",
+      "motion": "Статичная этническая форма.",
+      "description": "Вырезанная из коры удлинённая маска с прорезями глаз и рунами мха.",
+      "sketch": "docs/handoff/cosmetics/sketches/047.webp"
+    },
+    {
+      "num": 49,
+      "code": "C03-09",
+      "asset_id": "skull_jaw_guard",
+      "name_ru": "Костяное забрало жнеца",
+      "name_en": "Carved Bone Jaw-Guard",
+      "category": "masks",
+      "category_ru": "Маски и забрала",
+      "theme": "necromancy",
+      "rarity": "epic",
+      "socket": "head",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Резкая угловатая нижняя маска с четырьмя железными скобами.",
+      "materials": "Потемневшая кость, ржавое железо, чёрная кожа.",
+      "motion": "Статичная выразительная форма.",
+      "description": "Стилизованная нижняя челюсть из резной кости, пристегнутая к ремням на висках.",
+      "sketch": "docs/handoff/cosmetics/sketches/049.webp"
+    },
+    {
+      "num": 55,
+      "code": "C03-15",
+      "asset_id": "iron_cage_muzzle",
+      "name_ru": "Решётка немого покаяния",
+      "name_en": "Penitent Iron Muzzle",
+      "category": "masks",
+      "category_ru": "Маски и забрала",
+      "theme": "inquisition",
+      "rarity": "rare",
+      "socket": "head",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Выступающая угловатая решётка с замком на подбородке.",
+      "materials": "Кованое железо, ржавчина, латунный мини-замок.",
+      "motion": "Статичная готическая деталь.",
+      "description": "Сварная клетка из тонких железных прутьев, закрывающая нижнюю половину лица.",
+      "sketch": "docs/handoff/cosmetics/sketches/055.webp"
+    },
+    {
+      "num": 83,
+      "code": "C05-03",
+      "asset_id": "cursed_tome_guard",
+      "name_ru": "Наплечник прикованной книги",
+      "name_en": "Chained-Grimoire Pauldron",
+      "category": "pauldrons",
+      "category_ru": "Наплечники и декоративная броня",
+      "theme": "necromancy",
+      "rarity": "epic",
+      "socket": "torso",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Косая коробка-том поверх скруглённого металлического щитка.",
+      "materials": "Чёрное железо, потрескавшаяся кожа, жёлтые страницы, заклёпки.",
+      "motion": "Статичная многослойная композиция.",
+      "description": "Крупная железная пластина, к которой ржавой цепью привинчен запертый молитвенник.",
+      "sketch": "docs/handoff/cosmetics/sketches/083.webp"
+    },
+    {
+      "num": 84,
+      "code": "C05-04",
+      "asset_id": "frost_horn_spaulders",
+      "name_ru": "Плечи ледяного клыка",
+      "name_en": "Frost-Tusk Spaulders",
+      "category": "pauldrons",
+      "category_ru": "Наплечники и декоративная броня",
+      "theme": "frost_abyss",
+      "rarity": "rare",
+      "socket": "torso",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Высокий изогнутый рог слева и гладкий заснеженный край справа.",
+      "materials": "Холодная сталь, матовый лёд, волчий мех, ремни.",
+      "motion": "Статичная асимметричная пара.",
+      "description": "Несимметричный щиток из тёмного металла с двумя загнутыми вверх ледяными бивнями.",
+      "sketch": "docs/handoff/cosmetics/sketches/084.webp"
+    },
+    {
+      "num": 90,
+      "code": "C05-10",
+      "asset_id": "inquisitor_spike_rail",
+      "name_ru": "Шипастая дуга покаяния",
+      "name_en": "Penitent Spike Rail",
+      "category": "pauldrons",
+      "category_ru": "Наплечники и декоративная броня",
+      "theme": "inquisition",
+      "rarity": "rare",
+      "socket": "torso",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Выгнутый жёсткий гребень поперек плеча со свисающей лентой.",
+      "materials": "Чёрное железо, ржавый гвоздь, вишнёвое сукно.",
+      "motion": "Статичная суровая броня.",
+      "description": "Дуга из кованой полосы с пятью короткими тупыми гвоздями и красной лентой.",
+      "sketch": "docs/handoff/cosmetics/sketches/090.webp"
+    },
+    {
+      "num": 96,
+      "code": "C05-16",
+      "asset_id": "ash_bandage_guard",
+      "name_ru": "Обожжённые обмотки и пряжки",
+      "name_en": "Scorched-Wrap Pauldron",
+      "category": "pauldrons",
+      "category_ru": "Наплечники и декоративная броня",
+      "theme": "ash",
+      "rarity": "common",
+      "socket": "torso",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Компактный асимметричный бандаж на плече.",
+      "materials": "Серо-бурое полотно, окалина, железо.",
+      "motion": "Статичная деталь.",
+      "description": "Наплечник из толстых слоёв зольной ткани, стянутых крест-накрест железными скобами.",
+      "sketch": "docs/handoff/cosmetics/sketches/096.webp"
+    },
+    {
+      "num": 105,
+      "code": "C06-05",
+      "asset_id": "eclipse_hourglass",
+      "name_ru": "Песочные часы затмения",
+      "name_en": "Eclipse Ash Hourglass",
+      "category": "relics_belt",
+      "category_ru": "Реликвии, амулеты и украшения пояса",
+      "theme": "eclipse",
+      "rarity": "mythic",
+      "socket": "belt",
+      "recommended_batch": "batch_1_wearables",
+      "silhouette": "Вертикальная ось с двумя треугольными камерами и тонкой струйкой пепла.",
+      "materials": "Обсидиан, состаренная бронза, светлый пепел, стекло.",
+      "motion": "Медленный переворот рамы раз в цикл и мерцание песочного узла.",
+      "description": "Две узкие обсидиановые колбы в перевёрнутой бронзовой раме на поясе.",
+      "sketch": "docs/handoff/cosmetics/sketches/105.webp"
+    },
+    {
+      "num": 163,
+      "code": "C09-03",
+      "asset_id": "archive_ink_steps",
+      "name_ru": "Всплески чёрных чернил",
+      "name_en": "Archive Ink-Drop Steps",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "necromancy",
+      "rarity": "epic",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Плоские неровные пятна, быстро сужающиеся в точку.",
+      "materials": "Железистые чернила, серый пергамент.",
+      "motion": "Быстрый всплеск и втягивание за 1.2 с.",
+      "description": "Зубчатые тёмно-синие кляксы и каллиграфические росчерки под сапогами.",
+      "sketch": "docs/handoff/cosmetics/sketches/163.webp"
+    },
+    {
+      "num": 164,
+      "code": "C09-04",
+      "asset_id": "scattered_feather_wake",
+      "name_ru": "Сухие вороньи перья",
+      "name_en": "Scattered Feather Wake",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "cursed_knights",
+      "rarity": "common",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Тонкие диагональные росчерки в воздухе позади спины.",
+      "materials": "Тёмное перо, светлый стержень.",
+      "motion": "Медленное покачивающееся падение к земле.",
+      "description": "Одиночные графитовые перья, изредка кружащиеся вслед за бегущим персонажем.",
+      "sketch": "docs/handoff/cosmetics/sketches/164.webp"
+    },
+    {
+      "num": 165,
+      "code": "C09-05",
+      "asset_id": "frost_shatter_print",
+      "name_ru": "Следы треснувшего льда",
+      "name_en": "Frost-Shatter Prints",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "frost_abyss",
+      "rarity": "epic",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Зубчатые плоские снежинки-разломы на камне.",
+      "materials": "Матовый лёд, белый иней, холодный сланец.",
+      "motion": "Мгновенное появление трещины и постепенное таяние.",
+      "description": "Хрупкие звёздочки из белого инея с двумя крошечными отлетающими осколками.",
+      "sketch": "docs/handoff/cosmetics/sketches/165.webp"
+    },
+    {
+      "num": 166,
+      "code": "C09-06",
+      "asset_id": "eclipse_crescent_wake",
+      "name_ru": "Серповидные тени шагов",
+      "name_en": "Eclipse Crescent Wake",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "eclipse",
+      "rarity": "mythic",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Зеркальные изогнутые отпечатки прямо на поверхности пола.",
+      "materials": "Обсидиан, приглушённый янтарь.",
+      "motion": "Разворот и растворение полумесяца за 1.5 с.",
+      "description": "Каждая пара шагов оставляет пару узких чёрных полумесяцев с тонким янтарным краем.",
+      "sketch": "docs/handoff/cosmetics/sketches/166.webp"
+    },
+    {
+      "num": 167,
+      "code": "C09-07",
+      "asset_id": "moss_sprout_steps",
+      "name_ru": "Ростки лесного мха",
+      "name_en": "Forest-Moss Sprout Trail",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "forest_spirits",
+      "rarity": "common",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Низкий округлый силуэт, едва заметный у земли.",
+      "materials": "Оливковый мох, опавший лист, земля.",
+      "motion": "Плавный подъём и уход обратно в камень.",
+      "description": "Маленькие мягкие пучки зелёного мха и один сухой листик за ступнёй.",
+      "sketch": "docs/handoff/cosmetics/sketches/167.webp"
+    },
+    {
+      "num": 168,
+      "code": "C09-08",
+      "asset_id": "star_dust_pips",
+      "name_ru": "Пунктир падающих звёзд",
+      "name_en": "Star-Dust Footstep Pips",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "star_magic",
+      "rarity": "epic",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Редкая прямая траектория парящих звёздочек над полом.",
+      "materials": "Сапфировое стекло, латунная пыль.",
+      "motion": "Тихое вращение и постепенное затухание.",
+      "description": "Цепочка крошечных ромбовидных искорок цвета ночного сапфира и латуни.",
+      "sketch": "docs/handoff/cosmetics/sketches/168.webp"
+    },
+    {
+      "num": 169,
+      "code": "C09-09",
+      "asset_id": "dragon_scorch_claw",
+      "name_ru": "Следы когтей и жара",
+      "name_en": "Dragon-Claw Scorch Trail",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "dragons",
+      "rarity": "mythic",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Вытянутые тройные полосы с угольной окалиной.",
+      "materials": "Чёрная зола, раскалённая трещина, сланец.",
+      "motion": "Быстрое прогорание борозд с дымкой.",
+      "description": "Три параллельные обугленные борозды, будто по камню протащили когти виверны.",
+      "sketch": "docs/handoff/cosmetics/sketches/169.webp"
+    },
+    {
+      "num": 170,
+      "code": "C09-10",
+      "asset_id": "ancient_sand_glyphs",
+      "name_ru": "Песчаные печати прошлого",
+      "name_en": "Ancient-Sand Glyph Steps",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "ancient_gods",
+      "rarity": "rare",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Геометрические штампы ровно по следу сапог.",
+      "materials": "Песчаник, бронзовая крошка.",
+      "motion": "Стирание линий словно от ветра.",
+      "description": "Плоские квадратные оттиски песчаных линий с маленьким ромбом внутри.",
+      "sketch": "docs/handoff/cosmetics/sketches/170.webp"
+    },
+    {
+      "num": 171,
+      "code": "C09-11",
+      "asset_id": "inquisitor_wax_drops",
+      "name_ru": "Капли красного сургуча",
+      "name_en": "Crimson Wax-Drop Trail",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "inquisition",
+      "rarity": "common",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Асимметричные плоские кружки малого радиуса.",
+      "materials": "Алый сургуч, сажа.",
+      "motion": "Застывание капли и постепенное исчезновение.",
+      "description": "Мелкие круглые капли красного воска, изредка остающиеся позади плаща.",
+      "sketch": "docs/handoff/cosmetics/sketches/171.webp"
+    },
+    {
+      "num": 172,
+      "code": "C09-12",
+      "asset_id": "lost_tile_echoes",
+      "name_ru": "Фантомные плиты мозаики",
+      "name_en": "Lost-Mosaic Tile Echo",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "lost_civ",
+      "rarity": "rare",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Чёткий тонкий квадрат под каждым шагом.",
+      "materials": "Базальт, бирюзовая керамика.",
+      "motion": "Вспышка появления при касании и опускание в пол.",
+      "description": "Трёхмерная мозаичная плитка с бирюзовым узором, на миг проявляющаяся под ногой.",
+      "sketch": "docs/handoff/cosmetics/sketches/172.webp"
+    },
+    {
+      "num": 173,
+      "code": "C09-13",
+      "asset_id": "ash_drift_ribbons",
+      "name_ru": "Низкие ленты пепла",
+      "name_en": "Ash-Drift Ribbon Wake",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "ash",
+      "rarity": "common",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Плоские тонкие штрихи на высоте щиколоток.",
+      "materials": "Пепел, туман, тёмный сланец.",
+      "motion": "Плавное растяжение и растворение позади.",
+      "description": "Короткие серые завитки дыма и пепла, стелющиеся строго вдоль земли.",
+      "sketch": "docs/handoff/cosmetics/sketches/173.webp"
+    },
+    {
+      "num": 174,
+      "code": "C09-14",
+      "asset_id": "bone_dust_rings",
+      "name_ru": "Кольца могильной пыли",
+      "name_en": "Bone-Dust Step Rings",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "necromancy",
+      "rarity": "common",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Растущий узкий контур у самой земли.",
+      "materials": "Костяная пыль, серый мел.",
+      "motion": "Короткое расширение за 0.7 с.",
+      "description": "Тонкий бледный ободок пыли, разлетающийся от каждого приземления.",
+      "sketch": "docs/handoff/cosmetics/sketches/174.webp"
+    },
+    {
+      "num": 175,
+      "code": "C09-15",
+      "asset_id": "iron_spark_scrape",
+      "name_ru": "Искры кованых сапог",
+      "name_en": "Iron-Boot Spark Scrape",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "cursed_knights",
+      "rarity": "rare",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Острые ломаные штрихи под острым углом.",
+      "materials": "Горячее железо, сталь, зола.",
+      "motion": "Короткая дуга отскока с быстрым падением.",
+      "description": "Две-три короткие тусклые искры, отскакивающие от пола при поворотах и беге.",
+      "sketch": "docs/handoff/cosmetics/sketches/175.webp"
+    },
+    {
+      "num": 176,
+      "code": "C09-16",
+      "asset_id": "sea_foam_curl",
+      "name_ru": "Барашки морской пены",
+      "name_en": "Night-Tide Foam Curl",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "sea_legends",
+      "rarity": "common",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Плоские дуги с пузырьками по краям.",
+      "materials": "Морская пена, влажный сине-серый камень.",
+      "motion": "Быстрый распад на мелкие капли.",
+      "description": "Лёгкий разлетающийся след холодной белой пены по камню.",
+      "sketch": "docs/handoff/cosmetics/sketches/176.webp"
+    },
+    {
+      "num": 177,
+      "code": "C09-17",
+      "asset_id": "petal_ash_mix",
+      "name_ru": "Чёрно-алые лепестки",
+      "name_en": "Scorched-Petal Trail",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "eclipse",
+      "rarity": "rare",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Лёгкие плоские овалы в свободном падении.",
+      "materials": "Сухой лепесток, пепел, тёмный кармин.",
+      "motion": "Плавное кружение набок при снижении.",
+      "description": "Сухие обугленные лепестки с алой прожилкой, срываются с походки.",
+      "sketch": "docs/handoff/cosmetics/sketches/177.webp"
+    },
+    {
+      "num": 178,
+      "code": "C09-18",
+      "asset_id": "rune_chain_glow",
+      "name_ru": "Короткие звенья огня",
+      "name_en": "Chain-Ember Footprints",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "inquisition",
+      "rarity": "epic",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Чёткий вытянутый знак цепи на полу.",
+      "materials": "Кованое железо, раскалённый шов.",
+      "motion": "Угасание от центра к краям звена.",
+      "description": "Оттиск пары пересечённых железных звеньев с тёплой каймой в камне.",
+      "sketch": "docs/handoff/cosmetics/sketches/178.webp"
+    },
+    {
+      "num": 179,
+      "code": "C09-19",
+      "asset_id": "moon_silver_dust",
+      "name_ru": "Серебряные росинки",
+      "name_en": "Moon-Silver Dew Trail",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "star_magic",
+      "rarity": "common",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Очень деликатный звёздный пунктир.",
+      "materials": "Серебряная роса, холодный свет.",
+      "motion": "Постепенное затухание капель.",
+      "description": "Крошечные холодные жемчужные капли, коротко мерцающие на тёмной плитке.",
+      "sketch": "docs/handoff/cosmetics/sketches/179.webp"
+    },
+    {
+      "num": 180,
+      "code": "C09-20",
+      "asset_id": "vine_thorn_echo",
+      "name_ru": "Шипы следового терна",
+      "name_en": "Bramble-Thorn Wake",
+      "category": "trails",
+      "category_ru": "Следы, частицы шагов и эффекты перемещения",
+      "theme": "forest_spirits",
+      "rarity": "epic",
+      "socket": "root",
+      "recommended_batch": "batch_3_trails_particle_review",
+      "silhouette": "Рельефный диагональный куст терновника с резкими иглами.",
+      "materials": "Чёрная лоза, бурый шип, мох.",
+      "motion": "Быстрый рост и втягивание обратно в трещину.",
+      "description": "Две короткие скрещённые колючие ветки, на секунду пробивающие пол.",
+      "sketch": "docs/handoff/cosmetics/sketches/180.webp"
+    },
+    {
+      "num": 186,
+      "code": "C10-06",
+      "asset_id": "frost_owl_automaton",
+      "name_ru": "Серебряный филин стужи",
+      "name_en": "Frost-Glass Owlet",
+      "category": "pets",
+      "category_ru": "Декоративные питомцы и фамильяры",
+      "theme": "frost_abyss",
+      "rarity": "epic",
+      "socket": "root",
+      "recommended_batch": "batch_2_complex",
+      "silhouette": "Широкий силуэт с большими круглыми глазами-линзами.",
+      "materials": "Матовый лёд, серебро, тёмно-синее оперение.",
+      "motion": "Резкие короткие повороты головы и плавный взмах.",
+      "description": "Пухлый угловатый филин с бровями-кристаллами и стальным клювом.",
+      "sketch": "docs/handoff/cosmetics/sketches/186.webp"
+    },
+    {
+      "num": 187,
+      "code": "C10-07",
+      "asset_id": "bone_moth_familiar",
+      "name_ru": "Мотылёк склепа",
+      "name_en": "Ossuary Moth Familiar",
+      "category": "pets",
+      "category_ru": "Декоративные питомцы и фамильяры",
+      "theme": "necromancy",
+      "rarity": "rare",
+      "socket": "root",
+      "recommended_batch": "batch_2_complex",
+      "silhouette": "Крупные широкие лопасти вокруг тонкого угольного тельца.",
+      "materials": "Старая кость, графитовый бархат, тусклый нефрит.",
+      "motion": "Плавные широкие взмахи над плечом.",
+      "description": "Бледный ночной мотылёк с костяным узором на плоских бархатных крыльях.",
+      "sketch": "docs/handoff/cosmetics/sketches/187.webp"
+    },
+    {
+      "num": 190,
+      "code": "C10-10",
+      "asset_id": "eclipse_eye_orb",
+      "name_ru": "Дремлющий шар затмения",
+      "name_en": "Eclipse-Orb Watcher",
+      "category": "pets",
+      "category_ru": "Декоративные питомцы и фамильяры",
+      "theme": "eclipse",
+      "rarity": "epic",
+      "socket": "root",
+      "recommended_batch": "batch_2_complex",
+      "silhouette": "Чистая сфера в наклонных дугах с горящей щелью.",
+      "materials": "Обсидиан, бронза, янтарная щель.",
+      "motion": "Медленный поворот щелью в сторону движения.",
+      "description": "Обсидиановый шар с узким горизонтальным веком и тонким бронзовым меридианом.",
+      "sketch": "docs/handoff/cosmetics/sketches/190.webp"
+    },
+    {
+      "num": 191,
+      "code": "C10-11",
+      "asset_id": "sand_scarab_drone",
+      "name_ru": "Крылатый скарабей руин",
+      "name_en": "Brass Scarab Drone",
+      "category": "pets",
+      "category_ru": "Декоративные питомцы и фамильяры",
+      "theme": "ancient_gods",
+      "rarity": "rare",
+      "socket": "root",
+      "recommended_batch": "batch_2_complex",
+      "silhouette": "Компактный броневой овал и пара полупрозрачных надкрылий.",
+      "materials": "Старая бронза, бирюза, светлый камень.",
+      "motion": "Короткое зависание и перелёт с плеча на плечо.",
+      "description": "Овальный полированный жук в бронзовом панцире с бирюзовым щитком.",
+      "sketch": "docs/handoff/cosmetics/sketches/191.webp"
+    },
+    {
+      "num": 194,
+      "code": "C10-14",
+      "asset_id": "stone_glyph_tablet",
+      "name_ru": "Древний камень-наблюдатель",
+      "name_en": "Floating Glyph Sentinel",
+      "category": "pets",
+      "category_ru": "Декоративные питомцы и фамильяры",
+      "theme": "lost_civ",
+      "rarity": "rare",
+      "socket": "root",
+      "recommended_batch": "batch_2_complex",
+      "silhouette": "Острый вертикальный ромб с двумя маленькими спутниками-крошками.",
+      "materials": "Базальт, бирюзовая руна, бронза.",
+      "motion": "Медленное вращение и поочерёдный отрыв боковых крошек.",
+      "description": "Ромбический осколок базальта с вырезанной светящейся линией посередине.",
+      "sketch": "docs/handoff/cosmetics/sketches/194.webp"
+    },
+    {
+      "num": 195,
+      "code": "C10-15",
+      "asset_id": "armored_bat_courier",
+      "name_ru": "Латная летучая мышь",
+      "name_en": "Iron-Winged Bat",
+      "category": "pets",
+      "category_ru": "Декоративные питомцы и фамильяры",
+      "theme": "cursed_knights",
+      "rarity": "epic",
+      "socket": "root",
+      "recommended_batch": "batch_2_complex",
+      "silhouette": "Широкий зубчатый размах крыльев и маленькие ушки-щитки.",
+      "materials": "Тёмная кожа, воронёная сталь, бурая ржавчина.",
+      "motion": "Резкие двойные взмахи с планированием между ними.",
+      "description": "Тёмный зверёк с металлическими наручами на перепончатых крыльях.",
+      "sketch": "docs/handoff/cosmetics/sketches/195.webp"
+    },
+    {
+      "num": 196,
+      "code": "C10-16",
+      "asset_id": "sea_shell_sprite",
+      "name_ru": "Раковина-жемчужина",
+      "name_en": "Floating Pearl Shell",
+      "category": "pets",
+      "category_ru": "Декоративные питомцы и фамильяры",
+      "theme": "sea_legends",
+      "rarity": "common",
+      "socket": "root",
+      "recommended_batch": "batch_2_complex",
+      "silhouette": "Небольшой веер из двух створок.",
+      "materials": "Перламутр, соль, бирюзовая искра.",
+      "motion": "Плавное приоткрытие и закрытие створок.",
+      "description": "Слегка приоткрытая ребристая раковина с бледной жемчужиной внутри.",
+      "sketch": "docs/handoff/cosmetics/sketches/196.webp"
+    },
+    {
+      "num": 205,
+      "code": "C11-05",
+      "asset_id": "inquisitor_wax_wrap",
+      "name_ru": "Опечатанная рукоять",
+      "name_en": "Wax-Sealed Weapon Wrap",
+      "category": "weapon_fx",
+      "category_ru": "Визуальные украшения оружия",
+      "theme": "inquisition",
+      "rarity": "common",
+      "socket": "weapon",
+      "recommended_batch": "batch_2_complex",
+      "silhouette": "Сдержанный рельеф поверх древка без крупных частиц.",
+      "materials": "Серый лён, красный сургуч, тёмная кожа.",
+      "motion": "Статичный брутальный акцент.",
+      "description": "Туго намотанные льняные бинты с двумя висящими красными печатями.",
+      "sketch": "docs/handoff/cosmetics/sketches/205.webp"
+    },
+    {
+      "num": 232,
+      "code": "C12-12",
+      "asset_id": "lost_seal_stamp",
+      "name_ru": "Печать древнего зала",
+      "name_en": "Lost-Seal Arrival",
+      "category": "emotes_poses",
+      "category_ru": "Анимации эмоций, поз и появления персонажа",
+      "theme": "lost_civ",
+      "rarity": "mythic",
+      "socket": "root",
+      "recommended_batch": "batch_2_complex",
+      "silhouette": "Приземистая посадка со свободно отведённой рукой.",
+      "materials": "Анимация тела + плоский расходящийся контур печати.",
+      "motion": "Падение на 0.4 с, касание пола рукой, затухание печати.",
+      "description": "Эффект появления: приземление на одно колено с кратким бирюзовым узором на плите.",
+      "sketch": "docs/handoff/cosmetics/sketches/232.webp"
+    }
+  ],
+  "unselected_existing_3d_reference": [
+    {
+      "num": 1,
+      "code": "C01-01",
+      "asset_id": "ashen_watch_cloak",
+      "name_ru": "Плащ Дозорного Шторма"
+    },
+    {
+      "num": 2,
+      "code": "C01-02",
+      "asset_id": "glacier_pelage_cape",
+      "name_ru": "Пелерина Ледяного Дозора"
+    },
+    {
+      "num": 21,
+      "code": "C02-01",
+      "asset_id": "ashen_moth_wings",
+      "name_ru": "Крылья Пепельного Мотылька"
+    },
+    {
+      "num": 22,
+      "code": "C02-02",
+      "asset_id": "stained_glass_pinions",
+      "name_ru": "Витражные крылья часовни"
+    },
+    {
+      "num": 41,
+      "code": "C03-01",
+      "asset_id": "porcelain_half_mask",
+      "name_ru": "Полумаска фарфорового пилигрима"
+    },
+    {
+      "num": 61,
+      "code": "C04-01",
+      "asset_id": "fractured_eclipse_halo",
+      "name_ru": "Корона Треснувшего Затмения"
+    },
+    {
+      "num": 62,
+      "code": "C04-02",
+      "asset_id": "thorns_of_vespers",
+      "name_ru": "Венец железных шипов и свечей"
+    },
+    {
+      "num": 81,
+      "code": "C05-01",
+      "asset_id": "vespers_bell_pauldron",
+      "name_ru": "Наплечник с вечерним колоколом"
+    },
+    {
+      "num": 101,
+      "code": "C06-01",
+      "asset_id": "reliquary_lantern_pack",
+      "name_ru": "Шепчущая жаровня на цепи"
+    },
+    {
+      "num": 102,
+      "code": "C06-02",
+      "asset_id": "ossuary_censer_belt",
+      "name_ru": "Поясная курильница обета"
+    },
+    {
+      "num": 121,
+      "code": "C07-01",
+      "asset_id": "shattered_brass_orrery",
+      "name_ru": "Орбитальная астролябия руин"
+    },
+    {
+      "num": 141,
+      "code": "C08-01",
+      "asset_id": "frost_abyss_spires",
+      "name_ru": "Кольцо ледяных монолитов"
+    },
+    {
+      "num": 142,
+      "code": "C08-02",
+      "asset_id": "necrotic_wisp_braziers",
+      "name_ru": "Круг железных курильниц"
+    },
+    {
+      "num": 162,
+      "code": "C09-02",
+      "asset_id": "salt_crystal_wake",
+      "name_ru": "Кристаллы морского отлива"
+    },
+    {
+      "num": 182,
+      "code": "C10-02",
+      "asset_id": "lantern_jelly_drifter",
+      "name_ru": "Призрачная медуза-маяк"
+    },
+    {
+      "num": 201,
+      "code": "C11-01",
+      "asset_id": "eclipse_chain_wrap",
+      "name_ru": "Оковы затмения на клинке"
+    },
+    {
+      "num": 202,
+      "code": "C11-02",
+      "asset_id": "frostbite_shard_sheath",
+      "name_ru": "Ледяные осколки острия"
+    },
+    {
+      "num": 221,
+      "code": "C12-01",
+      "asset_id": "citadel_kneel_salute",
+      "name_ru": "Коленопреклонённая клятва"
+    }
+  ]
+}
