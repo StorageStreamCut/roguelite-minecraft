@@ -1,0 +1,53 @@
+{
+  "npc": "LAB-003 Ruta cobbler",
+  "revision": "R3/B",
+  "internal_gate": "PASS",
+  "owner_approval": "NOT_GRANTED",
+  "source_sha256": "74af1c528654e4aac59d6608af546db8a36defb476e824fbc1b6b99704d5e41a",
+  "pose_sha256": "e8df3537db5db69539b17d1cea5e7065ede262893ad53d196f8fa108cb9d4ea9",
+  "atlas_sha256": "d6f525af5485065d5230301a8fad4bf9c37e1dffe18b053637aa0537a1077825",
+  "motion_sha256": "9cbe75a4228285b4251fcefb9e430ce0c665df2e70ef4325391ea26233a540de",
+  "scope": "Exact frozen native Minecraft1.21.1 / NeoForge21.1.269 B isolated test; all six internal roles; no production integration or public release.",
+  "votes": {
+    "art": {
+      "decision": "PASS",
+      "receipt": "final-role-receipts/2027-01-02-Ruta-B-74af1c52-art-final-pass.md",
+      "sha256": "c9a633ad046bad32925a9186e31ce47ea7adef2e599fc32c40b32aa4ae8d12ff"
+    },
+    "geometry": {
+      "decision": "PASS",
+      "receipt": "final-role-receipts/native-full-geometry-receipt-B.md",
+      "sha256": "0f8307eac9f0e0e8d97da740dc289e892e66d9c63f830729b79663eba99be4aa"
+    },
+    "materials": {
+      "decision": "PASS",
+      "receipt": "final-role-receipts/2027-01-02-Ruta-B-final-material-pass.md",
+      "sha256": "c548e663a0ddb13a30c39cd1acbcf22af865f0287fba22ff33932d9d02705fe7"
+    },
+    "rig": {
+      "decision": "PASS",
+      "receipt": "final-role-receipts/2027-01-02-Ruta-B-final-native-rig-receipt.json",
+      "sha256": "53c1e5c6241729cc82158f1028e7883e6bfa4b1b7d0e5ddf3a0a77f92f8b126d"
+    },
+    "motion": {
+      "decision": "PASS",
+      "receipt": "final-role-receipts/2027-01-02-Ruta-B-motion-receipt.json",
+      "sha256": "a402af2e0b91462c2057fe7d025eb20a4087e536a70a672c79c9f3f029965892"
+    },
+    "independent_qa": {
+      "decision": "PASS",
+      "receipt": "final-role-receipts/2027-01-02-Ruta-B-final-native-qa-pass.md",
+      "sha256": "d7935b13a2f1d6e625a02dafd28bc0c8e7b3e79b3432e8286469c4524e22d117"
+    }
+  },
+  "native": {
+    "takes": 55,
+    "numbered_png": 10936,
+    "continuous_videos": 13,
+    "decoded_frames": 10888,
+    "bytes": 28296750,
+    "raw_manifest_sha256": "ef74aea751683284973e3aa23975baa2af188316bf461b48575f006d44950eed",
+    "media_manifest_sha256": "6ba23dbb501bc12be5895623138bf3b96825c0c83aee8416b326f911d410a77d",
+    "curated_zip_sha256": "b8a0769d4f74838ef1b5eb87ca6fc83f91c24a1288727239bef53c3345edaf97"
+  }
+}

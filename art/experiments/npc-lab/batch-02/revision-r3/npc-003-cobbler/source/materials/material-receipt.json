@@ -1,0 +1,130 @@
+{
+  "status": "SOURCE_READY_NOT_GAME_ACCEPTANCE",
+  "revision": "Ruta-R3-local-material",
+  "R2_uv_sha256": "9f512864872ee8e7f192717380725dd599b764b47ceb7eea3726314a151146f4",
+  "R2_atlas_sha256": "04f864e73bd3a53d2c8acf4af6174c62a57dbe5bf2e4e1b94e46d453ea7cff8f",
+  "R3_geometry_sha256": "fa0ca5fa95bb45702ca96003d0f779e3396d7fec893c21238f41fe1f725ec07a",
+  "R3_uv_sha256": "5f61bb686e0592cc945c9f05a7f4971b683ea9106fcf9ce7d39e99540698e7ff",
+  "R3_atlas_sha256": "d6f525af5485065d5230301a8fad4bf9c37e1dffe18b053637aa0537a1077825",
+  "diff_map_sha256": "2ee06deb66151fd03eb36bc1078155c526c6ca3c9d52b9fcdbb696d85a4abba2",
+  "painter_sha256": "6618fd5cd8f28b76deb27b15c47e63c8d233d4745971e71362f94cc7ca8b80ae",
+  "adapter_sha256": "83390f416b945355460fcfdbd387dcecdeb0f761577066978c42529e3f531d13",
+  "elements": 135,
+  "independent_face_islands": 810,
+  "changed_geometry": [],
+  "added_geometry": [
+    "ankle inset r",
+    "ankle inset l"
+  ],
+  "preserved_original_uv": 798,
+  "original_face_pixels_identical": 796,
+  "protected_original_face_pixels_identical": 324,
+  "knee_down_only_tone": [
+    {
+      "name": "knee r",
+      "face": "down",
+      "uv": [
+        246,
+        64,
+        257,
+        75
+      ],
+      "gain": 1.65,
+      "R2_RGB_median": [
+        65,
+        80,
+        89
+      ],
+      "R3_RGB_median": [
+        107,
+        132,
+        147
+      ],
+      "R2_native_under_med_range": [
+        [
+          23,
+          28
+        ],
+        [
+          29,
+          34
+        ],
+        [
+          32,
+          37
+        ]
+      ],
+      "R2_native_front_med_range": [
+        [
+          63,
+          67
+        ],
+        [
+          78,
+          82
+        ],
+        [
+          87,
+          91
+        ]
+      ],
+      "R3_native_observation": "UNVERIFIED"
+    },
+    {
+      "name": "knee l",
+      "face": "down",
+      "uv": [
+        1,
+        79,
+        12,
+        90
+      ],
+      "gain": 1.65,
+      "R2_RGB_median": [
+        65,
+        80,
+        89
+      ],
+      "R3_RGB_median": [
+        107,
+        132,
+        147
+      ],
+      "R2_native_under_med_range": [
+        [
+          23,
+          28
+        ],
+        [
+          29,
+          34
+        ],
+        [
+          32,
+          37
+        ]
+      ],
+      "R2_native_front_med_range": [
+        [
+          63,
+          67
+        ],
+        [
+          78,
+          82
+        ],
+        [
+          87,
+          91
+        ]
+      ],
+      "R3_native_observation": "UNVERIFIED"
+    }
+  ],
+  "changed_atlas_pixels": 1378,
+  "allowed_pixel_area": 1378,
+  "outside_allowed_pixels_unchanged": true,
+  "nonoverlap_includes_gutters": true,
+  "nearest_edge_gutters": true,
+  "portraits_and_props_unchanged": true
+}

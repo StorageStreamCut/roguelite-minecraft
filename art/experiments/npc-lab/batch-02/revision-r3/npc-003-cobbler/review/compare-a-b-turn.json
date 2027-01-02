@@ -1,0 +1,55 @@
+{
+  "AposeSHA256": "85bf1aeea0868f0b929dfa9e552d3124635665d40a8b100bcf5042a3b733fdcb",
+  "BposeSHA256": "e8df3537db5db69539b17d1cea5e7065ede262893ad53d196f8fa108cb9d4ea9",
+  "AblendSHA256": "65bcfd9bc9f8b406ed336b8842a0c51727c174714a05a615cdbf4e132b5e95e6",
+  "BblendSHA256": "74af1c528654e4aac59d6608af546db8a36defb476e824fbc1b6b99704d5e41a",
+  "AmotionSHA256": "d0d1f48f768452f924f4eee9837c26887a56de8f7cdc7d4b781ec25ba087a16d",
+  "BmotionSHA256": "9cbe75a4228285b4251fcefb9e430ce0c665df2e70ef4325391ea26233a540de",
+  "identityChecks": {
+    "schema": true,
+    "npc": true,
+    "coordinateSystem": true,
+    "atlas": true,
+    "bones": true,
+    "parts": true,
+    "landmarks": true,
+    "playlist": true
+  },
+  "nonTurnSourceAndRuntimeClipsExact": {
+    "idle": true,
+    "start": true,
+    "walk": true,
+    "stop": true,
+    "inspect_welt": true,
+    "buff_heel": true
+  },
+  "turns": {
+    "turn": {
+      "sourceFrames": 91,
+      "runtimeFrames": 109,
+      "changedLocalRotations": [
+        "shin_r",
+        "shoe_r",
+        "thigh_r"
+      ],
+      "changedLocalPositions": [],
+      "authoredRootTrajectoryExact": true,
+      "runtimeRootAndTimesExact": true,
+      "finalRootYaw": -64.0
+    },
+    "turn_right": {
+      "sourceFrames": 91,
+      "runtimeFrames": 109,
+      "changedLocalRotations": [
+        "shin_l",
+        "shoe_l",
+        "thigh_l"
+      ],
+      "changedLocalPositions": [],
+      "authoredRootTrajectoryExact": true,
+      "runtimeRootAndTimesExact": true,
+      "finalRootYaw": 64.0
+    }
+  },
+  "gameRendered": false
+}

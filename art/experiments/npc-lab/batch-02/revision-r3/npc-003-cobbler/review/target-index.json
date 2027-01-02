@@ -1,0 +1,439 @@
+{
+  "scope": "exact B targeted visual comparison; full and owner approval pending",
+  "identity": {
+    "scope": "isolated LAB-003 R3 candidate B only (R2 and previous source immutable); old files backed up; no client or server started",
+    "asset": "Ruta-R3-B-74af1c52",
+    "takeKeyPrefix": "Ruta-R3-B-74af1c52-",
+    "sourceBlendSHA256": "74af1c528654e4aac59d6608af546db8a36defb476e824fbc1b6b99704d5e41a",
+    "motionSHA256": "9cbe75a4228285b4251fcefb9e430ce0c665df2e70ef4325391ea26233a540de",
+    "poseSHA256": "e8df3537db5db69539b17d1cea5e7065ede262893ad53d196f8fa108cb9d4ea9",
+    "atlasSHA256": "d6f525af5485065d5230301a8fad4bf9c37e1dffe18b053637aa0537a1077825",
+    "jarSHA256": "ca23f46d784080ed8392dda81ce34b421785ba9c834d66ce03c03d4bc00323b9",
+    "previousFiles": {
+      "active.txt": "a1360ab4718a6f5a1f5a16d7218146e9031f0e9b808bcfd22ffa067f8cd145e0",
+      "take.json": "f27edb06d839be4dbd4b8b17b5f39b490c8d32cb3d0c6a4af9ca1467afcf12b5",
+      "client/mods/lastcitadel-0.1.0.jar": "ca23f46d784080ed8392dda81ce34b421785ba9c834d66ce03c03d4bc00323b9",
+      "server/mods/lastcitadel-0.1.0.jar": "ca23f46d784080ed8392dda81ce34b421785ba9c834d66ce03c03d4bc00323b9",
+      "client/config/iris.properties": "b645d90ebd112726f9168773ecb14b4dfa4e4bbb6a90c6412ee99a97508fa0c2",
+      "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+      "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+      "logs/client.console.log": "32a4624462f48cf55ba830692ca696b1f3c083a6997adb76ece3a83808579815",
+      "logs/server.console.log": "284c4587785fe1b24a0ea79c76af2986cd8bbff736fa8fe263bf111f3ec8f324",
+      "evidence/client-process.json": "f00a7d0c88cafc650aa6a5feee4aaf016350d55016a6f2192a877a928ba40e1c",
+      "evidence/server-process.json": "2884d62ac6febc684c1136880ed938c2b45fecb98955550d0bec82c3c9bc37ef"
+    },
+    "plainShaderProfile": true
+  },
+  "targets": [
+    {
+      "take": "Ruta-R3-B-74af1c52-former-boot-worst-main-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.208333333333332,
+      "actual": 8.208333333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-former-boot-worst-main-feet\\00001.png",
+      "sha256": "196c56dd524b6cf65dc01092d5d7b68e3a58566503548f84b5626cddb15d0044",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-former-boot-worst-main-ruta-feet-detail",
+      "variant": "main",
+      "view": "ruta-feet-detail",
+      "target": 8.208333333333332,
+      "actual": 8.208333333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-former-boot-worst-main-ruta-feet-detail\\00001.png",
+      "sha256": "2f516a3b9c3149f617405ba11b9f64ee2def61d00f86ca42facb5f9d97d493db",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-former-sole-worst-main-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.770833333333332,
+      "actual": 8.770833333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-former-sole-worst-main-feet\\00001.png",
+      "sha256": "a4e697133f6c8700909d341d4a6fdb03ed1b6adeea532f7da67777f530bc1693",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-former-sole-worst-main-ruta-feet-detail",
+      "variant": "main",
+      "view": "ruta-feet-detail",
+      "target": 8.770833333333332,
+      "actual": 8.770833333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-former-sole-worst-main-ruta-feet-detail\\00001.png",
+      "sha256": "0f5c91b3940be1d009dcb3b4b5c50ca8f017d0baa43d8dd6ef8dbae77d9cfbae",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-opposite-main-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.3125,
+      "actual": 8.3125,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-prior-opposite-main-feet\\00001.png",
+      "sha256": "cfaf17756796c09c0c66a96bbf2532f844ccc3ec255b58cba7f2d746079a0edf",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-opposite-main-ruta-feet-detail",
+      "variant": "main",
+      "view": "ruta-feet-detail",
+      "target": 8.3125,
+      "actual": 8.3125,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-prior-opposite-main-ruta-feet-detail\\00001.png",
+      "sha256": "c526bc89f551a6ed4b95167c30b27d56c9067e1e6393e84329fdf1528f3e697b",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-ankle-main-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.520833333333332,
+      "actual": 8.520833333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-prior-ankle-main-feet\\00001.png",
+      "sha256": "a875326ef79798c525b139fd96abb22939d1b305f29e362f17f69917d3ef56e7",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-ankle-main-ruta-feet-detail",
+      "variant": "main",
+      "view": "ruta-feet-detail",
+      "target": 8.520833333333332,
+      "actual": 8.520833333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-prior-ankle-main-ruta-feet-detail\\00001.png",
+      "sha256": "aa98e88e63f170645db56e343df6d2454a2ff70c8ad13cc47e310464f5453d61",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-inner-main-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 7.75,
+      "actual": 7.75,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-turn-inner-main-feet\\00001.png",
+      "sha256": "a3bc9387654a8a3cf5ba3020c61cfb362d61f8e2820ae1b9e62d5ba29cef56bf",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-inner-main-ruta-feet-detail",
+      "variant": "main",
+      "view": "ruta-feet-detail",
+      "target": 7.75,
+      "actual": 7.75,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-turn-inner-main-ruta-feet-detail\\00001.png",
+      "sha256": "f096fbd565b1de1ba24ea8f1e9d8b703e7352fd93c86ad125684c13b3072edd7",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-apron-main-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 7.8125,
+      "actual": 7.8125,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-turn-apron-main-feet\\00002.png",
+      "sha256": "7409284df9bfbff65f50d76b48205e00ca2cb0d3b05e67cd4c78adb9f428ec56",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-apron-main-ruta-feet-detail",
+      "variant": "main",
+      "view": "ruta-feet-detail",
+      "target": 7.8125,
+      "actual": 7.8125,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-turn-apron-main-ruta-feet-detail\\00001.png",
+      "sha256": "10333ea73efb97863ab592da5b5b835a7e5d964b11d22cb9c2da888e023d7131",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-opposite-main-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.395833333333332,
+      "actual": 8.395833333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-turn-opposite-main-feet\\00001.png",
+      "sha256": "958574d122477ef90050a64633541eca2cddae67dd698dc3f13c6f01ce09cf6b",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-opposite-main-ruta-feet-detail",
+      "variant": "main",
+      "view": "ruta-feet-detail",
+      "target": 8.395833333333332,
+      "actual": 8.395833333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-turn-opposite-main-ruta-feet-detail\\00001.png",
+      "sha256": "f0bb54b92208e70be11bcde94a62c0fd53ca2666a9643cda78e46055aeae055e",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-new-minimum-main-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 8.083333333333334,
+      "actual": 8.083333333333334,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-new-minimum-main-feet\\00001.png",
+      "sha256": "49888a51308c28f7e27a4e562ab0981b20c3331ecb9c7d3f24d11e5d0cb40373",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-new-minimum-main-ruta-feet-detail",
+      "variant": "main",
+      "view": "ruta-feet-detail",
+      "target": 8.083333333333334,
+      "actual": 8.083333333333334,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-new-minimum-main-ruta-feet-detail\\00001.png",
+      "sha256": "caddf7e7622ebf1ec1b31f3ac393c43bc88c543b0c33a0f0cce774740dec289e",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-former-boot-worst-turn-right-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.208333333333332,
+      "actual": 8.208333333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-former-boot-worst-turn-right-feet\\00002.png",
+      "sha256": "afe20e179ca2b5780fd8601adf6da38ad70fae931526bef8a723d4981bb7cfed",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-former-boot-worst-turn-right-ruta-feet-detail",
+      "variant": "turn_right",
+      "view": "ruta-feet-detail",
+      "target": 8.208333333333332,
+      "actual": 8.208333333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-former-boot-worst-turn-right-ruta-feet-detail\\00001.png",
+      "sha256": "f8ab08103887aff8edc4ce2183a8b963566cdd9f2b09dbeb87b72d85aa7fb2c4",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-former-sole-worst-turn-right-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.770833333333332,
+      "actual": 8.770833333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-former-sole-worst-turn-right-feet\\00001.png",
+      "sha256": "32721ff04c8170c3e81669b6ff2566a3aa3b628359d1ca0c8e74818c25ed241f",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-former-sole-worst-turn-right-ruta-feet-detail",
+      "variant": "turn_right",
+      "view": "ruta-feet-detail",
+      "target": 8.770833333333332,
+      "actual": 8.770833333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-former-sole-worst-turn-right-ruta-feet-detail\\00001.png",
+      "sha256": "1d8be577fe9bf67b989a0d96f8b0739673061606bec983ede60a45c718c64266",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-opposite-turn-right-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.3125,
+      "actual": 8.3125,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-prior-opposite-turn-right-feet\\00001.png",
+      "sha256": "6b69187c50209c3585de7d93f0312fd47a25cfa5c04c7f3f72324b473c764f82",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-opposite-turn-right-ruta-feet-detail",
+      "variant": "turn_right",
+      "view": "ruta-feet-detail",
+      "target": 8.3125,
+      "actual": 8.3125,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-prior-opposite-turn-right-ruta-feet-detail\\00001.png",
+      "sha256": "26351e97c527d61b84b7475d82dc37d0ec0f8559be0d35176e642d8b8d2a5a8f",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-ankle-turn-right-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.520833333333332,
+      "actual": 8.520833333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-prior-ankle-turn-right-feet\\00001.png",
+      "sha256": "dfdd3426c22c3b43bc9c7f60cdca68c59206d9186c6b5b5e8e6bd4fffa68ac83",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-ankle-turn-right-ruta-feet-detail",
+      "variant": "turn_right",
+      "view": "ruta-feet-detail",
+      "target": 8.520833333333332,
+      "actual": 8.520833333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-prior-ankle-turn-right-ruta-feet-detail\\00001.png",
+      "sha256": "435d01d1310830677e94f70367c65c6e56164ba917700dfc6c418cfc7ad58a0a",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-inner-turn-right-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 7.75,
+      "actual": 7.75,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-turn-inner-turn-right-feet\\00001.png",
+      "sha256": "2142326d2f9c632ea42653bfe1c2cc13e595c0850d68bc49f7fbea60e186a8c0",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-inner-turn-right-ruta-feet-detail",
+      "variant": "turn_right",
+      "view": "ruta-feet-detail",
+      "target": 7.75,
+      "actual": 7.75,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-turn-inner-turn-right-ruta-feet-detail\\00002.png",
+      "sha256": "70d8d7415e0c079b8dbfaf27832a09e5d40383c74f6a65ef0aaedded3223629d",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-apron-turn-right-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 7.8125,
+      "actual": 7.8125,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-turn-apron-turn-right-feet\\00002.png",
+      "sha256": "7c4b0f9cd2396cb0bb109d50f22a0371d135d47611b9fa75e5f9b1ac6162ed18",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-apron-turn-right-ruta-feet-detail",
+      "variant": "turn_right",
+      "view": "ruta-feet-detail",
+      "target": 7.8125,
+      "actual": 7.8125,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-turn-apron-turn-right-ruta-feet-detail\\00001.png",
+      "sha256": "afca4384d54b60d3b497841a7b6e10c797413d9e08f55259ed2c3194f71231f7",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-opposite-turn-right-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.395833333333332,
+      "actual": 8.395833333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-turn-opposite-turn-right-feet\\00001.png",
+      "sha256": "457a3d028a369518dfdd945653d3c9ebcf5e88a0945aace2296fdebb92137a17",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-opposite-turn-right-ruta-feet-detail",
+      "variant": "turn_right",
+      "view": "ruta-feet-detail",
+      "target": 8.395833333333332,
+      "actual": 8.395833333333332,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-turn-opposite-turn-right-ruta-feet-detail\\00001.png",
+      "sha256": "8fb8fc7039923ac7f6109b38438e073d829f97c7c166cd7b33ce58524f743cb8",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-new-minimum-turn-right-feet",
+      "variant": "turn_right",
+      "view": "feet",
+      "target": 8.083333333333334,
+      "actual": 8.083333333333334,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-new-minimum-turn-right-feet\\00001.png",
+      "sha256": "46e1550e0ea48404adfddcb2a582d50abdac32b6cbe43f81eeaee8683dcce7f0",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-new-minimum-turn-right-ruta-feet-detail",
+      "variant": "turn_right",
+      "view": "ruta-feet-detail",
+      "target": 8.083333333333334,
+      "actual": 8.083333333333334,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-new-minimum-turn-right-ruta-feet-detail\\00002.png",
+      "sha256": "3ab0c42581f3ea5e7353e6f83540d9fd505aec94d5cbf2cd74a9a7b616314281",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-r-walk-main-three",
+      "variant": "main",
+      "view": "three",
+      "target": 3.4791667,
+      "actual": 3.4791667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-r-walk-main-three\\00001.png",
+      "sha256": "32d9186bc5807a550166d7223206a4723b9b6ed9ece8a999dc2e91bd32f5f151",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-r-walk-main-side",
+      "variant": "main",
+      "view": "side",
+      "target": 3.4791667,
+      "actual": 3.4791667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-r-walk-main-side\\00001.png",
+      "sha256": "5ddff7d183fe83aff62507f6091e1101716ea875a6ad6d15c2b4170f13c175aa",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-l-walk-main-three",
+      "variant": "main",
+      "view": "three",
+      "target": 2.8541667,
+      "actual": 2.8541667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-l-walk-main-three\\00001.png",
+      "sha256": "1f2994811c6bd67c94365f06aec392897f6d245899ae9574121b05141329b288",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-l-walk-main-front",
+      "variant": "main",
+      "view": "front",
+      "target": 2.8541667,
+      "actual": 2.8541667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-knee-l-walk-main-front\\00001.png",
+      "sha256": "41f621d053cf7b84951c7e116825c09a46573df73cde62e82ff491ea72f5620e",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-ankle-brake-main-feet",
+      "variant": "main",
+      "view": "feet",
+      "target": 6.6666667,
+      "actual": 6.6666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-ankle-brake-main-feet\\00001.png",
+      "sha256": "75c2dab67ed870850d7aedd6cccf85bf4af894de17e990917ecce79dfd1e0cdf",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-ankle-brake-main-ruta-feet-detail",
+      "variant": "main",
+      "view": "ruta-feet-detail",
+      "target": 6.6666667,
+      "actual": 6.6666667,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-ankle-brake-main-ruta-feet-detail\\00001.png",
+      "sha256": "fda7f32e5d7f5c1e8c8ecc2cdff90319938f56a20f691a0f6b773539d0091acd",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-inspect-held-main-ruta-inspect",
+      "variant": "main",
+      "view": "ruta-inspect",
+      "target": 11.5,
+      "actual": 11.5,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-inspect-held-main-ruta-inspect\\00002.png",
+      "sha256": "46023e6eda2d500e3168160e8cca09685deccaf12a575162db93cadbca35665c",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-buff-contact-main-ruta-buff",
+      "variant": "main",
+      "view": "ruta-buff",
+      "target": 15.51,
+      "actual": 15.51,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-buff-contact-main-ruta-buff\\00001.png",
+      "sha256": "ea3b063179bce3042230f83ef8b5e197dfbde4ec57d0b90c56cd0c1a61563dd0",
+      "asset": "Ruta-R3-B-74af1c52"
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-buff-pause-main-ruta-buff",
+      "variant": "main",
+      "view": "ruta-buff",
+      "target": 16.97,
+      "actual": 16.97,
+      "frame": "D:\\LastCitadel-NPC-Lab-GameTest\\Revision-R3\\evidence\\Ruta-R3-B-74af1c52-buff-pause-main-ruta-buff\\00001.png",
+      "sha256": "7f18cea0fdc3bb4f2b87be590bb090f75df39bc7e27923595deedb5e0605fd00",
+      "asset": "Ruta-R3-B-74af1c52"
+    }
+  ]
+}

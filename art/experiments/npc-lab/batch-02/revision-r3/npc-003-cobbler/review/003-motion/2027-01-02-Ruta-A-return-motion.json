@@ -1,0 +1,1293 @@
+{
+  "npc": "LAB-003",
+  "status": "RETURN_INHERITED_TURN_BOOT_COLLISION_NO_FULL",
+  "ownerApproval": "NOT_GRANTED",
+  "scope": "Actual A native target only; ankle/knee/work scope passed target review; independent QA returned true inherited turn boot collision. No full candidate pass.",
+  "identity": {
+    "scope": "isolated LAB-003 R3 candidate A only (R2 and previous source immutable); old files backed up; no client or server started",
+    "asset": "Ruta-R3-A-65bcfd9b",
+    "takeKeyPrefix": "Ruta-R3-A-65bcfd9b-",
+    "sourceBlendSHA256": "65bcfd9bc9f8b406ed336b8842a0c51727c174714a05a615cdbf4e132b5e95e6",
+    "motionSHA256": "d0d1f48f768452f924f4eee9837c26887a56de8f7cdc7d4b781ec25ba087a16d",
+    "poseSHA256": "85bf1aeea0868f0b929dfa9e552d3124635665d40a8b100bcf5042a3b733fdcb",
+    "atlasSHA256": "d6f525af5485065d5230301a8fad4bf9c37e1dffe18b053637aa0537a1077825",
+    "jarSHA256": "ca23f46d784080ed8392dda81ce34b421785ba9c834d66ce03c03d4bc00323b9",
+    "previousFiles": {
+      "active.txt": "eb07b7ba968c97824d5255ffacc3d3070aa3d35c32b6cccffa089f781ebcd235",
+      "take.json": "a87ab39b75fe57179ff98bec56d947000bcd653453c3363515bfeb14bd9a6daa",
+      "client/mods/lastcitadel-0.1.0.jar": "12a72fea0156c3df64e3545c2bfe182748c8522edb7f3077a1b35eee162f11f7",
+      "server/mods/lastcitadel-0.1.0.jar": "12a72fea0156c3df64e3545c2bfe182748c8522edb7f3077a1b35eee162f11f7",
+      "client/config/iris.properties": "7e155b121ec1ca7b625a9a4c4d58bac65c36b2b7815c09e83357d3d0f384ea3d",
+      "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+      "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+      "logs/client.console.log": "fd115a587f9cffb7b79971f728ee3bc32ef57150f9c99bead627fe528c98f34d",
+      "logs/server.console.log": "75057ea703c8833c3a8e8971f892da34142919b1d7876d37b70cddd465c58801",
+      "evidence/client-process.json": "08aca3c503f7cc708e556b649afd624cc867c4cd0a09c8a46e4b9855352322c3",
+      "evidence/server-process.json": "bafc4d56c938b760e18cf4324ddbfa654d684be3d7b3afef6297275b5a0d4cde"
+    },
+    "plainShaderProfile": true
+  },
+  "targetIndexHashes": {
+    "target-index.json": "de0340b3eb62df3eb70bf4753f8953858faca2e12b93ba643d4a9d8c851ce0ba",
+    "supplement-turn-target-index.json": "0572ea75bb7a23f5a482179b0c69bef1912e2fc6351f9e6cde6ed50061fe40a5",
+    "supplement-boot-worst-index.json": "e88b104f9f823585eb920afa658fe27c7ab697475d4ba1dce17772fe87b9efbd"
+  },
+  "sourceBootCollisionAuditSHA256": "35d1c8e0463c5541946b120900bbfeee640d4ce10f48b4b7bd18bcd2ad744879",
+  "nativeTakeCount": 43,
+  "nativePngCount": 58,
+  "nativeTakes": [
+    {
+      "take": "Ruta-R3-A-65bcfd9b-warmup",
+      "identityHash": "168ba4d5e2487a04f4b6a858b094464f58a0b7068da63572904b2baa72573d17",
+      "framesCsvSha256": "6076a273cef1902ef0cc210494ffb19cebf98b02a4369a641b601320384289fa",
+      "serverCsvSha256": "acaab06297feace8fcdb3ca2734d0a12361356643c9b70f9bfdad4c8b25bc0ba",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "9b6de652b3f23988833b90769eb8e36bbc0667ca6c099b010ee6ea9dc463cdd6",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "8cd44d3dc720d47740d1109f4a8223ea64b961e538abd2cd48b6e6976ccc8b7e",
+          "sourceSec": 0.05390625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 22.5545,
+        "avgPngWriteMs": 67.9117,
+        "maxPngWriteMs": 67.9117,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-knee-r-walk-three",
+      "identityHash": "8db775553d5a268b3d8b3320940da273caa6c3bdf12aa0895c8b3d394f0bd4e6",
+      "framesCsvSha256": "61910d54503e60152024bbb2f75b1e80abde53b7e1c2f0f8bb6e5e85824fbe38",
+      "serverCsvSha256": "81655ef5ccae5617c48a726e78ccb120dc3617c68f2ef932ea19c67392320b1f",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "70d199ca2edb586b6d8b0943691ab6826f09f3d956c0c4c01676ba4ebe38d676",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "89fecf1e2cf40f0d56f8b25c296aa6fcd7a4ce651dc60f8dc1c87f17d70c653a",
+          "sourceSec": 3.4791667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.5909,
+        "avgPngWriteMs": 94.729,
+        "maxPngWriteMs": 94.729,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-knee-r-walk-side",
+      "identityHash": "9c9aa8acf9c13184e7a2146132833fc0d0dce9454c058404a171a88dd2a5b8d3",
+      "framesCsvSha256": "53389a6d43c7bff1590ffd5114ea0b92d7435ad578d2b85a01a01360f45431e8",
+      "serverCsvSha256": "0278d0dfcaef05af7ec7bae7e3156b694e2f3acbfc66f1a44d8bf222663f9059",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "91f18eb99065dd02f050dbfa19ac475a4ec697761ab9b9b8402bc00192d8149f",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "44edcccb8390d850443faae188705bfe877a2b95d25afbde416ef6f5783b1e26",
+          "sourceSec": 3.4791667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 7.0956,
+        "avgPngWriteMs": 84.8049,
+        "maxPngWriteMs": 84.8049,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-knee-l-walk-three",
+      "identityHash": "f4650f3ed7d7a0a670acc94004b6ebfd7c8c9e9b3cf4d8b0eaf690f3df85c41e",
+      "framesCsvSha256": "a8a9700102d92fffff910a1fd6a19b0370333b7f4dc2a7d861572cbeddf681eb",
+      "serverCsvSha256": "fe6993ea487e37d30ec61364c065c832855f848120d831275b7f3c57c424a1b8",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "c1339e2c4312279d5432022beacde63f5467cd2182ae8d1e5700da14b53eec81",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f56a3a01c38d43b56b389338ba30d4f871ef46e989c09bbf7588e1fad5b0743b",
+          "sourceSec": 2.8541667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 6.2873,
+        "avgPngWriteMs": 65.9983,
+        "maxPngWriteMs": 65.9983,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-knee-l-walk-front",
+      "identityHash": "c226936b421e5b7af4dd64f4cbef4441f6e7182c479e45cdd4800b5db725804d",
+      "framesCsvSha256": "5802a521365186f73c0ff91157829ef639451cebb472b44bac88a90f3bd182a5",
+      "serverCsvSha256": "d411ce66df48676b03732b311e5249b884057c9b2766b94b0718151e0c998852",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "5f24abdfb2a2e92a83c57093b09070ac2ada19c92934e888fb1d84cd35d059a7",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b6b802ff29e4c154caedb0e2e8a227823fc6e7b772558b74f7afdbf51bcd3c0e",
+          "sourceSec": 2.8541432625
+        },
+        {
+          "name": "00002.png",
+          "sha256": "c90040de9e09be32a90f1516f7b0571ff2c1455d68e4fdb849b417294d67b583",
+          "sourceSec": 2.8541667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 7.6378,
+        "avgPngWriteMs": 47.14085,
+        "maxPngWriteMs": 67.3583,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-knee-l-turn-front",
+      "identityHash": "ac984c3716390f8790a23adcadabcee76eb06fbc195a829c88b8fb801d703efb",
+      "framesCsvSha256": "aa0c593e961c1dc7d9b213eb00a688f48d13dae0659c8098c3eabea1c824bf10",
+      "serverCsvSha256": "c9b08d1d4d086e59d30b4f1b8e7494c46e129ca7d29c96e752128cd83c7ba993",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "03f24733bdadaab0daa145cd3cec38c0b334774cadbab94830b3b9c9afddd0fe",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "a820880ce19df371766b5a766a35bae6090f5b0a81c25b2bae64b1290cbda6b1",
+          "sourceSec": 8.3958333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.388,
+        "avgPngWriteMs": 64.362,
+        "maxPngWriteMs": 64.362,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-knee-l-turn-side",
+      "identityHash": "30118bbb14069cb99b60539f8ab6cf62967dc8749f0a560c90a7f3ca53e5732c",
+      "framesCsvSha256": "85c26f5c78879733c5b571b18c39bda57dec1047c9fe36749a7a6ea497fc9394",
+      "serverCsvSha256": "42b3d11cbc5f5607f7d9b6acef7948e987a14adfbd4f885780ebb0d5d6623153",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "76b588755cb608c5363c9820b67d69b65a3e1ac3e24e88c165925b76145fa00c",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "6fd552c5a6cb179485b4a695ce68a88013a92e7e9e344d151307b8b147a7c0f2",
+          "sourceSec": 8.39561455
+        },
+        {
+          "name": "00002.png",
+          "sha256": "290ee7e8ee70f65386d0e9175ce599c91ddaba7fc8bcc40ad6f58d470f3fff3b",
+          "sourceSec": 8.3958333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 6.1525,
+        "avgPngWriteMs": 79.34685,
+        "maxPngWriteMs": 96.9896,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-elbow-r-inspect-in-front",
+      "identityHash": "5f3d8c5e00be82b174fa210a7667c1130eb3b2990e3953087328e8d824d52656",
+      "framesCsvSha256": "b9f5011925e7d814bf4bd01939a25ae14f980350b0f8de53911cb99ddd6e508c",
+      "serverCsvSha256": "5d49806392eae6bf4cf249cc375113a3811e817db39dfb93331dd448cde66d6b",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "74890d291632e56b2465cf8d3b75dca794dce38a29e9f6f4e6e65f456e8abfd9",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "2e9ee53bee3ed3f749ad1d1f05579bcd93ad98b5d7b630b762bed2eb57474aef",
+          "sourceSec": 10.9375
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.2522,
+        "avgPngWriteMs": 47.1366,
+        "maxPngWriteMs": 47.1366,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-elbow-r-inspect-in-back",
+      "identityHash": "7333378df13fa5487b105eee657ccc353a581601b8ecef1a9d778559de8cb9ed",
+      "framesCsvSha256": "9a20b626580d98032966a10823bc4ca9fccebb60682f4cbb5aa5d9199310de3d",
+      "serverCsvSha256": "e9eb9e5fb44ae45c9b1706a45ffd113c8417e6f94c75cff142b55c78c48df801",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "98fad7f5098c8721c301035bd17e35b472fcb3fb4de86d78ceb6dd258bcc0469",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "31872bb90ae93d6dfecaaa94a9c1079317d5cf6af0b80eb3b2f676f553d95477",
+          "sourceSec": 10.9375
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 43.3844,
+        "avgPngWriteMs": 174.7013,
+        "maxPngWriteMs": 174.7013,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-elbow-r-inspect-out-front",
+      "identityHash": "f510a17e3b0f0c1a1edaa506c48efc061ed8a935fd3f944ea9fb193df78e4042",
+      "framesCsvSha256": "ea5226b328f4dab9f308960a5df5321477ba81046c1eda8de5a098062c0e4679",
+      "serverCsvSha256": "66a7f49d1ac206289ddd238e25288b1664952e58d9da781ab350379bb04d6331",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "956e78bbccfea6e55a50ec356f2f1ed6d220571c4c22d29a92224c3c806c7f21",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "c72cdbcacfab065abc5471163e255b8971a31783d7b98bcde2289aa315cd6230",
+          "sourceSec": 13.06198828125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "997d4075a8429f2f34e4c2a4f316eca95307292bd099168674582af021134e35",
+          "sourceSec": 13.0625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 7.6435,
+        "avgPngWriteMs": 43.0998,
+        "maxPngWriteMs": 58.9911,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-elbow-r-inspect-out-back",
+      "identityHash": "8b2db01ec3fa0b97a1bedd082bbebf97d73be41da70cbffe075cef7ba673bb46",
+      "framesCsvSha256": "90a0bf7d2d6fa0db8c216417ba862233f5481d3c01c8a8a9bf50bfc8230d76e4",
+      "serverCsvSha256": "49c63fd17541e01533429d79872445a2f76b4bc4eb9c0e289accd7766b478952",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "d5310b2515e68ae9c7e0acced41460b90a6ead447b0288094aff5e9e2fbd0f3c",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f78bbdd41cff5a69a97e26f068964ad5fc14834f3f8944755e752f40b1283b41",
+          "sourceSec": 13.06228125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "16973389edb28aee6948ae77f23e57c18b8a685280401086a8a32c46b552f6a5",
+          "sourceSec": 13.0625
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 7.0158,
+        "avgPngWriteMs": 67.0739,
+        "maxPngWriteMs": 92.4823,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-elbow-l-inspect-out-front",
+      "identityHash": "8281060354666e77b7b35ab5e81db12909fabc12fab05876df96fca9568dc42c",
+      "framesCsvSha256": "2bf9c51d7da339d9771c3a59a26e6969f3dbe5fde468a34773cd27655d8d0c8f",
+      "serverCsvSha256": "c46b4339a62dd564374a9ca97322c753433923d3062f25ba6ca65b41114bad99",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "afc2d26137b65e61b059715dfd207d980116d692e83d594235cbad193a489063",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "6f24b83a24f8ac02040a485208b074b5a11a24f006c7ccbfc6539ad37e6f33e2",
+          "sourceSec": 13.5416667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 14.0735,
+        "avgPngWriteMs": 60.933,
+        "maxPngWriteMs": 60.933,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-elbow-l-inspect-out-back",
+      "identityHash": "646ea2585dfbbe60887fc7eee8d495931ff61b0507994a7ff07a9783879a1c29",
+      "framesCsvSha256": "c226886d72ada1b3f459f807849034422d0b1c7410a1ed8fdf124c5d63bdb2df",
+      "serverCsvSha256": "e1733aeec0aab6e95a275f0a90ccca2a4bd8be34fb703f1e032028e79e980caa",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "423aca304f5ed947bdb5108a6e796887d1eb5e553a33e02d3ac6c51f1ba3760f",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "c2642ca49279f8a512857f9dab8116f9d117f41abe10eb2415e5784ef097ca9d",
+          "sourceSec": 13.541154981250001
+        },
+        {
+          "name": "00002.png",
+          "sha256": "8ba933507adf267a8aef75073690631da4742a64fbace1786be873d338b24b5c",
+          "sourceSec": 13.5416667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 8.2179,
+        "avgPngWriteMs": 57.26015,
+        "maxPngWriteMs": 74.185,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-elbow-l-inspect-end-front",
+      "identityHash": "e661053139e4c14c122da638eb080df8e7a4b0c1d5906b27f13113905122f815",
+      "framesCsvSha256": "82254744b0a7167dbadfb357acbdcc3194c149d44644a9f2e9351b322a9b1292",
+      "serverCsvSha256": "60b9136e6e8f568bfd8d0d183cd35679f3298efcdea9ce5a797fd1e06454de06",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "7630e9213dcc247bee3a3d934577864791d53138a48dc5adee7a1523cd49b4c8",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "037b9a056fb87b32f01fb72a210aeec5703ebb1bac02b6cf4c7a55d9ff64dba7",
+          "sourceSec": 13.6458333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 10.2659,
+        "avgPngWriteMs": 113.7057,
+        "maxPngWriteMs": 113.7057,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-elbow-l-inspect-end-side",
+      "identityHash": "c2fa75094a2a502b3a34b87fb0cda3c7777f1f86e151dbc231827b8e8bc12c88",
+      "framesCsvSha256": "1321073fa1ceb40e9439b6d8711d8c2586ce3c4735776f5a16a75cb532442fac",
+      "serverCsvSha256": "8736acce6dc23138d906627bc1090e94b96a3c52936c88e529f04d369ca370d1",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "91c375f4687cb40d5476662acaa7821d5334a7ab3024f30741bee562e1e06062",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "33be56613bc062b05343e87509294f7dabddddcf2104f1d0b780b2d99815fe43",
+          "sourceSec": 13.6458333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.3628,
+        "avgPngWriteMs": 79.5974,
+        "maxPngWriteMs": 79.5974,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-elbow-r-walk-three",
+      "identityHash": "cb911cf54f06a63f5fe704305599035431294fadd6cbb4df1dd795f5c135615a",
+      "framesCsvSha256": "75dccae7918c2ab0490360559e059e9df53a48ed52ef910dc5628672b06fdb4d",
+      "serverCsvSha256": "8eb29c73e81cf5d0da4c9190214725052c4a09db4ecc7039429529ac66b5f52b",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "c06ac132c87515f33959b7d4bd62b5d57a06f3666a12d1089e1544434ed84857",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "496d054a2d6ef45cae81bb23a07fd19377918c5be3d690fc8843d45e4d9ef544",
+          "sourceSec": 2.7916667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.4809,
+        "avgPngWriteMs": 72.8093,
+        "maxPngWriteMs": 72.8093,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-elbow-r-walk-side",
+      "identityHash": "b55d0189b1abe0b5cc65b5e71d764bf0926ba8f8e088440b9a437850c43dc88a",
+      "framesCsvSha256": "eb21cc972e9219665c8b1a3f41af1d09bd95052038a61bd196d3b679cf0310f4",
+      "serverCsvSha256": "57d49bba5fed7226125539938072e64421585790464903104abb5b2e5276eaf6",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "d984728436a9ca22ca2149fb1c3ecd61d78e423846e0116d6ad68a9b43d98bcd",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "1d817e33b760e5947b8f51c53dc5bca43a509dfe7dc2432f9536497b6ebf060a",
+          "sourceSec": 2.7914479500000002
+        },
+        {
+          "name": "00002.png",
+          "sha256": "3c97194e9aeac494acf1970bf79eb9f02952dd5e499e4ea5f1853e4a1f5cfaf6",
+          "sourceSec": 2.7916667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 4.6231,
+        "avgPngWriteMs": 49.5368,
+        "maxPngWriteMs": 60.0041,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-ankle-l-turn-feet",
+      "identityHash": "e0718713673e9f940d00397e93cbb34b21c72aed45160c6507ba644996c5783b",
+      "framesCsvSha256": "32dc62a2bef22658eb45a7ee8bdda1a812aeaefe73be1c51c094c96f23a3b6cd",
+      "serverCsvSha256": "d8c1abcc4f504063faf221c37bc35773e8c86d28c360765005e95993cf14f091",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "e3100711f9693b79b70e257aefaf84459c483d0946d69fb606d63b28e901d938",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "e0fa8e5582ade91bdb12d3127647df5af58dbf858afbdaa3ae2a6966d186839d",
+          "sourceSec": 8.5208333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.2699,
+        "avgPngWriteMs": 60.8727,
+        "maxPngWriteMs": 60.8727,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-ankle-l-turn-front",
+      "identityHash": "660a7d6756aa43bb1c85e9ed09fb46a174ec49a0a81ea15d45adbc21ece492e7",
+      "framesCsvSha256": "dd6668ba0602e4a5a1e6279d1e0577fb58c3ccffa4a2f51c971f5f4e18d79e89",
+      "serverCsvSha256": "36d76fe4782f26ae623085c05b03407174c0600614e4576c3a0b193e22372cb8",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "999468a206b15855a1194982ce2093aba34de7eb5e9c3c260b018a42354e389d",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "2b677a18fba8d787b288be5d13e3906e6a184254d6fa14c4c9715b4a035c2049",
+          "sourceSec": 8.5208333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 6.4061,
+        "avgPngWriteMs": 86.4601,
+        "maxPngWriteMs": 86.4601,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-ankle-l-brake-feet",
+      "identityHash": "4355371b9e199395bb73422ba527367a56f594bb8f6e8a80d24a65ac9a4b14fb",
+      "framesCsvSha256": "d04fd34e5de6621f5678729fa53fbba9a9c4dd3062f1b3137676a29c2b07bcee",
+      "serverCsvSha256": "a95a1812243c8ed96d7b7a12be009d28e77e9ec542914b4f8f625bd9cef3b931",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "9290862ae546ae9cd2173722161a817398dfbcd8f2641e49390875252e727039",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "75c2dab67ed870850d7aedd6cccf85bf4af894de17e990917ecce79dfd1e0cdf",
+          "sourceSec": 6.6666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 13.4186,
+        "avgPngWriteMs": 53.0123,
+        "maxPngWriteMs": 53.0123,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-inspect-held-front",
+      "identityHash": "794b884ecedf87d611dacfac0cb6068e34f535fa8283434c67761bf19181d786",
+      "framesCsvSha256": "eb1d57f5e087cc5346195687ce328c0029ec08f39072a787b9e00cd5f7b2cafc",
+      "serverCsvSha256": "ae8a952634cd3a57d5fce1da2dc744424572ab21c1b809fbc431247785adc6ea",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a1b1d5d0fd3a451b0b6ee7ab80282b95d59f541a8cca97a97b4967214a85cbb7",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "af839240f2e8591d684e9931971e1866641818c1b639cb5cd78a8e615171d785",
+          "sourceSec": 11.5
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 9.7074,
+        "avgPngWriteMs": 100.2472,
+        "maxPngWriteMs": 100.2472,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-inspect-held-three",
+      "identityHash": "1472e34c5df8b057403cd37c59f1dcf0c51eeddac2834efac3c33fc7d9b69523",
+      "framesCsvSha256": "797f458ffb60f50419ad5400b5f9e19cc02fe7f193cd704f7d27fc3ff5527bd8",
+      "serverCsvSha256": "3479cbd82d5071a1f6cfde0deab406e07d08eaffce19b2e13eceec757ec40d3d",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a580034a48cef085b7d4a8f22bed75812cac93d1489fe517ff2f16105e2c6768",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "e503fbe8ce8b4d197971757475a0d89b933a7916c44a196635573fcf51acdc71",
+          "sourceSec": 11.4999765625
+        },
+        {
+          "name": "00002.png",
+          "sha256": "e503fbe8ce8b4d197971757475a0d89b933a7916c44a196635573fcf51acdc71",
+          "sourceSec": 11.5
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 33.9625,
+        "avgPngWriteMs": 127.5999,
+        "maxPngWriteMs": 154.1798,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-buff-heel-front",
+      "identityHash": "bfbc9aec328b71e6b7bafb00e95ddf7bdc31a98c874861323ac61f2228531450",
+      "framesCsvSha256": "967ce4db8740105ea03cf4fa693f67f69202137daad521546ebd2da1b5fcf583",
+      "serverCsvSha256": "75bf725b05f4c792ef22f13efa4783ac32f52a29219839f21e521ff52b604bf0",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "97f112557a90dbc31ddf43942e49b1342441f8a4fb12e0cac29514774da01a4d",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "144112201b39f040d828852a45002d95b1bd756e6e5976cd02fea1df5fa4d68d",
+          "sourceSec": 15.51
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 5.159,
+        "avgPngWriteMs": 47.2161,
+        "maxPngWriteMs": 47.2161,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-buff-heel-three",
+      "identityHash": "b072f021399387ff1c07c299239014fc2a669970f65de801ac0dea6f72373731",
+      "framesCsvSha256": "3883eaa24348972743c0e09d7232d1ba4c7988241664a994a6aafc8017270ab0",
+      "serverCsvSha256": "bed10891db80ffcf883ee1229488ddd7560679a61c156476e34b02eb27934aaf",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "f34b344e61184f7728d2e1923e49784026b617bf5680923a5eb4c0de2e675cf3",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "8b7da6b3e73c64ffca5cad79e96c377911948a87400ba52e425ea643ee6f4573",
+          "sourceSec": 15.51
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.0148,
+        "avgPngWriteMs": 64.8702,
+        "maxPngWriteMs": 64.8702,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-buff-pause-front",
+      "identityHash": "788c403ce6bda76d70cadda6cabb89e8d0a053ac08770ee550a86857cb9d4721",
+      "framesCsvSha256": "89ed2b9f44d59196c62803949a2c3dac2b61369ceca5fafdac7fce75366de538",
+      "serverCsvSha256": "a510e1bdbb62c931d47d07a33114c79cdd2cdf46229724e1b707f1c72cabbbb2",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "db69e2bbc0fed36eea509389836000b9360a4006fa103fa8e86abd74991372e3",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "ba8b43cbce057c6d0a289a6c00222d42ba7dc5d392f72b269463fc0d6418aa15",
+          "sourceSec": 16.97
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.5704,
+        "avgPngWriteMs": 44.7809,
+        "maxPngWriteMs": 44.7809,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-buff-pause-ruta-buff",
+      "identityHash": "897554c6d30c99e6aa9c77de365de015a7b7f1e38895891dcd957fb2d4e10824",
+      "framesCsvSha256": "f28ab03566146330ce85f4465fe12b094b2f206b00b8cebfcf23c6a0106498e4",
+      "serverCsvSha256": "1464708945e79863d364663c8d774ab865c29432bb1219ddf6273866cbc57d83",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "0da8726d79873eb364bd4c7e1c17404d4a43ce787a1767cdec969c4841794c06",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "e9fc7ffedeeb82f6b47e470ab81b85a59a030713203c778a79d8ea68bbfa58c4",
+          "sourceSec": 16.969292968749997
+        },
+        {
+          "name": "00002.png",
+          "sha256": "7f18cea0fdc3bb4f2b87be590bb090f75df39bc7e27923595deedb5e0605fd00",
+          "sourceSec": 16.97
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 5.9135,
+        "avgPngWriteMs": 49.942,
+        "maxPngWriteMs": 57.5569,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-inspect-actor-ruta-inspect",
+      "identityHash": "e2934e0fc0114159deb4dade8e3f79007c7a8232f461626c78f545e9e60b216f",
+      "framesCsvSha256": "f33f3f36d993aa0b7076255321116db6d38fd85a3891ac550a25a6dba303b858",
+      "serverCsvSha256": "4211a102279db38de4a95a40ab4b7f34260bd577df1cb3e8ee9afd568eaec63a",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "77e66cc31c319fc6535bba782bde860486584e19090c9d992afff91eae1b9402",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "b997966ad2c34df4f80d9fa0b11f124f3ca4c4b0a3daae52f5a6b73f2d99893a",
+          "sourceSec": 11.49929296875
+        },
+        {
+          "name": "00002.png",
+          "sha256": "b997966ad2c34df4f80d9fa0b11f124f3ca4c4b0a3daae52f5a6b73f2d99893a",
+          "sourceSec": 11.5
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 4.4834,
+        "avgPngWriteMs": 53.46795,
+        "maxPngWriteMs": 59.2881,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-buff-actor-ruta-buff",
+      "identityHash": "c69f114ed74f7a009887de11454d43759d582984fd3cb0395f4cc6ade050303b",
+      "framesCsvSha256": "698fc808e3e9c82976f03488cf80f3bef5aa0f0a5901bccd87488438f5de89e0",
+      "serverCsvSha256": "a4b252562d89c9a724adb58944cc9f40cb1a6d62ca4c2308101c52cfddf1ff64",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "551c936ec46d62dc760472216767f6162fb2b1f5a96fc0b8556aff2b9a12a912",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "585c1df6c7d0bd8880c8bfa6de081e3b596b8c55e028489fff41dbb26a4255da",
+          "sourceSec": 15.51
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.2198,
+        "avgPngWriteMs": 58.169,
+        "maxPngWriteMs": 58.169,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-buff-actor-ruta-work-other",
+      "identityHash": "8da6321a1c167d9cfc7553e09c06986be7e2d088cc881032316ffa0d14e2f486",
+      "framesCsvSha256": "fd84c5fb3df1ac01057f2459921c33e9dc544105bd01ef0cb506c1ec28d16d90",
+      "serverCsvSha256": "a728c642878b479e2e4f1d0a96d12d3c3e6fc9244d983ca1bcf6954d318b3811",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "a5cc57bc0921e1d399fea78f2b576f3ace93f088403331f77efee1441b9fea66",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "1d935b0846fb6150b7baf0200369d4bd0ceb13e5b4e0798a693ff2a2ea54c85f",
+          "sourceSec": 15.50948828125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "772665fda54df1e4f09976ccce6a0f0f79f147754ae8cd08ac59946b3695e419",
+          "sourceSec": 15.51
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 3.4205,
+        "avgPngWriteMs": 37.0332,
+        "maxPngWriteMs": 43.7346,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-feet-ankle-actor-ruta-feet-detail",
+      "identityHash": "d16ea67f1d700d3673a443a9c3881534718cb521d1015b1ce356e27b7b00eb48",
+      "framesCsvSha256": "d6c34804c9a7c1cefdea1e5538daa586c6698a09314ea8aa541d8846b43beeb9",
+      "serverCsvSha256": "524ed53c9c8b18e40cbdc6e6e57709a3ab0e85c8c33bb46f04eff3e4aba70157",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "2e4a188c32db82967d0bfdbcb40369deb753258f7725495c39307674d3d685ed",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f0791b97c6bf8c81033313ba2836a7e829d37eec2aaaf20ca6b884f2ba99fc04",
+          "sourceSec": 8.5208333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 6.0222,
+        "avgPngWriteMs": 47.6143,
+        "maxPngWriteMs": 47.6143,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-feet-brake-actor-ruta-feet-detail",
+      "identityHash": "3b48208c3c4556b772184f277770574fef4de475463abbb8ec8250b760fca4e0",
+      "framesCsvSha256": "e839717b0a1a17bcfde85e5155fad4df85ed656df836f9880d351edbd2a7d807",
+      "serverCsvSha256": "809db6020ef79006fc938aaeded53f264601504dbcc4dc06f6055b0fec28ed03",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "76131598a2e0166e2dadba6158ec03764d37190ff0c58ed95255da0b4d68aaa5",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "655b55155dbec8a089db7f1917c1bb7afe9288977bcf21f44fe4b77d9e7bffce",
+          "sourceSec": 6.6666667
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.9396,
+        "avgPngWriteMs": 38.3327,
+        "maxPngWriteMs": 38.3327,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-right-turn-ankle-feet",
+      "identityHash": "7c55cebe7b15b5e45fe5e96ab3140ec2b3ddf9e3765c7f34a2edf6bf23caf689",
+      "framesCsvSha256": "eb745f296ca82bec3b1419e3ef81a42d23189b074fff97c08623a0a1bae267fd",
+      "serverCsvSha256": "b8672b8877e2fdde229e224fa0a0ebaa5bcbb8ca8d4a4d238b821c69588db1c2",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "34c7a3e259d51d53aee998bd04d99c32e9b3549648a96fee5b7d6e17cb66a21c",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "78a158e4fe7c61236a80dc80a7192cf30741bbf65001ade6e46092c0b75c34f8",
+          "sourceSec": 8.5208333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 4.9043,
+        "avgPngWriteMs": 242.2162,
+        "maxPngWriteMs": 242.2162,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-right-turn-ankle-ruta-feet-detail",
+      "identityHash": "07f3efe30553cd27cee89d9e9634ea0ffb136d2e80ca70ee1bdf0883bd38aa3f",
+      "framesCsvSha256": "d2a736e100c906f16130be685eb89d97acbab56cb45b2b54450f2705f3796674",
+      "serverCsvSha256": "553c4398b64904423e836d1d582b97e6c4b9098250a3248c7240e89dc1f0684d",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "02bc154cef7d3d672bbc47c48c4c19dac81cf35d5445cf0a239fa7962bdfd5af",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "5f7ce8b086090fff7d4a002759404be582da23c615f48eb6fa623786ef7f66d8",
+          "sourceSec": 8.5208098625
+        },
+        {
+          "name": "00002.png",
+          "sha256": "fed3a9d2d06546a44736489b511fba141c0fc334c36fc3e56d0b1f874b333f0a",
+          "sourceSec": 8.5208333
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 9.8306,
+        "avgPngWriteMs": 58.4178,
+        "maxPngWriteMs": 67.1559,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-right-turn-worst-feet",
+      "identityHash": "699aa0692c73b428cd97559049c264bcb28f2ef1d554d28c2f3665551e5d966e",
+      "framesCsvSha256": "025ecdbec87cd04755d3f7d010b7d14b92912ff07d9e32c51914bb8e7230c3ac",
+      "serverCsvSha256": "60950715799947b23fbcc4b8422c6245bd0bfe16cc6bfe34083b7f6342fa31c7",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "74593b5e5ffcf71f71179ce0706f73896e6fa79d335bbaa819cbf93367458069",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "110e195c44962d081455fa8cbeb83adc201fe8d70cc693033210e82a8d60558a",
+          "sourceSec": 8.3125
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.5067,
+        "avgPngWriteMs": 34.9524,
+        "maxPngWriteMs": 34.9524,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-right-turn-worst-ruta-feet-detail",
+      "identityHash": "efa1017f0cd48f2e1b6f903d4e75200e12bd51ea81112bf73d072d4c1e87d607",
+      "framesCsvSha256": "581acdaf4e9074dddfbe8cd7ab7f3345db6f4a2811bc2ab7b6dadf9d43a9f0ce",
+      "serverCsvSha256": "59005b473d7c1df2f0625a83cbeaf7921cb8c081680dd1e0b1cac0db913c1968",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "8cf4c47d5ef3d33da4392cfada6d02cb98698a4c55faaf4979a6f2ef7ae7b48d",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f8319910377213cc3207a6f91073259d4f9e7a9f10376a5f760f1cce782c03bd",
+          "sourceSec": 8.3125
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.5551,
+        "avgPngWriteMs": 39.3178,
+        "maxPngWriteMs": 39.3178,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-turn-sole-intersection-main-feet",
+      "identityHash": "f20ab58b7fb5eb0ddbcf41e25aa3912a5b4c3a484626d2334b33efb09e1f3244",
+      "framesCsvSha256": "cf7b6deeb608af376a5c083c4f2d41aa076d626b36a2da527fefe40146037762",
+      "serverCsvSha256": "2c360f198efc1041318c65ad6e9649dac9cf2d4577347e7208c56f9a92aa9491",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "4b6b747077603c3fa1f8b6ba37f488e0adac8468f303edd67c63e170597a4480",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "de75aaf8dfde80c87b1b1e1a9f52d27a76d5253413329db5ea915a24354ec732",
+          "sourceSec": 8.770833333333332
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 3.3051,
+        "avgPngWriteMs": 36.5094,
+        "maxPngWriteMs": 36.5094,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-turn-sole-intersection-main-ruta-feet-detail",
+      "identityHash": "bb0f293dc28e494f5306bceb3caf91b4ae6c668315de02dc990f0a6cebe8e06a",
+      "framesCsvSha256": "6f77d505bc73ea11d02a5e2bbb91c5456627055a72dbb1e3b8738cb12755d903",
+      "serverCsvSha256": "a57f3b91b569caf7c4667c0d6664fbcbe0b3a4c71d412828d9cbc7511cce8a3e",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "f3fb100710d108612fbe67a00fb352fddb217206d0bc7772501f8a504a25b55e",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "549fa9b719eefdd3b005a854ecd12274d626da2e37ae5ad4535e7b1d56692558",
+          "sourceSec": 8.770126302083332
+        },
+        {
+          "name": "00002.png",
+          "sha256": "adb1f081b981be9e480ddcaf6bb9edba63a0b907ac92377e7d349b71f629b182",
+          "sourceSec": 8.770833333333332
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 7.4906,
+        "avgPngWriteMs": 49.3883,
+        "maxPngWriteMs": 50.689,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-turn-sole-intersection-turn-right-feet",
+      "identityHash": "d291fa28673d5d021d55a27af00204544ccf3f3d0b58597ecf1b6e072e425aef",
+      "framesCsvSha256": "863fa1f3509b1b461e56ef209fbb6382ae76d7fd845054aa847946c219868b87",
+      "serverCsvSha256": "0f728e1c176776921ff07d3e9c3fdef55e31df8eb89457df6464cf0e1f8fc5ea",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "59efdb3d1137a69f50743cba1a8d14254ce68f4e8427a4448c65fd21bbfc4f06",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f7b6ddf307413030896ba9ee95a4193a2d33d07f783a10155c9dc88d77b040e1",
+          "sourceSec": 8.770833333333332
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 17.3409,
+        "avgPngWriteMs": 163.1038,
+        "maxPngWriteMs": 163.1038,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-turn-sole-intersection-turn-right-ruta-feet-detail",
+      "identityHash": "372f58da6935ee703e2924e2ee046ff2834f0a071ef0325a8767711c6e8899ed",
+      "framesCsvSha256": "7844cd40025387c48074c9d255a16ae400bb1d66cc814b4cb532fa44b24910a5",
+      "serverCsvSha256": "a09a97adffa67625ef4e7f99acc100d3df72bcf658e6aa50dd9433f97296b990",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "85137f81068a67c3f3b7f620944224be51ac90ecebd876771dfc8674ae6de551",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "d95c79fe7040c9c0b2961c5ef79af06a9e1f20ccb8a2cad1caa764bc78bb68ca",
+          "sourceSec": 8.770833333333332
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 6.4152,
+        "avgPngWriteMs": 81.2549,
+        "maxPngWriteMs": 81.2549,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-turn-boot-worst-main-feet",
+      "identityHash": "c6fe0ebe78d53ae02696cd2bede3bf5f30474b586adf1e1378e5e5b54cb45aae",
+      "framesCsvSha256": "e45009e1db8828308d152f3a680cf814bdb4e9dcf6b71329fd9635ead263329c",
+      "serverCsvSha256": "fa2fa67fafe1a82404d1b0cc7a8b76bdb1b4c6d587b9c807a69934cfd145e7a2",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "ed1490c4bcbe74c3df2204371147d5ba1182116ab10c5535373ed6accdea0085",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "5aa3ff5b97afa2ffb4fbfd7e1ac69aadf01ff60358df56cea10af1f80d6e145c",
+          "sourceSec": 8.208114583333332
+        },
+        {
+          "name": "00002.png",
+          "sha256": "b8126e53beab92198a94121c2cb653448088a0a9f3ec3f891c956c7bde9e630e",
+          "sourceSec": 8.208333333333332
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 113.4961,
+        "avgPngWriteMs": 58.05225,
+        "maxPngWriteMs": 61.5269,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-turn-boot-worst-main-ruta-feet-detail",
+      "identityHash": "fe07904665bd6b6990b835d80380224294d4584d086e70a97e719139195153d2",
+      "framesCsvSha256": "45b4ea4f6980ccb781f1102f37e877c9654dda3ae9e0264cec87ee94974d40d7",
+      "serverCsvSha256": "ab6ca0b94dd0ad0a9fe915d969ba188dd43e53b06cd28edb69fad6ce9590eab7",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "1313478a82b6c98b31cdef5a7432ef281e90aa9692cdea9d256eda4f7780674e",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "ff5f49d93393fc2c1203c206941ed4d41c91aa2d5520cb19e5bd2591f4d1edd9",
+          "sourceSec": 8.207626302083332
+        },
+        {
+          "name": "00002.png",
+          "sha256": "f77f15ac0a6fed59bddf509e51ffa2151c62f5d75d6af3fc56e5dbbbb45d5ed3",
+          "sourceSec": 8.208333333333332
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 2.3454,
+        "avgPngWriteMs": 34.51165,
+        "maxPngWriteMs": 41.5462,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-turn-boot-worst-turn-right-feet",
+      "identityHash": "d3df4bdad4f3657ca484f43baf42e93efbd997b5345fe4dcc8e326f277b57037",
+      "framesCsvSha256": "33d67e83cbccb5e9dd4f80c1030c9a3bcdc520db95b7f7cb1510bca72d55cb7d",
+      "serverCsvSha256": "9058719f49766910b75a1d449d98fbd2220749f53985035a6a2cdb08e605e726",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "3b254f47be5174260ec83794a561efc95265e0a81155973c179f5939b9803dc5",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "e6b59f971d88def24c98192e059909aa45d84251be3238bb4195fff128d4fe6b",
+          "sourceSec": 8.208114583333332
+        },
+        {
+          "name": "00002.png",
+          "sha256": "d16079a30e4cbbd050677900a4571584a114a8adc79aff0b4d61717438f21eb1",
+          "sourceSec": 8.208333333333332
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 2,
+        "framesCaptured": 2,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 2,
+        "maxScreenshotReadbackMs": 3.2414,
+        "avgPngWriteMs": 25.3989,
+        "maxPngWriteMs": 29.5712,
+        "writerErrors": 0
+      }
+    },
+    {
+      "take": "Ruta-R3-A-65bcfd9b-turn-boot-worst-turn-right-ruta-feet-detail",
+      "identityHash": "18a62068233929eecbbfc00492a5401180e8c8848b8759edafaec5e3f4375b7b",
+      "framesCsvSha256": "151a93d3920d8c432fcaaff1e3a1219e7a46a134e52907b4c6c3753f0f927fb0",
+      "serverCsvSha256": "451eb13be655e763919a9281e284d4351e0ab44d0a3b4fa39785ed4a2400380b",
+      "nativeRGBAEqualsDecodedPNG": true,
+      "firstRgbaSha256": "14b987ba676ecae2d1f571ea6543bf40463c6a6e66fbfc6f8db30ba12ed222c3",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "70c932b1eff5e851a60ff20ffc6e748e640028c8c0234223d57818b8e0d8174c",
+          "sourceSec": 8.208333333333332
+        }
+      ],
+      "metrics": {
+        "newDrawsObserved": 1,
+        "framesCaptured": 1,
+        "skipRate": 0,
+        "skipPending": 0,
+        "skipRepeatedSource": 0,
+        "maxPendingImages": 1,
+        "maxScreenshotReadbackMs": 2.0004,
+        "avgPngWriteMs": 32.2589,
+        "maxPngWriteMs": 32.2589,
+        "writerErrors": 0
+      }
+    }
+  ],
+  "logs": {
+    "A-runtime-records/evidence/client-process.json": "f00a7d0c88cafc650aa6a5feee4aaf016350d55016a6f2192a877a928ba40e1c",
+    "A-runtime-records/evidence/server-process.json": "2884d62ac6febc684c1136880ed938c2b45fecb98955550d0bec82c3c9bc37ef",
+    "A-runtime-records/logs/client.console.log": "32a4624462f48cf55ba830692ca696b1f3c083a6997adb76ece3a83808579815",
+    "A-runtime-records/logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+    "A-runtime-records/logs/server.console.log": "284c4587785fe1b24a0ea79c76af2986cd8bbff736fa8fe263bf111f3ec8f324",
+    "A-runtime-records/logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d"
+  },
+  "stop": {
+    "serverPID": 936,
+    "clientPID": 18936,
+    "verifiedStopped": true,
+    "productionPID1976StillPresent": true,
+    "port25684NoListener": true
+  },
+  "originalRouteBlocks": 1.9858125,
+  "reason": "Actual native main side sole band fuses at global8.770833, actual SAT over primary cuboids121/271 times each turn; worst local .958333/global8.208333 vamp/opp toe cap -0.05349246b. Original R2 inherited, corrected B separate turn only. No A full media."
+}

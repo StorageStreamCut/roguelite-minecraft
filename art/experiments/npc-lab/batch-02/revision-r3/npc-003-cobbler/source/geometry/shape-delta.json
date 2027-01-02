@@ -1,0 +1,78 @@
+{
+  "scope": "geometry-only R3 candidate, two recessed shoe-bone ankle cores; no knee geometry",
+  "sourceShapeDiskSHA256": "df76bf018233e6b1a0ee28243235e9ee4ae2764799739d54699eaaa51f2480b1",
+  "sourceShapeGitBlobSHA256": "596fc4c8b351310084a392062194c6bf218df9cc3b9d83724076f60963ba2e95",
+  "sourceShapeUVSHA256": "9f512864872ee8e7f192717380725dd599b764b47ceb7eea3726314a151146f4",
+  "resultShapeSHA256": "fa0ca5fa95bb45702ca96003d0f779e3396d7fec893c21238f41fe1f725ec07a",
+  "originalCuboids": 133,
+  "unchangedCuboids": 133,
+  "bindRows": 25,
+  "unchangedBindRows": 25,
+  "added": [
+    {
+      "n": "ankle inset r",
+      "b": "shoe_r",
+      "c": [
+        -2.12,
+        1.8,
+        0
+      ],
+      "s": [
+        2.4,
+        1.8,
+        2.5
+      ],
+      "m": "boot",
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "sp": null
+    },
+    {
+      "n": "ankle inset l",
+      "b": "shoe_l",
+      "c": [
+        2.12,
+        1.8,
+        0
+      ],
+      "s": [
+        2.4,
+        1.8,
+        2.5
+      ],
+      "m": "boot",
+      "r": [
+        0,
+        0,
+        0
+      ],
+      "sp": null
+    }
+  ],
+  "inputPoseSHA256": "da350300512722113fd8e058ab92f87e5cd94a1ad45f687ffe9e9e50411a3e60",
+  "nativeBaselineTargetIndexSHA256": "b50a3187b11faa931bf2a1c6a49c5764b306f0e7cb50626d3b7c0b8e4cf4f0b8",
+  "projectedTrial": {
+    "turnFeet2pxGrid": {
+      "visibleCoreRays": 253,
+      "filledBackgroundRays": 39
+    },
+    "brakeFeet2pxGrid": {
+      "visibleCoreRays": 105,
+      "filledBackgroundRays": 36
+    },
+    "warmup4pxGrid": {
+      "visibleCoreRays": 0,
+      "filledBackgroundRays": 0
+    },
+    "turnFront4pxGrid": {
+      "visibleCoreRays": 0,
+      "filledBackgroundRays": 0
+    },
+    "ankleCrossBoneInner49GapAllAuthored835SamplesBlockMaxBefore": 0.028,
+    "predictedAfter": 0
+  },
+  "scopeLimit": "Analytic projected trial on exact captured timestamps, not native candidate proof; requires repeat target capture."
+}

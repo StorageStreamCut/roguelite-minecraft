@@ -1,0 +1,42 @@
+{
+  "scope": "B turn-only separate source; no native or owner approval",
+  "previousMotionSHA256": "d0d1f48f768452f924f4eee9837c26887a56de8f7cdc7d4b781ec25ba087a16d",
+  "motionSHA256": "9cbe75a4228285b4251fcefb9e430ce0c665df2e70ef4325391ea26233a540de",
+  "sourceShapeUVSHA256": "5f61bb686e0592cc945c9f05a7f4971b683ea9106fcf9ce7d39e99540698e7ff",
+  "optimizerReceiptSHA256": "1872667dcdc8a890972ec83e62fa1894e19fb6d3a984ff4f0d280e4c7da6f25e",
+  "exactSixNonTurnClipsRetained": true,
+  "playlistExactlyRetained": true,
+  "intermediatePlantedRadialOffsetD": 1.46,
+  "intermediatePlantedRadialOffsetBlocks": 0.09125,
+  "method": "Original 3-step turn. Right foot outward radial offset grows via original eased swing1 (.12\u2013.37), stays fixed .37\u2013.68, retracts with original swing2 (.68\u2013.91); no additional lift/rotation/timing. Left middle swing untouched. Opposite mirrors same two IK chains and original body sway/armlead; original props remain assigned. Exact initial/final pose and trajectory.",
+  "turns": {
+    "turn": {
+      "frames": 91,
+      "duration": 2.25,
+      "yawEnd": -64.0,
+      "rootTrajectoryExactlyRetained": true,
+      "exactInitialAndFinalPose": true,
+      "IKReachErrors": [],
+      "changedJointMaxEulerDifferenceDegrees": {
+        "shoe_r": 11.634992557432085,
+        "shin_r": 9.481055315955079,
+        "thigh_r": 11.363332201163528
+      },
+      "maxPelvisAdjustmentD": 0.0
+    },
+    "turn_right": {
+      "frames": 91,
+      "duration": 2.25,
+      "yawEnd": 64.0,
+      "rootTrajectoryExactlyRetained": true,
+      "exactInitialAndFinalPose": true,
+      "IKReachErrors": [],
+      "changedJointMaxEulerDifferenceDegrees": {
+        "thigh_l": 11.363332201163528,
+        "shoe_l": 11.634992557432085,
+        "shin_l": 9.481055315955079
+      },
+      "maxPelvisAdjustmentD": 0.0
+    }
+  }
+}

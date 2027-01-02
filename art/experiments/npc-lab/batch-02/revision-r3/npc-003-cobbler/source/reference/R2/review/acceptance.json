@@ -1,0 +1,46 @@
+{
+  "npc": "NPC-LAB-003",
+  "revision": "02-R2-C",
+  "source_sha256": "f7ca7cce94e1692931b4e38c8c05da434ea8891879a15653b18058a0cbcdd59c",
+  "scope": "Internal discipline decisions for this exact Blender lab candidate. Owner decision is separate. No Minecraft validation.",
+  "votes": {
+    "art_direction": {
+      "decision": "PASS",
+      "basis": "Four actual neutral projections and 25 on-rig poses: stocky low figure; overlapping apron and back V; connected knees, eye line and turned welt, brush and heel read as different gestures."
+    },
+    "rig": {
+      "decision": "PASS",
+      "basis": "Reopened Blender 4.3.2: 25 unique joints, 133 editable rigid meshes, 798 textured faces, 7 clip Actions and 1 review Action, 154 sampled skeleton poses, packed atlas verified."
+    },
+    "materials": {
+      "decision": "PASS",
+      "basis": "Reviewed 4 neutral views. 798 separately packed faces; the 20 changed faces belong to four knee pieces. Contrast between knitted stockings, leather, red leather shoe and front apron is maintained."
+    },
+    "motion": {
+      "decision": "PASS",
+      "basis": "Reviewed full-body and action close-ups on frozen C and motion d662c3a8. Shoes remain connected in the turn; gaze and held workpiece line up; bristles can be seen at the working heel."
+    },
+    "geometry": {
+      "decision": "PASS",
+      "basis": "Independently confirmed the exact C file hash; before/after, full-body comparison, moving and stopping foot close-ups reviewed. Knitted knee stays continuous at bend, sole now visibly connected; angled bib and back strap remain volumetric."
+    },
+    "independent_qa": {
+      "decision": "PASS",
+      "basis": "Reopened frozen C; matched-light 4-view R1/R2, actual foot/hand close-up poses, 48 Hz evaluated sole and brush/heel check, and both continuous full-body chapters independently decoded and visually sampled (456+492 source frames). First review returned the open-looking knee, fixed in C; it now remains joined. Two work angles reveal the turned welt and brush-to-heel contact.",
+      "limitations": "Blender, not in-game. Dedicated 1\u00d7/0.25\u00d7 media decoding and timed correspondence are distinct from this art gate."
+    }
+  },
+  "internal_gate": "PASS",
+  "owner_approval": "NOT_GRANTED",
+  "notes": "All six independent disciplines reviewed frozen C. Master demo concatenates two full-body chapters, foot close-ups and hand close-ups; final file transport/decode stored separately in recordings.json.",
+  "body_chapters": [
+    {
+      "frames": 456,
+      "frames_per_second": 48
+    },
+    {
+      "frames": 492,
+      "frames_per_second": 48
+    }
+  ]
+}

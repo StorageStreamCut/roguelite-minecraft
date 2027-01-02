@@ -1,0 +1,405 @@
+{
+  "id": "NPC-LAB-003-R2",
+  "rig": "lastcitadel:npc/humanoid_v1",
+  "units_per_block": 16,
+  "rest_axes": "Y up, -Z forward, character right=-X",
+  "basis": "local angles degrees applied Rx then Ry then Rz; worldG = parentG @ T(childPivot-parentPivot+poseOffset) @ Rlocal; rigid boxes inherit exactly one joint",
+  "Blender_mapping": "D to Blender: (x,z,y)/16; rig object identity. Bone pose axes differ: use each edit bone matrix_local.",
+  "part_count": 133,
+  "joints": {
+    "root": {
+      "parent": null,
+      "p": [
+        0,
+        0,
+        0
+      ]
+    },
+    "pelvis": {
+      "parent": "root",
+      "p": [
+        0.0,
+        10.35,
+        0.0
+      ]
+    },
+    "torso": {
+      "parent": "pelvis",
+      "p": [
+        0.0,
+        10.95,
+        0.0
+      ]
+    },
+    "head": {
+      "parent": "torso",
+      "p": [
+        0.0,
+        19.9,
+        -0.18
+      ]
+    },
+    "face": {
+      "parent": "head",
+      "p": [
+        0.0,
+        22.86,
+        -3.0285
+      ]
+    },
+    "hair": {
+      "parent": "head",
+      "p": [
+        0.0,
+        23.785,
+        0.9805
+      ]
+    },
+    "headwear": {
+      "parent": "head",
+      "p": [
+        0.0,
+        24.71,
+        -0.0745
+      ]
+    },
+    "belt": {
+      "parent": "torso",
+      "p": [
+        0.0,
+        11.86,
+        0.0
+      ]
+    },
+    "back": {
+      "parent": "torso",
+      "p": [
+        0.0,
+        15.95,
+        2.38
+      ]
+    },
+    "upper_r": {
+      "parent": "torso",
+      "p": [
+        -5.35,
+        19.0,
+        -0.1
+      ]
+    },
+    "lower_r": {
+      "parent": "upper_r",
+      "p": [
+        -5.35,
+        15.25,
+        -0.1
+      ]
+    },
+    "grip_r": {
+      "parent": "lower_r",
+      "p": [
+        -5.35,
+        11.75,
+        -0.1
+      ]
+    },
+    "thigh_r": {
+      "parent": "pelvis",
+      "p": [
+        -2.12,
+        10.35,
+        0.0
+      ]
+    },
+    "shin_r": {
+      "parent": "thigh_r",
+      "p": [
+        -2.12,
+        5.55,
+        0.0
+      ]
+    },
+    "shoe_r": {
+      "parent": "shin_r",
+      "p": [
+        -2.12,
+        1.45,
+        0.0
+      ]
+    },
+    "upper_l": {
+      "parent": "torso",
+      "p": [
+        5.35,
+        19.0,
+        -0.1
+      ]
+    },
+    "lower_l": {
+      "parent": "upper_l",
+      "p": [
+        5.35,
+        15.25,
+        -0.1
+      ]
+    },
+    "grip_l": {
+      "parent": "lower_l",
+      "p": [
+        5.35,
+        11.75,
+        -0.1
+      ]
+    },
+    "thigh_l": {
+      "parent": "pelvis",
+      "p": [
+        2.12,
+        10.35,
+        0.0
+      ]
+    },
+    "shin_l": {
+      "parent": "thigh_l",
+      "p": [
+        2.12,
+        5.55,
+        0.0
+      ]
+    },
+    "shoe_l": {
+      "parent": "shin_l",
+      "p": [
+        2.12,
+        1.45,
+        0.0
+      ]
+    },
+    "shoe_last": {
+      "parent": "grip_l",
+      "p": [
+        5.35,
+        11.33,
+        -0.23
+      ]
+    },
+    "wax_dauber": {
+      "parent": "grip_r",
+      "p": [
+        -5.35,
+        11.33,
+        -0.23
+      ]
+    },
+    "belt_pocket": {
+      "parent": "belt",
+      "p": [
+        -3.55,
+        11.88,
+        1.0
+      ]
+    },
+    "awl_sheath": {
+      "parent": "belt",
+      "p": [
+        3.12,
+        11.86,
+        1.62
+      ]
+    }
+  },
+  "landmarks": {
+    "heel_back_r": {
+      "bone": "shoe_r",
+      "mesh": "separate heel r",
+      "rest_D": [
+        -2.12,
+        0.0,
+        1.9023
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.45,
+        1.9023
+      ]
+    },
+    "heel_center_r": {
+      "bone": "shoe_r",
+      "mesh": "separate heel r",
+      "rest_D": [
+        -2.12,
+        0.0,
+        1.0506
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.45,
+        1.0506
+      ]
+    },
+    "toe_tip_r": {
+      "bone": "shoe_r",
+      "mesh": "fore sole r",
+      "rest_D": [
+        -2.12,
+        0.0,
+        -3.111
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.45,
+        -3.111
+      ]
+    },
+    "fore_sole_r": {
+      "bone": "shoe_r",
+      "mesh": "fore sole r",
+      "rest_D": [
+        -2.12,
+        0.0,
+        -1.275
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.45,
+        -1.275
+      ]
+    },
+    "heel_back_l": {
+      "bone": "shoe_l",
+      "mesh": "separate heel l",
+      "rest_D": [
+        2.12,
+        0.0,
+        1.9023
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.45,
+        1.9023
+      ]
+    },
+    "heel_center_l": {
+      "bone": "shoe_l",
+      "mesh": "separate heel l",
+      "rest_D": [
+        2.12,
+        0.0,
+        1.0506
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.45,
+        1.0506
+      ]
+    },
+    "toe_tip_l": {
+      "bone": "shoe_l",
+      "mesh": "fore sole l",
+      "rest_D": [
+        2.12,
+        0.0,
+        -3.111
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.45,
+        -3.111
+      ]
+    },
+    "fore_sole_l": {
+      "bone": "shoe_l",
+      "mesh": "fore sole l",
+      "rest_D": [
+        2.12,
+        0.0,
+        -1.275
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.45,
+        -1.275
+      ]
+    },
+    "bristle_contact": {
+      "bone": "wax_dauber",
+      "mesh": "bristle block",
+      "rest_D": [
+        -5.35,
+        10.38,
+        -2.26
+      ],
+      "offset_from_bone": [
+        0.0,
+        -0.95,
+        -2.03
+      ]
+    },
+    "bristle_leading_edge": {
+      "bone": "wax_dauber",
+      "mesh": "bristle block",
+      "rest_D": [
+        -5.35,
+        10.38,
+        -3.01
+      ],
+      "offset_from_bone": [
+        0.0,
+        -0.95,
+        -2.78
+      ]
+    },
+    "heel_back_workpiece": {
+      "bone": "shoe_last",
+      "mesh": "low heel",
+      "rest_D": [
+        5.35,
+        10.01,
+        0.635
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.32,
+        0.865
+      ]
+    },
+    "heel_underside_workpiece": {
+      "bone": "shoe_last",
+      "mesh": "low heel",
+      "rest_D": [
+        5.35,
+        9.78,
+        0.08
+      ],
+      "offset_from_bone": [
+        0.0,
+        -1.55,
+        0.31
+      ]
+    },
+    "fore_welt_workpiece": {
+      "bone": "shoe_last",
+      "mesh": "stitched forepart",
+      "rest_D": [
+        5.35,
+        10.55,
+        -3.225
+      ],
+      "offset_from_bone": [
+        0.0,
+        -0.78,
+        -2.995
+      ]
+    }
+  },
+  "local_lengths_D": {
+    "thigh_r:shin_r": 4.8,
+    "shin_r:shoe_r": 4.1,
+    "upper_l:lower_l": 3.75,
+    "lower_l:grip_l": 3.5
+  },
+  "knee_pole": "front -Z under flex; knee hinge approximately X. Zero rest flex; authored FK avoids locked leg at load.",
+  "elbow_poles": "back +Z plus side, relative to shoulder→target; inspect and polish reach check against real brush and workpiece.",
+  "limits": "Rigid FK controls deliberately unconstrained for editing; inspect actual sampled motion and use named support/contact landmarks, not a generic angle clamp.",
+  "source": "source input SHA256 596fc4c8b351310084a392062194c6bf218df9cc3b9d83724076f60963ba2e95"
+}

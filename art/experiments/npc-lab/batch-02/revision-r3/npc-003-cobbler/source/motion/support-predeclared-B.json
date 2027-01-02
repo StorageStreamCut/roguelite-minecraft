@@ -1,0 +1,432 @@
+{
+  "scope": "predeclared measured actual sole geometry from original Ruta R2 IK; opposite turn side-swaps original supports; unmodified original source cycles and playback; B intermediate radius1.46D on one outer foot, stance interval .37?.68 unchanged and anchored; opposite mirrors",
+  "unit": "block",
+  "sourceMotionSHA256": "d662c3a888351f3645f3b83efbe2810d1ce1dc55b2bc5aa30b4665755168374b",
+  "diagnosticMotionSHA256": "9cbe75a4228285b4251fcefb9e430ce0c665df2e70ef4325391ea26233a540de",
+  "windows": {
+    "idle": [
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      }
+    ],
+    "inspect_welt": [
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      }
+    ],
+    "buff_heel": [
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          1
+        ]
+      }
+    ],
+    "start": [
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.12
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "toe",
+        "normalized": [
+          0.12,
+          0.22
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "heel",
+        "normalized": [
+          0.93,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.55
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "toe",
+        "normalized": [
+          0.55,
+          1
+        ]
+      }
+    ],
+    "walk": [
+      {
+        "foot": "r",
+        "kind": "heel",
+        "normalized": [
+          0,
+          0.12
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0.12,
+          0.43
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "toe",
+        "normalized": [
+          0.43,
+          0.585
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "toe",
+        "normalized": [
+          0,
+          0.085
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "heel",
+        "normalized": [
+          0.5,
+          0.62
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0.62,
+          0.93
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "toe",
+        "normalized": [
+          0.93,
+          1
+        ]
+      }
+    ],
+    "stop": [
+      {
+        "foot": "r",
+        "kind": "heel",
+        "normalized": [
+          0,
+          0.24
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0.24,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "toe",
+        "normalized": [
+          0,
+          0.1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "heel",
+        "normalized": [
+          0.8,
+          0.97
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0.97,
+          1
+        ]
+      }
+    ],
+    "turn": [
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.12
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0.37,
+          0.68
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0.91,
+          1
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.39
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0.66,
+          1
+        ]
+      }
+    ],
+    "turn_right": [
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.12
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0.37,
+          0.68
+        ]
+      },
+      {
+        "foot": "l",
+        "kind": "flat",
+        "normalized": [
+          0.91,
+          1
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0,
+          0.39
+        ]
+      },
+      {
+        "foot": "r",
+        "kind": "flat",
+        "normalized": [
+          0.66,
+          1
+        ]
+      }
+    ]
+  },
+  "marks": {
+    "r": {
+      "heel": [
+        "heel_back_r",
+        "heel_bottom_r_1",
+        "heel_bottom_r_3"
+      ],
+      "toe": [
+        "toe_tip_r",
+        "fore_sole_bottom_r_0",
+        "fore_sole_bottom_r_2"
+      ],
+      "flat": [
+        "heel_back_r",
+        "heel_bottom_r_1",
+        "heel_bottom_r_3",
+        "toe_tip_r",
+        "fore_sole_bottom_r_0",
+        "fore_sole_bottom_r_2",
+        "fore_sole_r",
+        "heel_center_r",
+        "heel_bottom_r_0",
+        "heel_bottom_r_2",
+        "fore_sole_bottom_r_1",
+        "fore_sole_bottom_r_3"
+      ]
+    },
+    "l": {
+      "heel": [
+        "heel_back_l",
+        "heel_bottom_l_1",
+        "heel_bottom_l_3"
+      ],
+      "toe": [
+        "toe_tip_l",
+        "fore_sole_bottom_l_0",
+        "fore_sole_bottom_l_2"
+      ],
+      "flat": [
+        "heel_back_l",
+        "heel_bottom_l_1",
+        "heel_bottom_l_3",
+        "toe_tip_l",
+        "fore_sole_bottom_l_0",
+        "fore_sole_bottom_l_2",
+        "fore_sole_l",
+        "heel_center_l",
+        "heel_bottom_l_0",
+        "heel_bottom_l_2",
+        "fore_sole_bottom_l_1",
+        "fore_sole_bottom_l_3"
+      ]
+    }
+  },
+  "maximumAbsoluteFloorErrorBlocks": 0.00125,
+  "maximumTotalAnchorDisplacementBlocks": 0.003125,
+  "maximumPenetrationBlocks": 0.00125,
+  "weltMidsoleIsUpperEdgeNotFloor": 0.01625,
+  "brushHeel": {
+    "clip": "buff_heel",
+    "fullContactWindowLocalSeconds": [
+      0.97,
+      2.97
+    ],
+    "threeUnequalStrokeWindowsLocalSeconds": [
+      [
+        0.97,
+        1.51
+      ],
+      [
+        1.51,
+        2.19
+      ],
+      [
+        2.19,
+        2.83
+      ]
+    ],
+    "maximumAbsoluteSignedRearFaceGapBlocks": 0.005,
+    "releaseWindowLocalSeconds": [
+      2.97,
+      4.25
+    ]
+  },
+  "inspect": {
+    "clip": "inspect_welt",
+    "heldRevealLocalSeconds": [
+      1.76,
+      2.52
+    ]
+  },
+  "globalMainSequence": [
+    [
+      "idle",
+      0,
+      1.5
+    ],
+    [
+      "start",
+      1.5,
+      2.5
+    ],
+    [
+      "walk",
+      2.5,
+      3.75
+    ],
+    [
+      "walk",
+      3.75,
+      5
+    ],
+    [
+      "walk",
+      5,
+      6.25
+    ],
+    [
+      "stop",
+      6.25,
+      7.25
+    ],
+    [
+      "turn",
+      7.25,
+      9.5
+    ],
+    [
+      "inspect_welt",
+      9.5,
+      14
+    ],
+    [
+      "buff_heel",
+      14,
+      18.25
+    ],
+    [
+      "idle",
+      18.25,
+      19.75
+    ]
+  ],
+  "note": "Stable authored intervals, explicit roots applied once; local intervals not learned from observed values. Native sample gaps and undersampling reported separately."
+}

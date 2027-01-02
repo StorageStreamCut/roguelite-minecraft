@@ -1,0 +1,598 @@
+{
+  "scope": "native runtime bank source-space export math at 240Hz, no game claim",
+  "poseSHA256": "e8df3537db5db69539b17d1cea5e7065ede262893ad53d196f8fa108cb9d4ea9",
+  "motionSHA256": "9cbe75a4228285b4251fcefb9e430ce0c665df2e70ef4325391ea26233a540de",
+  "predeclaredSHA256": "72bcc5f45aa00388d5c76ba9bb978491be7fdce608a96a08ebdb939444db27c7",
+  "clips": {
+    "idle": {
+      "samples": 721,
+      "minSoleY": -1.1936280169260256e-07,
+      "maxLowestSupportY": 2.8926480489874634e-08,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 721,
+          "maxAnchorDrift": 1.4640581825941847e-07,
+          "maxFloorAbs": 1.1936280169260256e-07,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 721,
+          "maxAnchorDrift": 1.4640581825941847e-07,
+          "maxFloorAbs": 1.1936280169260256e-07,
+          "passes": true
+        }
+      ]
+    },
+    "start": {
+      "samples": 241,
+      "minSoleY": -0.00013048917326200296,
+      "maxLowestSupportY": 2.884210939997113e-07,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.11773031,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            0.12
+          ],
+          "samples": 29,
+          "maxAnchorDrift": 0.0001421053293602962,
+          "maxFloorAbs": 0.0001420410077730521,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "toe",
+          "normalized": [
+            0.12,
+            0.22
+          ],
+          "samples": 24,
+          "maxAnchorDrift": 0.00014496431394995458,
+          "maxFloorAbs": 0.00013048917326200296,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "heel",
+          "normalized": [
+            0.93,
+            1
+          ],
+          "samples": 17,
+          "maxAnchorDrift": 0.00012555903192596341,
+          "maxFloorAbs": 4.690523612499789e-05,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            0.55
+          ],
+          "samples": 133,
+          "maxAnchorDrift": 5.3761776367805374e-05,
+          "maxFloorAbs": 5.3694422028227514e-05,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "toe",
+          "normalized": [
+            0.55,
+            1
+          ],
+          "samples": 109,
+          "maxAnchorDrift": 2.3122771188317443e-05,
+          "maxFloorAbs": 2.6634509664710815e-05,
+          "passes": true
+        }
+      ]
+    },
+    "walk": {
+      "samples": 301,
+      "minSoleY": -6.430425589257736e-05,
+      "maxLowestSupportY": 2.74043875e-07,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.567375,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "heel",
+          "normalized": [
+            0,
+            0.12
+          ],
+          "samples": 37,
+          "maxAnchorDrift": 5.461619778495516e-05,
+          "maxFloorAbs": 5.397484862500017e-05,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0.12,
+            0.43
+          ],
+          "samples": 94,
+          "maxAnchorDrift": 0.0005012309722417449,
+          "maxFloorAbs": 0.00046458042501853006,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "toe",
+          "normalized": [
+            0.43,
+            0.585
+          ],
+          "samples": 47,
+          "maxAnchorDrift": 0.0008429299653993982,
+          "maxFloorAbs": 0.000714404060601484,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "toe",
+          "normalized": [
+            0,
+            0.085
+          ],
+          "samples": 26,
+          "maxAnchorDrift": 0.0008027923627964501,
+          "maxFloorAbs": 0.0007134713225627129,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "heel",
+          "normalized": [
+            0.5,
+            0.62
+          ],
+          "samples": 37,
+          "maxAnchorDrift": 5.539920524281713e-05,
+          "maxFloorAbs": 5.4536243999999887e-05,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0.62,
+            0.93
+          ],
+          "samples": 94,
+          "maxAnchorDrift": 0.0005041589846403565,
+          "maxFloorAbs": 0.00046318924011494195,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "toe",
+          "normalized": [
+            0.93,
+            1
+          ],
+          "samples": 22,
+          "maxAnchorDrift": 4.086491094439692e-05,
+          "maxFloorAbs": 6.430425589257736e-05,
+          "passes": true
+        }
+      ]
+    },
+    "stop": {
+      "samples": 241,
+      "minSoleY": -4.869438372459914e-05,
+      "maxLowestSupportY": 1.9203600000114451e-07,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.16595719,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "heel",
+          "normalized": [
+            0,
+            0.24
+          ],
+          "samples": 58,
+          "maxAnchorDrift": 2.7905911663054318e-05,
+          "maxFloorAbs": 2.679075356063973e-05,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0.24,
+            1
+          ],
+          "samples": 183,
+          "maxAnchorDrift": 0.0001961542281849803,
+          "maxFloorAbs": 0.0001806806366019037,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "toe",
+          "normalized": [
+            0,
+            0.1
+          ],
+          "samples": 25,
+          "maxAnchorDrift": 0.00014523015065741823,
+          "maxFloorAbs": 4.869438372459914e-05,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "heel",
+          "normalized": [
+            0.8,
+            0.97
+          ],
+          "samples": 41,
+          "maxAnchorDrift": 0.0002230864412943067,
+          "maxFloorAbs": 6.882185732216481e-05,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0.97,
+            1
+          ],
+          "samples": 8,
+          "maxAnchorDrift": 0.0005007964562796617,
+          "maxFloorAbs": 0.0005007609654981493,
+          "passes": true
+        }
+      ]
+    },
+    "turn": {
+      "samples": 541,
+      "minSoleY": -2.2015471875000003e-05,
+      "maxLowestSupportY": 1.66023125e-08,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.0,
+        -64.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            0.12
+          ],
+          "samples": 65,
+          "maxAnchorDrift": 4.8195964077533485e-05,
+          "maxFloorAbs": 3.4461115589865134e-05,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0.37,
+            0.68
+          ],
+          "samples": 168,
+          "maxAnchorDrift": 0.00036905376408508366,
+          "maxFloorAbs": 0.00024211620022775165,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0.91,
+            1
+          ],
+          "samples": 49,
+          "maxAnchorDrift": 0.00034745949833132444,
+          "maxFloorAbs": 0.0002334853828180033,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            0.39
+          ],
+          "samples": 211,
+          "maxAnchorDrift": 2.3362761715779486e-05,
+          "maxFloorAbs": 2.2015471875000003e-05,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0.66,
+            1
+          ],
+          "samples": 184,
+          "maxAnchorDrift": 0.00018373195651094783,
+          "maxFloorAbs": 0.00011157109010639764,
+          "passes": true
+        }
+      ]
+    },
+    "inspect_welt": {
+      "samples": 1081,
+      "minSoleY": -9.871104382908188e-07,
+      "maxLowestSupportY": 2.0833374854057574e-07,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 1081,
+          "maxAnchorDrift": 5.941392598837545e-07,
+          "maxFloorAbs": 4.808458502375876e-07,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 1081,
+          "maxAnchorDrift": 1.0269815713898823e-06,
+          "maxFloorAbs": 9.871104382908188e-07,
+          "passes": true
+        }
+      ]
+    },
+    "buff_heel": {
+      "samples": 1021,
+      "minSoleY": -3.1925991875e-06,
+      "maxLowestSupportY": 2.8833375e-07,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "windows": [
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 1021,
+          "maxAnchorDrift": 3.1652160792494328e-06,
+          "maxFloorAbs": 3.1609753124e-06,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            1
+          ],
+          "samples": 1021,
+          "maxAnchorDrift": 3.150130518458434e-06,
+          "maxFloorAbs": 3.1925991875e-06,
+          "passes": true
+        }
+      ],
+      "bristleRearFaceContact": {
+        "samples": 480,
+        "minSignedGap": 0.001833941162061353,
+        "maxSignedGap": 0.0019976627283793285,
+        "allWithinFaceBounds": true,
+        "contactCornerIndices": [
+          0
+        ],
+        "threeStrokes": [
+          {
+            "window": [
+              0.97,
+              1.51
+            ],
+            "samples": 130,
+            "tangentialXSpanBlocks": 0.06891123603146018,
+            "tangentialTravelBlocks": 0.13096101526479523
+          },
+          {
+            "window": [
+              1.51,
+              2.19
+            ],
+            "samples": 163,
+            "tangentialXSpanBlocks": 0.0747960553770552,
+            "tangentialTravelBlocks": 0.14596515407840022
+          },
+          {
+            "window": [
+              2.19,
+              2.83
+            ],
+            "samples": 154,
+            "tangentialXSpanBlocks": 0.054322183235964244,
+            "tangentialTravelBlocks": 0.09033673720170143
+          }
+        ],
+        "passes": true
+      }
+    },
+    "turn_right": {
+      "samples": 541,
+      "minSoleY": -2.2028927000000002e-05,
+      "maxLowestSupportY": 1.83715e-08,
+      "rootStart": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rootEnd": [
+        0.0,
+        0.0,
+        0.0,
+        64.0
+      ],
+      "windows": [
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0,
+            0.12
+          ],
+          "samples": 65,
+          "maxAnchorDrift": 4.8183142018596816e-05,
+          "maxFloorAbs": 3.445111559626514e-05,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0.37,
+            0.68
+          ],
+          "samples": 168,
+          "maxAnchorDrift": 0.00036903004199126757,
+          "maxFloorAbs": 0.00024212024490253593,
+          "passes": true
+        },
+        {
+          "foot": "l",
+          "kind": "flat",
+          "normalized": [
+            0.91,
+            1
+          ],
+          "samples": 49,
+          "maxAnchorDrift": 0.00034745968665455954,
+          "maxFloorAbs": 0.00023350338232128328,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0,
+            0.39
+          ],
+          "samples": 211,
+          "maxAnchorDrift": 2.3360975441942053e-05,
+          "maxFloorAbs": 2.2028927000000002e-05,
+          "passes": true
+        },
+        {
+          "foot": "r",
+          "kind": "flat",
+          "normalized": [
+            0.66,
+            1
+          ],
+          "samples": 184,
+          "maxAnchorDrift": 0.00018374114265618386,
+          "maxFloorAbs": 0.00011157119374705423,
+          "passes": true
+        }
+      ]
+    }
+  },
+  "maxDeclaredWindowFloorError": 0.000714404060601484,
+  "maxDeclaredWindowDrift": 0.0008429299653993982,
+  "failedDeclaredWindows": []
+}

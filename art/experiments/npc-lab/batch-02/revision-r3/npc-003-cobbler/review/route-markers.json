@@ -1,0 +1,19 @@
+{
+  "scope": "exact existing isolated R3 fixture only, no floor under actor or source changes",
+  "asset": "Ruta-R3-B-74af1c52",
+  "anchor": [
+    0.5,
+    91,
+    0.5
+  ],
+  "startMarker": "yellow terracotta edge, z=0",
+  "endpointMarker": "blue terracotta edge, z=2",
+  "measuredAuthoredTravelBlocks": 1.9858125,
+  "nominalMarkerDistanceBlocks": 2,
+  "shortfallBlocks": 0.0141875,
+  "commands": [
+    "setblock -2 90 2 minecraft:blue_terracotta",
+    "setblock 2 90 2 minecraft:blue_terracotta"
+  ],
+  "serverActionFilename": "1798890969664427300-ruta-marked-route.txt"
+}

@@ -1,0 +1,23 @@
+{
+  "sourceMotionSHA256": "d662c3a888351f3645f3b83efbe2810d1ce1dc55b2bc5aa30b4665755168374b",
+  "sourceShapeUVSHA256": "9f512864872ee8e7f192717380725dd599b764b47ceb7eea3726314a151146f4",
+  "originalChoreographSHA256": "650370ffb47afebe5eadb1c704df34338808baaaba8f884bf79a6bf5d941b055",
+  "adapterSHA256": "2c1160eeb74b1436d1f49dee23c88c49418871eaa6ebe3de30cc3e7795eec067",
+  "diagnosticSHA256": "d0d1f48f768452f924f4eee9837c26887a56de8f7cdc7d4b781ec25ba087a16d",
+  "originalSevenClipsExactlyRetained": true,
+  "playlistExactlyRetained": true,
+  "nonmirroredRegenerationExact": {
+    "idle": true,
+    "start": true,
+    "walk": true,
+    "stop": true,
+    "turn": true,
+    "inspect_welt": true,
+    "buff_heel": true
+  },
+  "oppositeTurnFrames": 91,
+  "oppositeTurnYaw": 64.0,
+  "oppositeTurnErrors": [],
+  "scope": "isolated source diagnostic only; not a native or owner approval",
+  "method": "reflect actual original IK feet side-swap and local x; negate turn root yaw, torso sway and arm-lead; original props remain assigned; no changes to original seven clips or playlist"
+}

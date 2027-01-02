@@ -1,0 +1,353 @@
+{
+    "schema":  "npc-lab.rig-role-receipt/1",
+    "npc":  "NPC-LAB-003-R3",
+    "status":  "TECHNICAL_SOURCE_EXPORT_PASS_GAME_PENDING",
+    "candidate":  "Ruta B turn-only foot clearance; A geometry/material corrections retained",
+    "source":  {
+                   "schema":  "npc-lab.export-audit/1",
+                   "inputBlendSHA256":  "74af1c528654e4aac59d6608af546db8a36defb476e824fbc1b6b99704d5e41a",
+                   "motionSHA256":  "9cbe75a4228285b4251fcefb9e430ce0c665df2e70ef4325391ea26233a540de",
+                   "contractSHA256":  "8c614b7a804a29e57a97854faf515c15111454298b53dec7cd042602fbc191a8",
+                   "poseSHA256":  "e8df3537db5db69539b17d1cea5e7065ede262893ad53d196f8fa108cb9d4ea9",
+                   "atlasSHA256":  "d6f525af5485065d5230301a8fad4bf9c37e1dffe18b053637aa0537a1077825",
+                   "blender":  "5.2.2 LTS",
+                   "parts":  135,
+                   "bones":  25,
+                   "clips":  [
+                                 "idle",
+                                 "start",
+                                 "walk",
+                                 "stop",
+                                 "turn",
+                                 "inspect_welt",
+                                 "buff_heel",
+                                 "turn_right"
+                             ],
+                   "bakeHz":  48,
+                   "samples":  944,
+                   "testedVertices":  43200,
+                   "maxEvaluatedVertexErrorBlocks":  2.4620758953479386E-07,
+                   "paritySamples":  {
+                                         "idle":  [
+                                                      [
+                                                          0.0,
+                                                          2.4E-07
+                                                      ],
+                                                      [
+                                                          0.75,
+                                                          1.2E-07
+                                                      ],
+                                                      [
+                                                          1.5,
+                                                          2.4E-07
+                                                      ],
+                                                      [
+                                                          2.25,
+                                                          1.7E-07
+                                                      ],
+                                                      [
+                                                          3.0,
+                                                          2.4E-07
+                                                      ]
+                                                  ],
+                                         "start":  [
+                                                       [
+                                                           0.0,
+                                                           2.4E-07
+                                                       ],
+                                                       [
+                                                           0.25,
+                                                           2.4E-07
+                                                       ],
+                                                       [
+                                                           0.5,
+                                                           2.4E-07
+                                                       ],
+                                                       [
+                                                           0.75,
+                                                           2.4E-07
+                                                       ],
+                                                       [
+                                                           1.0,
+                                                           2.4E-07
+                                                       ]
+                                                   ],
+                                         "walk":  [
+                                                      [
+                                                          0.0,
+                                                          2.4E-07
+                                                      ],
+                                                      [
+                                                          0.3125,
+                                                          2.4E-07
+                                                      ],
+                                                      [
+                                                          0.625,
+                                                          2.4E-07
+                                                      ],
+                                                      [
+                                                          0.9375,
+                                                          2.4E-07
+                                                      ],
+                                                      [
+                                                          1.25,
+                                                          2.4E-07
+                                                      ]
+                                                  ],
+                                         "stop":  [
+                                                      [
+                                                          0.0,
+                                                          2.4E-07
+                                                      ],
+                                                      [
+                                                          0.25,
+                                                          2.4E-07
+                                                      ],
+                                                      [
+                                                          0.5,
+                                                          2.4E-07
+                                                      ],
+                                                      [
+                                                          0.75,
+                                                          1.3E-07
+                                                      ],
+                                                      [
+                                                          1.0,
+                                                          2.4E-07
+                                                      ]
+                                                  ],
+                                         "turn":  [
+                                                      [
+                                                          0.0,
+                                                          2.4E-07
+                                                      ],
+                                                      [
+                                                          0.5625,
+                                                          2.4E-07
+                                                      ],
+                                                      [
+                                                          1.125,
+                                                          2.4E-07
+                                                      ],
+                                                      [
+                                                          1.6875,
+                                                          2.4E-07
+                                                      ],
+                                                      [
+                                                          2.25,
+                                                          2.4E-07
+                                                      ]
+                                                  ],
+                                         "inspect_welt":  [
+                                                              [
+                                                                  0.0,
+                                                                  2.4E-07
+                                                              ],
+                                                              [
+                                                                  1.125,
+                                                                  2.5E-07
+                                                              ],
+                                                              [
+                                                                  2.25,
+                                                                  2.4E-07
+                                                              ],
+                                                              [
+                                                                  3.375,
+                                                                  2.5E-07
+                                                              ],
+                                                              [
+                                                                  4.5,
+                                                                  2.4E-07
+                                                              ]
+                                                          ],
+                                         "buff_heel":  [
+                                                           [
+                                                               0.0,
+                                                               2.4E-07
+                                                           ],
+                                                           [
+                                                               1.0625,
+                                                               2.4E-07
+                                                           ],
+                                                           [
+                                                               2.125,
+                                                               2.5E-07
+                                                           ],
+                                                           [
+                                                               3.1875,
+                                                               2.5E-07
+                                                           ],
+                                                           [
+                                                               4.25,
+                                                               2.4E-07
+                                                           ]
+                                                       ],
+                                         "turn_right":  [
+                                                            [
+                                                                0.0,
+                                                                2.4E-07
+                                                            ],
+                                                            [
+                                                                0.5625,
+                                                                2.4E-07
+                                                            ],
+                                                            [
+                                                                1.125,
+                                                                2.4E-07
+                                                            ],
+                                                            [
+                                                                1.6875,
+                                                                2.4E-07
+                                                            ],
+                                                            [
+                                                                2.25,
+                                                                2.4E-07
+                                                            ]
+                                                        ]
+                                     },
+                   "gameRendered":  false
+               },
+    "shapeUVSHA256":  "5f61bb686e0592cc945c9f05a7f4971b683ea9106fcf9ce7d39e99540698e7ff",
+    "AReceiptSHA256":  "b8911e892e48db59483b6187ee0c17deda0a6158b67d5c4409a978e5267d7a8e",
+    "compare":  {
+                    "AposeSHA256":  "85bf1aeea0868f0b929dfa9e552d3124635665d40a8b100bcf5042a3b733fdcb",
+                    "BposeSHA256":  "e8df3537db5db69539b17d1cea5e7065ede262893ad53d196f8fa108cb9d4ea9",
+                    "AblendSHA256":  "65bcfd9bc9f8b406ed336b8842a0c51727c174714a05a615cdbf4e132b5e95e6",
+                    "BblendSHA256":  "74af1c528654e4aac59d6608af546db8a36defb476e824fbc1b6b99704d5e41a",
+                    "AmotionSHA256":  "d0d1f48f768452f924f4eee9837c26887a56de8f7cdc7d4b781ec25ba087a16d",
+                    "BmotionSHA256":  "9cbe75a4228285b4251fcefb9e430ce0c665df2e70ef4325391ea26233a540de",
+                    "identityChecks":  {
+                                           "schema":  true,
+                                           "npc":  true,
+                                           "coordinateSystem":  true,
+                                           "atlas":  true,
+                                           "bones":  true,
+                                           "parts":  true,
+                                           "landmarks":  true,
+                                           "playlist":  true
+                                       },
+                    "nonTurnSourceAndRuntimeClipsExact":  {
+                                                              "idle":  true,
+                                                              "start":  true,
+                                                              "walk":  true,
+                                                              "stop":  true,
+                                                              "inspect_welt":  true,
+                                                              "buff_heel":  true
+                                                          },
+                    "turns":  {
+                                  "turn":  {
+                                               "sourceFrames":  91,
+                                               "runtimeFrames":  109,
+                                               "changedLocalRotations":  [
+                                                                             "shin_r",
+                                                                             "shoe_r",
+                                                                             "thigh_r"
+                                                                         ],
+                                               "changedLocalPositions":  [
+
+                                                                         ],
+                                               "authoredRootTrajectoryExact":  true,
+                                               "runtimeRootAndTimesExact":  true,
+                                               "finalRootYaw":  -64.0
+                                           },
+                                  "turn_right":  {
+                                                     "sourceFrames":  91,
+                                                     "runtimeFrames":  109,
+                                                     "changedLocalRotations":  [
+                                                                                   "shin_l",
+                                                                                   "shoe_l",
+                                                                                   "thigh_l"
+                                                                               ],
+                                                     "changedLocalPositions":  [
+
+                                                                               ],
+                                                     "authoredRootTrajectoryExact":  true,
+                                                     "runtimeRootAndTimesExact":  true,
+                                                     "finalRootYaw":  64.0
+                                                 }
+                              },
+                    "gameRendered":  false
+                },
+    "rigMetrics":  {
+                       "samples":  944,
+                       "maxRigidJointMismatchB":  2.7858133876787336E-07,
+                       "maxAuthoredPelvisOffsetB":  0.06421174600752978,
+                       "verifiedFaceNormalsUV":  810,
+                       "reopenMaxFKErrorD":  7.3359235803181158E-06,
+                       "nativeLandmarks":  75
+                   },
+    "broadRayWitness":  {
+                            "samples":  109,
+                            "maxBoundedGapB":  0.17770360745565586,
+                            "inner49MaxBoundedGapB":  0.08790505174473046,
+                            "innerWorstAtSec":  0.5625,
+                            "innerWorstOffsetD":  [
+                                                      1.2299999999999998,
+                                                      1.3125
+                                                  ],
+                            "innerWorstParts":  [
+                                                    "knee r",
+                                                    "welted edge r"
+                                                ],
+                            "innerGapEndpointsB":  [
+                                                       0.06471344623953315,
+                                                       0.1526184979842636
+                                                   ],
+                            "worstAtSec":  0.5625,
+                            "worstOffsetD":  [
+                                                 0.0,
+                                                 1.75
+                                             ],
+                            "boxNames":  [
+                                             "breeches r",
+                                             "short coat tail r",
+                                             "split apron r",
+                                             "welted edge r",
+                                             "rear split panel r",
+                                             "knee r",
+                                             "wool hose r",
+                                             "boot quarter r",
+                                             "turned cuff r",
+                                             "turned apron edge"
+                                         ]
+                        },
+    "rayInterpretation":  "Broad inner49 right knee 0.087905b at local .5625s is bounded by knee r and welted edge r, BOTH thigh_r. Interval .0647134 to .1526185b above hinge; decorative same-bone/apron space, not cross-bone seam. Geometry role cross-bone-only central/axis audit and native targeted high-flex witness remain distinct. Do not claim all joint rays zero.",
+    "motionEvidenceSHA256":  {
+                                 "turn-clearance-B-receipt.json":  "66b83e4531b655207f9a48d21864d61934f091e4cb143fc1421167435161dd28",
+                                 "footwear-audit-B.json":  "28e87fb92068b912a3c377b586351734c7fd8c93397fde340166ed5c5200a587",
+                                 "support-audit-B.json":  "6c640d9f1982fa83edc29be1694956ec8efc9f3c501b99e3dc0de8eca5851fd1",
+                                 "grip-audit-B.json":  "0799e1dbb665e7d0636471a529730715c9a69027e24d3318e79eec96a3cd66c3"
+                             },
+    "gameRendered":  false,
+    "limits":  "No activation, native PASS or owner approval. Targeted turn boot separation plus retained ankle and knee visual fixes require actual real game on exact B. Six original nonturn clips, all 135 meshes, atlas, 25 joints, 75 markers exact A; only turn leg rotations changed; no new local position or root trajectory changes.",
+    "stageFileSHA256":  {
+                            "b-joint-ray-audit.json":  "833547a5f1edb096c3c0c7c1a8b67cc05da6585391b7620451f78c401704de7d",
+                            "b-turn-inner-witness.json":  "3c95c27297160c2093923dfec89b3ab67cf9bc9cdebb3708544eb059bb402dc6",
+                            "build-inputs.json":  "c757d99d6d336bf8365cc9a8012ecd1e1304b00fb39961ebbde6e199819a8e85",
+                            "build.log":  "02812bf707bea381943578a8725e3f4565d40f5bca801604d75184069638108e",
+                            "compare-a-b-turn.json":  "b031bbf392c608566b23127a6972fc0b0f089797e40f64d03f9b71f3dfb0dbb8",
+                            "contract.json":  "8c614b7a804a29e57a97854faf515c15111454298b53dec7cd042602fbc191a8",
+                            "convert.log":  "97f03f31d77ff282f57176ab569432dcfe6a3f8268d2ab6cd048bfb924c9e5e7",
+                            "export.log":  "7c6b61f7296a40d06eea40a20f0ecc5803a132244ae5d94e869d5cad338cff9b",
+                            "reopen.log":  "16c65029206a3f9b01109018108fb390237e39d0e167cdfdd269cd37f1e5f008",
+                            "builder\\build_blend.py":  "6e377af99369deb89146f138468cbe50726bc3334ba06b13a610ca0c9e923456",
+                            "builder\\rigio.py":  "5d2bd15e03141a9ce57013fd3120626cfd7946bf341194a00427e23e751c3706",
+                            "builder\\verify_source.py":  "d72d7579e3f8c29b9e8e46ef438acc24c3055e06f6688cae623e132105ed1882",
+                            "inputs\\motion.json":  "9cbe75a4228285b4251fcefb9e430ce0c665df2e70ef4325391ea26233a540de",
+                            "inputs\\ruta-r3-atlas.png":  "d6f525af5485065d5230301a8fad4bf9c37e1dffe18b053637aa0537a1077825",
+                            "inputs\\shape-uv.json":  "5f61bb686e0592cc945c9f05a7f4971b683ea9106fcf9ce7d39e99540698e7ff",
+                            "out\\npc-003-r3.bbmodel":  "b31270886749318b0c16d737f2b36b01715ddade3feef0453fdcc8a3820c0d46",
+                            "out\\npc-003-r3.blend":  "74af1c528654e4aac59d6608af546db8a36defb476e824fbc1b6b99704d5e41a",
+                            "out\\npc-003-r3.geo.json":  "3adabc9cd0358726807d2035fa2c8f0b52e4722b1549a8d5668f0e762513d444",
+                            "runtime\\atlas.png":  "d6f525af5485065d5230301a8fad4bf9c37e1dffe18b053637aa0537a1077825",
+                            "runtime\\export-audit.json":  "cee8f4fbda5f4f2509fe19d57d467e693cb8579ffa89432d34158b511b60d08e",
+                            "runtime\\pose.json":  "e8df3537db5db69539b17d1cea5e7065ede262893ad53d196f8fa108cb9d4ea9"
+                        },
+    "rigScriptSHA256":  {
+                            "stage_r3_blender52.py":  "c49f3c677cfbba0e2c5a0ab2682fbcd9a6598cfb86dd3540f52183790253b5a1",
+                            "export_minecraft_pose.py":  "a4ce2cf6259ca960a66a88c4e80b9f17841e0c6997479252cf6059c084e87fe6",
+                            "audit-ruta-joints.py":  "0e61f611cd9d1885cab0ee304f89044ee74fa8280cd284ed1ab46d527029fe20",
+                            "compare-ruta-a-b-turn.py":  "44b6d68c811aabbd7d3aea16817c46f2f0b2807a4b58a9551312a522113b83af",
+                            "audit-ruta-turn-inner-witness.py":  "f2c8d1500c3c8f52d36f6df278f5542dfbcc42e6eefc57030552d2530ae0423e"
+                        }
+}

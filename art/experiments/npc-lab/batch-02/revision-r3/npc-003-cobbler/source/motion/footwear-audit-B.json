@@ -1,0 +1,178 @@
+{
+  "scope": "exact runtime exported full 12 footwear cuboids per side, 240Hz source math only; SAT positive separation lower bound",
+  "poseSHA256": "e8df3537db5db69539b17d1cea5e7065ede262893ad53d196f8fa108cb9d4ea9",
+  "motionSHA256": "9cbe75a4228285b4251fcefb9e430ce0c665df2e70ef4325391ea26233a540de",
+  "results": {
+    "start": {
+      "samples": 241,
+      "testedPairsPerSample": 144,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.9166666666666666,
+        "gap": 0.029168323847715782,
+        "parts": [
+          "welt r",
+          "welt l"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "walk": {
+      "samples": 301,
+      "testedPairsPerSample": 144,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.020833333333333332,
+        "gap": 0.029166852653608855,
+        "parts": [
+          "welt r",
+          "welt l"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {}
+    },
+    "stop": {
+      "samples": 241,
+      "testedPairsPerSample": 144,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.3125,
+        "gap": 0.0291387426359615,
+        "parts": [
+          "welt r",
+          "welt l"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {
+        "0.4166666666666667": {
+          "gap": 0.035870742395273686,
+          "parts": [
+            "vamp r",
+            "welt l"
+          ],
+          "intersectionPairs": 0
+        }
+      }
+    },
+    "turn": {
+      "samples": 541,
+      "testedPairsPerSample": 144,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.8333333333333334,
+        "gap": 0.0077636927323966876,
+        "parts": [
+          "welt r",
+          "welt l"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {
+        "0.8333333333333334": {
+          "gap": 0.0077636927323966876,
+          "parts": [
+            "welt r",
+            "welt l"
+          ],
+          "intersectionPairs": 0
+        },
+        "0.9583333333333334": {
+          "gap": 0.016665497511853533,
+          "parts": [
+            "welt r",
+            "welt l"
+          ],
+          "intersectionPairs": 0
+        },
+        "1.0625": {
+          "gap": 0.05317525581343141,
+          "parts": [
+            "welt r",
+            "welt l"
+          ],
+          "intersectionPairs": 0
+        },
+        "1.2708333333333333": {
+          "gap": 0.09536346764515918,
+          "parts": [
+            "welt r",
+            "welt l"
+          ],
+          "intersectionPairs": 0
+        },
+        "1.5208333333333333": {
+          "gap": 0.056303868183940176,
+          "parts": [
+            "welt r",
+            "welt l"
+          ],
+          "intersectionPairs": 0
+        }
+      }
+    },
+    "turn_right": {
+      "samples": 541,
+      "testedPairsPerSample": 144,
+      "intersectingSamples": 0,
+      "intersectionPairsOverAllSamples": 0,
+      "worst": {
+        "localSec": 0.8333333333333334,
+        "gap": 0.007763691562955755,
+        "parts": [
+          "welt r",
+          "welt l"
+        ],
+        "intersectionPairs": 0
+      },
+      "exactFormerNativeTargets": {
+        "0.8333333333333334": {
+          "gap": 0.007763691562955755,
+          "parts": [
+            "welt r",
+            "welt l"
+          ],
+          "intersectionPairs": 0
+        },
+        "0.9583333333333334": {
+          "gap": 0.01666548135241247,
+          "parts": [
+            "welt r",
+            "welt l"
+          ],
+          "intersectionPairs": 0
+        },
+        "1.0625": {
+          "gap": 0.05317527841153058,
+          "parts": [
+            "welt r",
+            "welt l"
+          ],
+          "intersectionPairs": 0
+        },
+        "1.2708333333333333": {
+          "gap": 0.09536344896222987,
+          "parts": [
+            "welt r",
+            "welt l"
+          ],
+          "intersectionPairs": 0
+        },
+        "1.5208333333333333": {
+          "gap": 0.05630387442384127,
+          "parts": [
+            "welt r",
+            "welt l"
+          ],
+          "intersectionPairs": 0
+        }
+      }
+    }
+  }
+}

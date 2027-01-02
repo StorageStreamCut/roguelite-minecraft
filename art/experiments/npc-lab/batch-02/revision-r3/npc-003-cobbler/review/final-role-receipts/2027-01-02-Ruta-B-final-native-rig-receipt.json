@@ -1,0 +1,70 @@
+{
+  "npc": "LAB-003 Ruta cobbler",
+  "revision": "R3",
+  "candidate": "B",
+  "role": "rig",
+  "model": "not confirmed by interface",
+  "verdict": "PASS_INTERNAL_RIG_ONLY",
+  "ownerApproval": "NOT_GRANTED",
+  "sourceBlendSHA256": "74af1c528654e4aac59d6608af546db8a36defb476e824fbc1b6b99704d5e41a",
+  "poseSHA256": "e8df3537db5db69539b17d1cea5e7065ede262893ad53d196f8fa108cb9d4ea9",
+  "atlasSHA256": "d6f525af5485065d5230301a8fad4bf9c37e1dffe18b053637aa0537a1077825",
+  "motionSHA256": "9cbe75a4228285b4251fcefb9e430ce0c665df2e70ef4325391ea26233a540de",
+  "technicalReceipt": {
+    "path": "checkpoints/003-rig/2027-01-02-Ruta-B-turn-clearance-rig-receipt.json",
+    "sha256": "d78682c0e85eddc6602ba0cd0be10524f043dabd5c0b8ec25981da027ad9654b"
+  },
+  "nativeAudit": {
+    "path": "scratch/ruta-R3-recovery-20270102/rig-native-review-b/native-rig-b.json",
+    "sha256": "ec7a5dcb06f7eccae7879ed5db1854557d4c721933e0b7898cb3434e6336fd5d",
+    "scriptSHA256": "b3982b75522ea9db7be0593e6dbe887f6e01c4d3da4b576067cc8112f6576923",
+    "exitCode": 0,
+    "takes": 55,
+    "timedTakes": 13,
+    "pending": 0,
+    "actualNativeFrameCount": 10936,
+    "worldLandmarksPerFrame": 75,
+    "worldLandmarkComparisons": 820200,
+    "uniqueNativeClipTimestamps": 10114,
+    "maxWorldParityBlocks": 1.6872951456599434e-7,
+    "maxActualPairedPivotGapBlocks": 2.563692709490452e-7,
+    "maxNonPelvisFrozenPivotGapBlocks": 2.730339909049681e-7,
+    "bootPairSATCountPerActualTimestamp": 144,
+    "intersectingRows": 0,
+    "minBootSeparationBlocks": {
+      "main": 0.007763692732396743,
+      "right": 0.00776369156295581
+    },
+    "gripActualTimeSATSeparatedRows": {
+      "right": 0,
+      "left": 0
+    },
+    "maxNativeSolePenetrationBlocks": 0.00012960979074705392,
+    "maxActualSupportFloorAbsBlocks": 0.0010126755805686116,
+    "maxActualSupportDriftBlocks": 0.0011804169342933006,
+    "failedSupportedWindows": 0,
+    "coveredWindows": 288,
+    "undersampledWindows": 3,
+    "undersamplingExplanation": "Three 1x takes had exactly 1 sample in the same 30ms left flat support stop range [7.22,7.25]; all five corresponding 0.25x takes measured 3–5 samples, maximum floor/drift <0.000445b.",
+    "actualBristleHeelSamples": 752,
+    "insideHeelFace": 752,
+    "minSignedGapBlocks": 0.0018338063360054887,
+    "maxSignedGapBlocks": 0.0019465097397752117,
+    "slowDetailThreeStrokeTravelBlocks": [
+      0.06886096077235485,
+      0.07462185081232722,
+      0.05432969230186378
+    ]
+  },
+  "visualReview": {
+    "viewedExactNativeTargets": 18,
+    "viewedExactNativeExtremesAndStrokeEndPoints": 12,
+    "findings": "No observed open knee/ankle seam, external fan or boot intersection at specific B native former/new collision targets and knee/ankle flex maxima. Active brush and workpiece held at both hands; authentic heel contact and release motion visible. 3 unequal strokes supported by native timeline and corner telemetry.",
+    "targetSheetSHA256": "bf641ba38c39cfd02f1d9678626cb19683f8b7a59eda8de347ac5382b6eca992",
+    "motionExtremeSheetSHA256": "78519846b15a9eaec843863b9cd4321f10ea19f0a3e54f55a7470c9b9689b4f0",
+    "motionExtremeFrameIndexSHA256": "4fc2c5958a793584815134bb9234716e26b82bf7c219e180ce7989517f41bb50",
+    "targetFrameIndexSHA256": "71f1a38eae2aec9176a53ad0e6af90c6e1fb5ee19c45073f44cd1f18df33bb4e",
+    "dir": "scratch/ruta-R3-recovery-20270102/rig-native-review-b"
+  },
+  "limitations": "SAT reconstructed from actual frozen runtime cuboids at actual native clip clocks after verifying all world landmarks against native CSV, not Minecraft's collision physics. Source-only numeric export audits not substituted for native visuals. Scope LAB-003 only. Frozen B and R2 untouched, no activation or game launch by rig role."
+}

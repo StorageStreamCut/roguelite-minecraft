@@ -1,0 +1,56 @@
+﻿Exact B pose e8df3537db5db69539b17d1cea5e7065ede262893ad53d196f8fa108cb9d4ea9. Same script candidate-export-cross-bone-rays.py SHAaf89c08057afd5ab3909297ac708399cbb141ec0f4e8c6ad0b78b623943cc6d1. 81 core-limb only inverse affine rays, 944 authored pose samples across 8 clips, cross-bone union intervals only, inner49/central25/axis in blocks. Zero records have arbitrary index0 irrelevant names/bounds. Native mandatory.
+
+KNEE
+idle r 0.0 0.0 0.0 0.0 [-1.4  -1.53] -0.04963 -0.14694 boot quarter r wool hose r
+idle l 0.0 0.0 0.0 0.0 [-1.4  -1.53] -0.05121 -0.14852 boot quarter l wool hose l
+start r 0.00209 0.0 0.0 0.5417 [1.05   1.1475] 0.00852 0.01061 wool hose r knee r
+start l 0.0 0.0 0.0 0.0 [-1.4  -1.53] -0.05121 -0.14852 boot quarter l wool hose l
+walk r 0.017012 0.0 0.0 0.9792 [1.05   1.1475] 0.00182 0.01883 wool hose r knee r
+walk l 0.017012 0.0 0.0 0.3542 [-1.05    1.1475] 0.00182 0.01883 wool hose l knee l
+stop r 0.0 0.0 0.0 0.0 [-1.4  -1.53] -0.0416 -0.14292 boot quarter r wool hose r
+stop l 0.002861 0.0 0.0 0.4583 [-1.05    1.1475] 0.00813 0.01099 wool hose l knee l
+turn r 0.003214 0.0 0.0 0.5 [1.05   1.1475] 0.00798 0.0112 wool hose r knee r
+turn l 0.012272 0.0 0.0 1.1458 [-1.05    1.1475] 0.00394 0.01621 wool hose l knee l
+inspect_welt r 0.0 0.0 0.0 0.0 [-1.4  -1.53] -0.04963 -0.14694 boot quarter r wool hose r
+inspect_welt l 0.0 0.0 0.0 0.0 [-1.4  -1.53] -0.05121 -0.14852 boot quarter l wool hose l
+buff_heel r 0.0 0.0 0.0 0.0 [-1.4  -1.53] -0.04963 -0.14694 boot quarter r wool hose r
+buff_heel l 0.0 0.0 0.0 0.0 [-1.4  -1.53] -0.05121 -0.14852 boot quarter l wool hose l
+turn_right r 0.012272 0.0 0.0 1.1458 [1.05   1.1475] 0.00394 0.01621 wool hose r knee r
+turn_right l 0.003214 0.0 0.0 0.5 [-1.05    1.1475] 0.00798 0.0112 wool hose l knee l
+
+ELBOW
+idle r 0.04457 0.011538 0.0 0.75 [ 0.9375 -1.1625] -0.0225 0.02207 rolled linen r elbow underlayer r
+idle l 0.030762 0.002933 0.0 0.75 [-0.9375 -1.1625] -0.01567 0.01509 rolled linen l elbow underlayer l
+start r 0.044916 0.011719 0.0 1.0 [ 0.9375 -1.1625] -0.02267 0.02224 rolled linen r elbow underlayer r
+start l 0.026238 9.2e-05 0.0 0.25 [-0.9375 -1.1625] -0.01343 0.01281 rolled linen l elbow underlayer l
+walk r 0.06825 0.026086 0.0 0.2917 [ 0.9375 -1.1625] -0.03416 0.03409 rolled linen r elbow underlayer r
+walk l 0.032703 0.004143 0.0 0.4375 [-0.9375 -1.1625] -0.01664 0.01606 rolled linen l elbow underlayer l
+stop r 0.059492 0.020732 0.0 0.3542 [ 0.9375 -1.1625] -0.02986 0.02963 rolled linen r elbow underlayer r
+stop l 0.029178 0.001941 0.0 0.4792 [-0.9375 -1.1625] -0.01489 0.01429 rolled linen l elbow underlayer l
+turn r 0.039861 0.008614 0.0 2.2083 [ 0.9375 -1.1625] -0.02018 0.01968 rolled linen r elbow underlayer r
+turn l 0.026194 6.6e-05 0.0 0.1875 [-0.9375 -1.1625] -0.01341 0.01279 rolled linen l elbow underlayer l
+inspect_welt r 0.100993 0.045595 0.0 1.4375 [ 0.9375 -1.1625] -0.05017 0.05082 rolled linen r elbow underlayer r
+inspect_welt l 0.036489 0.006512 0.0 4.0417 [-0.9375 -1.1625] -0.0185 0.01799 rolled linen l elbow underlayer l
+buff_heel r 0.046903 0.012986 0.0 1.875 [ 0.9375 -1.1625] -0.02381 0.02309 rolled linen r elbow underlayer r
+buff_heel l 0.030138 0.002543 0.0 0.2708 [-0.9375 -1.1625] -0.01536 0.01478 rolled linen l elbow underlayer l
+turn_right r 0.039861 0.008614 0.0 0.0417 [ 0.9375 -1.1625] -0.02018 0.01968 rolled linen r elbow underlayer r
+turn_right l 0.026194 6.6e-05 0.0 2.0625 [-0.9375 -1.1625] -0.01341 0.01279 rolled linen l elbow underlayer l
+
+ANKLE
+idle r 0.0 0.0 0.0 0.0 [-1.3 -1.4] -0.08018 -0.09161 separate heel r welt r
+idle l 0.0 0.0 0.0 0.0 [-1.3 -1.4] -0.07938 -0.09081 separate heel l welt l
+start r 0.0 0.0 0.0 0.0 [-1.3 -1.4] -0.08018 -0.09161 separate heel r welt r
+start l 0.0 0.0 0.0 0.0 [-1.3 -1.4] -0.07938 -0.09081 separate heel l welt l
+walk r 0.0 0.0 0.0 0.0 [-1.3 -1.4] -0.07613 -0.0875 separate heel r welt r
+walk l 0.0 0.0 0.0 0.0 [-1.3 -1.4] 0.01033 0.0344 instep l boot quarter l
+stop r 0.0 0.0 0.0 0.0 [-1.3 -1.4] -0.07613 -0.0875 separate heel r welt r
+stop l 0.0 0.0 0.0 0.0 [-1.3 -1.4] 0.01033 0.0344 instep l boot quarter l
+turn r 0.0 0.0 0.0 0.0 [-1.3 -1.4] -0.08018 -0.09161 separate heel r welt r
+turn l 0.0 0.0 0.0 0.0 [-1.3 -1.4] -0.07938 -0.09081 separate heel l welt l
+inspect_welt r 0.0 0.0 0.0 0.0 [-1.3 -1.4] -0.08018 -0.09161 separate heel r welt r
+inspect_welt l 0.0 0.0 0.0 0.0 [-1.3 -1.4] -0.07938 -0.09081 separate heel l welt l
+buff_heel r 0.0 0.0 0.0 0.0 [-1.3 -1.4] -0.08018 -0.09161 separate heel r welt r
+buff_heel l 0.0 0.0 0.0 0.0 [-1.3 -1.4] -0.07938 -0.09081 separate heel l welt l
+turn_right r 0.0 0.0 0.0 0.0 [-1.3 -1.4] -0.08018 -0.09161 separate heel r welt r
+turn_right l 0.0 0.0 0.0 0.0 [-1.3 -1.4] -0.07938 -0.09081 separate heel l welt l
+

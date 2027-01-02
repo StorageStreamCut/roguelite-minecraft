@@ -1,0 +1,695 @@
+{
+  "scope": "material review from original native PNGs, not continuous animation QA",
+  "identity": {
+    "asset": "Ruta-R3-B-74af1c52",
+    "source_blend_sha256": "74af1c528654e4aac59d6608af546db8a36defb476e824fbc1b6b99704d5e41a",
+    "motion_sha256": "9cbe75a4228285b4251fcefb9e430ce0c665df2e70ef4325391ea26233a540de",
+    "pose_sha256": "e8df3537db5db69539b17d1cea5e7065ede262893ad53d196f8fa108cb9d4ea9",
+    "atlas_sha256": "d6f525af5485065d5230301a8fad4bf9c37e1dffe18b053637aa0537a1077825"
+  },
+  "fullTakes": [
+    {
+      "take": "body-main-1x",
+      "csv": "evidence\\Ruta-R3-B-74af1c52-body-main-1x\\frames.csv",
+      "csvSHA256": "e3a1226b34f116c243ad7dd1c941474393e143eb27ff49831883d7fa07b81876",
+      "rows": 791,
+      "observedMinSec": "0.00390625",
+      "observedMaxSec": "19.75",
+      "samples": [
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-1x\\00022.png",
+          "sha256": "ece20d780828c4a01afff34af4fafe072dd70eea5951c492b7987c256ff1d667",
+          "source_sec": "0.5078125",
+          "clip": "idle"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-1x\\00079.png",
+          "sha256": "889abe7cce7b2a3f9812561ee8c295658e3890eebe0edab485dbaada7207962f",
+          "source_sec": "1.901171875",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-1x\\00116.png",
+          "sha256": "1db8496745a0f66e2c06b4031d412d8b21df1d969d841698b1d0290ac83cb622",
+          "source_sec": "2.848828125",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-1x\\00141.png",
+          "sha256": "0993f13b11c2caa448d2e94c5f5e8701316a27fc3c16762c572d810e08acccf8",
+          "source_sec": "3.4859375",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-1x\\00213.png",
+          "sha256": "dd646927e8aaf67f938d7b2ff5e118017ada8e9bf55ecbce5c3c9d53c12b041e",
+          "source_sec": "5.294921875",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-1x\\00265.png",
+          "sha256": "89fc9701b5df424fe09c8e60cbad66d561dd28f54890e66aafd35683be496ec3",
+          "source_sec": "6.65",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-1x\\00323.png",
+          "sha256": "04c2e0e5964b46ceb8942e3daf7936711c8f3046a0d80bda935f647f8975fb96",
+          "source_sec": "8.094921875",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-1x\\00349.png",
+          "sha256": "bf58037b79e3074dcdd0a95e9519005c91c9a6159b64b55970bcc64afb3234c5",
+          "source_sec": "8.7640625",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-1x\\00459.png",
+          "sha256": "6c5b134fb5cc3bb6cb7987ab355dfd5cd70e2740cb68a16f30922e660630d49f",
+          "source_sec": "11.494921875",
+          "clip": "inspect_welt"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-1x\\00621.png",
+          "sha256": "6f6f3cfbbbe4ea7c3f8c3096fb8005ee20c6768ab7fe9f78477e3101fe61e9c7",
+          "source_sec": "15.512109375",
+          "clip": "buff_heel"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-1x\\00679.png",
+          "sha256": "13a099a3df12936c8f91b932f8f5ca42910f080cfb14bb56f37d0320ee18fe60",
+          "source_sec": "16.95390625",
+          "clip": "buff_heel"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-1x\\00781.png",
+          "sha256": "f276403224565e9562162f67c7869b96074d21bcf122551a8191014f5dcd28fc",
+          "source_sec": "19.50390625",
+          "clip": "idle"
+        }
+      ]
+    },
+    {
+      "take": "body-main-025x",
+      "csv": "evidence\\Ruta-R3-B-74af1c52-body-main-025x\\frames.csv",
+      "csvSHA256": "d08552b3eb66861ecc8843f1f5fbdd08fa7e9ea64eee2c8b1d50682ad5684685",
+      "rows": 3004,
+      "observedMinSec": "0.0037109375",
+      "observedMaxSec": "19.75",
+      "samples": [
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-025x\\00079.png",
+          "sha256": "f296fc6927d218e80172a1974e5068678d398839bbcbe7088bb81d7b1d5880dc",
+          "source_sec": "0.5",
+          "clip": "idle"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-025x\\00302.png",
+          "sha256": "e6361d08132c5ab7c58015a3245fcbef67e7ce6e4cdfebab6c3d232fd2be4818",
+          "source_sec": "1.89970703125",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-025x\\00453.png",
+          "sha256": "35c6c1392d1916c38c6839a352bf45c4bd5ba83f64d363a349cb9458048c08aa",
+          "source_sec": "2.85546875",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-025x\\00552.png",
+          "sha256": "51c004885f46b73f41494fd08a0106803e89a4d0300410b40e92587743f8803b",
+          "source_sec": "3.4775390625",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-025x\\00843.png",
+          "sha256": "476b7222aafc252798ba44c5d393466b9f0084a3c4303dfd7100e303dbb4c3a5",
+          "source_sec": "5.298046875",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-025x\\01065.png",
+          "sha256": "2a9f77ed438b6aade62b0e763837a81062bd6d0888fa0160edec928340e571d2",
+          "source_sec": "6.66474609375",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-025x\\01295.png",
+          "sha256": "1d35a823de5588a8d973cb43a9aafdd781e35803f267028f86a926409e29e54b",
+          "source_sec": "8.08447265625",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-025x\\01402.png",
+          "sha256": "20a33df6a0c89de4fe28abcf00ae8d1ef088add410ad9615a66ec6567d797302",
+          "source_sec": "8.771484375",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-025x\\01824.png",
+          "sha256": "0aa7fee6bf3f001370991719a46e95ef78fb99f2557a628afa7aadc04bf57745",
+          "source_sec": "11.4974609375",
+          "clip": "inspect_welt"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-025x\\02371.png",
+          "sha256": "a50dc38ff82a438ce4cbf41fc6d49f033e3818fc42073668dde6d0a06d82607c",
+          "source_sec": "15.5087890625",
+          "clip": "buff_heel"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-025x\\02579.png",
+          "sha256": "326c761b745ba917031f6b47a5b380f4e39d69d26383e42052d3f9244be2e197",
+          "source_sec": "16.96904296875",
+          "clip": "buff_heel"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-body-main-025x\\02966.png",
+          "sha256": "873daca6efcbfaaaa39de66789598a10ce753f870b58dea27013eda602fde357",
+          "source_sec": "19.497265625",
+          "clip": "idle"
+        }
+      ]
+    },
+    {
+      "take": "path-main-1x",
+      "csv": "evidence\\Ruta-R3-B-74af1c52-path-main-1x\\frames.csv",
+      "csvSHA256": "788f1fe08dcbd5c66b8cbc39c76bf1126329d30fd7d1d213489d468d89068388",
+      "rows": 384,
+      "observedMinSec": "0.003125",
+      "observedMaxSec": "9.5",
+      "samples": [
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-main-1x\\00080.png",
+          "sha256": "a8c9e9c9cb10c87ad59c23d7cfe8dd99d0231c7fb78976883c10f2596eb4481c",
+          "source_sec": "1.98984375",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-main-1x\\00138.png",
+          "sha256": "25d760722f5dd2aa608c60feca3277e48f7382202ec306a38c89256ed15cc6af",
+          "source_sec": "3.4859375",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-main-1x\\00266.png",
+          "sha256": "df07c1702a389bc1dc0404d027bf5ae11df9e0f5c24c3ef91bcbbb823a842017",
+          "source_sec": "6.66015625",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-main-1x\\00337.png",
+          "sha256": "7eba488ea1060d386f81ea54df207b55e77acd7daae849d068bb7427d6b7c340",
+          "source_sec": "8.403125",
+          "clip": "turn"
+        }
+      ]
+    },
+    {
+      "take": "path-right-1x",
+      "csv": "evidence\\Ruta-R3-B-74af1c52-path-right-1x\\frames.csv",
+      "csvSHA256": "6c33046854681ae8225ca490ed345ee3a29602af39a3d2ddb2eb8a0a26172712",
+      "rows": 381,
+      "observedMinSec": "0.0109375",
+      "observedMaxSec": "9.5",
+      "samples": [
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-right-1x\\00079.png",
+          "sha256": "282f6deda4d0bac4a6d042d577e5644e494b0788479a432a98eab2f52d9bbde0",
+          "source_sec": "1.9921875",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-right-1x\\00138.png",
+          "sha256": "c89522db6cb282048ff0e12442d64f85f4b01353f6762a848e369c243b85f805",
+          "source_sec": "3.48515625",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-right-1x\\00265.png",
+          "sha256": "92d85b7dc8835da84394274c29062e02d1a6adb618c897dd1b5a804242e25ff8",
+          "source_sec": "6.6640625",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-right-1x\\00333.png",
+          "sha256": "cf06b5416b6ebd28dd59df2879952404f664c04cc476b252ea141cccbc965da9",
+          "source_sec": "8.39296875",
+          "clip": "turn_right"
+        }
+      ]
+    },
+    {
+      "take": "path-main-025x",
+      "csv": "evidence\\Ruta-R3-B-74af1c52-path-main-025x\\frames.csv",
+      "csvSHA256": "38eb90ce71d27da71e6bfbe4b6f069016adf5a37edc0d5e2d4c62755ddc60ca9",
+      "rows": 1451,
+      "observedMinSec": "0.00224609375",
+      "observedMaxSec": "9.5",
+      "samples": [
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-main-025x\\00303.png",
+          "sha256": "3c915b2b34268ca59f9ef45e4f8c13ccb306cfb618927aa6731f0dd3bb0e30b3",
+          "source_sec": "1.977734375",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-main-025x\\00539.png",
+          "sha256": "dc54e196526dd952cebf2639d7b18c61f3d38cadd20fb25534906c6db8530b44",
+          "source_sec": "3.4767578125",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-main-025x\\00995.png",
+          "sha256": "d18d68a6ccda63b1857c7ee0a903afd47671e764b247a70187c97dffdb965be1",
+          "source_sec": "6.66376953125",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-main-025x\\01268.png",
+          "sha256": "37dd33ed3114db617157603a64e0778625248fc66db136cbfdf5e2a6dd69fc35",
+          "source_sec": "8.39453125",
+          "clip": "turn"
+        }
+      ]
+    },
+    {
+      "take": "path-right-025x",
+      "csv": "evidence\\Ruta-R3-B-74af1c52-path-right-025x\\frames.csv",
+      "csvSHA256": "833bd33805463a41543f86ed5bb58ac63938fec8d09a0a03d2d84673e278995d",
+      "rows": 1526,
+      "observedMinSec": "0.0",
+      "observedMaxSec": "9.5",
+      "samples": [
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-right-025x\\00321.png",
+          "sha256": "b97d0621d59da72c4f1db7bf13de2740e5fd1d1b9f6119dff600a23655b2b9d8",
+          "source_sec": "1.97900390625",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-right-025x\\00559.png",
+          "sha256": "f6a5fc1569e616a3658b94243597493a58997c2ade0170a940db5abdd1644785",
+          "source_sec": "3.47802734375",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-right-025x\\01066.png",
+          "sha256": "17a49c6368d48bd3cf0c3ae2006d98e666726ad4ceac8a55e8417f1937843fd2",
+          "source_sec": "6.66279296875",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-path-right-025x\\01348.png",
+          "sha256": "a6e27d4cc7dbb290ab57585473ccad42794d3cf82c1891d05a4b29057742567b",
+          "source_sec": "8.397265625",
+          "clip": "turn_right"
+        }
+      ]
+    },
+    {
+      "take": "feet-walk-025x",
+      "csv": "evidence\\Ruta-R3-B-74af1c52-feet-walk-025x\\frames.csv",
+      "csvSHA256": "74a064141ea14aeede3eb413a53fbb4184873a17689355732eca3d7ed4a07a85",
+      "rows": 556,
+      "observedMinSec": "1.452734375",
+      "observedMaxSec": "4.98",
+      "samples": [
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-feet-walk-025x\\00082.png",
+          "sha256": "7081391ba5ba4d19e99604d48e8aff4d6bf4f897efadd5ffe5600d5d3bbdb75c",
+          "source_sec": "1.95029296875",
+          "clip": "start"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-feet-walk-025x\\00221.png",
+          "sha256": "8b88aa05cd760af4c9bb3e1f9429c94442fe6478b2a4dfd3b99e1eda0d108ca7",
+          "source_sec": "2.85595703125",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-feet-walk-025x\\00321.png",
+          "sha256": "5d50acc0185ccd436d9ff5ce81b776e05f6e046a56bdb38815e9eae52710246c",
+          "source_sec": "3.4767578125",
+          "clip": "walk"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-feet-walk-025x\\00511.png",
+          "sha256": "adac047e7f8b3e29ea0a29457f0d8a62aab7bcf49d00ad1595c982336f2ddd55",
+          "source_sec": "4.69921875",
+          "clip": "walk"
+        }
+      ]
+    },
+    {
+      "take": "feet-brake-turn-main-025x",
+      "csv": "evidence\\Ruta-R3-B-74af1c52-feet-brake-turn-main-025x\\frames.csv",
+      "csvSHA256": "d96b5e75422726d34283a9104ed5cae4d7b8364b2322fd659faa5fb119efe477",
+      "rows": 540,
+      "observedMinSec": "6.10322265625",
+      "observedMaxSec": "9.5",
+      "samples": [
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-feet-brake-turn-main-025x\\00088.png",
+          "sha256": "1e6002c313f4142d9711ff9bc53bf9f145224107872501d375bae64aa15c717b",
+          "source_sec": "6.66396484375",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-feet-brake-turn-main-025x\\00272.png",
+          "sha256": "e7ed2e3330965f66221982330f236f3e6ce0de575534a75082ba7d6c42a8fadd",
+          "source_sec": "7.813769531249999",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-feet-brake-turn-main-025x\\00316.png",
+          "sha256": "2cd2e58de658dadcd18d8693852960bfafad679d45e1e0350271bf6f45d84df5",
+          "source_sec": "8.083203124999999",
+          "clip": "turn"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-feet-brake-turn-main-025x\\00423.png",
+          "sha256": "8966cbac5d4868b1efbc42ef762b6635cbc9df7cf7ebc3bdf23b3a3451ba5d5f",
+          "source_sec": "8.77197265625",
+          "clip": "turn"
+        }
+      ]
+    },
+    {
+      "take": "feet-brake-turn-right-025x",
+      "csv": "evidence\\Ruta-R3-B-74af1c52-feet-brake-turn-right-025x\\frames.csv",
+      "csvSHA256": "5846eedd1fbe718197b999b2fa25f45c8e6f3a3a739cd89606c5cf9bba1a0382",
+      "rows": 532,
+      "observedMinSec": "6.1037109375",
+      "observedMaxSec": "9.5",
+      "samples": [
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-feet-brake-turn-right-025x\\00087.png",
+          "sha256": "3bcf712c90d0557a41d0527f915f6fc6c61004bb90cecfa9ea0e527cd69299af",
+          "source_sec": "6.66474609375",
+          "clip": "stop"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-feet-brake-turn-right-025x\\00271.png",
+          "sha256": "20cae487328eabfec08f76504d9322fe32aad957de1f7300932b320b79fa76e6",
+          "source_sec": "7.8145507812499995",
+          "clip": "turn_right"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-feet-brake-turn-right-025x\\00314.png",
+          "sha256": "ae4c86f2a383e53c4349b2364ec056b7f7338de7523394a269385f8912ce2df6",
+          "source_sec": "8.084765625",
+          "clip": "turn_right"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-feet-brake-turn-right-025x\\00422.png",
+          "sha256": "6d0124023a9eead5326bc40f5d8b8d60caa5b676a3fbaf783404ce957c385293",
+          "source_sec": "8.774511718749999",
+          "clip": "turn_right"
+        }
+      ]
+    },
+    {
+      "take": "inspect-detail-1x",
+      "csv": "evidence\\Ruta-R3-B-74af1c52-inspect-detail-1x\\frames.csv",
+      "csvSHA256": "409efd98a94cb5c361ab0291ba2e0e6d5faf3838091eccaeaf889d7fd6576dd1",
+      "rows": 180,
+      "observedMinSec": "9.5171875",
+      "observedMaxSec": "14.0",
+      "samples": [
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-inspect-detail-1x\\00011.png",
+          "sha256": "e68298a1994fc2e7f8506db03dbf84bcada222d551e49d466158e7304eb2236c",
+          "source_sec": "9.80390625",
+          "clip": "inspect_welt"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-inspect-detail-1x\\00038.png",
+          "sha256": "9d9be1ca5a816560d424157597f0d9158ab2866b31b888e2e25cfcd652581a03",
+          "source_sec": "10.505859375",
+          "clip": "inspect_welt"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-inspect-detail-1x\\00078.png",
+          "sha256": "9265e20ba14049e1d9595d0ea3c53f584255113439bc8c7c28090fcdc9964624",
+          "source_sec": "11.498828125",
+          "clip": "inspect_welt"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-inspect-detail-1x\\00168.png",
+          "sha256": "1d09ffe851b5dc95f67327d8233bfb43e2ebec436e2eb5d1d8d7f45256448bde",
+          "source_sec": "13.705078125",
+          "clip": "inspect_welt"
+        }
+      ]
+    },
+    {
+      "take": "inspect-detail-025x",
+      "csv": "evidence\\Ruta-R3-B-74af1c52-inspect-detail-025x\\frames.csv",
+      "csvSHA256": "52a63cd46d9fcbc2f96a326016366fac3742401ba8aa244fcd95591b2fc936e3",
+      "rows": 696,
+      "observedMinSec": "9.5009765625",
+      "observedMaxSec": "14.0",
+      "samples": [
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-inspect-detail-025x\\00051.png",
+          "sha256": "b8e720009f49a15be5c1eb81947ddb8904161c20714fb8037f5f5b6b27194c67",
+          "source_sec": "9.8017578125",
+          "clip": "inspect_welt"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-inspect-detail-025x\\00161.png",
+          "sha256": "6a9a2718257bdca8182e0e54fee19201af8b478caa01600795bed6185efcd402",
+          "source_sec": "10.496484375",
+          "clip": "inspect_welt"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-inspect-detail-025x\\00316.png",
+          "sha256": "4e1e164f488add155bdc4fe456cfb18d962732699051a7b2c9b591f6966a629e",
+          "source_sec": "11.50576171875",
+          "clip": "inspect_welt"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-inspect-detail-025x\\00649.png",
+          "sha256": "4354ab58aaf1356b714a7e6861c866b9a1897056851e90000f91184d3c6249cd",
+          "source_sec": "13.70126953125",
+          "clip": "inspect_welt"
+        }
+      ]
+    },
+    {
+      "take": "buff-detail-1x",
+      "csv": "evidence\\Ruta-R3-B-74af1c52-buff-detail-1x\\frames.csv",
+      "csvSHA256": "a4128366b9568c130b903280c4977264c923414971eafe51b4f29c6c9dee9a69",
+      "rows": 173,
+      "observedMinSec": "14.008203125",
+      "observedMaxSec": "18.25",
+      "samples": [
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-buff-detail-1x\\00017.png",
+          "sha256": "3140882e420bbae89ec91640aa34caa53d2800229446b8a5efa196164ade5c8c",
+          "source_sec": "14.4",
+          "clip": "buff_heel"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-buff-detail-1x\\00061.png",
+          "sha256": "04c06a86dc64fd652738a53df3c0cb86425d80e9c7b3d15b090c3f171a91b146",
+          "source_sec": "15.501953125",
+          "clip": "buff_heel"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-buff-detail-1x\\00121.png",
+          "sha256": "2497cab5f32b1e982196d9051a86b74689886f5628583a6a792f96e2d159dda0",
+          "source_sec": "16.976171875",
+          "clip": "buff_heel"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-buff-detail-1x\\00166.png",
+          "sha256": "77c646d397e5cdfeed00c09dcd02d96b21cc590bff62f941a32e9769ed4e4724",
+          "source_sec": "18.09609375",
+          "clip": "buff_heel"
+        }
+      ]
+    },
+    {
+      "take": "buff-detail-025x",
+      "csv": "evidence\\Ruta-R3-B-74af1c52-buff-detail-025x\\frames.csv",
+      "csvSHA256": "9a88ad1ebb6e8ff62121942650af803ac7048fc27fa76e45a5ec9b38b08e3e24",
+      "rows": 674,
+      "observedMinSec": "14.00126953125",
+      "observedMaxSec": "18.25",
+      "samples": [
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-buff-detail-025x\\00064.png",
+          "sha256": "ea0115773f4dbf809b210536215fd52c07331919fa30cbe243ea7e280d831815",
+          "source_sec": "14.4017578125",
+          "clip": "buff_heel"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-buff-detail-025x\\00239.png",
+          "sha256": "106232cde1a8d7f28d8d804e6f2319e1da4ec5a235b4545d947745a6e7001aad",
+          "source_sec": "15.50927734375",
+          "clip": "buff_heel"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-buff-detail-025x\\00467.png",
+          "sha256": "69774d4c31193383d777ff0e1d0d2395a3ea485b23673bcc5ffa46435d8932de",
+          "source_sec": "16.97197265625",
+          "clip": "buff_heel"
+        },
+        {
+          "png": "evidence\\Ruta-R3-B-74af1c52-buff-detail-025x\\00649.png",
+          "sha256": "3711da4f7a6b79fd583b88d018927b04f7ae8a24780a1f38a144bff7b10434a6",
+          "source_sec": "18.09873046875",
+          "clip": "buff_heel"
+        }
+      ]
+    }
+  ],
+  "targeted": [
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-former-boot-worst-main-ruta-feet-detail\\00001.png",
+      "sha256": "2f516a3b9c3149f617405ba11b9f64ee2def61d00f86ca42facb5f9d97d493db",
+      "source_sec": 8.208333333333332,
+      "take": "Ruta-R3-B-74af1c52-former-boot-worst-main-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-former-sole-worst-main-ruta-feet-detail\\00001.png",
+      "sha256": "0f5c91b3940be1d009dcb3b4b5c50ca8f017d0baa43d8dd6ef8dbae77d9cfbae",
+      "source_sec": 8.770833333333332,
+      "take": "Ruta-R3-B-74af1c52-former-sole-worst-main-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-prior-opposite-main-ruta-feet-detail\\00001.png",
+      "sha256": "c526bc89f551a6ed4b95167c30b27d56c9067e1e6393e84329fdf1528f3e697b",
+      "source_sec": 8.3125,
+      "take": "Ruta-R3-B-74af1c52-prior-opposite-main-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-prior-ankle-main-ruta-feet-detail\\00001.png",
+      "sha256": "aa98e88e63f170645db56e343df6d2454a2ff70c8ad13cc47e310464f5453d61",
+      "source_sec": 8.520833333333332,
+      "take": "Ruta-R3-B-74af1c52-prior-ankle-main-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-knee-turn-inner-main-ruta-feet-detail\\00001.png",
+      "sha256": "f096fbd565b1de1ba24ea8f1e9d8b703e7352fd93c86ad125684c13b3072edd7",
+      "source_sec": 7.75,
+      "take": "Ruta-R3-B-74af1c52-knee-turn-inner-main-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-knee-turn-apron-main-ruta-feet-detail\\00001.png",
+      "sha256": "10333ea73efb97863ab592da5b5b835a7e5d964b11d22cb9c2da888e023d7131",
+      "source_sec": 7.8125,
+      "take": "Ruta-R3-B-74af1c52-knee-turn-apron-main-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-knee-turn-opposite-main-ruta-feet-detail\\00001.png",
+      "sha256": "f0bb54b92208e70be11bcde94a62c0fd53ca2666a9643cda78e46055aeae055e",
+      "source_sec": 8.395833333333332,
+      "take": "Ruta-R3-B-74af1c52-knee-turn-opposite-main-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-new-minimum-main-ruta-feet-detail\\00001.png",
+      "sha256": "caddf7e7622ebf1ec1b31f3ac393c43bc88c543b0c33a0f0cce774740dec289e",
+      "source_sec": 8.083333333333334,
+      "take": "Ruta-R3-B-74af1c52-new-minimum-main-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-former-boot-worst-turn-right-ruta-feet-detail\\00001.png",
+      "sha256": "f8ab08103887aff8edc4ce2183a8b963566cdd9f2b09dbeb87b72d85aa7fb2c4",
+      "source_sec": 8.208333333333332,
+      "take": "Ruta-R3-B-74af1c52-former-boot-worst-turn-right-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-former-sole-worst-turn-right-ruta-feet-detail\\00001.png",
+      "sha256": "1d8be577fe9bf67b989a0d96f8b0739673061606bec983ede60a45c718c64266",
+      "source_sec": 8.770833333333332,
+      "take": "Ruta-R3-B-74af1c52-former-sole-worst-turn-right-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-prior-opposite-turn-right-ruta-feet-detail\\00001.png",
+      "sha256": "26351e97c527d61b84b7475d82dc37d0ec0f8559be0d35176e642d8b8d2a5a8f",
+      "source_sec": 8.3125,
+      "take": "Ruta-R3-B-74af1c52-prior-opposite-turn-right-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-prior-ankle-turn-right-ruta-feet-detail\\00001.png",
+      "sha256": "435d01d1310830677e94f70367c65c6e56164ba917700dfc6c418cfc7ad58a0a",
+      "source_sec": 8.520833333333332,
+      "take": "Ruta-R3-B-74af1c52-prior-ankle-turn-right-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-knee-turn-inner-turn-right-ruta-feet-detail\\00002.png",
+      "sha256": "70d8d7415e0c079b8dbfaf27832a09e5d40383c74f6a65ef0aaedded3223629d",
+      "source_sec": 7.75,
+      "take": "Ruta-R3-B-74af1c52-knee-turn-inner-turn-right-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-knee-turn-apron-turn-right-ruta-feet-detail\\00001.png",
+      "sha256": "afca4384d54b60d3b497841a7b6e10c797413d9e08f55259ed2c3194f71231f7",
+      "source_sec": 7.8125,
+      "take": "Ruta-R3-B-74af1c52-knee-turn-apron-turn-right-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-knee-turn-opposite-turn-right-ruta-feet-detail\\00001.png",
+      "sha256": "8fb8fc7039923ac7f6109b38438e073d829f97c7c166cd7b33ce58524f743cb8",
+      "source_sec": 8.395833333333332,
+      "take": "Ruta-R3-B-74af1c52-knee-turn-opposite-turn-right-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-new-minimum-turn-right-ruta-feet-detail\\00002.png",
+      "sha256": "3ab0c42581f3ea5e7353e6f83540d9fd505aec94d5cbf2cd74a9a7b616314281",
+      "source_sec": 8.083333333333334,
+      "take": "Ruta-R3-B-74af1c52-new-minimum-turn-right-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-knee-r-walk-main-three\\00001.png",
+      "sha256": "32d9186bc5807a550166d7223206a4723b9b6ed9ece8a999dc2e91bd32f5f151",
+      "source_sec": 3.4791667,
+      "take": "Ruta-R3-B-74af1c52-knee-r-walk-main-three"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-knee-l-walk-main-three\\00001.png",
+      "sha256": "1f2994811c6bd67c94365f06aec392897f6d245899ae9574121b05141329b288",
+      "source_sec": 2.8541667,
+      "take": "Ruta-R3-B-74af1c52-knee-l-walk-main-three"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-knee-l-walk-main-front\\00001.png",
+      "sha256": "41f621d053cf7b84951c7e116825c09a46573df73cde62e82ff491ea72f5620e",
+      "source_sec": 2.8541667,
+      "take": "Ruta-R3-B-74af1c52-knee-l-walk-main-front"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-ankle-brake-main-ruta-feet-detail\\00001.png",
+      "sha256": "fda7f32e5d7f5c1e8c8ecc2cdff90319938f56a20f691a0f6b773539d0091acd",
+      "source_sec": 6.6666667,
+      "take": "Ruta-R3-B-74af1c52-ankle-brake-main-ruta-feet-detail"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-inspect-held-main-ruta-inspect\\00002.png",
+      "sha256": "46023e6eda2d500e3168160e8cca09685deccaf12a575162db93cadbca35665c",
+      "source_sec": 11.5,
+      "take": "Ruta-R3-B-74af1c52-inspect-held-main-ruta-inspect"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-buff-contact-main-ruta-buff\\00001.png",
+      "sha256": "ea3b063179bce3042230f83ef8b5e197dfbde4ec57d0b90c56cd0c1a61563dd0",
+      "source_sec": 15.51,
+      "take": "Ruta-R3-B-74af1c52-buff-contact-main-ruta-buff"
+    },
+    {
+      "png": "evidence\\Ruta-R3-B-74af1c52-buff-pause-main-ruta-buff\\00001.png",
+      "sha256": "7f18cea0fdc3bb4f2b87be590bb090f75df39bc7e27923595deedb5e0605fd00",
+      "source_sec": 16.97,
+      "take": "Ruta-R3-B-74af1c52-buff-pause-main-ruta-buff"
+    }
+  ],
+  "targetIndexSHA256": "68f8e5c27706e544ab409cab2495dc8960a321c5c3b5d345878400c870ad3513",
+  "warmup": {
+    "png": "evidence\\Ruta-R3-B-74af1c52-warmup\\00001.png",
+    "sha256": "bc938b5dd52a2fdfda3084bcf383211a9593fb7cc997b693465dcc2ce274cc59"
+  }
+}

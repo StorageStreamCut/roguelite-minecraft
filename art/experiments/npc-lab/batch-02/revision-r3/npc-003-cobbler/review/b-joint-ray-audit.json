@@ -1,0 +1,1426 @@
+{
+  "scope": "frozen Ruta geometry and authored pose; ray gaps are quantitative diagnostics, not rendered visibility. Pelvis local translation deliberate; other joint pivots coincide.",
+  "poseSHA256": "e8df3537db5db69539b17d1cea5e7065ede262893ad53d196f8fa108cb9d4ea9",
+  "shapeSHA256": "5f61bb686e0592cc945c9f05a7f4971b683ea9106fcf9ce7d39e99540698e7ff",
+  "motionSHA256": "9cbe75a4228285b4251fcefb9e430ce0c665df2e70ef4325391ea26233a540de",
+  "samples": 944,
+  "maxRigidJointMismatchB": 2.7858133876787336e-07,
+  "maxAuthoredPelvisOffsetB": 0.06421174600752978,
+  "regions": {
+    "knee": [
+      [
+        "thigh",
+        "shin"
+      ],
+      1.64,
+      1.75,
+      0.065
+    ],
+    "ankle": [
+      [
+        "shin",
+        "shoe"
+      ],
+      1.65,
+      1.54,
+      0.065
+    ],
+    "elbow": [
+      [
+        "upper",
+        "lower"
+      ],
+      1.4,
+      1.64,
+      0.065
+    ]
+  },
+  "clips": {
+    "idle": {
+      "knee": {
+        "r": {
+          "samples": 145,
+          "maxBoundedGapB": 0.10711283492426288,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 2.72916667,
+          "worstOffsetD": [
+            1.64,
+            1.75
+          ],
+          "boxNames": [
+            "breeches r",
+            "short coat tail r",
+            "split apron r",
+            "welted edge r",
+            "rear split panel r",
+            "knee r",
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "turned apron edge"
+          ]
+        },
+        "l": {
+          "samples": 145,
+          "maxBoundedGapB": 0.235735116054713,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 2.72916667,
+          "worstOffsetD": [
+            1.64,
+            1.75
+          ],
+          "boxNames": [
+            "breeches l",
+            "short coat tail l",
+            "split apron l",
+            "welted edge l",
+            "rear split panel l",
+            "knee l",
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "overlapping apron facing",
+            "crescent knee bolster"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 145,
+          "maxBoundedGapB": 0.03993691712468768,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.52083333,
+          "worstOffsetD": [
+            -1.65,
+            -1.54
+          ],
+          "boxNames": [
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "welt r",
+            "fore sole r",
+            "separate heel r",
+            "vamp r",
+            "toe cap r",
+            "instep r",
+            "heel loop r",
+            "instep strap r",
+            "instep buckle r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 145,
+          "maxBoundedGapB": 0.03993691712468768,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.52083333,
+          "worstOffsetD": [
+            1.65,
+            -1.54
+          ],
+          "boxNames": [
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "welt l",
+            "fore sole l",
+            "separate heel l",
+            "vamp l",
+            "toe cap l",
+            "instep l",
+            "heel loop l",
+            "instep strap l",
+            "instep buckle l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 145,
+          "maxBoundedGapB": 0.07417332393142823,
+          "inner49MaxBoundedGapB": 0.0526886103055341,
+          "worstAtSec": 0.75,
+          "worstOffsetD": [
+            1.0499999999999998,
+            -1.64
+          ],
+          "boxNames": [
+            "madder sleeve r",
+            "shoulder cap r",
+            "elbow underlayer r",
+            "rolled linen r",
+            "forearm r",
+            "wrist wrap r",
+            "palm r",
+            "thumb r",
+            "cordwainers sleeve stitch",
+            "return under cuff r",
+            "wrist guard back"
+          ]
+        },
+        "l": {
+          "samples": 145,
+          "maxBoundedGapB": 0.055307581236149574,
+          "inner49MaxBoundedGapB": 0.03768627139838342,
+          "worstAtSec": 0.75,
+          "worstOffsetD": [
+            -1.0499999999999998,
+            -1.64
+          ],
+          "boxNames": [
+            "madder sleeve l",
+            "shoulder cap l",
+            "elbow underlayer l",
+            "rolled linen l",
+            "forearm l",
+            "wrist wrap l",
+            "palm l",
+            "thumb l",
+            "return under cuff l"
+          ]
+        }
+      }
+    },
+    "start": {
+      "knee": {
+        "r": {
+          "samples": 49,
+          "maxBoundedGapB": 0.1785689977217196,
+          "inner49MaxBoundedGapB": 0.017886461812040674,
+          "worstAtSec": 0.45833333,
+          "worstOffsetD": [
+            0.4099999999999999,
+            1.75
+          ],
+          "boxNames": [
+            "breeches r",
+            "short coat tail r",
+            "split apron r",
+            "welted edge r",
+            "rear split panel r",
+            "knee r",
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "turned apron edge"
+          ]
+        },
+        "l": {
+          "samples": 49,
+          "maxBoundedGapB": 0.24698151214397907,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.54166667,
+          "worstOffsetD": [
+            1.64,
+            1.75
+          ],
+          "boxNames": [
+            "breeches l",
+            "short coat tail l",
+            "split apron l",
+            "welted edge l",
+            "rear split panel l",
+            "knee l",
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "overlapping apron facing",
+            "crescent knee bolster"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 49,
+          "maxBoundedGapB": 0.05603284860780652,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.5,
+          "worstOffsetD": [
+            1.65,
+            -1.54
+          ],
+          "boxNames": [
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "welt r",
+            "fore sole r",
+            "separate heel r",
+            "vamp r",
+            "toe cap r",
+            "instep r",
+            "heel loop r",
+            "instep strap r",
+            "instep buckle r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 49,
+          "maxBoundedGapB": 0.06559195199615622,
+          "inner49MaxBoundedGapB": 0.01738112523938888,
+          "worstAtSec": 1.0,
+          "worstOffsetD": [
+            1.65,
+            -1.54
+          ],
+          "boxNames": [
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "welt l",
+            "fore sole l",
+            "separate heel l",
+            "vamp l",
+            "toe cap l",
+            "instep l",
+            "heel loop l",
+            "instep strap l",
+            "instep buckle l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 49,
+          "maxBoundedGapB": 0.07270978788726343,
+          "inner49MaxBoundedGapB": 0.05349248048753387,
+          "worstAtSec": 1.0,
+          "worstOffsetD": [
+            1.0499999999999998,
+            -1.64
+          ],
+          "boxNames": [
+            "madder sleeve r",
+            "shoulder cap r",
+            "elbow underlayer r",
+            "rolled linen r",
+            "forearm r",
+            "wrist wrap r",
+            "palm r",
+            "thumb r",
+            "cordwainers sleeve stitch",
+            "return under cuff r",
+            "wrist guard back"
+          ]
+        },
+        "l": {
+          "samples": 49,
+          "maxBoundedGapB": 0.04915630103165823,
+          "inner49MaxBoundedGapB": 0.03277869350902965,
+          "worstAtSec": 0.20833333,
+          "worstOffsetD": [
+            -1.0499999999999998,
+            -1.64
+          ],
+          "boxNames": [
+            "madder sleeve l",
+            "shoulder cap l",
+            "elbow underlayer l",
+            "rolled linen l",
+            "forearm l",
+            "wrist wrap l",
+            "palm l",
+            "thumb l",
+            "return under cuff l"
+          ]
+        }
+      }
+    },
+    "walk": {
+      "knee": {
+        "r": {
+          "samples": 61,
+          "maxBoundedGapB": 0.17711977262653344,
+          "inner49MaxBoundedGapB": 0.036209048488143256,
+          "worstAtSec": 1.08333333,
+          "worstOffsetD": [
+            -0.4099999999999999,
+            1.75
+          ],
+          "boxNames": [
+            "breeches r",
+            "short coat tail r",
+            "split apron r",
+            "welted edge r",
+            "rear split panel r",
+            "knee r",
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "turned apron edge"
+          ]
+        },
+        "l": {
+          "samples": 61,
+          "maxBoundedGapB": 0.17801428311245793,
+          "inner49MaxBoundedGapB": 0.03620902719066256,
+          "worstAtSec": 0.60416667,
+          "worstOffsetD": [
+            -1.64,
+            1.75
+          ],
+          "boxNames": [
+            "breeches l",
+            "short coat tail l",
+            "split apron l",
+            "welted edge l",
+            "rear split panel l",
+            "knee l",
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "overlapping apron facing",
+            "crescent knee bolster"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 61,
+          "maxBoundedGapB": 0.06896062672209853,
+          "inner49MaxBoundedGapB": 0.031243753340511514,
+          "worstAtSec": 0.8125,
+          "worstOffsetD": [
+            1.65,
+            -1.54
+          ],
+          "boxNames": [
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "welt r",
+            "fore sole r",
+            "separate heel r",
+            "vamp r",
+            "toe cap r",
+            "instep r",
+            "heel loop r",
+            "instep strap r",
+            "instep buckle r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 61,
+          "maxBoundedGapB": 0.06896062583083004,
+          "inner49MaxBoundedGapB": 0.031243774532813646,
+          "worstAtSec": 0.1875,
+          "worstOffsetD": [
+            -1.65,
+            -1.54
+          ],
+          "boxNames": [
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "welt l",
+            "fore sole l",
+            "separate heel l",
+            "vamp l",
+            "toe cap l",
+            "instep l",
+            "heel loop l",
+            "instep strap l",
+            "instep buckle l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 61,
+          "maxBoundedGapB": 0.10560297209830719,
+          "inner49MaxBoundedGapB": 0.07870510098683753,
+          "worstAtSec": 0.29166667,
+          "worstOffsetD": [
+            1.0499999999999998,
+            -1.64
+          ],
+          "boxNames": [
+            "madder sleeve r",
+            "shoulder cap r",
+            "elbow underlayer r",
+            "rolled linen r",
+            "forearm r",
+            "wrist wrap r",
+            "palm r",
+            "thumb r",
+            "cordwainers sleeve stitch",
+            "return under cuff r",
+            "wrist guard back"
+          ]
+        },
+        "l": {
+          "samples": 61,
+          "maxBoundedGapB": 0.057552019448593505,
+          "inner49MaxBoundedGapB": 0.0399186249567168,
+          "worstAtSec": 0.39583333,
+          "worstOffsetD": [
+            -1.0499999999999998,
+            -1.64
+          ],
+          "boxNames": [
+            "madder sleeve l",
+            "shoulder cap l",
+            "elbow underlayer l",
+            "rolled linen l",
+            "forearm l",
+            "wrist wrap l",
+            "palm l",
+            "thumb l",
+            "return under cuff l"
+          ]
+        }
+      }
+    },
+    "stop": {
+      "knee": {
+        "r": {
+          "samples": 49,
+          "maxBoundedGapB": 0.11696971751772606,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.0625,
+          "worstOffsetD": [
+            1.64,
+            1.75
+          ],
+          "boxNames": [
+            "breeches r",
+            "short coat tail r",
+            "split apron r",
+            "welted edge r",
+            "rear split panel r",
+            "knee r",
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "turned apron edge"
+          ]
+        },
+        "l": {
+          "samples": 49,
+          "maxBoundedGapB": 0.24535742252986262,
+          "inner49MaxBoundedGapB": 0.01878426837460871,
+          "worstAtSec": 0.89583333,
+          "worstOffsetD": [
+            1.64,
+            1.75
+          ],
+          "boxNames": [
+            "breeches l",
+            "short coat tail l",
+            "split apron l",
+            "welted edge l",
+            "rear split panel l",
+            "knee l",
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "overlapping apron facing",
+            "crescent knee bolster"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 49,
+          "maxBoundedGapB": 0.041528295988822586,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.66666667,
+          "worstOffsetD": [
+            -1.65,
+            -1.54
+          ],
+          "boxNames": [
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "welt r",
+            "fore sole r",
+            "separate heel r",
+            "vamp r",
+            "toe cap r",
+            "instep r",
+            "heel loop r",
+            "instep strap r",
+            "instep buckle r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 49,
+          "maxBoundedGapB": 0.06952278296197711,
+          "inner49MaxBoundedGapB": 0.03483410711502559,
+          "worstAtSec": 0.25,
+          "worstOffsetD": [
+            1.65,
+            -1.54
+          ],
+          "boxNames": [
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "welt l",
+            "fore sole l",
+            "separate heel l",
+            "vamp l",
+            "toe cap l",
+            "instep l",
+            "heel loop l",
+            "instep strap l",
+            "instep buckle l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 49,
+          "maxBoundedGapB": 0.09343141352272304,
+          "inner49MaxBoundedGapB": 0.06918748983423495,
+          "worstAtSec": 0.35416667,
+          "worstOffsetD": [
+            1.0499999999999998,
+            -1.64
+          ],
+          "boxNames": [
+            "madder sleeve r",
+            "shoulder cap r",
+            "elbow underlayer r",
+            "rolled linen r",
+            "forearm r",
+            "wrist wrap r",
+            "palm r",
+            "thumb r",
+            "cordwainers sleeve stitch",
+            "return under cuff r",
+            "wrist guard back"
+          ]
+        },
+        "l": {
+          "samples": 49,
+          "maxBoundedGapB": 0.053399235000271744,
+          "inner49MaxBoundedGapB": 0.03592887205962754,
+          "worstAtSec": 0.45833333,
+          "worstOffsetD": [
+            -1.0499999999999998,
+            -1.64
+          ],
+          "boxNames": [
+            "madder sleeve l",
+            "shoulder cap l",
+            "elbow underlayer l",
+            "rolled linen l",
+            "forearm l",
+            "wrist wrap l",
+            "palm l",
+            "thumb l",
+            "return under cuff l"
+          ]
+        }
+      }
+    },
+    "turn": {
+      "knee": {
+        "r": {
+          "samples": 109,
+          "maxBoundedGapB": 0.17770360745565586,
+          "inner49MaxBoundedGapB": 0.08790505174473046,
+          "worstAtSec": 0.5625,
+          "worstOffsetD": [
+            0.0,
+            1.75
+          ],
+          "boxNames": [
+            "breeches r",
+            "short coat tail r",
+            "split apron r",
+            "welted edge r",
+            "rear split panel r",
+            "knee r",
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "turned apron edge"
+          ]
+        },
+        "l": {
+          "samples": 109,
+          "maxBoundedGapB": 0.24532692502632886,
+          "inner49MaxBoundedGapB": 0.03037145565012838,
+          "worstAtSec": 1.41666667,
+          "worstOffsetD": [
+            1.64,
+            1.75
+          ],
+          "boxNames": [
+            "breeches l",
+            "short coat tail l",
+            "split apron l",
+            "welted edge l",
+            "rear split panel l",
+            "knee l",
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "overlapping apron facing",
+            "crescent knee bolster"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 109,
+          "maxBoundedGapB": 0.1746760582760811,
+          "inner49MaxBoundedGapB": 0.029521396923700923,
+          "worstAtSec": 0.47916667,
+          "worstOffsetD": [
+            1.65,
+            -1.155
+          ],
+          "boxNames": [
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "welt r",
+            "fore sole r",
+            "separate heel r",
+            "vamp r",
+            "toe cap r",
+            "instep r",
+            "heel loop r",
+            "instep strap r",
+            "instep buckle r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 109,
+          "maxBoundedGapB": 0.23653566524942748,
+          "inner49MaxBoundedGapB": 0.03547487744413657,
+          "worstAtSec": 1.0625,
+          "worstOffsetD": [
+            -1.65,
+            -1.54
+          ],
+          "boxNames": [
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "welt l",
+            "fore sole l",
+            "separate heel l",
+            "vamp l",
+            "toe cap l",
+            "instep l",
+            "heel loop l",
+            "instep strap l",
+            "instep buckle l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 109,
+          "maxBoundedGapB": 0.06855991397074074,
+          "inner49MaxBoundedGapB": 0.047606586896597206,
+          "worstAtSec": 1.85416667,
+          "worstOffsetD": [
+            1.0499999999999998,
+            -1.64
+          ],
+          "boxNames": [
+            "madder sleeve r",
+            "shoulder cap r",
+            "elbow underlayer r",
+            "rolled linen r",
+            "forearm r",
+            "wrist wrap r",
+            "palm r",
+            "thumb r",
+            "cordwainers sleeve stitch",
+            "return under cuff r",
+            "wrist guard back"
+          ]
+        },
+        "l": {
+          "samples": 109,
+          "maxBoundedGapB": 0.050251108959587884,
+          "inner49MaxBoundedGapB": 0.032661895279183666,
+          "worstAtSec": 0.875,
+          "worstOffsetD": [
+            -1.0499999999999998,
+            -1.64
+          ],
+          "boxNames": [
+            "madder sleeve l",
+            "shoulder cap l",
+            "elbow underlayer l",
+            "rolled linen l",
+            "forearm l",
+            "wrist wrap l",
+            "palm l",
+            "thumb l",
+            "return under cuff l"
+          ]
+        }
+      }
+    },
+    "inspect_welt": {
+      "knee": {
+        "r": {
+          "samples": 217,
+          "maxBoundedGapB": 0.11291023206656245,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 2.14583333,
+          "worstOffsetD": [
+            1.64,
+            1.75
+          ],
+          "boxNames": [
+            "breeches r",
+            "short coat tail r",
+            "split apron r",
+            "welted edge r",
+            "rear split panel r",
+            "knee r",
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "turned apron edge"
+          ]
+        },
+        "l": {
+          "samples": 217,
+          "maxBoundedGapB": 0.2466945782424005,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 3.625,
+          "worstOffsetD": [
+            1.64,
+            1.75
+          ],
+          "boxNames": [
+            "breeches l",
+            "short coat tail l",
+            "split apron l",
+            "welted edge l",
+            "rear split panel l",
+            "knee l",
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "overlapping apron facing",
+            "crescent knee bolster"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 217,
+          "maxBoundedGapB": 0.053035028318113464,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.625,
+          "worstOffsetD": [
+            -1.65,
+            -1.54
+          ],
+          "boxNames": [
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "welt r",
+            "fore sole r",
+            "separate heel r",
+            "vamp r",
+            "toe cap r",
+            "instep r",
+            "heel loop r",
+            "instep strap r",
+            "instep buckle r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 217,
+          "maxBoundedGapB": 0.05557170783024363,
+          "inner49MaxBoundedGapB": 0.0010525050254534055,
+          "worstAtSec": 1.9375,
+          "worstOffsetD": [
+            1.65,
+            -1.54
+          ],
+          "boxNames": [
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "welt l",
+            "fore sole l",
+            "separate heel l",
+            "vamp l",
+            "toe cap l",
+            "instep l",
+            "heel loop l",
+            "instep strap l",
+            "instep buckle l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 217,
+          "maxBoundedGapB": 0.10855505507351393,
+          "inner49MaxBoundedGapB": 0.09812214799396446,
+          "worstAtSec": 3.41666667,
+          "worstOffsetD": [
+            0.6999999999999997,
+            -1.64
+          ],
+          "boxNames": [
+            "madder sleeve r",
+            "shoulder cap r",
+            "elbow underlayer r",
+            "rolled linen r",
+            "forearm r",
+            "wrist wrap r",
+            "palm r",
+            "thumb r",
+            "cordwainers sleeve stitch",
+            "return under cuff r",
+            "wrist guard back"
+          ]
+        },
+        "l": {
+          "samples": 217,
+          "maxBoundedGapB": 0.06279108623975806,
+          "inner49MaxBoundedGapB": 0.04397691131602002,
+          "worstAtSec": 4.04166667,
+          "worstOffsetD": [
+            -1.0499999999999998,
+            -1.64
+          ],
+          "boxNames": [
+            "madder sleeve l",
+            "shoulder cap l",
+            "elbow underlayer l",
+            "rolled linen l",
+            "forearm l",
+            "wrist wrap l",
+            "palm l",
+            "thumb l",
+            "return under cuff l"
+          ]
+        }
+      }
+    },
+    "buff_heel": {
+      "knee": {
+        "r": {
+          "samples": 205,
+          "maxBoundedGapB": 0.11368570978799863,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 1.875,
+          "worstOffsetD": [
+            1.64,
+            1.75
+          ],
+          "boxNames": [
+            "breeches r",
+            "short coat tail r",
+            "split apron r",
+            "welted edge r",
+            "rear split panel r",
+            "knee r",
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "turned apron edge"
+          ]
+        },
+        "l": {
+          "samples": 205,
+          "maxBoundedGapB": 0.24563810547051795,
+          "inner49MaxBoundedGapB": 0.0,
+          "worstAtSec": 0.39583333,
+          "worstOffsetD": [
+            1.64,
+            1.75
+          ],
+          "boxNames": [
+            "breeches l",
+            "short coat tail l",
+            "split apron l",
+            "welted edge l",
+            "rear split panel l",
+            "knee l",
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "overlapping apron facing",
+            "crescent knee bolster"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 205,
+          "maxBoundedGapB": 0.05773821140244327,
+          "inner49MaxBoundedGapB": 0.004374116340549877,
+          "worstAtSec": 1.875,
+          "worstOffsetD": [
+            1.65,
+            -1.54
+          ],
+          "boxNames": [
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "welt r",
+            "fore sole r",
+            "separate heel r",
+            "vamp r",
+            "toe cap r",
+            "instep r",
+            "heel loop r",
+            "instep strap r",
+            "instep buckle r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 205,
+          "maxBoundedGapB": 0.05705280442303705,
+          "inner49MaxBoundedGapB": 0.0011759258940966834,
+          "worstAtSec": 1.875,
+          "worstOffsetD": [
+            1.65,
+            -1.54
+          ],
+          "boxNames": [
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "welt l",
+            "fore sole l",
+            "separate heel l",
+            "vamp l",
+            "toe cap l",
+            "instep l",
+            "heel loop l",
+            "instep strap l",
+            "instep buckle l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 205,
+          "maxBoundedGapB": 0.0773574283148267,
+          "inner49MaxBoundedGapB": 0.05522751626471319,
+          "worstAtSec": 1.875,
+          "worstOffsetD": [
+            1.0499999999999998,
+            -1.64
+          ],
+          "boxNames": [
+            "madder sleeve r",
+            "shoulder cap r",
+            "elbow underlayer r",
+            "rolled linen r",
+            "forearm r",
+            "wrist wrap r",
+            "palm r",
+            "thumb r",
+            "cordwainers sleeve stitch",
+            "return under cuff r",
+            "wrist guard back"
+          ]
+        },
+        "l": {
+          "samples": 205,
+          "maxBoundedGapB": 0.06038152686134357,
+          "inner49MaxBoundedGapB": 0.03699363687736261,
+          "worstAtSec": 0.52083333,
+          "worstOffsetD": [
+            1.4,
+            1.64
+          ],
+          "boxNames": [
+            "madder sleeve l",
+            "shoulder cap l",
+            "elbow underlayer l",
+            "rolled linen l",
+            "forearm l",
+            "wrist wrap l",
+            "palm l",
+            "thumb l",
+            "return under cuff l"
+          ]
+        }
+      }
+    },
+    "turn_right": {
+      "knee": {
+        "r": {
+          "samples": 109,
+          "maxBoundedGapB": 0.1783572537973365,
+          "inner49MaxBoundedGapB": 0.03037142743376942,
+          "worstAtSec": 1.0625,
+          "worstOffsetD": [
+            0.0,
+            1.75
+          ],
+          "boxNames": [
+            "breeches r",
+            "short coat tail r",
+            "split apron r",
+            "welted edge r",
+            "rear split panel r",
+            "knee r",
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "turned apron edge"
+          ]
+        },
+        "l": {
+          "samples": 109,
+          "maxBoundedGapB": 0.24228940668682725,
+          "inner49MaxBoundedGapB": 0.019228954382349898,
+          "worstAtSec": 2.0,
+          "worstOffsetD": [
+            1.64,
+            1.75
+          ],
+          "boxNames": [
+            "breeches l",
+            "short coat tail l",
+            "split apron l",
+            "welted edge l",
+            "rear split panel l",
+            "knee l",
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "overlapping apron facing",
+            "crescent knee bolster"
+          ]
+        }
+      },
+      "ankle": {
+        "r": {
+          "samples": 109,
+          "maxBoundedGapB": 0.2552826333223861,
+          "inner49MaxBoundedGapB": 0.035474877219332235,
+          "worstAtSec": 1.0625,
+          "worstOffsetD": [
+            1.65,
+            -1.54
+          ],
+          "boxNames": [
+            "wool hose r",
+            "boot quarter r",
+            "turned cuff r",
+            "welt r",
+            "fore sole r",
+            "separate heel r",
+            "vamp r",
+            "toe cap r",
+            "instep r",
+            "heel loop r",
+            "instep strap r",
+            "instep buckle r",
+            "ankle inset r"
+          ]
+        },
+        "l": {
+          "samples": 109,
+          "maxBoundedGapB": 0.156939186823208,
+          "inner49MaxBoundedGapB": 0.02952140516139741,
+          "worstAtSec": 0.47916667,
+          "worstOffsetD": [
+            -1.65,
+            -1.155
+          ],
+          "boxNames": [
+            "wool hose l",
+            "boot quarter l",
+            "turned cuff l",
+            "welt l",
+            "fore sole l",
+            "separate heel l",
+            "vamp l",
+            "toe cap l",
+            "instep l",
+            "heel loop l",
+            "instep strap l",
+            "instep buckle l",
+            "ankle inset l"
+          ]
+        }
+      },
+      "elbow": {
+        "r": {
+          "samples": 109,
+          "maxBoundedGapB": 0.06855927162367578,
+          "inner49MaxBoundedGapB": 0.047606658218336366,
+          "worstAtSec": 0.39583333,
+          "worstOffsetD": [
+            1.0499999999999998,
+            -1.64
+          ],
+          "boxNames": [
+            "madder sleeve r",
+            "shoulder cap r",
+            "elbow underlayer r",
+            "rolled linen r",
+            "forearm r",
+            "wrist wrap r",
+            "palm r",
+            "thumb r",
+            "cordwainers sleeve stitch",
+            "return under cuff r",
+            "wrist guard back"
+          ]
+        },
+        "l": {
+          "samples": 109,
+          "maxBoundedGapB": 0.05025039590152738,
+          "inner49MaxBoundedGapB": 0.0326618363579405,
+          "worstAtSec": 1.77083333,
+          "worstOffsetD": [
+            -1.0499999999999998,
+            -1.64
+          ],
+          "boxNames": [
+            "madder sleeve l",
+            "shoulder cap l",
+            "elbow underlayer l",
+            "rolled linen l",
+            "forearm l",
+            "wrist wrap l",
+            "palm l",
+            "thumb l",
+            "return under cuff l"
+          ]
+        }
+      }
+    }
+  },
+  "jointOffsetsB": {
+    "idle": {
+      "pelvis": 0.029375050687500157,
+      "torso": 1.2365022031348094e-07,
+      "head": 1.8615807553060367e-07,
+      "face": 2.0888022675392293e-07,
+      "hair": 2.0202096993733884e-07,
+      "headwear": 2.727168373852955e-07,
+      "belt": 1.455205166664042e-07,
+      "belt_pocket": 1.004987561583108e-07,
+      "awl_sheath": 8.000000006891383e-08,
+      "back": 1.6160968414046577e-07,
+      "upper_r": 2.5833577393692785e-07,
+      "lower_r": 1.21495454739632e-07,
+      "grip_r": 1.205108348970275e-07,
+      "wax_dauber": 1.0466163821415146e-07,
+      "upper_l": 2.778583797289553e-07,
+      "lower_l": 1.4795243110921672e-07,
+      "grip_l": 1.3153297620556932e-07,
+      "shoe_last": 1.1317224309436091e-07,
+      "thigh_r": 5.794711604356289e-08,
+      "shin_r": 4.6775797150921716e-08,
+      "shoe_r": 2.324617827099972e-08,
+      "thigh_l": 5.68462246529631e-08,
+      "shin_l": 4.755237240840969e-08,
+      "shoe_l": 2.1309506749774184e-08
+    },
+    "start": {
+      "pelvis": 0.06421174218755941,
+      "torso": 1.1409176859858298e-07,
+      "head": 1.8754876099501785e-07,
+      "face": 1.6610360734091715e-07,
+      "hair": 1.9113708927539874e-07,
+      "headwear": 2.726624999116467e-07,
+      "belt": 1.5723731743645364e-07,
+      "belt_pocket": 1.0198039022089938e-07,
+      "awl_sheath": 7.141428430225098e-08,
+      "back": 1.6129999991232324e-07,
+      "upper_r": 1.9008540934250407e-07,
+      "lower_r": 1.3424555898612733e-07,
+      "grip_r": 1.4038783815124824e-07,
+      "wax_dauber": 1.2308431632796968e-07,
+      "upper_l": 2.1402462475714644e-07,
+      "lower_l": 1.2948381962414046e-07,
+      "grip_l": 1.04695228358515e-07,
+      "shoe_last": 1.0211072067803714e-07,
+      "thigh_r": 7.731316055822953e-08,
+      "shin_r": 5.603002895306867e-08,
+      "shoe_r": 3.2591681389200256e-08,
+      "thigh_l": 6.192555282742916e-08,
+      "shin_l": 5.213378039585327e-08,
+      "shoe_l": 4.180354866774523e-08
+    },
+    "walk": {
+      "pelvis": 0.06421174600752978,
+      "torso": 1.1578086630194669e-07,
+      "head": 1.9648136483753434e-07,
+      "face": 2.0459938465460925e-07,
+      "hair": 2.011206398786035e-07,
+      "headwear": 2.232606067577351e-07,
+      "belt": 1.4617637288215988e-07,
+      "belt_pocket": 1.0099504933046145e-07,
+      "awl_sheath": 8.000000006891383e-08,
+      "back": 1.6258665047809967e-07,
+      "upper_r": 2.492413980552972e-07,
+      "lower_r": 1.4555923943053079e-07,
+      "grip_r": 1.183531775651818e-07,
+      "wax_dauber": 1.3273843733804646e-07,
+      "upper_l": 2.2806747777305662e-07,
+      "lower_l": 1.4100009019186473e-07,
+      "grip_l": 1.4112380995168766e-07,
+      "shoe_last": 9.872522431520777e-08,
+      "thigh_r": 7.810334610481509e-08,
+      "shin_r": 5.050903270406803e-08,
+      "shoe_r": 4.2902966008271706e-08,
+      "thigh_l": 6.692745509709582e-08,
+      "shin_l": 5.0446148226972273e-08,
+      "shoe_l": 3.830593540838241e-08
+    },
+    "stop": {
+      "pelvis": 0.06421174227558159,
+      "torso": 9.82056795215389e-08,
+      "head": 2.0328119155805292e-07,
+      "face": 1.3707993392232523e-07,
+      "hair": 1.9113708905298313e-07,
+      "headwear": 2.52860315263436e-07,
+      "belt": 1.5447500001375403e-07,
+      "belt_pocket": 8.124038400786884e-08,
+      "awl_sheath": 7.071067813638901e-08,
+      "back": 1.9007573536753755e-07,
+      "upper_r": 2.0531636460822946e-07,
+      "lower_r": 1.3286178126593808e-07,
+      "grip_r": 1.152446192455548e-07,
+      "wax_dauber": 7.798002803675509e-08,
+      "upper_l": 2.03370961364777e-07,
+      "lower_l": 1.1399075218905653e-07,
+      "grip_l": 1.254245058089408e-07,
+      "shoe_last": 9.453953800234045e-08,
+      "thigh_r": 6.887403757237066e-08,
+      "shin_r": 5.180806149179499e-08,
+      "shoe_r": 4.282125866641798e-08,
+      "thigh_l": 7.557837514119457e-08,
+      "shin_l": 5.706466799366164e-08,
+      "shoe_l": 4.354892587778074e-08
+    },
+    "turn": {
+      "pelvis": 0.04569346035334759,
+      "torso": 1.2736650868920728e-07,
+      "head": 1.837318541167325e-07,
+      "face": 2.15878804580151e-07,
+      "hair": 2.00924111525064e-07,
+      "headwear": 2.6356898095054755e-07,
+      "belt": 1.6464194716360234e-07,
+      "belt_pocket": 1.204159457256938e-07,
+      "awl_sheath": 8.062257744054933e-08,
+      "back": 1.915595626523656e-07,
+      "upper_r": 2.089041230972399e-07,
+      "lower_r": 1.5180584199692634e-07,
+      "grip_r": 1.3277028381067238e-07,
+      "wax_dauber": 1.0320004338509724e-07,
+      "upper_l": 1.9543498411449543e-07,
+      "lower_l": 1.330669583913332e-07,
+      "grip_l": 1.1601658765489435e-07,
+      "shoe_last": 1.1105381671582477e-07,
+      "thigh_r": 7.724773142375868e-08,
+      "shin_r": 6.293149703447809e-08,
+      "shoe_r": 4.0174440423477776e-08,
+      "thigh_l": 8.124748124468643e-08,
+      "shin_l": 6.304020077564371e-08,
+      "shoe_l": 4.3633876281744e-08
+    },
+    "inspect_welt": {
+      "pelvis": 0.04549208982966691,
+      "torso": 1.0445115569918772e-07,
+      "head": 2.156540480148223e-07,
+      "face": 2.2590834831797938e-07,
+      "hair": 2.1231234374141625e-07,
+      "headwear": 2.7858133876787336e-07,
+      "belt": 1.5589126620418935e-07,
+      "belt_pocket": 1.009950494403899e-07,
+      "awl_sheath": 7.071067813835162e-08,
+      "back": 1.6160968413960704e-07,
+      "upper_r": 1.956683308755192e-07,
+      "lower_r": 1.6596945888131114e-07,
+      "grip_r": 1.8906402115672863e-07,
+      "wax_dauber": 1.0900424120393244e-07,
+      "upper_l": 1.6815916807617128e-07,
+      "lower_l": 1.5964965917585644e-07,
+      "grip_l": 1.8742377877718048e-07,
+      "shoe_last": 1.0834717788889703e-07,
+      "thigh_r": 7.468822201531805e-08,
+      "shin_r": 5.5192569112053745e-08,
+      "shoe_r": 3.420884045324755e-08,
+      "thigh_l": 7.451831797720013e-08,
+      "shin_l": 5.151057048334743e-08,
+      "shoe_l": 3.847100825731302e-08
+    },
+    "buff_heel": {
+      "pelvis": 0.05729776740764081,
+      "torso": 1.046013872551056e-07,
+      "head": 2.187620933114998e-07,
+      "face": 2.1508291021248143e-07,
+      "hair": 2.1160465826372037e-07,
+      "headwear": 2.6447235519305274e-07,
+      "belt": 1.7623225077459474e-07,
+      "belt_pocket": 1.1045361016964611e-07,
+      "awl_sheath": 8.062257744054933e-08,
+      "back": 1.821241081819914e-07,
+      "upper_r": 2.112022967260912e-07,
+      "lower_r": 2.1018074893773253e-07,
+      "grip_r": 1.909532469814321e-07,
+      "wax_dauber": 1.0488505354987777e-07,
+      "upper_l": 1.9089361455580975e-07,
+      "lower_l": 1.4958005664316367e-07,
+      "grip_l": 1.9099386953020885e-07,
+      "shoe_last": 1.0932973103464904e-07,
+      "thigh_r": 3.955245918262335e-08,
+      "shin_r": 6.065438620796094e-08,
+      "shoe_r": 3.78729981015758e-08,
+      "thigh_l": 4.7368407355558344e-08,
+      "shin_l": 5.4257403693171874e-08,
+      "shoe_l": 3.4047648697844e-08
+    },
+    "turn_right": {
+      "pelvis": 0.04569346035334759,
+      "torso": 1.1705268495085368e-07,
+      "head": 2.0618120812711834e-07,
+      "face": 2.1498350718610844e-07,
+      "hair": 2.1091852351968492e-07,
+      "headwear": 2.731537711367353e-07,
+      "belt": 1.6539413786085197e-07,
+      "belt_pocket": 1.0049875626947257e-07,
+      "awl_sheath": 7.071067813638901e-08,
+      "back": 1.8160506107637802e-07,
+      "upper_r": 2.4750053284802915e-07,
+      "lower_r": 1.2897901738977528e-07,
+      "grip_r": 1.30809502634438e-07,
+      "wax_dauber": 9.162025243891689e-08,
+      "upper_l": 2.0571275962074406e-07,
+      "lower_l": 1.4941442337573634e-07,
+      "grip_l": 1.234206832104028e-07,
+      "shoe_last": 9.836253126409334e-08,
+      "thigh_r": 8.117130150763543e-08,
+      "shin_r": 4.984927048653146e-08,
+      "shoe_r": 3.7517933230998525e-08,
+      "thigh_l": 7.550408996857831e-08,
+      "shin_l": 6.83683125776942e-08,
+      "shoe_l": 3.58285702141958e-08
+    }
+  }
+}

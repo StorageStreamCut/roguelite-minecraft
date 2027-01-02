@@ -1,0 +1,5 @@
+Exact wider rig grid, all thigh/shin pieces, same inverse-affine, includes same-bone intervals. Columns clip side inner49 gap, central25 gap, axis gap, local t, offsetD, endpoints, bounding pieces. turn r worst same thigh_r knee→welted edge.
+turn r 0.087905 0.0 0.0 0.5625 [1.23   1.3125] 0.06471 0.15262 knee r welted edge r
+turn l 0.030371 0.0 0.0 1.1458 [-1.23    1.3125] -0.00511 0.02526 wool hose l knee l
+turn_right r 0.030371 0.0 0.0 1.1458 [1.23   1.3125] -0.00511 0.02526 wool hose r knee r
+turn_right l 0.019229 0.0 0.0 0.5 [-1.23    1.3125] -2e-05 0.0192 wool hose l knee l

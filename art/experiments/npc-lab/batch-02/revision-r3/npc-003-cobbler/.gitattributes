@@ -1,0 +1,11 @@
+* -text whitespace=cr-at-eol
+# Preserve exact frozen original source/receipt whitespace without mutation.
+/review/final-role-receipts/native-full-geometry-receipt-B.md -whitespace
+/source/geometry/B-export-cross-bone-rays.txt -whitespace
+/source/geometry/candidate-export-cross-bone-rays.txt -whitespace
+/source/geometry/native-baseline-geometry-return.md -whitespace
+/source/geometry/native-target-A-geometry-review.md -whitespace
+/source/geometry/native-target-B-geometry-review.md -whitespace
+/source/motion/generate_diagnostic.py -whitespace
+/source/native-stand/audit_native_motion.py -whitespace
+/source/native-stand/target_candidate.py -whitespace

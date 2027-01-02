@@ -1,0 +1,663 @@
+{
+  "npc": "LAB-003",
+  "status": "B_TARGET_NATIVE_EVIDENCE_READY_FULL_PENDING",
+  "ownerApproval": "NOT_GRANTED",
+  "identity": {
+    "scope": "isolated LAB-003 R3 candidate B only (R2 and previous source immutable); old files backed up; no client or server started",
+    "asset": "Ruta-R3-B-74af1c52",
+    "takeKeyPrefix": "Ruta-R3-B-74af1c52-",
+    "sourceBlendSHA256": "74af1c528654e4aac59d6608af546db8a36defb476e824fbc1b6b99704d5e41a",
+    "motionSHA256": "9cbe75a4228285b4251fcefb9e430ce0c665df2e70ef4325391ea26233a540de",
+    "poseSHA256": "e8df3537db5db69539b17d1cea5e7065ede262893ad53d196f8fa108cb9d4ea9",
+    "atlasSHA256": "d6f525af5485065d5230301a8fad4bf9c37e1dffe18b053637aa0537a1077825",
+    "jarSHA256": "ca23f46d784080ed8392dda81ce34b421785ba9c834d66ce03c03d4bc00323b9",
+    "previousFiles": {
+      "active.txt": "a1360ab4718a6f5a1f5a16d7218146e9031f0e9b808bcfd22ffa067f8cd145e0",
+      "take.json": "f27edb06d839be4dbd4b8b17b5f39b490c8d32cb3d0c6a4af9ca1467afcf12b5",
+      "client/mods/lastcitadel-0.1.0.jar": "ca23f46d784080ed8392dda81ce34b421785ba9c834d66ce03c03d4bc00323b9",
+      "server/mods/lastcitadel-0.1.0.jar": "ca23f46d784080ed8392dda81ce34b421785ba9c834d66ce03c03d4bc00323b9",
+      "client/config/iris.properties": "b645d90ebd112726f9168773ecb14b4dfa4e4bbb6a90c6412ee99a97508fa0c2",
+      "logs/close-client.signal": "bfe7a1f81613bab5de1914b19803a198bde6f34edbc2ced75aca10c0e035956b",
+      "logs/server.ready": "588b29c6fbd335f17233646b3b7efea3655e1be0b096d9e38c638b344a86d72d",
+      "logs/client.console.log": "32a4624462f48cf55ba830692ca696b1f3c083a6997adb76ece3a83808579815",
+      "logs/server.console.log": "284c4587785fe1b24a0ea79c76af2986cd8bbff736fa8fe263bf111f3ec8f324",
+      "evidence/client-process.json": "f00a7d0c88cafc650aa6a5feee4aaf016350d55016a6f2192a877a928ba40e1c",
+      "evidence/server-process.json": "2884d62ac6febc684c1136880ed938c2b45fecb98955550d0bec82c3c9bc37ef"
+    },
+    "plainShaderProfile": true
+  },
+  "targetIndexSHA256": "68f8e5c27706e544ab409cab2495dc8960a321c5c3b5d345878400c870ad3513",
+  "targetAuditSHA256": "5891d775525791ac3662534439752f2020d02841ecd9f049385e931d96a78055",
+  "footwearAuditSHA256": "28e87fb92068b912a3c377b586351734c7fd8c93397fde340166ed5c5200a587",
+  "supportAuditSHA256": "6c640d9f1982fa83edc29be1694956ec8efc9f3c501b99e3dc0de8eca5851fd1",
+  "gripAuditSHA256": "0799e1dbb665e7d0636471a529730715c9a69027e24d3318e79eec96a3cd66c3",
+  "targetTakeCount": 42,
+  "targetPngCount": 48,
+  "nativeTakes": [
+    {
+      "take": "Ruta-R3-B-74af1c52-ankle-brake-main-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "75c2dab67ed870850d7aedd6cccf85bf4af894de17e990917ecce79dfd1e0cdf",
+          "sourceSec": 6.6666667
+        }
+      ],
+      "identitySHA256": "6f1c5f136ce077dcb8455c15dc1977d253d629e20cf4c3050737c3eed893edf5",
+      "frameCSV": "0edcd232481b518bf1bda490a812de5fa636dddd2010495ade9a171953f9b0e9",
+      "serverCSV": "f7919e54c1ea557f31a4a3907956636154077854c36648860eaface193f5cca9",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-ankle-brake-main-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "fda7f32e5d7f5c1e8c8ecc2cdff90319938f56a20f691a0f6b773539d0091acd",
+          "sourceSec": 6.6666667
+        }
+      ],
+      "identitySHA256": "0d8b468a5cc1ff808df021dc4698ebfa17c053a0a2bf47ed87d40c6b2a4c5c0f",
+      "frameCSV": "db2ccfb1880467d3d0ab0faeb68add7d448888e896bddbccb80aa8e1c19a9872",
+      "serverCSV": "25b7f26a8eb02e66208bd86a4540254f9881af21687363c4fd8a83a22816b4e2",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-buff-contact-main-ruta-buff",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "ea3b063179bce3042230f83ef8b5e197dfbde4ec57d0b90c56cd0c1a61563dd0",
+          "sourceSec": 15.51
+        }
+      ],
+      "identitySHA256": "f790af94483f6d46c1e75e063c85166054ae2df34d15bae44321466d47034594",
+      "frameCSV": "ab6f2bc01a57a530b1f7ad8031918532fa3f795b27df2e63b17145a1856fad0f",
+      "serverCSV": "f5f4cc16161d3423593bcd59e3239c2f7962a8a3d6eb5c54cb53050e888f0f66",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-buff-pause-main-ruta-buff",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "7f18cea0fdc3bb4f2b87be590bb090f75df39bc7e27923595deedb5e0605fd00",
+          "sourceSec": 16.97
+        }
+      ],
+      "identitySHA256": "db5f15dc5c6db22f5ffaf426729bd8eaeb743894babe2cafbf737354fed61184",
+      "frameCSV": "04fee3492712ff3ca3eaff53f206eeb87c0ade9bc914a3fd53817f3274c73cd7",
+      "serverCSV": "cdf0fbc7b4c38ec593ca1dc63e14e301b500d9d680bbc816458b2d2b0fd902c4",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-former-boot-worst-main-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "196c56dd524b6cf65dc01092d5d7b68e3a58566503548f84b5626cddb15d0044",
+          "sourceSec": 8.208333333333332
+        }
+      ],
+      "identitySHA256": "dcfbbc06eb489dcb8927a455eda49ca5a11aec01df0dc5474751143b2fb5f9d2",
+      "frameCSV": "57f137562859248bef6198fc620762dbed03b0c0aeefb045587b8eb6aad3b860",
+      "serverCSV": "132717f9dc6cd1d4a0557fb7ad6a05bf6982f3193786fe2063cc2a631387395c",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-former-boot-worst-main-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "2f516a3b9c3149f617405ba11b9f64ee2def61d00f86ca42facb5f9d97d493db",
+          "sourceSec": 8.208333333333332
+        }
+      ],
+      "identitySHA256": "9e5cc44fd148466bde7a268610307098f63324d604210a9659c030cecf24db06",
+      "frameCSV": "e3a477040c1e9795379f496e6fb755f6c0a744d4229669497c8724560e9ff68d",
+      "serverCSV": "d80878cfd54ee65f3c5751b00e6a3d85266e09aede38fb5bda330358c9445bee",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-former-boot-worst-turn-right-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "4d684a7a059e72602f990547f37b6e1ef6f4eac62cdb8d98079556a295ea7567",
+          "sourceSec": 8.207333333333333
+        },
+        {
+          "name": "00002.png",
+          "sha256": "afe20e179ca2b5780fd8601adf6da38ad70fae931526bef8a723d4981bb7cfed",
+          "sourceSec": 8.208333333333332
+        }
+      ],
+      "identitySHA256": "5f8cb4a5dec08a545b1b83e9a91dc6790f330563b86a2d1c988e6e66a9140d52",
+      "frameCSV": "b44b4ada11d06b8cc1e0d52d9b239695426448c2fce8c10f5afc46983d75dfcf",
+      "serverCSV": "01c1ad576d5dcd524d6c5e757386d73db37bfd382d6d8e5da597f1d2f392601d",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-former-boot-worst-turn-right-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f8ab08103887aff8edc4ce2183a8b963566cdd9f2b09dbeb87b72d85aa7fb2c4",
+          "sourceSec": 8.208333333333332
+        }
+      ],
+      "identitySHA256": "395aa8543eb692d7c3582969087d9cd5e104caca8cf2a049179b0376eb839761",
+      "frameCSV": "4f7994d6f629d6eb4bfce8e7e21eef4e941591bc3053b56218de9f3201803d4b",
+      "serverCSV": "88c1888e55ddf9a815f910dadccef526507de0a822d75752ed6f27a4bfc74972",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-former-sole-worst-main-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "a4e697133f6c8700909d341d4a6fdb03ed1b6adeea532f7da67777f530bc1693",
+          "sourceSec": 8.770833333333332
+        }
+      ],
+      "identitySHA256": "1c990aa5d1d92f039686833cdf51f195c8b2fd855ed3e8b65633566b0e55a3dc",
+      "frameCSV": "d4495c71ad9b3d8183f08d7a2be220b3102696d6e31872e431b34144c71c5afe",
+      "serverCSV": "1cdf09a33b262c1cf153b512c636eee41c30adba282400af813ab61ff5b84fc4",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-former-sole-worst-main-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "0f5c91b3940be1d009dcb3b4b5c50ca8f017d0baa43d8dd6ef8dbae77d9cfbae",
+          "sourceSec": 8.770833333333332
+        }
+      ],
+      "identitySHA256": "928912a539f30d3ae5064047f3bb20c2f1c50fa809c1b3cf581c345966e7568b",
+      "frameCSV": "a536a2b2bf1e3eaa0b6352cc69469d0c20fd523ba59f264023824a5e8d45d443",
+      "serverCSV": "8df95727cf5f2064a7e630d355dc784fd408d50b2eae4ce4a2d20a39ba9540ea",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-former-sole-worst-turn-right-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "32721ff04c8170c3e81669b6ff2566a3aa3b628359d1ca0c8e74818c25ed241f",
+          "sourceSec": 8.770833333333332
+        }
+      ],
+      "identitySHA256": "c4b5d3e208580da08c4bd3ae653774aea944f53618f9db588a7bdeec55784475",
+      "frameCSV": "1dd9d2cb450410abef667f34ce117dea6f733dfef4def8779646823fffbd2cfe",
+      "serverCSV": "7638a01c1eb262784c273f2b231546206074203dab9991030f2f86be62ad6d59",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-former-sole-worst-turn-right-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "1d8be577fe9bf67b989a0d96f8b0739673061606bec983ede60a45c718c64266",
+          "sourceSec": 8.770833333333332
+        }
+      ],
+      "identitySHA256": "11b9ebc2f83954e7c4d11923a9b876c86172dbaea2f66622d3a26d1895d22ecf",
+      "frameCSV": "ff5f92a8cc2982d18194d3e2fdd3521ed4b3fd7842ea27e4f630f67f70fe8709",
+      "serverCSV": "d5b6a4a3c66500e0270080d558ad04824cdea0353e46fca03bb5bbf06a77f7f1",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-inspect-held-main-ruta-inspect",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "46023e6eda2d500e3168160e8cca09685deccaf12a575162db93cadbca35665c",
+          "sourceSec": 11.4999765625
+        },
+        {
+          "name": "00002.png",
+          "sha256": "46023e6eda2d500e3168160e8cca09685deccaf12a575162db93cadbca35665c",
+          "sourceSec": 11.5
+        }
+      ],
+      "identitySHA256": "6372ad1cf78b12f00db70608ff49c25b3440ff9febf02d5e47244112129e1c4d",
+      "frameCSV": "075b479206fa13f54a7bb86a1b3ff6fe82b87c2a3ff896a9c616f5eac90173c3",
+      "serverCSV": "1a36ab0df7376a0e0a12a90b847b1ab28a4e3673c306b1c80f1d7b805fde0792",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-l-walk-main-front",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "41f621d053cf7b84951c7e116825c09a46573df73cde62e82ff491ea72f5620e",
+          "sourceSec": 2.8541667
+        }
+      ],
+      "identitySHA256": "eade6b0a8674dacab5b2be6c6c5f0ce03fcdf1c854f1b9eec9ef604a8cf4a229",
+      "frameCSV": "eb047457b672bc414e343fc9b1d130ddbaa54b765d80453351851c79ed3587eb",
+      "serverCSV": "447045cbdd895a22c318c5938c72271bd730cebe1134c2ac467bb8db6a208d2c",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-l-walk-main-three",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "1f2994811c6bd67c94365f06aec392897f6d245899ae9574121b05141329b288",
+          "sourceSec": 2.8541667
+        }
+      ],
+      "identitySHA256": "9ffb3050a3caa72e3da31c266ea627ec62def7746f5093a43e01b679ee32a299",
+      "frameCSV": "c554ca4f176855ed57803d9a1205f6a41220e9f982f07d17e490a0e7b0d2b3b5",
+      "serverCSV": "4c020906536bd739854c3787233a2ca5c52c09f6c0ade775f7036fa35448eae0",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-r-walk-main-side",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "5ddff7d183fe83aff62507f6091e1101716ea875a6ad6d15c2b4170f13c175aa",
+          "sourceSec": 3.4791667
+        }
+      ],
+      "identitySHA256": "e2f6013837f0034adbd425869973bab892e747b3d5972eaac17721080294b93b",
+      "frameCSV": "3afd57ec0b29feda19cb34eacdd062ddf3af3dd3478bcd96343216036299f8a8",
+      "serverCSV": "349c53806bc3004117dd55b6e7c3f38bf88e4d69e4b5f3eadb3b97a85bf53b69",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-r-walk-main-three",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "32d9186bc5807a550166d7223206a4723b9b6ed9ece8a999dc2e91bd32f5f151",
+          "sourceSec": 3.4791667
+        }
+      ],
+      "identitySHA256": "aad15c32699c77c97335579ced8f93c92e1a224699d1bda657a0930365932111",
+      "frameCSV": "f9bf1480044f33f2f0253d849162ce9d8f2082ce88f9532f98c668893d221293",
+      "serverCSV": "e7a2cc061bb5fcb6a32a197d6289b43bb8b696d737f7d82d255517e2b48c5cd3",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-apron-main-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "6efef0292bdc3647a06b0bef7b6743fef6a681b499bb53e12ec6172edd1e40f3",
+          "sourceSec": 7.8115
+        },
+        {
+          "name": "00002.png",
+          "sha256": "7409284df9bfbff65f50d76b48205e00ca2cb0d3b05e67cd4c78adb9f428ec56",
+          "sourceSec": 7.8125
+        }
+      ],
+      "identitySHA256": "d77edb42bb17a12193a7c24c0eb11f415bf3b0024cb843d7d88141ce1deaf8b6",
+      "frameCSV": "f9f98fbbeccbd5fb706b54aa45c50524df01cf1514aa57bdf1d5c8ebd3a023ff",
+      "serverCSV": "a74da1163466b1618ee36c433d2e4c20620dea0ee31e8590b848132dd1c2c785",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-apron-main-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "10333ea73efb97863ab592da5b5b835a7e5d964b11d22cb9c2da888e023d7131",
+          "sourceSec": 7.8125
+        }
+      ],
+      "identitySHA256": "78815873318c0a548efba3f67e2b48fc7aa071b844c62ae2506c3b2f1fa657ea",
+      "frameCSV": "299794bbd81ffc75ca558a675af46f3ccbdb1a43cb25fb6457fbb41bf0efb7ff",
+      "serverCSV": "c16dd38297d3f33d98beb452103759ea47e3c85f10d75f896c229bd92bcf263f",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-apron-turn-right-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "2cc38ea0793b3a1c59ab02ce2e2e9b6761e73c324a8b1d6b9916e5cfb819285c",
+          "sourceSec": 7.81228125
+        },
+        {
+          "name": "00002.png",
+          "sha256": "7c4b0f9cd2396cb0bb109d50f22a0371d135d47611b9fa75e5f9b1ac6162ed18",
+          "sourceSec": 7.8125
+        }
+      ],
+      "identitySHA256": "cf134773d08be77bae50223300a4d771faef1a0409b97e0db6d86a5c287a9994",
+      "frameCSV": "6261a97857c38fda69dc4c8ceac4660aa1d5e6c268ed5c38cec62860e01238df",
+      "serverCSV": "daf19cc203f1f19a648543c3b7d3fed1b261386da69635e32fe3d3f2613f096a",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-apron-turn-right-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "afca4384d54b60d3b497841a7b6e10c797413d9e08f55259ed2c3194f71231f7",
+          "sourceSec": 7.8125
+        }
+      ],
+      "identitySHA256": "23dd1d253416fd59e32be842fbbb9aa34875cd79d038b2b1120be0e111dbfd44",
+      "frameCSV": "4a0f58a7ff9284ffcf48990f1eda4774654283c773d14d753048096d042edc01",
+      "serverCSV": "eb10d6099890bc3a4db03721755aa8dbf30c4c3c4b34feebc70065aa8c589437",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-inner-main-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "a3bc9387654a8a3cf5ba3020c61cfb362d61f8e2820ae1b9e62d5ba29cef56bf",
+          "sourceSec": 7.75
+        }
+      ],
+      "identitySHA256": "06f60694b83641d2e81b5caf5b2eb717761c230e04f176c1242435910812f62c",
+      "frameCSV": "99772b107728bde8508b8be9aca4d6d0e8cfc247824a9cdfceea3cc91c65cad5",
+      "serverCSV": "74c93e8b026997259bc060e1f3ce59f150a6e9acdcbcdde0207bae5378d5cc96",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-inner-main-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f096fbd565b1de1ba24ea8f1e9d8b703e7352fd93c86ad125684c13b3072edd7",
+          "sourceSec": 7.75
+        }
+      ],
+      "identitySHA256": "dd3fde5774e567ae72fd6c8c6e0b8032d000cde76f84620fc99123e401be88a9",
+      "frameCSV": "282de7a76e38598d7c490b1d764f3528af46895d67e7ecb880fe20deea591599",
+      "serverCSV": "7c40db38abea19d35153e36035e04dee76e514ce1aa082806922c2e0a4a831eb",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-inner-turn-right-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "2142326d2f9c632ea42653bfe1c2cc13e595c0850d68bc49f7fbea60e186a8c0",
+          "sourceSec": 7.75
+        }
+      ],
+      "identitySHA256": "8d927e4efa78324af037af6c16e7dd41d5a04f7a2bdcab329b0180da6d30e6df",
+      "frameCSV": "5eecca3650eb0ef75ec63516cb33519c99d9a65abf9af1a3bf8536a82603892b",
+      "serverCSV": "1a7b5ba2b865e1643a43a50eb16bc927bae2364e89502a1c9d9252c4d0326dc9",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-inner-turn-right-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "bd16c48be22d0734d949e2fcb419c6fe1aa583f28e37a8ccbc4eef66084a8765",
+          "sourceSec": 7.74929296875
+        },
+        {
+          "name": "00002.png",
+          "sha256": "70d8d7415e0c079b8dbfaf27832a09e5d40383c74f6a65ef0aaedded3223629d",
+          "sourceSec": 7.75
+        }
+      ],
+      "identitySHA256": "b977263f651414aa2e0a520f7276a515d8caeb5d079f65fc52bcbca924b51911",
+      "frameCSV": "f7a178d1a0b8fb5274e8c8e650a43933839ef9b571ccf6aa1135084297749358",
+      "serverCSV": "10e4f936544be89a7cbca148aef466699658892f3e2a0887337d4c43281638c7",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-opposite-main-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "958574d122477ef90050a64633541eca2cddae67dd698dc3f13c6f01ce09cf6b",
+          "sourceSec": 8.395833333333332
+        }
+      ],
+      "identitySHA256": "595bcf5d85b87afe9b45f538f58fb56472a8c237bad319dcaf02f3abe7ad781a",
+      "frameCSV": "e2f18dfe608c22671a388753c18b1d8dcf9489dc051ec88ecdfc44515d94d240",
+      "serverCSV": "73be01fc7e09319100893cf6251bdf26ae9ce3def35608a578a28cfd65378374",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-opposite-main-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "f0bb54b92208e70be11bcde94a62c0fd53ca2666a9643cda78e46055aeae055e",
+          "sourceSec": 8.395833333333332
+        }
+      ],
+      "identitySHA256": "abffb404273c9d40d5bcd7e067390d762044d9571f246467e51773d1bda0a25e",
+      "frameCSV": "c5307a37c058f77fc0153529fac8a50f7634c760e27fa492950b1128f8e2e89c",
+      "serverCSV": "8d4c9c4282a821333e49d2e6c4dfe59dd014407ffb5f2f7eccc9c41a06c17227",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-opposite-turn-right-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "457a3d028a369518dfdd945653d3c9ebcf5e88a0945aace2296fdebb92137a17",
+          "sourceSec": 8.395833333333332
+        }
+      ],
+      "identitySHA256": "1fdd225909e9b5e135c9ab42d3367a861b942db14f085c07331a7907ce73acf7",
+      "frameCSV": "ae1cacf26d10b6359316b639f8dc9c7f5d486a27e1db0d302eb77783e7a1127a",
+      "serverCSV": "997ed77ece7d47acfc92a3e4e959241c85eb7586091e1efb17058bf2c65f8c56",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-knee-turn-opposite-turn-right-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "8fb8fc7039923ac7f6109b38438e073d829f97c7c166cd7b33ce58524f743cb8",
+          "sourceSec": 8.395833333333332
+        }
+      ],
+      "identitySHA256": "ea8c333edf232204dcde2c26b9320d7963aedbdc06f5d3d6215883cfe2160dae",
+      "frameCSV": "26d03fd3d997a530d7d0c7c3b9119144409c76aa69dbf0a79bdefbaf377d8030",
+      "serverCSV": "2f14f462f664eac7bb44a47b0243d666c14e42af6f5e50786f8c311c2df0dbb7",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-new-minimum-main-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "49888a51308c28f7e27a4e562ab0981b20c3331ecb9c7d3f24d11e5d0cb40373",
+          "sourceSec": 8.083333333333334
+        }
+      ],
+      "identitySHA256": "4be74f618a663aef86e0a416ff8b24bbbd0a97f280e9dab066c7bfa8bc4eb3be",
+      "frameCSV": "0515dd22339c30813fab3808496ba114fb6fe1cf981bdcac1c9e1fb4d4a14aba",
+      "serverCSV": "2abde1f21ec8414ae6e4d0afaedbea2caac84b1ba6fa7305f308a30679d5fc4b",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-new-minimum-main-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "caddf7e7622ebf1ec1b31f3ac393c43bc88c543b0c33a0f0cce774740dec289e",
+          "sourceSec": 8.083333333333334
+        }
+      ],
+      "identitySHA256": "54d8cfb83920e66659800e90edd23159a81831425f06c69a26698ae0375e505b",
+      "frameCSV": "00b179a08f25004638839c894736baa2c1badb903e632731a93baf282402dcfd",
+      "serverCSV": "8f3af7f2778cb5d2767183123a869855f1727762e6f2127e766d055de2d63f33",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-new-minimum-turn-right-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "46e1550e0ea48404adfddcb2a582d50abdac32b6cbe43f81eeaee8683dcce7f0",
+          "sourceSec": 8.083333333333334
+        }
+      ],
+      "identitySHA256": "650f0a4ab0dd057a691cdf95a5879d2255c47a8902e8fa59c37a9a4c3b6a5f5a",
+      "frameCSV": "800b4b1922feff9c86707cee2f38d9a3566ad32a541ddca0766620252d243f9a",
+      "serverCSV": "12a42882618d3e42b5b872da1a1a2adc906c65a31157f56b269c30eaeb8b4fc5",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-new-minimum-turn-right-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "155c5f8de19294d40c733a9ae5d1b7c5a47368cec76275d36411b1a07a0276e6",
+          "sourceSec": 8.082333333333334
+        },
+        {
+          "name": "00002.png",
+          "sha256": "3ab0c42581f3ea5e7353e6f83540d9fd505aec94d5cbf2cd74a9a7b616314281",
+          "sourceSec": 8.083333333333334
+        }
+      ],
+      "identitySHA256": "caa93af3cd7b10626dc10ced9b6d0de80c743707fe6a5ae4e4fbc2a2837a8e67",
+      "frameCSV": "bf263ec7e1ee8b7ad17473dd1a70aeaa03eb99a8c4941e6b2fe621006a1df5cc",
+      "serverCSV": "5b6847813266c4fb4c4e3a7ae57d3e9d4e09a081c73367bcbc2c0db85bf0a1bd",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-ankle-main-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "a875326ef79798c525b139fd96abb22939d1b305f29e362f17f69917d3ef56e7",
+          "sourceSec": 8.520833333333332
+        }
+      ],
+      "identitySHA256": "01b6e3a8edeed2b9d51ef72aff18594c18282bb40f21fc10478f406e5c713dbb",
+      "frameCSV": "9bdfb93c7eb309bd19cfae18cff4289fed657debda3193b303884e4f4eb73c43",
+      "serverCSV": "48a70d36b37c9c1f2020689d6266363569ab899d2a4e189127f6f19053364665",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-ankle-main-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "aa98e88e63f170645db56e343df6d2454a2ff70c8ad13cc47e310464f5453d61",
+          "sourceSec": 8.520833333333332
+        }
+      ],
+      "identitySHA256": "65635fe8c8e74bf7d455f286524812cd6b2f57f6bc2f2b6648cfb2d217538745",
+      "frameCSV": "050738b21aaea8c8561217bfdf95bdd2625a5b96f323528ac075c0ca111a9327",
+      "serverCSV": "b5d0aa8fc66acfeb2830860d3bb55f4f5f8524ff72b0dddfe989630b523a06fc",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-ankle-turn-right-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "dfdd3426c22c3b43bc9c7f60cdca68c59206d9186c6b5b5e8e6bd4fffa68ac83",
+          "sourceSec": 8.520833333333332
+        }
+      ],
+      "identitySHA256": "c640a7ea5e096ae613182c11fdc1bfe50dc70238f472ff01a51eeb6e4c8ddc28",
+      "frameCSV": "f69257aa234aaf200c6591e1bd1bfa8137686c0498358f83794245a122cd7f76",
+      "serverCSV": "0eca139ff6e15151cccef04e3240facbb90a70f70445d600f32e648e0905ae63",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-ankle-turn-right-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "435d01d1310830677e94f70367c65c6e56164ba917700dfc6c418cfc7ad58a0a",
+          "sourceSec": 8.520833333333332
+        }
+      ],
+      "identitySHA256": "15b5ff9d1adf36823d487939dd894dfd9a08de5dde2eae90a071bd9530da3f91",
+      "frameCSV": "0fcff684e461118b99dc137f765b4efad486be6d68895e6b22f33f412a6a5291",
+      "serverCSV": "330f2aa106018eca85a9728a8a16d522288b9476fcfae2e6e08d16fbcf046e3f",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-opposite-main-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "cfaf17756796c09c0c66a96bbf2532f844ccc3ec255b58cba7f2d746079a0edf",
+          "sourceSec": 8.3125
+        }
+      ],
+      "identitySHA256": "d75fdb54fc63d1ebc10969a405131ef1dd4012a9934e3dcec3ea29839411b4ef",
+      "frameCSV": "3453b5af2215d53481afa71d076bcb866ccc286a178208289e870cff24da1775",
+      "serverCSV": "7fdddf27fd3b9596d2a1fe8d493e84a97536f5b0153b424bdc3cdc33ec31ef94",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-opposite-main-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "c526bc89f551a6ed4b95167c30b27d56c9067e1e6393e84329fdf1528f3e697b",
+          "sourceSec": 8.3125
+        }
+      ],
+      "identitySHA256": "2ff4aa3e35f7687d36531ff5aa1bdd75cea833d8b2779a512d5a8719b3085ef2",
+      "frameCSV": "98946aa7577bebba6892bfbfc4ae18fc089836cc8ab5df848cc0262e19fc3089",
+      "serverCSV": "f547151376d1a7e70b5d473552004068c53c3d7aaa3fb3b84157f6bdd5d60512",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-opposite-turn-right-feet",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "6b69187c50209c3585de7d93f0312fd47a25cfa5c04c7f3f72324b473c764f82",
+          "sourceSec": 8.3125
+        }
+      ],
+      "identitySHA256": "3553f52d672f32fe9f416ef68c223a1aaec37a0b7b792e26d28e256c1327811c",
+      "frameCSV": "aa1ef99784ca9b60065aec3a0dc6eb3bf7ef4a1d337a6a9438ceac5d032de151",
+      "serverCSV": "cb6b94bb4c63872c701d68914ef14c7fccead267daa4f56d2c3273e648062f36",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-prior-opposite-turn-right-ruta-feet-detail",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "26351e97c527d61b84b7475d82dc37d0ec0f8559be0d35176e642d8b8d2a5a8f",
+          "sourceSec": 8.3125
+        }
+      ],
+      "identitySHA256": "bc0383cbc9e65d56d2d88427f8165aa8fe08ca6f684eb7c43da099d906f4f5f6",
+      "frameCSV": "8c4fe50f245e16e0c67fcb17186b0f875a9b103e5903d4072a69f2bb8586f7bc",
+      "serverCSV": "1aaacb9774109d3398d2514c00b96dcc49c9e3d5f5b19c531df83a4b2e106ac8",
+      "nativeRGBAEqualsDecodedPNG": true
+    },
+    {
+      "take": "Ruta-R3-B-74af1c52-warmup",
+      "frames": [
+        {
+          "name": "00001.png",
+          "sha256": "bc938b5dd52a2fdfda3084bcf383211a9593fb7cc997b693465dcc2ce274cc59",
+          "sourceSec": 0.05390625
+        }
+      ],
+      "identitySHA256": "ed515e4b453493f22892ac5a59e85976d3fae7b912422dbbeae51a7a9055f02e",
+      "frameCSV": "4ba4765c653c8886d521afc46271ff7578e872d54f7d4b4d00b3728198662b95",
+      "serverCSV": "da7da9454a8cfa3e04f0de07b374ae92f23ae1319ca7dd6d6168a04b0921e9b7",
+      "nativeRGBAEqualsDecodedPNG": true
+    }
+  ],
+  "capturedRuntimeLogs": {
+    "B-target-runtime-records/evidence/client-process.json": "7f8ab04b8bc4fa8f29b6fec293fdd4733708175296d8728612f8d711299e3085",
+    "B-target-runtime-records/evidence/server-process.json": "ba44f52c3d811a4191f64a1f1c04bb97f028a78f5add2197e554807d5a38aa59",
+    "B-target-runtime-records/logs/client.console.log": "27feb809d7cda63b87817d3edcdd66d1e943f7404039335d14f1e06c8378f824",
+    "B-target-runtime-records/logs/server.console.log": "8b07a5cd450c9249687085618fa2ff2430736f8a2314c72269baccd4fb679d16"
+  },
+  "runtimeStatus": "isolated server24076/client22836 held for authorized full after visual GO; no full yet"
+}

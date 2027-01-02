@@ -1,0 +1,398 @@
+{
+  "scope": "exact runtime shoe geometry SAT source-space; no projection-based collision inference",
+  "poseSHA256": "85bf1aeea0868f0b929dfa9e552d3124635665d40a8b100bcf5042a3b733fdcb",
+  "results": {
+    "start": {
+      "samples": 121,
+      "intersectingSamples": 0,
+      "worst": {
+        "localSec": 0.9166666666666666,
+        "nearestSAT": [
+          0.029168323847715734,
+          "welt r",
+          "welt l"
+        ],
+        "intersectionCount": 0,
+        "maxPenetrationSAT": 0.0,
+        "floor": {
+          "r": 0.00016039630307072839,
+          "l": -2.0150546905531308e-05
+        },
+        "badPairs": []
+      },
+      "exactNativeTargetTimes": []
+    },
+    "walk": {
+      "samples": 151,
+      "intersectingSamples": 0,
+      "worst": {
+        "localSec": 0.6666666666666666,
+        "nearestSAT": [
+          0.029166856079227588,
+          "welt r",
+          "welt l"
+        ],
+        "intersectionCount": 0,
+        "maxPenetrationSAT": 0.0,
+        "floor": {
+          "r": -5.229915112035105e-05,
+          "l": -4.26841724020105e-05
+        },
+        "badPairs": []
+      },
+      "exactNativeTargetTimes": []
+    },
+    "stop": {
+      "samples": 121,
+      "intersectingSamples": 0,
+      "worst": {
+        "localSec": 0.30833333333333335,
+        "nearestSAT": [
+          0.029139749238413143,
+          "welt r",
+          "welt l"
+        ],
+        "intersectionCount": 0,
+        "maxPenetrationSAT": 0.0,
+        "floor": {
+          "r": -1.7449356987162655e-05,
+          "l": 0.04982662624718214
+        },
+        "badPairs": []
+      },
+      "exactNativeTargetTimes": [
+        {
+          "localSec": 0.4166667,
+          "nearestSAT": [
+            0.03587074239057268,
+            "vamp r",
+            "welt l"
+          ],
+          "intersectionCount": 0,
+          "maxPenetrationSAT": 0.0,
+          "floor": {
+            "r": -6.096149819634837e-06,
+            "l": 0.08742735487546294
+          },
+          "badPairs": []
+        }
+      ]
+    },
+    "turn": {
+      "samples": 271,
+      "intersectingSamples": 121,
+      "worst": {
+        "localSec": 0.9583333333333334,
+        "nearestSAT": [
+          -0.05349245548689251,
+          "vamp r",
+          "toe cap l"
+        ],
+        "intersectionCount": 16,
+        "maxPenetrationSAT": 0.05349245548689251,
+        "floor": {
+          "r": -2.2694699181209673e-06,
+          "l": 0.008213365797070184
+        },
+        "badPairs": [
+          [
+            -0.05349245548689251,
+            "vamp r",
+            "toe cap l"
+          ],
+          [
+            -0.04388159504037123,
+            "vamp r",
+            "vamp l"
+          ],
+          [
+            -0.04184471440561904,
+            "toe cap r",
+            "toe cap l"
+          ],
+          [
+            -0.03140274737832697,
+            "toe cap r",
+            "vamp l"
+          ],
+          [
+            -0.030274573864949642,
+            "toe cap r",
+            "welt l"
+          ],
+          [
+            -0.023581112771861028,
+            "vamp r",
+            "welt l"
+          ],
+          [
+            -0.01937753263612295,
+            "welt r",
+            "welt l"
+          ],
+          [
+            -0.01702532764253962,
+            "welt r",
+            "fore sole l"
+          ],
+          [
+            -0.013991313216206832,
+            "welt r",
+            "toe cap l"
+          ],
+          [
+            -0.011772088985259546,
+            "fore sole r",
+            "fore sole l"
+          ],
+          [
+            -0.010922009658169217,
+            "vamp r",
+            "instep l"
+          ],
+          [
+            -0.009475746515594047,
+            "instep r",
+            "vamp l"
+          ],
+          [
+            -0.006524574577061473,
+            "toe cap r",
+            "fore sole l"
+          ],
+          [
+            -0.004771657675425287,
+            "instep r",
+            "instep l"
+          ],
+          [
+            -0.004541098913611423,
+            "instep r",
+            "welt l"
+          ],
+          [
+            -0.002008789005112095,
+            "welt r",
+            "vamp l"
+          ]
+        ]
+      },
+      "exactNativeTargetTimes": [
+        {
+          "localSec": 1.0625,
+          "nearestSAT": [
+            -0.024740065477513958,
+            "vamp r",
+            "fore sole l"
+          ],
+          "intersectionCount": 5,
+          "maxPenetrationSAT": 0.024740065477513958,
+          "floor": {
+            "r": -2.4602577089999998e-06,
+            "l": 0.0524994796150572
+          },
+          "badPairs": [
+            [
+              -0.024740065477513958,
+              "vamp r",
+              "fore sole l"
+            ],
+            [
+              -0.019061898983386963,
+              "toe cap r",
+              "fore sole l"
+            ],
+            [
+              -0.01598878080951928,
+              "vamp r",
+              "welt l"
+            ],
+            [
+              -0.008766001627414963,
+              "vamp r",
+              "toe cap l"
+            ],
+            [
+              -0.003077007062075185,
+              "toe cap r",
+              "welt l"
+            ]
+          ]
+        },
+        {
+          "localSec": 1.2708333,
+          "nearestSAT": [
+            0.015263511083738928,
+            "vamp r",
+            "welt l"
+          ],
+          "intersectionCount": 0,
+          "maxPenetrationSAT": 0.0,
+          "floor": {
+            "r": -1.394892645614615e-06,
+            "l": 0.06778806607268524
+          },
+          "badPairs": []
+        }
+      ]
+    },
+    "turn_right": {
+      "samples": 271,
+      "intersectingSamples": 121,
+      "worst": {
+        "localSec": 0.9583333333333334,
+        "nearestSAT": [
+          -0.05349246684591205,
+          "toe cap r",
+          "vamp l"
+        ],
+        "intersectionCount": 16,
+        "maxPenetrationSAT": 0.05349246684591205,
+        "floor": {
+          "r": 0.008213363319803907,
+          "l": -2.2815736657880057e-06
+        },
+        "badPairs": [
+          [
+            -0.05349246684591205,
+            "toe cap r",
+            "vamp l"
+          ],
+          [
+            -0.04388159652050211,
+            "vamp r",
+            "vamp l"
+          ],
+          [
+            -0.04184471573405337,
+            "toe cap r",
+            "toe cap l"
+          ],
+          [
+            -0.03140274420990255,
+            "vamp r",
+            "toe cap l"
+          ],
+          [
+            -0.030274571161752403,
+            "welt r",
+            "toe cap l"
+          ],
+          [
+            -0.023581119943032997,
+            "welt r",
+            "vamp l"
+          ],
+          [
+            -0.019377534987073643,
+            "welt r",
+            "welt l"
+          ],
+          [
+            -0.017025335258664766,
+            "fore sole r",
+            "welt l"
+          ],
+          [
+            -0.013991315420641977,
+            "toe cap r",
+            "welt l"
+          ],
+          [
+            -0.011772091186184285,
+            "fore sole r",
+            "fore sole l"
+          ],
+          [
+            -0.010922026330348878,
+            "instep r",
+            "vamp l"
+          ],
+          [
+            -0.009475759058537064,
+            "vamp r",
+            "instep l"
+          ],
+          [
+            -0.006524571904663559,
+            "fore sole r",
+            "toe cap l"
+          ],
+          [
+            -0.004771670010425319,
+            "instep r",
+            "instep l"
+          ],
+          [
+            -0.004541105729750708,
+            "welt r",
+            "instep l"
+          ],
+          [
+            -0.0020087915750570604,
+            "vamp r",
+            "welt l"
+          ]
+        ]
+      },
+      "exactNativeTargetTimes": [
+        {
+          "localSec": 1.0625,
+          "nearestSAT": [
+            -0.024740063111141977,
+            "fore sole r",
+            "vamp l"
+          ],
+          "intersectionCount": 5,
+          "maxPenetrationSAT": 0.024740063111141977,
+          "floor": {
+            "r": 0.052499438850760395,
+            "l": -2.4226256778e-06
+          },
+          "badPairs": [
+            [
+              -0.024740063111141977,
+              "fore sole r",
+              "vamp l"
+            ],
+            [
+              -0.019061990386366877,
+              "fore sole r",
+              "toe cap l"
+            ],
+            [
+              -0.015988874838456443,
+              "welt r",
+              "vamp l"
+            ],
+            [
+              -0.008766098472837103,
+              "toe cap r",
+              "vamp l"
+            ],
+            [
+              -0.0030770989910724883,
+              "welt r",
+              "toe cap l"
+            ]
+          ]
+        },
+        {
+          "localSec": 1.2708333,
+          "nearestSAT": [
+            0.015263494896358901,
+            "welt r",
+            "vamp l"
+          ],
+          "intersectionCount": 0,
+          "maxPenetrationSAT": 0.0,
+          "floor": {
+            "r": 0.06778806587645543,
+            "l": -1.3340141394798044e-06
+          },
+          "badPairs": []
+        }
+      ]
+    }
+  }
+}
