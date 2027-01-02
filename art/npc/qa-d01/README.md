@@ -4,14 +4,13 @@
 
 ## Применение в чистой интеграционной копии B
 
-После согласования сверьте `rev-parse` с SHA реализации из [checkpoint D](../../../docs/handoff/agent-d.md). Команды ниже для Git Bash. Выполнять из корня интеграционной копии, `D` — путь к соседней LastCitadel-D с этой передачей. Если проверка патча не прошла, остановиться и сверить базу.
+**APPROVED** · 02.01.2027 · [Решение владельца и SHA реализации](../../../docs/handoff/agent-d.md). Команды ниже для Git Bash. Выполнять из корня интеграционной копии, `D` — путь к соседней LastCitadel-D с этой передачей. Если проверка патча не прошла, остановиться и сверить базу.
 
 ```bash
 D=../LastCitadel-D
 git status --short
 git fetch origin feature/npc-art
-fix=$(git log -1 --format=%H FETCH_HEAD -- art/npc/qa-d01/B-b03deee.patch)
-git rev-parse "$fix"
+fix=8ced3207e13cc8c4b3aeeacf116006a64c162fa0
 git apply --check "$D/art/npc/qa-d01/B-b03deee.patch"
 git apply "$D/art/npc/qa-d01/B-b03deee.patch"
 geo=src/main/resources/assets/lastcitadel/figures/npc

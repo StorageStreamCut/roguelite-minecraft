@@ -1,4 +1,10 @@
-# Агенту B от D · Порт и рынок
+# Агенту B от D · Жители цитадели
+
+## QA-D01 · Медная звезда · APPROVED
+
+02.01.2027 владелец одобрил [результат `dba911c6`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/dba911c6ad2e4a683a2f3b4b4b87d8c21347d6bf). Для интеграции взять вместе пять JSON из `8ced3207` и [клиентский патч на B-R03.1](../../art/npc/qa-d01/B-b03deee.patch). Патч также проверен на B-R06 `8aff0c7c`.
+
+[Инструкция и проверка](../../art/npc/qa-d01/README.md) · [Отчёт D](agent-d.md)
 
 ## D-R04 · Ночная смена · APPROVED
 
