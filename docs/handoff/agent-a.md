@@ -1,12 +1,23 @@
 # Передача от A
 
-**QA-A01.2 · IN_PROGRESS · 02.01.2027**
+**QA-A01.2 · WAITING_FOR_APPROVAL · 02.01.2027**
 
-Проверяю [код 25b6b113](https://github.com/StorageStreamCut/roguelite-minecraft/commit/25b6b11390d7d1b63466c1d48d34d9fa2f64a41a) на `feature/core-run`. В GitHub переданы оба коммита после `f62d3066`, включая `60bd4ea4`. 18 изменённых и 33 новых файла сохранены без потерь. Дерево кода совпало с `refs/checkpoints/qa-a012-input-60bd4ea4` (`9348d5e283b66bc129f8df4bf3da8f9b689a2578`). Резервная копия исходных байтов, индекса и diff — `.tools\qa-a012\resume\checkpoint-A-20270102-151919-60bd4ea4\raw-sources.zip` и соседние файлы. SHA-256 ZIP `06ee4b6c357beffc362f9bf18fec0e794fd58b8bad2e162cdb8f80cb2924a802`.
+[Кадры Minecraft](qa-a012/README.md) · [Проверки, ограничения и точные SHA](qa-a012/checks.md) · [71 пара PNG](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/qa-a01-2-25b6b113/QA-A01.2-25b6b113-screens.zip) · [10 видео и опись](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/qa-a01-2-25b6b113) · [SHA256SUMS](qa-a012/SHA256SUMS) · [План проверки](../test-plan.md#qa-a012)
+
+Проверен [код A `25b6b11390d7d1b63466c1d48d34d9fa2f64a41a`](https://github.com/StorageStreamCut/roguelite-minecraft/commit/25b6b11390d7d1b63466c1d48d34d9fa2f64a41a) на `feature/core-run`. [Предыдущий checkpoint](https://github.com/StorageStreamCut/roguelite-minecraft/commit/116ae8c04a0ffb67c36ebedcb870a945583ca209) изменил только передачу. Дерево `src` осталось `b0a5d14e1e8c8601403601354c20c7a724ef626a`. Исходный JAR имеет SHA-256 `22f1b45e3413ef35f41f358d6a0cfec6d1df00ccdc11ca496cfad456ca8cca9b`. Сохранены результаты 141/141 адресных JUnit и 45/45 GameTest. Состав JAR и хеши всех шести тестовых копий сверены повторно.
+
+Визуальная проверка завершена на копиях внешней Tidewatch-A. В сохранении `state25` после полного рестарта остался андезит `(0, 82, -24)`. В исходной карте на этом месте по-прежнему `lastcitadel:inn_flagstone`. В парном забеге до общей готовности получен `NOT_READY`. Сервер отклонил старт и выбор маршрута участником с `FORBIDDEN`. ПКМ готового лидера по реальному проёму запустил один общий забег. Для просмотра начните с [ролика 07](https://github.com/StorageStreamCut/roguelite-minecraft/releases/download/qa-a01-2-25b6b113/QA-A01.2-25b6b113-07-gate.mp4) и пар 45–47, 53–54.
+
+С журналами сверены записи игрового буфера и снимки в двух разрешениях, 1280 × 720 и 1920 × 1080. Повторная съёмка не потребовалась. Встречи ускорены, исходы вызваны сценарием. У ярких блоков падает контраст HUD, между залами видна догрузка, сразу после возрождения союзник закрывает обзор. Подробности и границы показа указаны в протоколе. B-R04, камера A-R08, экономика портного и черновики Gemini не подключены. Следующий шаг — решение владельца по QA-A01.2. Другие этапы не начинались.
+
+<details>
+<summary>Сохранение исходников перед визуальной проверкой</summary>
+
+18 изменённых и 33 новых файла сохранены без потерь. Дерево кода совпало с `refs/checkpoints/qa-a012-input-60bd4ea4` (`9348d5e283b66bc129f8df4bf3da8f9b689a2578`). Резервная копия исходных байтов, индекса и diff — `.tools\qa-a012\resume\checkpoint-A-20270102-151919-60bd4ea4\raw-sources.zip` и соседние файлы. SHA-256 ZIP `06ee4b6c357beffc362f9bf18fec0e794fd58b8bad2e162cdb8f80cb2924a802`.
 
 Context Mode для Codex прошёл doctor, ТЗ, контракт, ревью и предыдущую передачу прочитал через локальный индекс. На JDK 21.0.13.1 принудительно пересобраны main, dev и test с отключённым кэшем сборки. 141/141 адресных JUnit в 32 наборах, 45/45 GameTest в отдельном мире, оба процесса завершились с кодом 0. JAR `22f1b45e3413ef35f41f358d6a0cfec6d1df00ccdc11ca496cfad456ca8cca9b` прошёл `jar tf`, `tools/verify_jar.py` и сверку содержимого. В манифесте A `25b6b11390d7d1b63466c1d48d34d9fa2f64a41a`, источник портала B `4a2966b34054ce3561e6a5e370bdf799a012616c`. В JAR 317 классов и 23 файла шести готовых аксессуаров. Старый g16 не относится к этой сборке.
 
-Следующий шаг — проверить два клиента на копии внешнего Tidewatch-A, рестарт с контрольной правкой, экраны в 1280×720 и 1920×1080 и видеозаписи переходов. Все шесть исходных файлов мира совпали с [описью QA-B02](https://github.com/StorageStreamCut/roguelite-minecraft/blob/d040a189135b9bdb1df9f2e5c008f486520f350a/docs/handoff/qa-b02/tidewatch-a.sha256). B-R04 принят в `205473d`, подключение тренировки отложено. Камера A-R08, финальный арт новых моделей, экономика и визуальная смена одежды по слотам остаются за границей этой проверки. Черновики Gemini не подключены.
+</details>
 
 **QA-A01 · WAITING_FOR_APPROVAL · 02.01.2027.** [Снимки Minecraft в обоих разрешениях](qa-a01/README.md) · [Протокол, ограничения и SHA-256](qa-a01/checks.md) · [План проверок](../test-plan.md#qa-a01) · [Код](https://github.com/StorageStreamCut/roguelite-minecraft/commit/ecb1fcb5a82e6bace89a7cca3f6b2484ffa37960). Работа остановлена до одобрения владельца.
 
