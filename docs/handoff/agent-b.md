@@ -1,5 +1,9 @@
 # Передача B
 
+## B-R04 · Тренировочная мишень и DPS · IN_PROGRESS · 02.01.2027
+
+[Объём работ и граница с A](b-r04/README.md). База после одобрения QA-B02 — `d040a189135b9bdb1df9f2e5c008f486520f350a`. Владелец выбрал B-R04. Жители, карты и UI A остаются без изменений.
+
 ## QA-B02 · Врата прилива · APPROVED · 02.01.2027
 
 [10 кадров и 4 ролика](qa-b02/README.md) · [Релиз](https://github.com/StorageStreamCut/roguelite-minecraft/releases/tag/qa-b02-tidewatch) · [Проверки](qa-b02/checks.md) · [Передача A](qa-b02/integration.md) · [Контрольные суммы Tidewatch-A](qa-b02/tidewatch-a.sha256)
