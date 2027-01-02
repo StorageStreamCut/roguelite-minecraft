@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "role": "a",
+  "branch": "feature/core-run",
+  "snapshot": "47d2dcd0a5dc5f5b1cd8d1541253c1386b2ce25c",
+  "item": "B-R04/integration",
+  "gate": "APPROVED",
+  "code": "fd7bf5883e7b660a2c0cabbed8ba09a9304bc16a",
+  "lastApproved": ["B-R04/integration","1d99b91fe4b148a5fe14b93288a7fad42b394438","docs/handoff/agent-a.md#L13-L13"],
+  "read": {"handoff":"docs/handoff/agent-a.md#L3-L13","training":"docs/contracts.md#L100-L107","night":"0df3a7271aa236572f5843d63819e8f6a400a4a3:docs/spec/TZ_03_Remaster_After_Playtest.md#L125-L130","silver":"a7adc13af28610ed1c54fba8b920a85f039effac:docs/handoff/agent-b.md#L15-L25"},
+  "boundary": "APPROVED only covers B-R04 integration. B silver is not integrated A proof.",
+  "ownerUpdate": "Separate owner task: R-LOBBY-NIGHT active."
+}

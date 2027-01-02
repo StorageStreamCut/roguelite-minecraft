@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "role": "b",
+  "branch": "feature/gameplay-content",
+  "snapshot": "a7adc13af28610ed1c54fba8b920a85f039effac",
+  "item": "B-R06",
+  "gate": "WAITING_FOR_APPROVAL",
+  "code": "8aff0c7cad0497844c117046ee19d8a34dc2be93",
+  "lastApproved": ["B-R05/silver","adca3a2e052538659cb66a48d2cdd1ab480f0739","docs/handoff/agent-b.md#L19-L21"],
+  "read": {"handoff":"docs/handoff/agent-b.md#L3-L13","serviceContract":"docs/contracts.md#L64-L117","consumeOnceA":"docs/contracts.md#L105-L112"},
+  "boundary": "The cited proof is 8aff0c7c; the first-click UI changed at a7adc13a after that proof. Do not reuse its QA verdict for the new UI or merge into A.",
+  "ownerUpdate": "B-R06 UI correction is not approved."
+}

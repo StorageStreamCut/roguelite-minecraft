@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "role": "d",
+  "branch": "feature/npc-art",
+  "snapshot": "bda108a287b3ba7acca1c1b997765c32976d0426",
+  "item": "QA-D01",
+  "gate": "APPROVED",
+  "code": "8ced3207e13cc8c4b3aeeacf116006a64c162fa0",
+  "lastApproved": ["QA-D01/shoes-gait-turns-dialogue","dba911c6ad2e4a683a2f3b4b4b87d8c21347d6bf","docs/handoff/agent-d.md#L9-L9"],
+  "read": {"handoff":"docs/handoff/agent-d.md#L3-L9","limits":"docs/handoff/agent-d.md#L15-L21","forB":"docs/handoff/d-to-b.md#L3-L7"},
+  "boundary": "Approval is not production integration. Preserve C: tester checkout; do not redo approved capture on restart."
+}

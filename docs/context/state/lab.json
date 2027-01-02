@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "role": "lab",
+  "branch": "feature/npc-lab-experiments",
+  "snapshot": "6dd0daedea4b953826dca2915e80e8a2070e00de",
+  "item": "Batch02/R3",
+  "gate": "IN_PROGRESS",
+  "code": null,
+  "lastApproved": null,
+  "read": {"gates":"art/experiments/npc-lab/batch-02/revision-r3/REGISTRY.md#L7-L22","frozenRefs":"art/experiments/npc-lab/batch-02/revision-r3/REGISTRY.md#L3-L5"},
+  "boundary": "4/6 internal passes (007E,003B,004A,005A), not owner approvals. 006/008 remain; respect coordinator gate, no public release/production."
+}
