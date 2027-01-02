@@ -4936,6 +4936,942 @@
         "neg_scale": 0,
         "bad_uv": 0
       }
+    },
+    "cracked_wax_shearling": {
+      "num": 49,
+      "code": "F04-04",
+      "id": "cracked_wax_shearling",
+      "name_ru": "Потрёпанная дублёнка с меховым воротом",
+      "category": "leather_denim_jkt",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -9.24,
+        10.58,
+        -3.39
+      ],
+      "bbox_max": [
+        9.24,
+        26.68,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/cracked_wax_shearling.bbmodel",
+        "blend": "art/fashion/sources/cracked_wax_shearling.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/cracked_wax_shearling.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/cracked_wax_shearling.png",
+        "render_4view": "docs/handoff/fashion/renders/cracked_wax_shearling.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "44d7077810081ff983a4b7d07040d25bd85c7909bcecaf9ea4acc8ca3be5a33a",
+        "figure_json": "bebcd9f658dbe43b751e0a2bb7d44f5c191e526547baf522aad4091625eff0ad",
+        "texture": "e55174cbdf17a35cf6583a801a2755dd8de616ac265fd05a30e38f50f0fc43a7",
+        "blend": "0660aa3b408e5a24433712d65086a53af727e1f354a18091cfdcf92ccfa2239c",
+        "render_4view": "86fc114c07690f51e4ad0d5cefafd48c15532325f76287267381bfc2c20ce8cb"
+      },
+      "blend_bytes": 115924,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "raw_bleach_trucker": {
+      "num": 50,
+      "code": "F04-05",
+      "id": "raw_bleach_trucker",
+      "name_ru": "Тракер-джинсовка в хлоре и заплатах",
+      "category": "leather_denim_jkt",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 10,
+      "tris": 120,
+      "bbox_min": [
+        -8.68,
+        10.58,
+        -3.45
+      ],
+      "bbox_max": [
+        8.68,
+        25.6,
+        3.45
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/raw_bleach_trucker.bbmodel",
+        "blend": "art/fashion/sources/raw_bleach_trucker.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/raw_bleach_trucker.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/raw_bleach_trucker.png",
+        "render_4view": "docs/handoff/fashion/renders/raw_bleach_trucker.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "7c6a8ae0b059e25a4915cf78c5aba3de7327a53e7c6d562f24f8467eec5a6a42",
+        "figure_json": "9d2553631354dfa34d3bde84200c4a91e6044927da20f96cd2e34fda3aea562d",
+        "texture": "eb77e3f1df043c06691e430376405199cdf1d3201b64903980abdca0b31103ae",
+        "blend": "fe0ec0c91f2b9f3d7f6811b4e3f519eea1b0ee76bde19e13faf60842610e6849",
+        "render_4view": "43b8a25916dd199a3da1b8f97eac672c8f80c1b11d0a34a23f9d699a4b8f2005"
+      },
+      "blend_bytes": 115661,
+      "blender_qa": {
+        "tris": 120,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "racing_leather_panel": {
+      "num": 51,
+      "code": "F04-06",
+      "id": "racing_leather_panel",
+      "name_ru": "Архивная кожаная мото-куртка",
+      "category": "leather_denim_jkt",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -8.68,
+        10.58,
+        -3.31
+      ],
+      "bbox_max": [
+        8.68,
+        25.6,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/racing_leather_panel.bbmodel",
+        "blend": "art/fashion/sources/racing_leather_panel.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/racing_leather_panel.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/racing_leather_panel.png",
+        "render_4view": "docs/handoff/fashion/renders/racing_leather_panel.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "d3a18ca699fdfeb05e653aa2969b50b89c78962b3a54c2b04feebaa959ffb560",
+        "figure_json": "df3ce1d24458d8c3d07cae855f033f20c51ac83e5459309fa3479ce1b5e17acb",
+        "texture": "263a6ac372b82e81245585c43c1d666c8e3a77d94aa3438be0c486d84f4d38a2",
+        "blend": "c0d32d773f812d8fc289fb6f017804cddf4f58b8f58d6ba2bc6f2a64ecdbe238",
+        "render_4view": "6246354b29a837cb04f3515c2d988e9100c619dac8bef9bede0c6b0ff98d7698"
+      },
+      "blend_bytes": 113959,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "double_collar_denim": {
+      "num": 52,
+      "code": "F04-07",
+      "id": "double_collar_denim",
+      "name_ru": "Двухворотниковая джинсовая куртка",
+      "category": "leather_denim_jkt",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -8.78,
+        10.58,
+        -3.31
+      ],
+      "bbox_max": [
+        8.78,
+        26.35,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/double_collar_denim.bbmodel",
+        "blend": "art/fashion/sources/double_collar_denim.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/double_collar_denim.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/double_collar_denim.png",
+        "render_4view": "docs/handoff/fashion/renders/double_collar_denim.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "fe0800181032a73f3727f80099e18b0224b202a809358bf4208c4c6b6bb0c711",
+        "figure_json": "3e7531c19eed232400d423bd13ceeacac83ee6cafdb0fb6026a2f413fda80111",
+        "texture": "c7b874ff36acab9cfd1d6931a99aa116e75d0d3237fa0b0b6c85a24ef1f80580",
+        "blend": "540100c7da89c47a920fb1924df15b47e80f3d6c3149a98b0adb7e5da5674992",
+        "render_4view": "37ac459b6ea09cc0419a8528fa995f89eb476683e17fbd0cc5110284f32c3fef"
+      },
+      "blend_bytes": 115372,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "pebble_leather_chore": {
+      "num": 53,
+      "code": "F04-08",
+      "id": "pebble_leather_chore",
+      "name_ru": "Кожаная куртка рабочего силуэта",
+      "category": "leather_denim_jkt",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -8.63,
+        10.58,
+        -3.8
+      ],
+      "bbox_max": [
+        8.63,
+        25.6,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/pebble_leather_chore.bbmodel",
+        "blend": "art/fashion/sources/pebble_leather_chore.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/pebble_leather_chore.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/pebble_leather_chore.png",
+        "render_4view": "docs/handoff/fashion/renders/pebble_leather_chore.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "c2573de2aa4cf095efbb1534411953c8fd3f3d713b716dc00c4b001dd9e8dbef",
+        "figure_json": "d72b8d83294b3be08b07e987aceb2ee8b89fa82b51a3660c0f1eeb818c12d574",
+        "texture": "81d3c58ce561f9eacdf8aa174413b92deef4ffda9ef258db0c845f82c81e622d",
+        "blend": "bd6651eab4905d4c840fa7e325f1ccbceb4f440e341bdcde66201170ba62eb41",
+        "render_4view": "53083360f1bf3c35abc5e27ba3e7eb4ecf27d68f8a8c6dd20b275f2f224006c4"
+      },
+      "blend_bytes": 115720,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "belted_trench_leather": {
+      "num": 54,
+      "code": "F04-09",
+      "id": "belted_trench_leather",
+      "name_ru": "Кожаная мото-куртка с поясом",
+      "category": "leather_denim_jkt",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -8.48,
+        10.58,
+        -3.65
+      ],
+      "bbox_max": [
+        8.48,
+        25.6,
+        3.35
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/belted_trench_leather.bbmodel",
+        "blend": "art/fashion/sources/belted_trench_leather.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/belted_trench_leather.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/belted_trench_leather.png",
+        "render_4view": "docs/handoff/fashion/renders/belted_trench_leather.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "6a2d90c2bd62a8d4e055eb98b1f85207615049953641885c1de795ea43f27b8b",
+        "figure_json": "34148b8bba508241f82c0c248e1a3b1f993fa7227a9f584e6dc56a9bb35a8ce0",
+        "texture": "e8891db1dbde1bab30b7787f12262190032aa4559653d273510c48c49df9b374",
+        "blend": "64dff8cb9b218b21dbd29517b9c4649b58ebb33aadd78db6d550ed4b964f0432",
+        "render_4view": "dded559a0af1afb15cbceac924af351bbc2d1175d9700be877a154cbddec5dfb"
+      },
+      "blend_bytes": 116320,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "overdyed_rust_denim": {
+      "num": 55,
+      "code": "F04-10",
+      "id": "overdyed_rust_denim",
+      "name_ru": "Рыже-чёрная джинсовка с потертостями",
+      "category": "leather_denim_jkt",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -8.58,
+        10.58,
+        -3.31
+      ],
+      "bbox_max": [
+        8.58,
+        25.6,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/overdyed_rust_denim.bbmodel",
+        "blend": "art/fashion/sources/overdyed_rust_denim.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/overdyed_rust_denim.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/overdyed_rust_denim.png",
+        "render_4view": "docs/handoff/fashion/renders/overdyed_rust_denim.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "08bd7bb09908b743c4840b8bf5c7cfa046d368e3b1d70617d200fadf7980c199",
+        "figure_json": "7ea39f5b72264bb3c86ab5072d62f754f490afc2440ad68efe7913dc9b0d037d",
+        "texture": "943ee475010a4e0b4e79b32445afa3d335d923390803742028766f396bcd7518",
+        "blend": "26f9842692ea06e5a426a204a37d2864ff7946089f628ef56675520760f59ad9",
+        "render_4view": "d3abe53e59e91324b13709e5ff1d6ecf3427df737aefbeccb99f6e6b1773ef2e"
+      },
+      "blend_bytes": 113250,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "leather_vest_sleeve_zip": {
+      "num": 56,
+      "code": "F04-11",
+      "id": "leather_vest_sleeve_zip",
+      "name_ru": "Кожаная куртка с отстёгиваемыми рукавами",
+      "category": "leather_denim_jkt",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 8,
+      "tris": 96,
+      "bbox_min": [
+        -8.78,
+        10.58,
+        -3.39
+      ],
+      "bbox_max": [
+        8.78,
+        25.6,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/leather_vest_sleeve_zip.bbmodel",
+        "blend": "art/fashion/sources/leather_vest_sleeve_zip.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/leather_vest_sleeve_zip.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/leather_vest_sleeve_zip.png",
+        "render_4view": "docs/handoff/fashion/renders/leather_vest_sleeve_zip.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "a09375dc2b7bc1096fb4f54858554b7882e9d7ae93e16ad08c039c7b67cecf9a",
+        "figure_json": "6a25db97b4a87e184c5781744a93c59d4719bd30490168127f3667a9b675b213",
+        "texture": "3cd2584b5b8b6d447bc501bb169ed99f9f42b4f1702382627d3b033ab407ce8e",
+        "blend": "4f1bc41401bfe9efd0288951461b30bcd4951b3432fbb395feec04f7d08b81ca",
+        "render_4view": "315d6f295b85ec5217a175809253b78dc8f62c0f1ec7b924c192ac1e7f27bd04"
+      },
+      "blend_bytes": 113511,
+      "blender_qa": {
+        "tris": 96,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "painted_back_denim": {
+      "num": 57,
+      "code": "F04-12",
+      "id": "painted_back_denim",
+      "name_ru": "Джинсовка со стёртым белым задником",
+      "category": "leather_denim_jkt",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 7,
+      "tris": 84,
+      "bbox_min": [
+        -8.83,
+        10.58,
+        -3.31
+      ],
+      "bbox_max": [
+        8.83,
+        25.6,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/painted_back_denim.bbmodel",
+        "blend": "art/fashion/sources/painted_back_denim.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/painted_back_denim.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/painted_back_denim.png",
+        "render_4view": "docs/handoff/fashion/renders/painted_back_denim.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "96fdaf26b64c60bdf150ee3b39d2b11aac2ce3a88b58d2144b5430113cbd9f95",
+        "figure_json": "0abd2c2b85978a239d4e10189c5059e7857df6aa7ddfaab1063793b44e4cc708",
+        "texture": "4e83a5079b018a5de76d050586c134daa612d7185257f80b5a93ec0ed59b2ee3",
+        "blend": "553434e472d479cd7845d4c85bc3d28d11bb1487e5c610bb6cd6592a55952760",
+        "render_4view": "659d1db3b14ae374c8ad48471d9e0ce3c953f7b51703f6ffd7594c5c3b8c8bd1"
+      },
+      "blend_bytes": 114054,
+      "blender_qa": {
+        "tris": 84,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "suede_fringe_arch": {
+      "num": 58,
+      "code": "F04-13",
+      "id": "suede_fringe_arch",
+      "name_ru": "Замшевая архивная куртка-рубашка",
+      "category": "leather_denim_jkt",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -8.48,
+        10.58,
+        -3.8
+      ],
+      "bbox_max": [
+        8.48,
+        25.6,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/suede_fringe_arch.bbmodel",
+        "blend": "art/fashion/sources/suede_fringe_arch.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/suede_fringe_arch.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/suede_fringe_arch.png",
+        "render_4view": "docs/handoff/fashion/renders/suede_fringe_arch.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "2cc83bc378c8e076895e5405f8ea8b9e58c6733ec0117d2b9c6a89218770c3c9",
+        "figure_json": "6e0751731c6eebd758430af9f8b9567a7cb6754be749a689f396995baf8accb2",
+        "texture": "124bf7fe3d1e1da64b3e1edabcdd9628529cc40d63c6585a0082785d4d0b6191",
+        "blend": "97466827fa1ed75d56c240b22ee54b5f7e1bc1791286e6e338853d7a0db52f97",
+        "render_4view": "e09cf0797a2ff845d0f4c99e5bb14a03c18f21fd64fc909e71e7077c6923d9cc"
+      },
+      "blend_bytes": 115852,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "contrast_stitch_leather": {
+      "num": 59,
+      "code": "F04-14",
+      "id": "contrast_stitch_leather",
+      "name_ru": "Кожаная куртка с белой строчкой",
+      "category": "leather_denim_jkt",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 9,
+      "tris": 108,
+      "bbox_min": [
+        -8.78,
+        10.58,
+        -3.34
+      ],
+      "bbox_max": [
+        8.78,
+        25.6,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/contrast_stitch_leather.bbmodel",
+        "blend": "art/fashion/sources/contrast_stitch_leather.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/contrast_stitch_leather.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/contrast_stitch_leather.png",
+        "render_4view": "docs/handoff/fashion/renders/contrast_stitch_leather.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "d3f9a3d53fe7a11c71c265e70ed136dbc1d66d94e256e38da7aa7f279b136b99",
+        "figure_json": "d494fbf376b98f74640b12d610294d99fcfe356cc6f85da5213726856ea991bf",
+        "texture": "d419e2b2ad7e73876f2ec6b21f69e0c1a767ea19d5c8c0200ed41c590fd2f3c8",
+        "blend": "e3843d7112db9982104f45a34be9b4dda9f2506fa602b5c6a165e34269d86ce3",
+        "render_4view": "9e59a857968c3cf0ef89036dae3d0becc3ec805dac1f2cd2a808d633a3cb4f5a"
+      },
+      "blend_bytes": 115045,
+      "blender_qa": {
+        "tris": 108,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
+    },
+    "padded_collar_denim": {
+      "num": 60,
+      "code": "F04-15",
+      "id": "padded_collar_denim",
+      "name_ru": "Стёганая джинсовая куртка с дутым воротом",
+      "category": "leather_denim_jkt",
+      "slot": "torso_outer",
+      "priority_3d": false,
+      "status": "DRAFT_3D_READY",
+      "nodes": 5,
+      "boxes": 6,
+      "tris": 72,
+      "bbox_min": [
+        -9.44,
+        10.58,
+        -3.15
+      ],
+      "bbox_max": [
+        9.44,
+        27.44,
+        3.15
+      ],
+      "class_offsets": {
+        "default": [
+          0,
+          0,
+          0
+        ],
+        "warrior": [
+          0,
+          0.0,
+          0.0
+        ],
+        "ranger": [
+          0,
+          0.0,
+          0.0
+        ],
+        "mage": [
+          0,
+          0.0,
+          0.0
+        ],
+        "priest": [
+          0,
+          0.0,
+          0.0
+        ]
+      },
+      "collisions": [],
+      "polish_checklist": [
+        "Доработать органические складки ткани, фаски и асимметрию сверх черновой блочной болванки.",
+        "Привязать рукава к upper/lower arm костям C-R05 и доработать швы проймы.",
+        "Уточнить финальный пиксельный атлас (потёртости, строчки, логотипы-заменители, emissive где нужно) под свет Tidewatch."
+      ],
+      "files": {
+        "bbmodel": "art/fashion/sources/padded_collar_denim.bbmodel",
+        "blend": "art/fashion/sources/padded_collar_denim.blend",
+        "figure_json": "src/main/resources/assets/lastcitadel/figures/fashion/padded_collar_denim.json",
+        "texture": "src/main/resources/assets/lastcitadel/textures/entity/fashion/padded_collar_denim.png",
+        "render_4view": "docs/handoff/fashion/renders/padded_collar_denim.webp",
+        "render_classes": null
+      },
+      "sha256": {
+        "bbmodel": "f0acf7c203cb12e773568c185889a2100afc412bfd514bd09f6784ac3b6ef5a7",
+        "figure_json": "cadc1cda9f711e7f1283cc93d2c4bfa4b3f0bdaa3ca1b978ac7fa34df8cdad23",
+        "texture": "5d9b38ae0233efe495a42984e171bcc2992ac1975bdb9d91e4ce0dde9f47990b",
+        "blend": "40f9de90aae59126b93b15fe870e74d6f0a4b693ea35aed4fca4f28579a648de",
+        "render_4view": "3f158504e83c431f7076fd8af96a17a09adc4823097a4a7c3ee5feec56ddc1d9"
+      },
+      "blend_bytes": 114839,
+      "blender_qa": {
+        "tris": 72,
+        "degen_faces": 0,
+        "neg_scale": 0,
+        "bad_uv": 0
+      }
     }
   }
 }
