@@ -1,0 +1,84 @@
+{
+  "source_sha256": "f7ca7cce94e1692931b4e38c8c05da434ea8891879a15653b18058a0cbcdd59c",
+  "sample_hz": 48,
+  "unit": "blocks / Blender world. True articulated mesh; triangle intersections count as zero separation, not a penetration-depth measurement.",
+  "review_duration_s": 19.75,
+  "per_phase": {
+    "idle": {
+      "floor": -1.1647982489648712e-07,
+      "loft": [
+        0,
+        5.567777350279357e-10
+      ],
+      "knee_gap": 0,
+      "stance_witness_max": 3.599679218507721e-07,
+      "samples": 145
+    },
+    "start": {
+      "floor": -0.00013050250709056854,
+      "loft": [
+        0.09625237435102463,
+        2.8812792152166367e-07
+      ],
+      "knee_gap": 0,
+      "stance_witness_max": 0.0014768689894138322,
+      "samples": 48
+    },
+    "walk": {
+      "floor": -6.435764953494072e-05,
+      "loft": [
+        0.10288439691066742,
+        0.10288437455892563
+      ],
+      "knee_gap": 0,
+      "stance_witness_max": 0.00036764842597609813,
+      "samples": 180
+    },
+    "stop": {
+      "floor": -4.8665329813957214e-05,
+      "loft": [
+        2.0468661432460067e-07,
+        0.09004805982112885
+      ],
+      "knee_gap": 0,
+      "stance_witness_max": 0.0015738010522362747,
+      "samples": 48
+    },
+    "turn": {
+      "floor": -2.197220965172164e-05,
+      "loft": [
+        0.07736076414585114,
+        0.09481614828109741
+      ],
+      "knee_gap": 0,
+      "stance_witness_max": 0.0020350839868374234,
+      "samples": 108
+    },
+    "inspect_welt": {
+      "floor": -9.929938187269727e-07,
+      "loft": [
+        2.283825466520284e-07,
+        2.6450436507730046e-07
+      ],
+      "knee_gap": 0,
+      "stance_witness_max": 6.336060650786549e-07,
+      "samples": 216
+    },
+    "buff_heel": {
+      "floor": -3.1729612146591535e-06,
+      "loft": [
+        3.0640936188319756e-07,
+        2.6179782253166195e-07
+      ],
+      "knee_gap": 0,
+      "stance_witness_max": 7.996802249550068e-07,
+      "samples": 204
+    }
+  },
+  "brush_inside_5mm_ranges": [
+    [
+      14.916666666666666,
+      17.041666666666668
+    ]
+  ]
+}
